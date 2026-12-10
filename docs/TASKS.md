@@ -6,8 +6,8 @@
 ## P0 技術驗證
 
 ### 環境
-- [!] T0.1 安裝 Flutter SDK、Android Studio（含 SDK / 模擬器）、Visual Studio 2022「使用 C++ 的桌面開發」→ 需使用者安裝，見 BLOCKERS.md
-- [ ] T0.2 `flutter doctor` 全綠，記錄版本到 DEVLOG
+- [x] T0.1 安裝 Flutter SDK、Android Studio（含 SDK / 模擬器）、Visual Studio 2022 C++
+- [x] T0.2 `flutter doctor` 全綠（Flutter 3.50.2 / Dart 3.14.2 / Android SDK 37 / VS 2022 17.14）
 
 ### 專案骨架
 - [ ] T0.3 `flutter create` 專案（org: `io.stargazersnotebook`，平台 windows, android），設定 analysis_options（嚴格 lint）
