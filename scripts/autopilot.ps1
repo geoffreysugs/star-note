@@ -318,12 +318,21 @@ $list
     }
 }
 
+# ---------- 上傳到 GitHub（由腳本執行，AI 本身不能 push；只做一般 push，絕不強制覆蓋） ----------
+function Push-Remote {
+    if (-not (git remote 2>$null | Select-String -SimpleMatch 'origin')) { return }
+    $out = (git push origin HEAD 2>&1) -join "`n"
+    if ($LASTEXITCODE -eq 0) { Write-Log '已上傳到 GitHub。' }
+    else { Write-Log "上傳 GitHub 失敗（下一輪再試）：$out" }
+}
+
 # ---------- 主迴圈 ----------
 Write-Log "自動接力啟動（專案：$Root）。建立 scripts\STOP 檔案即可停止。"
 $done = 0
 while (-not (Test-Path $StopFile)) {
     if ((Get-OpenTaskCount) -eq 0) {
         if ($useReview) { Invoke-Review; Invoke-GeminiIfImportant }
+        Push-Remote
         if ($Once) { break }
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
         continue
@@ -334,6 +343,7 @@ while (-not (Test-Path $StopFile)) {
     $done++
 
     if ($useReview -and ($Once -or ($done % $ReviewEvery -eq 0))) { Invoke-Review; Invoke-GeminiIfImportant }
+    Push-Remote
     if ($Once) { break }
     if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
 }

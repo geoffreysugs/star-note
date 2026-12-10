@@ -7,6 +7,7 @@
 - 任務清單與進度：`docs/TASKS.md`
 - 審查紀錄：`docs/reviews/`
 - 工作日誌：`docs/DEVLOG.md`
+- GitHub（私人）：https://github.com/geoffreysugs/stargazers-notebook — 上傳由 `scripts/autopilot.ps1` 在每輪結束時自動執行，AI 不自行 push
 
 ## 技術棧
 Flutter（Dart）· astronomy-engine C 版（Dart FFI）· drift (SQLite) · Riverpod · Firebase Auth + Firestore · flutter_map · 多語系 zh-TW / en（Flutter gen-l10n）
