@@ -1,7 +1,7 @@
 # 審查流程
 
 開發者：Claude Code（寫程式）
-審查者：Antigravity（手動，你開啟時）或 Gemini CLI（自動，由 `scripts/autopilot.ps1` 定時呼叫）
+審查者：Antigravity（手動，你開啟時）或獨立的 Claude 審查者（自動，由 `scripts/autopilot.ps1` 另開全新對話）
 
 ## 流程
 1. Claude 每完成一個任務，在 `QUEUE.md` 加一行：`- [ ] <commit> <範圍說明>`
@@ -13,7 +13,7 @@
 ```markdown
 ---
 status: open          # open | resolved | wontfix
-reviewer: antigravity # antigravity | gemini | user
+reviewer: antigravity # antigravity | claude-reviewer | user
 commit: abc1234
 ---
 ## 問題 1（嚴重度：高 / 中 / 低）

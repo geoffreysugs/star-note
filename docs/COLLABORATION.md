@@ -5,7 +5,7 @@
 | 角色 | 誰 | 做什麼 |
 |---|---|---|
 | 開發者 | **Claude Code**（`scripts/autopilot.ps1` 自動呼叫） | 依 `docs/TASKS.md` 一次完成一個任務：寫程式、測試、commit |
-| 自動審查 | **Gemini CLI**（同一支腳本自動呼叫） | 審查新 commit，把意見寫進 `docs/reviews/` |
+| 自動審查 | **獨立的 Claude 審查者**（同一支腳本另開全新對話） | 只能讀程式、跑檢查、寫 `docs/reviews/`，不能改程式 |
 | 深度審查 | **Antigravity**（你有空時開啟） | 審查架構、UI 實際畫面、整體品質 |
 | 決策與帳號 | **你** | 處理 `docs/BLOCKERS.md`：安裝、帳號、授權、上架 |
 
@@ -14,7 +14,7 @@
 ```
 Claude 完成任務 → commit → 寫入 docs/reviews/QUEUE.md
       ↓
-Gemini / Antigravity 審查 → 寫 docs/reviews/<日期>-<commit>.md（status: open）
+Claude 審查者 / Antigravity 審查 → 寫 docs/reviews/<日期>-<commit>.md（status: open）
       ↓
 Claude 下次開工先修正 open 的審查 → 標 resolved
       ↓
@@ -24,12 +24,12 @@ Claude 下次開工先修正 open 的審查 → 標 resolved
 ## 一次性設定（照順序）
 
 ### 1. 開發工具與 CLI
-已由 Claude 安裝完成（Flutter、Android Studio、Visual Studio C++、Claude Code CLI、Gemini CLI）。
+已由 Claude 安裝完成（Flutter、Android Studio、Visual Studio C++、Claude Code CLI）。
 
 ### 2. 登入（只有你能做）
 開一個**新的** PowerShell 視窗，執行 `claude`，依畫面登入你的 Claude 帳號，輸入 `/exit` 離開。
 
-再執行 `gemini`，選用 Google 帳號登入，登入後輸入 `/quit` 離開。
+（Gemini CLI 已不支援個人 Google 帳號登入，自動審查改由另一個 Claude 對話負責，不需要 Gemini。）
 
 ### 3. 先試跑一個任務
 ```powershell
@@ -91,7 +91,7 @@ Unregister-ScheduledTask -TaskName 'StargazersNotebook-Autopilot' -Confirm:$fals
 
 ### 注意
 - 建議在自動接力**暫停時**做（先建立 `scripts\STOP`），避免兩邊同時 commit 衝突；審查完刪掉 STOP 檔再重新啟動自動接力。
-- Gemini CLI 的自動審查不需要你做任何事，腳本會自己呼叫。
+- 自動審查不需要你做任何事，腳本會自己開審查者對話。
 
 ## 安全設計
 - Claude 只能使用腳本中列出的工具（flutter、dart、git 的一般操作、python、讀寫檔案等）；**不能 `git push`、不能強制重設、不能刪整個資料夾**，其他未列出的指令一律被拒絕而不是卡住等人。

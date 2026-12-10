@@ -1,23 +1,23 @@
 ﻿<#
 .SYNOPSIS
-  Stargazer's Notebook 自動接力開發（Claude Code 開發 + Gemini CLI 審查）。
+  Stargazer's Notebook 自動接力開發（Claude Code 開發 + 獨立的 Claude 審查者）。
 
 .DESCRIPTION
   無限迴圈：
     1. 呼叫 Claude Code（無頭模式）完成 docs/TASKS.md 的下一個任務（每個任務一個新對話，狀態都存在檔案裡）。
     2. 遇到用量上限：解析「resets 3:45pm」之類的重置時間並等待；解析不到就每 30 分鐘重試。
-    3. 每完成幾個任務，若有 Gemini CLI，就請它審查 docs/reviews/QUEUE.md 中未審的 commit。
+    3. 每完成幾個任務，開一個全新的 Claude 對話當審查者，審查 docs/reviews/QUEUE.md 中未審的 commit。
     4. 沒有可做的任務（全部完成或都被阻擋）時，每小時檢查一次，等你處理 docs/BLOCKERS.md。
   停止：在 scripts 資料夾建立名為 STOP 的檔案（New-Item scripts\STOP），目前的任務完成後就會停止。
 
 .PARAMETER MaxTurns
   每個任務 Claude 最多的回合數（安全上限）。
 .PARAMETER ReviewEvery
-  每完成幾個 Claude 任務做一次 Gemini 審查。
+  每完成幾個開發任務做一次審查。
 .PARAMETER NoReview
-  不使用 Gemini 審查。
+  不做自動審查。
 .PARAMETER Once
-  只跑一個任務就結束（測試用）。
+  只跑一個開發任務 + 一次審查就結束（測試用）。
 #>
 [CmdletBinding()]
 param(
@@ -61,9 +61,7 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
 }
 $claudeHelp = (& claude --help 2>&1) -join "`n"
 $hasPromptsFlag = $claudeHelp -match '--permission-prompts'
-$gemini = Get-Command gemini -ErrorAction SilentlyContinue
-$useReview = (-not $NoReview) -and $gemini
-if (-not $NoReview -and -not $gemini) { Write-Log '未安裝 Gemini CLI，略過自動審查。' }
+$useReview = -not $NoReview
 
 # Claude 在無人值守時「允許」使用的工具（其餘一律拒絕，不會卡住等人按允許）。
 # 刻意不包含：git push、刪除整個資料夾、修改權限設定。
@@ -91,14 +89,24 @@ $TaskPrompt = @'
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
 '@
 
+# 審查者：另一個全新的 Claude 對話，只能讀程式、跑檢查、寫 docs/reviews/。
+$ReviewAllowedTools = @(
+    'Read', 'Glob', 'Grep', 'Edit(docs/reviews/**)',
+    'Bash(git show*)', 'Bash(git log*)', 'Bash(git diff*)', 'Bash(git status*)',
+    'Bash(flutter analyze*)', 'Bash(flutter test*)', 'Bash(dart analyze*)',
+    'Bash(git add docs/reviews*)', 'Bash(git commit *)'
+)
+$ReviewDisallowedTools = @('Bash(git push*)', 'Bash(git reset*)', 'Bash(git checkout*)', 'Bash(rm *)')
+
 $ReviewPrompt = @'
-你是 Stargazer's Notebook 的程式碼審查者。請閱讀 docs/reviews/README.md 了解流程與格式，
-以及 CLAUDE.md、docs/design/DESIGN.md 了解專案規範。
-待審的變更已匯出在 docs/reviews/.pending/ 資料夾（每個 commit 一個 .diff 檔）。
-請逐一審查，把意見寫成 docs/reviews/<今天日期>-<commit>.md（照 README 的格式，status: open, reviewer: gemini），
-沒有問題也要寫一份並註明「無問題」且 status: resolved。
-完成後在 docs/reviews/QUEUE.md 把對應行改成 [x] 並附上審查檔名。
-只能修改 docs/reviews/ 底下的檔案，不要修改任何程式碼。
+你是 Stargazer's Notebook（觀星手帖）的獨立程式碼審查者，不是開發者。現在是無人值守模式，沒有人會回覆你。
+請先閱讀 GEMINI.md（審查者規則，同樣適用於你）、docs/reviews/README.md（流程與格式）、CLAUDE.md、docs/design/DESIGN.md。
+審查 docs/reviews/QUEUE.md 中尚未勾選的 commit：用 git show 看變更，並執行 flutter analyze 與 flutter test（若已有 Flutter 專案）。
+用挑剔的角度找真正的問題：正確性、太陽安全、隱私與金鑰、去 AI 味設計、多語系、測試。不要為了挑而挑。
+每個 commit 寫一份 docs/reviews/<今天日期>-<commit 前7碼>.md（照 README 格式，reviewer: claude-reviewer）；
+有需要修正的問題 status: open，沒有問題則註明「無問題」且 status: resolved。
+完成後把 QUEUE.md 對應行改成 [x] 並附上審查檔名，然後 git add docs/reviews 並 git commit。
+只能修改 docs/reviews/ 底下的檔案，絕不修改程式碼或其他文件。最後一行回報：REVIEWED <數量>。
 '@
 
 function Get-OpenTaskCount {
@@ -132,14 +140,14 @@ function Test-IsLimit([string]$text) {
     return $text -match '(?i)(hit your .{0,20}limit|usage limit|rate.?limit|\b429\b|limiting requests|overloaded)'
 }
 
-function Invoke-ClaudeTask {
+function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowed, [string]$Mode, [string]$Label) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $log = Join-Path $LogDir "claude-$stamp.json"
-    $cArgs = @('-p', $TaskPrompt, '--output-format', 'json', '--max-turns', "$MaxTurns",
-        '--permission-mode', 'acceptEdits',
-        '--allowedTools') + $AllowedTools + @('--disallowedTools') + $DisallowedTools
+    $log = Join-Path $LogDir "$Label-$stamp.json"
+    $cArgs = @('-p', $Prompt, '--output-format', 'json', '--max-turns', "$MaxTurns",
+        '--permission-mode', $Mode,
+        '--allowedTools') + $Allowed + @('--disallowedTools') + $Disallowed
     if ($hasPromptsFlag) { $cArgs += @('--permission-prompts', 'none') }
-    Write-Log 'Claude 開始一個任務…'
+    Write-Log "Claude（$Label）開始…"
     $out = (& claude @cArgs 2>&1) -join "`n"
     $code = $LASTEXITCODE
     Set-Content -Path $log -Value $out -Encoding utf8
@@ -150,60 +158,59 @@ function Invoke-ClaudeTask {
     return [pscustomobject]@{ Code = $code; IsError = $isErr; Text = $text; Raw = $out; Log = $log }
 }
 
-function Invoke-GeminiReview {
+function Get-PendingReviewCount {
     $queue = Join-Path $Root 'docs\reviews\QUEUE.md'
-    $pending = [regex]::Matches((Get-Content $queue -Raw -Encoding utf8), '(?m)^- \[ \] ([0-9a-f]{7,40})')
-    if ($pending.Count -eq 0) { return }
-    $dir = Join-Path $Root 'docs\reviews\.pending'
-    New-Item -ItemType Directory -Force $dir | Out-Null
-    foreach ($p in $pending) {
-        $c = $p.Groups[1].Value
-        git show --stat --patch $c | Set-Content -Path (Join-Path $dir "$c.diff") -Encoding utf8
+    return ([regex]::Matches((Get-Content $queue -Raw -Encoding utf8), '(?m)^- \[ \] [0-9a-f]{7,40}')).Count
+}
+
+# 處理用量上限 / 失敗；回傳 $true 表示這次成功
+$script:failStreak = 0
+function Complete-Run($r, [string]$what) {
+    if ($r.IsError -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
+        $reset = Get-LimitResetTime ($r.Text + "`n" + $r.Raw)
+        if (-not $reset) { $reset = (Get-Date).AddMinutes(30) }
+        Wait-Until $reset "已達用量上限（$what）"
+        return $false
     }
-    Write-Log ("Gemini 審查 {0} 個 commit…" -f $pending.Count)
-    $gHelp = (& gemini --help 2>&1) -join "`n"
-    $gArgs = @('-p', $ReviewPrompt)
-    if ($gHelp -match '--approval-mode') { $gArgs += @('--approval-mode', 'auto_edit') }
-    $out = (& gemini @gArgs 2>&1) -join "`n"
-    Set-Content -Path (Join-Path $LogDir ("gemini-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))) -Value $out -Encoding utf8
-    Remove-Item -Recurse -Force $dir -ErrorAction SilentlyContinue
-    git add docs/reviews 2>$null
-    git commit -m "Add automated review notes (Gemini)" 2>$null | Out-Null
+    if ($r.IsError) {
+        $script:failStreak++
+        Write-Log ("{0} 執行失敗（第 {1} 次連續），詳見 {2}" -f $what, $script:failStreak, $r.Log)
+        $mins = if ($script:failStreak -ge 5) { 60 } else { 5 * $script:failStreak }
+        Wait-Until (Get-Date).AddMinutes($mins) '失敗後重試'
+        return $false
+    }
+    $script:failStreak = 0
+    $last = ($r.Text -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 1)
+    Write-Log "$what 完成：$last"
+    return $true
+}
+
+function Invoke-Review {
+    $n = Get-PendingReviewCount
+    if ($n -eq 0) { return }
+    Write-Log "審查者檢查 $n 個 commit…"
+    $r = Invoke-Claude $ReviewPrompt $ReviewAllowedTools $ReviewDisallowedTools 'default' 'review'
+    [void](Complete-Run $r '審查')
 }
 
 # ---------- 主迴圈 ----------
 Write-Log "自動接力啟動（專案：$Root）。建立 scripts\STOP 檔案即可停止。"
-$done = 0; $failStreak = 0
+$done = 0
 while (-not (Test-Path $StopFile)) {
     if ((Get-OpenTaskCount) -eq 0) {
+        if ($useReview) { Invoke-Review }
+        if ($Once) { break }
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
         continue
     }
 
-    $r = Invoke-ClaudeTask
-    if ($r.IsError -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
-        $reset = Get-LimitResetTime ($r.Text + "`n" + $r.Raw)
-        if (-not $reset) { $reset = (Get-Date).AddMinutes(30) }
-        Wait-Until $reset '已達用量上限'
-        continue
-    }
-    if ($r.IsError) {
-        $failStreak++
-        Write-Log ("Claude 執行失敗（第 {0} 次連續），詳見 {1}" -f $failStreak, $r.Log)
-        $mins = if ($failStreak -ge 5) { 60 } else { 5 * $failStreak }
-        Wait-Until (Get-Date).AddMinutes($mins) '失敗後重試'
-        continue
-    }
+    $r = Invoke-Claude $TaskPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'dev'
+    if (-not (Complete-Run $r '開發')) { if ($Once) { break } else { continue } }
+    $done++
 
-    $failStreak = 0; $done++
-    $last = ($r.Text -split "`n" | Where-Object { $_.Trim() } | Select-Object -Last 1)
-    Write-Log "Claude 完成：$last"
-    if ($last -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
-
-    if ($useReview -and ($done % $ReviewEvery -eq 0)) {
-        try { Invoke-GeminiReview } catch { Write-Log "Gemini 審查失敗：$($_.Exception.Message)" }
-    }
+    if ($useReview -and ($Once -or ($done % $ReviewEvery -eq 0))) { Invoke-Review }
     if ($Once) { break }
+    if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
 }
 Write-Log '自動接力已停止。'
 if (Test-Path $StopFile) { Remove-Item $StopFile }

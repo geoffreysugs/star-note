@@ -1,4 +1,4 @@
-# 給 Gemini / Antigravity 的角色說明
+# 審查者角色說明（Antigravity / Claude 審查者共用）
 
 你在這個專案（Stargazer's Notebook／觀星手帖）的角色是**審查者**，不是開發者。開發由 Claude Code 負責。
 
