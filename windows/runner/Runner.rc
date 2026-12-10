@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "io.stargazersnotebook" "\0"
-            VALUE "FileDescription", "Stargazer's Notebook" "\0"
+            VALUE "CompanyName", "io.starnote" "\0"
+            VALUE "FileDescription", "Star Note" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "stargazers_notebook" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 io.stargazersnotebook. All rights reserved." "\0"
-            VALUE "OriginalFilename", "stargazers_notebook.exe" "\0"
-            VALUE "ProductName", "Stargazer's Notebook" "\0"
+            VALUE "InternalName", "star_note" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 io.starnote. All rights reserved." "\0"
+            VALUE "OriginalFilename", "star_note.exe" "\0"
+            VALUE "ProductName", "Star Note" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

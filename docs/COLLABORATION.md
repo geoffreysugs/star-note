@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File D:\AI\STAR\scripts\install-autostart.ps
 - 執行失敗會漸進等待（5、10、15… 分鐘，最多 1 小時）後重試。
 - 執行期間會阻止電腦進入睡眠（腳本結束就恢復）。**電腦仍需開機、不能關機**；筆電請接電源。
 - 沒有可做的任務時（全部完成或都卡在你這邊），每小時檢查一次。
-- 每一輪結束自動上傳到 GitHub 私人倉庫 https://github.com/geoffreysugs/stargazers-notebook （一般 push，不會強制覆蓋）。
+- 每一輪結束自動上傳到 GitHub 私人倉庫 https://github.com/geoffreysugs/star-note （一般 push，不會強制覆蓋）。
 
 ### 停止
 在專案資料夾建立 STOP 檔案，目前的任務做完就會停：
@@ -75,7 +75,7 @@ New-Item D:\AI\STAR\scripts\STOP
 ```
 若用了方式 B，還要移除排程：
 ```powershell
-Unregister-ScheduledTask -TaskName 'StargazersNotebook-Autopilot' -Confirm:$false
+Unregister-ScheduledTask -TaskName 'StarNote-Autopilot' -Confirm:$false
 ```
 
 ## 用 Antigravity 審查

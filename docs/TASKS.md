@@ -10,11 +10,11 @@
 - [x] T0.2 `flutter doctor` 全綠（Flutter 3.50.2 / Dart 3.14.2 / Android SDK 37 / VS 2022 17.14）
 
 ### 專案骨架
-- [x] T0.3 `flutter create` 專案（org: `io.stargazersnotebook`，平台 windows, android），設定 analysis_options（嚴格 lint）
+- [x] T0.3 `flutter create` 專案（org: `io.starnote`，平台 windows, android），設定 analysis_options（嚴格 lint）
 - [ ] T0.4 目錄結構：`lib/core`（計算、資料）、`lib/features/<功能>`、`lib/ui`（主題與元件）、`test/`、`tool/`（Python 預處理）
 - [ ] T0.5 多語系：gen-l10n、`app_zh_TW.arb` / `app_en.arb`、語言切換
 - [ ] T0.6 主題：依 DESIGN.md 建夜間 / 白天 / 紅光三套 ThemeData 與色彩 token；字體打包（Fraunces、IBM Plex Sans/Mono、Noto Serif/Sans TC）並確認授權（OFL）
-- [ ] T0.7 CI：GitHub Actions 跑 analyze + test（遠端倉庫已建立：geoffreysugs/stargazers-notebook，私人；上傳由 autopilot 腳本負責）
+- [ ] T0.7 CI：GitHub Actions 跑 analyze + test（遠端倉庫已建立：geoffreysugs/star-note，私人；上傳由 autopilot 腳本負責）
 
 ### 天文計算引擎
 - [ ] T0.8 引入 astronomy-engine C 原始碼（標記版本與 MIT 授權），以 CMake 編譯給 Windows 與 Android，Dart FFI 綁定（ffigen）

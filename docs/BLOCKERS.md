@@ -13,6 +13,6 @@
 
 ## 之後才需要（到時會再提醒）
 
-- [x] B4 GitHub 私人倉庫 — 已建立：https://github.com/geoffreysugs/stargazers-notebook（自動接力每輪自動上傳）
+- [x] B4 GitHub 私人倉庫 — 已建立：https://github.com/geoffreysugs/star-note（自動接力每輪自動上傳）
 - [ ] B5 Firebase 專案（P3 帳號同步）：用你的 Google 帳號建立
 - [ ] B6 備份 release 簽章金鑰（v1.0 發布前，Claude 產生金鑰後會提醒你備份到安全的地方）

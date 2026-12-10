@@ -1,4 +1,4 @@
-package io.stargazersnotebook.stargazers_notebook
+package io.starnote.app
 
 import io.flutter.embedding.android.FlutterActivity
 

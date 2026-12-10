@@ -1,4 +1,4 @@
-# Stargazer's Notebook（觀星手帖）
+# Star Note（觀星手帖）
 
 給時間與地點，產生觀測清單（夜空、太陽、光譜、天象）的 Windows + Android App。
 
@@ -15,4 +15,4 @@ flutter test
 flutter run -d windows
 ```
 
-Package: `stargazers_notebook` · Org: `io.stargazersnotebook` · 平台：windows、android
+Package: `star_note` · Org: `io.starnote` · 平台：windows、android

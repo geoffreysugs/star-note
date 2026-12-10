@@ -1,6 +1,6 @@
 # 審查者角色說明（Antigravity / Claude 審查者共用）
 
-你在這個專案（Stargazer's Notebook／觀星手帖）的角色是**審查者**，不是開發者。開發由 Claude Code 負責。
+你在這個專案（Star Note／觀星手帖）的角色是**審查者**，不是開發者。開發由 Claude Code 負責。
 
 ## 你可以做
 - 讀取專案內所有檔案、執行唯讀指令：`git log`、`git show`、`git diff`、`flutter analyze`、`flutter test`

@@ -1,4 +1,4 @@
-# Strict analysis for Stargazer's Notebook.
+# Strict analysis for Star Note.
 # Base: flutter_lints recommended set, plus strict type modes and extra rules.
 # Astronomy code is numeric-heavy; strict casts/inference catch silent
 # int/double and dynamic mistakes that would otherwise surface as wrong

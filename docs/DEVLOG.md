@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — 改名為 Star Note
+- 英文名稱由 Stargazer's Notebook 改為 **Star Note**，中文名維持「觀星手帖」（以下較早的紀錄保留舊名）
+- Dart 套件 `star_note`、根元件 `StarNoteApp`、Windows 執行檔 `star_note.exe`
+- Android applicationId 定案為 `io.starnote.app`（一併處理審查 3a7ee6f 問題 1：在接 Firebase 前定案）
+- GitHub 倉庫改名為 geoffreysugs/star-note（舊網址 GitHub 會自動轉址）
+- 補裝 Android NDK 28.2.13676358（Flutter 3.50 Android 建置需要）
+- 驗證：analyze 無問題、test 2 項通過、Windows debug 與 Android debug APK 皆建置成功（APK 套件名 io.starnote.app、標籤 Star Note）
+
 ## 2026-12-11 — 自動接力首次測試（-Once）
 - 開發者 Claude 完成 T0.3（3a7ee6f），約 3 分 20 秒；審查者 Claude 審查並 commit 審查檔（8dc96d0），約 50 秒
 - 主對話獨立重跑：flutter analyze 無問題、flutter test 2 項通過
