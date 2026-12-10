@@ -1,0 +1,51 @@
+# 任務清單
+
+狀態：`[ ]` 未開始 · `[~]` 進行中 · `[x]` 完成 · `[!]` 被阻擋（見 BLOCKERS.md）
+規則：由上而下做；每完成一項就 commit。後面階段的任務在前一階段完成時再細拆。
+
+## P0 技術驗證
+
+### 環境
+- [!] T0.1 安裝 Flutter SDK、Android Studio（含 SDK / 模擬器）、Visual Studio 2022「使用 C++ 的桌面開發」→ 需使用者安裝，見 BLOCKERS.md
+- [ ] T0.2 `flutter doctor` 全綠，記錄版本到 DEVLOG
+
+### 專案骨架
+- [ ] T0.3 `flutter create` 專案（org: `io.stargazersnotebook`，平台 windows, android），設定 analysis_options（嚴格 lint）
+- [ ] T0.4 目錄結構：`lib/core`（計算、資料）、`lib/features/<功能>`、`lib/ui`（主題與元件）、`test/`、`tool/`（Python 預處理）
+- [ ] T0.5 多語系：gen-l10n、`app_zh_TW.arb` / `app_en.arb`、語言切換
+- [ ] T0.6 主題：依 DESIGN.md 建夜間 / 白天 / 紅光三套 ThemeData 與色彩 token；字體打包（Fraunces、IBM Plex Sans/Mono、Noto Serif/Sans TC）並確認授權（OFL）
+- [ ] T0.7 CI：GitHub Actions 跑 analyze + test（本機先建 workflow 檔，推送待使用者建立遠端倉庫）
+
+### 天文計算引擎
+- [ ] T0.8 引入 astronomy-engine C 原始碼（標記版本與 MIT 授權），以 CMake 編譯給 Windows 與 Android，Dart FFI 綁定（ffigen）
+- [ ] T0.9 Dart 封裝層 `AstroEngine`：太陽/月亮/行星 赤經赤緯、地平座標（含大氣折射）、升起/中天/落下
+- [ ] T0.10 晨昏蒙影計算（民用/航海/天文），含極晝極夜的處理
+- [ ] T0.11 月相、月亮照度、目標與月亮角距
+- [ ] T0.12 恆星/深空天體（J2000）→ 觀測時刻的地平座標（歲差、章動）
+- [ ] T0.13 大氣質量（Kasten–Young 公式）
+- [ ] T0.14 對照測試：用 Python（Skyfield + DE440）產生 ≥50 組地點×時間的參考值存成 JSON 測試夾具；Dart 測試驗證位置 < 1′、日出日落 < 1 分鐘；涵蓋台北、雪梨、特羅姆瑟（極區）、跨日界、DST 地區
+- [ ] T0.15 效能：一次計算 3000 個天體整晚（每 10 分鐘一點）在中階 Android 上 < 1 秒（用 isolate）
+
+### 驗證收尾
+- [ ] T0.16 簡單的除錯頁：輸入時間地點，列出太陽、月亮、行星資料（給審查用）
+- [ ] T0.17 Windows 與 Android 實機/模擬器跑出相同結果，截圖存 `docs/screenshots/p0/`
+
+## P1 核心清單 (v0.5)
+- [ ] T1.1 資料預處理：OpenNGC → Messier/NGC/IC/Caldwell JSON；HYG → 亮星（含光譜型）；中文名稱對照表（人工校對清單另列）
+- [ ] T1.2 資料打包為 SQLite 資產（drift），版本化
+- [ ] T1.3 地點：地名搜尋（Nominatim，遵守使用政策並快取）、地圖點選、Android GPS、常用地點、時區解析（timezone 資料庫）
+- [ ] T1.4 光害估算（依地點，資料來源與授權待查）
+- [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
+- [ ] T1.6 評分模型 v1（高度、天空亮度 vs 表面亮度、設備極限星等、月光）+ 單元測試
+- [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
+- [ ] T1.8 時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
+- [ ] T1.9 目標卡片與詳細頁
+- [ ] T1.10 整晚行程排序演算法
+- [ ] T1.11 紅光模式與大字體模式
+- [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
+
+## P2 v1.0（待 P1 完成後細拆）
+太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 上架準備
+
+## P3 v1.1 · P4 v1.2 · P5 v1.3+
+見 `docs/PROJECT_PLAN.md` §6
