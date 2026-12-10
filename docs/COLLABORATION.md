@@ -6,6 +6,7 @@
 |---|---|---|
 | 開發者 | **Claude Code**（`scripts/autopilot.ps1` 自動呼叫） | 依 `docs/TASKS.md` 一次完成一個任務：寫程式、測試、commit |
 | 自動審查 | **獨立的 Claude 審查者**（同一支腳本另開全新對話） | 只能讀程式、跑檢查、寫 `docs/reviews/`，不能改程式 |
+| 跨模型審查 | **Gemini API**（腳本只在重要時自動呼叫） | 重要變更與每個階段完成時審查，抓 Claude 共同的盲點 |
 | 深度審查 | **Antigravity**（你有空時開啟） | 審查架構、UI 實際畫面、整體品質 |
 | 決策與帳號 | **你** | 處理 `docs/BLOCKERS.md`：安裝、帳號、授權、上架 |
 
@@ -29,7 +30,16 @@ Claude 下次開工先修正 open 的審查 → 標 resolved
 ### 2. 登入（只有你能做）
 開一個**新的** PowerShell 視窗，執行 `claude`，依畫面登入你的 Claude 帳號，輸入 `/exit` 離開。
 
-（Gemini CLI 已不支援個人 Google 帳號登入，自動審查改由另一個 Claude 對話負責，不需要 Gemini。）
+（Gemini CLI 已不支援個人 Google 帳號登入，改用 API 金鑰，見下方「設定 Gemini API 金鑰」。）
+
+### 設定 Gemini API 金鑰（跨模型審查用）
+1. 到 <https://aistudio.google.com/apikey> 用 Google 帳號登入，按「Create API key」建立金鑰並複製
+2. 在 PowerShell 執行下面這行，把 `貼上金鑰` 換成你的金鑰（金鑰只存在你的 Windows 使用者設定，不會進專案）：
+   ```powershell
+   [Environment]::SetEnvironmentVariable('GEMINI_API_KEY', '貼上金鑰', 'User')
+   ```
+3. 關掉再開一個 PowerShell 即生效。腳本只在「重要變更」與「階段完成」時呼叫 Gemini，免費額度通常足夠
+4. 不設定也可以，腳本會略過 Gemini，只用 Claude 審查者
 
 ### 3. 先試跑一個任務
 ```powershell

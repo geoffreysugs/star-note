@@ -9,11 +9,18 @@
 3. 審查者在本資料夾新增 `YYYY-MM-DD-<主題>.md`（格式如下），並把 QUEUE 該行改為 `[x]`
 4. Claude 下次開工時先處理 `status: open` 的審查
 
+## Gemini 跨模型審查（只在重要時）
+由 `scripts/autopilot.ps1` 自動觸發，需要環境變數 `GEMINI_API_KEY`：
+1. **重要變更**：QUEUE 行尾標有 `[important]` 的 commit（範圍見 CLAUDE.md 規則 6）
+2. **階段完成**：TASKS.md 中某個階段（P0、P1…）的任務全部完成時，做一次整體審查
+Gemini 的審查檔命名為 `<日期>-<commit>-gemini.md` 或 `<日期>-<階段>-milestone-gemini.md`，完成後在 QUEUE 行尾加上 ` gemini: <檔名>`。
+腳本會檢查 Gemini 只改了 `docs/reviews/`，其餘變更會被自動還原。
+
 ## 審查檔格式
 ```markdown
 ---
 status: open          # open | resolved | wontfix
-reviewer: antigravity # antigravity | claude-reviewer | user
+reviewer: antigravity # antigravity | claude-reviewer | gemini | user
 commit: abc1234
 ---
 ## 問題 1（嚴重度：高 / 中 / 低）

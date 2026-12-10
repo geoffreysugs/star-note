@@ -56,7 +56,7 @@ function Wait-Until([datetime]$when, [string]$why) {
 }
 
 # ---------- 重新載入使用者環境變數（避免從舊視窗啟動時讀不到 Flutter / Android SDK） ----------
-foreach ($v in 'ANDROID_HOME', 'JAVA_HOME') {
+foreach ($v in 'ANDROID_HOME', 'JAVA_HOME', 'GEMINI_API_KEY') {
     $val = [Environment]::GetEnvironmentVariable($v, 'User'); if ($val) { Set-Item "env:$v" $val }
 }
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
@@ -203,12 +203,125 @@ function Invoke-Review {
     [void](Complete-Run $r '審查')
 }
 
+# ---------- Gemini 跨模型審查（只在重要時） ----------
+$gemini = Get-Command gemini -ErrorAction SilentlyContinue
+$useGemini = $useReview -and $gemini -and $env:GEMINI_API_KEY
+if ($useReview -and -not $useGemini) { Write-Log 'Gemini 審查未啟用（需要 Gemini CLI 與 GEMINI_API_KEY）。' }
+$QueuePath = Join-Path $Root 'docs\reviews\QUEUE.md'
+$MilestonePath = Join-Path $Root 'docs\reviews\MILESTONES.md'
+$GeminiInput = Join-Path $Root 'docs\reviews\_gemini_input'
+
+function Get-ImportantPending {
+    $q = Get-Content $QueuePath -Raw -Encoding utf8
+    return [regex]::Matches($q, '(?m)^- \[.\] ([0-9a-f]{7,40})[^\r\n]*\[important\][^\r\n]*$') |
+        Where-Object { $_.Value -notmatch 'gemini:' } | ForEach-Object { $_.Groups[1].Value }
+}
+
+function Get-UnreviewedMilestones {
+    $t = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
+    $done = if (Test-Path $MilestonePath) { Get-Content $MilestonePath -Raw -Encoding utf8 } else { '' }
+    $sections = [regex]::Split($t, '(?m)^(?=## )')
+    foreach ($s in $sections) {
+        $m = [regex]::Match($s, '^## (P\d+)')
+        if (-not $m.Success) { continue }
+        $all = [regex]::Matches($s, '(?m)^\s*-\s\[(.)\]')
+        if ($all.Count -eq 0) { continue }
+        if (@($all | Where-Object { $_.Groups[1].Value -ne 'x' }).Count -gt 0) { continue }
+        if ($done -notmatch "(?m)^- $($m.Groups[1].Value)\b") { $m.Groups[1].Value }
+    }
+}
+
+function Invoke-Gemini([string]$Prompt, [string]$Label) {
+    # 回傳：ok / limit / error。執行後自動還原 Gemini 在 docs/reviews/ 以外的任何改動。
+    $before = @(git status --porcelain --untracked-files=all | ForEach-Object { $_.Substring(3) })
+    $gArgs = @('-p', $Prompt)
+    $gHelp = (& gemini --help 2>&1) -join "`n"
+    if ($gHelp -match '--approval-mode') { $gArgs += @('--approval-mode', 'auto_edit') }
+    Write-Log "Gemini（$Label）開始…"
+    $out = (& gemini @gArgs 2>&1) -join "`n"
+    $code = $LASTEXITCODE
+    Set-Content -Path (Join-Path $LogDir ("gemini-$Label-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))) -Value $out -Encoding utf8
+
+    foreach ($line in @(git status --porcelain --untracked-files=all)) {
+        $p = $line.Substring(3)
+        if ($p -like 'docs/reviews/*' -or $before -contains $p) { continue }
+        Write-Log "警告：Gemini 改動了審查範圍外的檔案，已還原：$p"
+        if ($line.StartsWith('??')) { Remove-Item -LiteralPath (Join-Path $Root $p) -Force -ErrorAction SilentlyContinue }
+        else { git restore --source=HEAD --staged --worktree -- $p }
+    }
+    if ($out -match '(?i)(\b429\b|quota|RESOURCE_EXHAUSTED|rate.?limit)') { Write-Log 'Gemini 額度用完，下次再審。'; return 'limit' }
+    if ($code -ne 0) { Write-Log "Gemini 執行失敗（exit $code）"; return 'error' }
+    return 'ok'
+}
+
+function Save-GeminiReviews([string]$msg) {
+    Remove-Item -Recurse -Force $GeminiInput -ErrorAction SilentlyContinue
+    git add docs/reviews 2>$null
+    git commit -q -m $msg 2>$null | Out-Null
+}
+
+function Invoke-GeminiIfImportant {
+    if (-not $useGemini) { return }
+    $today = Get-Date -Format 'yyyy-MM-dd'
+
+    $commits = @(Get-ImportantPending)
+    if ($commits.Count -gt 0) {
+        New-Item -ItemType Directory -Force $GeminiInput | Out-Null
+        foreach ($c in $commits) { git show --stat --patch $c | Set-Content -Path (Join-Path $GeminiInput "$c.diff") -Encoding utf8 }
+        $list = ($commits | ForEach-Object { "- $_ → docs/reviews/$today-$($_.Substring(0,7))-gemini.md" }) -join "`n"
+        $prompt = @"
+你是 Stargazer's Notebook（觀星手帖）的跨模型審查者（Gemini）。開發與第一輪審查都由 Claude 完成，你的價值是找出 Claude 可能共同忽略的盲點。
+先讀 GEMINI.md、docs/reviews/README.md、CLAUDE.md、docs/design/DESIGN.md。
+以下 commit 被標為重要，變更內容在 docs/reviews/_gemini_input/<commit>.diff，也可以讀取專案中任何相關檔案了解上下文；
+同一 commit 的 Claude 審查檔在 docs/reviews/ 中（檔名含 commit 前 7 碼），請避免重複，專注在它沒發現的問題。
+每個 commit 寫一份審查檔，路徑如下（照 README 格式，reviewer: gemini；有需修正的問題 status: open，否則 status: resolved 並註明無問題）：
+$list
+只能在 docs/reviews/ 底下建立或修改檔案，不要修改任何其他檔案。
+"@
+        $r = Invoke-Gemini $prompt 'important'
+        if ($r -eq 'ok') {
+            $q = Get-Content $QueuePath -Raw -Encoding utf8
+            foreach ($c in $commits) {
+                $f = "$today-$($c.Substring(0,7))-gemini.md"
+                if (Test-Path (Join-Path $Root "docs\reviews\$f")) {
+                    $q = [regex]::Replace($q, "(?m)^(- \[.\] $c[^\r\n]*)$", "`$1 gemini: $f")
+                }
+            }
+            [IO.File]::WriteAllText($QueuePath, $q, (New-Object Text.UTF8Encoding $false))
+        }
+        Save-GeminiReviews 'Add Gemini cross-model review notes'
+        if ($r -eq 'limit') { return }
+    }
+
+    foreach ($phase in @(Get-UnreviewedMilestones)) {
+        New-Item -ItemType Directory -Force $GeminiInput | Out-Null
+        git log --stat -n 200 | Set-Content -Path (Join-Path $GeminiInput 'git-log.txt') -Encoding utf8
+        $file = "docs/reviews/$today-$phase-milestone-gemini.md"
+        $prompt = @"
+你是 Stargazer's Notebook（觀星手帖）的跨模型審查者（Gemini）。專案的 $phase 階段剛全部完成，請做一次整體審查。
+先讀 GEMINI.md、docs/reviews/README.md、CLAUDE.md、docs/PROJECT_PLAN.md、docs/design/DESIGN.md、docs/TASKS.md，
+再瀏覽 lib/、test/ 等程式碼；近期 commit 紀錄在 docs/reviews/_gemini_input/git-log.txt。
+從資深工程師與產品設計師角度審查：架構、天文計算正確性與測試、太陽安全、隱私、介面是否有 AI 味、多語系、可維護性，
+並確認 $phase 的完成標準（見 PROJECT_PLAN §6）是否真的達成。依嚴重度排序，每項附檔案位置與建議改法。
+寫成 $file（照 README 格式，reviewer: gemini，status: open；若完全沒有問題則 resolved）。
+只能在 docs/reviews/ 底下建立或修改檔案，不要修改任何其他檔案。
+"@
+        $r = Invoke-Gemini $prompt "milestone-$phase"
+        if ($r -eq 'ok' -and (Test-Path (Join-Path $Root $file))) {
+            if (-not (Test-Path $MilestonePath)) { Set-Content $MilestonePath "# 已完成 Gemini 整體審查的階段`n" -Encoding utf8 }
+            Add-Content $MilestonePath "- $phase $file" -Encoding utf8
+        }
+        Save-GeminiReviews "Add Gemini milestone review for $phase"
+        if ($r -ne 'ok') { return }
+    }
+}
+
 # ---------- 主迴圈 ----------
 Write-Log "自動接力啟動（專案：$Root）。建立 scripts\STOP 檔案即可停止。"
 $done = 0
 while (-not (Test-Path $StopFile)) {
     if ((Get-OpenTaskCount) -eq 0) {
-        if ($useReview) { Invoke-Review }
+        if ($useReview) { Invoke-Review; Invoke-GeminiIfImportant }
         if ($Once) { break }
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
         continue
@@ -218,7 +331,7 @@ while (-not (Test-Path $StopFile)) {
     if (-not (Complete-Run $r '開發')) { if ($Once) { break } else { continue } }
     $done++
 
-    if ($useReview -and ($Once -or ($done % $ReviewEvery -eq 0))) { Invoke-Review }
+    if ($useReview -and ($Once -or ($done % $ReviewEvery -eq 0))) { Invoke-Review; Invoke-GeminiIfImportant }
     if ($Once) { break }
     if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
 }

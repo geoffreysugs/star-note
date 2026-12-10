@@ -17,7 +17,12 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI）· drift (SQLite) · Riv
 3. 一次只做一個任務，做小、做完整：程式 + 測試 + 文件。
 4. 完成條件：`flutter analyze` 無警告、`flutter test` 全過、必要時 Windows 版能建置。
 5. 完成後：任務標 `[x]`，在 `docs/DEVLOG.md` 最上方加一段（日期、做了什麼、待注意），然後 `git commit`（訊息用英文，說明 why）。
-6. 每個任務完成後，在 `docs/reviews/QUEUE.md` 加一行待審項目（commit hash + 範圍）。
+6. 每個任務完成後，在 `docs/reviews/QUEUE.md` 加一行待審項目（commit hash + 範圍）。若變更屬於以下「重要」範圍，行尾加上 ` [important]`，會額外交給 Gemini 跨模型審查：
+   - 天文計算引擎或評分模型的演算法
+   - 太陽觀測安全（濾鏡檢查、警語）
+   - 帳號、雲端同步、隱私、API 金鑰處理
+   - 發布相關（簽章、權限、上架設定）
+   - 大型架構調整（資料庫結構、狀態管理、目錄重組）
 7. 卡住（缺工具、缺帳號、需要使用者決定）：任務標 `[!]` 並在 `docs/BLOCKERS.md` 寫清楚需要使用者做什麼，然後換下一個任務。**不要猜測使用者的帳號、金鑰或個人資料。**
 8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（D:\AI\STAR）以外的任何東西**（開發工具安裝於 D:\dev 除外）。
 9. 禁止：`git push --force`、刪除使用者資料、修改 `.claude/settings.json` 的權限、停用測試讓它通過、把 API 金鑰寫進程式碼。

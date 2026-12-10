@@ -8,6 +8,7 @@
 - [x] B2 安裝 Claude Code CLI — 已完成（2.1.341）
 - [x] B3 ~~Gemini CLI~~ — 個人 Google 帳號已不支援，自動審查改由獨立的 Claude 審查者負責
 - [x] B7 登入 Claude Code CLI — 已完成
+- [ ] **B9 建立 Gemini API 金鑰**（跨模型審查用，選擇性）：見 docs/COLLABORATION.md「設定 Gemini API 金鑰」
 - [ ] **B8 啟動自動接力**：見 docs/COLLABORATION.md「開始 24 小時自動接力」
 
 ## 之後才需要（到時會再提醒）
