@@ -55,6 +55,12 @@ function Wait-Until([datetime]$when, [string]$why) {
     }
 }
 
+# ---------- 重新載入使用者環境變數（避免從舊視窗啟動時讀不到 Flutter / Android SDK） ----------
+foreach ($v in 'ANDROID_HOME', 'JAVA_HOME') {
+    $val = [Environment]::GetEnvironmentVariable($v, 'User'); if ($val) { Set-Item "env:$v" $val }
+}
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+
 # ---------- 前置檢查 ----------
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     throw '找不到 claude 指令。請先依 docs/COLLABORATION.md 安裝 Claude Code CLI 並登入。'
@@ -86,6 +92,8 @@ $TaskPrompt = @'
 2. 否則完成 docs/TASKS.md 中下一個 [ ] 任務。
 3. 完成後更新 TASKS.md、DEVLOG.md、reviews/QUEUE.md，並 git commit。
 4. 需要使用者本人處理的事（安裝、帳號、金鑰、授權同意、決策）寫進 docs/BLOCKERS.md，把任務標 [!]，然後結束。
+環境提示：flutter、dart、ANDROID_HOME、JAVA_HOME 都已設定好，直接執行 `flutter ...`，不要在指令前設定環境變數或串接多個指令（會被權限擋下）。
+刪除專案內的檔案請用 `git rm <檔案>`（未追蹤的檔案先 git add 再 git rm -f）。
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
 '@
 
@@ -93,7 +101,8 @@ $TaskPrompt = @'
 $ReviewAllowedTools = @(
     'Read', 'Glob', 'Grep', 'Edit(docs/reviews/**)',
     'Bash(git show*)', 'Bash(git log*)', 'Bash(git diff*)', 'Bash(git status*)',
-    'Bash(flutter analyze*)', 'Bash(flutter test*)', 'Bash(dart analyze*)',
+    'Bash(flutter analyze*)', 'Bash(flutter test*)', 'Bash(dart analyze*)', 'Bash(tail *)', 'Bash(head *)',
+    'PowerShell(flutter analyze*)', 'PowerShell(flutter test*)',
     'Bash(git add docs/reviews*)', 'Bash(git commit *)'
 )
 $ReviewDisallowedTools = @('Bash(git push*)', 'Bash(git reset*)', 'Bash(git checkout*)', 'Bash(rm *)')
@@ -102,6 +111,7 @@ $ReviewPrompt = @'
 你是 Stargazer's Notebook（觀星手帖）的獨立程式碼審查者，不是開發者。現在是無人值守模式，沒有人會回覆你。
 請先閱讀 GEMINI.md（審查者規則，同樣適用於你）、docs/reviews/README.md（流程與格式）、CLAUDE.md、docs/design/DESIGN.md。
 審查 docs/reviews/QUEUE.md 中尚未勾選的 commit：用 git show 看變更，並執行 flutter analyze 與 flutter test（若已有 Flutter 專案）。
+flutter 已在 PATH：直接單獨執行 `flutter analyze`、`flutter test`，不要加管線、不要設定環境變數或串接指令（會被權限擋下）。
 用挑剔的角度找真正的問題：正確性、太陽安全、隱私與金鑰、去 AI 味設計、多語系、測試。不要為了挑而挑。
 每個 commit 寫一份 docs/reviews/<今天日期>-<commit 前7碼>.md（照 README 格式，reviewer: claude-reviewer）；
 有需要修正的問題 status: open，沒有問題則註明「無問題」且 status: resolved。

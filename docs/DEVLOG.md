@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — 自動接力首次測試（-Once）
+- 開發者 Claude 完成 T0.3（3a7ee6f），約 3 分 20 秒；審查者 Claude 審查並 commit 審查檔（8dc96d0），約 50 秒
+- 主對話獨立重跑：flutter analyze 無問題、flutter test 2 項通過
+- 發現並修正：審查者跑 flutter 時加了管線被權限擋下；開發者的環境沒繼承 ANDROID_HOME。腳本改為啟動時重新載入使用者環境變數，並在提示中要求單獨執行 flutter 指令；已驗證審查者可正常執行 flutter analyze
+- 審查意見（open）：applicationId 需在接 Firebase 前定案、App 名稱需中英在地化、release 簽章需改用 key.properties → 下一輪由開發者處理
+
 ## 2026-12-11 — T0.3 Flutter 專案骨架
 - `flutter create`（package `stargazers_notebook`、org `io.stargazersnotebook`、平台 windows / android）直接建在倉庫根目錄
 - `analysis_options.yaml`：flutter_lints + strict-casts / strict-inference / strict-raw-types + 額外規則（avoid_dynamic_calls、discarded_futures、prefer_single_quotes、require_trailing_commas 等）；unawaited_futures 升為 error
