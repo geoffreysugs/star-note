@@ -19,11 +19,12 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI）· drift (SQLite) · Riv
 5. 完成後：任務標 `[x]`，在 `docs/DEVLOG.md` 最上方加一段（日期、做了什麼、待注意），然後 `git commit`（訊息用英文，說明 why）。
 6. 每個任務完成後，在 `docs/reviews/QUEUE.md` 加一行待審項目（commit hash + 範圍）。
 7. 卡住（缺工具、缺帳號、需要使用者決定）：任務標 `[!]` 並在 `docs/BLOCKERS.md` 寫清楚需要使用者做什麼，然後換下一個任務。**不要猜測使用者的帳號、金鑰或個人資料。**
-8. 禁止：`git push --force`、刪除使用者資料、修改 `.claude/settings.json` 的權限、停用測試讓它通過、把 API 金鑰寫進程式碼。
-9. UI 工作：先重讀 `docs/design/DESIGN.md`，完成後跑一次其中的審美檢查清單並記在 DEVLOG。
-10. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
-11. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。
-12. 太陽相關功能必須經過濾鏡安全檢查。
+8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（D:\AI\STAR）以外的任何東西**（開發工具安裝於 D:\dev 除外）。
+9. 禁止：`git push --force`、刪除使用者資料、修改 `.claude/settings.json` 的權限、停用測試讓它通過、把 API 金鑰寫進程式碼。
+10. UI 工作：先重讀 `docs/design/DESIGN.md`，完成後跑一次其中的審美檢查清單並記在 DEVLOG。
+11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
+12. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。
+13. 太陽相關功能必須經過濾鏡安全檢查。
 
 ## 審查（Antigravity / Gemini）
 - 審查者把意見寫在 `docs/reviews/YYYY-MM-DD-<主題>.md`，格式見 `docs/reviews/README.md`。

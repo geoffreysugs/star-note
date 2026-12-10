@@ -23,23 +23,15 @@ Claude 下次開工先修正 open 的審查 → 標 resolved
 
 ## 一次性設定（照順序）
 
-### 1. 安裝開發工具
-見 `docs/BLOCKERS.md` 的 B1（Flutter、Android Studio、Visual Studio C++）。
+### 1. 開發工具與 CLI
+已由 Claude 安裝完成（Flutter、Android Studio、Visual Studio C++、Claude Code CLI、Gemini CLI）。
 
-### 2. 安裝 Claude Code CLI 並登入
-在 PowerShell 執行：
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
-關掉再開一個 PowerShell，執行 `claude`，依畫面登入你的 Claude 帳號，然後輸入 `/exit` 離開。
+### 2. 登入（只有你能做）
+開一個**新的** PowerShell 視窗，執行 `claude`，依畫面登入你的 Claude 帳號，輸入 `/exit` 離開。
 
-### 3.（建議）安裝 Gemini CLI 做自動審查
-```powershell
-npm install -g @google/gemini-cli
-```
-執行一次 `gemini`，用你的 Google 帳號登入後離開。不裝也可以，腳本會自動跳過審查。
+再執行 `gemini`，選用 Google 帳號登入，登入後輸入 `/quit` 離開。
 
-### 4. 先試跑一個任務
+### 3. 先試跑一個任務
 ```powershell
 powershell -ExecutionPolicy Bypass -File D:\AI\STAR\scripts\autopilot.ps1 -Once
 ```
@@ -77,12 +69,29 @@ Unregister-ScheduledTask -TaskName 'StargazersNotebook-Autopilot' -Confirm:$fals
 
 ## 用 Antigravity 審查
 
-1. 在 Antigravity 開啟 `D:\AI\STAR` 資料夾
-2. 對它的代理貼上：
+### 給它資料夾權限
+1. 開啟 Antigravity → `File` → `Open Folder` → 選 `D:\AI\STAR`。**開啟的資料夾就是它的工作範圍**，不必另外設定 Windows 權限。
+2. 若跳出「是否信任此資料夾」，選信任。
+3. 在設定中（名稱依版本可能略有不同）建議：
+   - 允許存取工作區以外的檔案：**關閉**（讓它只能動這個專案）
+   - 終端機指令自動執行：選「每次詢問」或「由代理判斷」，**不要選全自動**
+   - 審查政策：選「需要確認」
+4. 專案根目錄的 `GEMINI.md` 已寫好它的角色與禁止事項（只能寫 `docs/reviews/`），Gemini 系列工具會自動讀取。
 
-> 你是這個專案的審查者。請閱讀 docs/reviews/README.md、CLAUDE.md、docs/design/DESIGN.md。審查 docs/reviews/QUEUE.md 中尚未勾選的 commit（用 git show 查看），也請實際執行 App 檢查畫面是否符合設計準則。把意見依 README 格式寫成 docs/reviews/<今天日期>-<主題>.md，並勾選 QUEUE。**只能修改 docs/reviews/ 底下的檔案，不要改程式碼，也不要 commit 以外的 git 操作。**
+### 每次要它審查時貼上這段
+> 請先閱讀專案根目錄的 GEMINI.md 和 docs/reviews/README.md，你的角色是審查者。
+> 審查 docs/reviews/QUEUE.md 中尚未勾選的 commit（用 git show 查看變更），並執行 flutter analyze 與 flutter test。
+> 依 README 的格式把意見寫成 docs/reviews/<今天日期>-<主題>.md，然後勾選 QUEUE 中對應的行，最後 git commit 這些審查檔。
+> 只能修改 docs/reviews/ 底下的檔案，不要改程式碼，不要 push。
 
-3. 建議在自動接力**暫停時**（或至少不要同時改同一個檔案）執行，避免兩邊同時寫入衝突。
+### 想做整體深度審查時貼上這段
+> 請先閱讀 GEMINI.md、docs/PROJECT_PLAN.md、docs/design/DESIGN.md。
+> 以資深工程師與產品設計師的角度，全面審查目前的架構、程式品質、天文計算正確性、介面設計是否有 AI 味。
+> 把結果寫成 docs/reviews/<今天日期>-full-review.md（status: open），依嚴重度排序，每項附具體檔案位置與建議改法。只能修改 docs/reviews/ 底下的檔案。
+
+### 注意
+- 建議在自動接力**暫停時**做（先建立 `scripts\STOP`），避免兩邊同時 commit 衝突；審查完刪掉 STOP 檔再重新啟動自動接力。
+- Gemini CLI 的自動審查不需要你做任何事，腳本會自己呼叫。
 
 ## 安全設計
 - Claude 只能使用腳本中列出的工具（flutter、dart、git 的一般操作、python、讀寫檔案等）；**不能 `git push`、不能強制重設、不能刪整個資料夾**，其他未列出的指令一律被拒絕而不是卡住等人。
