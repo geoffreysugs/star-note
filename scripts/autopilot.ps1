@@ -60,6 +60,8 @@ foreach ($v in 'ANDROID_HOME', 'JAVA_HOME', 'GEMINI_API_KEY') {
     $val = [Environment]::GetEnvironmentVariable($v, 'User'); if ($val) { Set-Item "env:$v" $val }
 }
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+$env:GEMINI_DEFAULT_AUTH_TYPE = 'gemini-api-key'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8; $OutputEncoding = [Text.Encoding]::UTF8
 
 # ---------- 前置檢查 ----------
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {

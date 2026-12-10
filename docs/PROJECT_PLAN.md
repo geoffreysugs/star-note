@@ -33,7 +33,7 @@
 | **今夜星單** | TonightList | 最直白，新手一看就懂 |
 | **觀星手帖** | Stargazer's Notebook | 強調日誌與陪伴感 |
 
-> 定案前需查商標與 Google Play 上是否已有同名 App（避開 Sky-Watcher、Lodestar 等器材品牌名）。
+> 名稱已定案為 Stargazer's Notebook（觀星手帖）。
 
 ---
 
@@ -217,7 +217,7 @@
 | 教學內容 | Markdown + 圖片，放在 GitHub 公開倉庫，App 啟動時檢查更新 | 免費託管、版本可追蹤 |
 | 線上資料 | NOAA SWPC、SDO/GONG、Open-Meteo、MPC、CelesTrak | 皆免費公開；有網路時更新並快取 |
 | 資料預處理 | Python + Astropy / Skyfield | 建目錄、驗證計算精度 |
-| 發布 | Windows：MSIX（Microsoft Store 或 GitHub Releases）；Android：Google Play | — |
+| 發布 | **不上架商店**：Android 直接安裝 APK、Windows 用安裝程式（exe）；App 內檢查新版本並提示下載 | 不需商店帳號、零費用、更新節奏自己掌握 |
 
 **成本估計（完全免費的前提）**
 | 項目 | 費用 |
@@ -225,8 +225,8 @@
 | Firebase | 免費方案額度內 0 元（需設用量警示） |
 | 天氣與太陽資料 | 0 元 |
 | AI | 0 元（預產內容一次性開發成本；即時功能由使用者自帶金鑰） |
-| Google Play 開發者帳號 | 一次性註冊費 |
-| Windows 程式碼簽章 | 經 Microsoft Store 發布可免另購憑證 |
+| 商店帳號 | 0 元（不上架商店） |
+| Windows 程式碼簽章 | 不購買憑證（首次安裝時 Windows SmartScreen 會提示「不明發行者」，按「其他資訊 → 仍要執行」即可） |
 
 > 備選方案：Kotlin Multiplatform + Compose（Android 原生體驗最好、astronomy-engine 有 Kotlin 版），但 Windows 桌面端與 Firebase 支援較不成熟，故列為次選。
 
@@ -238,12 +238,22 @@
 |---|---|---|
 | **P0 技術驗證** | Flutter 專案骨架（Windows + Android 都能跑）、astronomy-engine FFI、多語系框架、比對 Stellarium / JPL Horizons | 位置誤差 < 1′；日出日落誤差 < 1 分鐘；兩平台結果一致 |
 | **P1 核心清單 (v0.5)** | 時間地點輸入、夜空清單、評分排序、目標卡片、新手/進階模式、設備精靈、紅光模式 | 任意地點日期都能產出合理清單 |
-| **P2 v1.0** | 太陽模組、光譜模組、天氣、整晚行程表、匯出、**教學中心第一批**（SharpCap、PHD2、N.I.N.A. 入門）、預產 AI 解說（Messier + 光譜代表星） | **v1.0 同步上架 Windows 與 Android** |
+| **P2 v1.0** | 太陽模組、光譜模組、天氣、整晚行程表、匯出、**教學中心第一批**（SharpCap、PHD2、N.I.N.A. 入門）、預產 AI 解說（Messier + 光譜代表星） | **v1.0 發布 Android APK 與 Windows 安裝程式** |
 | **P3 帳號與同步 (v1.1)** | Firebase 登入、雲端同步、觀測日誌、成就、通知 | 手機離線修改，回到網路後與電腦一致 |
 | **P4 AI 與手機強化 (v1.2)** | 自帶金鑰 AI（導覽、問答、推薦）、手機指天、地平線掃描、教學中心第二批（Siril、行星/太陽後製、光譜處理） | 解說內容與計算數據一致 |
 | **P5 豐富化 (v1.3+)** | 視野模擬、尋星路線、最佳夜晚日曆、攝影計算、N.I.N.A. 匯出、預產解說擴充到 NGC 亮天體 | 依使用者回饋排序 |
 
 ---
+
+## 6.5 發布方式（不上架商店）
+
+| 平台 | 方式 | 說明 |
+|---|---|---|
+| Android | 直接安裝 APK | 把 APK 傳到手機（USB、雲端硬碟、網址），第一次安裝需允許「安裝不明來源的應用程式」 |
+| Windows | 安裝程式（exe） | 下載後執行安裝；未購買簽章憑證，首次執行會出現 SmartScreen 提示 |
+| 更新 | App 內檢查新版本 | 啟動時查詢版本資訊，有新版就提示下載；Android 新 APK 直接覆蓋安裝，資料保留 |
+| 簽章金鑰 | 自建 release 金鑰 | **金鑰必須永久保存並備份**，遺失後已安裝的 App 無法用新版覆蓋更新；金鑰不進 git |
+| 帳號登入 | 照常可用 | Firebase / Google 登入只需在 Firebase 專案登記 release 金鑰的 SHA-1，不需要上架 |
 
 ## 7. 風險與注意事項
 - **時區 / 日光節約時間**：內部一律用 UTC
