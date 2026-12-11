@@ -112,6 +112,31 @@
       ],
       "updated": "2026-12-11",
       "solar": false
+    },
+    {
+      "id": "astap-basics",
+      "title": { "zh_TW": "ASTAP 入門", "en": "Getting started with ASTAP" },
+      "summary": {
+        "zh_TW": "依視野大小挑星表、手動解出第一張照片、在 N.I.N.A. 裡設定 ASTAP，並逐項排查解析失敗。",
+        "en": "Pick a star database for your field of view, solve your first image by hand, set ASTAP up in N.I.N.A., and work through solve failures."
+      },
+      "category": "plate-solving",
+      "level": "beginner",
+      "estimatedMinutes": 30,
+      "software": [ { "name": "ASTAP", "version": "2026.11.29" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://www.hnsky.org/astap.htm",
+          "title": { "zh_TW": "ASTAP 官方網頁與使用說明（英文）", "en": "Official ASTAP page and documentation" }
+        },
+        {
+          "url": "https://sourceforge.net/projects/astap-program/files/",
+          "title": { "zh_TW": "ASTAP 程式與星表下載（SourceForge）", "en": "ASTAP program and database downloads (SourceForge)" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
     }
   ]
 }

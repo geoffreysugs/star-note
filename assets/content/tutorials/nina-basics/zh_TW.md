@@ -9,7 +9,7 @@ N.I.N.A.（Nighttime Imaging 'N' Astronomy）是免費、開放原始碼的 Wind
 - 從 [N.I.N.A. 官方下載頁](https://nighttime-imaging.eu/download/) 下載安裝檔。下載頁有 Release、Beta、Nightly 三種版本，第一次用選 **Release**。
 - **先裝驅動**：ASCOM 平台、赤道儀的 ASCOM 驅動，以及相機、濾鏡輪、調焦器的驅動。ZWO、QHY 等常見相機 N.I.N.A. 有原生支援，但驅動仍要先裝。
 - **導星**：先依 [PHD2 導星入門](tutorial:phd2-basics) 讓 PHD2 能獨立校準並穩定導星。N.I.N.A. 只負責啟動、暫停和抖動（dither），不會替你調導星參數。
-- **Plate Solving 軟體**：建議安裝 ASTAP 和它的星表（依視野大小選擇，例如 D50）。安裝與星表選擇另有專篇，這裡只說明在 N.I.N.A. 裡怎麼設定。
+- **Plate Solving 軟體**：建議安裝 ASTAP 和它的星表（依視野大小選擇，例如 D50）。安裝與星表選擇見 [ASTAP 入門](tutorial:astap-basics)，這裡只說明在 N.I.N.A. 裡怎麼設定。
 - **極軸**：誤差在幾角分以內。可以用 [SharpCap 入門的極軸校正](tutorial:sharpcap-basics)，或 N.I.N.A. 的極軸外掛。
 
 ## 設定檔與基本資料

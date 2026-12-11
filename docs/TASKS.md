@@ -61,7 +61,7 @@
 - [x] TC.3 SharpCap 入門：相機連線、曝光與增益、直方圖、行星/月球錄影（SER）、極軸校正 〔支線:content〕
 - [x] TC.4 PHD2 入門：設備連線、校準、導星曲線判讀、常見問題（DEC 反向間隙、星點遺失） 〔支線:content〕
 - [x] TC.5 N.I.N.A. 入門：設備設定、構圖與 Plate Solving、自動對焦、拍攝序列 〔支線:content〕
-- [ ] TC.6 ASTAP：安裝星表、與 N.I.N.A. 搭配、解析失敗排查 〔支線:content〕
+- [x] TC.6 ASTAP：安裝星表、與 N.I.N.A. 搭配、解析失敗排查 〔支線:content〕
 - [ ] TC.7 AutoStakkert! 行星/月面幸運成像疊圖 + RegiStax/ImPPG 銳化概要 〔支線:content〕
 - [ ] TC.8 Siril 深空處理：校準幀（Dark/Flat/Bias）、疊圖、去背景、拉伸 〔支線:content〕
 - [ ] TC.9 BASS Project 光譜處理入門：波長校正、儀器響應、譜線辨識 〔支線:content〕

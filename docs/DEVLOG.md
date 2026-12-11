@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
+- 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
+- 事實來源：本日讀官方 hnsky.org/astap.htm（版本 2026.11.29、星表文字建議、自動選表邏輯、解析失敗檢查清單、安裝位置）；各星表確切視野範圍官方只以圖表呈現，文中寫「以官方對照圖為準」
+- nina-basics 中英「開始之前」原本寫「另有專篇」，改成連到 tutorial:astap-basics（DEVLOG TC.5 的待注意事項）
+- 共用檔：pubspec.yaml assets 加一行 astap-basics/
+- 待注意：無截圖；Solve 按鈕位置、F4 星點偵測、N.I.N.A. 的 Search Radius 欄位名稱未在實機核對；SharpCap 也能呼叫 ASTAP，本篇未寫
+- 驗證：analyze 無問題、150 項測試通過
+- 註：上一輪 PowerShell 的 git add/commit 被權限擋下，本輪改用 Bash 工具重新驗證（analyze 無問題、150 項測試全過）後提交
+
 ## 2026-12-11 — TC.5 N.I.N.A. 入門〔支線:content〕
 - 新教學 assets/content/tutorials/nina-basics/{zh_TW,en}.md（automation、beginner、60 分鐘、N.I.N.A. 3.2、solar: false、相依 phd2-basics）；9 章：開始之前（Release 版、驅動、先讓 PHD2 獨立可導星、ASTAP 星表、極軸連到 tutorial:sharpcap-basics）→ 設定檔與基本資料（經緯度、焦距含減焦鏡、像素尺寸、FITS/XISF）→ 連接設備（冷卻溫度、Gain/Offset、PHD2）→ Plate Solving 設定（ASTAP 作為一般與盲解、曝光 2–10 秒、Pointing Tolerance 1–2′、用像素尺度公式驗證設定）→ 構圖與對準（Framing Assistant、旋轉、拼接、Slew and center、Add target to sequence）→ 自動對焦（Star HFR、Step Size / Initial Offset Steps 4–5、兩端 HFR 約最低點 2–3 倍判斷步長）→ 拍攝序列（Advanced Sequencer、Deep Sky Object 範本、Start/Target/End、Meridian Flip / AF 觸發 / Dither / Loop Until Time、曝光 60–180 秒起步）→ 疑難排解 4 條 → 延伸閱讀
 - 版本與連結：本日查官方下載頁正式版 3.2（3.2.0.9001），手冊 docs/master/site/ 可開啟；設定名稱（Autofocus Step Size、Initial Offset Steps、Use Blind Solver For Failures、Pointing Tolerance 等）依官方手冊

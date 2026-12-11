@@ -9,7 +9,7 @@ This step makes sure the gear and the other programs are ready. N.I.N.A. coordin
 - Download the installer from the [official N.I.N.A. downloads page](https://nighttime-imaging.eu/download/). The page offers Release, Beta and Nightly builds; pick **Release** for your first install.
 - **Install drivers first**: the ASCOM Platform, your mount's ASCOM driver, and the drivers for camera, filter wheel and focuser. N.I.N.A. supports common ZWO and QHY cameras natively, but the vendor drivers still need to be installed.
 - **Guiding**: follow [Getting started with PHD2 guiding](tutorial:phd2-basics) until PHD2 can calibrate and guide steadily on its own. N.I.N.A. only starts, pauses and dithers the guider; it will not tune guiding for you.
-- **Plate-solving software**: install ASTAP and a star database sized for your field of view (for example D50). Installing ASTAP and choosing a database has its own tutorial; here we only cover the N.I.N.A. side.
+- **Plate-solving software**: install ASTAP and a star database sized for your field of view (for example D50). Installing ASTAP and choosing a database is covered in [Getting started with ASTAP](tutorial:astap-basics); here we only cover the N.I.N.A. side.
 - **Polar alignment**: within a few arcminutes. Use [the polar alignment section of Getting started with SharpCap](tutorial:sharpcap-basics), or a polar alignment plugin for N.I.N.A.
 
 ## Profile and basic data
