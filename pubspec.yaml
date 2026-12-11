@@ -23,6 +23,7 @@ dependencies:
   material_ui: ^1.13.0
   native_toolchain_c: ^0.19.6
   sqlite3: ^3.9.3
+  timezone: ^0.11.2
   typed_data: ^1.4.0
 
 dev_dependencies:
@@ -51,6 +52,8 @@ flutter:
     # sub-folders, so every tutorial folder (and its images/) is listed here;
     # test/core/content/tutorial_assets_test.dart fails if one is missing.
     - assets/content/tutorials/
+    # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
+    - assets/geo/timezones.bin
 
   # Built by tool/fonts/build_fonts.py; licences in assets/fonts/OFL-*.txt.
   fonts:
