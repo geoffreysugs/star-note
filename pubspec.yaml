@@ -32,6 +32,12 @@ flutter:
   generate: true
   uses-material-design: true
 
+  # Tutorial centre (docs/CONTENT_GUIDE.md). Flutter does not include
+  # sub-folders, so every tutorial folder (and its images/) is listed here;
+  # test/core/content/tutorial_assets_test.dart fails if one is missing.
+  assets:
+    - assets/content/tutorials/
+
   # Built by tool/fonts/build_fonts.py; licences in assets/fonts/OFL-*.txt.
   fonts:
     - family: Fraunces

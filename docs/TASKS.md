@@ -51,7 +51,7 @@
 ## 支線 content：教學中心內容（PROJECT_PLAN §4.10）
 （由 `autopilot.ps1 -Lane content` 在 .lanes/content、分支 lane/content 開發；主線跳過。原創撰寫，不複製官方文件文字，附官方連結；
 截圖要自製，目前無法安裝這些軟體，先在內文標記 `<!-- screenshot: 說明 -->` 待補。軟體版本與選單名稱以官方文件為準，寫出參考的版本。）
-- [ ] TC.1 教學內容格式：assets/content/tutorials/<id>/{zh_TW,en}.md + index.json（id、軟體、分類、新手/進階、預估時間、相依教學、官方連結、適用版本）；Dart 載入與驗證測試（兩種語言都齊、連結格式、相依存在）；寫入 docs/CONTENT_GUIDE.md 〔支線:content〕
+- [x] TC.1 教學內容格式：assets/content/tutorials/<id>/{zh_TW,en}.md + index.json（id、軟體、分類、新手/進階、預估時間、相依教學、官方連結、適用版本）；Dart 載入與驗證測試（兩種語言都齊、連結格式、相依存在）；寫入 docs/CONTENT_GUIDE.md 〔支線:content〕
 - [ ] TC.2 太陽觀測安全指南（濾鏡種類：白光太陽膜/Hα/Ca-K、物鏡端 vs 目鏡端太陽濾鏡的危險、檢查破損、尋星鏡加蓋、兒童看管）[important] 〔支線:content〕
 - [ ] TC.3 SharpCap 入門：相機連線、曝光與增益、直方圖、行星/月球錄影（SER）、極軸校正 〔支線:content〕
 - [ ] TC.4 PHD2 入門：設備連線、校準、導星曲線判讀、常見問題（DEC 反向間隙、星點遺失） 〔支線:content〕

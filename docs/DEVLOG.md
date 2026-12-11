@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.1 教學內容格式〔支線:content〕
+- 格式：assets/content/tutorials/index.json（formatVersion 1）+ <id>/{zh_TW,en}.md + 選用 images/；撰寫規則寫在 docs/CONTENT_GUIDE.md
+- index 欄位：id、中英 title/summary、category（10 類）、level（beginner/advanced）、estimatedMinutes、software（名稱 + 核對版本）、requires、links（https + 中英標題）、updated、solar。全部必填、拒絕未知欄位，錯誤訊息附欄位路徑（如 tutorials[2].level）
+- lib/core/content/（純 Dart，不依賴 Flutter）：TutorialIndex.parse、validateIndex（id 格式/重複、相依存在/自指/循環、軟體教學需官方連結、solar 教學必須相依 solar-safety）、validateDocument（標題與 index 一致、只允許 #~###、禁 HTML、連結限 https 或 tutorial:<id>、圖片路徑/替代文字/存在）、compareTranslations（中英 ## 章節數與圖片順序一致）、TutorialLibrary（透過 ContentReader 讀取，App 用 rootBundle、日後可換成下載內容；prerequisitesOf 依深度排序）
+- tutorial_assets_test 驗證實際打包的內容：所有規則、資料夾與 index 對應、pubspec 有宣告每個資料夾（Flutter 不含子資料夾）、rootBundle 真的讀得到
+- 共用檔改動：pubspec.yaml 只加 assets 區塊一行（- assets/content/tutorials/）；ARCHITECTURE 加兩行目錄說明
+- 待注意：目錄目前是空的，TC.2 起每篇要在 pubspec 加資料夾；中英共用圖片（截圖以英文介面為主）；Markdown 呈現元件尚未做（屬主線 learn 畫面）
+- 驗證：analyze 無問題、83 項測試通過（新增 32 項）
+
 ## 2026-12-11 — T0.16 星曆核對頁（除錯頁）
 - 暫時首頁加「星曆核對」文字按鈕 → EphemerisPage（lib/features/debug/）
 - 輸入：日期、當地時間、UTC 時差（+8、+05:30、−3.5 皆可）、緯經度、海拔；台北 / 雪梨 / 特羅姆瑟三個測試地點一鍵帶入（與對照測試同座標）。尚無時區資料庫（T1.3），所以時差需手填
