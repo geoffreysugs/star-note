@@ -6,6 +6,7 @@ lib/
   app.dart               根元件（主題、語系、路由）
   core/                  與畫面無關的核心邏輯（純 Dart，可單元測試）
     astro/               天文計算：FFI 綁定、座標、晨昏、月相、大氣質量
+    content/             教學中心目錄與文件的解析、驗證（格式見 docs/CONTENT_GUIDE.md）
     data/                目錄資料、資料庫（drift）、設備檔
     util/                時間（UTC）、角度、數學工具
   features/<功能>/       各功能的畫面與狀態（tonight、solar、spectro、learn…）
@@ -17,6 +18,7 @@ native/
   astronomy/             astronomy-engine C 原始碼（MIT），由 Windows CMake 與 Android NDK 編譯
 assets/
   fonts/                 字體（OFL 授權，附授權檔）
+  content/tutorials/     教學文章（index.json + <id>/{zh_TW,en}.md）
   data/                  預處理後的目錄資料
 tool/                    Python 預處理腳本與測試參考值產生器
 test/                    對應 lib/ 的目錄結構

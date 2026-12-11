@@ -7,6 +7,7 @@
 - [ ] 0d439d0 T0.6 主題、色彩 token、字體打包、視窗尺寸
 - [ ] dcc3dce — T0.8–T0.15 天文引擎（native/astronomy, hook/, lib/core/astro, 對照測試） [important]
 - [ ] 044b9bf T0.16 星曆核對除錯頁（lib/features/debug/、lib/ui/format/sky_format.dart、l10n）
+- [ ] 54c48c2 TC.1 教學內容格式（lib/core/content、assets/content/tutorials、docs/CONTENT_GUIDE.md、pubspec assets）
 - [ ] 9e081a5 T1.1〔支線:data〕目錄資料預處理（tool/catalog/、assets/data/、docs/data/NAMES_ZH_REVIEW.md、test/core/data/）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
 - [ ] 5f991e4 T1.2〔支線:data〕目錄打包為 SQLite 資產（tool/catalog/build_sqlite.py、assets/data/catalog.sqlite、lib/core/data/catalog_database.dart、test/core/data/catalog_database_test.dart、pubspec、CI） [important]
