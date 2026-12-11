@@ -6,3 +6,4 @@
 - [ ] d9c2469 T0.5 多語系、原生名稱在地化
 - [ ] 0d439d0 T0.6 主題、色彩 token、字體打包、視窗尺寸
 - [ ] dcc3dce — T0.8–T0.15 天文引擎（native/astronomy, hook/, lib/core/astro, 對照測試） [important]
+- [ ] 044b9bf T0.16 星曆核對除錯頁（lib/features/debug/、lib/ui/format/sky_format.dart、l10n）
