@@ -15,3 +15,4 @@
 - [ ] 7789ae5 TC.4 PHD2 導星入門（assets/content/tutorials/phd2-basics、index.json、pubspec assets）
 - [ ] 0f43279 T1.3a 時區解析（tool/geo/build_tz_grid.py、assets/geo/、lib/core/geo/、test/core/geo/、pubspec 加 timezone）
 - [ ] 11ed0f2 TC.5 N.I.N.A. 入門（assets/content/tutorials/nina-basics、index.json、pubspec assets）
+- [ ] afe794d TC.6 ASTAP 入門（assets/content/tutorials/astap-basics、index.json、nina-basics 連結、pubspec assets）
