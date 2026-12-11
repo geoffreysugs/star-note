@@ -12,6 +12,17 @@
 - 測試 `test/core/data/catalog_json_test.dart`：完整性、座標範圍、與 SIMBAD 獨立值比對（M31/M42/M13/M57/C80/C106 < 3′；天狼、織女、參宿四、北極星、心宿二、參宿七 < 1′、星等、光譜大類）
 - 待注意：JSON 尚未列入 pubspec assets（T1.2 轉 SQLite 時決定打包方式，避免重複打包）；OpenNGC 的 `sb` 是 B 波段表面亮度，許多非星系天體沒有 `sb` 與 `vmag`，評分（T1.6）需自行由星等與視大小估算；中文名稱需要人工校對（特別是 note 寫「譯名需確認」的幾筆）
 - 驗證：analyze 無問題、61 項測試通過
+## 2026-12-11 — T0.17 Windows / Android 跑出相同結果
+- 新增裝置整合測試 integration_test/device_test.dart（flutter drive + test_driver/integration_test.dart）：在裝置上重算引擎摘要、量批次速度、截圖，結果由 driver 寫回主機（截圖 → docs/screenshots/p0/、數字 → build/device_report_<平台>.json）
+- 引擎摘要 integration_test/engine_digest.dart：3 地點 × 2 時刻共 678 個數值（日月行星位置/距離/星等/升中落、晨昏、月相、恆星與深空），golden 由主機產生；test/engine_digest_test.dart 讓 CI（Linux）也比對同一份
+- 結果：Windows 差 0；Android 16 模擬器（x86_64、clang）最大角度差 8.5e-14°、時間差 0 → 兩平台結果相同。批次 3000×72：Windows 25 ms、模擬器 37 ms
+- 截圖用 RepaintBoundary.toImage 取得（不靠平台截圖 API，Windows/Android 同一套）；畫面目視確認兩平台數字一致、中文明體正常
+- 待注意：
+  - Android 第一次 flutter drive 連不上 VM service（剛開機的模擬器）；加 `--no-dds` 重跑就成功，指令已寫在 docs/screenshots/p0/README.md
+  - 模擬器不是 ARM，T0.15 的「中階 Android < 1 秒」實機數字仍待有手機時補量（同指令換裝置）
+  - 星曆核對頁在手機寬度下欄位一列兩個、右側留白，表格要橫向捲動；只是除錯頁，正式頁面再處理
+  - adb 指令在無人值守模式被權限擋下，要看 logcat 時需人工
+- 驗證：analyze 無問題、53 項單元測試通過、兩平台整合測試 6 項通過
 
 ## 2026-12-11 — T0.16 星曆核對頁（除錯頁）
 - 暫時首頁加「星曆核對」文字按鈕 → EphemerisPage（lib/features/debug/）
