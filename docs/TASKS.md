@@ -11,7 +11,7 @@
 
 ### 專案骨架
 - [x] T0.3 `flutter create` 專案（org: `io.starnote`，平台 windows, android），設定 analysis_options（嚴格 lint）
-- [ ] T0.4 目錄結構：`lib/core`（計算、資料）、`lib/features/<功能>`、`lib/ui`（主題與元件）、`test/`、`tool/`（Python 預處理）
+- [x] T0.4 目錄結構：`lib/core`（計算、資料）、`lib/features/<功能>`、`lib/ui`（主題與元件）、`test/`、`tool/`（Python 預處理）
 - [ ] T0.5 多語系：gen-l10n、`app_zh_TW.arb` / `app_en.arb`、語言切換
 - [ ] T0.6 主題：依 DESIGN.md 建夜間 / 白天 / 紅光三套 ThemeData 與色彩 token；字體打包（Fraunces、IBM Plex Sans/Mono、Noto Serif/Sans TC）並確認授權（OFL）
 - [ ] T0.7 CI：GitHub Actions 跑 analyze + test（遠端倉庫已建立：geoffreysugs/star-note，私人；上傳由 autopilot 腳本負責）
@@ -45,7 +45,7 @@
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 
 ## P2 v1.0（待 P1 完成後細拆）
-太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 上架準備
+太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 發布準備（release 簽章改讀 `android/key.properties`，金鑰與密碼不進 git；App 內版本檢查）
 
 ## P3 v1.1 · P4 v1.2 · P5 v1.3+
 見 `docs/PROJECT_PLAN.md` §6
