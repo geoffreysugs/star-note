@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — T1.2 目錄打包為 SQLite 資產〔支線:data〕
+- `tool/catalog/build_sqlite.py`（標準函式庫、免網路）：讀 `dso.json` / `stars.json` → `assets/data/catalog.sqlite`（2.4 MB；表 meta、dso、star；M/C 編號唯一索引、星等與 HIP 索引）。JSON 仍是可審閱的原始檔，但只有 sqlite 列入 pubspec assets
+- 版本化兩層：`PRAGMA user_version` = 結構版本（Python `SCHEMA_VERSION` 與 Dart `CatalogDatabase.expectedSchemaVersion` 要一起改，不符時開啟即丟 `CatalogVersionException`，不會讀到錯位欄位）；`meta.data_version` = JSON 內容的 SHA256 前 16 碼（目前 `1bb2806bfdd6f175`），之後觀測紀錄可記下當時的目錄版本
+- `lib/core/data/catalog_database.dart`：drift 表定義（含程式碼產生的 `.g.dart`，已入庫）、`openAsset()` / `fromBytes()`、`info()`、`messierObject()`、`caldwellObject()`、`starsBrighterThan()`；字串清單（英文俗名、中文別名）存 JSON 陣列，以 TypeConverter 轉回 `List<String>`
+- 開檔方式：資產不能直接開，複製到磁碟需要 path_provider（Flutter 外掛，Windows 上要開「開發人員模式」才能建立 symlink，無人值守無法處理），所以改用 sqlite3 套件的 InMemoryFileSystem 把整個檔案放記憶體開啟，也免處理舊檔案殘留
+  - 坑：SQLite 依 VFS 回報的旗標決定唯讀，InMemoryFileSystem 不回報，`OpenMode.readOnly` 擋不住寫入 → 另加 `PRAGMA query_only = ON`，有測試
+- 新相依：drift、sqlite3（以 build hook 自帶 sqlite3.dll / .so，非 Flutter 外掛）、typed_data；dev：drift_dev、build_runner。CI 加一步檢查 `.g.dart` 與 `build_runner build` 結果一致
+- 測試 `test/core/data/catalog_database_test.dart`：SQLite 與 JSON 逐筆逐欄相同（防止改了 JSON 忘記重建 sqlite）、版本資訊、M42/M102/C14 查詢、亮星排序、唯讀、經 AssetBundle 載入、同時開兩份、user_version 0 與 2 皆拒絕
+- 待注意：
+  - 改 `names_zh.csv` 或來源後要依序跑 `build_catalog.py`、`build_sqlite.py`
+  - 之後若主線要用 path_provider 等 Flutter 外掛，Windows 需使用者開啟開發人員模式（`flutter pub add path_provider` 時已出現此錯誤）
+  - Riverpod provider 尚未建立（專案還沒引入 Riverpod），由使用端（T1.6/T1.7）決定
+- 驗證：analyze 無問題、73 項測試通過、Windows release 建置成功（含 sqlite3.dll 與 catalog.sqlite）
+
 ## 2026-12-11 — T1.1 目錄資料預處理〔支線:data〕
 - `tool/catalog/build_catalog.py`（只用標準函式庫）：下載並快取 OpenNGC v20260501（NGC.csv + addendum.csv）與 HYG v4.1（固定 commit），SHA256 鎖定，輸出不含時間戳、一行一筆，方便 diff
 - `assets/data/dso.json`：12,119 筆。NGC/IC 全部（去掉 OpenNGC 標為恆星、雙星、重複、不存在、新星、其他的條目，但有 M/C 編號者一律保留），加上 addendum 中有 M/C 編號或有俗名者（昴宿星團、大麥哲倫雲、馬頭星雲、衣架星團…）。重複條目（Dup）的 M/C 編號轉到主條目；腳本檢查 Messier 1–110、Caldwell 1–109 完整且不重複

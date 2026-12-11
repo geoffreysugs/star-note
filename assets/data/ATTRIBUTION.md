@@ -12,6 +12,8 @@ sources require.
 | `dso.json` | OpenNGC — Mattia Verga, https://github.com/mattiaverga/OpenNGC | v20260501 | CC BY-SA 4.0 |
 | `stars.json` | HYG Database — David Nash (astronexus), https://github.com/astronexus/HYG-Database | v4.1 | CC BY-SA 4.0 |
 
+- `catalog.sqlite`（App 實際打包的檔案）由 `tool/catalog/build_sqlite.py` 把上面兩個 JSON 原樣轉成 SQLite，來源與授權相同。
+  `catalog.sqlite`, the file the app bundles, is the two JSON files packed into SQLite by `tool/catalog/build_sqlite.py`; same sources and license.
 - 中文名稱 / Chinese names: `tool/catalog/names_zh.csv`（本專案整理，`zhDraft: true` 表示尚未人工校對），同樣以 CC BY-SA 4.0 釋出。
 - 授權全文 / License text: https://creativecommons.org/licenses/by-sa/4.0/
 - App 內「關於」頁面須顯示上述來源（T1.2 之後由主線加入）。The in-app About page must show these credits.

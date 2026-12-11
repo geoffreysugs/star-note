@@ -43,7 +43,7 @@
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）
 - [x] T1.1 資料預處理：OpenNGC → Messier/NGC/IC/Caldwell JSON；HYG → 亮星（含光譜型）；中文名稱對照表（人工校對清單另列） 〔支線:data〕（tool/catalog/build_catalog.py → assets/data/dso.json 12,119 筆、stars.json V≤6.5 共 8,920 顆；中文名 170 筆草稿，校對清單 docs/data/NAMES_ZH_REVIEW.md；M102 採 NGC 5866）
-- [ ] T1.2 資料打包為 SQLite 資產（drift），版本化 〔支線:data〕
+- [x] T1.2 資料打包為 SQLite 資產（drift），版本化 〔支線:data〕（tool/catalog/build_sqlite.py → assets/data/catalog.sqlite 2.4 MB；lib/core/data/catalog_database.dart 以記憶體 VFS 唯讀開啟；PRAGMA user_version = 結構版本，meta.data_version = 內容雜湊）
 - [ ] T1.4 光害估算（依地點，資料來源與授權待查） 〔支線:data〕
 - [ ] T1.6 評分模型 v1（高度、天空亮度 vs 表面亮度、設備極限星等、月光）+ 單元測試 〔支線:data〕
 - [ ] T1.10 整晚行程排序演算法 〔支線:data〕
