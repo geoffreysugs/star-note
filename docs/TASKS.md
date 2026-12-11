@@ -31,19 +31,36 @@
 - [ ] T0.17 Windows 與 Android 實機/模擬器跑出相同結果，截圖存 `docs/screenshots/p0/`
 
 ## P1 核心清單 (v0.5)
-- [ ] T1.1 資料預處理：OpenNGC → Messier/NGC/IC/Caldwell JSON；HYG → 亮星（含光譜型）；中文名稱對照表（人工校對清單另列）
-- [ ] T1.2 資料打包為 SQLite 資產（drift），版本化
 - [ ] T1.3 地點：地名搜尋（Nominatim，遵守使用政策並快取）、地圖點選、Android GPS、常用地點、時區解析（timezone 資料庫）
-- [ ] T1.4 光害估算（依地點，資料來源與授權待查）
 - [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
-- [ ] T1.6 評分模型 v1（高度、天空亮度 vs 表面亮度、設備極限星等、月光）+ 單元測試
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - [ ] T1.8 時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁
-- [ ] T1.10 整晚行程排序演算法
 - [ ] T1.11 紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 - [ ] T1.13 App 圖示（Android 自適應圖示、Windows .ico，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
+
+## 支線 data：資料與演算法
+（由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）
+- [ ] T1.1 資料預處理：OpenNGC → Messier/NGC/IC/Caldwell JSON；HYG → 亮星（含光譜型）；中文名稱對照表（人工校對清單另列） 〔支線:data〕
+- [ ] T1.2 資料打包為 SQLite 資產（drift），版本化 〔支線:data〕
+- [ ] T1.4 光害估算（依地點，資料來源與授權待查） 〔支線:data〕
+- [ ] T1.6 評分模型 v1（高度、天空亮度 vs 表面亮度、設備極限星等、月光）+ 單元測試 〔支線:data〕
+- [ ] T1.10 整晚行程排序演算法 〔支線:data〕
+
+## 支線 content：教學中心內容（PROJECT_PLAN §4.10）
+（由 `autopilot.ps1 -Lane content` 在 .lanes/content、分支 lane/content 開發；主線跳過。原創撰寫，不複製官方文件文字，附官方連結；
+截圖要自製，目前無法安裝這些軟體，先在內文標記 `<!-- screenshot: 說明 -->` 待補。軟體版本與選單名稱以官方文件為準，寫出參考的版本。）
+- [ ] TC.1 教學內容格式：assets/content/tutorials/<id>/{zh_TW,en}.md + index.json（id、軟體、分類、新手/進階、預估時間、相依教學、官方連結、適用版本）；Dart 載入與驗證測試（兩種語言都齊、連結格式、相依存在）；寫入 docs/CONTENT_GUIDE.md 〔支線:content〕
+- [ ] TC.2 太陽觀測安全指南（濾鏡種類：白光太陽膜/Hα/Ca-K、物鏡端 vs 目鏡端太陽濾鏡的危險、檢查破損、尋星鏡加蓋、兒童看管）[important] 〔支線:content〕
+- [ ] TC.3 SharpCap 入門：相機連線、曝光與增益、直方圖、行星/月球錄影（SER）、極軸校正 〔支線:content〕
+- [ ] TC.4 PHD2 入門：設備連線、校準、導星曲線判讀、常見問題（DEC 反向間隙、星點遺失） 〔支線:content〕
+- [ ] TC.5 N.I.N.A. 入門：設備設定、構圖與 Plate Solving、自動對焦、拍攝序列 〔支線:content〕
+- [ ] TC.6 ASTAP：安裝星表、與 N.I.N.A. 搭配、解析失敗排查 〔支線:content〕
+- [ ] TC.7 AutoStakkert! 行星/月面幸運成像疊圖 + RegiStax/ImPPG 銳化概要 〔支線:content〕
+- [ ] TC.8 Siril 深空處理：校準幀（Dark/Flat/Bias）、疊圖、去背景、拉伸 〔支線:content〕
+- [ ] TC.9 BASS Project 光譜處理入門：波長校正、儀器響應、譜線辨識 〔支線:content〕
+- [ ] TC.10 工作流程教學：「今晚拍 M42」（極軸 → 導星 → 構圖序列 → 疊圖）串接前面各篇；疑難排解索引（症狀 → 原因 → 解法） 〔支線:content〕
 
 ## P2 v1.0（待 P1 完成後細拆）
 太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 發布準備（release 簽章改讀 `android/key.properties`，金鑰與密碼不進 git；App 內版本檢查）

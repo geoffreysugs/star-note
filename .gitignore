@@ -39,3 +39,6 @@ windows/flutter/ephemeral/
 tool/.venv/
 tool/fonts/.cache/
 tool/.cache/
+
+# 多線開發的 worktree
+.lanes/

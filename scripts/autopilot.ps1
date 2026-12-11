@@ -18,13 +18,18 @@
   不做自動審查。
 .PARAMETER Once
   只跑一個開發任務 + 一次審查就結束（測試用）。
+.PARAMETER Lane
+  支線名稱（例如 data、content）。支線在自己的 git worktree（.lanes\<名稱>，分支 lane/<名稱>）執行，
+  只做 TASKS.md 中標有〔支線:<名稱>〕的任務，不做審查；每輪開始先合併 main。
+  主線（不給 -Lane）跳過所有〔支線:…〕任務，並在每輪開始合併所有 lane/* 分支。
 #>
 [CmdletBinding()]
 param(
     [int]$MaxTurns = 150,
     [int]$ReviewEvery = 2,
     [switch]$NoReview,
-    [switch]$Once
+    [switch]$Once,
+    [string]$Lane = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,7 +74,7 @@ if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
 }
 $claudeHelp = (& claude --help 2>&1) -join "`n"
 $hasPromptsFlag = $claudeHelp -match '--permission-prompts'
-$useReview = -not $NoReview
+$useReview = (-not $NoReview) -and (-not $Lane)   # 審查只在主線做，避免兩邊同時改 docs/reviews
 
 # Claude 在無人值守時「允許」使用的工具（其餘一律拒絕，不會卡住等人按允許）。
 # 刻意不包含：git push、刪除整個資料夾、修改權限設定。
@@ -99,6 +104,27 @@ $TaskPrompt = @'
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
 '@
 
+# 多線開發：每條線只碰自己的任務，盡量不改別條線的檔案，合併由腳本處理。
+if ($Lane) {
+    $TaskPrompt += @"
+
+【你是支線「$Lane」】你在 git worktree（分支 lane/$Lane）中工作，主線與其他支線同時在開發別的任務。
+- 只做 docs/TASKS.md 中標有〔支線:$Lane〕的任務（依序挑第一個未完成且未被阻擋的）；沒有就回報 NOTHING_TO_DO。
+- 不要處理 docs/reviews/ 的審查意見（由主線處理），也不要改審查檔；只在 QUEUE.md 末尾追加待審行。
+- 盡量只改你任務範圍內的檔案；避免修改 lib/features、lib/ui、lib/app.dart 等主線的畫面檔案。必須改共用檔（pubspec.yaml、ARB）時改動要小且集中。
+- DEVLOG 段落標題加上「〔支線:$Lane〕」。
+- 若 git status 顯示有未完成的合併（從 main 合併時衝突），這一輪先解決衝突：保留雙方的改動，pubspec.lock 衝突時執行 flutter pub get 重新產生，
+  確認 flutter analyze 與 flutter test 通過後 git add 並 git commit（訊息：Merge main into lane/$Lane），然後回報 DONE merge。
+- Python 工具：若需要 Python 套件，在本 worktree 用 python -m venv tool/.venv 建立自己的虛擬環境。
+"@
+} else {
+    $TaskPrompt += @'
+
+【你是主線】另有支線同時在開發。跳過 docs/TASKS.md 中所有標有〔支線:…〕的任務，那些由支線負責。
+若下一個任務需要支線尚未完成的成果（例如清單頁需要評分模型與天體資料），先做其他不依賴它的任務；全都依賴時回報 NOTHING_TO_DO。
+'@
+}
+
 # 審查者：另一個全新的 Claude 對話，只能讀程式、跑檢查、寫 docs/reviews/。
 $ReviewAllowedTools = @(
     'Read', 'Glob', 'Grep', 'Edit(docs/reviews/**)',
@@ -123,7 +149,12 @@ flutter 已在 PATH：直接單獨執行 `flutter analyze`、`flutter test`，�
 
 function Get-OpenTaskCount {
     $t = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
-    $open = ([regex]::Matches($t, '(?m)^\s*-\s\[( |~)\]')).Count
+    $lines = [regex]::Matches($t, '(?m)^\s*-\s\[( |~)\][^\r\n]*') | ForEach-Object { $_.Value }
+    if ($Lane) {
+        # 支線只算自己的任務，不算審查意見
+        return @($lines | Where-Object { $_ -like "*〔支線:$Lane〕*" }).Count
+    }
+    $open = @($lines | Where-Object { $_ -notlike '*〔支線:*' }).Count
     $rev = 0
     Get-ChildItem (Join-Path $Root 'docs\reviews') -Filter '*.md' -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -notin 'README.md', 'QUEUE.md' } |
@@ -326,10 +357,35 @@ function Push-Remote {
     else { Write-Log "上傳 GitHub 失敗（下一輪再試）：$out" }
 }
 
+# ---------- 多線合併（一般 merge，絕不 reset / 強制） ----------
+function Sync-Lanes {
+    if (Test-Path (Join-Path (git rev-parse --git-dir) 'MERGE_HEAD')) {
+        return   # 上一輪留下未完成的合併，交給 Claude 處理
+    }
+    if ($Lane) {
+        if ((git rev-list --count 'HEAD..main') -eq '0') { return }
+        $out = (git merge --no-edit main 2>&1) -join "`n"
+        if ($LASTEXITCODE -eq 0) { Write-Log '已合併 main 到支線。' }
+        else { Write-Log '合併 main 時有衝突，這一輪由 Claude 解決。' }
+        return
+    }
+    foreach ($b in @(git for-each-ref --format='%(refname:short)' 'refs/heads/lane/')) {
+        if ((git rev-list --count "HEAD..$b") -eq '0') { continue }
+        $out = (git merge --no-edit $b 2>&1) -join "`n"
+        if ($LASTEXITCODE -eq 0) { Write-Log "已合併支線 $b。" }
+        else {
+            git merge --abort 2>$null
+            Write-Log "合併支線 $b 有衝突，已取消；支線下一輪會先合併 main 解決。"
+        }
+    }
+}
+
 # ---------- 主迴圈 ----------
-Write-Log "自動接力啟動（專案：$Root）。建立 scripts\STOP 檔案即可停止。"
+$who = if ($Lane) { "支線 $Lane" } else { '主線' }
+Write-Log "自動接力啟動（$who，專案：$Root）。建立 scripts\STOP 檔案即可停止。"
 $done = 0
 while (-not (Test-Path $StopFile)) {
+    Sync-Lanes
     if ((Get-OpenTaskCount) -eq 0) {
         if ($useReview) { Invoke-Review; Invoke-GeminiIfImportant }
         Push-Remote

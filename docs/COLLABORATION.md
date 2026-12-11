@@ -113,3 +113,13 @@ Unregister-ScheduledTask -TaskName 'StarNote-Autopilot' -Confirm:$false
 - 偶爾看 `docs/BLOCKERS.md` 有沒有新項目
 - 看 `docs/DEVLOG.md` 了解進度
 - 有空用 Antigravity 審查，或直接在 Claude 桌面 App 開啟這個資料夾跟我討論
+
+## 多線開發（2026-12-11 起）
+- 主線：`scripts/autopilot.ps1`（工作排程 StarNote-Autopilot），在 D:\AI\STAR 的 main 分支，做畫面與其餘任務，並負責審查、Gemini、合併支線、上傳。
+- 支線：各自在 `.lanes/<名稱>` worktree、`lane/<名稱>` 分支，只做 TASKS.md 中標〔支線:<名稱>〕的任務（工作排程 StarNote-Autopilot-<名稱>）。
+  - data：天體資料、資料庫、光害、評分模型、行程排序
+  - content：教學中心內容
+- 同步：支線每輪開始先合併 main；主線每輪開始合併所有 lane/* 分支，有衝突就取消，等支線下一輪合併 main 時解決。
+- DEVLOG.md、QUEUE.md 用 union 合併（設定在 .git/info/attributes，只存在本機）。
+- 停止某一條線：在該線的 scripts 資料夾建立 STOP（主線 scripts\STOP；支線 .lanes\<名稱>\scripts\STOP）。
+- 日誌：主線 logs\autopilot\；支線 .lanes\<名稱>\logs\autopilot\。
