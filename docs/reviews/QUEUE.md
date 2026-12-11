@@ -11,3 +11,4 @@
 - [ ] 9e081a5 T1.1〔支線:data〕目錄資料預處理（tool/catalog/、assets/data/、docs/data/NAMES_ZH_REVIEW.md、test/core/data/）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
 - [ ] 7c64ad6 TC.2 太陽觀測安全指南（assets/content/tutorials/solar-safety、index.json、test/core/content/solar_safety_content_test.dart） [important]
+- [ ] 1092e29 TC.3 SharpCap 入門（assets/content/tutorials/sharpcap-basics、index.json、solar_safety_content_test.dart 新增內文連結檢查；含拍太陽安全段落） [important]
