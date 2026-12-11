@@ -1,18 +1,85 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import 'features/settings/locale_controller.dart';
+import 'l10n/generated/app_localizations.dart';
+import 'l10n/locale_resolution.dart';
+
 /// Root widget of Star Note.
-///
-/// Deliberately bare for now: localization (T0.5) and the night / day /
-/// red-light themes (T0.6) are wired in by their own tasks. Until then the
-/// shell shows no user-visible text, so nothing here needs an ARB entry.
-class StarNoteApp extends StatelessWidget {
-  const StarNoteApp({super.key});
+class StarNoteApp extends StatefulWidget {
+  const StarNoteApp({super.key, this.localeController});
+
+  /// Injected for tests; the app creates its own otherwise.
+  final LocaleController? localeController;
+
+  @override
+  State<StarNoteApp> createState() => _StarNoteAppState();
+}
+
+class _StarNoteAppState extends State<StarNoteApp> {
+  late final LocaleController _locale =
+      widget.localeController ?? LocaleController();
+
+  @override
+  void dispose() {
+    if (widget.localeController == null) {
+      _locale.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(body: SizedBox.expand()),
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: _locale,
+      builder: (BuildContext context, Locale? chosen, Widget? _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          onGenerateTitle: (BuildContext context) =>
+              AppLocalizations.of(context).appTitle,
+          locale: chosen,
+          supportedLocales: appLocales,
+          localizationsDelegates: const <LocalizationsDelegate<Object>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          localeListResolutionCallback: (
+            List<Locale>? preferred,
+            Iterable<Locale> _,
+          ) => resolveAppLocale(preferred),
+          home: const _PlaceholderHome(),
+        );
+      },
+    );
+  }
+}
+
+/// Temporary home until the Tonight screen exists (T1.7).
+class _PlaceholderHome extends StatelessWidget {
+  const _PlaceholderHome();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(
+              l10n.appTitle,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.appSubtitle),
+          ],
+        ),
+      ),
     );
   }
 }

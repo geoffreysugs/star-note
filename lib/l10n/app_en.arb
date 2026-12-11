@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "appTitle": "Star Note",
+  "@appTitle": {
+    "description": "Product name shown in the window title, task switcher and launcher."
+  },
+  "appSubtitle": "An observing notebook",
+  "@appSubtitle": {
+    "description": "Short tagline under the product name."
+  },
+  "languageSettingLabel": "Language",
+  "@languageSettingLabel": {
+    "description": "Label of the language preference."
+  },
+  "languageSystem": "Follow system",
+  "@languageSystem": {
+    "description": "Language option that uses the operating system language."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Language option: English. Always written in English."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Language option: Traditional Chinese. Always written in Chinese."
+  }
+}

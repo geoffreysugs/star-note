@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — T0.4 目錄結構、T0.5 多語系
+- T0.4：建立 core / features / ui / l10n 結構並寫入 docs/ARCHITECTURE.md；合併重複的殼層測試
+- T0.5：gen-l10n（輸出至 lib/l10n/generated，提交進 git 讓審查者不必先產生）；en、zh、zh_TW 三份 ARB；所有中文變體一律解析為繁中，其餘為英文；LocaleController 可即時切換（尚未持久化，待設定儲存）
+- Flutter 3.50 注意：Material / Cupertino 的在地化 delegate 改由 material_ui、cupertino_ui 提供，flutter_localizations 只取 GlobalWidgetsLocalizations
+- 原生名稱：Android 桌面名稱用 @string/app_name（中文系統顯示「觀星手帖」，已用 aapt2 驗證）；Windows 視窗標題依系統顯示語言切換；預設視窗 1440×900
+- 處理完審查 3a7ee6f 全部 3 項，標為 resolved
+- 新增 .gitattributes 統一換行字元
+- 驗證：analyze 無問題、6 項測試通過、Windows 與 Android debug 建置成功
+
 ## 2026-12-11 — 改名為 Star Note
 - 英文名稱由 Stargazer's Notebook 改為 **Star Note**，中文名維持「觀星手帖」（以下較早的紀錄保留舊名）
 - Dart 套件 `star_note`、根元件 `StarNoteApp`、Windows 執行檔 `star_note.exe`
