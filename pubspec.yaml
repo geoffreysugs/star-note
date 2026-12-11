@@ -43,6 +43,7 @@ flutter:
     - assets/content/tutorials/
     - assets/content/tutorials/solar-safety/
     - assets/content/tutorials/sharpcap-basics/
+    - assets/content/tutorials/phd2-basics/
 
   # Built by tool/fonts/build_fonts.py; licences in assets/fonts/OFL-*.txt.
   fonts:

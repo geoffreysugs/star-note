@@ -58,6 +58,35 @@
       ],
       "updated": "2026-12-11",
       "solar": true
+    },
+    {
+      "id": "phd2-basics",
+      "title": { "zh_TW": "PHD2 導星入門", "en": "Getting started with PHD2 guiding" },
+      "summary": {
+        "zh_TW": "建立設備設定檔、完成校準、看懂導星曲線，並處理赤緯反向間隙與星點遺失。",
+        "en": "Set up an equipment profile, calibrate, read the guide graph, and deal with Dec backlash and lost stars."
+      },
+      "category": "guiding",
+      "level": "beginner",
+      "estimatedMinutes": 45,
+      "software": [ { "name": "PHD2", "version": "2.6.14" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://openphdguiding.org/downloads/",
+          "title": { "zh_TW": "PHD2 官方下載頁", "en": "PHD2 official downloads" }
+        },
+        {
+          "url": "https://openphdguiding.org/manual/",
+          "title": { "zh_TW": "PHD2 使用手冊（英文）", "en": "PHD2 user manual" }
+        },
+        {
+          "url": "https://openphdguiding.org/phd2-best-practices/",
+          "title": { "zh_TW": "PHD2 官方建議做法（英文）", "en": "PHD2 Best Practices" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
     }
   ]
 }

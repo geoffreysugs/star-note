@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.4 PHD2 導星入門〔支線:content〕
+- 新教學 assets/content/tutorials/phd2-basics/{zh_TW,en}.md（guiding、beginner、45 分鐘、PHD2 2.6.14、solar: false、無相依）；9 章：開始之前（先裝驅動與 ASCOM、極軸連到 tutorial:sharpcap-basics、赤經偏東重、綁線、導星速率 ≥0.5×）→ 設定檔精靈（像素尺寸、焦距、OAG 填主鏡焦距、建議 ASCOM 而非 ST-4、像素尺度公式 206.265×µm÷mm）→ 連接設備 → 選星與曝光（Alt+S、Star Profile 的 SAT/SNR、1–4 秒取捨）→ 校準（天赤道 ±20°、子午線 ±1h、8–15 步、兩軸垂直、Shift+Guide 重新校準）→ 判讀曲線（藍 RA 紅 Dec、arc-sec 單位、Tot RMS < 主相機像素尺度可接受、約一半為佳、曲線形狀對應原因）→ 導星助手 → 疑難排解（DEC 反向間隙：量測→機械調整→單向 Dec guide mode→補償；星點遺失：low SNR / mass changed / 超出搜尋範圍 / 多星導星；校準失敗；暖像素）→ 延伸閱讀
+- 版本與連結：本日查官方下載頁最新正式版 2.6.14；manual/ 與 phd2-best-practices/ 頁面可開啟（手冊仍標 2.6.13）
+- 共用檔：pubspec.yaml assets 加一行 phd2-basics/
+- 待注意：無截圖；部分選單位置（Brain 圖示各分頁、Tools → Review Calibration）依手冊與記憶撰寫，尚未在實機 2.6.14 逐一點過，有機會時補截圖與核對
+- 驗證：analyze 無問題、99 項測試通過
+
 ## 2026-12-11 — TC.3 SharpCap 入門〔支線:content〕
 - 新教學 assets/content/tutorials/sharpcap-basics/{zh_TW,en}.md（capture、beginner、40 分鐘、SharpCap 4.1）；9 章：開始之前（先裝驅動再插相機、USB 3 直連、免費版 vs Pro）→ 連接相機 → 曝光與增益（先定曝光再補增益、RAW8/MONO8、縮小 Capture Area 提高影格率）→ 直方圖（行星峰值約 60–80%、不貼右邊；Display Stretch 不影響存檔）→ SER 錄影（張數、掉幀、木星 1–3 分鐘）→ 拍太陽之前（安全提醒 + tutorial:solar-safety、物鏡端濾鏡、ND 3.8 僅攝影）→ 極軸校正（Tools → Polar Align、視野 1–2 度、台灣仰角約 22–25 度、只動高度/方位旋鈕）→ 疑難排解（症狀/原因/解法 5 條）→ 延伸閱讀
 - 因含拍太陽段落，solar: true 並相依 solar-safety
