@@ -29,6 +29,35 @@
       ],
       "updated": "2026-12-11",
       "solar": true
+    },
+    {
+      "id": "sharpcap-basics",
+      "title": { "zh_TW": "SharpCap 入門", "en": "Getting started with SharpCap" },
+      "summary": {
+        "zh_TW": "連上相機、用直方圖調曝光與增益，錄下第一段行星或月面 SER 影片，再用內建工具做極軸校正。",
+        "en": "Connect a camera, set exposure and gain from the histogram, record your first planetary or lunar SER video, and polar-align with the built-in tool."
+      },
+      "category": "capture",
+      "level": "beginner",
+      "estimatedMinutes": 40,
+      "software": [ { "name": "SharpCap", "version": "4.1" } ],
+      "requires": ["solar-safety"],
+      "links": [
+        {
+          "url": "https://www.sharpcap.co.uk/sharpcap/downloads",
+          "title": { "zh_TW": "SharpCap 官方下載頁", "en": "SharpCap official downloads" }
+        },
+        {
+          "url": "https://docs.sharpcap.co.uk/4.1/",
+          "title": { "zh_TW": "SharpCap 4.1 使用手冊（英文）", "en": "SharpCap 4.1 user manual" }
+        },
+        {
+          "url": "https://www.sharpcap.co.uk/feature-comparison",
+          "title": { "zh_TW": "免費版與 Pro 版功能比較", "en": "Free vs Pro feature comparison" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": true
     }
   ]
 }

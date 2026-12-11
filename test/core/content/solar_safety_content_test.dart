@@ -59,4 +59,20 @@ void main() {
       expect(missing, isEmpty, reason: 'warnings removed from ${lang.code}');
     });
   }
+
+  // `requires` only lists the guide in the catalogue; readers who jump
+  // straight to a section about the Sun must still meet the link in the text
+  // (CONTENT_GUIDE §5).
+  test('every other solar tutorial links the guide in both languages', () {
+    final List<String> missing = <String>[
+      for (final TutorialEntry t in index.tutorials)
+        if (t.solar && t.id != solarSafetyId)
+          for (final ContentLang lang in ContentLang.values)
+            if (!File('$tutorialsRoot/${t.id}/${lang.code}.md')
+                .readAsStringSync()
+                .contains('(tutorial:$solarSafetyId)'))
+              '${t.id}/${lang.code}.md',
+    ];
+    expect(missing, isEmpty);
+  });
 }

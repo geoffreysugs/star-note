@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.3 SharpCap 入門〔支線:content〕
+- 新教學 assets/content/tutorials/sharpcap-basics/{zh_TW,en}.md（capture、beginner、40 分鐘、SharpCap 4.1）；9 章：開始之前（先裝驅動再插相機、USB 3 直連、免費版 vs Pro）→ 連接相機 → 曝光與增益（先定曝光再補增益、RAW8/MONO8、縮小 Capture Area 提高影格率）→ 直方圖（行星峰值約 60–80%、不貼右邊；Display Stretch 不影響存檔）→ SER 錄影（張數、掉幀、木星 1–3 分鐘）→ 拍太陽之前（安全提醒 + tutorial:solar-safety、物鏡端濾鏡、ND 3.8 僅攝影）→ 極軸校正（Tools → Polar Align、視野 1–2 度、台灣仰角約 22–25 度、只動高度/方位旋鈕）→ 疑難排解（症狀/原因/解法 5 條）→ 延伸閱讀
+- 因含拍太陽段落，solar: true 並相依 solar-safety
+- 版本：本日查官方下載頁最新正式版為 4.1.14325.0（4.2 為 beta）；免費版可存 SER、可量測極軸誤差。「引導調整」是否限 Pro 官方比較表無法確認，文中改為請讀者以比較表為準
+- 新增測試：所有 solar 教學（安全指南除外）中英內文都必須含 `(tutorial:solar-safety)` 連結（CONTENT_GUIDE §5 原本只有規則沒有檢查）；CONTENT_GUIDE §6 同步
+- 共用檔：pubspec.yaml assets 加一行 sharpcap-basics/
+- 待注意：無截圖（選單名稱依手冊，尚未在實機 4.1 介面逐一點過；有機會時補截圖與核對）；疊圖留給 TC.7
+- 驗證：analyze 無問題、99 項測試通過
+
 ## 2026-12-11 — TC.2 太陽觀測安全指南〔支線:content〕
 - 第一篇教學 assets/content/tutorials/solar-safety/{zh_TW,en}.md（category safety、solar: true、beginner、15 分鐘、無相依）；之後所有 solar 教學都會被驗證器要求相依它
 - 內容 10 章：一句話原則（物鏡端、每個開口都要處理）→ 濾鏡種類（白光 ND 5.0 目視 / ND 3.8 僅攝影、Hα 濾鏡組每片都不能少、Ca-K 看起來暗不代表安全）→ 不涵蓋的器材（赫歇爾稜鏡、目鏡投影：不建議新手）→ 絕對不要用（目鏡端 SUN 濾鏡、太陽眼鏡等、電焊玻璃 12 號以下）→ 使用前檢查 → 尋星鏡加蓋與影子對準 → 有人在旁（大人全程看管、不得無人看管）→ 相機 → 不用望遠鏡的方法（針孔投影）→ 意外暴露就醫

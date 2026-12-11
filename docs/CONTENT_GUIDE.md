@@ -97,4 +97,4 @@ App 只顯示下列子集合，其他語法會被測試擋下：
 flutter test test/core/content
 ```
 
-會檢查：`index.json` 欄位與格式、id 與相依、太陽教學相依安全指南、兩種語言檔案齊全、標題一致、Markdown 子集合、連結格式、圖片存在、中英結構一致、資料夾與 `index.json` 對應、`pubspec.yaml` 已宣告資料夾，以及 App 實際能從資產包讀到每篇文件。
+會檢查：`index.json` 欄位與格式、id 與相依、太陽教學相依安全指南且內文連到 `tutorial:solar-safety`、兩種語言檔案齊全、標題一致、Markdown 子集合、連結格式、圖片存在、中英結構一致、資料夾與 `index.json` 對應、`pubspec.yaml` 已宣告資料夾，以及 App 實際能從資產包讀到每篇文件。
