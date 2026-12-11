@@ -10,6 +10,17 @@
 - 共用檔改動：pubspec.yaml 只加 assets 區塊一行（- assets/content/tutorials/）；ARCHITECTURE 加兩行目錄說明
 - 待注意：目錄目前是空的，TC.2 起每篇要在 pubspec 加資料夾；中英共用圖片（截圖以英文介面為主）；Markdown 呈現元件尚未做（屬主線 learn 畫面）
 - 驗證：analyze 無問題、83 項測試通過（新增 32 項）
+## 2026-12-11 — T0.17 Windows / Android 跑出相同結果
+- 新增裝置整合測試 integration_test/device_test.dart（flutter drive + test_driver/integration_test.dart）：在裝置上重算引擎摘要、量批次速度、截圖，結果由 driver 寫回主機（截圖 → docs/screenshots/p0/、數字 → build/device_report_<平台>.json）
+- 引擎摘要 integration_test/engine_digest.dart：3 地點 × 2 時刻共 678 個數值（日月行星位置/距離/星等/升中落、晨昏、月相、恆星與深空），golden 由主機產生；test/engine_digest_test.dart 讓 CI（Linux）也比對同一份
+- 結果：Windows 差 0；Android 16 模擬器（x86_64、clang）最大角度差 8.5e-14°、時間差 0 → 兩平台結果相同。批次 3000×72：Windows 25 ms、模擬器 37 ms
+- 截圖用 RepaintBoundary.toImage 取得（不靠平台截圖 API，Windows/Android 同一套）；畫面目視確認兩平台數字一致、中文明體正常
+- 待注意：
+  - Android 第一次 flutter drive 連不上 VM service（剛開機的模擬器）；加 `--no-dds` 重跑就成功，指令已寫在 docs/screenshots/p0/README.md
+  - 模擬器不是 ARM，T0.15 的「中階 Android < 1 秒」實機數字仍待有手機時補量（同指令換裝置）
+  - 星曆核對頁在手機寬度下欄位一列兩個、右側留白，表格要橫向捲動；只是除錯頁，正式頁面再處理
+  - adb 指令在無人值守模式被權限擋下，要看 logcat 時需人工
+- 驗證：analyze 無問題、53 項單元測試通過、兩平台整合測試 6 項通過
 
 ## 2026-12-11 — T0.16 星曆核對頁（除錯頁）
 - 暫時首頁加「星曆核對」文字按鈕 → EphemerisPage（lib/features/debug/）

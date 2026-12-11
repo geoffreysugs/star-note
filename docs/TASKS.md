@@ -28,7 +28,7 @@
 
 ### 驗證收尾
 - [x] T0.16 簡單的除錯頁：輸入時間地點，列出太陽、月亮、行星資料（給審查用）（首頁「星曆核對」→ lib/features/debug/；時差手填，時區資料庫待 T1.3）
-- [ ] T0.17 Windows 與 Android 實機/模擬器跑出相同結果，截圖存 `docs/screenshots/p0/`
+- [x] T0.17 Windows 與 Android 實機/模擬器跑出相同結果，截圖存 `docs/screenshots/p0/`（integration_test/device_test.dart + flutter drive；678 筆數值與 golden 比對，Windows 差 0、Android x86_64 模擬器最大 8.5e-14°；ARM 實機速度待有手機時補量）
 
 ## P1 核心清單 (v0.5)
 - [ ] T1.3 地點：地名搜尋（Nominatim，遵守使用政策並快取）、地圖點選、Android GPS、常用地點、時區解析（timezone 資料庫）
