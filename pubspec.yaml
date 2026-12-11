@@ -21,6 +21,7 @@ dependencies:
   intl: ^0.20.3
   material_ui: ^1.13.0
   native_toolchain_c: ^0.19.6
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_driver:
@@ -41,6 +42,8 @@ flutter:
   # test/core/content/tutorial_assets_test.dart fails if one is missing.
   assets:
     - assets/content/tutorials/
+    # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
+    - assets/geo/timezones.bin
 
   # Built by tool/fonts/build_fonts.py; licences in assets/fonts/OFL-*.txt.
   fonts:

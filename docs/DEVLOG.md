@@ -2,6 +2,22 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — T1.3a 時區解析（座標 → 時區、夏令時間）
+- T1.3 太大，拆成 a–e 五個子任務（TASKS.md）；這次只做 a
+- `tool/geo/build_tz_grid.py`（只需 numpy）：下載 timezone-boundary-builder 2026f 的 timezones-1970 shapefile（SHA256 鎖定），自寫 shp/dbf 讀取與掃描線點陣化，存成四元樹 `assets/geo/timezones.bin`（301 個時區、991,268 節點、3.97 MB；壓縮後約 0.7 MB）
+  - 48×24 個 7.5° 根格，最深 9 層（葉約 0.0146°≈1.6 km）；海洋在合併時當「不在乎」，所以海岸附近歸給相鄰陸地時區（邊界資料本身已含 12 浬領海）；全是海的格子由 App 依經度給 Etc/GMT±N
+  - 選 1970 版（1970 年後規則相同的時區合併，如特羅姆瑟 → Europe/Berlin）以減少邊界；格式寫在腳本開頭
+- `lib/core/geo/`（純 Dart）：`TimeZoneGrid.parse/zoneAt/nauticalZone`（檔案損壞會丟 FormatException，節點索引逐一檢查）；`TimeZoneRules.offsetAt/abbreviationAt/localToUtc/isKnown`，用 package:timezone 內建 IANA 資料（2026e），不依賴裝置時區
+  - `localToUtc` 自己處理夏令時間邊界：春季跳過的時刻往後推（02:30 → 03:30），秋季重複的時刻取第一次。package:timezone 本身在南半球重複時刻會取第二次，所以不直接用它的建構子
+- 授權：`assets/geo/ATTRIBUTION.md`（ODbL、© OpenStreetMap contributors）；App「關於」頁需顯示（與 assets/data 一起處理）
+- 測試 `test/core/geo/`：33 個城市與天文台（含港深、巴達霍斯/埃爾瓦什 16 km 跨國邊界、斐濟/阿納德爾跨 180° 經線、基里巴斯 +14、查塔姆 +12:45、麥克默多）、公海、地圖邊緣、損壞檔案、rootBundle 讀取、64,800 次查詢速度；夏令時間轉換時刻（美、歐、澳、豪勳爵島半小時）、春跳/秋重複
+- 共用檔改動：pubspec 加 `timezone` 依賴與一行 asset；ARCHITECTURE 加 core/geo、assets/geo 與「當地時間依地點時區」原則
+- 待注意：
+  - 安裝 Python 套件（pip install shapely）在無人值守模式被權限擋下，所以改用全域已有的 numpy 自寫點陣化，不需要額外套件
+  - package:timezone 的 tz 資料（2026e）與邊界資料（2026f）版本不同步；測試確認所有時區 id 都存在。升級任一方時重跑測試
+  - 尚無 UI 使用；T1.3b 地點頁會用 rootBundle 載入並在背景 isolate 解析（解析約百萬節點）
+- 驗證：analyze 無問題、146 項測試通過
+
 ## 2026-12-11 — TC.1 教學內容格式〔支線:content〕
 - 格式：assets/content/tutorials/index.json（formatVersion 1）+ <id>/{zh_TW,en}.md + 選用 images/；撰寫規則寫在 docs/CONTENT_GUIDE.md
 - index 欄位：id、中英 title/summary、category（10 類）、level（beginner/advanced）、estimatedMinutes、software（名稱 + 核對版本）、requires、links（https + 中英標題）、updated、solar。全部必填、拒絕未知欄位，錯誤訊息附欄位路徑（如 tutorials[2].level）
