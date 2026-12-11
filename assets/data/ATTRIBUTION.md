@@ -16,4 +16,21 @@ sources require.
   `catalog.sqlite`, the file the app bundles, is the two JSON files packed into SQLite by `tool/catalog/build_sqlite.py`; same sources and license.
 - 中文名稱 / Chinese names: `tool/catalog/names_zh.csv`（本專案整理，`zhDraft: true` 表示尚未人工校對），同樣以 CC BY-SA 4.0 釋出。
 - 授權全文 / License text: https://creativecommons.org/licenses/by-sa/4.0/
+## 光害地圖 / Light-pollution grid
+
+`skyglow.bin` 由 `tool/skyglow/build_skyglow.py` 從下列資料縮減而成（30″ → 3′ 格網，每格取中位數，量化為 1 byte），
+依原授權以 **CC BY-NC 4.0** 釋出：僅限非商業使用。本 App 完全免費、無廣告，符合此條件；若日後有任何收費或廣告，必須先更換資料來源或取得授權。
+
+`skyglow.bin` is reduced by `tool/skyglow/build_skyglow.py` from the dataset below (30″ → 3′ grid, median per cell,
+one byte per cell) and is released under **CC BY-NC 4.0** as the source requires: non-commercial use only.
+
+| 檔案 File | 來源 Source | 版本 Version | 授權 License |
+|---|---|---|---|
+| `skyglow.bin` | Falchi, F., Cinzano, P., Duriscoe, D., Kyba, C. C. M., Elvidge, C. D., Baugh, K., Portnov, B., Rybnikova, N. A., Furgoni, R. (2016): Supplement to: The New World Atlas of Artificial Night Sky Brightness. GFZ Data Services. https://doi.org/10.5880/GFZ.1.4.2016.001 | World_Atlas_2015 (zip sha256 `9c6a6244…`) | CC BY-NC 4.0 |
+
+- 原始論文 / Paper: Falchi et al. (2016), Science Advances 2(6), e1600377, https://doi.org/10.1126/sciadv.1600377
+- 授權全文 / License text: https://creativecommons.org/licenses/by-nc/4.0/
+
+## 共同 / General
+
 - App 內「關於」頁面須顯示上述來源（T1.2 之後由主線加入）。The in-app About page must show these credits.

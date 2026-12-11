@@ -45,6 +45,8 @@ flutter:
     # Built by tool/catalog/build_sqlite.py from dso.json / stars.json (the
     # JSON sources stay in the repo for review but are not bundled).
     - assets/data/catalog.sqlite
+    # Light-pollution grid, built by tool/skyglow/build_skyglow.py.
+    - assets/data/skyglow.bin
     # Tutorial centre (docs/CONTENT_GUIDE.md). Flutter does not include
     # sub-folders, so every tutorial folder (and its images/) is listed here;
     # test/core/content/tutorial_assets_test.dart fails if one is missing.
