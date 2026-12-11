@@ -10,3 +10,4 @@
 - [ ] 54c48c2 TC.1 教學內容格式（lib/core/content、assets/content/tutorials、docs/CONTENT_GUIDE.md、pubspec assets）
 - [ ] 9e081a5 T1.1〔支線:data〕目錄資料預處理（tool/catalog/、assets/data/、docs/data/NAMES_ZH_REVIEW.md、test/core/data/）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
+- [ ] 0f43279 T1.3a 時區解析（tool/geo/build_tz_grid.py、assets/geo/、lib/core/geo/、test/core/geo/、pubspec 加 timezone）
