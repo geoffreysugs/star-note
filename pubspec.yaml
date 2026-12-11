@@ -41,6 +41,7 @@ flutter:
   # test/core/content/tutorial_assets_test.dart fails if one is missing.
   assets:
     - assets/content/tutorials/
+    - assets/content/tutorials/solar-safety/
 
   # Built by tool/fonts/build_fonts.py; licences in assets/fonts/OFL-*.txt.
   fonts:

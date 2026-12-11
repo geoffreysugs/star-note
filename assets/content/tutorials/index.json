@@ -1,4 +1,34 @@
 {
   "formatVersion": 1,
-  "tutorials": []
+  "tutorials": [
+    {
+      "id": "solar-safety",
+      "title": { "zh_TW": "太陽觀測安全指南", "en": "Solar observing safety" },
+      "summary": {
+        "zh_TW": "哪些太陽濾鏡能用、哪些絕對不能用，每次觀測前怎麼檢查，以及尋星鏡和小孩的注意事項。",
+        "en": "Which solar filters are safe and which never are, how to check them before every session, and what to do about finders and children."
+      },
+      "category": "safety",
+      "level": "beginner",
+      "estimatedMinutes": 15,
+      "software": [],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://eclipse.aas.org/eye-safety",
+          "title": { "zh_TW": "AAS：如何安全觀看日食", "en": "AAS: How to view a solar eclipse safely" }
+        },
+        {
+          "url": "https://eclipse.aas.org/resources/solar-filters",
+          "title": { "zh_TW": "AAS：太陽濾鏡供應商清單", "en": "AAS: Suppliers of safe solar viewers and filters" }
+        },
+        {
+          "url": "https://science.nasa.gov/eclipses/safety/",
+          "title": { "zh_TW": "NASA：日食觀測安全", "en": "NASA: Eclipse viewing safety" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": true
+    }
+  ]
 }

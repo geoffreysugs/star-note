@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.2 太陽觀測安全指南〔支線:content〕
+- 第一篇教學 assets/content/tutorials/solar-safety/{zh_TW,en}.md（category safety、solar: true、beginner、15 分鐘、無相依）；之後所有 solar 教學都會被驗證器要求相依它
+- 內容 10 章：一句話原則（物鏡端、每個開口都要處理）→ 濾鏡種類（白光 ND 5.0 目視 / ND 3.8 僅攝影、Hα 濾鏡組每片都不能少、Ca-K 看起來暗不代表安全）→ 不涵蓋的器材（赫歇爾稜鏡、目鏡投影：不建議新手）→ 絕對不要用（目鏡端 SUN 濾鏡、太陽眼鏡等、電焊玻璃 12 號以下）→ 使用前檢查 → 尋星鏡加蓋與影子對準 → 有人在旁（大人全程看管、不得無人看管）→ 相機 → 不用望遠鏡的方法（針孔投影）→ 意外暴露就醫
+- 官方連結（AAS 眼睛安全、AAS 濾鏡供應商、NASA 日食安全）本日確認都能開啟；電焊玻璃 12 號以上依 AAS 頁面
+- 新增 test/core/content/solar_safety_content_test.dart：釘住中英兩份必須保留的 11 項關鍵警告（ND 5.0、ND 3.8 僅攝影、物鏡端、禁用目鏡端濾鏡、日食眼鏡不可放在器材前、針孔、破損換新、尋星鏡、大人看管、不得無人看管、就醫）；改寫可以，刪掉會失敗
+- 共用檔：pubspec.yaml assets 加一行 solar-safety/
+- 待注意：屬太陽安全範圍，已標 [important] 待 Gemini 審；尚無截圖（純文字即可）；App 端的「濾鏡確認」流程（規則 13）屬主線畫面，應連到 tutorial:solar-safety
+- 驗證：analyze 無問題、88 項測試通過
+
 ## 2026-12-11 — TC.1 教學內容格式〔支線:content〕
 - 格式：assets/content/tutorials/index.json（formatVersion 1）+ <id>/{zh_TW,en}.md + 選用 images/；撰寫規則寫在 docs/CONTENT_GUIDE.md
 - index 欄位：id、中英 title/summary、category（10 類）、level（beginner/advanced）、estimatedMinutes、software（名稱 + 核對版本）、requires、links（https + 中英標題）、updated、solar。全部必填、拒絕未知欄位，錯誤訊息附欄位路徑（如 tutorials[2].level）
