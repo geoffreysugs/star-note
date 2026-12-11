@@ -1,0 +1,174 @@
+key,zh,zh_alt,status,note
+# 中文名稱對照表（人工維護）。key：dso:<M/C 編號或 OpenNGC 名稱> 或 star:<HYG 英文星名>。
+# status：draft＝AI 草稿待人工校對；verified＝已校對（請註明依據）。zh_alt 多個以 | 分隔。
+# 以 # 開頭的行為註解。修改後執行 tool/catalog/build_catalog.py 重新產生。
+dso:M1,蟹狀星雲,,draft,
+dso:M6,蝴蝶星團,,draft,
+dso:M7,托勒密星團,,draft,
+dso:M8,礁湖星雲,,draft,
+dso:M11,野鴨星團,,draft,
+dso:M13,武仙座球狀星團,武仙座大球狀星團,draft,
+dso:M16,鷹星雲,,draft,
+dso:M17,天鵝星雲,奧米茄星雲,draft,Omega / Swan Nebula
+dso:M20,三裂星雲,,draft,
+dso:M22,人馬座球狀星團,,draft,
+dso:M24,人馬座恆星雲,,draft,Sagittarius Star Cloud
+dso:M27,啞鈴星雲,,draft,
+dso:M31,仙女座星系,仙女座大星系,draft,
+dso:M33,三角座星系,,draft,
+dso:M42,獵戶座大星雲,,draft,
+dso:M43,德梅朗星雲,,draft,de Mairan's Nebula；譯名需確認
+dso:M44,蜂巢星團,鬼宿星團|積尸氣,draft,
+dso:M45,昴宿星團,七姊妹星團,draft,
+dso:M51,渦狀星系,漩渦星系,draft,
+dso:M57,環狀星雲,指環星雲,draft,
+dso:M63,向日葵星系,,draft,
+dso:M64,黑眼星系,,draft,
+dso:M74,幻影星系,,draft,Phantom Galaxy；譯名需確認
+dso:M76,小啞鈴星雲,,draft,
+dso:M81,波德星系,,draft,
+dso:M82,雪茄星系,,draft,
+dso:M83,南風車星系,,draft,
+dso:M87,室女座A,,draft,
+dso:M97,貓頭鷹星雲,,draft,
+dso:M101,風車星系,,draft,
+dso:M104,草帽星系,墨西哥帽星系,draft,
+dso:C4,鳶尾花星雲,,draft,Iris Nebula
+dso:C5,隱藏星系,,draft,Hidden Galaxy；譯名需確認
+dso:C6,貓眼星雲,,draft,
+dso:C9,洞穴星雲,,draft,Cave Nebula
+dso:C11,氣泡星雲,,draft,Bubble Nebula
+dso:C12,煙火星系,,draft,Fireworks Galaxy
+dso:C14,英仙座雙重星團,雙重星團,draft,
+dso:C15,眨眼星雲,,draft,Blinking Planetary
+dso:C19,繭狀星雲,,draft,Cocoon Nebula
+dso:C20,北美洲星雲,,draft,
+dso:C22,藍雪球星雲,,draft,
+dso:C27,新月星雲,,draft,Crescent Nebula
+dso:C31,火焰之星星雲,,draft,Flaming Star Nebula
+dso:C32,鯨魚星系,,draft,Whale Galaxy
+dso:C33,東面紗星雲,,draft,
+dso:C34,西面紗星雲,,draft,
+dso:C38,針狀星系,,draft,Needle Galaxy
+dso:C39,愛斯基摩星雲,小丑臉星雲,draft,
+dso:C41,畢宿星團,,draft,Hyades
+dso:C46,哈伯變光星雲,,draft,
+dso:C49,玫瑰星雲,薔薇星雲,draft,
+dso:C53,紡錘星系,,draft,Spindle Galaxy (NGC 3115)
+dso:C55,土星狀星雲,,draft,
+dso:C57,巴納德星系,,draft,Barnard's Galaxy
+dso:C59,木魂星雲,,draft,Ghost of Jupiter
+dso:C60,觸鬚星系,,draft,Antennae (NGC 4038)
+dso:C61,觸鬚星系,,draft,Antennae (NGC 4039)
+dso:C63,螺旋星雲,,draft,Helix Nebula
+dso:C65,玉夫座星系,銀幣星系,draft,
+dso:C69,蟲星雲,,draft,Bug Nebula；譯名需確認
+dso:C74,八裂星雲,南環星雲,draft,
+dso:C77,半人馬座A,,draft,
+dso:C80,半人馬座ω星團,,draft,
+dso:C92,船底座星雲,船底座η星雲,draft,
+dso:C94,寶盒星團,,draft,Jewel Box
+dso:C97,珍珠星團,,draft,Pearl Cluster
+dso:C99,煤袋星雲,,draft,
+dso:C102,南昴宿星團,,draft,
+dso:C103,蜘蛛星雲,狼蛛星雲,draft,Tarantula Nebula
+dso:C106,杜鵑座47,,draft,47 Tucanae
+dso:NGC2024,火焰星雲,,draft,Flame Nebula
+dso:NGC1977,奔跑人星雲,,draft,Running Man Nebula
+dso:NGC1499,加州星雲,,draft,
+dso:NGC2264,聖誕樹星團,錐狀星雲,draft,
+dso:IC1805,心臟星雲,,draft,
+dso:IC1848,靈魂星雲,,draft,
+dso:IC1396,象鼻星雲,,draft,Elephant's Trunk 所在的 IC 1396 區域
+dso:NGC1909,女巫頭星雲,,draft,IC 2118；OpenNGC 以 NGC 1909 為主條目
+dso:IC5070,鵜鶘星雲,,draft,
+dso:NGC0292,小麥哲倫雲,,draft,
+dso:B033,馬頭星雲,,draft,
+dso:ESO056-115,大麥哲倫雲,,draft,
+dso:Cl399,衣架星團,布羅基星團,draft,Brocchi's Cluster
+star:Sirius,天狼星,天狼,draft,
+star:Canopus,老人星,,draft,
+star:Rigil Kentaurus,南門二,,draft,
+star:Arcturus,大角星,大角,draft,
+star:Vega,織女星,織女一,draft,
+star:Capella,五車二,,draft,
+star:Rigel,參宿七,,draft,
+star:Procyon,南河三,,draft,
+star:Achernar,水委一,,draft,
+star:Betelgeuse,參宿四,,draft,
+star:Hadar,馬腹一,,draft,
+star:Altair,牛郎星,河鼓二,draft,
+star:Acrux,十字架二,,draft,
+star:Aldebaran,畢宿五,,draft,
+star:Antares,心宿二,,draft,
+star:Spica,角宿一,,draft,
+star:Pollux,北河三,,draft,
+star:Fomalhaut,北落師門,,draft,
+star:Deneb,天津四,,draft,
+star:Mimosa,十字架三,,draft,
+star:Regulus,軒轅十四,,draft,
+star:Adhara,弧矢七,,draft,
+star:Castor,北河二,,draft,
+star:Gacrux,十字架一,,draft,
+star:Shaula,尾宿八,,draft,
+star:Bellatrix,參宿五,,draft,
+star:Elnath,五車五,,draft,
+star:Miaplacidus,南船五,,draft,
+star:Alnilam,參宿二,,draft,
+star:Alnair,鶴一,,draft,
+star:Alnitak,參宿一,,draft,
+star:Alioth,玉衡,北斗五,draft,
+star:Dubhe,天樞,北斗一,draft,
+star:Mirfak,天船三,,draft,
+star:Wezen,弧矢一,,draft,
+star:Sargas,尾宿五,,draft,
+star:Kaus Australis,箕宿三,,draft,
+star:Avior,海石一,,draft,
+star:Alkaid,搖光,北斗七,draft,
+star:Menkalinan,五車三,,draft,
+star:Atria,三角形三,,draft,
+star:Alhena,井宿三,,draft,
+star:Peacock,孔雀十一,,draft,
+star:Mirzam,軍市一,,draft,
+star:Alphard,星宿一,,draft,
+star:Polaris,北極星,勾陳一,draft,
+star:Hamal,婁宿三,,draft,
+star:Algieba,軒轅十二,,draft,
+star:Diphda,土司空,,draft,
+star:Nunki,斗宿四,,draft,
+star:Menkent,庫樓三,,draft,
+star:Mirach,奎宿九,,draft,
+star:Alpheratz,壁宿二,,draft,
+star:Rasalhague,候,,draft,
+star:Kochab,北極二,,draft,
+star:Saiph,參宿六,,draft,
+star:Denebola,五帝座一,,draft,
+star:Algol,大陵五,,draft,
+star:Schedar,王良四,,draft,
+star:Mintaka,參宿三,,draft,
+star:Caph,王良一,,draft,
+star:Merak,天璇,北斗二,draft,
+star:Phecda,天璣,北斗三,draft,
+star:Megrez,天權,北斗四,draft,
+star:Mizar,開陽,北斗六,draft,
+star:Alcor,輔,,draft,
+star:Eltanin,天棓四,,draft,
+star:Enif,危宿三,,draft,
+star:Markab,室宿一,,draft,
+star:Scheat,室宿二,,draft,
+star:Algenib,壁宿一,,draft,
+star:Alderamin,天鉤五,,draft,
+star:Alphecca,貫索四,,draft,
+star:Unukalhai,天市右垣七,,draft,
+star:Zubenelgenubi,氐宿一,,draft,
+star:Zubeneschamali,氐宿四,,draft,
+star:Vindemiatrix,太微左垣四,,draft,
+star:Albireo,輦道增七,,draft,
+star:Sadr,天津一,,draft,
+star:Thuban,右樞,,draft,
+star:Ankaa,火鳥六,,draft,
+star:Acamar,天園六,,draft,
+star:Aludra,弧矢二,,draft,
+star:Naos,弧矢增二十二,,draft,
+star:Suhail,天記,,draft,
+star:Mira,蒭藁增二,,draft,
