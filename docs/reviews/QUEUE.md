@@ -11,3 +11,4 @@
 - [ ] 9e081a5 T1.1〔支線:data〕目錄資料預處理（tool/catalog/、assets/data/、docs/data/NAMES_ZH_REVIEW.md、test/core/data/）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
 - [ ] 5f991e4 T1.2〔支線:data〕目錄打包為 SQLite 資產（tool/catalog/build_sqlite.py、assets/data/catalog.sqlite、lib/core/data/catalog_database.dart、test/core/data/catalog_database_test.dart、pubspec、CI） [important]
+- [ ] f9de687 T1.4〔支線:data〕光害估算（tool/skyglow/、assets/data/skyglow.bin、assets/data/ATTRIBUTION.md、lib/core/data/sky_glow_atlas.dart、lib/core/sky/sky_brightness.dart、test/core/data/sky_glow_atlas_test.dart、test/core/sky/、test/fixtures/skyglow_reference.json、pubspec assets） [important]
