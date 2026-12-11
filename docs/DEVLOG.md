@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — TC.5 N.I.N.A. 入門〔支線:content〕
+- 新教學 assets/content/tutorials/nina-basics/{zh_TW,en}.md（automation、beginner、60 分鐘、N.I.N.A. 3.2、solar: false、相依 phd2-basics）；9 章：開始之前（Release 版、驅動、先讓 PHD2 獨立可導星、ASTAP 星表、極軸連到 tutorial:sharpcap-basics）→ 設定檔與基本資料（經緯度、焦距含減焦鏡、像素尺寸、FITS/XISF）→ 連接設備（冷卻溫度、Gain/Offset、PHD2）→ Plate Solving 設定（ASTAP 作為一般與盲解、曝光 2–10 秒、Pointing Tolerance 1–2′、用像素尺度公式驗證設定）→ 構圖與對準（Framing Assistant、旋轉、拼接、Slew and center、Add target to sequence）→ 自動對焦（Star HFR、Step Size / Initial Offset Steps 4–5、兩端 HFR 約最低點 2–3 倍判斷步長）→ 拍攝序列（Advanced Sequencer、Deep Sky Object 範本、Start/Target/End、Meridian Flip / AF 觸發 / Dither / Loop Until Time、曝光 60–180 秒起步）→ 疑難排解 4 條 → 延伸閱讀
+- 版本與連結：本日查官方下載頁正式版 3.2（3.2.0.9001），手冊 docs/master/site/ 可開啟；設定名稱（Autofocus Step Size、Initial Offset Steps、Use Blind Solver For Failures、Pointing Tolerance 等）依官方手冊
+- 共用檔：pubspec.yaml assets 加一行 nina-basics/
+- 待注意：無截圖；ASTAP 專篇（TC.6）完成後可把「開始之前」與疑難排解的 ASTAP 敘述改成 tutorial:astap 連結；「一次連接全部設備」按鈕、序列指令（Cool Camera、Smart Exposure、各觸發名稱）未在 3.2 實機核對，有機會時補截圖與核對
+- 驗證：analyze 無問題、150 項測試通過
+
 ## 2026-12-11 — TC.4 PHD2 導星入門〔支線:content〕
 - 新教學 assets/content/tutorials/phd2-basics/{zh_TW,en}.md（guiding、beginner、45 分鐘、PHD2 2.6.14、solar: false、無相依）；9 章：開始之前（先裝驅動與 ASCOM、極軸連到 tutorial:sharpcap-basics、赤經偏東重、綁線、導星速率 ≥0.5×）→ 設定檔精靈（像素尺寸、焦距、OAG 填主鏡焦距、建議 ASCOM 而非 ST-4、像素尺度公式 206.265×µm÷mm）→ 連接設備 → 選星與曝光（Alt+S、Star Profile 的 SAT/SNR、1–4 秒取捨）→ 校準（天赤道 ±20°、子午線 ±1h、8–15 步、兩軸垂直、Shift+Guide 重新校準）→ 判讀曲線（藍 RA 紅 Dec、arc-sec 單位、Tot RMS < 主相機像素尺度可接受、約一半為佳、曲線形狀對應原因）→ 導星助手 → 疑難排解（DEC 反向間隙：量測→機械調整→單向 Dec guide mode→補償；星點遺失：low SNR / mass changed / 超出搜尋範圍 / 多星導星；校準失敗；暖像素）→ 延伸閱讀
 - 版本與連結：本日查官方下載頁最新正式版 2.6.14；manual/ 與 phd2-best-practices/ 頁面可開啟（手冊仍標 2.6.13）

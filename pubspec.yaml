@@ -45,6 +45,7 @@ flutter:
     - assets/content/tutorials/solar-safety/
     - assets/content/tutorials/sharpcap-basics/
     - assets/content/tutorials/phd2-basics/
+    - assets/content/tutorials/nina-basics/
     # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
     - assets/geo/timezones.bin
 

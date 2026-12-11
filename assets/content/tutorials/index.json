@@ -87,6 +87,31 @@
       ],
       "updated": "2026-12-11",
       "solar": false
+    },
+    {
+      "id": "nina-basics",
+      "title": { "zh_TW": "N.I.N.A. 入門", "en": "Getting started with N.I.N.A." },
+      "summary": {
+        "zh_TW": "連接拍攝設備、用構圖助手和 Plate Solving 對準目標、跑自動對焦，再排出一晚可以自己跑完的拍攝序列。",
+        "en": "Connect your imaging gear, frame and centre a target with plate solving, run autofocus, and build a sequence that can run the night on its own."
+      },
+      "category": "automation",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "N.I.N.A.", "version": "3.2" } ],
+      "requires": ["phd2-basics"],
+      "links": [
+        {
+          "url": "https://nighttime-imaging.eu/download/",
+          "title": { "zh_TW": "N.I.N.A. 官方下載頁", "en": "N.I.N.A. official downloads" }
+        },
+        {
+          "url": "https://nighttime-imaging.eu/docs/master/site/",
+          "title": { "zh_TW": "N.I.N.A. 使用手冊（英文）", "en": "N.I.N.A. user documentation" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
     }
   ]
 }
