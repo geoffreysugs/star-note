@@ -14,7 +14,7 @@
 - [x] T0.4 目錄結構：`lib/core`（計算、資料）、`lib/features/<功能>`、`lib/ui`（主題與元件）、`test/`、`tool/`（Python 預處理）
 - [x] T0.5 多語系：gen-l10n、`app_zh_TW.arb` / `app_en.arb`、語言切換
 - [x] T0.6 主題：依 DESIGN.md 建夜間 / 白天 / 紅光三套 ThemeData 與色彩 token；字體打包（Fraunces、IBM Plex Sans/Mono、Noto Serif/Sans TC）並確認授權（OFL）
-- [ ] T0.7 CI：GitHub Actions 跑 analyze + test（遠端倉庫已建立：geoffreysugs/star-note，私人；上傳由 autopilot 腳本負責）
+- [x] T0.7 CI：GitHub Actions（ubuntu）跑格式、l10n 產生檔一致性、analyze、test；Windows / Android 建置由本機 autopilot 驗證
 
 ### 天文計算引擎
 - [ ] T0.8 引入 astronomy-engine C 原始碼（標記版本與 MIT 授權），以 CMake 編譯給 Windows 與 Android，Dart FFI 綁定（ffigen）
