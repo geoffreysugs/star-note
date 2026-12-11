@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — T0.7 CI、T0.8–T0.15 天文引擎
+- T0.7：GitHub Actions（ubuntu）跑格式、l10n 產生檔一致性、analyze、test；首次執行 1 分 29 秒通過
+- 天文引擎：astronomy-engine v2.1.19（MIT，native/astronomy/），外加 sn_astro.c 平面 C 介面（只傳 double/int，Dart 端不需處理 struct）
+- 建置方式改變（與計畫不同）：不用 CMake + ffigen，改用 Dart build hook（hook/build.dart + native_toolchain_c 的 CBuilder.library）。`flutter test`、Windows、Android 都自動編譯，免維護兩套 CMake
+  - 注意：CLibrary 在 release 會產生靜態庫並要求 link hook，因此改用 CBuilder.library + dynamic
+  - native_toolchain_c 仍標為 experimental，升級時要注意 API 變動
+- Dart API（lib/core/astro/）：AstroEngine.position / fixedHorizon（批次）/ nextRise / nextSet / altitudeCrossing / nextCulmination / nextLowerCulmination / moonPhaseDeg / illumination / nextMoonQuarter；NightWindow（日落、三種晨昏、日出、太陽午夜、Darkness 分級）；MoonState；airmass；angularSeparationDeg
+- 對照測試：tool/astro_reference/generate.py 以 Skyfield + JPL DE421 獨立計算 → test/fixtures/astro_reference.json。地點含台北、合歡山 3150 m、雪梨、紐約、基多、特羅姆瑟、朗伊爾城（北緯 78°）；5 個季節日期
+  - 結果：行星/日月最差 12″、恆星與深空最差 22″（目標 < 60″）；晨昏與日出落最差 46 秒（目標 < 60 秒）；極區無事件的情況兩邊一致
+- 效能：3000 天體 × 72 時間點 = 216,000 筆 24 ms（桌機）
+- 待注意：恆星位置未計周年光行差（< 21″），若之後要做精細指向可補；Android 實機效能在 T0.17 量
+- 驗證：analyze 無問題、32 項測試通過、Windows release 建置含 sn_astro.dll、Android debug APK 含 arm64/armv7/x86_64 的 libsn_astro.so
+
 ## 2026-12-11 — T0.6 主題與字體
 - 字體由 tool/fonts/build_fonts.py 從 Google Fonts 官方來源產生（可重現）：Fraunces（opsz 72、WONK 0、SOFT 50 的 400/600 靜態版）、IBM Plex Sans 400/500/600、IBM Plex Mono 400/500、Noto Serif TC 500/600（縮減為 Big5 常用字 + 介面與目錄用字，各約 2.6 MB）；授權檔 OFL-*.txt 一併打包
 - 中文黑體不打包，使用系統字體（Windows 微軟正黑體、Android Noto Sans CJK）以控制安裝檔大小

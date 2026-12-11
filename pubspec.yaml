@@ -10,13 +10,17 @@ environment:
   sdk: ^3.14.2
 
 dependencies:
+  code_assets: ^2.2.0
   cupertino_ui: ^1.1.8
+  ffi: ^2.2.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  hooks: ^2.2.0
   intl: ^0.20.3
   material_ui: ^1.13.0
+  native_toolchain_c: ^0.19.6
 
 dev_dependencies:
   # Lint set is extended with strict rules in analysis_options.yaml.

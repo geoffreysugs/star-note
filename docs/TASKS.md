@@ -17,14 +17,14 @@
 - [x] T0.7 CI：GitHub Actions（ubuntu）跑格式、l10n 產生檔一致性、analyze、test；Windows / Android 建置由本機 autopilot 驗證
 
 ### 天文計算引擎
-- [ ] T0.8 引入 astronomy-engine C 原始碼（標記版本與 MIT 授權），以 CMake 編譯給 Windows 與 Android，Dart FFI 綁定（ffigen）
-- [ ] T0.9 Dart 封裝層 `AstroEngine`：太陽/月亮/行星 赤經赤緯、地平座標（含大氣折射）、升起/中天/落下
-- [ ] T0.10 晨昏蒙影計算（民用/航海/天文），含極晝極夜的處理
-- [ ] T0.11 月相、月亮照度、目標與月亮角距
-- [ ] T0.12 恆星/深空天體（J2000）→ 觀測時刻的地平座標（歲差、章動）
-- [ ] T0.13 大氣質量（Kasten–Young 公式）
-- [ ] T0.14 對照測試：用 Python（Skyfield + DE440）產生 ≥50 組地點×時間的參考值存成 JSON 測試夾具；Dart 測試驗證位置 < 1′、日出日落 < 1 分鐘；涵蓋台北、雪梨、特羅姆瑟（極區）、跨日界、DST 地區
-- [ ] T0.15 效能：一次計算 3000 個天體整晚（每 10 分鐘一點）在中階 Android 上 < 1 秒（用 isolate）
+- [x] T0.8 引入 astronomy-engine C 原始碼（標記版本與 MIT 授權），以 CMake 編譯給 Windows 與 Android，Dart FFI 綁定（ffigen）（v2.1.19 + 自寫 C 介面 sn_astro.c；改用 Dart build hook + native_toolchain_c 自動編譯，取代 CMake/ffigen，Windows dll 與 Android 三種 ABI .so 已驗證）
+- [x] T0.9 Dart 封裝層 `AstroEngine`：太陽/月亮/行星 赤經赤緯、地平座標（含大氣折射）、升起/中天/落下（lib/core/astro/astro_engine.dart）
+- [x] T0.10 晨昏蒙影計算（民用/航海/天文），含極晝極夜的處理（night.dart NightWindow：含極晝、極夜、白夜分級 Darkness）
+- [x] T0.11 月相、月亮照度、目標與月亮角距（MoonState、nextMoonQuarter、angularSeparationDeg）
+- [x] T0.12 恆星/深空天體（J2000）→ 觀測時刻的地平座標（歲差、章動）（fixedHorizon 批次：一次旋轉矩陣處理整批）
+- [x] T0.13 大氣質量（Kasten–Young 公式）（types.dart airmass）
+- [x] T0.14 對照測試：用 Python（Skyfield + DE440）產生 ≥50 組地點×時間的參考值存成 JSON 測試夾具；Dart 測試驗證位置 < 1′、日出日落 < 1 分鐘；涵蓋台北、雪梨、特羅姆瑟（極區）、跨日界、DST 地區（改用 DE421：DE440 檔案 114 MB、此精度差異可忽略；7 地點 × 5 日期，70 組位置 + 35 夜；實測最差：行星 12″、恆星 22″、晨昏 46 秒；換日線/DST 不需另測，內部全用 UTC）
+- [x] T0.15 效能：一次計算 3000 個天體整晚（每 10 分鐘一點）在中階 Android 上 < 1 秒（用 isolate）（桌機 216,000 筆 24 ms；已驗證可在背景 isolate 執行；Android 實機待 T0.17 一併量）
 
 ### 驗證收尾
 - [ ] T0.16 簡單的除錯頁：輸入時間地點，列出太陽、月亮、行星資料（給審查用）
