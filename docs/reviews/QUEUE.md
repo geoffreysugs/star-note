@@ -9,3 +9,4 @@
 - [ ] 044b9bf T0.16 星曆核對除錯頁（lib/features/debug/、lib/ui/format/sky_format.dart、l10n）
 - [ ] 9e081a5 T1.1〔支線:data〕目錄資料預處理（tool/catalog/、assets/data/、docs/data/NAMES_ZH_REVIEW.md、test/core/data/）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
+- [ ] 5f991e4 T1.2〔支線:data〕目錄打包為 SQLite 資產（tool/catalog/build_sqlite.py、assets/data/catalog.sqlite、lib/core/data/catalog_database.dart、test/core/data/catalog_database_test.dart、pubspec、CI） [important]
