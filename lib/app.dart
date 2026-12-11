@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import 'features/debug/ephemeris_page.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -102,6 +103,15 @@ class _PlaceholderHome extends StatelessWidget {
               l10n.appSubtitle,
               style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: p.muted),
+            ),
+            const SizedBox(height: 24),
+            TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (BuildContext _) => const EphemerisPage(),
+                ),
+              ),
+              child: Text(l10n.ephemerisOpen),
             ),
           ],
         ),

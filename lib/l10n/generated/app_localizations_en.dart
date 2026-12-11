@@ -26,4 +26,195 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageTraditionalChinese => '繁體中文';
+
+  @override
+  String get ephemerisTitle => 'Ephemeris check';
+
+  @override
+  String get ephemerisOpen => 'Ephemeris check';
+
+  @override
+  String get ephemerisIntro =>
+      'A check page for reviewers. Enter a local time and place, then compare the figures with Stellarium or JPL Horizons.';
+
+  @override
+  String get ephemerisFieldDate => 'Date (YYYY-MM-DD)';
+
+  @override
+  String get ephemerisFieldTime => 'Local time (HH:MM)';
+
+  @override
+  String get ephemerisFieldUtcOffset => 'UTC offset (+8, −3:30)';
+
+  @override
+  String get ephemerisFieldLatitude => 'Latitude (°, north +)';
+
+  @override
+  String get ephemerisFieldLongitude => 'Longitude (°, east +)';
+
+  @override
+  String get ephemerisFieldElevation => 'Elevation (m)';
+
+  @override
+  String get ephemerisFieldInvalid => 'Not a valid value';
+
+  @override
+  String get ephemerisCompute => 'Compute';
+
+  @override
+  String get ephemerisPresets => 'Test sites';
+
+  @override
+  String get placeTaipei => 'Taipei';
+
+  @override
+  String get placeSydney => 'Sydney';
+
+  @override
+  String get placeTromso => 'Tromsø';
+
+  @override
+  String get ephemerisBodiesHeading => 'Sun, Moon and planets';
+
+  @override
+  String get ephemerisBodiesNote =>
+      'RA and Dec are apparent topocentric coordinates of date. Altitude includes refraction. Rise, transit and set are the next events after the entered time.';
+
+  @override
+  String get colBody => 'Body';
+
+  @override
+  String get colRa => 'RA';
+
+  @override
+  String get colDec => 'Dec';
+
+  @override
+  String get colAzimuth => 'Az';
+
+  @override
+  String get colAltitude => 'Alt';
+
+  @override
+  String get colDistance => 'Dist AU';
+
+  @override
+  String get colMagnitude => 'Mag';
+
+  @override
+  String get colIlluminated => 'Lit';
+
+  @override
+  String get colRise => 'Rise';
+
+  @override
+  String get colTransit => 'Transit';
+
+  @override
+  String get colSet => 'Set';
+
+  @override
+  String get bodySun => 'Sun';
+
+  @override
+  String get bodyMoon => 'Moon';
+
+  @override
+  String get bodyMercury => 'Mercury';
+
+  @override
+  String get bodyVenus => 'Venus';
+
+  @override
+  String get bodyMars => 'Mars';
+
+  @override
+  String get bodyJupiter => 'Jupiter';
+
+  @override
+  String get bodySaturn => 'Saturn';
+
+  @override
+  String get bodyUranus => 'Uranus';
+
+  @override
+  String get bodyNeptune => 'Neptune';
+
+  @override
+  String get bodyPluto => 'Pluto';
+
+  @override
+  String get ephemerisNightHeading => 'The night';
+
+  @override
+  String get nightSunset => 'Sunset';
+
+  @override
+  String get nightCivilDusk => 'Civil dusk (−6°)';
+
+  @override
+  String get nightNauticalDusk => 'Nautical dusk (−12°)';
+
+  @override
+  String get nightAstronomicalDusk => 'Astronomical dusk (−18°)';
+
+  @override
+  String get nightSolarMidnight => 'Solar midnight';
+
+  @override
+  String get nightAstronomicalDawn => 'Astronomical dawn (−18°)';
+
+  @override
+  String get nightNauticalDawn => 'Nautical dawn (−12°)';
+
+  @override
+  String get nightCivilDawn => 'Civil dawn (−6°)';
+
+  @override
+  String get nightSunrise => 'Sunrise';
+
+  @override
+  String get nightSunLowest => 'Sun at solar midnight';
+
+  @override
+  String get nightDarkness => 'Darkest sky';
+
+  @override
+  String get darknessAstronomical => 'Full astronomical night';
+
+  @override
+  String get darknessNautical => 'Nautical twilight all night';
+
+  @override
+  String get darknessCivil => 'Civil twilight all night';
+
+  @override
+  String get darknessBright => 'Bright twilight all night';
+
+  @override
+  String get darknessPolarDay => 'The Sun does not set';
+
+  @override
+  String get ephemerisMoonHeading => 'The Moon';
+
+  @override
+  String get moonPhaseAngle => 'Phase angle (0 new, 180 full)';
+
+  @override
+  String get moonIlluminated => 'Illuminated';
+
+  @override
+  String get moonNextQuarter => 'Next principal phase';
+
+  @override
+  String get moonQuarterNew => 'New moon';
+
+  @override
+  String get moonQuarterFirst => 'First quarter';
+
+  @override
+  String get moonQuarterFull => 'Full moon';
+
+  @override
+  String get moonQuarterLast => 'Last quarter';
 }

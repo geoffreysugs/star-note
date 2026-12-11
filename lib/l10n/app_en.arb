@@ -23,5 +23,257 @@
   "languageTraditionalChinese": "繁體中文",
   "@languageTraditionalChinese": {
     "description": "Language option: Traditional Chinese. Always written in Chinese."
+  },
+  "ephemerisTitle": "Ephemeris check",
+  "@ephemerisTitle": {
+    "description": "Title of the debug page that lists Sun, Moon and planet data for a time and place, used to compare against other software."
+  },
+  "ephemerisOpen": "Ephemeris check",
+  "@ephemerisOpen": {
+    "description": "Text button on the temporary home screen that opens the ephemeris check page."
+  },
+  "ephemerisIntro": "A check page for reviewers. Enter a local time and place, then compare the figures with Stellarium or JPL Horizons.",
+  "@ephemerisIntro": {
+    "description": "Explains what the debug ephemeris page is for."
+  },
+  "ephemerisFieldDate": "Date (YYYY-MM-DD)",
+  "@ephemerisFieldDate": {
+    "description": "Label of the date input."
+  },
+  "ephemerisFieldTime": "Local time (HH:MM)",
+  "@ephemerisFieldTime": {
+    "description": "Label of the local clock time input, 24-hour."
+  },
+  "ephemerisFieldUtcOffset": "UTC offset (+8, −3:30)",
+  "@ephemerisFieldUtcOffset": {
+    "description": "Label of the time-zone offset input, with examples."
+  },
+  "ephemerisFieldLatitude": "Latitude (°, north +)",
+  "@ephemerisFieldLatitude": {
+    "description": "Label of the latitude input; north is positive."
+  },
+  "ephemerisFieldLongitude": "Longitude (°, east +)",
+  "@ephemerisFieldLongitude": {
+    "description": "Label of the longitude input; east is positive."
+  },
+  "ephemerisFieldElevation": "Elevation (m)",
+  "@ephemerisFieldElevation": {
+    "description": "Label of the height above sea level input, in metres."
+  },
+  "ephemerisFieldInvalid": "Not a valid value",
+  "@ephemerisFieldInvalid": {
+    "description": "Error shown under an input field that could not be read."
+  },
+  "ephemerisCompute": "Compute",
+  "@ephemerisCompute": {
+    "description": "Button that runs the calculation."
+  },
+  "ephemerisPresets": "Test sites",
+  "@ephemerisPresets": {
+    "description": "Label before the quick-fill buttons for reference locations."
+  },
+  "placeTaipei": "Taipei",
+  "@placeTaipei": {
+    "description": "City name."
+  },
+  "placeSydney": "Sydney",
+  "@placeSydney": {
+    "description": "City name."
+  },
+  "placeTromso": "Tromsø",
+  "@placeTromso": {
+    "description": "City name (Norway, inside the Arctic Circle)."
+  },
+  "ephemerisBodiesHeading": "Sun, Moon and planets",
+  "@ephemerisBodiesHeading": {
+    "description": "Heading of the table of solar-system bodies."
+  },
+  "ephemerisBodiesNote": "RA and Dec are apparent topocentric coordinates of date. Altitude includes refraction. Rise, transit and set are the next events after the entered time.",
+  "@ephemerisBodiesNote": {
+    "description": "Explains the reference frame of the table, so reviewers pick the matching settings in other software."
+  },
+  "colBody": "Body",
+  "@colBody": {
+    "description": "Table column: name of the celestial body."
+  },
+  "colRa": "RA",
+  "@colRa": {
+    "description": "Table column: right ascension (abbreviation)."
+  },
+  "colDec": "Dec",
+  "@colDec": {
+    "description": "Table column: declination (abbreviation)."
+  },
+  "colAzimuth": "Az",
+  "@colAzimuth": {
+    "description": "Table column: azimuth (abbreviation)."
+  },
+  "colAltitude": "Alt",
+  "@colAltitude": {
+    "description": "Table column: altitude above the horizon (abbreviation)."
+  },
+  "colDistance": "Dist AU",
+  "@colDistance": {
+    "description": "Table column: distance in astronomical units."
+  },
+  "colMagnitude": "Mag",
+  "@colMagnitude": {
+    "description": "Table column: apparent magnitude (abbreviation)."
+  },
+  "colIlluminated": "Lit",
+  "@colIlluminated": {
+    "description": "Table column: illuminated fraction of the disc, in percent."
+  },
+  "colRise": "Rise",
+  "@colRise": {
+    "description": "Table column: next rise time."
+  },
+  "colTransit": "Transit",
+  "@colTransit": {
+    "description": "Table column: next meridian transit time."
+  },
+  "colSet": "Set",
+  "@colSet": {
+    "description": "Table column: next set time."
+  },
+  "bodySun": "Sun",
+  "@bodySun": {
+    "description": "The Sun."
+  },
+  "bodyMoon": "Moon",
+  "@bodyMoon": {
+    "description": "The Moon."
+  },
+  "bodyMercury": "Mercury",
+  "@bodyMercury": {
+    "description": "Planet name."
+  },
+  "bodyVenus": "Venus",
+  "@bodyVenus": {
+    "description": "Planet name."
+  },
+  "bodyMars": "Mars",
+  "@bodyMars": {
+    "description": "Planet name."
+  },
+  "bodyJupiter": "Jupiter",
+  "@bodyJupiter": {
+    "description": "Planet name."
+  },
+  "bodySaturn": "Saturn",
+  "@bodySaturn": {
+    "description": "Planet name."
+  },
+  "bodyUranus": "Uranus",
+  "@bodyUranus": {
+    "description": "Planet name."
+  },
+  "bodyNeptune": "Neptune",
+  "@bodyNeptune": {
+    "description": "Planet name."
+  },
+  "bodyPluto": "Pluto",
+  "@bodyPluto": {
+    "description": "Dwarf planet name."
+  },
+  "ephemerisNightHeading": "The night",
+  "@ephemerisNightHeading": {
+    "description": "Heading of the twilight timetable for the night containing the entered time."
+  },
+  "nightSunset": "Sunset",
+  "@nightSunset": {
+    "description": "Twilight timetable row."
+  },
+  "nightCivilDusk": "Civil dusk (−6°)",
+  "@nightCivilDusk": {
+    "description": "Twilight timetable row: end of evening civil twilight."
+  },
+  "nightNauticalDusk": "Nautical dusk (−12°)",
+  "@nightNauticalDusk": {
+    "description": "Twilight timetable row: end of evening nautical twilight."
+  },
+  "nightAstronomicalDusk": "Astronomical dusk (−18°)",
+  "@nightAstronomicalDusk": {
+    "description": "Twilight timetable row: end of evening astronomical twilight, start of full darkness."
+  },
+  "nightSolarMidnight": "Solar midnight",
+  "@nightSolarMidnight": {
+    "description": "Twilight timetable row: the Sun's lowest point."
+  },
+  "nightAstronomicalDawn": "Astronomical dawn (−18°)",
+  "@nightAstronomicalDawn": {
+    "description": "Twilight timetable row: start of morning astronomical twilight."
+  },
+  "nightNauticalDawn": "Nautical dawn (−12°)",
+  "@nightNauticalDawn": {
+    "description": "Twilight timetable row: start of morning nautical twilight."
+  },
+  "nightCivilDawn": "Civil dawn (−6°)",
+  "@nightCivilDawn": {
+    "description": "Twilight timetable row: start of morning civil twilight."
+  },
+  "nightSunrise": "Sunrise",
+  "@nightSunrise": {
+    "description": "Twilight timetable row."
+  },
+  "nightSunLowest": "Sun at solar midnight",
+  "@nightSunLowest": {
+    "description": "Twilight timetable row: the Sun's geometric altitude at its lowest point."
+  },
+  "nightDarkness": "Darkest sky",
+  "@nightDarkness": {
+    "description": "Twilight timetable row: how dark the night gets."
+  },
+  "darknessAstronomical": "Full astronomical night",
+  "@darknessAstronomical": {
+    "description": "The Sun goes below −18°."
+  },
+  "darknessNautical": "Nautical twilight all night",
+  "@darknessNautical": {
+    "description": "The Sun bottoms out between −18° and −12°."
+  },
+  "darknessCivil": "Civil twilight all night",
+  "@darknessCivil": {
+    "description": "The Sun bottoms out between −12° and −6°."
+  },
+  "darknessBright": "Bright twilight all night",
+  "@darknessBright": {
+    "description": "The Sun sets but stays above −6° (white night)."
+  },
+  "darknessPolarDay": "The Sun does not set",
+  "@darknessPolarDay": {
+    "description": "Polar day."
+  },
+  "ephemerisMoonHeading": "The Moon",
+  "@ephemerisMoonHeading": {
+    "description": "Heading of the Moon details section."
+  },
+  "moonPhaseAngle": "Phase angle (0 new, 180 full)",
+  "@moonPhaseAngle": {
+    "description": "Row label: ecliptic longitude difference between Moon and Sun."
+  },
+  "moonIlluminated": "Illuminated",
+  "@moonIlluminated": {
+    "description": "Row label: lit fraction of the Moon's disc."
+  },
+  "moonNextQuarter": "Next principal phase",
+  "@moonNextQuarter": {
+    "description": "Row label: the next new moon, first quarter, full moon or last quarter."
+  },
+  "moonQuarterNew": "New moon",
+  "@moonQuarterNew": {
+    "description": "Lunar phase name."
+  },
+  "moonQuarterFirst": "First quarter",
+  "@moonQuarterFirst": {
+    "description": "Lunar phase name."
+  },
+  "moonQuarterFull": "Full moon",
+  "@moonQuarterFull": {
+    "description": "Lunar phase name."
+  },
+  "moonQuarterLast": "Last quarter",
+  "@moonQuarterLast": {
+    "description": "Lunar phase name."
   }
 }
