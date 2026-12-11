@@ -19,6 +19,16 @@
 - 共用檔改動：pubspec.yaml 只加 assets 區塊一行（- assets/content/tutorials/）；ARCHITECTURE 加兩行目錄說明
 - 待注意：目錄目前是空的，TC.2 起每篇要在 pubspec 加資料夾；中英共用圖片（截圖以英文介面為主）；Markdown 呈現元件尚未做（屬主線 learn 畫面）
 - 驗證：analyze 無問題、83 項測試通過（新增 32 項）
+## 2026-12-11 — T1.1 目錄資料預處理〔支線:data〕
+- `tool/catalog/build_catalog.py`（只用標準函式庫）：下載並快取 OpenNGC v20260501（NGC.csv + addendum.csv）與 HYG v4.1（固定 commit），SHA256 鎖定，輸出不含時間戳、一行一筆，方便 diff
+- `assets/data/dso.json`：12,119 筆。NGC/IC 全部（去掉 OpenNGC 標為恆星、雙星、重複、不存在、新星、其他的條目，但有 M/C 編號者一律保留），加上 addendum 中有 M/C 編號或有俗名者（昴宿星團、大麥哲倫雲、馬頭星雲、衣架星團…）。重複條目（Dup）的 M/C 編號轉到主條目；腳本檢查 Messier 1–110、Caldwell 1–109 完整且不重複
+- M102 決策：OpenNGC 依 NED 視為 M101 的重複；觀測清單慣例（梅西耶馬拉松、多數星圖軟體）用 NGC 5866，本專案採後者
+- `assets/data/stars.json`：HYG 中 V ≤ 6.5 的 8,920 顆（去掉太陽），含 HIP/HR/HD、拜耳/佛氏、光譜型（8,914 顆有）、B−V、自行；依亮度排序
+- 中文名稱：`tool/catalog/names_zh.csv` 人工維護（目前 170 筆，全部 `draft`），以 M/C 編號、OpenNGC 名稱或 HYG 英文星名對應；找不到或對到多顆同名星時腳本直接失敗。人工校對清單自動產生在 `docs/data/NAMES_ZH_REVIEW.md`，JSON 中未校對者帶 `zhDraft: true`
+- 授權：兩者皆 CC BY-SA 4.0，`assets/data/ATTRIBUTION.md` 列出來源；App「關於」頁需顯示（主線後續加入）
+- 測試 `test/core/data/catalog_json_test.dart`：完整性、座標範圍、與 SIMBAD 獨立值比對（M31/M42/M13/M57/C80/C106 < 3′；天狼、織女、參宿四、北極星、心宿二、參宿七 < 1′、星等、光譜大類）
+- 待注意：JSON 尚未列入 pubspec assets（T1.2 轉 SQLite 時決定打包方式，避免重複打包）；OpenNGC 的 `sb` 是 B 波段表面亮度，許多非星系天體沒有 `sb` 與 `vmag`，評分（T1.6）需自行由星等與視大小估算；中文名稱需要人工校對（特別是 note 寫「譯名需確認」的幾筆）
+- 驗證：analyze 無問題、61 項測試通過
 ## 2026-12-11 — T0.17 Windows / Android 跑出相同結果
 - 新增裝置整合測試 integration_test/device_test.dart（flutter drive + test_driver/integration_test.dart）：在裝置上重算引擎摘要、量批次速度、截圖，結果由 driver 寫回主機（截圖 → docs/screenshots/p0/、數字 → build/device_report_<平台>.json）
 - 引擎摘要 integration_test/engine_digest.dart：3 地點 × 2 時刻共 678 個數值（日月行星位置/距離/星等/升中落、晨昏、月相、恆星與深空），golden 由主機產生；test/engine_digest_test.dart 讓 CI（Linux）也比對同一份
