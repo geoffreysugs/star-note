@@ -7,3 +7,4 @@
 - [ ] 0d439d0 T0.6 主題、色彩 token、字體打包、視窗尺寸
 - [ ] dcc3dce — T0.8–T0.15 天文引擎（native/astronomy, hook/, lib/core/astro, 對照測試） [important]
 - [ ] 044b9bf T0.16 星曆核對除錯頁（lib/features/debug/、lib/ui/format/sky_format.dart、l10n）
+- [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
