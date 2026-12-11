@@ -9,3 +9,4 @@
 - [ ] 044b9bf T0.16 星曆核對除錯頁（lib/features/debug/、lib/ui/format/sky_format.dart、l10n）
 - [ ] 54c48c2 TC.1 教學內容格式（lib/core/content、assets/content/tutorials、docs/CONTENT_GUIDE.md、pubspec assets）
 - [ ] c99275c T0.17 跨平台一致性：integration_test/（裝置測試、引擎摘要與 golden）、test_driver/、test/engine_digest_test.dart、P0 截圖
+- [ ] 7c64ad6 TC.2 太陽觀測安全指南（assets/content/tutorials/solar-safety、index.json、test/core/content/solar_safety_content_test.dart） [important]
