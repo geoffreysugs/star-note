@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-11 — T0.6 主題與字體
+- 字體由 tool/fonts/build_fonts.py 從 Google Fonts 官方來源產生（可重現）：Fraunces（opsz 72、WONK 0、SOFT 50 的 400/600 靜態版）、IBM Plex Sans 400/500/600、IBM Plex Mono 400/500、Noto Serif TC 500/600（縮減為 Big5 常用字 + 介面與目錄用字，各約 2.6 MB）；授權檔 OFL-*.txt 一併打包
+- 中文黑體不打包，使用系統字體（Windows 微軟正黑體、Android Noto Sans CJK）以控制安裝檔大小
+- 色彩 token（Palette）× 三種外觀（夜間 / 白天 / 紅光），StarNoteTheme 擴充提供等寬表格數字樣式；Material 只借用元件，去掉陰影、小圓角、細線
+- 測試強制：紅光模式所有顏色綠藍通道為 0；夜間/白天主文字對比 ≥ 7:1、次要文字與強調色 ≥ 4.5:1（白天黃銅色因此由 #9A7433 加深為 #7D5C24）
+- Windows 視窗改為置中並限制在工作區內（不被工作列蓋住）
+- tool/screenshot_windows.ps1：啟動 App 擷取視窗畫面；截圖 docs/screenshots/p0/home-night.png 已目視確認中文明體與配色正確
+- 待辦：標題列仍是系統淺色、圖示仍是 Flutter 預設 → 已列為 T1.13
+- 驗證：analyze 無問題、17 項測試通過
+
 ## 2026-12-11 — T0.4 目錄結構、T0.5 多語系
 - T0.4：建立 core / features / ui / l10n 結構並寫入 docs/ARCHITECTURE.md；合併重複的殼層測試
 - T0.5：gen-l10n（輸出至 lib/l10n/generated，提交進 git 讓審查者不必先產生）；en、zh、zh_TW 三份 ARB；所有中文變體一律解析為繁中，其餘為英文；LocaleController 可即時切換（尚未持久化，待設定儲存）

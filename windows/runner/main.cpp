@@ -2,6 +2,8 @@
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
 
+#include <algorithm>
+
 #include "flutter_window.h"
 #include "utils.h"
 
@@ -25,8 +27,22 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project);
-  Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1440, 900);
+  // Open at a comfortable planning size, centred, and never larger than the
+  // work area (taskbar excluded). Sizes are logical; Win32Window scales them
+  // by the monitor DPI.
+  RECT work{};
+  ::SystemParametersInfo(SPI_GETWORKAREA, 0, &work, 0);
+  const double scale =
+      ::GetDpiForSystem() / static_cast<double>(USER_DEFAULT_SCREEN_DPI);
+  const int work_w = static_cast<int>((work.right - work.left) / scale);
+  const int work_h = static_cast<int>((work.bottom - work.top) / scale);
+  const int width = (std::min)(1280, work_w - 48);
+  const int height = (std::min)(820, work_h - 48);
+  Win32Window::Point origin(
+      static_cast<int>(work.left / scale) + (work_w - width) / 2,
+      static_cast<int>(work.top / scale) + (work_h - height) / 2);
+  Win32Window::Size size(width, height);
+
   // Window title follows the Windows display language. The Dart side owns
   // all other strings; this is the only native one, shown before Flutter
   // starts. "\u89C0\u661F\u624B\u5E16" is the Chinese product name.

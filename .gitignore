@@ -36,3 +36,5 @@ android/key.properties
 
 # Windows
 windows/flutter/ephemeral/
+tool/.venv/
+tool/fonts/.cache/
