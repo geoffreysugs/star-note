@@ -288,6 +288,7 @@ function Invoke-Gemini([string]$Prompt, [string]$Label) {
 }
 
 function Save-GeminiReviews([string]$msg) {
+    $ErrorActionPreference = 'Continue'
     Remove-Item -Recurse -Force $GeminiInput -ErrorAction SilentlyContinue
     git add docs/reviews 2>$null
     git commit -q -m $msg 2>$null | Out-Null
@@ -351,6 +352,8 @@ $list
 
 # ---------- 上傳到 GitHub（由腳本執行，AI 本身不能 push；只做一般 push，絕不強制覆蓋） ----------
 function Push-Remote {
+    # git 會把一般進度訊息寫到 stderr；PS 5.1 在 Stop 模式下會把它當成致命錯誤而結束整個腳本
+    $ErrorActionPreference = 'Continue'
     if (-not (git remote 2>$null | Select-String -SimpleMatch 'origin')) { return }
     $out = (git push origin HEAD 2>&1) -join "`n"
     if ($LASTEXITCODE -eq 0) { Write-Log '已上傳到 GitHub。' }
@@ -359,6 +362,7 @@ function Push-Remote {
 
 # ---------- 多線合併（一般 merge，絕不 reset / 強制） ----------
 function Sync-Lanes {
+    $ErrorActionPreference = 'Continue'   # 同 Push-Remote：git merge 的 stderr 不可結束腳本
     if (Test-Path (Join-Path (git rev-parse --git-dir) 'MERGE_HEAD')) {
         return   # 上一輪留下未完成的合併，交給 Claude 處理
     }
@@ -385,6 +389,7 @@ $who = if ($Lane) { "支線 $Lane" } else { '主線' }
 Write-Log "自動接力啟動（$who，專案：$Root）。建立 scripts\STOP 檔案即可停止。"
 $done = 0
 while (-not (Test-Path $StopFile)) {
+  try {
     Sync-Lanes
     if ((Get-OpenTaskCount) -eq 0) {
         if ($useReview) { Invoke-Review; Invoke-GeminiIfImportant }
@@ -402,6 +407,12 @@ while (-not (Test-Path $StopFile)) {
     Push-Remote
     if ($Once) { break }
     if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
+  } catch {
+    # 任何意外錯誤都記下來並稍後重試，不讓整條線默默停掉
+    Write-Log "意外錯誤（5 分鐘後重試）：$($_.Exception.Message) @ $($_.InvocationInfo.ScriptLineNumber)"
+    if ($Once) { break }
+    Start-Sleep -Seconds 300
+  }
 }
 Write-Log '自動接力已停止。'
 if (Test-Path $StopFile) { Remove-Item $StopFile }
