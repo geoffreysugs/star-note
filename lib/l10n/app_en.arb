@@ -275,5 +275,160 @@
   "moonQuarterLast": "Last quarter",
   "@moonQuarterLast": {
     "description": "Lunar phase name."
+  },
+  "homeNoLocation": "No location chosen",
+  "@homeNoLocation": {
+    "description": "Home screen line when the user has not saved any observing location."
+  },
+  "homeChooseLocation": "Locations",
+  "@homeChooseLocation": {
+    "description": "Home screen button that opens the list of saved observing locations."
+  },
+  "locationsTitle": "Locations",
+  "@locationsTitle": {
+    "description": "Title of the page listing saved observing locations."
+  },
+  "locationsAdd": "Add",
+  "@locationsAdd": {
+    "description": "App bar button that starts a new observing location."
+  },
+  "locationsEmpty": "No saved locations yet. Add one with its latitude, longitude and elevation.",
+  "@locationsEmpty": {
+    "description": "Shown on the locations page when the list is empty."
+  },
+  "locationsInUse": "in use",
+  "@locationsInUse": {
+    "description": "Small tag next to the location the lists are computed for."
+  },
+  "locationsEdit": "Edit",
+  "@locationsEdit": {
+    "description": "Row button that opens a saved location for editing."
+  },
+  "locationsSaveFailed": "The locations could not be saved. Try again.",
+  "@locationsSaveFailed": {
+    "description": "Snackbar when writing the saved locations file fails."
+  },
+  "locationsSetAside": "The saved locations file could not be read, so it was kept aside as {path} and the list starts empty.",
+  "@locationsSetAside": {
+    "description": "Notice when the saved file is corrupt and was renamed instead of deleted.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "siteNewTitle": "New location",
+  "@siteNewTitle": {
+    "description": "Title of the editor when adding a location."
+  },
+  "siteEditTitle": "Edit location",
+  "@siteEditTitle": {
+    "description": "Title of the editor for an existing location."
+  },
+  "siteName": "Name",
+  "@siteName": {
+    "description": "Field label: the user's name for the location."
+  },
+  "siteNameHint": "e.g. Back garden, Hehuan Mountain",
+  "@siteNameHint": {
+    "description": "Example names for a location."
+  },
+  "siteLatitude": "Latitude",
+  "@siteLatitude": {
+    "description": "Field label."
+  },
+  "siteLongitude": "Longitude",
+  "@siteLongitude": {
+    "description": "Field label."
+  },
+  "siteCoordinateHelp": "Decimal (24.137) or degrees, minutes, seconds (24°08′13″N). South and west are negative.",
+  "@siteCoordinateHelp": {
+    "description": "Explains the accepted coordinate formats."
+  },
+  "siteElevation": "Elevation (m)",
+  "@siteElevation": {
+    "description": "Field label: height above sea level in metres."
+  },
+  "siteTimeZone": "Time zone",
+  "@siteTimeZone": {
+    "description": "Section label."
+  },
+  "siteTimeZoneAuto": "Found from the coordinates.",
+  "@siteTimeZoneAuto": {
+    "description": "Note under the time zone when it was looked up from latitude and longitude."
+  },
+  "siteTimeZoneLoading": "Loading time zone data…",
+  "@siteTimeZoneLoading": {
+    "description": "Shown while the coordinate-to-time-zone data is read."
+  },
+  "siteTimeZonePending": "Shown once the coordinates are filled in.",
+  "@siteTimeZonePending": {
+    "description": "Time zone placeholder before valid coordinates are entered."
+  },
+  "siteTimeZoneManual": "Set the time zone by hand",
+  "@siteTimeZoneManual": {
+    "description": "Switch label; for places near a border or that keep a different clock."
+  },
+  "siteTimeZoneField": "IANA zone, e.g. Asia/Taipei",
+  "@siteTimeZoneField": {
+    "description": "Label of the manual time zone field."
+  },
+  "siteSave": "Save",
+  "@siteSave": {
+    "description": "Saves the location."
+  },
+  "siteDelete": "Delete this location",
+  "@siteDelete": {
+    "description": "Button in the editor of an existing location."
+  },
+  "siteDeleteConfirm": "Delete “{name}”?",
+  "@siteDeleteConfirm": {
+    "description": "Title of the delete confirmation dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "siteDeleteBody": "This cannot be undone.",
+  "@siteDeleteBody": {
+    "description": "Body of the delete confirmation dialog."
+  },
+  "siteDeleteAction": "Delete",
+  "@siteDeleteAction": {
+    "description": "Confirms deletion."
+  },
+  "dialogCancel": "Cancel",
+  "@dialogCancel": {
+    "description": "Generic dialog cancel button."
+  },
+  "siteErrorName": "Enter a name.",
+  "@siteErrorName": {
+    "description": "Validation error."
+  },
+  "siteErrorNameLong": "At most {max} characters.",
+  "@siteErrorNameLong": {
+    "description": "Validation error.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "siteErrorLatitude": "Not a latitude between −90° and 90°.",
+  "@siteErrorLatitude": {
+    "description": "Validation error."
+  },
+  "siteErrorLongitude": "Not a longitude between −180° and 180°.",
+  "@siteErrorLongitude": {
+    "description": "Validation error."
+  },
+  "siteErrorElevation": "Elevation must be between −500 and 9000 m.",
+  "@siteErrorElevation": {
+    "description": "Validation error."
+  },
+  "siteErrorTimeZone": "Not a known time zone.",
+  "@siteErrorTimeZone": {
+    "description": "Validation error for the manual time zone field."
   }
 }

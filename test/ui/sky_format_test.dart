@@ -42,4 +42,15 @@ void main() {
       'UTC${m}03:30',
     );
   });
+
+  test('site coordinates and elevation', () {
+    expect(SkyFormat.latitude(25.033), '25.0330° N');
+    expect(SkyFormat.latitude(-33.86849), '33.8685° S');
+    expect(SkyFormat.latitude(-0.00001), '0.0000° N');
+    expect(SkyFormat.longitude(121.565), '121.5650° E');
+    expect(SkyFormat.longitude(-155.47), '155.4700° W');
+    expect(SkyFormat.elevation(3275.4), '3275 m');
+    expect(SkyFormat.elevation(-430), '${m}430 m');
+    expect(SkyFormat.elevation(-0.2), '0 m');
+  });
 }

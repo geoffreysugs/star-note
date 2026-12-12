@@ -217,6 +217,117 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get moonQuarterLast => '下弦';
+
+  @override
+  String get homeNoLocation => '尚未選擇地點';
+
+  @override
+  String get homeChooseLocation => '地點';
+
+  @override
+  String get locationsTitle => '地點';
+
+  @override
+  String get locationsAdd => '新增';
+
+  @override
+  String get locationsEmpty => '還沒有存任何地點。新增一個常去的觀測地，填上緯經度與海拔即可。';
+
+  @override
+  String get locationsInUse => '使用中';
+
+  @override
+  String get locationsEdit => '編輯';
+
+  @override
+  String get locationsSaveFailed => '地點沒有存成功，請再試一次。';
+
+  @override
+  String locationsSetAside(String path) {
+    return '原本的地點檔讀不出來，已改名保留為 $path，清單從空白開始。';
+  }
+
+  @override
+  String get siteNewTitle => '新增地點';
+
+  @override
+  String get siteEditTitle => '編輯地點';
+
+  @override
+  String get siteName => '名稱';
+
+  @override
+  String get siteNameHint => '例如：自家頂樓、合歡山武嶺';
+
+  @override
+  String get siteLatitude => '緯度';
+
+  @override
+  String get siteLongitude => '經度';
+
+  @override
+  String get siteCoordinateHelp => '可填小數（24.137）或度分秒（24°08′13″N）。南緯、西經為負。';
+
+  @override
+  String get siteElevation => '海拔（公尺）';
+
+  @override
+  String get siteTimeZone => '時區';
+
+  @override
+  String get siteTimeZoneAuto => '依座標判斷。';
+
+  @override
+  String get siteTimeZoneLoading => '正在讀取時區資料…';
+
+  @override
+  String get siteTimeZonePending => '填好座標後顯示。';
+
+  @override
+  String get siteTimeZoneManual => '手動指定時區';
+
+  @override
+  String get siteTimeZoneField => 'IANA 時區，如 Asia/Taipei';
+
+  @override
+  String get siteSave => '儲存';
+
+  @override
+  String get siteDelete => '刪除這個地點';
+
+  @override
+  String siteDeleteConfirm(String name) {
+    return '刪除「$name」？';
+  }
+
+  @override
+  String get siteDeleteBody => '刪除後無法復原。';
+
+  @override
+  String get siteDeleteAction => '刪除';
+
+  @override
+  String get dialogCancel => '取消';
+
+  @override
+  String get siteErrorName => '請填名稱。';
+
+  @override
+  String siteErrorNameLong(int max) {
+    return '名稱最多 $max 個字。';
+  }
+
+  @override
+  String get siteErrorLatitude => '看不懂這個緯度，範圍是 −90° 到 90°。';
+
+  @override
+  String get siteErrorLongitude => '看不懂這個經度，範圍是 −180° 到 180°。';
+
+  @override
+  String get siteErrorElevation => '海拔要在 −500 到 9000 公尺之間。';
+
+  @override
+  String get siteErrorTimeZone => '沒有這個時區。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -431,4 +542,115 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get moonQuarterLast => '下弦';
+
+  @override
+  String get homeNoLocation => '尚未選擇地點';
+
+  @override
+  String get homeChooseLocation => '地點';
+
+  @override
+  String get locationsTitle => '地點';
+
+  @override
+  String get locationsAdd => '新增';
+
+  @override
+  String get locationsEmpty => '還沒有存任何地點。新增一個常去的觀測地，填上緯經度與海拔即可。';
+
+  @override
+  String get locationsInUse => '使用中';
+
+  @override
+  String get locationsEdit => '編輯';
+
+  @override
+  String get locationsSaveFailed => '地點沒有存成功，請再試一次。';
+
+  @override
+  String locationsSetAside(String path) {
+    return '原本的地點檔讀不出來，已改名保留為 $path，清單從空白開始。';
+  }
+
+  @override
+  String get siteNewTitle => '新增地點';
+
+  @override
+  String get siteEditTitle => '編輯地點';
+
+  @override
+  String get siteName => '名稱';
+
+  @override
+  String get siteNameHint => '例如：自家頂樓、合歡山武嶺';
+
+  @override
+  String get siteLatitude => '緯度';
+
+  @override
+  String get siteLongitude => '經度';
+
+  @override
+  String get siteCoordinateHelp => '可填小數（24.137）或度分秒（24°08′13″N）。南緯、西經為負。';
+
+  @override
+  String get siteElevation => '海拔（公尺）';
+
+  @override
+  String get siteTimeZone => '時區';
+
+  @override
+  String get siteTimeZoneAuto => '依座標判斷。';
+
+  @override
+  String get siteTimeZoneLoading => '正在讀取時區資料…';
+
+  @override
+  String get siteTimeZonePending => '填好座標後顯示。';
+
+  @override
+  String get siteTimeZoneManual => '手動指定時區';
+
+  @override
+  String get siteTimeZoneField => 'IANA 時區，如 Asia/Taipei';
+
+  @override
+  String get siteSave => '儲存';
+
+  @override
+  String get siteDelete => '刪除這個地點';
+
+  @override
+  String siteDeleteConfirm(String name) {
+    return '刪除「$name」？';
+  }
+
+  @override
+  String get siteDeleteBody => '刪除後無法復原。';
+
+  @override
+  String get siteDeleteAction => '刪除';
+
+  @override
+  String get dialogCancel => '取消';
+
+  @override
+  String get siteErrorName => '請填名稱。';
+
+  @override
+  String siteErrorNameLong(int max) {
+    return '名稱最多 $max 個字。';
+  }
+
+  @override
+  String get siteErrorLatitude => '看不懂這個緯度，範圍是 −90° 到 90°。';
+
+  @override
+  String get siteErrorLongitude => '看不懂這個經度，範圍是 −180° 到 180°。';
+
+  @override
+  String get siteErrorElevation => '海拔要在 −500 到 9000 公尺之間。';
+
+  @override
+  String get siteErrorTimeZone => '沒有這個時區。';
 }

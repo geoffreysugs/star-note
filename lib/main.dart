@@ -1,7 +1,35 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart'
+    show MissingPluginException, PlatformException;
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'core/geo/site_store.dart';
+import 'features/location/app_storage.dart';
+import 'features/location/site_controller.dart';
 
-void main() {
-  runApp(const StarNoteApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final SiteController sites = SiteController(await _siteStore());
+  // The file is a few kilobytes; reading it first avoids a flash of the
+  // "no location" state.
+  await sites.load();
+  runApp(StarNoteApp(siteController: sites));
+}
+
+/// Saved sites live in the app's private folder; if the platform gives none,
+/// the app still runs and keeps them for this session only.
+Future<SiteStore> _siteStore() async {
+  try {
+    final Directory? dir = await AppStorage.directory();
+    if (dir != null) {
+      return FileSiteStore(dir);
+    }
+  } on PlatformException {
+    // Fall through to memory.
+  } on MissingPluginException {
+    // Fall through to memory.
+  }
+  return MemorySiteStore();
 }

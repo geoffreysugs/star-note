@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — T1.3b 地點資料模型與地點選擇頁
+- 資料：lib/core/geo/observing_site.dart（ObservingSite：名稱 ≤60 字、緯經度、海拔 −500～9000 m、IANA 時區、timeZoneManual；SiteBook：不可變、保留加入順序、選中 id 失效時退回第一筆、formatVersion 1，遇到較新版本拒讀而不丟欄位）
+- 輸入：lib/core/geo/coordinate_input.dart 讀 `25.033`、`−33.868`、`24°08′13″N`、`121 33 54 E`、`121:33.9E`；符號與半球字母並用、分秒 ≥60、非末欄小數皆拒絕
+- 儲存：lib/core/geo/site_store.dart FileSiteStore（寫 .tmp 再 rename，崩潰不毀舊檔；讀不出時改名為 sites.json.unreadable-<UTC 時間戳> 保留，不刪）、MemorySiteStore（測試、無資料夾時退路）
+- 資料夾：lib/features/location/app_storage.dart——Windows 用 %APPDATA%\io.starnote\Star Note（與 path_provider 相同，日後換 plugin 不搬家）；Android 由 MainActivity 的 `io.starnote/storage` channel 回傳 filesDir。不用 plugin 是因為 Windows plugin 建置需要開發人員模式（symlink）
+- 狀態：SiteController（ValueNotifier；變更立即顯示，存檔依序排隊，失敗回報但不卡住後續）、TimeZoneGridSource（時區格網在 isolate 解析、只載一次）、LocationScope（InheritedWidget，放在 MaterialApp.builder）；main.dart 啟動時先讀檔，避免閃過「尚未選擇地點」
+- 介面：首頁顯示使用中地點與座標；地點頁（目錄式條列，使用中以左側黃銅細線＋「使用中」字樣標示，點列即切換並返回）；編輯頁（錯誤在第一次按儲存後才出現並即時更新、時區行顯示 zone + UTC 偏移、手動時區開關、刪除需確認）
+- 本輪修正：SiteController 的存檔佇列原本從建構時的已完成 Future 開始串接；widget 測試在 setUp（真實 zone）建立 controller、在 fake-async zone 存檔，串接永遠不會完成，整個 flutter test 卡住 20 分鐘以上。改成沒有進行中存檔時直接開始，完成後清空。地點頁測試的 tapVisible 也改為先捲動到懶載入清單下方的「刪除」按鈕
+- 審美檢查（DESIGN.md §8）：灰階下使用中靠左線＋文字仍可辨 ✓；強調色只有黃銅（刪除鍵與讀檔警告用 signal 警示色，屬警告用途）✓；無裝飾元素 ✓；座標、海拔、時區偏移用 figures 等寬字 ✓；目錄式條列、無卡片陰影 ✓；紅光模式沿用 palette，無自訂色 ✓；360 與 1440 寬中文長名稱測試無溢位 ✓
+- 順帶：dart format 重排了 test/core/content/solar_safety_content_test.dart（只有空白，CI 格式檢查需要）
+- 待注意：Android 實機未跑（channel 只在 MainActivity）；存檔失敗時記憶體已改、檔案未改，重開 App 會回到舊值（已顯示提示）；地名搜尋、地圖點選、GPS 留待 T1.3c–e
+- 驗證：analyze 無問題、270 項測試全過、Windows debug 建置通過
+
 ## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
 - 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
 - 事實來源：本日讀官方 hnsky.org/astap.htm（版本 2026.11.29、星表文字建議、自動選表邏輯、解析失敗檢查清單、安裝位置）；各星表確切視野範圍官方只以圖表呈現，文中寫「以官方對照圖為準」

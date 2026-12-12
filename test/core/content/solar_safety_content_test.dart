@@ -16,16 +16,18 @@ void main() {
     );
   });
 
-  test('the guide ships as a beginner safety tutorial with no prerequisites',
-      () {
-    final TutorialEntry guide = index.tutorials.firstWhere(
-      (TutorialEntry t) => t.id == solarSafetyId,
-    );
-    expect(guide.category, TutorialCategory.safety);
-    expect(guide.solar, isTrue);
-    expect(guide.level, TutorialLevel.beginner);
-    expect(guide.requires, isEmpty);
-  });
+  test(
+    'the guide ships as a beginner safety tutorial with no prerequisites',
+    () {
+      final TutorialEntry guide = index.tutorials.firstWhere(
+        (TutorialEntry t) => t.id == solarSafetyId,
+      );
+      expect(guide.category, TutorialCategory.safety);
+      expect(guide.solar, isTrue);
+      expect(guide.level, TutorialLevel.beginner);
+      expect(guide.requires, isEmpty);
+    },
+  );
 
   // Each entry: what the point protects against, then a phrase that must
   // appear in zh_TW and in en.
@@ -48,9 +50,8 @@ void main() {
 
   for (final ContentLang lang in ContentLang.values) {
     test('${lang.code} keeps every critical warning', () {
-      final String text = File(
-        '$tutorialsRoot/$solarSafetyId/${lang.code}.md',
-      ).readAsStringSync();
+      final String text = File('$tutorialsRoot/$solarSafetyId/${lang.code}.md')
+          .readAsStringSync();
       final List<String> missing = <String>[
         for (final MapEntry<String, (String, String)> e in mustSay.entries)
           if (!text.contains(lang == ContentLang.en ? e.value.$2 : e.value.$1))

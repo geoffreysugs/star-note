@@ -509,6 +509,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last quarter'**
   String get moonQuarterLast;
+
+  /// Home screen line when the user has not saved any observing location.
+  ///
+  /// In en, this message translates to:
+  /// **'No location chosen'**
+  String get homeNoLocation;
+
+  /// Home screen button that opens the list of saved observing locations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get homeChooseLocation;
+
+  /// Title of the page listing saved observing locations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get locationsTitle;
+
+  /// App bar button that starts a new observing location.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get locationsAdd;
+
+  /// Shown on the locations page when the list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved locations yet. Add one with its latitude, longitude and elevation.'**
+  String get locationsEmpty;
+
+  /// Small tag next to the location the lists are computed for.
+  ///
+  /// In en, this message translates to:
+  /// **'in use'**
+  String get locationsInUse;
+
+  /// Row button that opens a saved location for editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get locationsEdit;
+
+  /// Snackbar when writing the saved locations file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The locations could not be saved. Try again.'**
+  String get locationsSaveFailed;
+
+  /// Notice when the saved file is corrupt and was renamed instead of deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved locations file could not be read, so it was kept aside as {path} and the list starts empty.'**
+  String locationsSetAside(String path);
+
+  /// Title of the editor when adding a location.
+  ///
+  /// In en, this message translates to:
+  /// **'New location'**
+  String get siteNewTitle;
+
+  /// Title of the editor for an existing location.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit location'**
+  String get siteEditTitle;
+
+  /// Field label: the user's name for the location.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get siteName;
+
+  /// Example names for a location.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Back garden, Hehuan Mountain'**
+  String get siteNameHint;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get siteLatitude;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get siteLongitude;
+
+  /// Explains the accepted coordinate formats.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal (24.137) or degrees, minutes, seconds (24°08′13″N). South and west are negative.'**
+  String get siteCoordinateHelp;
+
+  /// Field label: height above sea level in metres.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation (m)'**
+  String get siteElevation;
+
+  /// Section label.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get siteTimeZone;
+
+  /// Note under the time zone when it was looked up from latitude and longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Found from the coordinates.'**
+  String get siteTimeZoneAuto;
+
+  /// Shown while the coordinate-to-time-zone data is read.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading time zone data…'**
+  String get siteTimeZoneLoading;
+
+  /// Time zone placeholder before valid coordinates are entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown once the coordinates are filled in.'**
+  String get siteTimeZonePending;
+
+  /// Switch label; for places near a border or that keep a different clock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the time zone by hand'**
+  String get siteTimeZoneManual;
+
+  /// Label of the manual time zone field.
+  ///
+  /// In en, this message translates to:
+  /// **'IANA zone, e.g. Asia/Taipei'**
+  String get siteTimeZoneField;
+
+  /// Saves the location.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get siteSave;
+
+  /// Button in the editor of an existing location.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this location'**
+  String get siteDelete;
+
+  /// Title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String siteDeleteConfirm(String name);
+
+  /// Body of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get siteDeleteBody;
+
+  /// Confirms deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get siteDeleteAction;
+
+  /// Generic dialog cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get siteErrorName;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} characters.'**
+  String siteErrorNameLong(int max);
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a latitude between −90° and 90°.'**
+  String get siteErrorLatitude;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a longitude between −180° and 180°.'**
+  String get siteErrorLongitude;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation must be between −500 and 9000 m.'**
+  String get siteErrorElevation;
+
+  /// Validation error for the manual time zone field.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a known time zone.'**
+  String get siteErrorTimeZone;
 }
 
 class _AppLocalizationsDelegate

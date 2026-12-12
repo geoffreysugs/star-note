@@ -217,4 +217,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moonQuarterLast => 'Last quarter';
+
+  @override
+  String get homeNoLocation => 'No location chosen';
+
+  @override
+  String get homeChooseLocation => 'Locations';
+
+  @override
+  String get locationsTitle => 'Locations';
+
+  @override
+  String get locationsAdd => 'Add';
+
+  @override
+  String get locationsEmpty =>
+      'No saved locations yet. Add one with its latitude, longitude and elevation.';
+
+  @override
+  String get locationsInUse => 'in use';
+
+  @override
+  String get locationsEdit => 'Edit';
+
+  @override
+  String get locationsSaveFailed =>
+      'The locations could not be saved. Try again.';
+
+  @override
+  String locationsSetAside(String path) {
+    return 'The saved locations file could not be read, so it was kept aside as $path and the list starts empty.';
+  }
+
+  @override
+  String get siteNewTitle => 'New location';
+
+  @override
+  String get siteEditTitle => 'Edit location';
+
+  @override
+  String get siteName => 'Name';
+
+  @override
+  String get siteNameHint => 'e.g. Back garden, Hehuan Mountain';
+
+  @override
+  String get siteLatitude => 'Latitude';
+
+  @override
+  String get siteLongitude => 'Longitude';
+
+  @override
+  String get siteCoordinateHelp =>
+      'Decimal (24.137) or degrees, minutes, seconds (24°08′13″N). South and west are negative.';
+
+  @override
+  String get siteElevation => 'Elevation (m)';
+
+  @override
+  String get siteTimeZone => 'Time zone';
+
+  @override
+  String get siteTimeZoneAuto => 'Found from the coordinates.';
+
+  @override
+  String get siteTimeZoneLoading => 'Loading time zone data…';
+
+  @override
+  String get siteTimeZonePending => 'Shown once the coordinates are filled in.';
+
+  @override
+  String get siteTimeZoneManual => 'Set the time zone by hand';
+
+  @override
+  String get siteTimeZoneField => 'IANA zone, e.g. Asia/Taipei';
+
+  @override
+  String get siteSave => 'Save';
+
+  @override
+  String get siteDelete => 'Delete this location';
+
+  @override
+  String siteDeleteConfirm(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get siteDeleteBody => 'This cannot be undone.';
+
+  @override
+  String get siteDeleteAction => 'Delete';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get siteErrorName => 'Enter a name.';
+
+  @override
+  String siteErrorNameLong(int max) {
+    return 'At most $max characters.';
+  }
+
+  @override
+  String get siteErrorLatitude => 'Not a latitude between −90° and 90°.';
+
+  @override
+  String get siteErrorLongitude => 'Not a longitude between −180° and 180°.';
+
+  @override
+  String get siteErrorElevation => 'Elevation must be between −500 and 9000 m.';
+
+  @override
+  String get siteErrorTimeZone => 'Not a known time zone.';
 }

@@ -4,11 +4,16 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import 'core/geo/observing_site.dart';
+import 'core/geo/site_store.dart';
 import 'features/debug/ephemeris_page.dart';
+import 'features/location/locations_page.dart';
+import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
+import 'ui/format/sky_format.dart';
 import 'ui/theme/app_theme.dart';
 import 'ui/theme/palette.dart';
 
@@ -18,6 +23,8 @@ class StarNoteApp extends StatefulWidget {
     super.key,
     this.localeController,
     this.appearanceController,
+    this.siteController,
+    this.timeZones,
     this.home,
   });
 
@@ -26,6 +33,13 @@ class StarNoteApp extends StatefulWidget {
 
   /// Injected for tests; the app creates its own otherwise.
   final AppearanceController? appearanceController;
+
+  /// Saved locations. Without one the app keeps locations in memory only
+  /// (tests); main.dart passes one backed by a file.
+  final SiteController? siteController;
+
+  /// Coordinate → time zone grid; loaded from assets when not given.
+  final TimeZoneGridSource? timeZones;
 
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
@@ -39,6 +53,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.localeController ?? LocaleController();
   late final AppearanceController _appearance =
       widget.appearanceController ?? AppearanceController();
+  late final SiteController _sites =
+      widget.siteController ?? (SiteController(MemorySiteStore())..load());
+  late final TimeZoneGridSource _timeZones =
+      widget.timeZones ?? TimeZoneGridSource();
 
   @override
   void dispose() {
@@ -47,6 +65,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.appearanceController == null) {
       _appearance.dispose();
+    }
+    if (widget.siteController == null) {
+      _sites.dispose();
     }
     super.dispose();
   }
@@ -74,6 +95,11 @@ class _StarNoteAppState extends State<StarNoteApp> {
             List<Locale>? preferred,
             Iterable<Locale> _,
           ) => resolveAppLocale(preferred),
+          builder: (BuildContext context, Widget? child) => LocationScope(
+            sites: _sites,
+            timeZones: _timeZones,
+            child: child ?? const SizedBox.shrink(),
+          ),
           home: widget.home ?? const _PlaceholderHome(),
         );
       },
@@ -105,6 +131,8 @@ class _PlaceholderHome extends StatelessWidget {
                   ?.copyWith(color: p.muted),
             ),
             const SizedBox(height: 24),
+            const _CurrentSite(),
+            const SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -116,6 +144,46 @@ class _PlaceholderHome extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The location in use, with a way to change it.
+class _CurrentSite extends StatelessWidget {
+  const _CurrentSite();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final SiteController sites = LocationScope.of(context).sites;
+    return ListenableBuilder(
+      listenable: sites,
+      builder: (BuildContext context, Widget? _) {
+        final ObservingSite? site = sites.value.selected;
+        return Column(
+          children: <Widget>[
+            Text(
+              site?.name ?? l10n.homeNoLocation,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (site != null)
+              Text(
+                '${SkyFormat.latitude(site.latitudeDeg)}  '
+                '${SkyFormat.longitude(site.longitudeDeg)}',
+                style: sn.figures(size: 12, muted: true),
+              ),
+            TextButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (BuildContext _) => const LocationsPage(),
+                ),
+              ),
+              child: Text(l10n.homeChooseLocation),
+            ),
+          ],
+        );
+      },
     );
   }
 }

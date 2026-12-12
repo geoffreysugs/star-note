@@ -1,0 +1,135 @@
+import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/geo/observing_site.dart';
+import '../../core/geo/site_store.dart';
+import '../../core/geo/time_zone_grid.dart';
+
+/// Holds the [SiteBook] for the app and writes every change to a
+/// [SiteStore].
+class SiteController extends ValueNotifier<SiteBook> {
+  SiteController(this.store, {this._newId}) : super(SiteBook());
+
+  final SiteStore store;
+  final String Function()? _newId;
+  int _counter = 0;
+
+  /// False until [load] has finished.
+  bool get loaded => _loaded;
+  bool _loaded = false;
+
+  /// Where unreadable saved data was moved by [load], if that happened.
+  String? get setAsidePath => _setAsidePath;
+  String? _setAsidePath;
+
+  /// Reads the saved book. Unreadable data is moved aside (never deleted)
+  /// and the app starts with an empty book.
+  Future<void> load() async {
+    try {
+      value = await store.load();
+    } on FormatException {
+      _setAsidePath = await store.setAsideUnreadable();
+      value = SiteBook();
+    }
+    _loaded = true;
+    notifyListeners();
+  }
+
+  /// A fresh id for a new site.
+  String newId() {
+    final String Function()? f = _newId;
+    if (f != null) {
+      return f();
+    }
+    _counter++;
+    return '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
+        '-${_counter.toRadixString(36)}';
+  }
+
+  /// Adds or replaces [site]; a new site becomes the one in use.
+  Future<void> put(ObservingSite site) {
+    final bool isNew = value.byId(site.id) == null;
+    return _commit(value.put(site, select: isNew));
+  }
+
+  Future<void> remove(String id) => _commit(value.remove(id));
+
+  Future<void> select(String id) => _commit(value.select(id));
+
+  /// Shows the change at once, then saves. Saves run one at a time in
+  /// order, so an older book never lands after a newer one.
+  ///
+  /// With nothing in flight the save starts right away instead of chaining
+  /// onto a finished future: such a future belongs to the zone the
+  /// controller was made in, and waiting on it from another zone (a widget
+  /// test's fake clock) would never finish.
+  Future<void> _commit(SiteBook next) {
+    value = next;
+    final Future<void>? previous = _pending;
+    final Future<void> write = previous == null
+        ? store.save(next)
+        : previous.then((_) => store.save(next));
+    late final Future<void> settled;
+    settled = write.catchError((Object _) {}).whenComplete(() {
+      if (identical(_pending, settled)) {
+        _pending = null;
+      }
+    });
+    _pending = settled;
+    return write;
+  }
+
+  /// The last save still running, if any.
+  Future<void>? _pending;
+}
+
+/// Loads the coordinate → time zone grid off the UI thread, once.
+class TimeZoneGridSource {
+  TimeZoneGridSource([Future<TimeZoneGrid> Function()? loader])
+    : _loader = loader ?? _fromAssets;
+
+  /// A source that already has its grid (tests).
+  TimeZoneGridSource.ready(TimeZoneGrid grid)
+    : _loader = (() => Future<TimeZoneGrid>.value(grid));
+
+  final Future<TimeZoneGrid> Function() _loader;
+  Future<TimeZoneGrid>? _grid;
+
+  Future<TimeZoneGrid> get grid => _grid ??= _loader();
+
+  static Future<TimeZoneGrid> _fromAssets() async {
+    final ByteData data = await rootBundle.load('assets/geo/timezones.bin');
+    final Uint8List bytes = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
+    return Isolate.run(() => TimeZoneGrid.parse(bytes));
+  }
+}
+
+/// Makes the site controller and time zone grid available to the pages.
+class LocationScope extends InheritedWidget {
+  const LocationScope({
+    super.key,
+    required this.sites,
+    required this.timeZones,
+    required super.child,
+  });
+
+  final SiteController sites;
+  final TimeZoneGridSource timeZones;
+
+  static LocationScope of(BuildContext context) {
+    final LocationScope? scope = context
+        .dependOnInheritedWidgetOfExactType<LocationScope>();
+    assert(scope != null, 'No LocationScope above this widget');
+    return scope!;
+  }
+
+  @override
+  bool updateShouldNotify(LocationScope oldWidget) =>
+      sites != oldWidget.sites || timeZones != oldWidget.timeZones;
+}

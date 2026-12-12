@@ -33,7 +33,7 @@
 ## P1 核心清單 (v0.5)
 - T1.3 地點（拆成以下子任務）
   - [x] T1.3a 時區解析：座標 → IANA 時區（離線四元樹，timezone-boundary-builder 2026f，ODbL）、夏令時間與當地時間 ↔ UTC（package:timezone）（lib/core/geo/；邊界附近精度約 1.6 km，公海用經度時區）
-  - [ ] T1.3b 地點資料模型與常用地點（儲存、新增/改名/刪除、手動輸入座標與海拔、可手動改時區）+ 地點選擇頁
+  - [x] T1.3b 地點資料模型與常用地點（儲存、新增/改名/刪除、手動輸入座標與海拔、可手動改時區）+ 地點選擇頁（ObservingSite / SiteBook 存成 JSON 檔 sites.json，原子寫入、讀不出的檔改名保留；座標可填小數或度分秒；時區依座標自動判斷或手填 IANA；資料夾 Windows %APPDATA%\io.starnote\Star Note、Android filesDir 經 MainActivity channel，不用 plugin）
   - [ ] T1.3c 地名搜尋（Nominatim：遵守使用政策——每秒 ≤ 1 次、識別用 User-Agent、不自動完成、結果快取；顯示 © OpenStreetMap 標示）
   - [ ] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）
   - [ ] T1.3e Android GPS 定位（權限說明與拒絕時的處理）[important]

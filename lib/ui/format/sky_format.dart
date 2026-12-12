@@ -79,6 +79,24 @@ abstract final class SkyFormat {
     return 'UTC$sign${_two(a ~/ 60)}:${_two(a % 60)}';
   }
 
+  /// Latitude as `25.0330° N` (four places, about 11 m).
+  static String latitude(double degrees) => _hemisphere(degrees, 'N', 'S');
+
+  /// Longitude as `121.5650° E`.
+  static String longitude(double degrees) => _hemisphere(degrees, 'E', 'W');
+
+  /// Elevation as `2862 m` (whole metres).
+  static String elevation(double metres) {
+    final int m = metres.round();
+    return '${m < 0 ? minus : ''}${m.abs()} m';
+  }
+
+  static String _hemisphere(double degrees, String plus, String minusSide) {
+    final String body = degrees.abs().toStringAsFixed(4);
+    final bool negative = degrees < 0 && double.parse(body) != 0;
+    return '$body° ${negative ? minusSide : plus}';
+  }
+
   static String _two(int v) => v.toString().padLeft(2, '0');
 
   static double _wrap(double v, double period) {
