@@ -1,0 +1,79 @@
+{
+  "source": "Falchi et al. 2016, doi:10.5880/GFZ.1.4.2016.001",
+  "naturalMcd": 0.1711684647858,
+  "cellsPerDegree": 20,
+  "sites": [
+    {
+      "site": "taipei_main_station",
+      "lat": 25.0478,
+      "lon": 121.517,
+      "atlasMcd": 8.85812,
+      "atlasRatio": 51.750887,
+      "cellQ": 184,
+      "cellRatio": 39.810717
+    },
+    {
+      "site": "hong_kong_mong_kok",
+      "lat": 22.3193,
+      "lon": 114.1694,
+      "atlasMcd": 8.557527,
+      "atlasRatio": 49.994762,
+      "cellQ": 186,
+      "cellRatio": 44.668359
+    },
+    {
+      "site": "hehuanshan_dark_sky_park",
+      "lat": 24.144,
+      "lon": 121.273,
+      "atlasMcd": 0.047905,
+      "atlasRatio": 0.27987,
+      "cellQ": 98,
+      "cellRatio": 0.281838
+    },
+    {
+      "site": "lulin_observatory",
+      "lat": 23.4686,
+      "lon": 120.8736,
+      "atlasMcd": 0.053227,
+      "atlasRatio": 0.310963,
+      "cellQ": 100,
+      "cellRatio": 0.316228
+    },
+    {
+      "site": "mauna_kea_summit",
+      "lat": 19.8207,
+      "lon": -155.4681,
+      "atlasMcd": 0.003358,
+      "atlasRatio": 0.019619,
+      "cellQ": 51,
+      "cellRatio": 0.018836
+    },
+    {
+      "site": "cerro_paranal",
+      "lat": -24.6275,
+      "lon": -70.4044,
+      "atlasMcd": 0.000215,
+      "atlasRatio": 0.001256,
+      "cellQ": 3,
+      "cellRatio": 0.001189
+    },
+    {
+      "site": "pacific_ocean",
+      "lat": 0.0,
+      "lon": -140.0,
+      "atlasMcd": 0.0,
+      "atlasRatio": 0.0,
+      "cellQ": 0,
+      "cellRatio": 0.0
+    },
+    {
+      "site": "fiji_taveuni_antimeridian",
+      "lat": -16.8,
+      "lon": 179.99,
+      "atlasMcd": 0.0,
+      "atlasRatio": 0.0,
+      "cellQ": 0,
+      "cellRatio": 0.0
+    }
+  ]
+}

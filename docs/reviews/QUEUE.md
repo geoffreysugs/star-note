@@ -13,6 +13,8 @@
 - [ ] 7c64ad6 TC.2 太陽觀測安全指南（assets/content/tutorials/solar-safety、index.json、test/core/content/solar_safety_content_test.dart） [important]
 - [ ] 1092e29 TC.3 SharpCap 入門（assets/content/tutorials/sharpcap-basics、index.json、solar_safety_content_test.dart 新增內文連結檢查；含拍太陽安全段落） [important]
 - [ ] 7789ae5 TC.4 PHD2 導星入門（assets/content/tutorials/phd2-basics、index.json、pubspec assets）
+- [ ] 5f991e4 T1.2〔支線:data〕目錄打包為 SQLite 資產（tool/catalog/build_sqlite.py、assets/data/catalog.sqlite、lib/core/data/catalog_database.dart、test/core/data/catalog_database_test.dart、pubspec、CI） [important]
+- [ ] f9de687 T1.4〔支線:data〕光害估算（tool/skyglow/、assets/data/skyglow.bin、assets/data/ATTRIBUTION.md、lib/core/data/sky_glow_atlas.dart、lib/core/sky/sky_brightness.dart、test/core/data/sky_glow_atlas_test.dart、test/core/sky/、test/fixtures/skyglow_reference.json、pubspec assets） [important]
 - [ ] 0f43279 T1.3a 時區解析（tool/geo/build_tz_grid.py、assets/geo/、lib/core/geo/、test/core/geo/、pubspec 加 timezone）
 - [ ] 11ed0f2 TC.5 N.I.N.A. 入門（assets/content/tutorials/nina-basics、index.json、pubspec assets）
 - [ ] afe794d TC.6 ASTAP 入門（assets/content/tutorials/astap-basics、index.json、nina-basics 連結、pubspec assets）

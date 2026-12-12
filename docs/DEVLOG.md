@@ -49,6 +49,36 @@
 - 共用檔：pubspec.yaml assets 加一行 solar-safety/
 - 待注意：屬太陽安全範圍，已標 [important] 待 Gemini 審；尚無截圖（純文字即可）；App 端的「濾鏡確認」流程（規則 13）屬主線畫面，應連到 tutorial:solar-safety
 - 驗證：analyze 無問題、88 項測試通過
+## 2026-12-11 — T1.4 光害估算〔支線:data〕
+- 資料來源評估：Falchi et al. 2016「World Atlas of Artificial Night Sky Brightness」（GFZ，DataCite 登記授權 CC BY-NC 4.0，30″ 格網、人造天頂亮度 mcd/m²，科學上的標準資料）採用；EOG VIIRS（CC BY 4.0）只有地面輻射量，要自己做大氣傳播模型，不採用；David Lorenz 2025 地圖集網頁未寫授權，不可打包。NC 條款與本 App「完全免費、不上架、無廣告」相容，已記在 ATTRIBUTION 與 PROJECT_PLAN 風險段：日後若有收費或廣告必須換資料
+- `tool/skyglow/build_skyglow.py`（只需 numpy；系統 Python 已有，venv 內 pip 安裝被權限擋下所以沒用 tifffile）：下載 653 MB zip（SHA256 鎖定）→ 解出 2.9 GB GeoTIFF，自寫最小 TIFF 讀取（無壓縮、128×128 tile、偏移非 4 位元組對齊）→ 每 3′（1/20°）格取 36 個像素的**中位數**（代表格內一般地點，不被單一路口或水庫拉偏）→ 存「人造/自然亮度比」的 log 量化 1 byte（每階 0.025 dex = 0.0625 mag，0 = 低於 0.1%）→ 5° tile、zlib 壓縮，全空 tile 不存
+  - 坑：原圖北緣 85.0541667°，列格線偏半個像素（PixelIsArea）；像素依中心點歸格，一格最多偏 460 m，遠小於格子本身
+  - 輸出 `assets/data/skyglow.bin` 3,053,017 bytes，緯度 60°S–90°N（原圖 60°S–85°N，以北補 0）；同時產生 `test/fixtures/skyglow_reference.json`（8 個地點的原解析度像素值與格值）
+- `lib/core/data/sky_glow_atlas.dart`：`SkyGlowAtlas.fromBytes/openAsset`、`sample(lat, lon)` → `SkyGlowSample(artificialRatio, covered)`；tile 用到才解壓（~10 KB），保留最近 8 個；格式版本不符、magic 錯、截斷、偏移錯都丟 `SkyGlowFormatException`；經度可 ±360 環繞，格網外（極區）回傳 0 並標 `covered: false`
+- `lib/core/sky/sky_brightness.dart`：`SkyBrightness`（天頂 mag/arcsec²、來源 atlas/userBortle/userSqm）；mcd/m² ↔ mag/arcsec²（L = 10.8×10⁴·10^(−0.4m) cd/m²，自然天空 22.0）、Bortle 等級（Wikipedia 所列 SQM 區間；8/9 以 17.80 分界為本專案約定）、肉眼極限星等（Unihedron 公式 NELM = 7.93 − 5·log10(10^(4.316−m/5)+1)）；使用者選 Bortle 時取該級中間值
+- 抽查（格值）：台北車站 17.97（Bortle 8）、旺角 17.85、合歡山暗空公園 21.73（Bortle 3）、鹿林天文台 21.70、毛納基 21.98、Paranal 22.00、太平洋 22.00
+- 測試：sky_brightness_test（換算、Bortle 邊界、NELM，31 項）、sky_glow_atlas_test（合成檔驗證讀取格式/邊界/環繞/錯誤處理；實際資產對照 fixture 逐點一致、格值與原解析度差 < 0.5 mag；台北/香港 ≥ Bortle 8、合歡山 ≤ 3、毛納基/Paranal ≤ 2，35 項）
+- 共用檔改動：pubspec.yaml assets 加一行 `assets/data/skyglow.bin`
+- 待注意：
+  - 地圖集是 2014–2015 年 VIIRS 資料，LED 化後多數城市實際更亮；UI 應標示「估算」並讓使用者修正（覆寫值的保存屬 T1.5 設備/地點資料）
+  - 3′ 格在城市邊緣誤差可達 1 mag 以上；評分模型（T1.6）應以 `mpsas` 為輸入，不要直接用 Bortle
+  - App「關於」頁需加入 Falchi 等人的引用（ATTRIBUTION.md 已列）
+  - 重建：`python tool/skyglow/build_skyglow.py`（需 ~4 GB 暫存於 tool/.cache/skyglow）
+- 驗證：analyze 無問題、171 項測試全過
+
+## 2026-12-11 — T1.2 目錄打包為 SQLite 資產〔支線:data〕
+- `tool/catalog/build_sqlite.py`（標準函式庫、免網路）：讀 `dso.json` / `stars.json` → `assets/data/catalog.sqlite`（2.4 MB；表 meta、dso、star；M/C 編號唯一索引、星等與 HIP 索引）。JSON 仍是可審閱的原始檔，但只有 sqlite 列入 pubspec assets
+- 版本化兩層：`PRAGMA user_version` = 結構版本（Python `SCHEMA_VERSION` 與 Dart `CatalogDatabase.expectedSchemaVersion` 要一起改，不符時開啟即丟 `CatalogVersionException`，不會讀到錯位欄位）；`meta.data_version` = JSON 內容的 SHA256 前 16 碼（目前 `1bb2806bfdd6f175`），之後觀測紀錄可記下當時的目錄版本
+- `lib/core/data/catalog_database.dart`：drift 表定義（含程式碼產生的 `.g.dart`，已入庫）、`openAsset()` / `fromBytes()`、`info()`、`messierObject()`、`caldwellObject()`、`starsBrighterThan()`；字串清單（英文俗名、中文別名）存 JSON 陣列，以 TypeConverter 轉回 `List<String>`
+- 開檔方式：資產不能直接開，複製到磁碟需要 path_provider（Flutter 外掛，Windows 上要開「開發人員模式」才能建立 symlink，無人值守無法處理），所以改用 sqlite3 套件的 InMemoryFileSystem 把整個檔案放記憶體開啟，也免處理舊檔案殘留
+  - 坑：SQLite 依 VFS 回報的旗標決定唯讀，InMemoryFileSystem 不回報，`OpenMode.readOnly` 擋不住寫入 → 另加 `PRAGMA query_only = ON`，有測試
+- 新相依：drift、sqlite3（以 build hook 自帶 sqlite3.dll / .so，非 Flutter 外掛）、typed_data；dev：drift_dev、build_runner。CI 加一步檢查 `.g.dart` 與 `build_runner build` 結果一致
+- 測試 `test/core/data/catalog_database_test.dart`：SQLite 與 JSON 逐筆逐欄相同（防止改了 JSON 忘記重建 sqlite）、版本資訊、M42/M102/C14 查詢、亮星排序、唯讀、經 AssetBundle 載入、同時開兩份、user_version 0 與 2 皆拒絕
+- 待注意：
+  - 改 `names_zh.csv` 或來源後要依序跑 `build_catalog.py`、`build_sqlite.py`
+  - 之後若主線要用 path_provider 等 Flutter 外掛，Windows 需使用者開啟開發人員模式（`flutter pub add path_provider` 時已出現此錯誤）
+  - Riverpod provider 尚未建立（專案還沒引入 Riverpod），由使用端（T1.6/T1.7）決定
+- 驗證：analyze 無問題、73 項測試通過、Windows release 建置成功（含 sqlite3.dll 與 catalog.sqlite）
 ## 2026-12-11 — T1.3a 時區解析（座標 → 時區、夏令時間）
 - T1.3 太大，拆成 a–e 五個子任務（TASKS.md）；這次只做 a
 - `tool/geo/build_tz_grid.py`（只需 numpy）：下載 timezone-boundary-builder 2026f 的 timezones-1970 shapefile（SHA256 鎖定），自寫 shp/dbf 讀取與掃描線點陣化，存成四元樹 `assets/geo/timezones.bin`（301 個時區、991,268 節點、3.97 MB；壓縮後約 0.7 MB）
