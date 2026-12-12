@@ -17,4 +17,5 @@
 - [ ] f9de687 T1.4〔支線:data〕光害估算（tool/skyglow/、assets/data/skyglow.bin、assets/data/ATTRIBUTION.md、lib/core/data/sky_glow_atlas.dart、lib/core/sky/sky_brightness.dart、test/core/data/sky_glow_atlas_test.dart、test/core/sky/、test/fixtures/skyglow_reference.json、pubspec assets） [important]
 - [ ] 0f43279 T1.3a 時區解析（tool/geo/build_tz_grid.py、assets/geo/、lib/core/geo/、test/core/geo/、pubspec 加 timezone）
 - [ ] 11ed0f2 TC.5 N.I.N.A. 入門（assets/content/tutorials/nina-basics、index.json、pubspec assets）
+- [ ] d0cfe8d T1.3b 地點資料模型與地點選擇頁（lib/core/geo/observing_site.dart、coordinate_input.dart、site_store.dart、lib/features/location/、MainActivity.kt storage channel、main.dart、app.dart、l10n、test/core/geo/、test/features/location/；使用者資料檔格式與存放位置） [important]
 - [ ] afe794d TC.6 ASTAP 入門（assets/content/tutorials/astap-basics、index.json、nina-basics 連結、pubspec assets）
