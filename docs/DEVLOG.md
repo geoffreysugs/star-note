@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — T1.10 整晚行程排序演算法〔支線:data〕
+- `lib/core/plan/night_schedule.dart`：`NightScheduler.plan(grid, tracks, options, from)` → `NightSchedule`（時段列表、排不進的目標、總值）
+  - 輸入是每個目標在共用時間格點上的分數（T1.6）與地平座標；演算法不碰 FFI，純 Dart，可在 isolate 跑
+  - 時段整段分數都要 ≥ `minScore`；換目標計 settle + 角距/轉速；可等待目標升起（上限 `maxWait`）
+  - 貪婪法：平均分數 × 急迫加權（好時間剩越少越優先 → 先看西方快落下的）− 轉向/等待成本；再以局部搜尋（移位、插入未排目標）提高總值
+- 文件 `docs/data/SCHEDULING.md`：條件、公式、預設參數與理由、限制
+- 測試 `test/core/plan/night_schedule_test.dart`（14 項）：西方先看、等待升起與 maxWait、等待中的目標不擋住現在可看的、低分略過、窗口太短不排、60 目標不重疊且不超出夜晚、同天區聚在一起、總值公式、`from`、決定性、錯誤輸入、角距
+- 待注意：
+  - 參數是經驗設定，未擬合；進階模式可開放調整
+  - 尚未接上清單頁：呼叫端（T1.7/T1.8）需用 `AstroEngine.fixedHorizon` + `ObservabilityModel.score` 建立 `TargetTrack`；行星的軌跡要逐格點算
+  - 未處理子午線翻轉、地平線遮蔽、同目標多段/攝影序列
+- 驗證：analyze 無問題、283 項測試全過
+
 ## 2026-12-13 — T1.6 評分模型 v1〔支線:data〕
 - `lib/core/sky/sky_model.dart`：目標方向天空亮度 = 暗空（K&S eq. 2，天頂值來自 T1.4）+ 月光（Krisciunas & Schaefer 1991 eqs. 15/20/21）+ 曙暮光（本專案線性近似，−18° 以下為 0）；`MoonGeometry.fromElongationPhase` 把 `MoonState.phaseAngleDeg`（0 新月、180 滿月）換成 K&S 相位角
 - `lib/core/sky/observability.dart`：`TargetPhotometry`（V 或 B−0.8、角徑、平均表面亮度）、`Instrument`（肉眼/雙筒/望遠鏡，倍率範圍與光學損失）、`ObservabilityModel.score` → 分數 0–100、能見餘裕（星等）、極限星等、`LimitingFactor`（高度/曙暮光/月光/光害/口徑）

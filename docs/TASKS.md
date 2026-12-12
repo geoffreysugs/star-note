@@ -51,7 +51,7 @@
 - [x] T1.2 資料打包為 SQLite 資產（drift），版本化 〔支線:data〕（tool/catalog/build_sqlite.py → assets/data/catalog.sqlite 2.4 MB；lib/core/data/catalog_database.dart 以記憶體 VFS 唯讀開啟；PRAGMA user_version = 結構版本，meta.data_version = 內容雜湊）
 - [x] T1.4 光害估算（依地點，資料來源與授權待查） 〔支線:data〕（Falchi 2016 World Atlas，CC BY-NC 4.0；tool/skyglow/build_skyglow.py → assets/data/skyglow.bin 3′ 格網 3.0 MB；lib/core/data/sky_glow_atlas.dart 查詢、lib/core/sky/sky_brightness.dart 換算 mag/arcsec²、Bortle、肉眼極限星等，可由使用者以 Bortle 或 SQM 覆寫）
 - [x] T1.6 評分模型 v1（高度、天空亮度 vs 表面亮度、設備極限星等、月光）+ 單元測試 〔支線:data〕（lib/core/sky/sky_model.dart：K&S 1991 月光 + 暗空 + 曙暮光近似；lib/core/sky/observability.dart：點光源極限星等與延伸天體對比閾值的能見餘裕 → 0–100 分與主要限制因素；說明 docs/data/SCORING.md）
-- [ ] T1.10 整晚行程排序演算法 〔支線:data〕
+- [x] T1.10 整晚行程排序演算法 〔支線:data〕（lib/core/plan/night_schedule.dart：可行時段（整段分數 ≥ 門檻、轉向 + 等待）→ 貪婪法（急迫加權，先看快落下的）+ 局部搜尋；說明 docs/data/SCHEDULING.md）
 
 ## 支線 content：教學中心內容（PROJECT_PLAN §4.10）
 （由 `autopilot.ps1 -Lane content` 在 .lanes/content、分支 lane/content 開發；主線跳過。原創撰寫，不複製官方文件文字，附官方連結；
