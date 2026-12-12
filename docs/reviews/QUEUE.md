@@ -19,3 +19,4 @@
 - [ ] d7b87fc T1.6〔支線:data〕評分模型 v1（lib/core/sky/sky_model.dart、lib/core/sky/observability.dart、test/core/sky/sky_model_test.dart、test/core/sky/observability_test.dart、docs/data/SCORING.md） [important]
 - [ ] 11ed0f2 TC.5 N.I.N.A. 入門（assets/content/tutorials/nina-basics、index.json、pubspec assets）
 - [ ] afe794d TC.6 ASTAP 入門（assets/content/tutorials/astap-basics、index.json、nina-basics 連結、pubspec assets）
+- [ ] f38731e T1.10〔支線:data〕整晚行程排序演算法（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important]
