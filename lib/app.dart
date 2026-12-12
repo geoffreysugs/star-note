@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'core/geo/observing_site.dart';
+import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
 import 'features/debug/ephemeris_page.dart';
 import 'features/location/locations_page.dart';
@@ -25,6 +26,7 @@ class StarNoteApp extends StatefulWidget {
     this.appearanceController,
     this.siteController,
     this.timeZones,
+    this.placeSearch,
     this.home,
   });
 
@@ -40,6 +42,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Coordinate → time zone grid; loaded from assets when not given.
   final TimeZoneGridSource? timeZones;
+
+  /// Place-name search; tests pass one with a fake network.
+  final NominatimPlaceSearch? placeSearch;
 
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
@@ -57,6 +62,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.siteController ?? (SiteController(MemorySiteStore())..load());
   late final TimeZoneGridSource _timeZones =
       widget.timeZones ?? TimeZoneGridSource();
+  late final NominatimPlaceSearch _places =
+      widget.placeSearch ?? NominatimPlaceSearch();
 
   @override
   void dispose() {
@@ -98,6 +105,7 @@ class _StarNoteAppState extends State<StarNoteApp> {
           builder: (BuildContext context, Widget? child) => LocationScope(
             sites: _sites,
             timeZones: _timeZones,
+            places: _places,
             child: child ?? const SizedBox.shrink(),
           ),
           home: widget.home ?? const _PlaceholderHome(),

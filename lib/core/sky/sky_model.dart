@@ -99,10 +99,7 @@ abstract final class SkyModel {
     final double alpha = moon.phaseAngleDeg.abs().clamp(0, 180).toDouble();
     // Illuminance of the Moon outside the atmosphere, K&S eq. 20.
     final double iStar = math
-        .pow(
-          10,
-          -0.4 * (3.84 + 0.026 * alpha + 4e-9 * math.pow(alpha, 4)),
-        )
+        .pow(10, -0.4 * (3.84 + 0.026 * alpha + 4e-9 * math.pow(alpha, 4)))
         .toDouble();
     final double rho = math.max(10, moon.separationDeg);
     final double cosRho = math.cos(rho * math.pi / 180);

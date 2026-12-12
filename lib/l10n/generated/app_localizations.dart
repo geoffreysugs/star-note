@@ -719,6 +719,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not a known time zone.'**
   String get siteErrorTimeZone;
+
+  /// Button in the location editor that opens the place-name search.
+  ///
+  /// In en, this message translates to:
+  /// **'Find by place name'**
+  String get placeSearchOpen;
+
+  /// Title of the place-name search page.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a place'**
+  String get placeSearchTitle;
+
+  /// Label of the search box.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get placeSearchField;
+
+  /// Example searches.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Hehuanshan, Mauna Kea'**
+  String get placeSearchHint;
+
+  /// Button that sends the search. Searches are only sent on this button or Enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get placeSearchAction;
+
+  /// Explains what leaves the device when searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the text you search for is sent, to OpenStreetMap\'s Nominatim service. Nothing is sent while you type.'**
+  String get placeSearchPrivacy;
+
+  /// Status while waiting for the search service.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get placeSearching;
+
+  /// Status when the search returns no places.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try a shorter name, or add the county or country.'**
+  String get placeNoResults;
+
+  /// Status when the request fails for network reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the search service. Check the connection and try again.'**
+  String get placeErrorNetwork;
+
+  /// Status on HTTP 429/403 from Nominatim.
+  ///
+  /// In en, this message translates to:
+  /// **'The search service is busy or refused the request. Wait a minute before trying again.'**
+  String get placeErrorRefused;
+
+  /// Status on an unexpected reply.
+  ///
+  /// In en, this message translates to:
+  /// **'The search service sent an answer that could not be read.'**
+  String get placeErrorResponse;
+
+  /// Required attribution for OpenStreetMap data; keep the '© OpenStreetMap contributors' wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Place data © OpenStreetMap contributors, ODbL. Search by Nominatim.'**
+  String get placeAttribution;
+
+  /// Snackbar after a found place fills the editor; elevation is not part of the search answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.'**
+  String get placeFilled;
 }
 
 class _AppLocalizationsDelegate

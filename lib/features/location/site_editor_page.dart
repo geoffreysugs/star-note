@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/coordinate_input.dart';
 import '../../core/geo/observing_site.dart';
+import '../../core/geo/place_search.dart';
 import '../../core/geo/time_zone_grid.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'place_search_page.dart';
 import 'site_controller.dart';
 
 /// Fields of the editor, for error placement and test keys.
@@ -132,6 +134,33 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       e[SiteField.timeZone] = l10n.siteErrorTimeZone;
     }
     return e;
+  }
+
+  /// Fills the coordinates (and an empty name) from a place found by name.
+  /// Elevation is not part of the answer, so the user is reminded of it.
+  Future<void> _findPlace() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final PlaceResult? r = await Navigator.of(context).push<PlaceResult>(
+      MaterialPageRoute<PlaceResult>(
+        builder: (BuildContext _) =>
+            PlaceSearchPage(initialQuery: _name.text.trim()),
+      ),
+    );
+    if (r == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _lat.text = CoordinateInput.plain(r.latitudeDeg);
+      _lon.text = CoordinateInput.plain(r.longitudeDeg);
+      if (_name.text.trim().isEmpty) {
+        final String n = r.shortName;
+        _name.text = n.length > ObservingSite.maxNameLength
+            ? n.substring(0, ObservingSite.maxNameLength)
+            : n;
+      }
+    });
+    messenger.showSnackBar(SnackBar(content: Text(l10n.placeFilled)));
   }
 
   Future<void> _save() async {
@@ -272,6 +301,15 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
             children: <Widget>[
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  key: const ValueKey<String>('findPlace'),
+                  onPressed: _findPlace,
+                  child: Text(l10n.placeSearchOpen),
+                ),
+              ),
+              const SizedBox(height: 8),
               field(
                 SiteField.name,
                 _name,

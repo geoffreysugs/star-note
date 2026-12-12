@@ -430,5 +430,57 @@
   "siteErrorTimeZone": "Not a known time zone.",
   "@siteErrorTimeZone": {
     "description": "Validation error for the manual time zone field."
+  },
+  "placeSearchOpen": "Find by place name",
+  "@placeSearchOpen": {
+    "description": "Button in the location editor that opens the place-name search."
+  },
+  "placeSearchTitle": "Find a place",
+  "@placeSearchTitle": {
+    "description": "Title of the place-name search page."
+  },
+  "placeSearchField": "Place name",
+  "@placeSearchField": {
+    "description": "Label of the search box."
+  },
+  "placeSearchHint": "e.g. Hehuanshan, Mauna Kea",
+  "@placeSearchHint": {
+    "description": "Example searches."
+  },
+  "placeSearchAction": "Search",
+  "@placeSearchAction": {
+    "description": "Button that sends the search. Searches are only sent on this button or Enter."
+  },
+  "placeSearchPrivacy": "Only the text you search for is sent, to OpenStreetMap's Nominatim service. Nothing is sent while you type.",
+  "@placeSearchPrivacy": {
+    "description": "Explains what leaves the device when searching."
+  },
+  "placeSearching": "Searching…",
+  "@placeSearching": {
+    "description": "Status while waiting for the search service."
+  },
+  "placeNoResults": "Nothing found. Try a shorter name, or add the county or country.",
+  "@placeNoResults": {
+    "description": "Status when the search returns no places."
+  },
+  "placeErrorNetwork": "Could not reach the search service. Check the connection and try again.",
+  "@placeErrorNetwork": {
+    "description": "Status when the request fails for network reasons."
+  },
+  "placeErrorRefused": "The search service is busy or refused the request. Wait a minute before trying again.",
+  "@placeErrorRefused": {
+    "description": "Status on HTTP 429/403 from Nominatim."
+  },
+  "placeErrorResponse": "The search service sent an answer that could not be read.",
+  "@placeErrorResponse": {
+    "description": "Status on an unexpected reply."
+  },
+  "placeAttribution": "Place data © OpenStreetMap contributors, ODbL. Search by Nominatim.",
+  "@placeAttribution": {
+    "description": "Required attribution for OpenStreetMap data; keep the '© OpenStreetMap contributors' wording."
+  },
+  "placeFilled": "Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.",
+  "@placeFilled": {
+    "description": "Snackbar after a found place fills the editor; elevation is not part of the search answer."
   }
 }

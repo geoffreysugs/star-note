@@ -89,10 +89,7 @@ void main() {
         ),
         0,
       );
-      expect(
-        SkyModel.moonlightNl(moon: fullAt60, targetAltitudeDeg: -5),
-        0,
-      );
+      expect(SkyModel.moonlightNl(moon: fullAt60, targetAltitudeDeg: -5), 0);
     });
 
     test('a crescent is far fainter than a full Moon', () {

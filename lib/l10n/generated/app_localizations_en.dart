@@ -331,4 +331,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteErrorTimeZone => 'Not a known time zone.';
+
+  @override
+  String get placeSearchOpen => 'Find by place name';
+
+  @override
+  String get placeSearchTitle => 'Find a place';
+
+  @override
+  String get placeSearchField => 'Place name';
+
+  @override
+  String get placeSearchHint => 'e.g. Hehuanshan, Mauna Kea';
+
+  @override
+  String get placeSearchAction => 'Search';
+
+  @override
+  String get placeSearchPrivacy =>
+      'Only the text you search for is sent, to OpenStreetMap\'s Nominatim service. Nothing is sent while you type.';
+
+  @override
+  String get placeSearching => 'Searching…';
+
+  @override
+  String get placeNoResults =>
+      'Nothing found. Try a shorter name, or add the county or country.';
+
+  @override
+  String get placeErrorNetwork =>
+      'Could not reach the search service. Check the connection and try again.';
+
+  @override
+  String get placeErrorRefused =>
+      'The search service is busy or refused the request. Wait a minute before trying again.';
+
+  @override
+  String get placeErrorResponse =>
+      'The search service sent an answer that could not be read.';
+
+  @override
+  String get placeAttribution =>
+      'Place data © OpenStreetMap contributors, ODbL. Search by Nominatim.';
+
+  @override
+  String get placeFilled =>
+      'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.';
 }

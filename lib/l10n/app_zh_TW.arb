@@ -103,5 +103,18 @@
   "siteErrorLatitude": "看不懂這個緯度，範圍是 −90° 到 90°。",
   "siteErrorLongitude": "看不懂這個經度，範圍是 −180° 到 180°。",
   "siteErrorElevation": "海拔要在 −500 到 9000 公尺之間。",
-  "siteErrorTimeZone": "沒有這個時區。"
+  "siteErrorTimeZone": "沒有這個時區。",
+  "placeSearchOpen": "用地名搜尋",
+  "placeSearchTitle": "搜尋地點",
+  "placeSearchField": "地名",
+  "placeSearchHint": "例：合歡山、Mauna Kea",
+  "placeSearchAction": "搜尋",
+  "placeSearchPrivacy": "只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。",
+  "placeSearching": "搜尋中…",
+  "placeNoResults": "找不到。試試短一點的名稱，或加上縣市、國家。",
+  "placeErrorNetwork": "連不上搜尋服務。檢查網路後再試一次。",
+  "placeErrorRefused": "搜尋服務忙碌或拒絕了這次查詢，請過一分鐘再試。",
+  "placeErrorResponse": "搜尋服務回傳的內容無法解讀。",
+  "placeAttribution": "地名資料 © OpenStreetMap 貢獻者，ODbL 授權；搜尋服務 Nominatim。",
+  "placeFilled": "已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。"
 }

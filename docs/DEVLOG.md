@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — T1.3c 地名搜尋（Nominatim）
+- 核心：lib/core/geo/place_search.dart `NominatimPlaceSearch`
+  - 使用政策：請求排隊，兩次送出間隔 ≥ 1 秒（全 App 一個實例，放在 LocationScope）；User-Agent `StarNote/1.0 (observing planner; io.starnote)`（覆蓋 Dart 預設 UA，不含任何使用者或開發者個資）；沒有自動完成入口；結果快取（記憶體 LRU 50 筆、鍵 = 語言 + 正規化小寫查詢），同一查詢進行中只送一次，失敗不快取
+  - `format=jsonv2`、`limit=10`、`accept-language` 依 App 語言（zh-TW / en）；座標字串解析、超出範圍或缺名稱的項目略過；非 JSON 陣列視為錯誤
+  - 錯誤分三類：network（斷線、逾時 15 秒）、refused（429/403）、badResponse；頁面各有說明文字
+  - HTTP 用 dart:io HttpClient，不加 http 套件；傳輸函式可注入，測試完全不連網
+- 介面：編輯頁頂端「用地名搜尋」→ lib/features/location/place_search_page.dart（名稱欄已有文字時作為預設查詢；只在 Enter 或按「搜尋」時送出，搜尋中按鈕停用；結果列：短名（襯線）＋完整地名（muted）＋座標（等寬）；頁尾固定顯示「© OpenStreetMap contributors, ODbL / Nominatim」；說明只送出搜尋文字）。選定後填入緯經度，名稱空白才帶入短名（截到 60 字），時區照常依座標自動判斷；Nominatim 不給海拔，以 SnackBar 提醒自填
+- Android：主 manifest 加 `INTERNET` 權限（原本只有 debug/profile 有，release 會連不上）
+- 順帶：dart format 重排了支線 data 合併進來的 lib/core/sky/observability.dart、sky_model.dart、test/core/sky/sky_model_test.dart（只有換行，CI 格式檢查需要；格式化結果是決定性的，支線若也格式化不會衝突）
+- 審美檢查（DESIGN.md §8）：灰階下層次靠字級與 muted 色 ✓；強調色只有黃銅（錯誤訊息用 signal 屬警告）✓；無裝飾元素、無圖示 ✓；座標用 figures 等寬 ✓；條列以細線分隔、無卡片 ✓；紅光模式沿用 palette ✓；360 寬長地名測試無溢位、1440 寬內容限制 720 寬靠左 ✓
+- 待注意：未對真實 Nominatim 伺服器實測（測試皆為假網路；自動執行中不打外部服務）；UA 未附聯絡方式（政策要求的是可識別的 UA，聯絡方式為建議），App 有公開網址後可加；快取只在本次執行期間，未寫檔；Android 實機未跑
+- 驗證：analyze 無問題、348 項測試全過、Windows debug 建置通過
+
 ## 2026-12-13 — T1.3b 地點資料模型與地點選擇頁
 - 資料：lib/core/geo/observing_site.dart（ObservingSite：名稱 ≤60 字、緯經度、海拔 −500～9000 m、IANA 時區、timeZoneManual；SiteBook：不可變、保留加入順序、選中 id 失效時退回第一筆、formatVersion 1，遇到較新版本拒讀而不丟欄位）
 - 輸入：lib/core/geo/coordinate_input.dart 讀 `25.033`、`−33.868`、`24°08′13″N`、`121 33 54 E`、`121:33.9E`；符號與半球字母並用、分秒 ≥60、非末欄小數皆拒絕

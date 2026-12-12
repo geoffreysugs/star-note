@@ -328,6 +328,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get siteErrorTimeZone => '沒有這個時區。';
+
+  @override
+  String get placeSearchOpen => '用地名搜尋';
+
+  @override
+  String get placeSearchTitle => '搜尋地點';
+
+  @override
+  String get placeSearchField => '地名';
+
+  @override
+  String get placeSearchHint => '例：合歡山、Mauna Kea';
+
+  @override
+  String get placeSearchAction => '搜尋';
+
+  @override
+  String get placeSearchPrivacy =>
+      '只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。';
+
+  @override
+  String get placeSearching => '搜尋中…';
+
+  @override
+  String get placeNoResults => '找不到。試試短一點的名稱，或加上縣市、國家。';
+
+  @override
+  String get placeErrorNetwork => '連不上搜尋服務。檢查網路後再試一次。';
+
+  @override
+  String get placeErrorRefused => '搜尋服務忙碌或拒絕了這次查詢，請過一分鐘再試。';
+
+  @override
+  String get placeErrorResponse => '搜尋服務回傳的內容無法解讀。';
+
+  @override
+  String get placeAttribution =>
+      '地名資料 © OpenStreetMap 貢獻者，ODbL 授權；搜尋服務 Nominatim。';
+
+  @override
+  String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -653,4 +694,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get siteErrorTimeZone => '沒有這個時區。';
+
+  @override
+  String get placeSearchOpen => '用地名搜尋';
+
+  @override
+  String get placeSearchTitle => '搜尋地點';
+
+  @override
+  String get placeSearchField => '地名';
+
+  @override
+  String get placeSearchHint => '例：合歡山、Mauna Kea';
+
+  @override
+  String get placeSearchAction => '搜尋';
+
+  @override
+  String get placeSearchPrivacy =>
+      '只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。';
+
+  @override
+  String get placeSearching => '搜尋中…';
+
+  @override
+  String get placeNoResults => '找不到。試試短一點的名稱，或加上縣市、國家。';
+
+  @override
+  String get placeErrorNetwork => '連不上搜尋服務。檢查網路後再試一次。';
+
+  @override
+  String get placeErrorRefused => '搜尋服務忙碌或拒絕了這次查詢，請過一分鐘再試。';
+
+  @override
+  String get placeErrorResponse => '搜尋服務回傳的內容無法解讀。';
+
+  @override
+  String get placeAttribution =>
+      '地名資料 © OpenStreetMap 貢獻者，ODbL 授權；搜尋服務 Nominatim。';
+
+  @override
+  String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
 }

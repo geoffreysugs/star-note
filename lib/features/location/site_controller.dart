@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/observing_site.dart';
+import '../../core/geo/place_search.dart';
 import '../../core/geo/site_store.dart';
 import '../../core/geo/time_zone_grid.dart';
 
@@ -110,17 +111,22 @@ class TimeZoneGridSource {
   }
 }
 
-/// Makes the site controller and time zone grid available to the pages.
+/// Makes the site controller, time zone grid and place search available to
+/// the pages.
 class LocationScope extends InheritedWidget {
   const LocationScope({
     super.key,
     required this.sites,
     required this.timeZones,
+    required this.places,
     required super.child,
   });
 
   final SiteController sites;
   final TimeZoneGridSource timeZones;
+
+  /// One instance for the whole app, so its rate limit and cache are shared.
+  final NominatimPlaceSearch places;
 
   static LocationScope of(BuildContext context) {
     final LocationScope? scope = context
@@ -131,5 +137,7 @@ class LocationScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(LocationScope oldWidget) =>
-      sites != oldWidget.sites || timeZones != oldWidget.timeZones;
+      sites != oldWidget.sites ||
+      timeZones != oldWidget.timeZones ||
+      places != oldWidget.places;
 }

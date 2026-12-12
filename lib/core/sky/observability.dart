@@ -339,8 +339,7 @@ abstract final class ObservabilityModel {
       final double logCth =
           cthAt17 +
           cthSlope * (bEye - 17) +
-          math.log(1 + math.pow(riccoArcmin / theta, sizeExponent)) /
-              math.ln10;
+          math.log(1 + math.pow(riccoArcmin / theta, sizeExponent)) / math.ln10;
       final double m = 2.5 * (logC - logCth);
       if (m > best) best = m;
       if (hi == lo) break;
