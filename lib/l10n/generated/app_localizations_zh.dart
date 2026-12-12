@@ -362,7 +362,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get placeSearchPrivacy =>
-      '只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。';
+      '搜尋時會把你輸入的文字與介面語言送到 OpenStreetMap 的 Nominatim 服務，對方伺服器也會看到你的網路位址（IP）。打字時不會送出。';
 
   @override
   String get placeSearching => '搜尋中…';
@@ -744,7 +744,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get placeSearchPrivacy =>
-      '只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。';
+      '搜尋時會把你輸入的文字與介面語言送到 OpenStreetMap 的 Nominatim 服務，對方伺服器也會看到你的網路位址（IP）。打字時不會送出。';
 
   @override
   String get placeSearching => '搜尋中…';

@@ -201,6 +201,9 @@ void main() {
         (status: 403, body: ''),
         (status: 500, body: ''),
         TimeoutException('slow'),
+        const HandshakeException('certificate verify failed'),
+        const HttpException('connection closed'),
+        const FormatException('Missing extension byte'),
       ]);
       final NominatimPlaceSearch c = net.client();
       Future<PlaceSearchError> errorOf(String q) async {
@@ -216,6 +219,11 @@ void main() {
       expect(await errorOf('b'), PlaceSearchError.refused);
       expect(await errorOf('c'), PlaceSearchError.badResponse);
       expect(await errorOf('d'), PlaceSearchError.network);
+      // TLS failures are IOExceptions but not SocketExceptions.
+      expect(await errorOf('e'), PlaceSearchError.network);
+      expect(await errorOf('f'), PlaceSearchError.network);
+      // A body that is not UTF-8 fails while decoding, before parse().
+      expect(await errorOf('g'), PlaceSearchError.badResponse);
     });
   });
 

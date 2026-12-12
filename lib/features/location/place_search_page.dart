@@ -72,15 +72,23 @@ class _PlaceSearchPageState extends State<PlaceSearchPage> {
         _status = _Status.done;
       });
     } on PlaceSearchException catch (e) {
-      if (!mounted || generation != _generation) {
-        return;
-      }
-      setState(() {
-        _results = const <PlaceResult>[];
-        _error = e.error;
-        _status = _Status.failed;
-      });
+      _fail(generation, e.error);
+    } on Object {
+      // Anything the client did not classify must still end the search,
+      // or the page would stay on "Searching…" with the button disabled.
+      _fail(generation, PlaceSearchError.badResponse);
     }
+  }
+
+  void _fail(int generation, PlaceSearchError error) {
+    if (!mounted || generation != _generation) {
+      return;
+    }
+    setState(() {
+      _results = const <PlaceResult>[];
+      _error = error;
+      _status = _Status.failed;
+    });
   }
 
   String? _statusLine(AppLocalizations l10n) {

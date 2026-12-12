@@ -365,7 +365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeSearchPrivacy =>
-      'Only the text you search for is sent, to OpenStreetMap\'s Nominatim service. Nothing is sent while you type.';
+      'Searching sends the text you typed and the app\'s language to OpenStreetMap\'s Nominatim service, which also sees your network (IP) address. Nothing is sent while you type.';
 
   @override
   String get placeSearching => 'Searching…';

@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 處理審查 6430d01（地名搜尋卡在「搜尋中」）
+- 問題 1：`NominatimPlaceSearch._fetch` 改 catch `IOException`（涵蓋 Socket / Http / TLS 的 `HandshakeException`）→ network；`TimeoutException` → network；`ioGet` 的 UTF-8 解碼 `FormatException` → badResponse。頁面 `_search` 加最後防線：其他任何例外都結束搜尋、顯示「回傳內容無法解讀」，按鈕恢復可按
+- 問題 2：隱私說明改為「送出輸入文字與介面語言；伺服器也會看到你的 IP；打字時不送出」（en、zh、zh_TW）
+- 測試：核心補 HandshakeException / HttpException / FormatException 對應；頁面新增「非預期例外 → 錯誤訊息 → 可重試 → TLS 錯誤 → 成功」流程
+- 待注意：頁面的 `on Object` 會吞掉程式錯誤（例如 StateError），只顯示通用錯誤；之後若加錯誤回報機制應在這裡記錄
+- 驗證：analyze 無問題、357 項測試全過
+- 另一份 open 審查 f38731e（T1.10 排程）屬支線 data 的檔案，留給支線處理
+
 ## 2026-12-13 — 處理審查 d0cfe8d（地點儲存的錯誤處理）
 - 問題 1：`FileSiteStore.load` 改讀位元組自行 UTF-8 解碼，非 UTF-8 變成 FormatException → 照舊改名保留；順帶接受編輯器留下的 BOM。`SiteController.load` 不再丟例外：讀不到（鎖定、無權限等其他例外）時以空清單啟動、設 `readFailed`，本次執行期間**不寫檔**以免蓋掉原檔；改名也失敗時同樣處理。`main()` 再包一層，任何情況都會 `runApp`
 - 問題 2：存檔中的時區不在目前 tz 資料庫時，不再讓整本 parse 失敗：該地點改用依經度推算的 `Etc/GMT±N`、`timeZoneManual` 改為 false（編輯時跟著座標重查），經 `onZoneReplaced` 回報；地點頁列出受影響的地點名稱請使用者確認，存過一次後提示消失

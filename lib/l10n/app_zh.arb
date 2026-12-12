@@ -113,7 +113,7 @@
   "placeSearchField": "地名",
   "placeSearchHint": "例：合歡山、Mauna Kea",
   "placeSearchAction": "搜尋",
-  "placeSearchPrivacy": "只會把你搜尋的文字送到 OpenStreetMap 的 Nominatim 服務；打字時不會送出。",
+  "placeSearchPrivacy": "搜尋時會把你輸入的文字與介面語言送到 OpenStreetMap 的 Nominatim 服務，對方伺服器也會看到你的網路位址（IP）。打字時不會送出。",
   "placeSearching": "搜尋中…",
   "placeNoResults": "找不到。試試短一點的名稱，或加上縣市、國家。",
   "placeErrorNetwork": "連不上搜尋服務。檢查網路後再試一次。",

@@ -777,7 +777,7 @@ abstract class AppLocalizations {
   /// Explains what leaves the device when searching.
   ///
   /// In en, this message translates to:
-  /// **'Only the text you search for is sent, to OpenStreetMap\'s Nominatim service. Nothing is sent while you type.'**
+  /// **'Searching sends the text you typed and the app\'s language to OpenStreetMap\'s Nominatim service, which also sees your network (IP) address. Nothing is sent while you type.'**
   String get placeSearchPrivacy;
 
   /// Status while waiting for the search service.

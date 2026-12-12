@@ -30,14 +30,14 @@ void main() {
   late MemorySiteStore store;
   late SiteController sites;
   late List<Uri> sent;
-  late List<HttpReply> replies;
+  late List<Object> replies;
 
   setUp(() async {
     store = MemorySiteStore();
     sites = SiteController(store, newId: () => 'new');
     await sites.load();
     sent = <Uri>[];
-    replies = <HttpReply>[];
+    replies = <Object>[];
   });
 
   tearDown(() => sites.dispose());
@@ -45,7 +45,11 @@ void main() {
   NominatimPlaceSearch places() => NominatimPlaceSearch(
     get: (Uri uri, Map<String, String> _) async {
       sent.add(uri);
-      return replies.removeAt(0);
+      final Object r = replies.removeAt(0);
+      if (r is HttpReply) {
+        return r;
+      }
+      throw r;
     },
     wait: (Duration _) async {},
   );
@@ -157,6 +161,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(sent, hasLength(2));
     expect(tester.widget<Text>(status()).data, startsWith('Nothing found.'));
+  });
+
+  testWidgets('an unexpected failure ends the search; it can be retried', (
+    WidgetTester tester,
+  ) async {
+    await openEditor(tester);
+    await tester.tap(find.byKey(const ValueKey<String>('findPlace')));
+    await tester.pumpAndSettle();
+    Finder button() => find.byKey(const ValueKey<String>('placeSearchButton'));
+
+    // Not an IOException, so the client passes it through unclassified.
+    replies.add(StateError('something nobody expected'));
+    await tester.enterText(query(), 'Mauna Kea');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.widget<Text>(status()).data,
+      startsWith('The search service sent an answer'),
+    );
+    expect(tester.widget<TextButton>(button()).onPressed, isNotNull);
+
+    replies.add(const HandshakeException('certificate verify failed'));
+    await tester.tap(button());
+    await tester.pumpAndSettle();
+    expect(sent, hasLength(2));
+    expect(
+      tester.widget<Text>(status()).data,
+      startsWith('Could not reach the search service'),
+    );
+    expect(tester.widget<TextButton>(button()).onPressed, isNotNull);
+
+    replies.add((status: 200, body: _maunaKea));
+    await tester.tap(button());
+    await tester.pumpAndSettle();
+    expect(sent, hasLength(3));
+    expect(find.text('Mauna Kea Visitor Information Station'), findsOneWidget);
   });
 
   testWidgets('Chinese: names asked for in zh-TW, text localized', (

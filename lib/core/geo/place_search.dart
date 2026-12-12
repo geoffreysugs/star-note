@@ -205,12 +205,16 @@ class NominatimPlaceSearch {
         HttpHeaders.userAgentHeader: userAgent,
         HttpHeaders.acceptHeader: 'application/json',
       });
-    } on SocketException catch (e) {
-      throw PlaceSearchException(PlaceSearchError.network, e.message);
-    } on HttpException catch (e) {
-      throw PlaceSearchException(PlaceSearchError.network, e.message);
+    } on IOException catch (e) {
+      // Socket, HTTP and TLS failures (a wrong clock, a Wi-Fi login page or
+      // a proxy swapping certificates break the handshake) are all
+      // "could not reach the service".
+      throw PlaceSearchException(PlaceSearchError.network, '$e');
     } on TimeoutException {
       throw const PlaceSearchException(PlaceSearchError.network, 'timeout');
+    } on FormatException catch (e) {
+      // A body that is not UTF-8.
+      throw PlaceSearchException(PlaceSearchError.badResponse, e.message);
     }
     if (reply.status == 429 || reply.status == 403) {
       throw PlaceSearchException(

@@ -473,7 +473,7 @@
   "@placeSearchAction": {
     "description": "Button that sends the search. Searches are only sent on this button or Enter."
   },
-  "placeSearchPrivacy": "Only the text you search for is sent, to OpenStreetMap's Nominatim service. Nothing is sent while you type.",
+  "placeSearchPrivacy": "Searching sends the text you typed and the app's language to OpenStreetMap's Nominatim service, which also sees your network (IP) address. Nothing is sent while you type.",
   "@placeSearchPrivacy": {
     "description": "Explains what leaves the device when searching."
   },
