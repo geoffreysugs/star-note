@@ -1,6 +1,11 @@
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
+import 'time_zone_grid.dart';
 import 'time_zone_rules.dart';
+
+/// Called when a saved site's time zone was unknown and has been replaced;
+/// [unknownZone] is the id that was stored.
+typedef ZoneReplaced = void Function(ObservingSite site, String unknownZone);
 
 /// A place the user observes from.
 ///
@@ -31,7 +36,12 @@ class ObservingSite {
   }
 
   /// Throws [FormatException] for missing, mistyped or out-of-range fields.
-  factory ObservingSite.fromJson(Object? json) {
+  ///
+  /// A time zone the bundled tz database does not know (renamed or dropped
+  /// in a later release) does not reject the site: it gets the nautical zone
+  /// for its longitude, follows the coordinates again, and [onZoneReplaced]
+  /// is told so the user can be asked to check it.
+  factory ObservingSite.fromJson(Object? json, {ZoneReplaced? onZoneReplaced}) {
     if (json is! Map<String, Object?>) {
       throw const FormatException('site is not an object');
     }
@@ -48,7 +58,12 @@ class ObservingSite {
     final double lat = field<num>('lat').toDouble();
     final double lon = field<num>('lon').toDouble();
     final double elevation = field<num>('elevationM').toDouble();
-    final String zone = field<String>('timeZone');
+    final String storedZone = field<String>('timeZone');
+    final bool manual = field<bool>('timeZoneManual');
+    final bool zoneKnown = TimeZoneRules.isKnown(storedZone);
+    final String zone = zoneKnown
+        ? storedZone
+        : (lon.isFinite ? TimeZoneGrid.nauticalZone(lon) : storedZone);
     final SiteProblem? problem = validate(
       name: name,
       latitudeDeg: lat,
@@ -59,15 +74,19 @@ class ObservingSite {
     if (id.isEmpty || problem != null) {
       throw FormatException('site "$id" is invalid: ${problem ?? 'empty id'}');
     }
-    return ObservingSite(
+    final ObservingSite site = ObservingSite(
       id: id,
       name: name,
       latitudeDeg: lat,
       longitudeDeg: lon,
       elevationM: elevation,
       timeZoneId: zone,
-      timeZoneManual: field<bool>('timeZoneManual'),
+      timeZoneManual: zoneKnown && manual,
     );
+    if (!zoneKnown) {
+      onZoneReplaced?.call(site, storedZone);
+    }
+    return site;
   }
 
   /// Longest name accepted, in UTF-16 code units.
@@ -213,8 +232,9 @@ class SiteBook {
     }
   }
 
-  /// Throws [FormatException] if [source] is not a valid book.
-  factory SiteBook.parse(String source) {
+  /// Throws [FormatException] if [source] is not a valid book. See
+  /// [ObservingSite.fromJson] for [onZoneReplaced].
+  factory SiteBook.parse(String source, {ZoneReplaced? onZoneReplaced}) {
     final Object? json = jsonDecode(source);
     if (json is! Map<String, Object?>) {
       throw const FormatException('site book is not an object');
@@ -229,7 +249,8 @@ class SiteBook {
       throw const FormatException('site book fields are mistyped');
     }
     final List<ObservingSite> sites = <ObservingSite>[
-      for (final Object? s in list) ObservingSite.fromJson(s),
+      for (final Object? s in list)
+        ObservingSite.fromJson(s, onZoneReplaced: onZoneReplaced),
     ];
     final Set<String> ids = <String>{for (final ObservingSite s in sites) s.id};
     if (ids.length != sites.length) {

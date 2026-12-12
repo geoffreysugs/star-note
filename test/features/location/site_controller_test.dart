@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show FileSystemException;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/geo/observing_site.dart';
@@ -20,12 +21,16 @@ class _SlowStore implements SiteStore {
   final List<Completer<void>> pending = <Completer<void>>[];
   final List<SiteBook> written = <SiteBook>[];
   bool unreadable = false;
+  bool locked = false;
   bool setAside = false;
 
   @override
-  Future<SiteBook> load() async {
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async {
     if (unreadable) {
       throw const FormatException('broken');
+    }
+    if (locked) {
+      throw const FileSystemException('locked', '/data/sites.json');
     }
     return SiteBook().put(_site('saved'));
   }
@@ -55,6 +60,27 @@ class FileSystemLikeException implements Exception {
   const FileSystemLikeException();
 }
 
+/// Loads one site whose stored zone the tz database does not know.
+class _ZoneStore implements SiteStore {
+  _ZoneStore(this.inner);
+
+  final MemorySiteStore inner;
+
+  @override
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async => SiteBook.parse(
+    '{"formatVersion": 1, "selected": "old", "sites": [{"id": "old", '
+    '"name": "old", "lat": 25, "lon": 121, "elevationM": 0, '
+    '"timeZone": "Mars/Olympus", "timeZoneManual": true}]}',
+    onZoneReplaced: onZoneReplaced,
+  );
+
+  @override
+  Future<void> save(SiteBook book) => inner.save(book);
+
+  @override
+  Future<String?> setAsideUnreadable() async => null;
+}
+
 void main() {
   test('load reads the saved book', () async {
     final SiteController c = SiteController(_SlowStore());
@@ -73,6 +99,38 @@ void main() {
     expect(c.setAsidePath, contains('unreadable'));
     expect(c.value.sites, isEmpty);
     expect(c.loaded, isTrue);
+  });
+
+  test('a file that cannot be read is left alone and not written', () async {
+    final _SlowStore store = _SlowStore()..locked = true;
+    final SiteController c = SiteController(store);
+    await c.load();
+    expect(c.loaded, isTrue);
+    expect(c.readFailed, isTrue);
+    expect(store.setAside, isFalse);
+    expect(c.value.sites, isEmpty);
+    // Changes still show, but nothing goes to the store.
+    await c.put(_site('a'));
+    expect(c.value.sites, hasLength(1));
+    expect(store.pending, isEmpty);
+  });
+
+  test('replaced time zones are listed until the site is saved', () async {
+    final MemorySiteStore inner = MemorySiteStore();
+    final SiteController c = SiteController(_ZoneStore(inner));
+    await c.load();
+    expect(c.replacedZones, <String, String>{'old': 'Mars/Olympus'});
+    await c.put(c.value.byId('old')!.copyWith(name: 'checked'));
+    expect(c.replacedZones, isEmpty);
+    expect(inner.saves, 1);
+  });
+
+  test('session-only flag is kept for the page', () {
+    expect(SiteController(MemorySiteStore()).sessionOnly, isFalse);
+    expect(
+      SiteController(MemorySiteStore(), sessionOnly: true).sessionOnly,
+      isTrue,
+    );
   });
 
   test('a new site goes in use; edits keep the selection', () async {

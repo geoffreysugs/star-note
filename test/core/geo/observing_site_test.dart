@@ -112,6 +112,34 @@ void main() {
     );
   });
 
+  test('an unknown saved zone is replaced, not fatal', () {
+    final Map<String, Object?> json = <String, Object?>{
+      ..._site('a').toJson(),
+      'lon': 121.5,
+      'timeZone': 'Mars/Olympus',
+      'timeZoneManual': true,
+    };
+    final List<String> told = <String>[];
+    final ObservingSite s = ObservingSite.fromJson(
+      json,
+      onZoneReplaced: (ObservingSite site, String zone) =>
+          told.add('${site.id} $zone'),
+    );
+    // 121.5° E → UTC+8, which the tz database names Etc/GMT-8.
+    expect(s.timeZoneId, 'Etc/GMT-8');
+    // It follows the coordinates again so the editor can look it up.
+    expect(s.timeZoneManual, isFalse);
+    expect(told, <String>['a Mars/Olympus']);
+
+    // The rest of the book survives.
+    final String book =
+        '{"formatVersion": 1, "selected": "a", "sites": ['
+        '${jsonEncode(json)}, ${jsonEncode(_site('b').toJson())}]}';
+    final SiteBook parsed = SiteBook.parse(book);
+    expect(parsed.sites.map((ObservingSite x) => x.id), <String>['a', 'b']);
+    expect(parsed.byId('b'), _site('b'));
+  });
+
   group('SiteBook', () {
     test('empty book has no selection', () {
       final SiteBook b = SiteBook();

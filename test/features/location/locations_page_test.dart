@@ -277,6 +277,48 @@ void main() {
     expect(find.textContaining('sites.json.unreadable-1'), findsOneWidget);
   });
 
+  testWidgets('a locked file and missing storage are mentioned', (
+    WidgetTester tester,
+  ) async {
+    final SiteController locked = SiteController(
+      _LockedStore(),
+      sessionOnly: true,
+    );
+    addTearDown(locked.dispose);
+    await locked.load();
+    await tester.pumpWidget(
+      StarNoteApp(
+        siteController: locked,
+        timeZones: TimeZoneGridSource.ready(_grid),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openLocations(tester);
+    expect(find.textContaining('could not be opened'), findsOneWidget);
+    expect(find.textContaining('no folder'), findsOneWidget);
+  });
+
+  testWidgets('sites with a replaced time zone are named', (
+    WidgetTester tester,
+  ) async {
+    final SiteController zoned = SiteController(_ZoneStore());
+    addTearDown(zoned.dispose);
+    await zoned.load();
+    await tester.pumpWidget(
+      StarNoteApp(
+        siteController: zoned,
+        timeZones: TimeZoneGridSource.ready(_grid),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openLocations(tester);
+    expect(
+      find.textContaining('saved for Hut, Ridge is not in'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Etc/GMT-8'), findsNWidgets(2));
+  });
+
   for (final Size size in const <Size>[Size(360, 780), Size(1440, 900)]) {
     testWidgets('fits ${size.width.toInt()} wide in Chinese', (
       WidgetTester tester,
@@ -314,9 +356,31 @@ void main() {
 
 class _UnreadableStore extends MemorySiteStore {
   @override
-  Future<SiteBook> load() async => throw const FormatException('broken');
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async =>
+      throw const FormatException('broken');
 
   @override
   Future<String?> setAsideUnreadable() async =>
       r'C:\data\sites.json.unreadable-1';
+}
+
+class _LockedStore extends MemorySiteStore {
+  @override
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async =>
+      throw const FileSystemException('locked', r'C:\data\sites.json');
+}
+
+class _ZoneStore extends MemorySiteStore {
+  @override
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async {
+    String site(String id, String name) =>
+        '{"id": "$id", "name": "$name", "lat": 24, "lon": 121, '
+        '"elevationM": 0, "timeZone": "Asia/Formosa-Old", '
+        '"timeZoneManual": false}';
+    return SiteBook.parse(
+      '{"formatVersion": 1, "selected": "a", "sites": '
+      '[${site('a', 'Hut')}, ${site('b', 'Ridge')}]}',
+      onZoneReplaced: onZoneReplaced,
+    );
+  }
 }

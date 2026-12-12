@@ -65,6 +65,26 @@ void main() {
     expect((await store.load()).sites, isEmpty);
   });
 
+  test('bytes that are not UTF-8 count as damaged and are kept', () async {
+    final FileSiteStore store = FileSiteStore(dir);
+    dir.createSync(recursive: true);
+    // "台北" in Big5, as another editor might save it.
+    final List<int> big5 = <int>[0x7B, 0x22, 0xA5, 0x78, 0xA5, 0x5F, 0x22];
+    store.file.writeAsBytesSync(big5);
+    await expectLater(store.load(), throwsFormatException);
+
+    final String? moved = await store.setAsideUnreadable();
+    expect(File(moved!).readAsBytesSync(), big5);
+  });
+
+  test('a byte order mark is accepted', () async {
+    final FileSiteStore store = FileSiteStore(dir);
+    await store.save(SiteBook().put(taipei));
+    final String json = store.file.readAsStringSync();
+    store.file.writeAsStringSync('﻿$json');
+    expect((await store.load()).sites, <ObservingSite>[taipei]);
+  });
+
   test('set aside with no file does nothing', () async {
     expect(await FileSiteStore(dir).setAsideUnreadable(), isNull);
   });

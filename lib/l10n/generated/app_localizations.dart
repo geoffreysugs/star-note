@@ -564,6 +564,30 @@ abstract class AppLocalizations {
   /// **'The saved locations file could not be read, so it was kept aside as {path} and the list starts empty.'**
   String locationsSetAside(String path);
 
+  /// Notice when the saved locations file exists but could not be read (locked or no permission).
+  ///
+  /// In en, this message translates to:
+  /// **'The saved locations could not be opened this time (another program may be using the file). The file has not been touched. Changes made now will not be saved; restart the app to try again.'**
+  String get locationsReadFailed;
+
+  /// Notice when there is no storage folder and locations are kept in memory only.
+  ///
+  /// In en, this message translates to:
+  /// **'This device gave the app no folder to keep data in, so locations added now will be gone when the app closes.'**
+  String get locationsSessionOnly;
+
+  /// Notice when saved locations had an unknown time zone that was replaced by a longitude-based zone.
+  ///
+  /// In en, this message translates to:
+  /// **'The time zone saved for {names} is not in this version\'s time zone data, so one based on longitude is used for now. Open Edit to check it.'**
+  String locationsZoneReplaced(String names);
+
+  /// Goes between items when names are listed inline in a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get listSeparator;
+
   /// Title of the editor when adding a location.
   ///
   /// In en, this message translates to:

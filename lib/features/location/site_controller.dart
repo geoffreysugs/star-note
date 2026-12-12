@@ -12,11 +12,17 @@ import '../../core/geo/time_zone_grid.dart';
 /// Holds the [SiteBook] for the app and writes every change to a
 /// [SiteStore].
 class SiteController extends ValueNotifier<SiteBook> {
-  SiteController(this.store, {this._newId}) : super(SiteBook());
+  /// [sessionOnly] marks a [store] that does not outlive the app (no storage
+  /// folder was available), so the locations page can say so.
+  SiteController(this.store, {this._newId, this.sessionOnly = false})
+    : super(SiteBook());
 
   final SiteStore store;
   final String Function()? _newId;
   int _counter = 0;
+
+  /// True when changes are kept only until the app closes.
+  final bool sessionOnly;
 
   /// False until [load] has finished.
   bool get loaded => _loaded;
@@ -26,13 +32,41 @@ class SiteController extends ValueNotifier<SiteBook> {
   String? get setAsidePath => _setAsidePath;
   String? _setAsidePath;
 
-  /// Reads the saved book. Unreadable data is moved aside (never deleted)
-  /// and the app starts with an empty book.
+  /// True when [load] could not read the saved data at all (locked file, no
+  /// permission). The file is left as it is and nothing is written over it
+  /// for the rest of this run; changes are kept in memory only.
+  bool get readFailed => _readFailed;
+  bool _readFailed = false;
+
+  /// Sites whose saved time zone was unknown and was replaced on [load],
+  /// by id, with the zone id that had been stored. A site leaves this list
+  /// once the user saves it again.
+  Map<String, String> get replacedZones =>
+      Map<String, String>.unmodifiable(_replacedZones);
+  final Map<String, String> _replacedZones = <String, String>{};
+
+  /// Reads the saved book. Never throws: damaged data is moved aside (never
+  /// deleted) and the app starts with an empty book; data that cannot be
+  /// read at all is left untouched and the app starts with an empty book
+  /// that is not saved.
   Future<void> load() async {
     try {
-      value = await store.load();
+      value = await store.load(
+        onZoneReplaced: (ObservingSite site, String unknownZone) =>
+            _replacedZones[site.id] = unknownZone,
+      );
     } on FormatException {
-      _setAsidePath = await store.setAsideUnreadable();
+      _replacedZones.clear();
+      try {
+        _setAsidePath = await store.setAsideUnreadable();
+      } on Object {
+        // Could not move it either: leave it alone and do not write over it.
+        _readFailed = true;
+      }
+      value = SiteBook();
+    } on Object {
+      _replacedZones.clear();
+      _readFailed = true;
       value = SiteBook();
     }
     _loaded = true;
@@ -53,10 +87,15 @@ class SiteController extends ValueNotifier<SiteBook> {
   /// Adds or replaces [site]; a new site becomes the one in use.
   Future<void> put(ObservingSite site) {
     final bool isNew = value.byId(site.id) == null;
+    // The new book below notifies listeners.
+    _replacedZones.remove(site.id);
     return _commit(value.put(site, select: isNew));
   }
 
-  Future<void> remove(String id) => _commit(value.remove(id));
+  Future<void> remove(String id) {
+    _replacedZones.remove(id);
+    return _commit(value.remove(id));
+  }
 
   Future<void> select(String id) => _commit(value.select(id));
 
@@ -69,6 +108,9 @@ class SiteController extends ValueNotifier<SiteBook> {
   /// test's fake clock) would never finish.
   Future<void> _commit(SiteBook next) {
     value = next;
+    if (_readFailed) {
+      return Future<void>.value();
+    }
     final Future<void>? previous = _pending;
     final Future<void> write = previous == null
         ? store.save(next)

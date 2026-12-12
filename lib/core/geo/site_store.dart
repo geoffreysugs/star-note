@@ -1,3 +1,4 @@
+import 'dart:convert' show utf8;
 import 'dart:io';
 
 import 'observing_site.dart';
@@ -5,8 +6,10 @@ import 'observing_site.dart';
 /// Where the [SiteBook] is kept between runs.
 abstract interface class SiteStore {
   /// The saved book; an empty book on first run. Throws [FormatException]
-  /// if the saved data cannot be read.
-  Future<SiteBook> load();
+  /// if the saved data is damaged (bad encoding, bad JSON, bad fields), and
+  /// other exceptions (such as [FileSystemException]) if it could not be read
+  /// at all, for example because another program holds a lock on it.
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced});
 
   Future<void> save(SiteBook book);
 
@@ -26,7 +29,7 @@ class MemorySiteStore implements SiteStore {
   int saves = 0;
 
   @override
-  Future<SiteBook> load() async => book;
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async => book;
 
   @override
   Future<void> save(SiteBook book) async {
@@ -52,12 +55,20 @@ class FileSiteStore implements SiteStore {
   File get file => File('${directory.path}${Platform.pathSeparator}$fileName');
 
   @override
-  Future<SiteBook> load() async {
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async {
     final File f = file;
     if (!f.existsSync()) {
       return SiteBook();
     }
-    return SiteBook.parse(await f.readAsString());
+    // Decoded here rather than by readAsString, which reports bad bytes as a
+    // FileSystemException and so could not be told apart from a locked file.
+    final List<int> bytes = await f.readAsBytes();
+    String text = utf8.decode(bytes); // FormatException on bad bytes.
+    // Tolerate a byte order mark left by a text editor.
+    if (text.startsWith('﻿')) {
+      text = text.substring(1);
+    }
+    return SiteBook.parse(text, onZoneReplaced: onZoneReplaced);
   }
 
   @override

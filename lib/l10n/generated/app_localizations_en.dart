@@ -250,6 +250,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get locationsReadFailed =>
+      'The saved locations could not be opened this time (another program may be using the file). The file has not been touched. Changes made now will not be saved; restart the app to try again.';
+
+  @override
+  String get locationsSessionOnly =>
+      'This device gave the app no folder to keep data in, so locations added now will be gone when the app closes.';
+
+  @override
+  String locationsZoneReplaced(String names) {
+    return 'The time zone saved for $names is not in this version\'s time zone data, so one based on longitude is used for now. Open Edit to check it.';
+  }
+
+  @override
+  String get listSeparator => ', ';
+
+  @override
   String get siteNewTitle => 'New location';
 
   @override

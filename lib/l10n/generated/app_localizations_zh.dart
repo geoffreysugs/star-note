@@ -248,6 +248,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get locationsReadFailed =>
+      '這次沒能打開已存的地點（檔案可能正被其他程式使用），原檔沒有更動。現在做的修改不會保存，重新開啟 App 再試一次。';
+
+  @override
+  String get locationsSessionOnly =>
+      '這台裝置沒有提供 App 存資料的資料夾，現在新增的地點在關閉 App 後就會消失。';
+
+  @override
+  String locationsZoneReplaced(String names) {
+    return '$names 存的時區不在這個版本的時區資料裡，暫時改用依經度推算的時區，請點「編輯」確認。';
+  }
+
+  @override
+  String get listSeparator => '、';
+
+  @override
   String get siteNewTitle => '新增地點';
 
   @override
@@ -612,6 +628,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String locationsSetAside(String path) {
     return '原本的地點檔讀不出來，已改名保留為 $path，清單從空白開始。';
   }
+
+  @override
+  String get locationsReadFailed =>
+      '這次沒能打開已存的地點（檔案可能正被其他程式使用），原檔沒有更動。現在做的修改不會保存，重新開啟 App 再試一次。';
+
+  @override
+  String get locationsSessionOnly =>
+      '這台裝置沒有提供 App 存資料的資料夾，現在新增的地點在關閉 App 後就會消失。';
+
+  @override
+  String locationsZoneReplaced(String names) {
+    return '$names 存的時區不在這個版本的時區資料裡，暫時改用依經度推算的時區，請點「編輯」確認。';
+  }
+
+  @override
+  String get listSeparator => '、';
 
   @override
   String get siteNewTitle => '新增地點';

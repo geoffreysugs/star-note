@@ -40,11 +40,26 @@ class LocationsPage extends StatelessWidget {
         builder: (BuildContext context, Widget? _) {
           final SiteBook book = sites.value;
           final String? setAside = sites.setAsidePath;
+          final List<String> replaced = <String>[
+            for (final ObservingSite s in book.sites)
+              if (sites.replacedZones.containsKey(s.id)) s.name,
+          ];
           return ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: <Widget>[
+              if (sites.sessionOnly)
+                _Note(text: l10n.locationsSessionOnly, warning: true),
+              if (sites.readFailed)
+                _Note(text: l10n.locationsReadFailed, warning: true),
               if (setAside != null)
                 _Note(text: l10n.locationsSetAside(setAside), warning: true),
+              if (replaced.isNotEmpty)
+                _Note(
+                  text: l10n.locationsZoneReplaced(
+                    replaced.join(l10n.listSeparator),
+                  ),
+                  warning: true,
+                ),
               if (sites.loaded && book.sites.isEmpty)
                 _Note(text: l10n.locationsEmpty),
               for (final ObservingSite s in book.sites)

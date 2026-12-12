@@ -317,6 +317,28 @@
       }
     }
   },
+  "locationsReadFailed": "The saved locations could not be opened this time (another program may be using the file). The file has not been touched. Changes made now will not be saved; restart the app to try again.",
+  "@locationsReadFailed": {
+    "description": "Notice when the saved locations file exists but could not be read (locked or no permission)."
+  },
+  "locationsSessionOnly": "This device gave the app no folder to keep data in, so locations added now will be gone when the app closes.",
+  "@locationsSessionOnly": {
+    "description": "Notice when there is no storage folder and locations are kept in memory only."
+  },
+  "locationsZoneReplaced": "The time zone saved for {names} is not in this version's time zone data, so one based on longitude is used for now. Open Edit to check it.",
+  "@locationsZoneReplaced": {
+    "description": "Notice when saved locations had an unknown time zone that was replaced by a longitude-based zone.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Home, Hehuan Mountain"
+      }
+    }
+  },
+  "listSeparator": ", ",
+  "@listSeparator": {
+    "description": "Goes between items when names are listed inline in a sentence."
+  },
   "siteNewTitle": "New location",
   "@siteNewTitle": {
     "description": "Title of the editor when adding a location."

@@ -11,16 +11,24 @@ import 'features/location/site_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final SiteController sites = SiteController(await _siteStore());
+  final SiteStore? store = await _siteStore();
+  final SiteController sites = store == null
+      ? SiteController(MemorySiteStore(), sessionOnly: true)
+      : SiteController(store);
   // The file is a few kilobytes; reading it first avoids a flash of the
-  // "no location" state.
-  await sites.load();
+  // "no location" state. load() handles its own errors, but nothing here may
+  // keep runApp from being reached.
+  try {
+    await sites.load();
+  } on Object catch (e) {
+    debugPrint('Saved locations not loaded: $e');
+  }
   runApp(StarNoteApp(siteController: sites));
 }
 
-/// Saved sites live in the app's private folder; if the platform gives none,
-/// the app still runs and keeps them for this session only.
-Future<SiteStore> _siteStore() async {
+/// Saved sites live in the app's private folder; null if the platform gives
+/// none, in which case the app still runs and keeps them for this session.
+Future<SiteStore?> _siteStore() async {
   try {
     final Directory? dir = await AppStorage.directory();
     if (dir != null) {
@@ -30,6 +38,8 @@ Future<SiteStore> _siteStore() async {
     // Fall through to memory.
   } on MissingPluginException {
     // Fall through to memory.
+  } on FileSystemException {
+    // Fall through to memory.
   }
-  return MemorySiteStore();
+  return null;
 }
