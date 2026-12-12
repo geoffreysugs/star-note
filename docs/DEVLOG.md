@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — TC.9 BASS Project 光譜處理入門〔支線:content〕
+- 新教學 assets/content/tutorials/bass-spectroscopy/{zh_TW,en}.md（spectroscopy、beginner、60 分鐘、BASS Project 1.9.7、solar: false、相依 siril-deep-sky）；12 章：開始之前（目標／參考 A·B 型星／校正燈／暗平偏、不飽和、有無狹縫差異）→ 安裝（Groups.io 檔案區、從安裝資料夾啟動、Reference 資料夾）→ 疊圖校準（Stack Images、No alignment、Save master images）→ 熱像素與宇宙線（cosmetic.lst、門檻不可吃到光譜）→ 幾何校正（Rotate / Tilt、Smile / Slant、Apply to all open images）→ 取出光譜（Binning Region、Subtraction Region 1/2、複製到燈譜）→ 波長校正（Create/Edit Calibration、Alpy 燈譜線、巴耳末線、無狹縫零級 0 Å、階數陷阱）→ 儀器響應（Reference Spectrum MILES/Pickles、勿用 dered、Divide、Continuum Shaper、Response 分頁）→ 辨認譜線（Crop X-Axis、Ca II H/K、Mg b、Na D、TiO、O₂ A/B 大氣帶、Measurements and Elements FWHM）→ 儲存分享（Save as 1D profile、BeSS Settings、.bass/.bun）→ 疑難排解 5 條 → 延伸閱讀；互連 siril-deep-sky、sharpcap-basics
+- 版本來源：本日讀 BAA「Guide to Processing Spectra Using the BASS Software」（Andrew Wilson，2020-03-11，適用 1.9.7）全文，選單名稱與步驟依此；groups.io 頁面無法讀取（402），故未能核對最新版號（AAVSO 有 1.9.9 法文手冊），software.version 寫實際核對過的 1.9.7
+- 共用檔：pubspec.yaml assets 加一行 bass-spectroscopy/
+- 待注意：無截圖；「零級像當 0 Å 校正點」與「Measurements and Elements 的元素功能」為一般做法，BAA 文件只提到 FWHM 量測，未在實機核對；巴耳末線與 Ca/Mg/Na/O₂ 波長為空氣波長常用值；沒有太陽內容（光譜只對恆星），solar: false。PDF 文字以自寫的 stdlib 解壓腳本讀取（tool/.venv，未追蹤）；pip 安裝被權限擋下
+- 驗證：analyze 無問題、226 項測試通過
+
 ## 2026-12-13 — TC.8 Siril 深空處理入門〔支線:content〕
 - 新教學 assets/content/tutorials/siril-deep-sky/{zh_TW,en}.md（deep-sky-processing、beginner、60 分鐘、Siril 1.4.5、solar: false、無相依）；10 章：開始之前（Lights/Darks/Flats/Biases 各修正什麼、拍攝條件與張數、不用 JPEG）→ 安裝與整理資料夾（lights/darks/flats/biases 全小寫、只放原始檔、Home 設工作目錄）→ 腳本校準疊圖（OSC_Preprocessing / Mono_Preprocessing、process 資料夾、result_xxxx.fit、合成偏置指向官方文件）→ 開啟結果（Linear/AutoStretch、三項檢查、先裁切）→ 去背景（Background Extraction、取樣框、Tolerance、Polynomial 1–2 / RBF、GraXpert）→ 色彩校正（SPCC / PCC、plate solving、SCNR）→ 拉伸（Asinh / GHS / Histogram Transformation、黑點不切峰值、截斷 <0.1%、飽和度）→ 儲存 → 疑難排解 6 條 → 延伸閱讀；互連 nina-basics、astap-basics、phd2-basics
 - 版本來源：本日讀 siril.org/download（1.4.5，2026-10-28）與官方教學 tuto-scripts / first-steps / gradient（資料夾名稱、腳本名稱、result 檔名、Home 按鈕、去背景流程）

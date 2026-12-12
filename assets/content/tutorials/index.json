@@ -199,6 +199,31 @@
       ],
       "updated": "2026-12-13",
       "solar": false
+    },
+    {
+      "id": "bass-spectroscopy",
+      "title": { "zh_TW": "BASS Project 光譜處理入門", "en": "Getting started with spectroscopy in BASS Project" },
+      "summary": {
+        "zh_TW": "把恆星光譜影像變成波長對亮度的曲線：疊圖校準、取出光譜、用燈譜或氫譜線做波長校正、修正儀器響應，再辨認譜線。",
+        "en": "Turn a star's spectrum image into a wavelength–intensity profile: calibrate and stack, extract the spectrum, calibrate wavelength from a lamp or hydrogen lines, correct the instrument response, then identify lines."
+      },
+      "category": "spectroscopy",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "BASS Project", "version": "1.9.7" } ],
+      "requires": ["siril-deep-sky"],
+      "links": [
+        {
+          "url": "https://groups.io/g/BassSpectro",
+          "title": { "zh_TW": "BassSpectro 群組（下載與手冊）", "en": "BassSpectro group (downloads and manual)" }
+        },
+        {
+          "url": "https://britastro.org/node/10520",
+          "title": { "zh_TW": "BAA：用 BASS 處理光譜的指南（英文）", "en": "BAA: Guide to processing spectra using BASS" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": false
     }
   ]
 }
