@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — T1.6 評分模型 v1〔支線:data〕
+- `lib/core/sky/sky_model.dart`：目標方向天空亮度 = 暗空（K&S eq. 2，天頂值來自 T1.4）+ 月光（Krisciunas & Schaefer 1991 eqs. 15/20/21）+ 曙暮光（本專案線性近似，−18° 以下為 0）；`MoonGeometry.fromElongationPhase` 把 `MoonState.phaseAngleDeg`（0 新月、180 滿月）換成 K&S 相位角
+- `lib/core/sky/observability.dart`：`TargetPhotometry`（V 或 B−0.8、角徑、平均表面亮度）、`Instrument`（肉眼/雙筒/望遠鏡，倍率範圍與光學損失）、`ObservabilityModel.score` → 分數 0–100、能見餘裕（星等）、極限星等、`LimitingFactor`（高度/曙暮光/月光/光害/口徑）
+  - 延伸天體用對比閾值：log10 Cth = −2.0 + 0.12(B_eye − 17) + log10(1 + 300′/θ)，在設備倍率範圍內取最佳倍率
+  - 調參過程：起初用 Ricco（斜率 2、30′），口徑對 M101 等中型暗星系完全沒幫助，改 Piper 斜率 1、300′，再把常數整體下修 0.4 dex 對齊經驗錨點（M31/M33/M13/M57/M101/M51/6 等星/14 等星系）
+- 文件 `docs/data/SCORING.md`：公式、常數由來、錨點表、限制
+- 測試：sky_model_test（K&S 換算 22.0 ≈ 54 nL、散射大氣質量、月光與手算值 1390 nL 一致、滿月暗空約 18.4、曙暮光單調；17 項）、observability_test（錨點、口徑/天空/高度單調性、限制因素；26 項）
+- 待注意：
+  - 常數是用觀測經驗錨點調的，不是視覺實驗擬合；之後有使用者觀測紀錄可回頭校正
+  - 月距、月亮高度需由呼叫端計算（T1.10 或清單頁組合 AstroEngine）；月距 < 10° 低估，應另行標示「月光眩光」
+  - 曙暮光模型是近似，不可用在太陽安全判斷
+  - 全套測試第一次跑時 `performance_test`（3000×72 位置計時）在平行負載下逾時，單獨跑 47 ms 通過、第二次全套也通過；與本次改動無關，若常發生可考慮放寬門檻
+- 驗證：analyze 無問題、265 項測試全過
+
 ## 2026-12-11 — T1.4 光害估算〔支線:data〕
 - 資料來源評估：Falchi et al. 2016「World Atlas of Artificial Night Sky Brightness」（GFZ，DataCite 登記授權 CC BY-NC 4.0，30″ 格網、人造天頂亮度 mcd/m²，科學上的標準資料）採用；EOG VIIRS（CC BY 4.0）只有地面輻射量，要自己做大氣傳播模型，不採用；David Lorenz 2025 地圖集網頁未寫授權，不可打包。NC 條款與本 App「完全免費、不上架、無廣告」相容，已記在 ATTRIBUTION 與 PROJECT_PLAN 風險段：日後若有收費或廣告必須換資料
 - `tool/skyglow/build_skyglow.py`（只需 numpy；系統 Python 已有，venv 內 pip 安裝被權限擋下所以沒用 tifffile）：下載 653 MB zip（SHA256 鎖定）→ 解出 2.9 GB GeoTIFF，自寫最小 TIFF 讀取（無壓縮、128×128 tile、偏移非 4 位元組對齊）→ 每 3′（1/20°）格取 36 個像素的**中位數**（代表格內一般地點，不被單一路口或水庫拉偏）→ 存「人造/自然亮度比」的 log 量化 1 byte（每階 0.025 dex = 0.0625 mag，0 = 低於 0.1%）→ 5° tile、zlib 壓縮，全空 tile 不存
