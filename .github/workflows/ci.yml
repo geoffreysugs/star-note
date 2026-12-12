@@ -35,6 +35,11 @@ jobs:
           flutter gen-l10n
           git diff --exit-code lib/l10n/generated
 
+      - name: Check generated drift code is up to date
+        run: |
+          dart run build_runner build
+          git diff --exit-code -- '*.g.dart'
+
       - name: Analyze
         run: flutter analyze
 
