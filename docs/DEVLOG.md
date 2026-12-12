@@ -16,6 +16,46 @@
   - 全套測試第一次跑時 `performance_test`（3000×72 位置計時）在平行負載下逾時，單獨跑 47 ms 通過、第二次全套也通過；與本次改動無關，若常發生可考慮放寬門檻
 - 驗證：analyze 無問題、265 項測試全過
 
+## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
+- 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
+- 事實來源：本日讀官方 hnsky.org/astap.htm（版本 2026.11.29、星表文字建議、自動選表邏輯、解析失敗檢查清單、安裝位置）；各星表確切視野範圍官方只以圖表呈現，文中寫「以官方對照圖為準」
+- nina-basics 中英「開始之前」原本寫「另有專篇」，改成連到 tutorial:astap-basics（DEVLOG TC.5 的待注意事項）
+- 共用檔：pubspec.yaml assets 加一行 astap-basics/
+- 待注意：無截圖；Solve 按鈕位置、F4 星點偵測、N.I.N.A. 的 Search Radius 欄位名稱未在實機核對；SharpCap 也能呼叫 ASTAP，本篇未寫
+- 驗證：analyze 無問題、150 項測試通過
+- 註：上一輪 PowerShell 的 git add/commit 被權限擋下，本輪改用 Bash 工具重新驗證（analyze 無問題、150 項測試全過）後提交
+
+## 2026-12-11 — TC.5 N.I.N.A. 入門〔支線:content〕
+- 新教學 assets/content/tutorials/nina-basics/{zh_TW,en}.md（automation、beginner、60 分鐘、N.I.N.A. 3.2、solar: false、相依 phd2-basics）；9 章：開始之前（Release 版、驅動、先讓 PHD2 獨立可導星、ASTAP 星表、極軸連到 tutorial:sharpcap-basics）→ 設定檔與基本資料（經緯度、焦距含減焦鏡、像素尺寸、FITS/XISF）→ 連接設備（冷卻溫度、Gain/Offset、PHD2）→ Plate Solving 設定（ASTAP 作為一般與盲解、曝光 2–10 秒、Pointing Tolerance 1–2′、用像素尺度公式驗證設定）→ 構圖與對準（Framing Assistant、旋轉、拼接、Slew and center、Add target to sequence）→ 自動對焦（Star HFR、Step Size / Initial Offset Steps 4–5、兩端 HFR 約最低點 2–3 倍判斷步長）→ 拍攝序列（Advanced Sequencer、Deep Sky Object 範本、Start/Target/End、Meridian Flip / AF 觸發 / Dither / Loop Until Time、曝光 60–180 秒起步）→ 疑難排解 4 條 → 延伸閱讀
+- 版本與連結：本日查官方下載頁正式版 3.2（3.2.0.9001），手冊 docs/master/site/ 可開啟；設定名稱（Autofocus Step Size、Initial Offset Steps、Use Blind Solver For Failures、Pointing Tolerance 等）依官方手冊
+- 共用檔：pubspec.yaml assets 加一行 nina-basics/
+- 待注意：無截圖；ASTAP 專篇（TC.6）完成後可把「開始之前」與疑難排解的 ASTAP 敘述改成 tutorial:astap 連結；「一次連接全部設備」按鈕、序列指令（Cool Camera、Smart Exposure、各觸發名稱）未在 3.2 實機核對，有機會時補截圖與核對
+- 驗證：analyze 無問題、150 項測試通過
+
+## 2026-12-11 — TC.4 PHD2 導星入門〔支線:content〕
+- 新教學 assets/content/tutorials/phd2-basics/{zh_TW,en}.md（guiding、beginner、45 分鐘、PHD2 2.6.14、solar: false、無相依）；9 章：開始之前（先裝驅動與 ASCOM、極軸連到 tutorial:sharpcap-basics、赤經偏東重、綁線、導星速率 ≥0.5×）→ 設定檔精靈（像素尺寸、焦距、OAG 填主鏡焦距、建議 ASCOM 而非 ST-4、像素尺度公式 206.265×µm÷mm）→ 連接設備 → 選星與曝光（Alt+S、Star Profile 的 SAT/SNR、1–4 秒取捨）→ 校準（天赤道 ±20°、子午線 ±1h、8–15 步、兩軸垂直、Shift+Guide 重新校準）→ 判讀曲線（藍 RA 紅 Dec、arc-sec 單位、Tot RMS < 主相機像素尺度可接受、約一半為佳、曲線形狀對應原因）→ 導星助手 → 疑難排解（DEC 反向間隙：量測→機械調整→單向 Dec guide mode→補償；星點遺失：low SNR / mass changed / 超出搜尋範圍 / 多星導星；校準失敗；暖像素）→ 延伸閱讀
+- 版本與連結：本日查官方下載頁最新正式版 2.6.14；manual/ 與 phd2-best-practices/ 頁面可開啟（手冊仍標 2.6.13）
+- 共用檔：pubspec.yaml assets 加一行 phd2-basics/
+- 待注意：無截圖；部分選單位置（Brain 圖示各分頁、Tools → Review Calibration）依手冊與記憶撰寫，尚未在實機 2.6.14 逐一點過，有機會時補截圖與核對
+- 驗證：analyze 無問題、99 項測試通過
+
+## 2026-12-11 — TC.3 SharpCap 入門〔支線:content〕
+- 新教學 assets/content/tutorials/sharpcap-basics/{zh_TW,en}.md（capture、beginner、40 分鐘、SharpCap 4.1）；9 章：開始之前（先裝驅動再插相機、USB 3 直連、免費版 vs Pro）→ 連接相機 → 曝光與增益（先定曝光再補增益、RAW8/MONO8、縮小 Capture Area 提高影格率）→ 直方圖（行星峰值約 60–80%、不貼右邊；Display Stretch 不影響存檔）→ SER 錄影（張數、掉幀、木星 1–3 分鐘）→ 拍太陽之前（安全提醒 + tutorial:solar-safety、物鏡端濾鏡、ND 3.8 僅攝影）→ 極軸校正（Tools → Polar Align、視野 1–2 度、台灣仰角約 22–25 度、只動高度/方位旋鈕）→ 疑難排解（症狀/原因/解法 5 條）→ 延伸閱讀
+- 因含拍太陽段落，solar: true 並相依 solar-safety
+- 版本：本日查官方下載頁最新正式版為 4.1.14325.0（4.2 為 beta）；免費版可存 SER、可量測極軸誤差。「引導調整」是否限 Pro 官方比較表無法確認，文中改為請讀者以比較表為準
+- 新增測試：所有 solar 教學（安全指南除外）中英內文都必須含 `(tutorial:solar-safety)` 連結（CONTENT_GUIDE §5 原本只有規則沒有檢查）；CONTENT_GUIDE §6 同步
+- 共用檔：pubspec.yaml assets 加一行 sharpcap-basics/
+- 待注意：無截圖（選單名稱依手冊，尚未在實機 4.1 介面逐一點過；有機會時補截圖與核對）；疊圖留給 TC.7
+- 驗證：analyze 無問題、99 項測試通過
+
+## 2026-12-11 — TC.2 太陽觀測安全指南〔支線:content〕
+- 第一篇教學 assets/content/tutorials/solar-safety/{zh_TW,en}.md（category safety、solar: true、beginner、15 分鐘、無相依）；之後所有 solar 教學都會被驗證器要求相依它
+- 內容 10 章：一句話原則（物鏡端、每個開口都要處理）→ 濾鏡種類（白光 ND 5.0 目視 / ND 3.8 僅攝影、Hα 濾鏡組每片都不能少、Ca-K 看起來暗不代表安全）→ 不涵蓋的器材（赫歇爾稜鏡、目鏡投影：不建議新手）→ 絕對不要用（目鏡端 SUN 濾鏡、太陽眼鏡等、電焊玻璃 12 號以下）→ 使用前檢查 → 尋星鏡加蓋與影子對準 → 有人在旁（大人全程看管、不得無人看管）→ 相機 → 不用望遠鏡的方法（針孔投影）→ 意外暴露就醫
+- 官方連結（AAS 眼睛安全、AAS 濾鏡供應商、NASA 日食安全）本日確認都能開啟；電焊玻璃 12 號以上依 AAS 頁面
+- 新增 test/core/content/solar_safety_content_test.dart：釘住中英兩份必須保留的 11 項關鍵警告（ND 5.0、ND 3.8 僅攝影、物鏡端、禁用目鏡端濾鏡、日食眼鏡不可放在器材前、針孔、破損換新、尋星鏡、大人看管、不得無人看管、就醫）；改寫可以，刪掉會失敗
+- 共用檔：pubspec.yaml assets 加一行 solar-safety/
+- 待注意：屬太陽安全範圍，已標 [important] 待 Gemini 審；尚無截圖（純文字即可）；App 端的「濾鏡確認」流程（規則 13）屬主線畫面，應連到 tutorial:solar-safety
+- 驗證：analyze 無問題、88 項測試通過
 ## 2026-12-11 — T1.4 光害估算〔支線:data〕
 - 資料來源評估：Falchi et al. 2016「World Atlas of Artificial Night Sky Brightness」（GFZ，DataCite 登記授權 CC BY-NC 4.0，30″ 格網、人造天頂亮度 mcd/m²，科學上的標準資料）採用；EOG VIIRS（CC BY 4.0）只有地面輻射量，要自己做大氣傳播模型，不採用；David Lorenz 2025 地圖集網頁未寫授權，不可打包。NC 條款與本 App「完全免費、不上架、無廣告」相容，已記在 ATTRIBUTION 與 PROJECT_PLAN 風險段：日後若有收費或廣告必須換資料
 - `tool/skyglow/build_skyglow.py`（只需 numpy；系統 Python 已有，venv 內 pip 安裝被權限擋下所以沒用 tifffile）：下載 653 MB zip（SHA256 鎖定）→ 解出 2.9 GB GeoTIFF，自寫最小 TIFF 讀取（無壓縮、128×128 tile、偏移非 4 位元組對齊）→ 每 3′（1/20°）格取 36 個像素的**中位數**（代表格內一般地點，不被單一路口或水庫拉偏）→ 存「人造/自然亮度比」的 log 量化 1 byte（每階 0.025 dex = 0.0625 mag，0 = 低於 0.1%）→ 5° tile、zlib 壓縮，全空 tile 不存

@@ -1,4 +1,142 @@
 {
   "formatVersion": 1,
-  "tutorials": []
+  "tutorials": [
+    {
+      "id": "solar-safety",
+      "title": { "zh_TW": "太陽觀測安全指南", "en": "Solar observing safety" },
+      "summary": {
+        "zh_TW": "哪些太陽濾鏡能用、哪些絕對不能用，每次觀測前怎麼檢查，以及尋星鏡和小孩的注意事項。",
+        "en": "Which solar filters are safe and which never are, how to check them before every session, and what to do about finders and children."
+      },
+      "category": "safety",
+      "level": "beginner",
+      "estimatedMinutes": 15,
+      "software": [],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://eclipse.aas.org/eye-safety",
+          "title": { "zh_TW": "AAS：如何安全觀看日食", "en": "AAS: How to view a solar eclipse safely" }
+        },
+        {
+          "url": "https://eclipse.aas.org/resources/solar-filters",
+          "title": { "zh_TW": "AAS：太陽濾鏡供應商清單", "en": "AAS: Suppliers of safe solar viewers and filters" }
+        },
+        {
+          "url": "https://science.nasa.gov/eclipses/safety/",
+          "title": { "zh_TW": "NASA：日食觀測安全", "en": "NASA: Eclipse viewing safety" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": true
+    },
+    {
+      "id": "sharpcap-basics",
+      "title": { "zh_TW": "SharpCap 入門", "en": "Getting started with SharpCap" },
+      "summary": {
+        "zh_TW": "連上相機、用直方圖調曝光與增益，錄下第一段行星或月面 SER 影片，再用內建工具做極軸校正。",
+        "en": "Connect a camera, set exposure and gain from the histogram, record your first planetary or lunar SER video, and polar-align with the built-in tool."
+      },
+      "category": "capture",
+      "level": "beginner",
+      "estimatedMinutes": 40,
+      "software": [ { "name": "SharpCap", "version": "4.1" } ],
+      "requires": ["solar-safety"],
+      "links": [
+        {
+          "url": "https://www.sharpcap.co.uk/sharpcap/downloads",
+          "title": { "zh_TW": "SharpCap 官方下載頁", "en": "SharpCap official downloads" }
+        },
+        {
+          "url": "https://docs.sharpcap.co.uk/4.1/",
+          "title": { "zh_TW": "SharpCap 4.1 使用手冊（英文）", "en": "SharpCap 4.1 user manual" }
+        },
+        {
+          "url": "https://www.sharpcap.co.uk/feature-comparison",
+          "title": { "zh_TW": "免費版與 Pro 版功能比較", "en": "Free vs Pro feature comparison" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": true
+    },
+    {
+      "id": "phd2-basics",
+      "title": { "zh_TW": "PHD2 導星入門", "en": "Getting started with PHD2 guiding" },
+      "summary": {
+        "zh_TW": "建立設備設定檔、完成校準、看懂導星曲線，並處理赤緯反向間隙與星點遺失。",
+        "en": "Set up an equipment profile, calibrate, read the guide graph, and deal with Dec backlash and lost stars."
+      },
+      "category": "guiding",
+      "level": "beginner",
+      "estimatedMinutes": 45,
+      "software": [ { "name": "PHD2", "version": "2.6.14" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://openphdguiding.org/downloads/",
+          "title": { "zh_TW": "PHD2 官方下載頁", "en": "PHD2 official downloads" }
+        },
+        {
+          "url": "https://openphdguiding.org/manual/",
+          "title": { "zh_TW": "PHD2 使用手冊（英文）", "en": "PHD2 user manual" }
+        },
+        {
+          "url": "https://openphdguiding.org/phd2-best-practices/",
+          "title": { "zh_TW": "PHD2 官方建議做法（英文）", "en": "PHD2 Best Practices" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
+    },
+    {
+      "id": "nina-basics",
+      "title": { "zh_TW": "N.I.N.A. 入門", "en": "Getting started with N.I.N.A." },
+      "summary": {
+        "zh_TW": "連接拍攝設備、用構圖助手和 Plate Solving 對準目標、跑自動對焦，再排出一晚可以自己跑完的拍攝序列。",
+        "en": "Connect your imaging gear, frame and centre a target with plate solving, run autofocus, and build a sequence that can run the night on its own."
+      },
+      "category": "automation",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "N.I.N.A.", "version": "3.2" } ],
+      "requires": ["phd2-basics"],
+      "links": [
+        {
+          "url": "https://nighttime-imaging.eu/download/",
+          "title": { "zh_TW": "N.I.N.A. 官方下載頁", "en": "N.I.N.A. official downloads" }
+        },
+        {
+          "url": "https://nighttime-imaging.eu/docs/master/site/",
+          "title": { "zh_TW": "N.I.N.A. 使用手冊（英文）", "en": "N.I.N.A. user documentation" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
+    },
+    {
+      "id": "astap-basics",
+      "title": { "zh_TW": "ASTAP 入門", "en": "Getting started with ASTAP" },
+      "summary": {
+        "zh_TW": "依視野大小挑星表、手動解出第一張照片、在 N.I.N.A. 裡設定 ASTAP，並逐項排查解析失敗。",
+        "en": "Pick a star database for your field of view, solve your first image by hand, set ASTAP up in N.I.N.A., and work through solve failures."
+      },
+      "category": "plate-solving",
+      "level": "beginner",
+      "estimatedMinutes": 30,
+      "software": [ { "name": "ASTAP", "version": "2026.11.29" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://www.hnsky.org/astap.htm",
+          "title": { "zh_TW": "ASTAP 官方網頁與使用說明（英文）", "en": "Official ASTAP page and documentation" }
+        },
+        {
+          "url": "https://sourceforge.net/projects/astap-program/files/",
+          "title": { "zh_TW": "ASTAP 程式與星表下載（SourceForge）", "en": "ASTAP program and database downloads (SourceForge)" }
+        }
+      ],
+      "updated": "2026-12-11",
+      "solar": false
+    }
+  ]
 }
