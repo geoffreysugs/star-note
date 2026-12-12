@@ -26,4 +26,4 @@
 - [x] d21f1d0 TC.10 工作流程「今晚拍 M42」與疑難排解索引（assets/content/tutorials/m42-tonight、troubleshooting-index、index.json、pubspec assets） → 2026-12-13-d21f1d0.md
 - [x] f38731e T1.10〔支線:data〕整晚行程排序演算法（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important] → 2026-12-13-f38731e.md
 - [x] 6430d01 T1.3c 地名搜尋 Nominatim（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、site_editor_page.dart、site_controller.dart LocationScope、app.dart、l10n、AndroidManifest INTERNET 權限、測試）；外部服務送出搜尋文字（隱私）與 Android 權限 [important] → 2026-12-13-6430d01.md
-- [ ] (pending) 審查 d0cfe8d 修正：地點檔讀取失敗時仍能啟動、未知時區替換、無資料夾提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、l10n、測試）；使用者資料檔不被覆蓋 [important]
+- [ ] 7609962 審查 d0cfe8d 修正：地點檔讀取失敗時仍能啟動、未知時區替換、無資料夾提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、l10n、測試）；使用者資料檔不被覆蓋 [important]
