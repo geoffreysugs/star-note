@@ -25,3 +25,4 @@
 - [ ] e8e210a TC.9 BASS Project 光譜處理入門（assets/content/tutorials/bass-spectroscopy、index.json、pubspec assets）
 - [ ] d21f1d0 TC.10 工作流程「今晚拍 M42」與疑難排解索引（assets/content/tutorials/m42-tonight、troubleshooting-index、index.json、pubspec assets）
 - [ ] f38731e T1.10〔支線:data〕整晚行程排序演算法（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important]
+- [ ] 6430d01 T1.3c 地名搜尋 Nominatim（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、site_editor_page.dart、site_controller.dart LocationScope、app.dart、l10n、AndroidManifest INTERNET 權限、測試）；外部服務送出搜尋文字（隱私）與 Android 權限 [important]
