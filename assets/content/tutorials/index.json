@@ -137,6 +137,125 @@
       ],
       "updated": "2026-12-11",
       "solar": false
+    },
+    {
+      "id": "lucky-imaging-stacking",
+      "title": { "zh_TW": "行星與月面疊圖：AutoStakkert! 與銳化", "en": "Planetary and lunar stacking: AutoStakkert! and sharpening" },
+      "summary": {
+        "zh_TW": "用 AutoStakkert! 從幾千張影格挑出最清楚的疊起來，再用 RegiStax 小波或 ImPPG 反卷積銳化。",
+        "en": "Pick and stack the sharpest of thousands of frames in AutoStakkert!, then sharpen with RegiStax wavelets or ImPPG deconvolution."
+      },
+      "category": "planetary-processing",
+      "level": "beginner",
+      "estimatedMinutes": 45,
+      "software": [
+        { "name": "AutoStakkert!", "version": "4.0.11" },
+        { "name": "RegiStax", "version": "6.1.0.8" },
+        { "name": "ImPPG", "version": "2.1.0" }
+      ],
+      "requires": ["solar-safety", "sharpcap-basics"],
+      "links": [
+        {
+          "url": "https://www.autostakkert.com/wp/download/",
+          "title": { "zh_TW": "AutoStakkert! 官方下載頁", "en": "AutoStakkert! official downloads" }
+        },
+        {
+          "url": "https://www.astronomie.be/registax/",
+          "title": { "zh_TW": "RegiStax 官方網頁（英文）", "en": "RegiStax official page" }
+        },
+        {
+          "url": "https://greatattractor.github.io/imppg/",
+          "title": { "zh_TW": "ImPPG 官方網頁（英文）", "en": "ImPPG official page" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": true
+    },
+    {
+      "id": "siril-deep-sky",
+      "title": { "zh_TW": "Siril 深空處理入門", "en": "Deep-sky processing with Siril" },
+      "summary": {
+        "zh_TW": "整理暗場、平場、偏置，用內建腳本校準疊圖，再去背景梯度、校正色彩、拉伸成可以分享的照片。",
+        "en": "Organise darks, flats and biases, calibrate and stack with a built-in script, then remove gradients, calibrate colour and stretch to a shareable image."
+      },
+      "category": "deep-sky-processing",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "Siril", "version": "1.4.5" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://siril.org/download/",
+          "title": { "zh_TW": "Siril 官方下載頁", "en": "Siril official downloads" }
+        },
+        {
+          "url": "https://siril.readthedocs.io/en/stable/",
+          "title": { "zh_TW": "Siril 使用手冊（英文）", "en": "Siril documentation" }
+        },
+        {
+          "url": "https://siril.org/tutorials/",
+          "title": { "zh_TW": "Siril 官方教學（英文）", "en": "Official Siril tutorials" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": false
+    },
+    {
+      "id": "bass-spectroscopy",
+      "title": { "zh_TW": "BASS Project 光譜處理入門", "en": "Getting started with spectroscopy in BASS Project" },
+      "summary": {
+        "zh_TW": "把恆星光譜影像變成波長對亮度的曲線：疊圖校準、取出光譜、用燈譜或氫譜線做波長校正、修正儀器響應，再辨認譜線。",
+        "en": "Turn a star's spectrum image into a wavelength–intensity profile: calibrate and stack, extract the spectrum, calibrate wavelength from a lamp or hydrogen lines, correct the instrument response, then identify lines."
+      },
+      "category": "spectroscopy",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "BASS Project", "version": "1.9.7" } ],
+      "requires": ["siril-deep-sky"],
+      "links": [
+        {
+          "url": "https://groups.io/g/BassSpectro",
+          "title": { "zh_TW": "BassSpectro 群組（下載與手冊）", "en": "BassSpectro group (downloads and manual)" }
+        },
+        {
+          "url": "https://britastro.org/node/10520",
+          "title": { "zh_TW": "BAA：用 BASS 處理光譜的指南（英文）", "en": "BAA: Guide to processing spectra using BASS" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": false
+    },
+    {
+      "id": "m42-tonight",
+      "title": { "zh_TW": "今晚拍 M42", "en": "Shooting M42 tonight" },
+      "summary": {
+        "zh_TW": "把前面各篇串成一個完整的晚上：極軸校正、導星、構圖與拍攝序列、校準幀，隔天再用 Siril 疊圖。",
+        "en": "The earlier tutorials strung into one complete night: polar alignment, guiding, framing and the capture sequence, calibration frames, then stacking in Siril the next day."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 30,
+      "software": [],
+      "requires": ["sharpcap-basics", "phd2-basics", "nina-basics", "astap-basics", "siril-deep-sky"],
+      "links": [],
+      "updated": "2026-12-13",
+      "solar": false
+    },
+    {
+      "id": "troubleshooting-index",
+      "title": { "zh_TW": "疑難排解索引", "en": "Troubleshooting index" },
+      "summary": {
+        "zh_TW": "依一晚的流程分段，從看到的症狀查最常見的原因與解法，再連到詳細說明的教學。",
+        "en": "Organised by the stages of a night out: look up what you are seeing, find the most common causes and fixes, and jump to the tutorial with the details."
+      },
+      "category": "troubleshooting",
+      "level": "beginner",
+      "estimatedMinutes": 10,
+      "software": [],
+      "requires": [],
+      "links": [],
+      "updated": "2026-12-13",
+      "solar": false
     }
   ]
 }

@@ -14,6 +14,33 @@
 - 順帶：dart format 重排了 test/core/content/solar_safety_content_test.dart（只有空白，CI 格式檢查需要）
 - 待注意：Android 實機未跑（channel 只在 MainActivity）；存檔失敗時記憶體已改、檔案未改，重開 App 會回到舊值（已顯示提示）；地名搜尋、地圖點選、GPS 留待 T1.3c–e
 - 驗證：analyze 無問題、270 項測試全過、Windows debug 建置通過
+## 2026-12-13 — TC.10 工作流程「今晚拍 M42」與疑難排解索引〔支線:content〕
+- 新教學 assets/content/tutorials/m42-tonight/{zh_TW,en}.md（workflow、beginner、30 分鐘、software []、solar: false、相依 sharpcap-basics / phd2-basics / nina-basics / astap-basics / siril-deep-sky）；9 章：先決定今晚能不能拍（M42 座標、中天高度公式 90° − |φ + 5.4°|、12/1/2 月中天時間、30° 下限、月亮、焦距 300–600 mm）→ 架設與平衡（理線、略偏東重）→ 極軸（1–2 角分即可）→ 導星（赤緯 0° 近子午線校準、RMS ≤ 像素尺度、最好一半）→ 構圖與對焦（Framing Assistant 北移帶入 NGC 1977、巴氏遮罩）→ 拍攝序列（長 120–180 s + 短 5–30 s 兩組、抖動、中天翻轉、結束條件）→ 校準幀（平場在拆器材前、長短各一組暗場）→ 隔天疊圖（兩組分別疊，HDR 合成列為進階）→ 檢查清單
+- 新教學 assets/content/tutorials/troubleshooting-index/{zh_TW,en}.md（troubleshooting、beginner、10 分鐘、無相依）：使用方式（一次只改一項、從越早的階段查）＋ 9 個階段共 27 條「症狀 → 原因 → 解法 → 詳見」；內容與各篇疑難排解一致（逐條對照 sharpcap / phd2 / nina / astap / siril / lucky-imaging / bass 原文修正），另補 4 條跨篇症狀（未導星漂移、後半夜失焦、長曝光星點拉長、亮核心過曝）
+- 共用檔：pubspec.yaml assets 加兩行
+- 待注意：兩篇都沒有軟體版本與官方連結（純串接/索引）；索引連到 solar: true 的 lucky-imaging-stacking 但本身不談太陽，故 solar: false；M42 中天時間為地方平時概略值；「赤經軸略偏東重」為北半球東方目標的常見建議，未依赤道儀型號區分
+- 驗證：analyze 無問題、226 項測試通過
+
+## 2026-12-13 — TC.9 BASS Project 光譜處理入門〔支線:content〕
+- 新教學 assets/content/tutorials/bass-spectroscopy/{zh_TW,en}.md（spectroscopy、beginner、60 分鐘、BASS Project 1.9.7、solar: false、相依 siril-deep-sky）；12 章：開始之前（目標／參考 A·B 型星／校正燈／暗平偏、不飽和、有無狹縫差異）→ 安裝（Groups.io 檔案區、從安裝資料夾啟動、Reference 資料夾）→ 疊圖校準（Stack Images、No alignment、Save master images）→ 熱像素與宇宙線（cosmetic.lst、門檻不可吃到光譜）→ 幾何校正（Rotate / Tilt、Smile / Slant、Apply to all open images）→ 取出光譜（Binning Region、Subtraction Region 1/2、複製到燈譜）→ 波長校正（Create/Edit Calibration、Alpy 燈譜線、巴耳末線、無狹縫零級 0 Å、階數陷阱）→ 儀器響應（Reference Spectrum MILES/Pickles、勿用 dered、Divide、Continuum Shaper、Response 分頁）→ 辨認譜線（Crop X-Axis、Ca II H/K、Mg b、Na D、TiO、O₂ A/B 大氣帶、Measurements and Elements FWHM）→ 儲存分享（Save as 1D profile、BeSS Settings、.bass/.bun）→ 疑難排解 5 條 → 延伸閱讀；互連 siril-deep-sky、sharpcap-basics
+- 版本來源：本日讀 BAA「Guide to Processing Spectra Using the BASS Software」（Andrew Wilson，2020-03-11，適用 1.9.7）全文，選單名稱與步驟依此；groups.io 頁面無法讀取（402），故未能核對最新版號（AAVSO 有 1.9.9 法文手冊），software.version 寫實際核對過的 1.9.7
+- 共用檔：pubspec.yaml assets 加一行 bass-spectroscopy/
+- 待注意：無截圖；「零級像當 0 Å 校正點」與「Measurements and Elements 的元素功能」為一般做法，BAA 文件只提到 FWHM 量測，未在實機核對；巴耳末線與 Ca/Mg/Na/O₂ 波長為空氣波長常用值；沒有太陽內容（光譜只對恆星），solar: false。PDF 文字以自寫的 stdlib 解壓腳本讀取（tool/.venv，未追蹤）；pip 安裝被權限擋下
+- 驗證：analyze 無問題、226 項測試通過
+
+## 2026-12-13 — TC.8 Siril 深空處理入門〔支線:content〕
+- 新教學 assets/content/tutorials/siril-deep-sky/{zh_TW,en}.md（deep-sky-processing、beginner、60 分鐘、Siril 1.4.5、solar: false、無相依）；10 章：開始之前（Lights/Darks/Flats/Biases 各修正什麼、拍攝條件與張數、不用 JPEG）→ 安裝與整理資料夾（lights/darks/flats/biases 全小寫、只放原始檔、Home 設工作目錄）→ 腳本校準疊圖（OSC_Preprocessing / Mono_Preprocessing、process 資料夾、result_xxxx.fit、合成偏置指向官方文件）→ 開啟結果（Linear/AutoStretch、三項檢查、先裁切）→ 去背景（Background Extraction、取樣框、Tolerance、Polynomial 1–2 / RBF、GraXpert）→ 色彩校正（SPCC / PCC、plate solving、SCNR）→ 拉伸（Asinh / GHS / Histogram Transformation、黑點不切峰值、截斷 <0.1%、飽和度）→ 儲存 → 疑難排解 6 條 → 延伸閱讀；互連 nina-basics、astap-basics、phd2-basics
+- 版本來源：本日讀 siril.org/download（1.4.5，2026-10-28）與官方教學 tuto-scripts / first-steps / gradient（資料夾名稱、腳本名稱、result 檔名、Home 按鈕、去背景流程）
+- 共用檔：pubspec.yaml assets 加一行 siril-deep-sky/
+- 待注意：無截圖；官方 tuto-scripts 是 0.99 時代寫的，1.4.5 的選單名稱（Image Processing → Stretches 子選單、Spectrophotometric Color Calibration、Remove Green Noise、Plot 分頁）依記憶，未在實機核對；合成偏置只指向官方文件未寫步驟；performance_test 在全套平行執行時曾超時失敗一次，單獨與重跑皆通過（計時型測試在負載下會抖動）
+- 驗證：analyze 無問題、226 項測試通過
+
+## 2026-12-13 — TC.7 行星/月面幸運成像疊圖〔支線:content〕
+- 新教學 assets/content/tutorials/lucky-imaging-stacking/{zh_TW,en}.md（planetary-processing、beginner、45 分鐘、AutoStakkert! 4.0.11 / RegiStax 6.1.0.8 / ImPPG 2.1.0、solar: true、相依 solar-safety + sharpcap-basics）；9 章：開始之前（素材 SER/AVI、木星錄影長度、軟體分工與授權、太陽安全提醒）→ AS! 開啟與分析（Planet COG / Surface、Quality Estimator、Noise Robust）→ 選擇疊圖張數（灰線/綠線判讀 → 5–50%）→ 對齊點（AP Size、Min Bright、Place AP grid）→ 疊圖與輸出（TIF、Normalize、Drizzle 何時用）→ RegiStax 小波（Linear 6 層、Denoise、RGB Align、Do All）→ ImPPG（L-R Sigma/Iterations、Unsharp、Tone curve、Batch，章首安全提醒）→ 疑難排解 5 條 → 延伸閱讀
+- 版本來源：本日讀官方頁——AS! 4.0.11 為正式版（4.0.13 標 beta）、RegiStax 6.1.0.8 為最終版且作者另有 waveSharp（3.0）、ImPPG 最新 v2.1.0
+- 共用檔：pubspec.yaml assets 加一行 lucky-imaging-stacking/
+- 待注意：無截圖；AS! 按鈕與欄位名稱（Frame percentage to stack、Place AP grid、Min Bright）、ImPPG 選單名稱（Save settings、Batch processing）依記憶與官方說明，未在實機核對；waveSharp 只提及未寫步驟
+- 驗證：analyze 無問題、150 項測試通過
 
 ## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
 - 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
