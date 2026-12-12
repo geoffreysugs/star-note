@@ -41,6 +41,32 @@
 - 共用檔：pubspec.yaml assets 加一行 lucky-imaging-stacking/
 - 待注意：無截圖；AS! 按鈕與欄位名稱（Frame percentage to stack、Place AP grid、Min Bright）、ImPPG 選單名稱（Save settings、Batch processing）依記憶與官方說明，未在實機核對；waveSharp 只提及未寫步驟
 - 驗證：analyze 無問題、150 項測試通過
+## 2026-12-13 — T1.10 整晚行程排序演算法〔支線:data〕
+- `lib/core/plan/night_schedule.dart`：`NightScheduler.plan(grid, tracks, options, from)` → `NightSchedule`（時段列表、排不進的目標、總值）
+  - 輸入是每個目標在共用時間格點上的分數（T1.6）與地平座標；演算法不碰 FFI，純 Dart，可在 isolate 跑
+  - 時段整段分數都要 ≥ `minScore`；換目標計 settle + 角距/轉速；可等待目標升起（上限 `maxWait`）
+  - 貪婪法：平均分數 × 急迫加權（好時間剩越少越優先 → 先看西方快落下的）− 轉向/等待成本；再以局部搜尋（移位、插入未排目標）提高總值
+- 文件 `docs/data/SCHEDULING.md`：條件、公式、預設參數與理由、限制
+- 測試 `test/core/plan/night_schedule_test.dart`（14 項）：西方先看、等待升起與 maxWait、等待中的目標不擋住現在可看的、低分略過、窗口太短不排、60 目標不重疊且不超出夜晚、同天區聚在一起、總值公式、`from`、決定性、錯誤輸入、角距
+- 待注意：
+  - 參數是經驗設定，未擬合；進階模式可開放調整
+  - 尚未接上清單頁：呼叫端（T1.7/T1.8）需用 `AstroEngine.fixedHorizon` + `ObservabilityModel.score` 建立 `TargetTrack`；行星的軌跡要逐格點算
+  - 未處理子午線翻轉、地平線遮蔽、同目標多段/攝影序列
+- 驗證：analyze 無問題、283 項測試全過
+
+## 2026-12-13 — T1.6 評分模型 v1〔支線:data〕
+- `lib/core/sky/sky_model.dart`：目標方向天空亮度 = 暗空（K&S eq. 2，天頂值來自 T1.4）+ 月光（Krisciunas & Schaefer 1991 eqs. 15/20/21）+ 曙暮光（本專案線性近似，−18° 以下為 0）；`MoonGeometry.fromElongationPhase` 把 `MoonState.phaseAngleDeg`（0 新月、180 滿月）換成 K&S 相位角
+- `lib/core/sky/observability.dart`：`TargetPhotometry`（V 或 B−0.8、角徑、平均表面亮度）、`Instrument`（肉眼/雙筒/望遠鏡，倍率範圍與光學損失）、`ObservabilityModel.score` → 分數 0–100、能見餘裕（星等）、極限星等、`LimitingFactor`（高度/曙暮光/月光/光害/口徑）
+  - 延伸天體用對比閾值：log10 Cth = −2.0 + 0.12(B_eye − 17) + log10(1 + 300′/θ)，在設備倍率範圍內取最佳倍率
+  - 調參過程：起初用 Ricco（斜率 2、30′），口徑對 M101 等中型暗星系完全沒幫助，改 Piper 斜率 1、300′，再把常數整體下修 0.4 dex 對齊經驗錨點（M31/M33/M13/M57/M101/M51/6 等星/14 等星系）
+- 文件 `docs/data/SCORING.md`：公式、常數由來、錨點表、限制
+- 測試：sky_model_test（K&S 換算 22.0 ≈ 54 nL、散射大氣質量、月光與手算值 1390 nL 一致、滿月暗空約 18.4、曙暮光單調；17 項）、observability_test（錨點、口徑/天空/高度單調性、限制因素；26 項）
+- 待注意：
+  - 常數是用觀測經驗錨點調的，不是視覺實驗擬合；之後有使用者觀測紀錄可回頭校正
+  - 月距、月亮高度需由呼叫端計算（T1.10 或清單頁組合 AstroEngine）；月距 < 10° 低估，應另行標示「月光眩光」
+  - 曙暮光模型是近似，不可用在太陽安全判斷
+  - 全套測試第一次跑時 `performance_test`（3000×72 位置計時）在平行負載下逾時，單獨跑 47 ms 通過、第二次全套也通過；與本次改動無關，若常發生可考慮放寬門檻
+- 驗證：analyze 無問題、265 項測試全過
 
 ## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
 - 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
