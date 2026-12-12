@@ -13,3 +13,4 @@
 - [ ] 5f991e4 T1.2〔支線:data〕目錄打包為 SQLite 資產（tool/catalog/build_sqlite.py、assets/data/catalog.sqlite、lib/core/data/catalog_database.dart、test/core/data/catalog_database_test.dart、pubspec、CI） [important]
 - [ ] f9de687 T1.4〔支線:data〕光害估算（tool/skyglow/、assets/data/skyglow.bin、assets/data/ATTRIBUTION.md、lib/core/data/sky_glow_atlas.dart、lib/core/sky/sky_brightness.dart、test/core/data/sky_glow_atlas_test.dart、test/core/sky/、test/fixtures/skyglow_reference.json、pubspec assets） [important]
 - [ ] 0f43279 T1.3a 時區解析（tool/geo/build_tz_grid.py、assets/geo/、lib/core/geo/、test/core/geo/、pubspec 加 timezone）
+- [ ] d7b87fc T1.6〔支線:data〕評分模型 v1（lib/core/sky/sky_model.dart、lib/core/sky/observability.dart、test/core/sky/sky_model_test.dart、test/core/sky/observability_test.dart、docs/data/SCORING.md） [important]
