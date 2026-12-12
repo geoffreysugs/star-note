@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — TC.8 Siril 深空處理入門〔支線:content〕
+- 新教學 assets/content/tutorials/siril-deep-sky/{zh_TW,en}.md（deep-sky-processing、beginner、60 分鐘、Siril 1.4.5、solar: false、無相依）；10 章：開始之前（Lights/Darks/Flats/Biases 各修正什麼、拍攝條件與張數、不用 JPEG）→ 安裝與整理資料夾（lights/darks/flats/biases 全小寫、只放原始檔、Home 設工作目錄）→ 腳本校準疊圖（OSC_Preprocessing / Mono_Preprocessing、process 資料夾、result_xxxx.fit、合成偏置指向官方文件）→ 開啟結果（Linear/AutoStretch、三項檢查、先裁切）→ 去背景（Background Extraction、取樣框、Tolerance、Polynomial 1–2 / RBF、GraXpert）→ 色彩校正（SPCC / PCC、plate solving、SCNR）→ 拉伸（Asinh / GHS / Histogram Transformation、黑點不切峰值、截斷 <0.1%、飽和度）→ 儲存 → 疑難排解 6 條 → 延伸閱讀；互連 nina-basics、astap-basics、phd2-basics
+- 版本來源：本日讀 siril.org/download（1.4.5，2026-10-28）與官方教學 tuto-scripts / first-steps / gradient（資料夾名稱、腳本名稱、result 檔名、Home 按鈕、去背景流程）
+- 共用檔：pubspec.yaml assets 加一行 siril-deep-sky/
+- 待注意：無截圖；官方 tuto-scripts 是 0.99 時代寫的，1.4.5 的選單名稱（Image Processing → Stretches 子選單、Spectrophotometric Color Calibration、Remove Green Noise、Plot 分頁）依記憶，未在實機核對；合成偏置只指向官方文件未寫步驟；performance_test 在全套平行執行時曾超時失敗一次，單獨與重跑皆通過（計時型測試在負載下會抖動）
+- 驗證：analyze 無問題、226 項測試通過
+
 ## 2026-12-13 — TC.7 行星/月面幸運成像疊圖〔支線:content〕
 - 新教學 assets/content/tutorials/lucky-imaging-stacking/{zh_TW,en}.md（planetary-processing、beginner、45 分鐘、AutoStakkert! 4.0.11 / RegiStax 6.1.0.8 / ImPPG 2.1.0、solar: true、相依 solar-safety + sharpcap-basics）；9 章：開始之前（素材 SER/AVI、木星錄影長度、軟體分工與授權、太陽安全提醒）→ AS! 開啟與分析（Planet COG / Surface、Quality Estimator、Noise Robust）→ 選擇疊圖張數（灰線/綠線判讀 → 5–50%）→ 對齊點（AP Size、Min Bright、Place AP grid）→ 疊圖與輸出（TIF、Normalize、Drizzle 何時用）→ RegiStax 小波（Linear 6 層、Denoise、RGB Align、Do All）→ ImPPG（L-R Sigma/Iterations、Unsharp、Tone curve、Batch，章首安全提醒）→ 疑難排解 5 條 → 延伸閱讀
 - 版本來源：本日讀官方頁——AS! 4.0.11 為正式版（4.0.13 標 beta）、RegiStax 6.1.0.8 為最終版且作者另有 waveSharp（3.0）、ImPPG 最新 v2.1.0

@@ -19,3 +19,4 @@
 - [ ] 11ed0f2 TC.5 N.I.N.A. 入門（assets/content/tutorials/nina-basics、index.json、pubspec assets）
 - [ ] afe794d TC.6 ASTAP 入門（assets/content/tutorials/astap-basics、index.json、nina-basics 連結、pubspec assets）
 - [ ] b1c0d21 TC.7 行星/月面幸運成像疊圖（assets/content/tutorials/lucky-imaging-stacking、index.json、pubspec assets；含太陽影像安全提醒） [important]
+- [ ] PENDING TC.8 Siril 深空處理入門（assets/content/tutorials/siril-deep-sky、index.json、pubspec assets）

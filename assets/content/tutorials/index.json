@@ -170,6 +170,35 @@
       ],
       "updated": "2026-12-13",
       "solar": true
+    },
+    {
+      "id": "siril-deep-sky",
+      "title": { "zh_TW": "Siril 深空處理入門", "en": "Deep-sky processing with Siril" },
+      "summary": {
+        "zh_TW": "整理暗場、平場、偏置，用內建腳本校準疊圖，再去背景梯度、校正色彩、拉伸成可以分享的照片。",
+        "en": "Organise darks, flats and biases, calibrate and stack with a built-in script, then remove gradients, calibrate colour and stretch to a shareable image."
+      },
+      "category": "deep-sky-processing",
+      "level": "beginner",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "Siril", "version": "1.4.5" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://siril.org/download/",
+          "title": { "zh_TW": "Siril 官方下載頁", "en": "Siril official downloads" }
+        },
+        {
+          "url": "https://siril.readthedocs.io/en/stable/",
+          "title": { "zh_TW": "Siril 使用手冊（英文）", "en": "Siril documentation" }
+        },
+        {
+          "url": "https://siril.org/tutorials/",
+          "title": { "zh_TW": "Siril 官方教學（英文）", "en": "Official Siril tutorials" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": false
     }
   ]
 }
