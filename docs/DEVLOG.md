@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — TC.10 工作流程「今晚拍 M42」與疑難排解索引〔支線:content〕
+- 新教學 assets/content/tutorials/m42-tonight/{zh_TW,en}.md（workflow、beginner、30 分鐘、software []、solar: false、相依 sharpcap-basics / phd2-basics / nina-basics / astap-basics / siril-deep-sky）；9 章：先決定今晚能不能拍（M42 座標、中天高度公式 90° − |φ + 5.4°|、12/1/2 月中天時間、30° 下限、月亮、焦距 300–600 mm）→ 架設與平衡（理線、略偏東重）→ 極軸（1–2 角分即可）→ 導星（赤緯 0° 近子午線校準、RMS ≤ 像素尺度、最好一半）→ 構圖與對焦（Framing Assistant 北移帶入 NGC 1977、巴氏遮罩）→ 拍攝序列（長 120–180 s + 短 5–30 s 兩組、抖動、中天翻轉、結束條件）→ 校準幀（平場在拆器材前、長短各一組暗場）→ 隔天疊圖（兩組分別疊，HDR 合成列為進階）→ 檢查清單
+- 新教學 assets/content/tutorials/troubleshooting-index/{zh_TW,en}.md（troubleshooting、beginner、10 分鐘、無相依）：使用方式（一次只改一項、從越早的階段查）＋ 9 個階段共 27 條「症狀 → 原因 → 解法 → 詳見」；內容與各篇疑難排解一致（逐條對照 sharpcap / phd2 / nina / astap / siril / lucky-imaging / bass 原文修正），另補 4 條跨篇症狀（未導星漂移、後半夜失焦、長曝光星點拉長、亮核心過曝）
+- 共用檔：pubspec.yaml assets 加兩行
+- 待注意：兩篇都沒有軟體版本與官方連結（純串接/索引）；索引連到 solar: true 的 lucky-imaging-stacking 但本身不談太陽，故 solar: false；M42 中天時間為地方平時概略值；「赤經軸略偏東重」為北半球東方目標的常見建議，未依赤道儀型號區分
+- 驗證：analyze 無問題、226 項測試通過
+
 ## 2026-12-13 — TC.9 BASS Project 光譜處理入門〔支線:content〕
 - 新教學 assets/content/tutorials/bass-spectroscopy/{zh_TW,en}.md（spectroscopy、beginner、60 分鐘、BASS Project 1.9.7、solar: false、相依 siril-deep-sky）；12 章：開始之前（目標／參考 A·B 型星／校正燈／暗平偏、不飽和、有無狹縫差異）→ 安裝（Groups.io 檔案區、從安裝資料夾啟動、Reference 資料夾）→ 疊圖校準（Stack Images、No alignment、Save master images）→ 熱像素與宇宙線（cosmetic.lst、門檻不可吃到光譜）→ 幾何校正（Rotate / Tilt、Smile / Slant、Apply to all open images）→ 取出光譜（Binning Region、Subtraction Region 1/2、複製到燈譜）→ 波長校正（Create/Edit Calibration、Alpy 燈譜線、巴耳末線、無狹縫零級 0 Å、階數陷阱）→ 儀器響應（Reference Spectrum MILES/Pickles、勿用 dered、Divide、Continuum Shaper、Response 分頁）→ 辨認譜線（Crop X-Axis、Ca II H/K、Mg b、Na D、TiO、O₂ A/B 大氣帶、Measurements and Elements FWHM）→ 儲存分享（Save as 1D profile、BeSS Settings、.bass/.bun）→ 疑難排解 5 條 → 延伸閱讀；互連 siril-deep-sky、sharpcap-basics
 - 版本來源：本日讀 BAA「Guide to Processing Spectra Using the BASS Software」（Andrew Wilson，2020-03-11，適用 1.9.7）全文，選單名稱與步驟依此；groups.io 頁面無法讀取（402），故未能核對最新版號（AAVSO 有 1.9.9 法文手冊），software.version 寫實際核對過的 1.9.7

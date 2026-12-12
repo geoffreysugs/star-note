@@ -65,7 +65,7 @@
 - [x] TC.7 AutoStakkert! 行星/月面幸運成像疊圖 + RegiStax/ImPPG 銳化概要 〔支線:content〕
 - [x] TC.8 Siril 深空處理：校準幀（Dark/Flat/Bias）、疊圖、去背景、拉伸 〔支線:content〕
 - [x] TC.9 BASS Project 光譜處理入門：波長校正、儀器響應、譜線辨識 〔支線:content〕
-- [ ] TC.10 工作流程教學：「今晚拍 M42」（極軸 → 導星 → 構圖序列 → 疊圖）串接前面各篇；疑難排解索引（症狀 → 原因 → 解法） 〔支線:content〕
+- [x] TC.10 工作流程教學：「今晚拍 M42」（極軸 → 導星 → 構圖序列 → 疊圖）串接前面各篇；疑難排解索引（症狀 → 原因 → 解法） 〔支線:content〕
 
 ## P2 v1.0（待 P1 完成後細拆）
 太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 發布準備（release 簽章改讀 `android/key.properties`，金鑰與密碼不進 git；App 內版本檢查）

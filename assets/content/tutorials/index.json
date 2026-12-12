@@ -224,6 +224,38 @@
       ],
       "updated": "2026-12-13",
       "solar": false
+    },
+    {
+      "id": "m42-tonight",
+      "title": { "zh_TW": "今晚拍 M42", "en": "Shooting M42 tonight" },
+      "summary": {
+        "zh_TW": "把前面各篇串成一個完整的晚上：極軸校正、導星、構圖與拍攝序列、校準幀，隔天再用 Siril 疊圖。",
+        "en": "The earlier tutorials strung into one complete night: polar alignment, guiding, framing and the capture sequence, calibration frames, then stacking in Siril the next day."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 30,
+      "software": [],
+      "requires": ["sharpcap-basics", "phd2-basics", "nina-basics", "astap-basics", "siril-deep-sky"],
+      "links": [],
+      "updated": "2026-12-13",
+      "solar": false
+    },
+    {
+      "id": "troubleshooting-index",
+      "title": { "zh_TW": "疑難排解索引", "en": "Troubleshooting index" },
+      "summary": {
+        "zh_TW": "依一晚的流程分段，從看到的症狀查最常見的原因與解法，再連到詳細說明的教學。",
+        "en": "Organised by the stages of a night out: look up what you are seeing, find the most common causes and fixes, and jump to the tutorial with the details."
+      },
+      "category": "troubleshooting",
+      "level": "beginner",
+      "estimatedMinutes": 10,
+      "software": [],
+      "requires": [],
+      "links": [],
+      "updated": "2026-12-13",
+      "solar": false
     }
   ]
 }
