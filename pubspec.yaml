@@ -47,6 +47,7 @@ flutter:
     - assets/content/tutorials/phd2-basics/
     - assets/content/tutorials/nina-basics/
     - assets/content/tutorials/astap-basics/
+    - assets/content/tutorials/lucky-imaging-stacking/
     # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
     - assets/geo/timezones.bin
 

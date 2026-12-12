@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — TC.7 行星/月面幸運成像疊圖〔支線:content〕
+- 新教學 assets/content/tutorials/lucky-imaging-stacking/{zh_TW,en}.md（planetary-processing、beginner、45 分鐘、AutoStakkert! 4.0.11 / RegiStax 6.1.0.8 / ImPPG 2.1.0、solar: true、相依 solar-safety + sharpcap-basics）；9 章：開始之前（素材 SER/AVI、木星錄影長度、軟體分工與授權、太陽安全提醒）→ AS! 開啟與分析（Planet COG / Surface、Quality Estimator、Noise Robust）→ 選擇疊圖張數（灰線/綠線判讀 → 5–50%）→ 對齊點（AP Size、Min Bright、Place AP grid）→ 疊圖與輸出（TIF、Normalize、Drizzle 何時用）→ RegiStax 小波（Linear 6 層、Denoise、RGB Align、Do All）→ ImPPG（L-R Sigma/Iterations、Unsharp、Tone curve、Batch，章首安全提醒）→ 疑難排解 5 條 → 延伸閱讀
+- 版本來源：本日讀官方頁——AS! 4.0.11 為正式版（4.0.13 標 beta）、RegiStax 6.1.0.8 為最終版且作者另有 waveSharp（3.0）、ImPPG 最新 v2.1.0
+- 共用檔：pubspec.yaml assets 加一行 lucky-imaging-stacking/
+- 待注意：無截圖；AS! 按鈕與欄位名稱（Frame percentage to stack、Place AP grid、Min Bright）、ImPPG 選單名稱（Save settings、Batch processing）依記憶與官方說明，未在實機核對；waveSharp 只提及未寫步驟
+- 驗證：analyze 無問題、150 項測試通過
+
 ## 2026-12-11 — TC.6 ASTAP 入門〔支線:content〕
 - 新教學 assets/content/tutorials/astap-basics/{zh_TW,en}.md（plate-solving、beginner、30 分鐘、ASTAP 2026.11.29、solar: false、無相依）；7 章：開始之前（像素尺度與視野高度公式、減焦鏡與 binning 換算、範例 3.76 µm / 3008 px / 400 mm ≈ 1.62°）→ 安裝程式（官方頁 → SourceForge、預設 C:\Program Files\astap、設定檔位置）→ 選擇與安裝星表（D05–D80、≥0.6° 都可、<0.5° 用 D80、廣角加 G05/W08、V50 為測光用、H17/H18 等已停用；必須裝在 astap.exe 同資料夾；Star database used = Auto）→ 第一次手動解析（FITS 原始檔、Field height 誤差約 5% 或 auto、Radius search 30°/盲解 180°、Downsample 0、用像素尺度驗證）→ 與 N.I.N.A. 搭配（Plate Solver/Blind Solver、執行檔路徑、視野由焦距與像素尺寸決定、單獨能解但 N.I.N.A. 失敗的判斷）→ 解析失敗排查 6 條（星太少、視野錯、星表、熱像素/Ignore stars less than/F4、搜尋半徑、圖檔格式）→ 延伸閱讀
 - 事實來源：本日讀官方 hnsky.org/astap.htm（版本 2026.11.29、星表文字建議、自動選表邏輯、解析失敗檢查清單、安裝位置）；各星表確切視野範圍官方只以圖表呈現，文中寫「以官方對照圖為準」

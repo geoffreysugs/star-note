@@ -137,6 +137,39 @@
       ],
       "updated": "2026-12-11",
       "solar": false
+    },
+    {
+      "id": "lucky-imaging-stacking",
+      "title": { "zh_TW": "行星與月面疊圖：AutoStakkert! 與銳化", "en": "Planetary and lunar stacking: AutoStakkert! and sharpening" },
+      "summary": {
+        "zh_TW": "用 AutoStakkert! 從幾千張影格挑出最清楚的疊起來，再用 RegiStax 小波或 ImPPG 反卷積銳化。",
+        "en": "Pick and stack the sharpest of thousands of frames in AutoStakkert!, then sharpen with RegiStax wavelets or ImPPG deconvolution."
+      },
+      "category": "planetary-processing",
+      "level": "beginner",
+      "estimatedMinutes": 45,
+      "software": [
+        { "name": "AutoStakkert!", "version": "4.0.11" },
+        { "name": "RegiStax", "version": "6.1.0.8" },
+        { "name": "ImPPG", "version": "2.1.0" }
+      ],
+      "requires": ["solar-safety", "sharpcap-basics"],
+      "links": [
+        {
+          "url": "https://www.autostakkert.com/wp/download/",
+          "title": { "zh_TW": "AutoStakkert! 官方下載頁", "en": "AutoStakkert! official downloads" }
+        },
+        {
+          "url": "https://www.astronomie.be/registax/",
+          "title": { "zh_TW": "RegiStax 官方網頁（英文）", "en": "RegiStax official page" }
+        },
+        {
+          "url": "https://greatattractor.github.io/imppg/",
+          "title": { "zh_TW": "ImPPG 官方網頁（英文）", "en": "ImPPG official page" }
+        }
+      ],
+      "updated": "2026-12-13",
+      "solar": true
     }
   ]
 }
