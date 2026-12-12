@@ -21,3 +21,4 @@
 - [ ] b1c0d21 TC.7 行星/月面幸運成像疊圖（assets/content/tutorials/lucky-imaging-stacking、index.json、pubspec assets；含太陽影像安全提醒） [important]
 - [ ] 14c42ee TC.8 Siril 深空處理入門（assets/content/tutorials/siril-deep-sky、index.json、pubspec assets）
 - [ ] e8e210a TC.9 BASS Project 光譜處理入門（assets/content/tutorials/bass-spectroscopy、index.json、pubspec assets）
+- [ ] d21f1d0 TC.10 工作流程「今晚拍 M42」與疑難排解索引（assets/content/tutorials/m42-tonight、troubleshooting-index、index.json、pubspec assets）
