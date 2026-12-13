@@ -13,9 +13,16 @@
   powershell -ExecutionPolicy Bypass -File scripts\start-lanes.ps1 -Names timeline,icon
 #>
 param(
-    [Parameter(Mandatory)][string[]]$Names,
-    [string]$Until = (Get-Date -Format 'yyyy-MM-dd 23:59')
+    [string[]]$Names = @(),
+    [string]$Until = '',
+    [switch]$Canary   # 開「不做事」的測試線 canary：只寫心跳，不呼叫 AI；預設跑到明天中午
 )
+if ($Canary) {
+    $Names = @('canary')
+    if (-not $Until) { $Until = (Get-Date).Date.AddDays(1).AddHours(12).ToString('yyyy-MM-dd HH:mm') }
+}
+if (-not $Until) { $Until = Get-Date -Format 'yyyy-MM-dd 23:59' }
+if (-not $Names) { Write-Host '請用 -Names 指定支線名稱，或用 -Canary。'; exit 1 }
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $tasks = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
@@ -23,7 +30,7 @@ $Names = @($Names | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
 
 foreach ($n in $Names) {
     if ($n -notmatch '^[a-z0-9-]+$') { Write-Host "支線名稱只能用小寫英文、數字與 -：$n"; continue }
-    if ($tasks -notmatch "〔支線:$n〕") { Write-Host "TASKS.md 裡沒有標〔支線:$n〕的任務，略過 $n。"; continue }
+    if (-not $Canary -and $tasks -notmatch "〔支線:$n〕") { Write-Host "TASKS.md 裡沒有標〔支線:$n〕的任務，略過 $n。"; continue }
     $wt = Join-Path $Root ".lanes\$n"
     if (-not (Test-Path $wt)) {
         $ErrorActionPreference = 'Continue'
@@ -43,6 +50,7 @@ foreach ($n in $Names) {
     Remove-Item (Join-Path $wt 'scripts\STOP') -ErrorAction SilentlyContinue
     $taskName = "StarNote-Autopilot-Lane-$n"
     $argList = "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $wt 'scripts\autopilot.ps1')`" -Dev agy -Lane $n -Until `"$Until`""
+    if ($Canary) { $argList += ' -Canary' }
     $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argList -WorkingDirectory $wt
     $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
     $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries `

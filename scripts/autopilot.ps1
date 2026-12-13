@@ -49,6 +49,7 @@ param(
     [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
     [switch]$Once,
     [string]$Lane = '',
+    [switch]$Canary,      # 不做事的測試線：只每 10 分鐘寫一行心跳，不呼叫 AI、不合併、不 push（驗證無人時能一直跑）
     [string]$Until = ''   # 到這個時間（例如 '2026-12-13 23:59'）後，做完目前這輪就結束
 )
 
@@ -797,6 +798,18 @@ $extras = @(); if ($useReview) { $extras += '審查' }; if ($useDebug) { $extras
 Write-Log ("自動接力啟動（{0}；Claude：{1}；專案：{2}）。建立 scripts\STOP 檔案即可停止。" -f $who, ($(if ($extras) { $extras -join '、' } else { '不使用' })), $Root)
 $done = 0
 $untilTime = if ($Until) { [datetime]::Parse($Until) } else { [datetime]::MaxValue }
+if ($Canary) {
+    $beats = 0
+    while (-not (Test-Path $StopFile)) {
+        if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
+        $beats++
+        Write-Log ("心跳 #{0}（canary：不做事，只確認無人時仍在執行）" -f $beats)
+        Wait-Until (Get-Date).AddMinutes(10) 'canary 心跳間隔'
+    }
+    Write-Log '自動接力已停止（canary）。'
+    Remove-Item $PidFile -ErrorAction SilentlyContinue
+    exit 0
+}
 while (-not (Test-Path $StopFile)) {
     if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
   try {
