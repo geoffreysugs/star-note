@@ -525,7 +525,8 @@ function Get-PendingReviewCount {
 # 處理用量上限 / 失敗；回傳 $true 表示這次成功
 $script:failStreak = 0
 function Complete-Run($r, [string]$what) {
-    if ($r.IsError -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
+    # 權限被拒的輸出裡常出現 limit 之類的字，不能當成額度用完
+    if ($r.IsError -and -not $r.Denied -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
         $reset = $null
         if ($r.Agent -eq 'agy') {
             if ($r.Model -match 'claude') {
