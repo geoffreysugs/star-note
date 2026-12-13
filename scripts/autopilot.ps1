@@ -47,7 +47,7 @@ param(
     [int]$ReviewEvery = 2,
     [string]$AgyTimeout = '3h',
     [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
-    [string]$AgyDevFallbackModel = 'claude-opus-5-5-high',   # Gemini 額度用完時改用這個開發（'' = 改成等待）
+    [string]$AgyDevFallbackModel = '',   # Gemini 額度用完時改用這個開發（'' = 等 Gemini 重置）。使用者 2026-12-13 決定：agy 的 Claude 只做審查
     [double]$AgyClaudeReserve = 0.15,   # agy 的 Claude 額度低於這個比例就不拿來開發，留給審查
     [switch]$Once,
     [string]$Lane = '',
