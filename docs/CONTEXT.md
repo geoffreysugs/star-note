@@ -50,6 +50,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
   | 「多開支線」 | `powershell -ExecutionPolicy Bypass -File scripts\start-lanes.ps1 -Names <名稱>`（TASKS 要有〔支線:<名稱>〕） |
   | 「只停支線」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -LanesOnly` |
   - **看門狗**（工作排程 StarNote-Watchdog，每次 agy 額度重置後、兩次重置的中間點＋登入時；使用者要求不要每 10 分鐘跑）：`scripts\watchdog.ps1`，不耗 AI 額度；某條線意外結束（不是使用者停止、也沒過預定時間）就自動重啟，結果寫 `logs/autopilot/watchdog.jsonl`。
+  - **額度要用完**（使用者 2026-12-14 要求）：看門狗另在 Gemini 5 小時重置前 80 分鐘檢查；剩餘比例 > 剩餘時間比例 + 15% 就用 `start-lanes.ps1` 加開 TASKS.md 裡還有〔支線:…〕任務的支線（到該次重置為止）。所以要隨時留一兩個可並行的任務標上〔支線:名稱〕。DEVLOG 與 QUEUE 在 `.gitattributes` 設成 `merge=union`，主線合併支線時不再因這兩個檔衝突。
   - **canary 線**（`.lanes\canary`）：不做事的測試線，只每 10 分鐘寫心跳，用來證明無人時迴圈能一直跑（`start-lanes.ps1 -Canary`，預設跑到隔天中午）。
   - 會讓自動接力中斷的：登出 Windows、關機、手動重開機（重開後要有人登入，看門狗與網頁會在登入時自動恢復）。
     已處理：睡眠設為永不；2026-12-13 經使用者同意，Windows 更新設為「有人登入時不自動重開機」（原則 NoAutoRebootWithLoggedOnUsers=1），使用時段 06:00–24:00。更新要裝完需使用者自己找時間重開。

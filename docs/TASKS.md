@@ -41,7 +41,7 @@
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁
-- [ ] T1.11 紅光模式與大字體模式
+- [ ] T1.11〔支線:display〕紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 - [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
 

@@ -6,3 +6,6 @@
 *.ttf binary
 *.otf binary
 *.ico binary
+# 主線與支線都會在這兩個檔案開頭/結尾加段落：合併時兩邊都保留，不算衝突
+docs/DEVLOG.md merge=union
+docs/reviews/QUEUE.md merge=union
