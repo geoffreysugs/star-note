@@ -2,6 +2,30 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.11〔支線:display〕紅光模式與大字體模式
+- 設定模型與持久化（`lib/core/settings/display_settings.dart`、`display_store.dart`）：
+  - 新增 `DisplaySettings`（`appearance`、`redBrightness` 0.35–1.0、`textSize`、`lastNonRedAppearance`）與 `TextSizeMode`（標準 100%、觀測大字體 125%、特大字體 145%）；`resolveTextScaler` 與系統字級設定合成並設 2.0× 上限，標準模式完全不覆蓋系統設定。
+  - 新增 `FileDisplayStore`（原子寫入 `display.json`、容忍 UTF-8 BOM、損毀檔改名保留）與 `MemoryDisplayStore`。
+- 紅光調光與圖片／地圖純紅濾鏡（`lib/ui/theme/palette.dart`、`app_theme.dart`、`red_light_filter.dart`、`lib/core/geo/map_tiles.dart`、`lib/features/location/map_picker_page.dart`）：
+  - `Palette.redScaled(brightness)` 在 35%–100% 範圍內線性調暗純紅色階，所有 token 嚴格維持 G=0、B=0 並保留層級對比；`StarNoteTheme` 暴露 `redBrightness`、`textSize` 與 `isRedLight`/`isLargeText`；`AppTheme.build` 補齊細線無陰影 `SliderThemeData`。
+  - 新增 `RedLightFilter` 元件與 `redLightImageMatrix`（Rec.709 亮度轉純紅通道、綠藍通道全 0），供圖片與視覺素材在紅光模式下轉為單色紅光；OSM 圖磚紅光矩陣亦隨 `redBrightness` 連動調光。
+- 狀態管理與顯示設定頁（`lib/features/settings/display_controller.dart`、`display_page.dart`、`lib/app.dart`、`lib/main.dart`、`lib/features/tonight/tonight_page.dart`）：
+  - 新增 `DisplayController` 與 `DisplayScope`，保留與既有 `AppearanceController` 測試注入相容，並同步 `WindowChrome.sync` 切換 Windows 標題列深淺色。
+  - 新增 `DisplayPage`（680px 欄寬、1px 細線選項群組、零陰影）：提供夜間／白天（紙本）／紅光三種外觀、紅光亮度滑桿與暗空 40%／適中 70%／最亮 100% 快速鍵、三段文字大小與即時手帖樣本預覽。
+  - `TonightPage` AppBar 加入自繪 1.5px 紅光快速切換鍵（記憶進入紅光前為夜間或白天）與「顯示」入口；`StarNoteApp` 依 `TextSizeMode` 套用 `MediaQuery.textScaler`。
+- 特大字體響應式修正：`equipment_page.dart` 經驗程度列改 `Wrap`、`setup_wizard_page.dart` 步驟列改 `Wrap`、`tonight_page.dart` 排序鈕加上 `Flexible` 省略處理，確保 360dp 手機寬度在 145% 特大字體下零溢位。
+- 多語系（`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 與 `generated/`）：新增顯示設定、外觀、紅光調光與字級等 29 組字串，無驚嘆號與 emoji。
+- 測試（`test/core/settings/display_settings_test.dart`、`test/features/settings/display_page_test.dart`）：新增 20 項測試，涵蓋設定序列化／檔案存取／損毀保護、各亮度 `Palette.redScaled` 與圖片／圖磚矩陣零綠藍、`DisplayPage` 互動與 `TonightPage` 一鍵紅光往返、100%/40% 紅光與 `RedLightFilter` 逐像素零綠藍驗證、360dp 與 1440px 大字／特大字跨頁零溢位。
+- DESIGN.md §8 審美檢查清單：
+  - 灰階下層次清楚（細線分組、等寬百分比、襯線預覽標）✓
+  - 唯一強調色為黃銅色（`Palette.accent`），紅光模式全純紅 ✓
+  - 無純裝飾元素、無漸層／陰影／大圓角／emoji／驚嘆號 ✓
+  - 亮度百分比與預覽時間／仰角／星等皆使用等寬表格數字 ✓
+  - 符合天文台觀測手帖視覺語言 ✓
+  - 紅光模式 100%／40% 與 `RedLightFilter` 通過逐像素零 G/B 驗證 ✓
+  - 360dp 手機與 1440px Windows 在標準／125%／145% 字級皆通過零溢位測試 ✓
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 519 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 add5211（ARB 文案語氣稽核納入 app_zh.arb 與 Unicode emoji 範圍）
 - 測試（`test/ui/design_audit_test.dart`）：
   - 在 `DESIGN.md copy tone audit (ARB files)` 清單加入 `lib/l10n/app_zh.arb`，確保三份出貨 ARB 檔（`app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`）皆受檢查。

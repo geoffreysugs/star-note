@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/settings/display_settings.dart';
 import 'palette.dart';
 import 'type_scale.dart';
 
@@ -7,10 +8,20 @@ import 'type_scale.dart';
 /// `StarNoteTheme.of(context)`.
 @immutable
 class StarNoteTheme extends ThemeExtension<StarNoteTheme> {
-  const StarNoteTheme({required this.palette, required this.appearance});
+  const StarNoteTheme({
+    required this.palette,
+    required this.appearance,
+    this.redBrightness = Palette.maxRedBrightness,
+    this.textSize = TextSizeMode.standard,
+  });
 
   final Palette palette;
   final Appearance appearance;
+  final double redBrightness;
+  final TextSizeMode textSize;
+
+  bool get isRedLight => appearance == Appearance.red;
+  bool get isLargeText => textSize.isLarge;
 
   /// Style for figures (times, coordinates, magnitudes).
   TextStyle figures({double size = 14, bool muted = false}) =>
@@ -20,11 +31,17 @@ class StarNoteTheme extends ThemeExtension<StarNoteTheme> {
       Theme.of(context).extension<StarNoteTheme>()!;
 
   @override
-  StarNoteTheme copyWith({Palette? palette, Appearance? appearance}) =>
-      StarNoteTheme(
-        palette: palette ?? this.palette,
-        appearance: appearance ?? this.appearance,
-      );
+  StarNoteTheme copyWith({
+    Palette? palette,
+    Appearance? appearance,
+    double? redBrightness,
+    TextSizeMode? textSize,
+  }) => StarNoteTheme(
+    palette: palette ?? this.palette,
+    appearance: appearance ?? this.appearance,
+    redBrightness: redBrightness ?? this.redBrightness,
+    textSize: textSize ?? this.textSize,
+  );
 
   /// Appearances switch instantly; interpolating between a paper page and a
   /// red-light page would flash non-red colours, so there is no lerp.
@@ -41,8 +58,18 @@ abstract final class AppTheme {
   static const double radius = 3;
   static const double hairline = 1;
 
-  static ThemeData build(Appearance appearance) {
-    final Palette p = Palette.of(appearance);
+  static ThemeData build(
+    Appearance appearance, {
+    double redBrightness = Palette.maxRedBrightness,
+    TextSizeMode textSize = TextSizeMode.standard,
+  }) {
+    final double clampedRed = redBrightness.isFinite
+        ? redBrightness.clamp(
+            Palette.minRedBrightness,
+            Palette.maxRedBrightness,
+          )
+        : Palette.maxRedBrightness;
+    final Palette p = Palette.of(appearance, redBrightness: clampedRed);
     final TextTheme text = TypeScale.textTheme(p.text, p.muted);
     const BorderRadius corners = BorderRadius.all(Radius.circular(radius));
 
@@ -214,13 +241,33 @@ abstract final class AppTheme {
               states.contains(WidgetState.selected) ? p.accent : p.rule,
         ),
       ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: p.accent,
+        inactiveTrackColor: p.rule,
+        thumbColor: p.accent,
+        overlayColor: const Color(0x00000000),
+        trackHeight: 2,
+        thumbShape: const RoundSliderThumbShape(
+          enabledThumbRadius: 6,
+          elevation: 0,
+          pressedElevation: 0,
+        ),
+        overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
+        valueIndicatorColor: p.surface,
+        valueIndicatorTextStyle: text.labelMedium?.copyWith(color: p.text),
+      ),
       iconTheme: IconThemeData(color: p.muted, size: 20),
       splashFactory: NoSplash.splashFactory,
       highlightColor: p.surface,
       hoverColor: p.surface,
       focusColor: p.surface,
       extensions: <ThemeExtension<Object?>>[
-        StarNoteTheme(palette: p, appearance: appearance),
+        StarNoteTheme(
+          palette: p,
+          appearance: appearance,
+          redBrightness: clampedRed,
+          textSize: textSize,
+        ),
       ],
     );
   }

@@ -1337,4 +1337,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetCardOpenTooltip => 'View target details';
+
+  @override
+  String get displayTitle => 'Display';
+
+  @override
+  String get displayRedLightToggleOn => 'Switch to red-light mode';
+
+  @override
+  String get displayRedLightToggleOff => 'Exit red-light mode';
+
+  @override
+  String get displayAppearanceHeading => 'Appearance';
+
+  @override
+  String get displayAppearanceNight => 'Night';
+
+  @override
+  String get displayAppearanceNightDesc =>
+      'Warm paper text on near-black ink to reduce glare.';
+
+  @override
+  String get displayAppearanceDay => 'Paper';
+
+  @override
+  String get displayAppearanceDayDesc =>
+      'Paper background for planning at a desk in daylight.';
+
+  @override
+  String get displayAppearanceRed => 'Red light';
+
+  @override
+  String get displayAppearanceRedDesc =>
+      'Pure red on black with zero green or blue output to preserve dark adaptation.';
+
+  @override
+  String get displayRedBrightnessHeading => 'Red-light brightness';
+
+  @override
+  String displayRedBrightnessValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get displayRedBrightnessDarkSite => 'Dark site';
+
+  @override
+  String get displayRedBrightnessMedium => 'Medium';
+
+  @override
+  String get displayRedBrightnessFull => 'Full';
+
+  @override
+  String get displayRedLightNote =>
+      'Every pixel is restricted to the red channel; maps and images are filtered to monochrome red. Lower this slider or your screen brightness if the display still feels bright at the eyepiece.';
+
+  @override
+  String get displayTextSizeHeading => 'Text size';
+
+  @override
+  String get displayTextSizeStandard => 'Standard';
+
+  @override
+  String get displayTextSizeStandardDesc =>
+      'Default notebook density (100%). Follows system text size.';
+
+  @override
+  String get displayTextSizeLarge => 'Large';
+
+  @override
+  String get displayTextSizeLargeDesc =>
+      'Observing mode (125%) for easier reading in the dark.';
+
+  @override
+  String get displayTextSizeExtraLarge => 'Extra large';
+
+  @override
+  String get displayTextSizeExtraLargeDesc =>
+      'High legibility at the eyepiece (145%).';
+
+  @override
+  String get displayPreviewHeading => 'Preview';
+
+  @override
+  String get displayPreviewName => 'Orion Nebula';
+
+  @override
+  String get displayPreviewNote =>
+      'Best near 22:40 at 61° altitude. Look for the Trapezium at the core.';
+
+  @override
+  String get displaySaveFailed => 'Could not save display settings. Try again.';
+
+  @override
+  String get displaySessionOnly =>
+      'This device did not provide a storage folder, so display changes will reset when you close the app.';
 }

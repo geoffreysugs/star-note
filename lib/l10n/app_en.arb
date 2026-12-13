@@ -1883,5 +1883,122 @@
   "targetCardOpenTooltip": "View target details",
   "@targetCardOpenTooltip": {
     "description": "Semantic hint for opening the target detail page from a list row."
+  },
+  "displayTitle": "Display",
+  "@displayTitle": {
+    "description": "Title and navigation label for the display settings page (appearance, red-light mode, text size)."
+  },
+  "displayRedLightToggleOn": "Switch to red-light mode",
+  "@displayRedLightToggleOn": {
+    "description": "Tooltip for the quick red-light mode button when red-light mode is off."
+  },
+  "displayRedLightToggleOff": "Exit red-light mode",
+  "@displayRedLightToggleOff": {
+    "description": "Tooltip for the quick red-light mode button when red-light mode is active."
+  },
+  "displayAppearanceHeading": "Appearance",
+  "@displayAppearanceHeading": {
+    "description": "Section heading for choosing night, day paper, or red-light appearance."
+  },
+  "displayAppearanceNight": "Night",
+  "@displayAppearanceNight": {
+    "description": "Night appearance option name."
+  },
+  "displayAppearanceNightDesc": "Warm paper text on near-black ink to reduce glare.",
+  "@displayAppearanceNightDesc": {
+    "description": "Short description of the night appearance."
+  },
+  "displayAppearanceDay": "Paper",
+  "@displayAppearanceDay": {
+    "description": "Daylight paper appearance option name."
+  },
+  "displayAppearanceDayDesc": "Paper background for planning at a desk in daylight.",
+  "@displayAppearanceDayDesc": {
+    "description": "Short description of the daylight paper appearance."
+  },
+  "displayAppearanceRed": "Red light",
+  "@displayAppearanceRed": {
+    "description": "Red-light appearance option name."
+  },
+  "displayAppearanceRedDesc": "Pure red on black with zero green or blue output to preserve dark adaptation.",
+  "@displayAppearanceRedDesc": {
+    "description": "Short description of the red-light appearance."
+  },
+  "displayRedBrightnessHeading": "Red-light brightness",
+  "@displayRedBrightnessHeading": {
+    "description": "Label for the red-light output brightness slider."
+  },
+  "displayRedBrightnessValue": "{percent}%",
+  "@displayRedBrightnessValue": {
+    "description": "Formatted red-light brightness percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "displayRedBrightnessDarkSite": "Dark site",
+  "@displayRedBrightnessDarkSite": {
+    "description": "Quick preset label for dim red-light brightness (40%) at a dark-sky site."
+  },
+  "displayRedBrightnessMedium": "Medium",
+  "@displayRedBrightnessMedium": {
+    "description": "Quick preset label for medium red-light brightness (70%)."
+  },
+  "displayRedBrightnessFull": "Full",
+  "@displayRedBrightnessFull": {
+    "description": "Quick preset label for maximum red-light brightness (100%)."
+  },
+  "displayRedLightNote": "Every pixel is restricted to the red channel; maps and images are filtered to monochrome red. Lower this slider or your screen brightness if the display still feels bright at the eyepiece.",
+  "@displayRedLightNote": {
+    "description": "Field note explaining how red-light mode protects dark adaptation."
+  },
+  "displayTextSizeHeading": "Text size",
+  "@displayTextSizeHeading": {
+    "description": "Section heading for observing text size presets."
+  },
+  "displayTextSizeStandard": "Standard",
+  "@displayTextSizeStandard": {
+    "description": "Standard text size option (100%)."
+  },
+  "displayTextSizeStandardDesc": "Default notebook density (100%). Follows system text size.",
+  "@displayTextSizeStandardDesc": {
+    "description": "Short description of standard text size."
+  },
+  "displayTextSizeLarge": "Large",
+  "@displayTextSizeLarge": {
+    "description": "Large observing text size option (125%)."
+  },
+  "displayTextSizeLargeDesc": "Observing mode (125%) for easier reading in the dark.",
+  "@displayTextSizeLargeDesc": {
+    "description": "Short description of large observing text size."
+  },
+  "displayTextSizeExtraLarge": "Extra large",
+  "@displayTextSizeExtraLarge": {
+    "description": "Extra-large observing text size option (145%)."
+  },
+  "displayTextSizeExtraLargeDesc": "High legibility at the eyepiece (145%).",
+  "@displayTextSizeExtraLargeDesc": {
+    "description": "Short description of extra-large observing text size."
+  },
+  "displayPreviewHeading": "Preview",
+  "@displayPreviewHeading": {
+    "description": "Section heading for the live typography and appearance preview block."
+  },
+  "displayPreviewName": "Orion Nebula",
+  "@displayPreviewName": {
+    "description": "Sample target name shown in the display settings preview."
+  },
+  "displayPreviewNote": "Best near 22:40 at 61° altitude. Look for the Trapezium at the core.",
+  "@displayPreviewNote": {
+    "description": "Sample observing note shown in the display settings preview."
+  },
+  "displaySaveFailed": "Could not save display settings. Try again.",
+  "@displaySaveFailed": {
+    "description": "Banner shown when writing display settings to disk failed."
+  },
+  "displaySessionOnly": "This device did not provide a storage folder, so display changes will reset when you close the app.",
+  "@displaySessionOnly": {
+    "description": "Banner shown when display settings cannot be persisted across runs."
   }
 }

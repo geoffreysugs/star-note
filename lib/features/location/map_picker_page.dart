@@ -154,7 +154,10 @@ class _MapPickerPageState extends State<MapPickerPage> {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
-    final ColorFilter? tileFilter = mapTileColorFilter(sn.appearance);
+    final ColorFilter? tileFilter = mapTileColorFilter(
+      sn.appearance,
+      redBrightness: sn.redBrightness,
+    );
     final PickedCoordinates? picked = _picked;
     final String? zone = _zoneLabel;
 

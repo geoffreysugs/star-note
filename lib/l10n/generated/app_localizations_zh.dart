@@ -1295,6 +1295,93 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetCardOpenTooltip => '檢視目標詳情';
+
+  @override
+  String get displayTitle => '顯示';
+
+  @override
+  String get displayRedLightToggleOn => '切換為紅光模式';
+
+  @override
+  String get displayRedLightToggleOff => '離開紅光模式';
+
+  @override
+  String get displayAppearanceHeading => '外觀';
+
+  @override
+  String get displayAppearanceNight => '夜間';
+
+  @override
+  String get displayAppearanceNightDesc => '暖白文字與近黑墨底，減少夜間眩光。';
+
+  @override
+  String get displayAppearanceDay => '白天（紙本）';
+
+  @override
+  String get displayAppearanceDayDesc => '紙色背景，適合日間在桌前規劃。';
+
+  @override
+  String get displayAppearanceRed => '紅光模式';
+
+  @override
+  String get displayAppearanceRedDesc => '純紅黑畫面，零綠藍光輸出，保護眼睛暗適應。';
+
+  @override
+  String get displayRedBrightnessHeading => '紅光亮度';
+
+  @override
+  String displayRedBrightnessValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get displayRedBrightnessDarkSite => '暗空';
+
+  @override
+  String get displayRedBrightnessMedium => '適中';
+
+  @override
+  String get displayRedBrightnessFull => '最亮';
+
+  @override
+  String get displayRedLightNote =>
+      '全畫面只保留紅光通道，地圖與圖片也會轉為單色紅光。若在目鏡旁仍覺得偏亮，可調低此滑桿或降低裝置螢幕亮度。';
+
+  @override
+  String get displayTextSizeHeading => '文字大小';
+
+  @override
+  String get displayTextSizeStandard => '標準';
+
+  @override
+  String get displayTextSizeStandardDesc => '預設星表密度（100%），並跟隨系統字級設定。';
+
+  @override
+  String get displayTextSizeLarge => '大字體';
+
+  @override
+  String get displayTextSizeLargeDesc => '觀測大字體模式（125%），暗處與稍遠距離更易閱讀。';
+
+  @override
+  String get displayTextSizeExtraLarge => '特大字體';
+
+  @override
+  String get displayTextSizeExtraLargeDesc => '目鏡旁高辨識度（145%）。';
+
+  @override
+  String get displayPreviewHeading => '預覽';
+
+  @override
+  String get displayPreviewName => '獵戶座大星雲';
+
+  @override
+  String get displayPreviewNote => '22:40 前後升至最高 61°，核心可辨認四合星。';
+
+  @override
+  String get displaySaveFailed => '顯示設定沒有存成功，請再試一次。';
+
+  @override
+  String get displaySessionOnly => '這台裝置沒有提供儲存資料夾，關閉 App 後顯示設定會回復預設。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2587,4 +2674,91 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetCardOpenTooltip => '檢視目標詳情';
+
+  @override
+  String get displayTitle => '顯示';
+
+  @override
+  String get displayRedLightToggleOn => '切換為紅光模式';
+
+  @override
+  String get displayRedLightToggleOff => '離開紅光模式';
+
+  @override
+  String get displayAppearanceHeading => '外觀';
+
+  @override
+  String get displayAppearanceNight => '夜間';
+
+  @override
+  String get displayAppearanceNightDesc => '暖白文字與近黑墨底，減少夜間眩光。';
+
+  @override
+  String get displayAppearanceDay => '白天（紙本）';
+
+  @override
+  String get displayAppearanceDayDesc => '紙色背景，適合日間在桌前規劃。';
+
+  @override
+  String get displayAppearanceRed => '紅光模式';
+
+  @override
+  String get displayAppearanceRedDesc => '純紅黑畫面，零綠藍光輸出，保護眼睛暗適應。';
+
+  @override
+  String get displayRedBrightnessHeading => '紅光亮度';
+
+  @override
+  String displayRedBrightnessValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get displayRedBrightnessDarkSite => '暗空';
+
+  @override
+  String get displayRedBrightnessMedium => '適中';
+
+  @override
+  String get displayRedBrightnessFull => '最亮';
+
+  @override
+  String get displayRedLightNote =>
+      '全畫面只保留紅光通道，地圖與圖片也會轉為單色紅光。若在目鏡旁仍覺得偏亮，可調低此滑桿或降低裝置螢幕亮度。';
+
+  @override
+  String get displayTextSizeHeading => '文字大小';
+
+  @override
+  String get displayTextSizeStandard => '標準';
+
+  @override
+  String get displayTextSizeStandardDesc => '預設星表密度（100%），並跟隨系統字級設定。';
+
+  @override
+  String get displayTextSizeLarge => '大字體';
+
+  @override
+  String get displayTextSizeLargeDesc => '觀測大字體模式（125%），暗處與稍遠距離更易閱讀。';
+
+  @override
+  String get displayTextSizeExtraLarge => '特大字體';
+
+  @override
+  String get displayTextSizeExtraLargeDesc => '目鏡旁高辨識度（145%）。';
+
+  @override
+  String get displayPreviewHeading => '預覽';
+
+  @override
+  String get displayPreviewName => '獵戶座大星雲';
+
+  @override
+  String get displayPreviewNote => '22:40 前後升至最高 61°，核心可辨認四合星。';
+
+  @override
+  String get displaySaveFailed => '顯示設定沒有存成功，請再試一次。';
+
+  @override
+  String get displaySessionOnly => '這台裝置沒有提供儲存資料夾，關閉 App 後顯示設定會回復預設。';
 }

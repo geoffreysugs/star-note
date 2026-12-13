@@ -2471,6 +2471,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View target details'**
   String get targetCardOpenTooltip;
+
+  /// Title and navigation label for the display settings page (appearance, red-light mode, text size).
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get displayTitle;
+
+  /// Tooltip for the quick red-light mode button when red-light mode is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to red-light mode'**
+  String get displayRedLightToggleOn;
+
+  /// Tooltip for the quick red-light mode button when red-light mode is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit red-light mode'**
+  String get displayRedLightToggleOff;
+
+  /// Section heading for choosing night, day paper, or red-light appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get displayAppearanceHeading;
+
+  /// Night appearance option name.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get displayAppearanceNight;
+
+  /// Short description of the night appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm paper text on near-black ink to reduce glare.'**
+  String get displayAppearanceNightDesc;
+
+  /// Daylight paper appearance option name.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get displayAppearanceDay;
+
+  /// Short description of the daylight paper appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper background for planning at a desk in daylight.'**
+  String get displayAppearanceDayDesc;
+
+  /// Red-light appearance option name.
+  ///
+  /// In en, this message translates to:
+  /// **'Red light'**
+  String get displayAppearanceRed;
+
+  /// Short description of the red-light appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure red on black with zero green or blue output to preserve dark adaptation.'**
+  String get displayAppearanceRedDesc;
+
+  /// Label for the red-light output brightness slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Red-light brightness'**
+  String get displayRedBrightnessHeading;
+
+  /// Formatted red-light brightness percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String displayRedBrightnessValue(int percent);
+
+  /// Quick preset label for dim red-light brightness (40%) at a dark-sky site.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark site'**
+  String get displayRedBrightnessDarkSite;
+
+  /// Quick preset label for medium red-light brightness (70%).
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get displayRedBrightnessMedium;
+
+  /// Quick preset label for maximum red-light brightness (100%).
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get displayRedBrightnessFull;
+
+  /// Field note explaining how red-light mode protects dark adaptation.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pixel is restricted to the red channel; maps and images are filtered to monochrome red. Lower this slider or your screen brightness if the display still feels bright at the eyepiece.'**
+  String get displayRedLightNote;
+
+  /// Section heading for observing text size presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get displayTextSizeHeading;
+
+  /// Standard text size option (100%).
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get displayTextSizeStandard;
+
+  /// Short description of standard text size.
+  ///
+  /// In en, this message translates to:
+  /// **'Default notebook density (100%). Follows system text size.'**
+  String get displayTextSizeStandardDesc;
+
+  /// Large observing text size option (125%).
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get displayTextSizeLarge;
+
+  /// Short description of large observing text size.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing mode (125%) for easier reading in the dark.'**
+  String get displayTextSizeLargeDesc;
+
+  /// Extra-large observing text size option (145%).
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get displayTextSizeExtraLarge;
+
+  /// Short description of extra-large observing text size.
+  ///
+  /// In en, this message translates to:
+  /// **'High legibility at the eyepiece (145%).'**
+  String get displayTextSizeExtraLargeDesc;
+
+  /// Section heading for the live typography and appearance preview block.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get displayPreviewHeading;
+
+  /// Sample target name shown in the display settings preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Orion Nebula'**
+  String get displayPreviewName;
+
+  /// Sample observing note shown in the display settings preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Best near 22:40 at 61° altitude. Look for the Trapezium at the core.'**
+  String get displayPreviewNote;
+
+  /// Banner shown when writing display settings to disk failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save display settings. Try again.'**
+  String get displaySaveFailed;
+
+  /// Banner shown when display settings cannot be persisted across runs.
+  ///
+  /// In en, this message translates to:
+  /// **'This device did not provide a storage folder, so display changes will reset when you close the app.'**
+  String get displaySessionOnly;
 }
 
 class _AppLocalizationsDelegate
