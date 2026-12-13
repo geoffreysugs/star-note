@@ -55,7 +55,8 @@
   - 翻譯邏輯寫在 `server.py`（Python 標準函式庫，不加套件），並寫 `tool/dashboard/test_server.py`（unittest，結尾 `unittest.main()`，用 `python tool/dashboard/test_server.py` 執行）測試翻譯與總結。
   - 樣式沿用現有頁面（DESIGN.md 的去 AI 味：不要 emoji、漸層、圓角卡片陰影）；手機寬度要能看。不要改 `scripts/`，不要動 App 程式（lib/、test/）。這是開發工具，不需要 l10n。
   - 驗證：`python tool/dashboard/test_server.py` 全過；`flutter analyze` 照常無警告。
-- [ ] TD.2〔支線:dashboard〕狀態網頁美化，手機優先（使用者 2026-12-13 要求；接在 TD.1 之後）
+  - 2026-12-13 使用者已請 Claude 改版（TD.2）：米白底、深炭灰字、唯一強調色深石板藍、極細邊框、SVG 線條圖示，「程式架構」已刪除，改成「開發進度」與「開發歷程」（`progress.py`）。TD.1 只加白話內容，**沿用這套樣式，不要改回深色、不要加回程式架構**。
+- [x] TD.2〔支線:dashboard〕狀態網頁美化，手機優先（使用者 2026-12-13 要求；由 Claude 在對話中完成：米白底、單一強調色、程式架構改成開發進度與開發歷程）
   - 使用者主要用**手機**經 Tailscale 看（約 390px 寬），桌機寬螢幕是次要。先設計手機版，再放寬。
   - 版面：最上面是「一眼看懂」區——每條線一張狀態列（主線、各支線、canary）：大字的白話狀態＋已經多久＋用的模型，狀態用顏色點區分（進行中／等待額度／停止／出錯）；接著是 agy 額度（Gemini、Claude 兩組，5 小時與每週）與今日進度（commit 數、完成任務數）。
   - 次要資訊（即時步驟、紀錄、最近 commit、程式架構、套件）改成可收合的區塊，預設收起，點標題展開；手機上不要左右捲動。
