@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>觀星手帖 · 開發狀態</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #161a20; --line: #262c35; --ink: #d9dde3; --dim: #8a929e;
+    --faint: #5b6370; --amber: #e0a94f; --green: #7fb77e; --red: #d9705f; --blue: #7aa5d6;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+    --sans: "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+           padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+  header .meta { color: var(--faint); font: 12px var(--mono); margin-left: auto; }
+  .state { font: 13px var(--mono); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--faint); }
+  .on .dot { background: var(--green); }
+  .wait .dot { background: var(--amber); }
+  main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1px; background: var(--line); }
+  section { background: var(--bg); padding: 14px 20px 18px; min-width: 0; }
+  h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--dim); letter-spacing: .08em; }
+  .span2 { grid-column: 1 / -1; }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  .dim { color: var(--dim); } .faint { color: var(--faint); }
+  .row { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
+  .row .k { color: var(--dim); min-width: 5.5em; }
+  /* 額度條 */
+  .quota { display: grid; grid-template-columns: 5em 1fr 3.2em 5.5em; gap: 4px 10px; align-items: center; font-size: 13px; }
+  .bar { height: 6px; background: var(--line); }
+  .bar > i { display: block; height: 100%; background: var(--blue); }
+  .bar.low > i { background: var(--red); }
+  .bar.mid > i { background: var(--amber); }
+  .num { font-family: var(--mono); text-align: right; }
+  .grp { grid-column: 1 / -1; color: var(--faint); font-size: 12px; margin-top: 6px; }
+  /* 即時與紀錄 */
+  .feed { max-height: 360px; overflow: auto; font: 12.5px/1.55 var(--mono); }
+  .feed div { white-space: pre-wrap; word-break: break-all; padding: 1px 0; }
+  .feed .t { color: var(--faint); margin-right: 8px; }
+  .k-tool { color: var(--blue); } .k-error { color: var(--red); } .k-say { color: var(--ink); }
+  .k-start, .k-end, .k-claude { color: var(--amber); }
+  .log { max-height: 300px; }
+  .log .bad { color: var(--red); } .log .good { color: var(--green); }
+  /* 進度 */
+  .phase { display: grid; grid-template-columns: 11em 1fr 4em; gap: 10px; align-items: center; padding: 3px 0; font-size: 13px; }
+  .phase .bar > i { background: var(--green); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 8px 4px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+  td.h { font-family: var(--mono); color: var(--amber); white-space: nowrap; width: 1%; }
+  td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  ul { margin: 0; padding-left: 1.1em; } li { padding: 2px 0; }
+  .tag { font: 11px var(--mono); padding: 0 5px; border: 1px solid var(--line); color: var(--dim); margin-left: 4px; }
+  .err { color: var(--red); padding: 8px 20px; display: none; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+    .quota { grid-template-columns: 6.5em 1fr 3em; } .quota .rs { display: none; }
+    .phase { grid-template-columns: 8em 1fr 3.5em; }
+    header .meta { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>觀星手帖 · 開發狀態</h1>
+  <span id="state" class="state"><span class="dot"></span>讀取中…</span>
+  <span id="meta" class="meta"></span>
+</header>
+<div id="err" class="err"></div>
+<main>
+  <section>
+    <h2>這一輪正在做什麼</h2>
+    <div id="live" class="feed"></div>
+  </section>
+  <section>
+    <h2>agy 額度</h2>
+    <div id="quota" class="quota"></div>
+    <div id="quotaMeta" class="faint mono" style="margin-top:8px"></div>
+    <h2 style="margin-top:18px">模型與今日用量</h2>
+    <div id="usage"></div>
+  </section>
+
+  <section>
+    <h2>任務進度</h2>
+    <div id="now"></div>
+    <div id="phases" style="margin-top:10px"></div>
+  </section>
+  <section>
+    <h2>Git</h2>
+    <div id="git"></div>
+    <h2 style="margin-top:18px">待處理</h2>
+    <div id="todo"></div>
+  </section>
+
+  <section>
+    <h2>最近 commit</h2>
+    <table id="commits"></table>
+  </section>
+  <section>
+    <h2>最近幾輪</h2>
+    <table id="runs"></table>
+  </section>
+
+  <section class="span2">
+    <h2>自動接力紀錄（autopilot.log）</h2>
+    <div id="log" class="feed log"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtTok = n => n >= 1e6 ? (n/1e6).toFixed(2) + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'k' : String(n || 0);
+const fmtSec = s => s >= 3600 ? (s/3600).toFixed(1) + ' 小時' : s >= 60 ? Math.round(s/60) + ' 分' : (s || 0) + ' 秒';
+
+function keepBottom(el, html) {
+  const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  el.innerHTML = html;
+  if (atBottom) el.scrollTop = el.scrollHeight;
+}
+
+function render(d) {
+  const a = d.autopilot;
+  const st = $('state');
+  st.className = 'state ' + (a.running ? (a.phase.startsWith('等待') ? 'wait' : 'on') : '');
+  st.innerHTML = '<span class="dot"></span>' + esc(a.running ? '自動接力：' + a.phase : '自動接力沒有在執行')
+    + (a.since ? ' <span class="faint">自 ' + esc(a.since) + '</span>' : '')
+    + (a.stop_pending ? ' <span class="tag">本輪結束後停止</span>' : '');
+  $('meta').textContent = '更新於 ' + d.now.slice(11) + ' · 每 5 秒自動更新';
+
+  // 即時
+  keepBottom($('live'), d.live.length
+    ? d.live.map(e => '<div class="k-' + esc(e.kind) + '"><span class="t">' + esc(e.time) + '</span>' + esc(e.text) + '</div>').join('')
+    : '<div class="faint">還沒有紀錄。自動接力的下一輪開始後，agy 讀了哪些檔案、跑了哪些指令會出現在這裡。</div>');
+
+  // 額度
+  const q = d.quota;
+  let qh = '';
+  for (const g of q.groups) {
+    qh += '<div class="grp">' + esc(g.name) + '</div>';
+    for (const b of g.buckets) {
+      const cls = b.remaining < 15 ? 'low' : b.remaining < 40 ? 'mid' : '';
+      qh += '<div>' + esc(b.name) + '</div><div class="bar ' + cls + '"><i style="width:' + b.remaining + '%"></i></div>'
+        + '<div class="num">' + b.remaining + '%</div><div class="rs faint mono">' + (b.reset ? esc(b.reset.slice(6)) + ' 重置' : '') + '</div>';
+    }
+  }
+  $('quota').innerHTML = qh || '<div class="faint" style="grid-column:1/-1">查不到額度（agy 沒登入或指令失敗）</div>';
+  $('quotaMeta').textContent = '查詢於 ' + q.checked + '，每分鐘更新';
+
+  // 模型與用量
+  const t = d.runs.today, ag = t.agy || {}, cl = t.claude || {};
+  $('usage').innerHTML =
+    '<div class="row"><span class="k">agy</span><span>' + esc(d.models.agy || '未知') + '</span></div>'
+    + '<div class="row"><span class="k"></span><span class="dim mono">今日 ' + (ag.runs || 0) + ' 輪 · ' + (ag.commits || 0) + ' 個 commit · '
+    + fmtTok(ag.tokens) + ' token · ' + fmtSec(ag.seconds) + '</span></div>'
+    + '<div class="row"><span class="k">Claude</span><span>' + esc(d.models.claude) + '</span></div>'
+    + '<div class="row"><span class="k"></span><span class="dim mono">今日 ' + (cl.runs || 0) + ' 次 · ' + fmtTok(cl.tokens) + ' token · '
+    + fmtSec(cl.seconds) + '</span></div>'
+    + '<div class="faint" style="font-size:12px;margin-top:4px">Claude 額度跟你的 Pro 帳號共用，到 claude.ai「設定 → 用量」看剩多少。</div>';
+
+  // 任務
+  const tk = d.tasks;
+  $('now').innerHTML =
+    '<div class="row"><span class="k">進行中</span><span>' + (tk.doing.length ? tk.doing.map(esc).join('<br>') : '<span class="faint">無</span>') + '</span></div>'
+    + '<div class="row"><span class="k">下一個</span><span>' + esc(tk.next || '—') + '</span></div>';
+  $('phases').innerHTML = tk.phases.map(p => {
+    const pct = Math.round(p.done / p.total * 100);
+    return '<div class="phase"><span title="' + esc(p.name) + '">' + esc(p.name.slice(0, 14)) + '</span>'
+      + '<div class="bar"><i style="width:' + pct + '%"></i></div><span class="num">' + p.done + '/' + p.total + '</span></div>';
+  }).join('');
+
+  // git
+  const g = d.git;
+  $('git').innerHTML =
+    '<div class="row"><span class="k">分支</span><span class="mono">' + esc(g.branch) + '</span></div>'
+    + '<div class="row"><span class="k">GitHub</span><span>' + (g.ahead ? '本機多 ' + g.ahead + ' 個 commit 未上傳' : '已同步')
+    + (g.behind ? '，落後 ' + g.behind : '') + '</span></div>'
+    + '<div class="row"><span class="k">未提交</span><span>' + (g.dirty ? g.dirty + ' 個檔案' : '無') + '</span></div>';
+
+  // 待處理
+  const r = d.reviews;
+  let todo = '<div class="row"><span class="k">審查意見</span><span>' + (r.open.length
+    ? r.open.map(o => esc(o.title) + (o.severity.length ? ' <span class="tag">' + esc(o.severity.join('/')) + '</span>' : '')).join('<br>')
+    : '<span class="faint">沒有未處理的</span>') + '</span></div>';
+  todo += '<div class="row"><span class="k">待審 commit</span><span>' + (r.pending.length
+    ? r.pending.map(p => '<span class="mono">' + esc(p.hash.slice(0, 7)) + '</span> ' + esc(p.scope.slice(0, 50))).join('<br>')
+    : '<span class="faint">無</span>') + '</span></div>';
+  todo += '<div class="row"><span class="k">需要你處理</span><span>' + (d.blockers.length
+    ? d.blockers.map(esc).join('<br>') : '<span class="faint">無</span>') + '</span></div>';
+  $('todo').innerHTML = todo;
+
+  $('commits').innerHTML = g.commits.map(c =>
+    '<tr><td class="h">' + esc(c.hash) + '</td><td>' + esc(c.subject) + '</td><td class="n faint">' + esc(c.time) + '</td></tr>').join('');
+
+  $('runs').innerHTML = d.runs.recent.length ? d.runs.recent.map(x =>
+    '<tr><td class="n faint">' + esc(x.time.slice(5, 16).replace('T', ' ')) + '</td><td>' + esc(x.agent) + ' ' + esc(x.label)
+    + (x.committed ? ' <span class="tag">commit</span>' : '') + (x.ok ? '' : ' <span class="tag" style="color:var(--red)">失敗</span>')
+    + (x.note ? '<div class="faint" style="font-size:12px">' + esc(x.note) + '</div>' : '')
+    + '</td><td class="n">' + fmtTok(x.tokens) + '</td><td class="n faint">' + fmtSec(x.seconds) + '</td></tr>').join('')
+    : '<tr><td class="faint">還沒有紀錄（從這版腳本開始記錄）</td></tr>';
+
+  keepBottom($('log'), d.log.map(l => {
+    const cls = /失敗|錯誤|拒絕|中止/.test(l) ? 'bad' : /完成|已上傳|通過/.test(l) ? 'good' : '';
+    return '<div class="' + cls + '">' + esc(l) + '</div>';
+  }).join(''));
+}
+
+let first = true;
+async function tick() {
+  try {
+    const res = await fetch('/api/status', { cache: 'no-store' });
+    const d = await res.json();
+    if (d.error) throw new Error(d.error);
+    render(d);
+    $('err').style.display = 'none';
+    if (first) { for (const id of ['live', 'log']) $(id).scrollTop = 1e9; first = false; }
+  } catch (e) {
+    $('err').textContent = '連不上狀態伺服器：' + e.message;
+    $('err').style.display = 'block';
+  }
+}
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

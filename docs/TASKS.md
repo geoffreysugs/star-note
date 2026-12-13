@@ -39,11 +39,11 @@
   - [ ] T1.3e Android GPS 定位（權限說明與拒絕時的處理）[important]
 - [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
-- [ ] T1.8 時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
+- [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11 紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
-- [ ] T1.13 App 圖示（Android 自適應圖示、Windows .ico，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
+- [ ] T1.13〔支線:icon〕App 圖示（Android 自適應圖示、Windows .ico，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
 
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）

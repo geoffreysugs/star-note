@@ -45,6 +45,9 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
   | 「停止」（做完目前步驟再停） | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1` |
   | 「立刻停止」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -Now` |
   | 「進度如何」「狀態」 | `powershell -ExecutionPolicy Bypass -File scripts\autopilot-status.ps1` |
+  | 「開狀態網頁」 | `powershell -ExecutionPolicy Bypass -File scripts\start-dashboard.ps1` |
+  - **狀態網頁** http://127.0.0.1:8765/ （只讀，每 5 秒更新）：這一輪 agy 正在讀／跑什麼、agy 額度、模型與今日用量、任務進度、git、待處理審查、autopilot.log。
+    登入 Windows 時自動啟動（工作排程 StarNote-Dashboard），程式在 `tool/dashboard/`。
   - 啟動後桌機會開一個「Star Note 自動接力」視窗，即時顯示 agy 每一步；對話結束或 SSH 斷線都不影響它。桌機必須有人登入 Windows。
   - **自動接力在跑時，對話中的 agy / Claude 不可以改程式或 commit**（會和背景的 agy 互撞），只能查狀態、讀檔、回答問題。要手動開發就先「停止」。
   - 開始前先用狀態指令確認沒有在跑；`start-autopilot.ps1` 也會擋掉重複啟動。
@@ -55,7 +58,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 專案：`C:\Users\蘇靖飛\Desktop\STAR NOTE`（git main，遠端 `geoffreysugs/star-note`，私人）
 - Windows 10 Home、Pentium G5400（2 核，建置偏慢：Windows 建置約 80 秒、全部測試約 35 秒）、24 GB RAM
 - Flutter 3.50.2 / Dart 3.14.2（`C:\dev\flutter`）；VS 2022 C++；Python 3.13 + `tool\.venv`（skyfield、numpy、fonttools、brotli）
-- Android：只裝了命令列工具（`C:\dev\android-sdk`），**SDK 本體未裝**（等使用者同意授權，BLOCKERS B12）→ 需要 Android 的任務先標 `[!]`
+- Android SDK 已裝（`C:\dev\android-sdk`，API 36、NDK 28.2），但**專案路徑含中文，APK 建置會失敗**（BLOCKERS B13）→ 需要建 APK 的任務先標 `[!]`
 - JAVA_HOME = Android Studio 內建 JBR（Java 25，建 APK 時可能要換 17/21，到時再確認）
 - Shell 是 Windows PowerShell 5.1：沒有 `&&`（用 `;`）、含中文的 `.ps1` 要存 UTF-8 **含 BOM**、原生指令寫 stderr 在 `$ErrorActionPreference='Stop'` 下會變成錯誤
 
@@ -76,7 +79,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - **待審 commit**：無（QUEUE 全部已勾）。
 - **未上傳**：本機比 GitHub 多幾個 commit（流程設定），等使用者說 push。
 - **最近一次驗證**：`flutter analyze` 無問題、`flutter test` 357 項全過、Windows debug 建置通過。
-- **使用者待辦**：BLOCKERS B12（Android SDK 授權，晚點再做）。
+- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962，改了 7 個 lib 檔，未驗證）。
   不要直接套用；處理 7609962 時可以 `git stash show -p stash@{0}` 參考，確定不需要後由使用者決定是否刪除。
 - **自動接力**：沒有在跑。

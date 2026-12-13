@@ -11,10 +11,11 @@
 - [x] B9 Gemini API 金鑰 — 已設定並測試可用
 - [x] B10 git add / commit 被權限擋下（2026-12-13）— 已恢復：透過 Bash 工具執行 `git add` / `git commit` 可通過（PowerShell 工具仍會被擋），審查 d0cfe8d 的修正已提交
 - [ ] **B8 啟動自動接力**：見 docs/COLLABORATION.md「開始 24 小時自動接力」（2026-12-13 起在桌機跑：agy 開發、Claude 審查與除錯）
-- [ ] **B11 桌機登入 Claude Code CLI**：開新的 PowerShell 執行 `claude` 登入後 `/exit`（審查與除錯需要；agy 已登入）
-- [ ] B12 桌機 Android SDK 授權：需要 Android 的任務（T1.3e GPS、APK 建置）前，執行
-  `$env:JAVA_HOME='C:\Program Files\Android\Android Studio\jbr'; & C:\dev\android-sdk\cmdline-tools\latest\bin\sdkmanager.bat --sdk_root=C:\dev\android-sdk --licenses`
-  同意授權，再請 Claude 安裝 platform-tools / platform / NDK
+- [x] B11 桌機登入 Claude Code CLI — 使用者已登入（2026-12-13）
+- [x] B12 桌機 Android SDK — 已安裝（2026-12-13：platform-tools、android-36、build-tools 36.0.0、NDK 28.2.13676358，flutter doctor 全綠）
+- [ ] **B13 Android APK 建置被專案路徑擋下**：專案路徑含中文（`C:\Users\蘇靖飛\...`），Android Gradle 外掛拒絕建置（b.android.com/95744）。
+  需要使用者決定：把專案搬到純英文路徑（建議 `C:\dev\star-note`，搬之前先停自動接力與狀態網頁），或試 `gradle.properties` 加 `android.overridePathCheck=true`（NDK/CMake 仍可能失敗）。
+  在那之前，需要建 APK 的任務（T1.3e、Android 實機驗證）先標 `[!]`；Windows 建置與測試不受影響。
 
 ## 之後才需要（到時會再提醒）
 

@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 開發狀態網頁、每輪用量紀錄、Android SDK
+- 新增狀態網頁 `tool/dashboard/`（Python 標準函式庫，只讀）＋ `scripts/start-dashboard.ps1`：http://127.0.0.1:8765/ ，每 5 秒更新，登入時自動啟動（工作排程 StarNote-Dashboard）
+  - 顯示：這一輪 agy 的每一步、agy 額度（每分鐘查 `agy usage`）、模型與今日用量、任務進度（依 TASKS.md）、git、open 審查／待審／BLOCKERS、autopilot.log
+- `autopilot.ps1`：agy 每一步寫到 `logs/autopilot/live.log`；每輪（agy 與 Claude）把模型、token、秒數、是否 commit 寫到 `runs.jsonl`，並在 autopilot.log 記一行用量；`start-autopilot.ps1` 會順便開網頁
+- agy 提示詞與 AGY.md 加「額度越早用完越好」：Gemini 額度會重置，不要為省額度偷工
+- Android SDK：platform-tools、platforms;android-36、build-tools 36.0.0、NDK 28.2.13676358（Flutter 3.50.2 預設版本）；sdkmanager.bat 會把命令列的 `;` 拆開，套件清單改用 `--package_file`
+- 審查改為優先用 agy 的 Claude Opus 5.5（`-AgyReviewModel`，agy 的「Claude and GPT」額度與 Gemini 分開、不佔 Claude Pro）；用完才改用 Claude Code
+  - agy 權限實測：deny 優先於 allow；`write_file(x)` 是路徑前綴比對 → 審查者的 deny 列出 docs/reviews 以外的每個頂層項目；執行後 `Assert-ReviewScope` 撤銷越界的 commit（revert）與未提交改動（審查前就存在的改動不動）
+- `flutter build apk --debug` 失敗：專案路徑含中文，Android Gradle 外掛拒絕（BLOCKERS B13）
+- 待注意：網頁沒有登入保護，預設只聽 127.0.0.1；`-Lan` 只在信任的網路使用；agy 審查還沒實際跑過一輪
+
 ## 2026-12-13 — 讓 agy / Claude 在對話中開關自動接力
 - 新增 `scripts/start-autopilot.ps1`、`stop-autopilot.ps1`、`autopilot-status.ps1`；CONTEXT.md 第 4 節有「使用者說什麼 → 執行什麼」對照表，AGY.md、CLAUDE_CODE.md、COLLABORATION.md 已更新
   - 啟動用工作排程 `StarNote-Autopilot-Run`（互動式登入、無觸發條件）開視窗，所以呼叫它的對話結束或 SSH 斷線都不影響

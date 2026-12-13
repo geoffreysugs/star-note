@@ -71,6 +71,7 @@ if ($running) {
     $mode = if ($Once) { '只跑一輪' } else { '持續執行' }
     Write-Host "已啟動自動接力（$mode，開發：$Dev，PID $running）。桌機上會出現一個「Star Note 自動接力」視窗。"
     Write-Host '查看狀態：scripts\autopilot-status.ps1；停止：scripts\stop-autopilot.ps1'
+    try { & (Join-Path $PSScriptRoot 'start-dashboard.ps1') } catch { Write-Host "狀態網頁沒有啟動：$_" }
 } else {
     Write-Host '30 秒內沒有看到自動接力啟動。可能原因：桌機目前沒有人登入 Windows（視窗必須開在登入的桌面上），'
     Write-Host '或腳本啟動時出錯。請看 logs\autopilot\autopilot.log，或在桌機上直接執行 scripts\autopilot.ps1 查看錯誤。'

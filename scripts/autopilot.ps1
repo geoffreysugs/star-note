@@ -34,7 +34,7 @@
 .PARAMETER Once
   只跑一輪（一個開發任務 + 檢查 + 審查）就結束（測試用）。
 .PARAMETER Lane
-  （舊，只支援 -Dev claude）支線名稱。支線在自己的 git worktree（.lanes\<名稱>，分支 lane/<名稱>）執行。
+  支線名稱（用 scripts\start-lanes.ps1 開）。支線在自己的 git worktree（.lanes\<名稱>，分支 lane/<名稱>）執行。
 #>
 [CmdletBinding()]
 param(
@@ -46,8 +46,10 @@ param(
     [int]$MaxTurns = 150,
     [int]$ReviewEvery = 2,
     [string]$AgyTimeout = '3h',
+    [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
     [switch]$Once,
-    [string]$Lane = ''
+    [string]$Lane = '',
+    [string]$Until = ''   # 到這個時間（例如 '2026-12-13 23:59'）後，做完目前這輪就結束
 )
 
 $ErrorActionPreference = 'Stop'
@@ -57,7 +59,6 @@ $LogDir = Join-Path $Root 'logs\autopilot'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 $StopFile = Join-Path $PSScriptRoot 'STOP'
 
-if ($Lane -and $Dev -ne 'claude') { throw '支線（-Lane）只支援 -Dev claude。' }
 
 # ---------- 同一時間只允許一個自動接力（主線） ----------
 $PidFile = Join-Path $LogDir $(if ($Lane) { "autopilot-$Lane.pid" } else { 'autopilot.pid' })
@@ -186,6 +187,9 @@ $TaskPrompt = @'
 - 不要用：$() 或 ( ) 子運算式、ForEach-Object、重導向 >、環境變數設定、cmd /c、powershell -c、Remove-Item（刪檔用 git rm）、git push/checkout/reset。
 - 讀寫檔案請用你的檔案工具，不要用指令。
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
+額度策略：你的 Gemini 額度每 5 小時與每週會重置，重置前沒用完的就浪費了，越早用完越好。所以不要為了省額度而偷工：
+仔細讀相關程式、測試寫完整、邊界情況都考慮、該跑的驗證都跑（含 flutter build windows --debug）。
+做完這個任務就結束，腳本會立刻開下一輪接著做；額度用完時腳本會自動等到重置再繼續，你不用擔心。
 '@
 
 if ($Lane) {
@@ -200,7 +204,7 @@ if ($Lane) {
   確認 flutter analyze 與 flutter test 通過後 git add 並 git commit（訊息：Merge main into lane/$Lane），然後回報 DONE merge。
 - Python 工具：若需要 Python 套件，在本 worktree 用 python -m venv tool/.venv 建立自己的虛擬環境。
 "@
-} elseif ($Dev -eq 'claude') {
+} else {
     $TaskPrompt += @'
 
 【你是主線】跳過 docs/TASKS.md 中所有標有〔支線:…〕的任務。
@@ -218,6 +222,36 @@ $ReviewAllowedTools = @(
 )
 $ReviewDisallowedTools = @('Bash(git push*)', 'Bash(git reset*)', 'Bash(git checkout*)', 'Bash(rm *)')
 
+# 審查優先用 agy 的 Claude 模型：agy 的「Claude and GPT models」額度是 Google 給的，與 Gemini 額度分開，
+# 也不佔使用者的 Claude Pro 額度。那組額度用完時才改用 Claude Code（Pro）審查。-AgyReviewModel '' 可關閉。
+# 權限：deny 優先於 allow（實測），而 write_file(x) 是路徑前綴比對（實測 write_file(lib) 擋得住 lib/sub/b.txt），
+# 所以把 docs/reviews 以外的每個頂層項目與 docs/ 底下項目都列進 deny；執行後 Assert-ReviewScope 再檢查一次。
+$revDeny = @()
+foreach ($item in Get-ChildItem $Root -Force) {
+    if ($item.Name -eq 'docs') { continue }
+    $revDeny += "write_file($($item.Name))"
+}
+foreach ($item in Get-ChildItem (Join-Path $Root 'docs') -Force) {
+    if ($item.Name -eq 'reviews') { continue }
+    $revDeny += "write_file(docs/$($item.Name))"
+}
+$revDeny += @('write_file(docs/reviews/REVIEWER.md)', 'write_file(docs/reviews/README.md)')
+$RevNames = @(
+    'flutter (?:analyze|test)', 'dart analyze',
+    'git (?:status|diff|log|show|rev-parse|ls-files|grep|blame|merge-base|commit)',
+    'Get-ChildItem|Get-Content|Get-Item|Select-String|Test-Path|Get-Location|Measure-Object|Select-Object|Sort-Object|Out-String|ls|dir|cat|type|findstr'
+)
+$RevCmd = '(?:(?:' + ($RevNames -join '|') + ')(?: +' + $AgyArg + ')*|git add(?: +docs[/\\]reviews[^\s;&|`$<>(){}"''@]*)+)'
+$RevLine = $RevCmd + '(?: *(?:;|&&|\|\||\|) *' + $RevCmd + ')*'
+$AgyReviewSettings = @{
+    permissions = @{
+        allow = @("command(regex:$RevLine)", 'read_file(*)')
+        deny  = @($AgySettings.permissions.deny | Where-Object { $_ -like 'command*' }) + $revDeny
+    }
+}
+$AgyReviewSettingsPath = Join-Path $LogDir 'agy-review-settings.json'
+[IO.File]::WriteAllText($AgyReviewSettingsPath, ($AgyReviewSettings | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+
 $devName = if ($Dev -eq 'agy') { 'Antigravity CLI（agy，Gemini 系列模型）' } else { 'Claude Code' }
 $ReviewPrompt = @"
 你是 Star Note（觀星手帖）的獨立程式碼審查者，不是開發者。開發者是 $devName。現在是無人值守模式，沒有人會回覆你。
@@ -230,6 +264,11 @@ flutter 已在 PATH：直接單獨執行 flutter analyze、flutter test，不要
 完成後把 QUEUE.md 對應行改成 [x] 並附上審查檔名，然後 git add docs/reviews 並 git commit。
 只能修改 docs/reviews/ 底下的檔案，絕不修改程式碼或其他文件。最後一行回報：REVIEWED <數量>。
 "@
+$AgyReviewPrompt = $ReviewPrompt + @'
+
+（你是在 Antigravity CLI 裡用 Claude 模型擔任審查者。讀寫檔案用檔案工具；指令一次一個，只能用 git status/diff/log/show、flutter analyze、flutter test、git add docs/reviews、git commit。
+審查檔的 reviewer 欄寫 agy-claude-reviewer。額度用不完會浪費，請仔細審查，不要為了省額度而草率。）
+'@
 
 $DebugPromptBase = @'
 你是 Star Note（觀星手帖）的除錯者（Claude Code）。開發者是 Antigravity CLI（agy）。現在是無人值守模式，沒有人會回覆你。
@@ -315,6 +354,9 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
         '--allowedTools') + $Allowed + @('--disallowedTools') + $Disallowed
     if ($hasPromptsFlag) { $cArgs += @('--permission-prompts', 'none') }
     Write-Log "Claude（$Label）開始…"
+    $labelZh = @{ review = '審查'; debug = '除錯'; dev = '開發' }[$Label]
+    Write-Live 'claude' "Claude 開始$labelZh"
+    $t0 = Get-Date
     $ErrorActionPreference = 'Continue'
     $out = (& claude @cArgs 2>&1) -join "`n"
     $code = $LASTEXITCODE
@@ -323,11 +365,44 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
     try { $result = $out | ConvertFrom-Json } catch { }
     $text = if ($result -and $result.result) { [string]$result.result } else { $out }
     $isErr = ($code -ne 0) -or ($result -and $result.is_error)
+    $tokens = 0; $model = 'claude'; $note = ''
+    if ($result -and $result.usage) {
+        $u = $result.usage
+        $tokens = [long]$u.input_tokens + [long]$u.output_tokens + [long]$u.cache_creation_input_tokens + [long]$u.cache_read_input_tokens
+        if ($result.modelUsage) { $model = (@($result.modelUsage.PSObject.Properties.Name) -join ',') }
+        if ($result.total_cost_usd) { $note = ('API 價格約 US$ {0:N2}（Pro 方案不另收費）' -f [double]$result.total_cost_usd) }
+    }
+    $secs = ((Get-Date) - $t0).TotalSeconds
+    Add-RunRecord 'claude' $Label $model (-not $isErr) $tokens $secs $false $note
+    Write-Log ("Claude（{0}）用量：{1}，{2:N0} token，{3:N0} 秒" -f $Label, $model, $tokens, $secs)
+    Write-Live 'claude' ("Claude {0}結束（{1:N0} token）" -f $labelZh, $tokens)
     return [pscustomobject]@{ Code = $code; IsError = $isErr; Text = $text; Raw = $out; Log = $log; Agent = 'claude' }
 }
 
-# 把 agy 的 stream-json 事件即時顯示在視窗上：灰字是 agy 說的話，青色是它用的工具，紅色是錯誤。只顯示、不寫入 autopilot.log。
+# 把 agy 的 stream-json 事件即時顯示在視窗上：灰字是 agy 說的話，青色是它用的工具，紅色是錯誤。
+# 同時寫進 logs/autopilot/live.log（每輪開始時清空），給狀態網頁顯示「這一輪正在做什麼」。
+$LiveLog = Join-Path $LogDir 'live.log'
+$RunsLog = Join-Path $LogDir 'runs.jsonl'
 $script:agyMidLine = $false
+$script:agyText = ''
+function Write-Live([string]$kind, [string]$text) {
+    $line = '{0}	{1}	{2}' -f (Get-Date -Format 'HH:mm:ss'), $kind, ($text -replace '[\r\n\t]+', ' ').Trim()
+    try { [IO.File]::AppendAllText($LiveLog, $line + "`n", (New-Object Text.UTF8Encoding $false)) } catch { }
+}
+function Clear-Live { try { [IO.File]::WriteAllText($LiveLog, '', (New-Object Text.UTF8Encoding $false)) } catch { } }
+function Flush-AgyText {
+    if ($script:agyText.Trim()) { Write-Live 'say' $script:agyText }
+    $script:agyText = ''
+}
+# 每一輪的用量紀錄（一行一筆 JSON），狀態網頁用它算今日用量
+function Add-RunRecord([string]$agent, [string]$label, [string]$model, [bool]$ok, [long]$tokens, [double]$seconds, [bool]$committed, [string]$note) {
+    $rec = [ordered]@{ time = (Get-Date).ToString('s'); agent = $agent; label = $label; model = $model; ok = $ok
+        tokens = $tokens; seconds = [math]::Round($seconds); committed = $committed; note = $note }
+    try { [IO.File]::AppendAllText($RunsLog, ($rec | ConvertTo-Json -Compress) + "`n", (New-Object Text.UTF8Encoding $false)) } catch { }
+}
+function Get-AgyModel {
+    try { return [string]((Get-Content "$env:USERPROFILE\.gemini\antigravity-cli\settings.json" -Raw -Encoding utf8 | ConvertFrom-Json).model) } catch { return '' }
+}
 function Show-AgyEvent([string]$line) {
     $ev = $null
     try { $ev = $line | ConvertFrom-Json } catch { return }
@@ -336,10 +411,13 @@ function Show-AgyEvent([string]$line) {
     if ($su.text_delta -and $su.step_type -eq 'agent_response') {
         Write-Host -NoNewline -ForegroundColor Gray $su.text_delta
         $script:agyMidLine = -not $su.text_delta.EndsWith("`n")
+        $script:agyText += $su.text_delta
+        if ($script:agyText.Contains("`n") -or $script:agyText.Length -gt 400) { Flush-AgyText }
         return
     }
     if ($su.step_type -ne 'tool' -or -not $su.tool_info) { return }
     if ($su.state -notin 'ACTIVE', 'ERROR') { return }
+    Flush-AgyText
     if ($script:agyMidLine) { Write-Host ''; $script:agyMidLine = $false }
     $ti = $su.tool_info
     $prm = $ti.parameters
@@ -356,20 +434,27 @@ function Show-AgyEvent([string]$line) {
     if ($su.state -eq 'ERROR') {
         $msg = ([string]$ti.error.message -split "`n")[0]
         Write-Host -ForegroundColor Red "  [$stamp] ✗ $($ti.name) $detail — $msg"
+        Write-Live 'error' "$($ti.name) $detail — $msg"
     } else {
         Write-Host -ForegroundColor Cyan "  [$stamp] → $($ti.name) $detail"
+        Write-Live 'tool' "$($ti.name) $detail"
     }
 }
 
-function Invoke-Agy([string]$Prompt, [string]$Label) {
+function Invoke-Agy([string]$Prompt, [string]$Label, [string]$Model = '', [string]$SettingsPath = $AgySettingsPath) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $log = Join-Path $LogDir "$Label-$stamp.json"
     $errLog = Join-Path $LogDir "$Label-$stamp.stderr.txt"
     $before = Get-Head
-    Write-Log "agy（$Label）開始…"
+    $model = if ($Model) { $Model } else { Get-AgyModel }
+    $modelArgs = if ($Model) { @('--model', $Model) } else { @() }
+    Write-Log "agy（$Label，$model）開始…"
+    Clear-Live
+    Write-Live 'start' "agy 開始（$model）"
+    $t0 = Get-Date
     $ErrorActionPreference = 'Continue'
     # stream-json：每個步驟一行 JSON（含執行的指令原文與錯誤），最後一行 event=result 與 json 格式相同。
-    $lines = @(& agy -p $Prompt --output-format stream-json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog |
+    $lines = @(& agy -p $Prompt --output-format stream-json --mode accept-edits --settings $SettingsPath --print-timeout $AgyTimeout @modelArgs 2>$errLog |
         ForEach-Object { Show-AgyEvent $_; $_ })
     Write-Host ''
     $code = $LASTEXITCODE
@@ -401,6 +486,14 @@ function Invoke-Agy([string]$Prompt, [string]$Label) {
         Write-Log 'agy 回報完成但沒有產生新的 commit，視為失敗。'
     }
     $denied = [bool]($result -and $result.denied_actions)
+    Flush-AgyText
+    $tokens = 0
+    if ($result -and $result.usage) { $tokens = [long]$result.usage.total_tokens + [long]$result.usage.cache_read_tokens }
+    $secs = ((Get-Date) - $t0).TotalSeconds
+    $note = if ($denied) { '權限被拒而中止' } elseif ($declared -and -not $committed) { ($text -split "`n" | Where-Object { $_ -match 'NOTHING_TO_DO|BLOCKED' } | Select-Object -Last 1) } else { '' }
+    Add-RunRecord 'agy' $Label $model $ok $tokens $secs $committed $note
+    Write-Log ("agy（{0}）用量：{1}，{2:N0} token，{3:N0} 秒{4}" -f $Label, $model, $tokens, $secs, $(if ($committed) { '，有新 commit' } else { '' }))
+    Write-Live 'end' ("agy 結束：{0}（{1:N0} token，{2:N0} 秒）" -f $(if ($ok) { '完成' } else { '失敗' }), $tokens, $secs)
     return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed; Denied = $denied }
 }
 
@@ -468,11 +561,66 @@ function Invoke-Debug([string]$why) {
     if (Complete-Run $r 'Claude 除錯') { $script:failStreak = 0 }
 }
 
+# agy 某個模型群組（例如 'Claude'）的每週與 5 小時額度是否都還有（≥ 3%）。查不到時當作沒有。
+$script:agyReviewBlockedUntil = [datetime]::MinValue
+function Test-AgyGroupAvailable([string]$match) {
+    if ((Get-Date) -lt $script:agyReviewBlockedUntil) { return $false }
+    $ErrorActionPreference = 'Continue'
+    try { $u = ((& agy usage --json 2>$null) -join "`n") | ConvertFrom-Json } catch { return $false }
+    if (-not $u -or -not $u.command -or -not $u.command.data) { return $false }
+    $g = $u.command.data.groups | Where-Object { $_.name -match $match } | Select-Object -First 1
+    if (-not $g) { return $false }
+    foreach ($b in $g.buckets) { if ([double]$b.remaining_fraction -lt 0.03) { return $false } }
+    return $true
+}
+
+# agy 審查者只能改 docs/reviews/：檢查這一輪的 commit 與工作區，越界的改動一律還原（revert 是新 commit，不改寫歷史）。
+function Get-DirtyLines { $ErrorActionPreference = 'Continue'; return @(git status --porcelain --untracked-files=all) }
+function Assert-ReviewScope([string]$before, [string[]]$dirtyBefore) {
+    $ErrorActionPreference = 'Continue'
+    $ok = $true
+    $head = Get-Head
+    if ($head -ne $before) {
+        $outside = @(git diff --name-only "$before..$head" | Where-Object { $_ -and $_ -notlike 'docs/reviews/*' })
+        if ($outside.Count -gt 0) {
+            Write-Log ("agy 審查者改到 docs/reviews 以外的檔案，撤銷這輪的 commit：{0}" -f ($outside -join ', '))
+            git revert --no-edit "$before..$head" 2>&1 | Out-Null
+            if ($LASTEXITCODE -ne 0) { git revert --abort 2>&1 | Out-Null; Write-Log '撤銷失敗，請人工檢查 git log。' }
+            $ok = $false
+        }
+    }
+    foreach ($line in (Get-DirtyLines)) {
+        $path = $line.Substring(3).Trim('"')
+        if ($path -like 'docs/reviews/*') { continue }
+        if ($dirtyBefore -contains $line) { continue }   # 審查前就存在的改動（開發者留下的）不動
+        Write-Log "agy 審查者留下 docs/reviews 以外的未提交改動，還原：$path"
+        if ($line.StartsWith('??')) { Remove-Item -LiteralPath (Join-Path $Root $path) -Force -ErrorAction SilentlyContinue }
+        else { git restore --staged --worktree -- $path 2>&1 | Out-Null }
+        $ok = $false
+    }
+    return $ok
+}
+
 function Invoke-Review {
     if (-not $useReview) { return }
     $n = Get-PendingReviewCount
     if ($n -eq 0) { return }
-    Write-Log "審查者檢查 $n 個 commit…"
+    if ($AgyReviewModel -and (Get-Command agy -ErrorAction SilentlyContinue) -and (Test-AgyGroupAvailable 'Claude')) {
+        Write-Log "審查者（agy $AgyReviewModel，不佔 Claude Pro 額度）檢查 $n 個 commit…"
+        $before = Get-Head
+        $dirty = Get-DirtyLines
+        $r = Invoke-Agy $AgyReviewPrompt 'review' $AgyReviewModel $AgyReviewSettingsPath
+        $inScope = Assert-ReviewScope $before $dirty
+        if (-not $r.IsError -and $inScope) { return }
+        if ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw)) {
+            $script:agyReviewBlockedUntil = (Get-Date).AddHours(1)
+            Write-Log 'agy 的 Claude 額度用完，這次改用 Claude Code 審查。'
+        } else {
+            Write-Log "agy 審查沒有完成（詳見 $($r.Log)），改用 Claude Code 審查。"
+        }
+        if ((Get-PendingReviewCount) -eq 0) { return }
+    }
+    Write-Log "審查者（Claude Code）檢查 $(Get-PendingReviewCount) 個 commit…"
     $r = Invoke-Claude $ReviewPrompt $ReviewAllowedTools $ReviewDisallowedTools 'default' 'review'
     [void](Complete-Run $r '審查')
 }
@@ -629,7 +777,7 @@ function Sync-Lanes {
         if ((git rev-list --count 'HEAD..main') -eq '0') { return }
         $out = (git merge --no-edit main 2>&1) -join "`n"
         if ($LASTEXITCODE -eq 0) { Write-Log '已合併 main 到支線。' }
-        else { Write-Log '合併 main 時有衝突，這一輪由 Claude 解決。' }
+        else { Write-Log '合併 main 時有衝突，這一輪由開發者解決。' }
         return
     }
     foreach ($b in @(git for-each-ref --format='%(refname:short)' 'refs/heads/lane/')) {
@@ -648,7 +796,9 @@ $who = if ($Lane) { "支線 $Lane" } elseif ($ReviewOnly) { '只審查' } else {
 $extras = @(); if ($useReview) { $extras += '審查' }; if ($useDebug) { $extras += '除錯' }
 Write-Log ("自動接力啟動（{0}；Claude：{1}；專案：{2}）。建立 scripts\STOP 檔案即可停止。" -f $who, ($(if ($extras) { $extras -join '、' } else { '不使用' })), $Root)
 $done = 0
+$untilTime = if ($Until) { [datetime]::Parse($Until) } else { [datetime]::MaxValue }
 while (-not (Test-Path $StopFile)) {
+    if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
   try {
     Sync-Remote
     Sync-Lanes

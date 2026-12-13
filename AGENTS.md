@@ -42,7 +42,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 13. 太陽相關功能必須經過濾鏡安全檢查。
 
 ## 環境提示（Windows 桌機）
-- flutter、dart、git 已在 PATH；`JAVA_HOME`、`ANDROID_HOME` 已設定（Android SDK 尚未完整安裝，需要 Android 的任務先標 `[!]`）。
+- flutter、dart、git 已在 PATH；`JAVA_HOME`、`ANDROID_HOME` 已設定（Android SDK 已裝，但專案路徑含中文會讓 APK 建置失敗，見 BLOCKERS B13；需要建 APK 的任務先標 `[!]`）。
 - 指令一次一個，直接執行（例如 `flutter test`、`git add lib/foo.dart`），不要在前面設定環境變數，也不要用 `cmd /c` 包起來——未列入允許清單的指令會被自動拒絕。
 - 刪除專案內的檔案用 `git rm <檔案>`。
 - Python 工具用 `tool/.venv/Scripts/python`（已裝 skyfield、numpy、fonttools、brotli）。

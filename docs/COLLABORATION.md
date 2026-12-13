@@ -55,6 +55,9 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\STAR NOTE\scr
   對話結束或 SSH 斷線都不影響；已在跑就不會重複啟動。桌機必須有人登入 Windows。
 - `scripts\stop-autopilot.ps1`：目前步驟做完後停；`-Now` 立刻結束整棵程序樹（可能留下未提交改動）。
 - `scripts\autopilot-status.ps1`：是否在跑、最近紀錄、未上傳 commit、下一個任務、open 審查、agy 額度（只讀）。
+- `scripts\start-dashboard.ps1`：狀態網頁 http://127.0.0.1:8765/ （只讀、每 5 秒更新、登入時自動啟動；`-Lan` 讓區網其他裝置也能看，沒有登入保護；`-Remove` 移除）。
+  資料來源：`logs/autopilot/live.log`（這一輪 agy 的每一步，每輪開始清空）、`runs.jsonl`（每輪的模型、token、秒數、是否 commit）、`autopilot.log`、git、TASKS、reviews、BLOCKERS、`agy usage`。
+- 額度策略：agy 的 Gemini 額度每 5 小時／每週重置，沒用完就浪費，所以提示詞要求 agy 不要省額度、做仔細；用完時腳本等重置再繼續。
 完整對照表見 `docs/CONTEXT.md` 第 4 節。下面是直接執行腳本的方式。
 
 ## 開始 24 小時自動接力
