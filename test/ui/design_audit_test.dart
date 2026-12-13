@@ -1,0 +1,536 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:star_note/app.dart';
+import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/equipment/equipment_presets.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
+import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/observing_site.dart';
+import 'package:star_note/core/geo/site_store.dart';
+import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/equipment/equipment_page.dart';
+import 'package:star_note/features/equipment/setup_wizard_page.dart';
+import 'package:star_note/features/location/locations_page.dart';
+import 'package:star_note/features/location/site_controller.dart';
+import 'package:star_note/features/location/site_editor_page.dart';
+import 'package:star_note/features/settings/appearance_controller.dart';
+import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/tonight/target_detail_page.dart';
+import 'package:star_note/features/tonight/tonight_controller.dart';
+import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/ui/theme/app_theme.dart';
+import 'package:star_note/ui/theme/palette.dart';
+
+class _AuditDataSource implements TonightDataSource {
+  _AuditDataSource(this.candidates);
+
+  final List<CatalogCandidate> candidates;
+
+  @override
+  Future<List<CatalogCandidate>> loadCandidates() async => candidates;
+
+  @override
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  ) async => (brightness: SkyBrightness.fromBortle(3), covered: true);
+
+  @override
+  Future<void> dispose() async {}
+}
+
+List<CatalogCandidate> _sampleCandidates() => <CatalogCandidate>[
+  CatalogCandidate.fromBody(Body.jupiter),
+  const CatalogCandidate(
+    id: 'NGC1976',
+    designation: 'M42',
+    secondaryDesignation: 'NGC 1976',
+    englishName: 'Orion Nebula',
+    chineseName: '獵戶座大星雲',
+    category: TargetCategory.nebula,
+    dsoType: 'HII',
+    constellation: 'Ori',
+    raHours: 5.588,
+    decDeg: -5.391,
+    photometry: TargetPhotometry(
+      magnitude: 4.0,
+      majorArcmin: 85,
+      minorArcmin: 60,
+    ),
+    messierNumber: 42,
+  ),
+  const CatalogCandidate(
+    id: 'NGC0224',
+    designation: 'M31',
+    secondaryDesignation: 'NGC 224',
+    englishName: 'Andromeda Galaxy',
+    chineseName: '仙女座大星系',
+    category: TargetCategory.galaxy,
+    dsoType: 'G',
+    constellation: 'And',
+    raHours: 0.712,
+    decDeg: 41.269,
+    photometry: TargetPhotometry(
+      magnitude: 3.4,
+      majorArcmin: 178,
+      minorArcmin: 63,
+    ),
+    messierNumber: 31,
+  ),
+  const CatalogCandidate(
+    id: 'M45',
+    designation: 'M45',
+    englishName: 'Pleiades',
+    chineseName: '昴宿星團',
+    category: TargetCategory.cluster,
+    dsoType: 'OCl',
+    constellation: 'Tau',
+    raHours: 3.79,
+    decDeg: 24.117,
+    photometry: TargetPhotometry(
+      magnitude: 1.6,
+      majorArcmin: 110,
+      minorArcmin: 110,
+    ),
+    messierNumber: 45,
+  ),
+];
+
+final ObservingSite _hehuanshan = ObservingSite(
+  id: 'hehuan',
+  name: '合歡山昆陽',
+  latitudeDeg: 24.122,
+  longitudeDeg: 121.273,
+  elevationM: 3070,
+  timeZoneId: 'Asia/Taipei',
+);
+
+final ObservingSite _taipei = ObservingSite(
+  id: 'taipei',
+  name: '陽明山冷水坑',
+  latitudeDeg: 25.166,
+  longitudeDeg: 121.564,
+  elevationM: 740,
+  timeZoneId: 'Asia/Taipei',
+);
+
+final DateTime _fixedNow = DateTime.utc(2026, 12, 14, 13);
+
+Future<
+  ({
+    SiteController sites,
+    EquipmentController equipment,
+    TonightController tonight,
+  })
+>
+_buildControllers({ExperienceLevel level = ExperienceLevel.beginner}) async {
+  final SiteController sites = SiteController(
+    MemorySiteStore(
+      SiteBook(
+        sites: <ObservingSite>[_hehuanshan, _taipei],
+        selectedId: _hehuanshan.id,
+      ),
+    ),
+  );
+  await sites.load();
+
+  final EquipmentProfile dob = EquipmentPresets.dobsonian150.toProfile(
+    profileId: 'dob-150',
+    name: '150 mm 杜布森反射鏡',
+  );
+  final EquipmentProfile bino = EquipmentPresets.bino10x50.toProfile(
+    profileId: 'bino-10x50',
+    name: '10×50 雙筒望遠鏡',
+  );
+
+  final EquipmentController equipment = EquipmentController(
+    MemoryEquipmentStore(
+      EquipmentBook(
+        profiles: <EquipmentProfile>[dob, bino],
+        selectedId: dob.id,
+        experienceLevel: level,
+      ),
+    ),
+  );
+  await equipment.load();
+
+  final TonightController tonight = TonightController(
+    dataSource: _AuditDataSource(_sampleCandidates()),
+    clock: () => _fixedNow,
+    useIsolate: false,
+  );
+  return (sites: sites, equipment: equipment, tonight: tonight);
+}
+
+Future<void> _assertPureRedPixels(
+  WidgetTester tester,
+  GlobalKey boundaryKey, {
+  required String screenName,
+}) async {
+  final RenderRepaintBoundary boundary =
+      boundaryKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final ByteData? rgba = await tester.runAsync<ByteData?>(() async {
+    final ui.Image image = await boundary.toImage();
+    try {
+      return await image.toByteData();
+    } finally {
+      image.dispose();
+    }
+  });
+  expect(rgba, isNotNull, reason: '$screenName failed to capture image');
+  final Uint8List bytes = rgba!.buffer.asUint8List();
+  int nonBlackRedPixels = 0;
+  for (int i = 0; i < bytes.length; i += 4) {
+    final int r = bytes[i];
+    final int g = bytes[i + 1];
+    final int b = bytes[i + 2];
+    expect(
+      g,
+      0,
+      reason: '$screenName red-light pixel at ${i ~/ 4} has green=$g',
+    );
+    expect(
+      b,
+      0,
+      reason: '$screenName red-light pixel at ${i ~/ 4} has blue=$b',
+    );
+    if (r > 0) {
+      nonBlackRedPixels++;
+    }
+  }
+  expect(
+    nonBlackRedPixels,
+    greaterThan(0),
+    reason: '$screenName rendered completely black',
+  );
+}
+
+void main() {
+  group('DESIGN.md theme & token audit', () {
+    for (final Appearance appearance in Appearance.values) {
+      test('$appearance: zero elevation, small radii, single accent', () {
+        final ThemeData theme = AppTheme.build(appearance);
+        final Palette p = Palette.of(appearance);
+
+        expect(theme.colorScheme.primary, p.accent);
+        expect(theme.colorScheme.secondary, p.accent);
+        expect(theme.colorScheme.shadow.a, 0);
+        expect(theme.colorScheme.surfaceTint.a, 0);
+
+        expect(theme.appBarTheme.elevation, 0);
+        expect(theme.appBarTheme.scrolledUnderElevation, 0);
+        expect(theme.cardTheme.elevation, 0);
+        expect(theme.dialogTheme.elevation, 0);
+        expect(theme.popupMenuTheme.elevation, 0);
+        expect(theme.snackBarTheme.elevation, 0);
+
+        expect(theme.dialogTheme.backgroundColor, p.surface);
+        expect(theme.popupMenuTheme.color, p.surface);
+        expect(theme.snackBarTheme.backgroundColor, p.surface);
+
+        final RoundedRectangleBorder dialogShape =
+            theme.dialogTheme.shape! as RoundedRectangleBorder;
+        expect(
+          (dialogShape.borderRadius as BorderRadius).topLeft.x,
+          lessThanOrEqualTo(4),
+        );
+        expect(dialogShape.side.color, p.rule);
+
+        final RoundedRectangleBorder menuShape =
+            theme.popupMenuTheme.shape! as RoundedRectangleBorder;
+        expect(
+          (menuShape.borderRadius as BorderRadius).topLeft.x,
+          lessThanOrEqualTo(4),
+        );
+        expect(menuShape.side.color, p.rule);
+      });
+    }
+
+    test('type scale stays within the 5 defined sizes (12/14/17/22/32)', () {
+      final Set<double> allowed = <double>{12, 14, 17, 22, 32};
+      final TextTheme tt = AppTheme.build(Appearance.night).textTheme;
+      final List<TextStyle?> styles = <TextStyle?>[
+        tt.displaySmall,
+        tt.headlineMedium,
+        tt.headlineSmall,
+        tt.titleLarge,
+        tt.titleMedium,
+        tt.titleSmall,
+        tt.bodyLarge,
+        tt.bodyMedium,
+        tt.bodySmall,
+        tt.labelLarge,
+        tt.labelMedium,
+        tt.labelSmall,
+      ];
+      for (final TextStyle? s in styles) {
+        expect(s?.fontSize, isIn(allowed));
+      }
+    });
+
+    test('red-light ColorScheme emits zero green and blue on all slots', () {
+      final ColorScheme cs = AppTheme.build(Appearance.red).colorScheme;
+      final List<Color> slots = <Color>[
+        cs.primary,
+        cs.onPrimary,
+        cs.secondary,
+        cs.onSecondary,
+        cs.error,
+        cs.onError,
+        cs.surface,
+        cs.onSurface,
+        cs.onSurfaceVariant,
+        cs.surfaceContainerLowest,
+        cs.surfaceContainerLow,
+        cs.surfaceContainer,
+        cs.surfaceContainerHigh,
+        cs.surfaceContainerHighest,
+        cs.outline,
+        cs.outlineVariant,
+        cs.scrim,
+        cs.inverseSurface,
+        cs.onInverseSurface,
+        cs.inversePrimary,
+      ];
+      for (final Color c in slots) {
+        expect(c.g, 0, reason: '$c has green channel');
+        expect(c.b, 0, reason: '$c has blue channel');
+      }
+    });
+  });
+
+  group('DESIGN.md copy tone audit (ARB files)', () {
+    final RegExp forbidden = RegExp(r'[!！✨🚀🔥💡🎉🌟⭐🔭]');
+
+    for (final String path in <String>[
+      'lib/l10n/app_zh_TW.arb',
+      'lib/l10n/app_en.arb',
+    ]) {
+      test('$path has no exclamation marks or emoji', () {
+        final File file = File(path);
+        final Map<String, Object?> data =
+            jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
+        for (final MapEntry<String, Object?> entry in data.entries) {
+          if (entry.key.startsWith('@')) {
+            continue;
+          }
+          final String value = entry.value! as String;
+          expect(
+            forbidden.hasMatch(value),
+            isFalse,
+            reason: '$path key "${entry.key}" has forbidden tone: "$value"',
+          );
+        }
+      });
+    }
+  });
+
+  group('DESIGN.md responsive layout audit (360dp phone & 1440px Windows)', () {
+    for (final ({String label, Size size, Locale locale}) cfg
+        in <({String label, Size size, Locale locale})>[
+          (
+            label: 'phone-360-zh',
+            size: const Size(360, 800),
+            locale: const Locale('zh', 'TW'),
+          ),
+          (
+            label: 'phone-360-en',
+            size: const Size(360, 800),
+            locale: const Locale('en'),
+          ),
+          (
+            label: 'desktop-1440-zh',
+            size: const Size(1440, 900),
+            locale: const Locale('zh', 'TW'),
+          ),
+          (
+            label: 'desktop-1440-en',
+            size: const Size(1440, 900),
+            locale: const Locale('en'),
+          ),
+        ]) {
+      testWidgets(
+        'TonightPage & TargetDetailPage render cleanly at ${cfg.label}',
+        (WidgetTester tester) async {
+          tester.view.physicalSize = cfg.size;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          final ({
+            SiteController sites,
+            EquipmentController equipment,
+            TonightController tonight,
+          })
+          c = await _buildControllers();
+          final LocaleController localeCtrl = LocaleController(cfg.locale);
+          addTearDown(() {
+            c.sites.dispose();
+            c.equipment.dispose();
+            c.tonight.dispose();
+            localeCtrl.dispose();
+          });
+
+          await tester.pumpWidget(
+            StarNoteApp(
+              localeController: localeCtrl,
+              siteController: c.sites,
+              equipmentController: c.equipment,
+              home: TonightPage(
+                controller: c.tonight,
+                now: _fixedNow,
+                liveNow: false,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          final Finder m42Finder = find.byKey(
+            const ValueKey<String>('tonight-target-NGC1976'),
+          );
+          await tester.scrollUntilVisible(
+            m42Finder,
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(m42Finder, findsOneWidget);
+
+          // Toggle to advanced mode and ensure zero overflow.
+          await tester.tap(
+            find.byKey(const ValueKey<String>('tonight-mode-toggle')),
+          );
+          await tester.pumpAndSettle();
+
+          // Open TargetDetailPage for M42.
+          await tester.ensureVisible(m42Finder);
+          await tester.pumpAndSettle();
+          await tester.tap(m42Finder);
+          await tester.pumpAndSettle();
+          expect(find.byType(TargetDetailPage), findsOneWidget);
+        },
+      );
+
+      testWidgets(
+        'LocationsPage, EquipmentPage, SetupWizardPage at ${cfg.label}',
+        (WidgetTester tester) async {
+          tester.view.physicalSize = cfg.size;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          final ({
+            SiteController sites,
+            EquipmentController equipment,
+            TonightController tonight,
+          })
+          c = await _buildControllers();
+          final LocaleController localeCtrl = LocaleController(cfg.locale);
+          addTearDown(() {
+            c.sites.dispose();
+            c.equipment.dispose();
+            c.tonight.dispose();
+            localeCtrl.dispose();
+          });
+
+          for (final Widget page in <Widget>[
+            LocationsPage(now: _fixedNow),
+            const SiteEditorPage(),
+            const EquipmentPage(),
+            const SetupWizardPage(),
+          ]) {
+            await tester.pumpWidget(
+              StarNoteApp(
+                localeController: localeCtrl,
+                siteController: c.sites,
+                equipmentController: c.equipment,
+                home: page,
+              ),
+            );
+            await tester.pumpAndSettle();
+          }
+        },
+      );
+    }
+  });
+
+  group('DESIGN.md red-light pixel purity across P1 screens', () {
+    testWidgets(
+      'TonightPage, LocationsPage, EquipmentPage, SetupWizardPage emit zero G/B',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(960, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final ({
+          SiteController sites,
+          EquipmentController equipment,
+          TonightController tonight,
+        })
+        c = await _buildControllers();
+        final AppearanceController appearance = AppearanceController(
+          Appearance.red,
+        );
+        final LocaleController localeCtrl = LocaleController(
+          const Locale('zh', 'TW'),
+        );
+        addTearDown(() {
+          c.sites.dispose();
+          c.equipment.dispose();
+          c.tonight.dispose();
+          appearance.dispose();
+          localeCtrl.dispose();
+        });
+
+        final List<({String name, Widget page})> pages =
+            <({String name, Widget page})>[
+              (
+                name: 'TonightPage',
+                page: TonightPage(
+                  controller: c.tonight,
+                  now: _fixedNow,
+                  liveNow: false,
+                ),
+              ),
+              (name: 'LocationsPage', page: LocationsPage(now: _fixedNow)),
+              (name: 'EquipmentPage', page: const EquipmentPage()),
+              (name: 'SetupWizardPage', page: const SetupWizardPage()),
+            ];
+
+        for (final ({String name, Widget page}) entry in pages) {
+          final GlobalKey key = GlobalKey();
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: key,
+              child: StarNoteApp(
+                appearanceController: appearance,
+                localeController: localeCtrl,
+                siteController: c.sites,
+                equipmentController: c.equipment,
+                home: entry.page,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          await _assertPureRedPixels(tester, key, screenName: entry.name);
+        }
+      },
+    );
+  });
+}

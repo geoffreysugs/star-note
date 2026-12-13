@@ -364,7 +364,13 @@ void main() {
         ),
       );
       await pumpApp(tester, locale: const Locale('zh', 'TW'));
-      await tester.tap(find.widgetWithText(TextButton, '地點'));
+      if (size.width < 520) {
+        await tester.tap(find.byIcon(Icons.more_horiz));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('地點'));
+      } else {
+        await tester.tap(find.widgetWithText(TextButton, '地點'));
+      }
       await tester.pumpAndSettle();
       expect(find.text('使用中'), findsOneWidget);
       expect(tester.takeException(), isNull);

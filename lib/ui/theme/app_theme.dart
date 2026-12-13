@@ -150,6 +150,70 @@ abstract final class AppTheme {
         shape: const RoundedRectangleBorder(borderRadius: corners),
         labelStyle: text.labelMedium,
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: p.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: corners,
+          side: BorderSide(color: p.rule),
+        ),
+        titleTextStyle: text.titleMedium,
+        contentTextStyle: text.bodyMedium,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: p.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: corners,
+          side: BorderSide(color: p.rule),
+        ),
+        textStyle: text.bodyMedium,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: p.surface,
+        contentTextStyle: text.bodyMedium,
+        actionTextColor: p.accent,
+        elevation: 0,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: corners,
+          side: BorderSide(color: p.rule),
+        ),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: p.surface,
+          border: Border.all(color: p.rule),
+          borderRadius: corners,
+        ),
+        textStyle: text.bodySmall?.copyWith(color: p.text),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        side: BorderSide(color: p.rule, width: 1.5),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(2)),
+        ),
+        fillColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) => states.contains(WidgetState.selected)
+              ? p.accent
+              : const Color(0x00000000),
+        ),
+        checkColor: WidgetStatePropertyAll<Color>(p.onAccent),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) =>
+              states.contains(WidgetState.selected) ? p.onAccent : p.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) =>
+              states.contains(WidgetState.selected) ? p.accent : p.surface,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) =>
+              states.contains(WidgetState.selected) ? p.accent : p.rule,
+        ),
+      ),
       iconTheme: IconThemeData(color: p.muted, size: 20),
       splashFactory: NoSplash.splashFactory,
       highlightColor: p.surface,

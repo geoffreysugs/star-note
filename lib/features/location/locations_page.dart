@@ -35,77 +35,85 @@ class LocationsPage extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
-      body: ListenableBuilder(
-        listenable: sites,
-        builder: (BuildContext context, Widget? _) {
-          final SiteBook book = sites.value;
-          final String? setAside = sites.setAsidePath;
-          final Set<String> fromGrid = sites.replacedFromGrid;
-          final List<String> updatedFromCoordinates = <String>[
-            for (final ObservingSite s in book.sites)
-              if (fromGrid.contains(s.id))
-                l10n.locationsZoneUpdatedEntry(s.name, s.timeZoneId),
-          ];
-          final List<String> fallbackOnly = <String>[
-            for (final ObservingSite s in book.sites)
-              if (sites.replacedZones.containsKey(s.id) &&
-                  !fromGrid.contains(s.id))
-                s.name,
-          ];
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 32),
-            children: <Widget>[
-              if (sites.sessionOnly)
-                _Note(text: l10n.locationsSessionOnly, warning: true),
-              if (sites.readFailed)
-                _Note(text: l10n.locationsReadFailed, warning: true),
-              if (setAside != null)
-                _Note(text: l10n.locationsSetAside(setAside), warning: true),
-              if (updatedFromCoordinates.isNotEmpty)
-                _Note(
-                  text: l10n.locationsZoneReplacedFromCoordinates(
-                    updatedFromCoordinates.join(l10n.listSeparator),
-                  ),
-                  warning: true,
-                ),
-              if (fallbackOnly.isNotEmpty)
-                _Note(
-                  text: l10n.locationsZoneReplaced(
-                    fallbackOnly.join(l10n.listSeparator),
-                  ),
-                  warning: true,
-                ),
-              if (sites.loaded && book.sites.isEmpty)
-                _Note(text: l10n.locationsEmpty),
-              for (final ObservingSite s in book.sites)
-                _SiteRow(
-                  site: s,
-                  inUse: s.id == book.selectedId,
-                  now: (now ?? DateTime.now()).toUtc(),
-                  onSelect: () async {
-                    final NavigatorState nav = Navigator.of(context);
-                    final ScaffoldMessengerState messenger =
-                        ScaffoldMessenger.of(context);
-                    try {
-                      await sites.select(s.id);
-                    } on Exception {
-                      messenger.showSnackBar(
-                        SnackBar(content: Text(l10n.locationsSaveFailed)),
-                      );
-                    }
-                    if (nav.canPop()) {
-                      nav.pop();
-                    }
-                  },
-                  onEdit: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext _) => SiteEditorPage(site: s),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: ListenableBuilder(
+            listenable: sites,
+            builder: (BuildContext context, Widget? _) {
+              final SiteBook book = sites.value;
+              final String? setAside = sites.setAsidePath;
+              final Set<String> fromGrid = sites.replacedFromGrid;
+              final List<String> updatedFromCoordinates = <String>[
+                for (final ObservingSite s in book.sites)
+                  if (fromGrid.contains(s.id))
+                    l10n.locationsZoneUpdatedEntry(s.name, s.timeZoneId),
+              ];
+              final List<String> fallbackOnly = <String>[
+                for (final ObservingSite s in book.sites)
+                  if (sites.replacedZones.containsKey(s.id) &&
+                      !fromGrid.contains(s.id))
+                    s.name,
+              ];
+              return ListView(
+                padding: const EdgeInsets.only(bottom: 32),
+                children: <Widget>[
+                  if (sites.sessionOnly)
+                    _Note(text: l10n.locationsSessionOnly, warning: true),
+                  if (sites.readFailed)
+                    _Note(text: l10n.locationsReadFailed, warning: true),
+                  if (setAside != null)
+                    _Note(
+                      text: l10n.locationsSetAside(setAside),
+                      warning: true,
                     ),
-                  ),
-                ),
-            ],
-          );
-        },
+                  if (updatedFromCoordinates.isNotEmpty)
+                    _Note(
+                      text: l10n.locationsZoneReplacedFromCoordinates(
+                        updatedFromCoordinates.join(l10n.listSeparator),
+                      ),
+                      warning: true,
+                    ),
+                  if (fallbackOnly.isNotEmpty)
+                    _Note(
+                      text: l10n.locationsZoneReplaced(
+                        fallbackOnly.join(l10n.listSeparator),
+                      ),
+                      warning: true,
+                    ),
+                  if (sites.loaded && book.sites.isEmpty)
+                    _Note(text: l10n.locationsEmpty),
+                  for (final ObservingSite s in book.sites)
+                    _SiteRow(
+                      site: s,
+                      inUse: s.id == book.selectedId,
+                      now: (now ?? DateTime.now()).toUtc(),
+                      onSelect: () async {
+                        final NavigatorState nav = Navigator.of(context);
+                        final ScaffoldMessengerState messenger =
+                            ScaffoldMessenger.of(context);
+                        try {
+                          await sites.select(s.id);
+                        } on Exception {
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(l10n.locationsSaveFailed)),
+                          );
+                        }
+                        if (nav.canPop()) {
+                          nav.pop();
+                        }
+                      },
+                      onEdit: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => SiteEditorPage(site: s),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }

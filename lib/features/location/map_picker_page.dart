@@ -239,14 +239,14 @@ class _MapPickerPageState extends State<MapPickerPage> {
                         key: const ValueKey<String>('mapZoomIn'),
                         tooltip: l10n.mapZoomIn,
                         onPressed: () => _zoomBy(1),
-                        child: Text('+', style: sn.figures(size: 18)),
+                        child: Text('+', style: sn.figures(size: 17)),
                       ),
                       const SizedBox(height: 4),
                       _MapControlButton(
                         key: const ValueKey<String>('mapZoomOut'),
                         tooltip: l10n.mapZoomOut,
                         onPressed: () => _zoomBy(-1),
-                        child: Text('−', style: sn.figures(size: 18)),
+                        child: Text('−', style: sn.figures(size: 17)),
                       ),
                       if (picked != null) ...<Widget>[
                         const SizedBox(height: 8),

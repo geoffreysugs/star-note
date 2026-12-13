@@ -123,7 +123,7 @@ class TonightTargetRow extends StatelessWidget {
                           Text(
                             c.designation,
                             style: sn
-                                .figures(size: 13)
+                                .figures(size: 12)
                                 .copyWith(
                                   color: target.isScheduled
                                       ? p.accent
@@ -132,7 +132,7 @@ class TonightTargetRow extends StatelessWidget {
                           ),
                         Text(
                           name,
-                          style: text.titleSmall?.copyWith(color: p.text),
+                          style: text.titleMedium?.copyWith(color: p.text),
                         ),
                         if (c.secondaryDesignation != null)
                           Text(
@@ -334,12 +334,16 @@ class _FigurePair extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextTheme text = Theme.of(context).textTheme;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Text('$label ', style: text.labelSmall?.copyWith(color: p.muted)),
-        Text(value, style: sn.figures(size: 12)),
-      ],
+    return Text.rich(
+      TextSpan(
+        children: <InlineSpan>[
+          TextSpan(
+            text: '$label ',
+            style: text.labelSmall?.copyWith(color: p.muted),
+          ),
+          TextSpan(text: value, style: sn.figures(size: 12)),
+        ],
+      ),
     );
   }
 }

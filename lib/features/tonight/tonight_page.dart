@@ -110,88 +110,121 @@ class _TonightPageState extends State<TonightPage> {
         final EquipmentBook eqBook = equipment.value;
         final TonightState state = _controller.value;
 
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(l10n.appTitle),
-            actions: <Widget>[
-              if (site != null)
-                _ModeToggleButton(
-                  level: eqBook.experienceLevel,
-                  onToggle: () {
-                    final ExperienceLevel next =
-                        eqBook.experienceLevel == ExperienceLevel.beginner
-                        ? ExperienceLevel.advanced
-                        : ExperienceLevel.beginner;
-                    unawaited(equipment.setExperienceLevel(next));
-                  },
-                ),
-              TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (BuildContext _) => const LocationsPage(),
-                  ),
-                ),
-                child: Text(l10n.locationsTitle),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (BuildContext _) => const EquipmentPage(),
-                  ),
-                ),
-                child: Text(l10n.equipmentTitle),
-              ),
-              PopupMenuButton<_HeaderAction>(
-                tooltip: l10n.ephemerisOpen,
-                icon: const Icon(Icons.more_horiz),
-                onSelected: (_HeaderAction action) {
-                  switch (action) {
-                    case _HeaderAction.wizard:
-                      Navigator.of(context).push(
+        return LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final bool wideBar = constraints.maxWidth >= 520;
+            return Scaffold(
+              appBar: AppBar(
+                title: Text(l10n.appTitle),
+                actions: <Widget>[
+                  if (site != null)
+                    _ModeToggleButton(
+                      level: eqBook.experienceLevel,
+                      onToggle: () {
+                        final ExperienceLevel next =
+                            eqBook.experienceLevel == ExperienceLevel.beginner
+                            ? ExperienceLevel.advanced
+                            : ExperienceLevel.beginner;
+                        unawaited(equipment.setExperienceLevel(next));
+                      },
+                    ),
+                  if (wideBar) ...<Widget>[
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const SetupWizardPage(),
+                          builder: (BuildContext _) => const LocationsPage(),
                         ),
-                      );
-                    case _HeaderAction.ephemeris:
-                      Navigator.of(context).push(
+                      ),
+                      child: Text(l10n.locationsTitle),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const EphemerisPage(),
+                          builder: (BuildContext _) => const EquipmentPage(),
                         ),
-                      );
-                  }
-                },
-                itemBuilder: (BuildContext context) =>
-                    <PopupMenuEntry<_HeaderAction>>[
-                      PopupMenuItem<_HeaderAction>(
-                        value: _HeaderAction.wizard,
-                        child: Text(l10n.homeOpenWizard),
                       ),
-                      PopupMenuItem<_HeaderAction>(
-                        value: _HeaderAction.ephemeris,
-                        child: Text(l10n.ephemerisOpen),
-                      ),
-                    ],
+                      child: Text(l10n.equipmentTitle),
+                    ),
+                  ],
+                  PopupMenuButton<_HeaderAction>(
+                    icon: const Icon(Icons.more_horiz),
+                    onSelected: (_HeaderAction action) {
+                      switch (action) {
+                        case _HeaderAction.locations:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const LocationsPage(),
+                            ),
+                          );
+                        case _HeaderAction.equipment:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const EquipmentPage(),
+                            ),
+                          );
+                        case _HeaderAction.wizard:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const SetupWizardPage(),
+                            ),
+                          );
+                        case _HeaderAction.ephemeris:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const EphemerisPage(),
+                            ),
+                          );
+                      }
+                    },
+                    itemBuilder: (BuildContext context) =>
+                        <PopupMenuEntry<_HeaderAction>>[
+                          if (!wideBar) ...<PopupMenuEntry<_HeaderAction>>[
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.locations,
+                              child: Text(l10n.locationsTitle),
+                            ),
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.equipment,
+                              child: Text(l10n.equipmentTitle),
+                            ),
+                            const PopupMenuDivider(),
+                          ],
+                          PopupMenuItem<_HeaderAction>(
+                            value: _HeaderAction.wizard,
+                            child: Text(l10n.homeOpenWizard),
+                          ),
+                          PopupMenuItem<_HeaderAction>(
+                            value: _HeaderAction.ephemeris,
+                            child: Text(l10n.ephemerisOpen),
+                          ),
+                        ],
+                  ),
+                  const SizedBox(width: 4),
+                ],
               ),
-              const SizedBox(width: 4),
-            ],
-          ),
-          body: site == null
-              ? _EmptySiteView(equipmentBook: eqBook)
-              : _TonightBody(
-                  site: site,
-                  equipmentBook: eqBook,
-                  state: state,
-                  controller: _controller,
-                  now: widget.now,
-                  liveNow: widget.liveNow,
-                ),
+              body: site == null
+                  ? _EmptySiteView(equipmentBook: eqBook)
+                  : _TonightBody(
+                      site: site,
+                      equipmentBook: eqBook,
+                      state: state,
+                      controller: _controller,
+                      now: widget.now,
+                      liveNow: widget.liveNow,
+                    ),
+            );
+          },
         );
       },
     );
   }
 }
 
-enum _HeaderAction { wizard, ephemeris }
+enum _HeaderAction { locations, equipment, wizard, ephemeris }
 
 class _ModeToggleButton extends StatelessWidget {
   const _ModeToggleButton({required this.level, required this.onToggle});

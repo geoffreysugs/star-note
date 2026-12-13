@@ -247,7 +247,7 @@ class _HeaderPanel extends StatelessWidget {
                       Text(
                         c.designation,
                         style: sn
-                            .figures(size: 13)
+                            .figures(size: 12)
                             .copyWith(
                               color: target.isScheduled ? p.accent : p.muted,
                             ),
@@ -624,7 +624,7 @@ class _InstantCell extends StatelessWidget {
           Text(
             value,
             style: tabular
-                ? sn.figures(size: 13)
+                ? sn.figures(size: 14)
                 : text.bodySmall?.copyWith(color: p.text),
           ),
         ],
@@ -901,7 +901,7 @@ class _KeyValueRow extends StatelessWidget {
     final TextTheme text = Theme.of(context).textTheme;
 
     final TextStyle? valueStyle = tabular
-        ? sn.figures(size: 13).copyWith(color: accentValue ? p.accent : p.text)
+        ? sn.figures(size: 14).copyWith(color: accentValue ? p.accent : p.text)
         : text.bodySmall?.copyWith(color: accentValue ? p.accent : p.text);
 
     return Row(

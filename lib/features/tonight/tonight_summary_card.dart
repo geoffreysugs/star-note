@@ -98,23 +98,34 @@ class TonightSummaryCard extends StatelessWidget {
               runSpacing: 6,
               children: <Widget>[
                 Text(l10n.tonightSummaryHeading, style: text.titleMedium),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: <Widget>[
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        color: ratingColor,
-                        shape: BoxShape.circle,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: BoxDecoration(
+                            color: ratingColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            TonightFormat.suitabilityLabel(
+                              plan.suitability,
+                              l10n,
+                            ),
+                            style: text.labelLarge?.copyWith(color: p.text),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    Text(
-                      TonightFormat.suitabilityLabel(plan.suitability, l10n),
-                      style: text.labelLarge?.copyWith(color: p.text),
-                    ),
-                    const SizedBox(width: 10),
                     Text(
                       '${plan.suitabilityScore}/100',
                       style: sn.figures(size: 14).copyWith(color: ratingColor),

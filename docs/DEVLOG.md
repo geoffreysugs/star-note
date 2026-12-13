@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
+- 主題與浮層元件統一（`lib/ui/theme/app_theme.dart`）：補齊 Material 3 浮層與控制項主題（`dialogTheme`、`popupMenuTheme`、`snackBarTheme`、`tooltipTheme`、`checkboxTheme`、`switchTheme`），全面採用 `p.surface`、1px `p.rule` 細線、3px 小圓角與零陰影，消除預設 28px 大圓角與紅光模式下刺眼的 `inverseSurface` 底色。
+- 字體與字級對齊 DESIGN.md §4/§5：
+  - `lib/features/tonight/tonight_target_row.dart`：天體名稱由無襯線 `titleSmall` 改回襯線 `titleMedium`（Fraunces / Noto Serif TC），編號字級由 `13` 改回 `12`。
+  - `lib/features/tonight/target_detail_page.dart`、`lib/features/location/map_picker_page.dart`：將偏離 5 階比例（12 / 14 / 17 / 22 / 32）的 `13` 與 `18` 修正為 `12` / `14` / `17`。
+- 360dp 手機與 1440px 桌機響應式修正：
+  - `lib/features/tonight/tonight_page.dart`：改以 `LayoutBuilder` 判斷寬度（`< 520dp` 將「地點」「設備」收進溢出選單），確保 360dp 中英文 AppBar 皆不截斷；同步更新 `test/features/location/locations_page_test.dart` 窄寬度入口測試。
+  - `lib/features/tonight/tonight_summary_card.dart`：評級列改以 `Wrap` + `Flexible` 排版，修正英文版在 360dp 寬度溢位 28px 的問題。
+  - `lib/features/tonight/tonight_target_row.dart`：進階模式 `_FigurePair` 由 `Row` 改為 `Text.rich`，修正 RA/Dec 在 360dp 寬度溢位 130–143px 的問題。
+  - `lib/features/location/locations_page.dart`：比照 `EquipmentPage` 加上 `maxWidth: 680` 置中約束。
+- 自動化審美測試與實機截圖：
+  - 新增 `test/ui/design_audit_test.dart`（16 項）：檢查三套外觀零陰影／小圓角／單一強調色、5 階字級、紅光 `ColorScheme` 零綠藍、ARB 文案無驚嘆號與 emoji、360dp 與 1440px 中英文跨頁無溢位、四個 P1 畫面紅光模式逐像素零綠藍。
+  - 新增 `integration_test/p1_screenshots_test.dart` 與 `test_driver/p1_screenshots.dart`，於 Windows 實機擷取 10 張截圖（夜／日／紅／英／360dp／目標詳情／地點／設備／設定精靈）存於 `docs/screenshots/p1/` 並附 `README.md`，逐張目視驗收通過。
+- DESIGN.md §8 審美檢查清單：
+  - 灰階下層次清楚（襯線主名、等寬數據、1px 細線格線）✓
+  - 唯一強調色為黃銅色（`Palette.accent`），無第二強調色 ✓
+  - 無純裝飾元素、無漸層、無毛玻璃、無大圓角與陰影、無 emoji 與驚嘆號 ✓
+  - 所有數字、座標、時間、分數皆使用等寬表格數字並對齊 ✓
+  - 具天文台觀測手帖辨識度（已目視檢視 10 張實機截圖）✓
+  - 紅光模式通過單元與 Windows 實機逐像素驗證（0 個非紅像素）✓
+  - 360dp 手機與 1440px Windows 中英兩語系皆通過測試與截圖確認 ✓
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 497 項全過、`flutter drive`（10 張 Windows 截圖）全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 e284ff8（夜間中天與天黑後最高仰角修正、文案與欄名調整）
 - 問題 1（中天與天黑後最高仰角）：
   - `lib/features/tonight/tonight_format.dart` 新增 `darkPeak(target, night, grid)` 與 `nightTransit(target, night, grid)`（內部以 `_darkWindow(night)` 界定民用昏影至民用晨光；白夜改採日落至日出；極晝回退至 `bestTime`）。`nightTransit` 排除落於視窗邊界（索引 `0` 或 `n - 1`）、高度未嚴格大於首尾樣本或落於白天的偽最高點。

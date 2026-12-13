@@ -42,7 +42,7 @@
 - [x] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline（lib/ui/timeline/：TwilightTimeline 從太陽下中天向兩側拆五階晨昏色帶、涵蓋白夜與極晝極夜、IANA 時區含半小時與 DST 整點刻度；NightTimeline 目標可見區間、黃銅排定時段、最高高度刻線、30 秒緩移「現在」指標；AltitudeSparkline 0°–90° 真實比例高度曲線、地平線交點內插與最高點標記；紅光模式零綠藍像素像素級驗證通過）
 - [x] T1.9 目標卡片與詳細頁（升級 TonightTargetRow 星表卡片：加入細分類型／視大小／最高仰角與時間一行摘要及詳情導覽；新增 lib/features/tonight/target_detail_page.dart 觀測手帖詳細頁：中英文雙名與細分類型、平實觀測筆記與預期視覺／限制說明、單目標 NightTimeline＋全寬 AltitudeSparkline＋線性內插升落／中天／完整可見時段與排程、新手白話與進階星表雙模式帳本切換、逐時高度／方位／大氣質量／評分表；中英 l10n 66 項與 7 項單元／元件／紅光像素測試）
 - [ ] T1.11〔支線:display〕紅光模式與大字體模式
-- [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
+- [x] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖（補齊 AppTheme 浮層元件 dialog/popupMenu/snackBar/tooltip/checkbox/switch 細線小圓角零陰影與紅光安全主題；TonightTargetRow 名稱改襯線 titleMedium、修正偏離 5 階字級之 13/18px；修正 360dp 手機寬度在 TonightPage AppBar、TonightSummaryCard 評級列與 TonightTargetRow 進階 _FigurePair 的溢位；LocationsPage 補上 680px 欄寬；新增 test/ui/design_audit_test.dart 16 項自動化審美/文案/雙尺寸/紅光像素測試；以 integration_test/p1_screenshots_test.dart + test_driver/p1_screenshots.dart 擷取 10 張實機截圖存 docs/screenshots/p1/ 並逐張目視驗收）
 - [x] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）（tool/icon/build_windows_icon.py 依 DESIGN.md 色票產生 16–256 七尺寸 PNG-backed windows/runner/resources/app_icon.ico；Windows runner 新增 io.starnote/window channel setDarkTitleBar 呼叫 DwmSetWindowAttribute 20/19，lib/features/settings/window_chrome.dart + AppearanceController 自動同步夜/紅→深色、日→淺色）
 
 ## 開發工具
