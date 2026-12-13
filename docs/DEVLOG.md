@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 看門狗與 canary：驗證無人時能自己跑
+- `scripts/watchdog.ps1`（工作排程 StarNote-Watchdog，每 10 分鐘與登入時）：檢查主線與各支線、意外結束就重啟、網頁沒回應就重啟，寫 `watchdog.jsonl`
+- `autopilot.ps1 -Canary`＋`start-lanes.ps1 -Canary`：不做事的測試線，只寫心跳（不呼叫 AI、不合併、不 push）
+- 實測：強制結束 canary（taskkill）→ 看門狗 2 秒內重啟，紀錄寫明「意外結束」；排程的看門狗 16:35 自動執行成功
+- 16:36 三條 agy 線把 Gemini 5 小時額度用到 0%，全部自動等到 18:45 重置後繼續（每週額度剩 48%）
+- 新增 TD.1（狀態網頁白話化＋自主運行檢查區塊），依使用者要求交給 agy，開支線 dashboard
+- 待注意：Windows 更新可能在晚上重開機，重開後需要有人登入（見 CONTEXT §4）
+
 ## 2026-12-13 — 處理審查 7609962（未知時區改依座標重查並跨次啟動保留提示）
 - 問題 1（合併建議 1 與 2）：
   - `SiteController` 接收 `TimeZoneGridSource`（`main.dart` 與 `StarNoteApp` 皆傳入共用實例）：載入地點檔發現未知時區時，立即以 `grid.zoneAt(lat, lon)` 查出正確的地區 IANA 時區取代經度推算的 `Etc/GMT±N`（保留歐美、澳洲南部的夏令時間規則）；若格網載入失敗則退回經度時區，不影響啟動
