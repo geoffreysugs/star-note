@@ -338,36 +338,142 @@ abstract final class TonightFormat {
         .join(l10n.tonightVisibleWindowSeparator);
   }
 
+  /// Dark hours of [night] used to evaluate dark-sky peaks and transits.
+  ///
+  /// Uses civil dusk to civil dawn (Sun below −6°) when reached, falling back
+  /// to sunset–sunrise on bright high-latitude nights and `null` on polar day.
+  static TimeSpan? _darkWindow(NightWindow night) {
+    if (night.darkness == Darkness.polarDay) {
+      return null;
+    }
+    if (night.darkness == Darkness.bright) {
+      final DateTime from = night.sunset ?? night.start;
+      final DateTime to = night.sunrise ?? night.end;
+      return from.isBefore(to) ? TimeSpan(from, to) : null;
+    }
+    final DateTime from = night.civilDusk ?? night.sunset ?? night.start;
+    final DateTime to = night.civilDawn ?? night.sunrise ?? night.end;
+    return from.isBefore(to) ? TimeSpan(from, to) : null;
+  }
+
+  /// Highest-altitude sample for [target] during dark hours (between civil dusk
+  /// and civil dawn, or sunset–sunrise on bright high-latitude nights).
+  ///
+  /// Falls back to [PlannedTarget.bestTime] / [PlannedTarget.bestPosition] when
+  /// no dark sample exists (e.g. polar day or empty track).
+  static ({DateTime time, double altitudeDeg}) darkPeak(
+    PlannedTarget target,
+    NightWindow night,
+    NightGrid grid,
+  ) {
+    final int n = target.track.positions.length < grid.count
+        ? target.track.positions.length
+        : grid.count;
+    final TimeSpan? dark = _darkWindow(night);
+    if (n > 0 && dark != null) {
+      int bestIdx = -1;
+      double bestAlt = -90;
+      DateTime? bestTime;
+      for (int i = 0; i < n; i++) {
+        final DateTime t = _gridInstant(grid, i.toDouble());
+        if (t.isBefore(dark.start) || t.isAfter(dark.end)) {
+          continue;
+        }
+        final double alt = target.track.positions[i].altitudeDeg;
+        if (bestIdx == -1 || alt > bestAlt) {
+          bestAlt = alt;
+          bestIdx = i;
+          bestTime = t;
+        }
+      }
+      if (bestIdx >= 0 && bestTime != null) {
+        return (time: bestTime, altitudeDeg: bestAlt);
+      }
+    }
+    return (
+      time: target.bestTime,
+      altitudeDeg: target.bestPosition.altitudeDeg,
+    );
+  }
+
+  /// True upper culmination (highest altitude) when it occurs inside the dark
+  /// window and strictly within the sampled grid (not on the viewport edge).
+  ///
+  /// Returns `null` when the target is monotonically falling from dusk,
+  /// monotonically rising toward dawn, or culminates during daylight.
+  static ({DateTime time, double altitudeDeg})? nightTransit(
+    PlannedTarget target,
+    NightWindow night,
+    NightGrid grid,
+  ) {
+    final int n = target.track.positions.length < grid.count
+        ? target.track.positions.length
+        : grid.count;
+    final TimeSpan? dark = _darkWindow(night);
+    if (n < 3 || dark == null) {
+      return null;
+    }
+    int peakIdx = 0;
+    double peakAlt = target.track.positions[0].altitudeDeg;
+    for (int i = 1; i < n; i++) {
+      final double alt = target.track.positions[i].altitudeDeg;
+      if (alt > peakAlt) {
+        peakAlt = alt;
+        peakIdx = i;
+      }
+    }
+    if (peakIdx <= 0 || peakIdx >= n - 1 || peakAlt <= 0) {
+      return null;
+    }
+    if (peakAlt <= target.track.positions[0].altitudeDeg ||
+        peakAlt <= target.track.positions[n - 1].altitudeDeg) {
+      return null;
+    }
+    final DateTime peakTime = _gridInstant(grid, peakIdx.toDouble());
+    if (peakTime.isBefore(dark.start) || peakTime.isAfter(dark.end)) {
+      return null;
+    }
+    return (time: peakTime, altitudeDeg: peakAlt);
+  }
+
   /// Concise one-line summary for a star-catalogue target card.
   static String cardSummaryLine(
     PlannedTarget target,
+    NightWindow night,
+    NightGrid grid,
     String timeZoneId,
     AppLocalizations l10n,
   ) {
     final String type = objectTypeLabel(target.candidate, l10n);
     final String? size = angularSize(target.candidate.photometry);
-    final String peakAlt = '${target.peakAltitudeDeg.round()}°';
-    final String peakTime = localClock(
-      target.peakTime ?? target.bestTime,
-      timeZoneId,
+    final ({DateTime time, double altitudeDeg}) peak = darkPeak(
+      target,
+      night,
+      grid,
     );
+    final String peakAlt = '${peak.altitudeDeg.round()}°';
+    final String peakTime = localClock(peak.time, timeZoneId);
     if (size != null) {
       return l10n.targetCardSummarySize(type, size, peakAlt, peakTime);
     }
     return l10n.targetCardSummary(type, peakAlt, peakTime);
   }
 
-  /// Opening sentence of the observer's note, grounded in real computed timing.
+  /// Opening sentence of the observer's note, grounded in dark-sky timing.
   static String observerNote(
     PlannedTarget target,
+    NightWindow night,
+    NightGrid grid,
     String timeZoneId,
     AppLocalizations l10n,
   ) {
-    final String peakAlt = '${target.peakAltitudeDeg.toStringAsFixed(1)}°';
-    final String peakTime = localClock(
-      target.peakTime ?? target.bestTime,
-      timeZoneId,
+    final ({DateTime time, double altitudeDeg}) peak = darkPeak(
+      target,
+      night,
+      grid,
     );
+    final String peakAlt = '${peak.altitudeDeg.toStringAsFixed(1)}°';
+    final String peakTime = localClock(peak.time, timeZoneId);
     if (target.scheduled != null) {
       final String window = localSpan(
         target.scheduled!.start,

@@ -444,6 +444,8 @@ class _TonightBody extends StatelessWidget {
                       final PlannedTarget target = filtered[index];
                       return TonightTargetRow(
                         target: target,
+                        night: plan.night,
+                        grid: plan.grid,
                         viewport: plan.viewport,
                         timeZoneId: site.timeZoneId,
                         experienceLevel: equipmentBook.experienceLevel,

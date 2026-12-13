@@ -153,7 +153,7 @@ class _TargetDetailBody extends StatelessWidget {
                 locale: locale,
               ),
               const SizedBox(height: 16),
-              _FieldNotePanel(target: target, timeZoneId: tz),
+              _FieldNotePanel(target: target, plan: plan),
               const SizedBox(height: 20),
               _VisibilityPanel(
                 target: target,
@@ -343,10 +343,10 @@ class _HeaderPanel extends StatelessWidget {
 }
 
 class _FieldNotePanel extends StatelessWidget {
-  const _FieldNotePanel({required this.target, required this.timeZoneId});
+  const _FieldNotePanel({required this.target, required this.plan});
 
   final PlannedTarget target;
-  final String timeZoneId;
+  final TonightPlan plan;
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +355,13 @@ class _FieldNotePanel extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    final String timing = TonightFormat.observerNote(target, timeZoneId, l10n);
+    final String timing = TonightFormat.observerNote(
+      target,
+      plan.night,
+      plan.grid,
+      plan.site.timeZoneId,
+      l10n,
+    );
     final String expectation = TonightFormat.visualExpectation(target, l10n);
     final String? limitExplain = TonightFormat.limitingExplanation(
       target.bestLimitingFactor,
@@ -444,11 +450,12 @@ class _VisibilityPanel extends StatelessWidget {
         : (horizon.rise != null
               ? TonightFormat.localClock(horizon.rise!, tz)
               : SkyFormat.none);
-    final String transitTime = target.peakTime != null
-        ? TonightFormat.localClock(target.peakTime!, tz)
-        : SkyFormat.none;
-    final String transitValue =
-        '$transitTime · ${SkyFormat.signedDeg(target.peakAltitudeDeg)}';
+    final ({DateTime time, double altitudeDeg})? transit =
+        TonightFormat.nightTransit(target, plan.night, plan.grid);
+    final String transitValue = transit != null
+        ? '${TonightFormat.localClock(transit.time, tz)} · '
+              '${SkyFormat.signedDeg(transit.altitudeDeg)}'
+        : l10n.targetDetailTransitOutside;
     final String setText = horizon.alwaysUp
         ? l10n.targetDetailAlwaysUp
         : (horizon.set != null
@@ -519,6 +526,7 @@ class _VisibilityPanel extends StatelessWidget {
                 _InstantCell(
                   label: l10n.targetDetailTransit,
                   value: transitValue,
+                  tabular: transit != null,
                 ),
                 _InstantCell(
                   label: l10n.targetDetailSet,
@@ -641,9 +649,16 @@ class _BeginnerLedger extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final CatalogCandidate c = target.candidate;
     final String direction = TonightFormat.beginnerDirection(target, l10n);
-    final int peakFists = (target.peakAltitudeDeg / 10).round().clamp(0, 9);
+    final ({DateTime time, double altitudeDeg}) peak = TonightFormat.darkPeak(
+      target,
+      plan.night,
+      plan.grid,
+    );
+    final bool hasTransit =
+        TonightFormat.nightTransit(target, plan.night, plan.grid) != null;
+    final int peakFists = (peak.altitudeDeg / 10).round().clamp(0, 9);
     final String peakText = l10n.targetDetailPeakFists(
-      '${target.peakAltitudeDeg.round()}°',
+      '${peak.altitudeDeg.round()}°',
       peakFists,
     );
     final String? sizeText = TonightFormat.angularSizeWithComparison(
@@ -670,7 +685,13 @@ class _BeginnerLedger extends StatelessWidget {
     final List<({String label, String value, bool tabular})>
     rows = <({String label, String value, bool tabular})>[
       (label: l10n.targetDetailDirection, value: direction, tabular: false),
-      (label: l10n.targetDetailPeakAlt, value: peakText, tabular: true),
+      (
+        label: hasTransit
+            ? l10n.targetDetailPeakAlt
+            : l10n.targetDetailDarkPeakAlt,
+        value: peakText,
+        tabular: true,
+      ),
       (
         label: l10n.targetDetailMagnitude,
         value: SkyFormat.signed(target.magnitude),
@@ -726,11 +747,16 @@ class _AdvancedLedger extends StatelessWidget {
     final String altAz =
         '${SkyFormat.signedDeg(target.effectivePosition.altitudeDeg)} / '
         '${SkyFormat.azimuth(target.effectivePosition.azimuthDeg)}  ($effClock)';
-    final String peakClock = target.peakTime != null
-        ? TonightFormat.localClock(target.peakTime!, tz)
-        : SkyFormat.none;
+    final ({DateTime time, double altitudeDeg}) peak = TonightFormat.darkPeak(
+      target,
+      plan.night,
+      plan.grid,
+    );
+    final bool hasTransit =
+        TonightFormat.nightTransit(target, plan.night, plan.grid) != null;
+    final String peakClock = TonightFormat.localClock(peak.time, tz);
     final String peakAlt =
-        '${SkyFormat.signedDeg(target.peakAltitudeDeg)}  ($peakClock)';
+        '${SkyFormat.signedDeg(peak.altitudeDeg)}  ($peakClock)';
     final String airmassText = target.bestAirmass == null
         ? SkyFormat.none
         : target.bestAirmass!.toStringAsFixed(2);
@@ -767,7 +793,13 @@ class _AdvancedLedger extends StatelessWidget {
     rows = <({String label, String value, bool tabular})>[
       (label: l10n.tonightAdvRaDec, value: raDec, tabular: true),
       (label: l10n.tonightAdvAltAz, value: altAz, tabular: true),
-      (label: l10n.targetDetailPeakAlt, value: peakAlt, tabular: true),
+      (
+        label: hasTransit
+            ? l10n.targetDetailPeakAlt
+            : l10n.targetDetailDarkPeakAlt,
+        value: peakAlt,
+        tabular: true,
+      ),
       (label: l10n.tonightAdvAirmass, value: airmassText, tabular: true),
       (
         label: l10n.targetDetailMagnitude,

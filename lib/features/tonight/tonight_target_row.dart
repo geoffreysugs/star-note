@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/astro/night.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/plan/night_schedule.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
@@ -16,6 +18,8 @@ import 'tonight_format.dart';
 class TonightTargetRow extends StatelessWidget {
   const TonightTargetRow({
     required this.target,
+    required this.night,
+    required this.grid,
     required this.viewport,
     required this.timeZoneId,
     required this.experienceLevel,
@@ -26,6 +30,8 @@ class TonightTargetRow extends StatelessWidget {
   });
 
   final PlannedTarget target;
+  final NightWindow night;
+  final NightGrid grid;
   final TimeSpan viewport;
   final String timeZoneId;
   final ExperienceLevel experienceLevel;
@@ -80,6 +86,8 @@ class TonightTargetRow extends StatelessWidget {
     );
     final String summaryLine = TonightFormat.cardSummaryLine(
       target,
+      night,
+      grid,
       timeZoneId,
       l10n,
     );

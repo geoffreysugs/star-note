@@ -2136,6 +2136,12 @@ abstract class AppLocalizations {
   /// **'Culminates'**
   String get targetDetailTransit;
 
+  /// Shown in the culmination cell when the target does not culminate during dark hours tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tonight'**
+  String get targetDetailTransitOutside;
+
   /// Label for the target's horizon set time.
   ///
   /// In en, this message translates to:
@@ -2195,6 +2201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Peak altitude'**
   String get targetDetailPeakAlt;
+
+  /// Row label for the target's highest altitude during dark hours when it does not culminate at night.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest after dark'**
+  String get targetDetailDarkPeakAlt;
 
   /// Row label for integrated visual magnitude.
   ///
@@ -2283,7 +2295,7 @@ abstract class AppLocalizations {
   /// Table column header: atmospheric airmass.
   ///
   /// In en, this message translates to:
-  /// **'Air'**
+  /// **'Airmass'**
   String get targetDetailColAirmass;
 
   /// Table column header: observability score.

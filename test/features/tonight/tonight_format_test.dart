@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/astro/night.dart';
 import 'package:star_note/core/astro/time_span.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/plan/night_schedule.dart';
@@ -313,5 +314,206 @@ void main() {
         expect(rows[2].airmassValue, isNotNull);
       },
     );
+
+    test('nightTransit and darkPeak reject daytime boundary peaks for setting/rising targets', () {
+      // Asia/Taipei (UTC+8):
+      // Viewport grid: 09:00 UTC (17:00 local) .. 22:00 UTC (06:00 local), 1 h step (14 samples).
+      // Sunset 09:30 UTC (17:30), civil dusk 10:00 UTC (18:00),
+      // civil dawn 21:00 UTC (05:00), sunrise 21:30 UTC (05:30).
+      final NightWindow night = NightWindow(
+        start: DateTime.utc(2026, 4, 15, 4),
+        end: DateTime.utc(2026, 4, 16, 4),
+        solarMidnight: DateTime.utc(2026, 4, 15, 16),
+        sunAltitudeAtMidnightDeg: -45,
+        darkness: Darkness.astronomical,
+        sunset: DateTime.utc(2026, 4, 15, 9, 30),
+        civilDusk: DateTime.utc(2026, 4, 15, 10),
+        astronomicalDusk: DateTime.utc(2026, 4, 15, 11),
+        astronomicalDawn: DateTime.utc(2026, 4, 15, 20),
+        civilDawn: DateTime.utc(2026, 4, 15, 21),
+        sunrise: DateTime.utc(2026, 4, 15, 21, 30),
+      );
+      final NightGrid grid = NightGrid(
+        start: DateTime.utc(2026, 4, 15, 9), // 17:00 local (daylight)
+        step: const Duration(hours: 1),
+        count: 14, // 17:00 .. 06:00 local
+      );
+
+      // Monotonically descending target (e.g. spring M42 setting in the evening):
+      // 17:00 -> +45° (daylight), 18:00 -> +35° (civil dusk), 19:00 -> +25°, ...
+      final List<Horizontal> fallingPos = <Horizontal>[
+        for (int i = 0; i < 14; i++) Horizontal(240.0 + i * 3, 45.0 - i * 10),
+      ];
+      final List<double> fallingScores = <double>[
+        0, // 17:00 daylight
+        72, // 18:00 civil dusk
+        65, // 19:00
+        40, // 20:00
+        for (int i = 4; i < 14; i++) 0,
+      ];
+      final PlannedTarget settingTarget = PlannedTarget(
+        candidate: const CatalogCandidate(
+          id: 'NGC1976',
+          designation: 'M42',
+          category: TargetCategory.nebula,
+          dsoType: 'HII',
+        ),
+        raHours: 5.588,
+        decDeg: -5.391,
+        magnitude: 4.0,
+        bestScore: 72,
+        bestTime: DateTime.utc(2026, 4, 15, 10), // 18:00 local
+        bestPosition: fallingPos[1],
+        bestLimitingFactor: LimitingFactor.twilight,
+        peakAltitudeDeg: 45,
+        peakTime: DateTime.utc(2026, 4, 15, 9), // 17:00 local (daylight!)
+        visibleSpans: <TimeSpan>[
+          TimeSpan(
+            DateTime.utc(2026, 4, 15, 10),
+            DateTime.utc(2026, 4, 15, 12),
+          ),
+        ],
+        track: TargetTrack(
+          id: 'NGC1976',
+          scores: fallingScores,
+          positions: fallingPos,
+        ),
+      );
+
+      // Must NOT report a nighttime culmination at the 17:00 daylight edge.
+      expect(TonightFormat.nightTransit(settingTarget, night, grid), isNull);
+
+      // darkPeak must be at/after civil dusk (18:00 local, +35°).
+      final ({DateTime time, double altitudeDeg}) peak = TonightFormat.darkPeak(
+        settingTarget,
+        night,
+        grid,
+      );
+      expect(peak.time, DateTime.utc(2026, 4, 15, 10));
+      expect(peak.altitudeDeg, 35.0);
+
+      // Observer note and card summary must cite 18:00 / 35°, never 17:00 / 45°.
+      final String noteEn = TonightFormat.observerNote(
+        settingTarget,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String noteZh = TonightFormat.observerNote(
+        settingTarget,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      expect(noteEn, contains('18:00'));
+      expect(noteEn, isNot(contains('17:00')));
+      expect(noteZh, contains('18:00'));
+      expect(noteZh, isNot(contains('17:00')));
+
+      final String summaryEn = TonightFormat.cardSummaryLine(
+        settingTarget,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      expect(summaryEn, contains('18:00'));
+      expect(summaryEn, contains('35°'));
+      expect(summaryEn, isNot(contains('17:00')));
+
+      // Monotonically ascending target toward dawn (peaks at index n-1, 06:00 daylight).
+      final List<Horizontal> risingPos = <Horizontal>[
+        for (int i = 0; i < 14; i++) Horizontal(90.0 + i * 3, -40.0 + i * 6),
+      ];
+      final PlannedTarget risingTarget = PlannedTarget(
+        candidate: CatalogCandidate.fromBody(Body.venus),
+        raHours: 23.0,
+        decDeg: -5.0,
+        magnitude: -4.0,
+        bestScore: 68,
+        bestTime: DateTime.utc(2026, 4, 15, 21), // 05:00 local (civil dawn)
+        bestPosition: risingPos[12],
+        bestLimitingFactor: LimitingFactor.twilight,
+        peakAltitudeDeg: risingPos[13].altitudeDeg,
+        peakTime: DateTime.utc(2026, 4, 15, 22), // 06:00 local (daylight)
+        visibleSpans: <TimeSpan>[
+          TimeSpan(
+            DateTime.utc(2026, 4, 15, 20),
+            DateTime.utc(2026, 4, 15, 21),
+          ),
+        ],
+        track: TargetTrack(
+          id: 'body:venus',
+          scores: List<double>.filled(14, 0),
+          positions: risingPos,
+        ),
+      );
+      expect(TonightFormat.nightTransit(risingTarget, night, grid), isNull);
+      final ({DateTime time, double altitudeDeg}) risingPeak =
+          TonightFormat.darkPeak(risingTarget, night, grid);
+      expect(risingPeak.time, DateTime.utc(2026, 4, 15, 21));
+      expect(risingPeak.altitudeDeg, risingPos[12].altitudeDeg);
+
+      // True interior culmination at 00:00 local (index 7, +65°).
+      final List<Horizontal> transitPos = <Horizontal>[
+        for (int i = 0; i < 14; i++)
+          Horizontal(120.0 + i * 10, 65.0 - (i - 7).abs() * 8.0),
+      ];
+      final PlannedTarget transitTarget = PlannedTarget(
+        candidate: const CatalogCandidate(
+          id: 'NGC6205',
+          designation: 'M13',
+          category: TargetCategory.cluster,
+          dsoType: 'GCl',
+        ),
+        raHours: 16.695,
+        decDeg: 36.46,
+        magnitude: 5.8,
+        bestScore: 88,
+        bestTime: DateTime.utc(2026, 4, 15, 16), // 00:00 local
+        bestPosition: transitPos[7],
+        bestLimitingFactor: LimitingFactor.none,
+        peakAltitudeDeg: 65,
+        peakTime: DateTime.utc(2026, 4, 15, 16),
+        visibleSpans: <TimeSpan>[
+          TimeSpan(
+            DateTime.utc(2026, 4, 15, 12),
+            DateTime.utc(2026, 4, 15, 20),
+          ),
+        ],
+        track: TargetTrack(
+          id: 'NGC6205',
+          scores: List<double>.filled(14, 80),
+          positions: transitPos,
+        ),
+      );
+      final ({DateTime time, double altitudeDeg})? transit =
+          TonightFormat.nightTransit(transitTarget, night, grid);
+      expect(transit, isNotNull);
+      expect(transit!.time, DateTime.utc(2026, 4, 15, 16));
+      expect(transit.altitudeDeg, 65.0);
+
+      // Polar day: no night transit; darkPeak falls back to bestTime.
+      final NightWindow polarDay = NightWindow(
+        start: DateTime.utc(2026, 6, 21, 12),
+        end: DateTime.utc(2026, 6, 22, 12),
+        solarMidnight: DateTime.utc(2026, 6, 22),
+        sunAltitudeAtMidnightDeg: 5.0,
+        darkness: Darkness.polarDay,
+      );
+      expect(TonightFormat.nightTransit(transitTarget, polarDay, grid), isNull);
+      final ({DateTime time, double altitudeDeg}) polarFallback =
+          TonightFormat.darkPeak(transitTarget, polarDay, grid);
+      expect(polarFallback.time, transitTarget.bestTime);
+      expect(polarFallback.altitudeDeg, transitTarget.bestPosition.altitudeDeg);
+    });
+
+    test('l10n wording for aperture limit and airmass column is clear', () {
+      expect(zhTw.targetLimitExplainAperture, contains('太暗'));
+      expect(zhTw.targetDetailColAirmass, '大氣質量');
+      expect(en.targetDetailColAirmass, 'Airmass');
+    });
   });
 }

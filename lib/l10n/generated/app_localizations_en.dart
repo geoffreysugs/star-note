@@ -1124,6 +1124,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetDetailTransit => 'Culminates';
 
   @override
+  String get targetDetailTransitOutside => 'Not tonight';
+
+  @override
   String get targetDetailSet => 'Sets';
 
   @override
@@ -1154,6 +1157,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetDetailPeakAlt => 'Peak altitude';
+
+  @override
+  String get targetDetailDarkPeakAlt => 'Highest after dark';
 
   @override
   String get targetDetailMagnitude => 'Visual magnitude';
@@ -1198,7 +1204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetDetailColAz => 'Az';
 
   @override
-  String get targetDetailColAirmass => 'Air';
+  String get targetDetailColAirmass => 'Airmass';
 
   @override
   String get targetDetailColScore => 'Score';

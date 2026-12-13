@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 e284ff8（夜間中天與天黑後最高仰角修正、文案與欄名調整）
+- 問題 1（中天與天黑後最高仰角）：
+  - `lib/features/tonight/tonight_format.dart` 新增 `darkPeak(target, night, grid)` 與 `nightTransit(target, night, grid)`（內部以 `_darkWindow(night)` 界定民用昏影至民用晨光；白夜改採日落至日出；極晝回退至 `bestTime`）。`nightTransit` 排除落於視窗邊界（索引 `0` 或 `n - 1`）、高度未嚴格大於首尾樣本或落於白天的偽最高點。
+  - `cardSummaryLine` 與 `observerNote` 全面改用 `darkPeak`，同步更新 `lib/features/tonight/tonight_target_row.dart` 與 `lib/features/tonight/tonight_page.dart` 傳入 `night` 與 `grid`。
+  - `lib/features/tonight/target_detail_page.dart` 的中天欄改依 `nightTransit` 顯示，非夜間中天時顯示 `targetDetailTransitOutside`（「今晚不在夜間中天」／"Not tonight"）；新手與進階帳本改用 `darkPeak`，非夜間中天時欄名切換為 `targetDetailDarkPeakAlt`（「天黑後最高」／"Highest after dark"）。
+- 問題 2（中文語意修正）：`lib/l10n/app_zh_TW.arb` 與 `lib/l10n/app_zh.arb` 的 `targetLimitExplainAperture` 改為「目標太暗，超出目前器材口徑能輕鬆看到的極限。」。
+- 問題 3（逐時表欄名）：`targetDetailColAirmass` 改為「大氣質量」／"Airmass"，並重新執行 `flutter gen-l10n`。
+- 測試：`test/features/tonight/tonight_format_test.dart` 新增單調西沉／黎明上升／夜間中天／極晝與文案檢查 2 項測試；`test/features/tonight/target_detail_test.dart` 新增 4 月中旬 M42 傍晚西沉的 360dp 元件測試，確認顯示 "Not tonight"、"Highest after dark" 與 "Airmass" 且無溢出。
+- 審查檔：`docs/reviews/2026-12-14-e284ff8.md` 標記為 `resolved`。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 481 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — T1.9 目標卡片與詳細頁
 - 格式化與資料輔助：`lib/features/tonight/tonight_format.dart`
   - 新增 `alternateName`（中英雙語副名）、`objectTypeLabel`（對應 OpenNGC 細分類型如發射星雲／球狀星團／星系對與太陽系天體）、`angularSize` / `angularSizeWithComparison`（大目標附滿月直徑倍數對照）、`allVisibleWindows`（不截斷列出所有不相連可見時段）。

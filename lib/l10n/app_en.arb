@@ -1538,6 +1538,10 @@
   "@targetDetailTransit": {
     "description": "Label for the target's highest altitude (transit) time."
   },
+  "targetDetailTransitOutside": "Not tonight",
+  "@targetDetailTransitOutside": {
+    "description": "Shown in the culmination cell when the target does not culminate during dark hours tonight."
+  },
   "targetDetailSet": "Sets",
   "@targetDetailSet": {
     "description": "Label for the target's horizon set time."
@@ -1585,6 +1589,10 @@
   "targetDetailPeakAlt": "Peak altitude",
   "@targetDetailPeakAlt": {
     "description": "Row label for the target's highest altitude tonight."
+  },
+  "targetDetailDarkPeakAlt": "Highest after dark",
+  "@targetDetailDarkPeakAlt": {
+    "description": "Row label for the target's highest altitude during dark hours when it does not culminate at night."
   },
   "targetDetailMagnitude": "Visual magnitude",
   "@targetDetailMagnitude": {
@@ -1642,7 +1650,7 @@
   "@targetDetailColAz": {
     "description": "Table column header: azimuth."
   },
-  "targetDetailColAirmass": "Air",
+  "targetDetailColAirmass": "Airmass",
   "@targetDetailColAirmass": {
     "description": "Table column header: atmospheric airmass."
   },

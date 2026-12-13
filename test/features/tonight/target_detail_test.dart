@@ -237,6 +237,7 @@ void main() {
       expect(find.text('觀測筆記'), findsOneWidget);
       expect(find.text('星表與天況數據'), findsOneWidget);
       expect(find.text('逐時高度與評分'), findsOneWidget);
+      expect(find.text('大氣質量'), findsWidgets);
       expect(tester.takeException(), isNull);
 
       // Pixel-level red-light verification: every pixel must have G == 0 and B == 0.
@@ -261,6 +262,63 @@ void main() {
       // 1440px Windows desktop width.
       tester.view.physicalSize = const Size(1440, 900);
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'TargetDetailPage shows Not tonight when a target sets after dusk without culminating at night',
+    (WidgetTester tester) async {
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers(level: ExperienceLevel.advanced);
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      // Mid-April in Taipei/Hehuanshan: M42 is already high in the west at
+      // sunset and sets in the early evening without culminating at night.
+      final TonightPlan springPlan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 4, 15),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: _candidates(),
+      );
+      final PlannedTarget m42 = springPlan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == 'NGC1976',
+      );
+
+      tester.view.physicalSize = const Size(360, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          home: TargetDetailPage(
+            target: m42,
+            plan: springPlan,
+            now: DateTime.utc(2026, 4, 15, 11),
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Not tonight'), findsOneWidget);
+      expect(find.text('Highest after dark'), findsOneWidget);
+      expect(find.text('Airmass'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );

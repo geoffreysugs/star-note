@@ -1094,6 +1094,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetDetailTransit => '中天';
 
   @override
+  String get targetDetailTransitOutside => '今晚不在夜間中天';
+
+  @override
   String get targetDetailSet => '落下';
 
   @override
@@ -1124,6 +1127,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetDetailPeakAlt => '最高仰角';
+
+  @override
+  String get targetDetailDarkPeakAlt => '天黑後最高';
 
   @override
   String get targetDetailMagnitude => '視星等';
@@ -1168,7 +1174,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetDetailColAz => '方位';
 
   @override
-  String get targetDetailColAirmass => '大氣';
+  String get targetDetailColAirmass => '大氣質量';
 
   @override
   String get targetDetailColScore => '評分';
@@ -1232,7 +1238,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetLimitExplainSky => '當地光害較強，會淹沒微弱的外圍輪廓。';
 
   @override
-  String get targetLimitExplainAperture => '目標亮度超出目前器材口徑的舒適極限。';
+  String get targetLimitExplainAperture => '目標太暗，超出目前器材口徑能輕鬆看到的極限。';
 
   @override
   String targetCardSummary(String type, String peakAlt, String peakTime) {
@@ -2342,6 +2348,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetDetailTransit => '中天';
 
   @override
+  String get targetDetailTransitOutside => '今晚不在夜間中天';
+
+  @override
   String get targetDetailSet => '落下';
 
   @override
@@ -2372,6 +2381,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetDetailPeakAlt => '最高仰角';
+
+  @override
+  String get targetDetailDarkPeakAlt => '天黑後最高';
 
   @override
   String get targetDetailMagnitude => '視星等';
@@ -2416,7 +2428,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetDetailColAz => '方位';
 
   @override
-  String get targetDetailColAirmass => '大氣';
+  String get targetDetailColAirmass => '大氣質量';
 
   @override
   String get targetDetailColScore => '評分';
@@ -2480,7 +2492,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetLimitExplainSky => '當地光害較強，會淹沒微弱的外圍輪廓。';
 
   @override
-  String get targetLimitExplainAperture => '目標亮度超出目前器材口徑的舒適極限。';
+  String get targetLimitExplainAperture => '目標太暗，超出目前器材口徑能輕鬆看到的極限。';
 
   @override
   String targetCardSummary(String type, String peakAlt, String peakTime) {
