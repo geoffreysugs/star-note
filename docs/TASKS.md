@@ -45,6 +45,17 @@
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 - [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
 
+## 開發工具
+- [ ] TD.1〔支線:dashboard〕狀態網頁改白話（`tool/dashboard/`；使用者 2026-12-13 要求，交給 agy 寫）
+  - 使用者常用手機遠端看這頁，看不懂 `read_file Path=C:\...` 這種原始事件。目標：不懂程式的人一眼看懂「現在在做什麼、進度如何、有沒有出問題」。
+  - 「這一輪正在做什麼」：把 live.log 的事件翻成白話中文，例如「正在看：地點頁 › locations_page.dart」「正在修改：…」「正在跑測試（flutter test）」「正在檢查程式（flutter analyze）」「正在建置 Windows 版」「提交了 commit：<訊息>」「被權限擋下：<指令>」。路徑去掉專案根目錄與 `.lanes\<名稱>\`；檔案所屬模組用 `modules.json` 的中文名稱；不認得的事件照原樣顯示。agy 說的話（say）保留。
+  - 頁首加一句白話總結，從 TASKS.md 的 `[~]`、autopilot.log 與 live.log 推出，例如「主線：agy 正在做 T1.3d 地圖點選（已 12 分鐘，剛跑完測試）」；支線各一句。
+  - autopilot.log 常見狀態（等待到…、執行失敗、被拒絕、額度用完、看門狗重新啟動）旁加一小段白話說明它代表什麼、需不需要使用者處理。
+  - 新增「自主運行檢查」區塊：讀 `logs/autopilot/watchdog.jsonl`（看門狗每 10 分鐘一行，格式見 `scripts/watchdog.ps1`），顯示最後一次檢查時間、每條線在不在跑、最近 24 小時自動重啟的次數與原因；超過 25 分鐘沒有新紀錄要明顯標示「看門狗沒有在跑」。canary 線（只寫心跳的測試線）標明「測試用，不做事」。
+  - 翻譯邏輯寫在 `server.py`（Python 標準函式庫，不加套件），並寫 `tool/dashboard/test_server.py`（unittest，結尾 `unittest.main()`，用 `python tool/dashboard/test_server.py` 執行）測試翻譯與總結。
+  - 樣式沿用現有頁面（DESIGN.md 的去 AI 味：不要 emoji、漸層、圓角卡片陰影）；手機寬度要能看。不要改 `scripts/`，不要動 App 程式（lib/、test/）。這是開發工具，不需要 l10n。
+  - 驗證：`python tool/dashboard/test_server.py` 全過；`flutter analyze` 照常無警告。
+
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）
 - [x] T1.1 資料預處理：OpenNGC → Messier/NGC/IC/Caldwell JSON；HYG → 亮星（含光譜型）；中文名稱對照表（人工校對清單另列） 〔支線:data〕（tool/catalog/build_catalog.py → assets/data/dso.json 12,119 筆、stars.json V≤6.5 共 8,920 顆；中文名 170 筆草稿，校對清單 docs/data/NAMES_ZH_REVIEW.md；M102 採 NGC 5866）
