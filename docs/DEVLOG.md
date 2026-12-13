@@ -11,6 +11,11 @@
 - 審查改為優先用 agy 的 Claude Opus 5.5（`-AgyReviewModel`，agy 的「Claude and GPT」額度與 Gemini 分開、不佔 Claude Pro）；用完才改用 Claude Code
   - agy 權限實測：deny 優先於 allow；`write_file(x)` 是路徑前綴比對 → 審查者的 deny 列出 docs/reviews 以外的每個頂層項目；執行後 `Assert-ReviewScope` 撤銷越界的 commit（revert）與未提交改動（審查前就存在的改動不動）
 - `flutter build apk --debug` 失敗：專案路徑含中文，Android Gradle 外掛拒絕（BLOCKERS B13）
+- 使用者決定**手機版暫緩**：AGENTS.md 規則 14，T1.3e 標 `[!]`，T1.13 只做 Windows 圖示
+- 支線改成可用 agy 跑：`scripts/start-lanes.ps1 -Names timeline,icon`（worktree `.lanes/<名稱>`、分支 `lane/<名稱>`、`-Until` 預設當天 23:59 自動結束）；`stop-autopilot.ps1` 也會停支線（`-LanesOnly` 只停支線）
+  - 2026-12-13 為了用掉快重置的 Gemini 額度，開了 timeline（T1.8）與 icon（T1.13）兩條，與主線同時跑
+- 狀態網頁加「支線」與「程式架構」（從 lib/ 掃模組、行數、測試數、模組間依賴、pubspec 套件；中文簡介在 `tool/dashboard/modules.json`，新模組請補一行）
+- 本 repo 原本沒有 git 作者設定，commit 會失敗；已在 repo 內設定（user.name geoffreysugs），未改全域設定
 - 待注意：網頁沒有登入保護，預設只聽 127.0.0.1；`-Lan` 只在信任的網路使用；agy 審查還沒實際跑過一輪
 
 ## 2026-12-13 — 讓 agy / Claude 在對話中開關自動接力

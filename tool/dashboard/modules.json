@@ -1,0 +1,16 @@
+{
+  "_說明": "狀態網頁「程式架構」裡各模組的中文簡介。新增模組時在這裡補一行；沒寫的模組會改用程式裡的 /// 註解。",
+  "app": "App 進入點：main.dart 啟動、app.dart 組出主題、語系與頁面",
+  "features/debug": "星曆核對頁：輸入時間地點，列出太陽、月亮、行星資料（給審查對照用）",
+  "features/location": "地點頁：常用地點清單、新增／編輯、地名搜尋",
+  "features/settings": "設定：語言選擇",
+  "ui/format": "座標、時間等與語系無關的格式化",
+  "ui/theme": "夜間／白天／紅光三套主題與色彩 token（依 DESIGN.md）",
+  "l10n": "多語系（zh-TW / en，gen-l10n 產生）",
+  "core/astro": "天文計算引擎：astronomy-engine（C）的 FFI 封裝——天體位置、升落、晨昏蒙影、月相",
+  "core/content": "教學中心的內容模型與目錄",
+  "core/data": "天體目錄資料庫（drift / SQLite）與光害地圖",
+  "core/geo": "觀測地點：資料模型與儲存、座標輸入、離線時區、地名搜尋",
+  "core/plan": "整晚觀測行程排序",
+  "core/sky": "可觀測性與天空亮度模型（評分的基礎）"
+}

@@ -311,7 +311,11 @@ def all_runs_files() -> list[tuple[str, Path]]:
 # ---------- 程式架構（每次從 lib/ 與 pubspec 掃出來，跟著程式自動更新） ----------
 _arch = {"at": 0.0, "data": None}
 IMPORT_RX = re.compile(r"""^\s*(?:import|export)\s+['"]([^'"]+)['"]""", re.M)
-DOC_RX = re.compile(r"^\s*///\s?(.+)$", re.M)
+# 頂層宣告（class / enum / library…）正上方的 /// 說明的第一行；找不到才退回檔案中第一個 ///
+DOC_RX = re.compile(
+    r"^///\s?(.+)\n(?:///.*\n)*(?:@\w+.*\n)*(?:(?:abstract|final|sealed|base|interface)\s+)*"
+    r"(?:class|enum|mixin|extension|library|typedef)\b", re.M)
+ANY_DOC_RX = re.compile(r"^\s*///\s?(.+)$", re.M)
 LAYER_OF = {"features": "功能頁", "ui": "介面元件", "core": "核心邏輯", "l10n": "多語系", "app": "App 進入點"}
 
 
@@ -342,7 +346,7 @@ def architecture() -> dict:
             continue
         lines = text.count("\n") + 1
         m["lines"] += lines
-        doc = DOC_RX.search(text)
+        doc = DOC_RX.search(text) or ANY_DOC_RX.search(text)
         m["files"].append({"path": rel.as_posix(), "lines": lines, "doc": doc.group(1).strip()[:140] if doc else ""})
         for imp in IMPORT_RX.findall(text):
             if imp.startswith(f"package:{pkg}/"):
@@ -369,7 +373,11 @@ def architecture() -> dict:
         if name in mods:
             mods[name].setdefault("tests", 0)
             mods[name]["tests"] += n
-    # 誰依賴我
+    # 誰依賴我；簡介優先用 modules.json 的中文說明
+    try:
+        notes = json.loads(read_text(HERE / "modules.json"))
+    except ValueError:
+        notes = {}
     for m in mods.values():
         m["deps"] = sorted(m["deps"])
         m.setdefault("tests", 0)
@@ -377,7 +385,8 @@ def architecture() -> dict:
         m["used_by"] = sorted(o["name"] for o in mods.values() if m["name"] in o["deps"])
         main = next((x for x in m["files"] if Path(x["path"]).stem == m["name"].split("/")[-1]), None) \
             or max(m["files"], key=lambda x: x["lines"], default=None)
-        m["summary"] = main["doc"] if main and main["doc"] else next((x["doc"] for x in m["files"] if x["doc"]), "")
+        auto = main["doc"] if main and main["doc"] else next((x["doc"] for x in m["files"] if x["doc"]), "")
+        m["summary"] = notes.get(m["name"]) or auto
     # 技術棧：pubspec dependencies
     deps = []
     section = None
