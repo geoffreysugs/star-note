@@ -36,14 +36,14 @@
   - [x] T1.3b 地點資料模型與常用地點（儲存、新增/改名/刪除、手動輸入座標與海拔、可手動改時區）+ 地點選擇頁（ObservingSite / SiteBook 存成 JSON 檔 sites.json，原子寫入、讀不出的檔改名保留；座標可填小數或度分秒；時區依座標自動判斷或手填 IANA；資料夾 Windows %APPDATA%\io.starnote\Star Note、Android filesDir 經 MainActivity channel，不用 plugin）
   - [x] T1.3c 地名搜尋（Nominatim：遵守使用政策——每秒 ≤ 1 次、識別用 User-Agent、不自動完成、結果快取；顯示 © OpenStreetMap 標示）（lib/core/geo/place_search.dart NominatimPlaceSearch：全 App 共用一個實例排隊限速、同查詢合併、LRU 50 筆記憶體快取（依語言分）、失敗不快取；dart:io 直連不加套件；編輯頁「用地名搜尋」→ 搜尋頁按 Enter/按鈕才送出，選結果填入座標，名稱空白時帶入；海拔需自填；Android 加 INTERNET 權限）
   - [ ] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）
-  - [ ] T1.3e Android GPS 定位（權限說明與拒絕時的處理）[important]
+  - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
 - [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11 紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
-- [ ] T1.13〔支線:icon〕App 圖示（Android 自適應圖示、Windows .ico，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
+- [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
 
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）

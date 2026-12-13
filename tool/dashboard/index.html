@@ -54,11 +54,35 @@
   td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
   ul { margin: 0; padding-left: 1.1em; } li { padding: 2px 0; }
   .tag { font: 11px var(--mono); padding: 0 5px; border: 1px solid var(--line); color: var(--dim); margin-left: 4px; }
+  /* 支線 */
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .lane h3 { margin: 0 0 4px; font: 600 13px var(--mono); color: var(--amber); }
+  .lane .feed { max-height: 200px; border-left: 1px solid var(--line); padding-left: 10px; margin-top: 6px; }
+  /* 架構 */
+  .arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 24px; }
+  .layer h3 { margin: 6px 0 4px; font-size: 12px; font-weight: 600; color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .mod { padding: 7px 0 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .mod:last-child { border-bottom: 0; }
+  .mod .nm { font: 600 13px var(--mono); color: var(--ink); }
+  .mod .st { font: 11.5px var(--mono); color: var(--faint); margin-left: 6px; }
+  .mod .sm { color: var(--dim); font-size: 12.5px; margin-top: 2px; }
+  .mod .dp { font: 11.5px var(--mono); color: var(--blue); margin-top: 3px; }
+  .mod .fl { display: none; margin-top: 6px; font-size: 12px; }
+  .mod.open .fl { display: block; }
+  .mod .fl div { padding: 2px 0; }
+  .mod .fl .p { font-family: var(--mono); color: var(--ink); }
+  .mod .fl .d { color: var(--faint); }
+  .mod:hover .nm { color: var(--amber); }
+  .archfoot { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .deps { font: 12px/1.9 var(--mono); color: var(--dim); }
+  .deps span { margin-right: 14px; white-space: nowrap; }
+  .deps .v { color: var(--faint); }
   .err { color: var(--red); padding: 8px 20px; display: none; border-bottom: 1px solid var(--line); }
   @media (max-width: 860px) {
     main { grid-template-columns: 1fr; }
     .quota { grid-template-columns: 6.5em 1fr 3em; } .quota .rs { display: none; }
     .phase { grid-template-columns: 8em 1fr 3.5em; }
+    .archfoot { grid-template-columns: 1fr; }
     header .meta { margin-left: 0; }
   }
 </style>
@@ -102,6 +126,21 @@
   <section>
     <h2>最近幾輪</h2>
     <table id="runs"></table>
+  </section>
+
+  <section class="span2" id="lanesSec" style="display:none">
+    <h2>支線（並行開發）</h2>
+    <div id="lanes" class="lanes"></div>
+  </section>
+
+  <section class="span2">
+    <h2>程式架構 <span class="faint" style="letter-spacing:0;font-weight:400">— 從 lib/ 即時掃描；箭頭右邊是它用到的模組，點模組看檔案</span></h2>
+    <div id="archTotals" class="dim mono" style="margin-bottom:12px"></div>
+    <div id="arch" class="arch"></div>
+    <div class="archfoot">
+      <div><h2 style="margin-top:18px">其他組成</h2><table id="others"></table></div>
+      <div><h2 style="margin-top:18px">套件（pubspec）</h2><div id="deps" class="deps"></div></div>
+    </div>
   </section>
 
   <section class="span2">
@@ -195,11 +234,57 @@ function render(d) {
     '<tr><td class="h">' + esc(c.hash) + '</td><td>' + esc(c.subject) + '</td><td class="n faint">' + esc(c.time) + '</td></tr>').join('');
 
   $('runs').innerHTML = d.runs.recent.length ? d.runs.recent.map(x =>
-    '<tr><td class="n faint">' + esc(x.time.slice(5, 16).replace('T', ' ')) + '</td><td>' + esc(x.agent) + ' ' + esc(x.label)
+    '<tr><td class="n faint">' + esc(x.time.slice(5, 16).replace('T', ' ')) + '</td><td>' + (x.line && x.line !== 'main' ? '<span class="mono" style="color:var(--amber)">' + esc(x.line) + '</span> ' : '') + esc(x.agent) + ' ' + esc(x.label)
     + (x.committed ? ' <span class="tag">commit</span>' : '') + (x.ok ? '' : ' <span class="tag" style="color:var(--red)">失敗</span>')
     + (x.note ? '<div class="faint" style="font-size:12px">' + esc(x.note) + '</div>' : '')
     + '</td><td class="n">' + fmtTok(x.tokens) + '</td><td class="n faint">' + fmtSec(x.seconds) + '</td></tr>').join('')
     : '<tr><td class="faint">還沒有紀錄（從這版腳本開始記錄）</td></tr>';
+
+  // 支線
+  $('lanesSec').style.display = d.lanes.length ? '' : 'none';
+  for (const ln of d.lanes) {
+    let box = document.getElementById('lane-' + ln.name);
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lane'; box.id = 'lane-' + ln.name;
+      box.innerHTML = '<h3></h3><div class="st mono"></div><div class="feed"></div>';
+      $('lanes').appendChild(box);
+    }
+    box.querySelector('h3').textContent = 'lane/' + ln.name;
+    box.querySelector('.st').innerHTML = '<span class="' + (ln.running ? '' : 'faint') + '">' + esc(ln.phase) + '</span>'
+      + (ln.since ? ' <span class="faint">自 ' + esc(ln.since) + '</span>' : '')
+      + ' <span class="faint">· 未併回 main：' + ln.unmerged + ' 個 commit</span>';
+    keepBottom(box.querySelector('.feed'), (ln.live.length ? ln.live : ln.log.map(l => ({ time: '', kind: '', text: l })))
+      .map(e => '<div class="k-' + esc(e.kind) + '">' + (e.time ? '<span class="t">' + esc(e.time) + '</span>' : '') + esc(e.text) + '</div>').join(''));
+  }
+
+  // 架構（只在第一次或模組有變時重畫，保留展開狀態）
+  const ar = d.arch;
+  const sig = ar.modules.map(m => m.name + m.lines + m.files.length + m.tests).join('|');
+  if (sig !== window._archSig) {
+    window._archSig = sig;
+    const open = new Set([...document.querySelectorAll('.mod.open')].map(e => e.dataset.name));
+    const layers = [];
+    for (const m of ar.modules) {
+      let L = layers.find(x => x.name === m.layer);
+      if (!L) layers.push(L = { name: m.layer, mods: [] });
+      L.mods.push(m);
+    }
+    $('arch').innerHTML = layers.map(L => '<div class="layer"><h3>' + esc(L.name) + '</h3>' + L.mods.map(m =>
+      '<div class="mod' + (open.has(m.name) ? ' open' : '') + '" data-name="' + esc(m.name) + '">'
+      + '<span class="nm">' + esc(m.name) + '</span><span class="st">' + m.files.length + ' 檔 · ' + m.lines + ' 行 · ' + m.tests + ' 測試</span>'
+      + (m.summary ? '<div class="sm">' + esc(m.summary) + '</div>' : '')
+      + (m.deps.length ? '<div class="dp">→ ' + m.deps.map(esc).join('  ') + '</div>' : '')
+      + (m.used_by.length ? '<div class="dp" style="color:var(--faint)">← ' + m.used_by.map(esc).join('  ') + '</div>' : '')
+      + '<div class="fl">' + m.files.map(f => '<div><span class="p">' + esc(f.path) + '</span> <span class="faint mono">' + f.lines + '</span>'
+        + (f.doc ? '<div class="d">' + esc(f.doc) + '</div>' : '') + '</div>').join('')
+      + (m.generated ? '<div class="faint">另有 ' + m.generated + ' 個自動產生的檔案</div>' : '') + '</div></div>').join('') + '</div>').join('');
+    const t = ar.totals;
+    $('archTotals').textContent = 'lib/ 共 ' + t.files + ' 個檔案、' + t.lines.toLocaleString() + ' 行 · 測試 ' + t.test_files + ' 個檔案、約 '
+      + t.test_cases + ' 個測試案例 · 分層：功能頁 → 介面元件 → 核心邏輯（core 不依賴 UI）';
+    $('others').innerHTML = ar.others.map(o => '<tr><td class="h">' + esc(o.name) + '</td><td>' + esc(o.desc) + '</td><td class="n faint">' + o.count + ' 檔</td></tr>').join('');
+    $('deps').innerHTML = ar.deps.map(x => '<span' + (x.dev ? ' style="opacity:.6"' : '') + '>' + esc(x.name) + ' <span class="v">' + esc(x.version) + '</span></span>').join('');
+  }
 
   keepBottom($('log'), d.log.map(l => {
     const cls = /失敗|錯誤|拒絕|中止/.test(l) ? 'bad' : /完成|已上傳|通過/.test(l) ? 'good' : '';
@@ -207,6 +292,10 @@ function render(d) {
   }).join(''));
 }
 
+document.addEventListener('click', e => {
+  const m = e.target.closest('.mod');
+  if (m) m.classList.toggle('open');
+});
 let first = true;
 async function tick() {
   try {

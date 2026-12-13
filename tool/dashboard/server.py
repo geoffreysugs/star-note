@@ -234,11 +234,15 @@ def agy_model() -> str:
 def runs_state() -> dict:
     today = dt.date.today().isoformat()
     runs = []
-    for line in read_text(LOG_DIR / "runs.jsonl").splitlines():
-        try:
-            runs.append(json.loads(line))
-        except ValueError:
-            continue
+    for line_name, path in all_runs_files():
+        for line in read_text(path).splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            r["line"] = line_name
+            runs.append(r)
+    runs.sort(key=lambda r: str(r.get("time", "")))
     todays = [r for r in runs if str(r.get("time", "")).startswith(today)]
     totals: dict[str, dict] = {}
     for r in todays:
@@ -260,9 +264,165 @@ def live_state() -> list[dict]:
     return out
 
 
+# ---------- 支線（.lanes/<名稱>，各自的 worktree 與 logs） ----------
+def lanes_state() -> list[dict]:
+    lanes_dir = ROOT / ".lanes"
+    out = []
+    if not lanes_dir.is_dir():
+        return out
+    for d in sorted(p for p in lanes_dir.iterdir() if p.is_dir()):
+        log_dir = d / "logs" / "autopilot"
+        log_lines = tail(log_dir / "autopilot.log", 60)
+        pid_txt = read_text(log_dir / f"autopilot-{d.name}.pid").strip()
+        running = pid_txt.isdigit() and process_alive(int(pid_txt))
+        state = {"running": running, "phase": "沒有在執行", "since": ""}
+        if running:
+            # 重用主線的階段判斷（只看紀錄，不看 pid 檔）
+            for line in reversed(log_lines):
+                m_time = re.match(r"\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]", line)
+                hit = next(((rx, lb) for rx, lb in PHASES if rx.search(line)), None)
+                if hit:
+                    m = hit[0].search(line)
+                    state["phase"] = hit[1] if hit[1] else f"等待到 {m.group(1)}（{m.group(2)}）"
+                    state["since"] = m_time.group(1)[11:16] if m_time else ""
+                    break
+            else:
+                state["phase"] = "執行中"
+        ahead = run(["git", "rev-list", "--count", f"main..lane/{d.name}"]).strip()
+        live = []
+        for line in tail(log_dir / "live.log", 60):
+            parts = line.split("\t", 2)
+            if len(parts) == 3:
+                live.append({"time": parts[0], "kind": parts[1], "text": parts[2]})
+        out.append({"name": d.name, **state, "unmerged": int(ahead) if ahead.isdigit() else 0,
+                    "log": log_lines[-25:], "live": live})
+    return out
+
+
+def all_runs_files() -> list[tuple[str, Path]]:
+    files = [("main", LOG_DIR / "runs.jsonl")]
+    lanes_dir = ROOT / ".lanes"
+    if lanes_dir.is_dir():
+        for d in sorted(p for p in lanes_dir.iterdir() if p.is_dir()):
+            files.append((d.name, d / "logs" / "autopilot" / "runs.jsonl"))
+    return files
+
+
+# ---------- 程式架構（每次從 lib/ 與 pubspec 掃出來，跟著程式自動更新） ----------
+_arch = {"at": 0.0, "data": None}
+IMPORT_RX = re.compile(r"""^\s*(?:import|export)\s+['"]([^'"]+)['"]""", re.M)
+DOC_RX = re.compile(r"^\s*///\s?(.+)$", re.M)
+LAYER_OF = {"features": "功能頁", "ui": "介面元件", "core": "核心邏輯", "l10n": "多語系", "app": "App 進入點"}
+
+
+def module_of(rel: Path) -> str:
+    """lib 底下的相對路徑 → 模組名稱（core/geo、features/location、ui/theme、l10n、app）。"""
+    parts = rel.parts
+    if len(parts) == 1:
+        return "app"
+    if parts[0] in ("core", "features", "ui") and len(parts) >= 3:
+        return f"{parts[0]}/{parts[1]}"
+    return parts[0]
+
+
+def architecture() -> dict:
+    if _arch["data"] is not None and time.time() - _arch["at"] < 60:
+        return _arch["data"]
+    lib = ROOT / "lib"
+    pkg = (re.search(r"(?m)^name:\s*(\S+)", read_text(ROOT / "pubspec.yaml")) or [None, "star_note"])[1]
+    mods: dict[str, dict] = {}
+    for f in sorted(lib.rglob("*.dart")):
+        rel = f.relative_to(lib)
+        generated = "generated" in rel.parts or f.name.endswith((".g.dart", ".freezed.dart"))
+        name = module_of(rel)
+        m = mods.setdefault(name, {"name": name, "files": [], "lines": 0, "deps": set(), "generated": 0})
+        text = read_text(f)
+        if generated:
+            m["generated"] += 1
+            continue
+        lines = text.count("\n") + 1
+        m["lines"] += lines
+        doc = DOC_RX.search(text)
+        m["files"].append({"path": rel.as_posix(), "lines": lines, "doc": doc.group(1).strip()[:140] if doc else ""})
+        for imp in IMPORT_RX.findall(text):
+            if imp.startswith(f"package:{pkg}/"):
+                target = Path(imp[len(f"package:{pkg}/"):])
+            elif not imp.startswith(("package:", "dart:")):
+                try:
+                    target = (f.parent / imp).resolve().relative_to(lib.resolve())
+                except ValueError:
+                    continue
+            else:
+                continue
+            dep = module_of(target)
+            if dep != name:
+                m["deps"].add(dep)
+    # 測試：test/ 底下對應路徑的檔案
+    tests_root = ROOT / "test"
+    test_files = list(tests_root.rglob("*_test.dart")) if tests_root.is_dir() else []
+    test_cases = 0
+    for t in test_files:
+        rel = t.relative_to(tests_root)
+        name = module_of(rel) if rel.parts[0] in ("core", "features", "ui", "l10n") else "app"
+        n = len(re.findall(r"(?m)^\s*(?:test|testWidgets)\(", read_text(t)))
+        test_cases += n
+        if name in mods:
+            mods[name].setdefault("tests", 0)
+            mods[name]["tests"] += n
+    # 誰依賴我
+    for m in mods.values():
+        m["deps"] = sorted(m["deps"])
+        m.setdefault("tests", 0)
+        m["layer"] = LAYER_OF.get(m["name"].split("/")[0], "其他")
+        m["used_by"] = sorted(o["name"] for o in mods.values() if m["name"] in o["deps"])
+        main = next((x for x in m["files"] if Path(x["path"]).stem == m["name"].split("/")[-1]), None) \
+            or max(m["files"], key=lambda x: x["lines"], default=None)
+        m["summary"] = main["doc"] if main and main["doc"] else next((x["doc"] for x in m["files"] if x["doc"]), "")
+    # 技術棧：pubspec dependencies
+    deps = []
+    section = None
+    for line in read_text(ROOT / "pubspec.yaml").splitlines():
+        if re.match(r"^(dependencies|dev_dependencies):", line):
+            section = line.split(":")[0]
+            continue
+        if re.match(r"^\S", line):
+            section = None
+            continue
+        mm = re.match(r"^  ([a-z_0-9]+):\s*(.*)$", line)
+        if section and mm and mm.group(1) not in ("flutter", "flutter_test", "flutter_localizations", "sdk"):
+            deps.append({"name": mm.group(1), "version": mm.group(2).strip() or "（sdk / git）", "dev": section == "dev_dependencies"})
+    # 其他組成
+    def count(glob: str, base: str) -> int:
+        p = ROOT / base
+        return len(list(p.rglob(glob))) if p.is_dir() else 0
+    others = [
+        {"name": "native/", "desc": "astronomy-engine C 原始碼，hook/build.dart 編譯，Dart FFI 呼叫", "count": count("*.[ch]", "native")},
+        {"name": "assets/", "desc": "星表、內容、字型等資料檔", "count": count("*.*", "assets")},
+        {"name": "tool/", "desc": "Python 預處理與對照資料產生（skyfield）", "count": count("*.py", "tool")},
+        {"name": "integration_test/", "desc": "實機 / 模擬器整合測試", "count": count("*.dart", "integration_test")},
+    ]
+    order = {"app": 0, "features": 1, "ui": 2, "l10n": 3, "core": 4}
+    modules = sorted(mods.values(), key=lambda m: (order.get(m["name"].split("/")[0], 9), m["name"]))
+    result = {
+        "modules": modules,
+        "deps": deps,
+        "others": others,
+        "totals": {
+            "files": sum(len(m["files"]) for m in modules),
+            "lines": sum(m["lines"] for m in modules),
+            "test_files": len(test_files),
+            "test_cases": test_cases,
+        },
+    }
+    _arch.update(at=time.time(), data=result)
+    return result
+
+
 def status() -> dict:
     log_lines = tail(LOG_DIR / "autopilot.log", 150)
     return {
+        "lanes": lanes_state(),
+        "arch": architecture(),
         "now": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "autopilot": autopilot_state(log_lines),
         "log": log_lines[-80:],

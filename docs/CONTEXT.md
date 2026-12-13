@@ -79,7 +79,8 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - **待審 commit**：無（QUEUE 全部已勾）。
 - **未上傳**：本機比 GitHub 多幾個 commit（流程設定），等使用者說 push。
 - **最近一次驗證**：`flutter analyze` 無問題、`flutter test` 357 項全過、Windows debug 建置通過。
-- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK）。
+- **手機版暫緩**（2026-12-13 使用者決定）：只做 Windows，Android 專屬工作標 `[!]`（AGENTS.md 規則 14）。
+- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK；手機版暫緩，不急）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962，改了 7 個 lib 檔，未驗證）。
   不要直接套用；處理 7609962 時可以 `git stash show -p stash@{0}` 參考，確定不需要後由使用者決定是否刪除。
 - **自動接力**：沒有在跑。
