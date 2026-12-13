@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 處理審查 f38731e（整晚行程排程避免排入負貢獻目標）
+- 問題 1（合併建議 1 與 2）：
+  - `NightScheduler` 貪婪階段只接受本身對整晚總值有正貢獻的時段（`s.mean - idleCost(s) > 0`，不計入急迫加權），避免只剩需長時等待的勉強可見目標時仍排入而拉低總值
+  - 局部搜尋新增「移除一個已排入目標（drop）」動作，若重排或插入後某目標變成負貢獻（或佔用後面更好目標的時段），只要移除後總值提高即接受；同時保留「高分晚升目標前若有必等空檔，插入低分目標可把空等轉成觀測而提高整晚總值」的行為
+- 順帶處理審查備註與邊界：
+  - `plan()` 先篩出至少有一個格點 `>= minScore` 的候選（`viable`），減少局部搜尋插入階段的無效模擬
+  - `scoreAt` 在夜晚終點採用與 `slotMean` 一致的 `1e-9` 容差，避免剛好在曙光結束的時段因浮點誤差被判不可行
+  - `greedyKey` 補上 `urgencyHorizon == Duration.zero` 的除零防呆；新增 `NightScheduler.simulate` 供自訂順序按相同規則計時；更新 `docs/data/SCHEDULING.md`
+- 測試：`test/core/plan/night_schedule_test.dart` 新增單一目標長等待負貢獻進 `unscheduled`（含急迫加權為正但淨貢獻為負的情境）、尾端負貢獻不排入、局部搜尋重排後自動移除負貢獻目標、必等空檔插入暖場目標提升總值、非整數步長剛好在清晨結束、`urgencyHorizon == 0`、`NightScheduler.simulate` 等 8 項測試
+- 待注意：呼叫端（T1.7 清單頁）面對上千筆目錄天體時，仍建議只將前 N 名候選送入 `NightScheduler.plan` 以控制 O(n²) 局部搜尋耗時
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 368 項全過、`flutter build windows --debug` 通過
+
 ## 2026-12-13 — 看門狗與 canary：驗證無人時能自己跑
 - `scripts/watchdog.ps1`（工作排程 StarNote-Watchdog，每 10 分鐘與登入時）：檢查主線與各支線、意外結束就重啟、網頁沒回應就重啟，寫 `watchdog.jsonl`
 - `autopilot.ps1 -Canary`＋`start-lanes.ps1 -Canary`：不做事的測試線，只寫心跳（不呼叫 AI、不合併、不 push）

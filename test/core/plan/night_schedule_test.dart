@@ -199,6 +199,142 @@ void main() {
       expect(s.entries, isEmpty);
     });
 
+    test(
+      'leaves a lone target unscheduled when waiting costs more than its score',
+      () {
+        // 2-hour wait costs 60 points at default idleCostPerHour=30; a score-45
+        // target setting right after its 15-minute window would even have a
+        // positive urgency-boosted greedy key (45 × 1.5 − 60 > 0), yet its net
+        // contribution to the night is 45 − 60 = −15 < 0.
+        final NightSchedule s = NightScheduler.plan(
+          grid: _grid,
+          tracks: <TargetTrack>[
+            _track('marginal', (double m) => (m >= 120 && m <= 140) ? 45 : 0),
+          ],
+        );
+        expect(s.entries, isEmpty);
+        expect(s.unscheduled, <String>['marginal']);
+        expect(s.value, 0);
+      },
+    );
+
+    test(
+      'does not append a trailing target whose wait and slew exceed its score',
+      () {
+        final NightSchedule s = NightScheduler.plan(
+          grid: _grid,
+          tracks: <TargetTrack>[
+            _track('ready', (double m) => m <= 30 ? 80 : 0),
+            // After 'ready' finishes at 15 min + 2 min settle, waiting to 130
+            // min costs 30 × 115 / 60 = 57.5 > 45.
+            _track('tail', (double m) => m >= 130 ? 45 : 0),
+          ],
+        );
+        expect(s.entries.map((ScheduledObservation e) => e.id), <String>[
+          'ready',
+        ]);
+        expect(s.unscheduled, <String>['tail']);
+        expect(s.value, closeTo(80, 1e-9));
+      },
+    );
+
+    test('local search drops a target that becomes net-negative after reordering', () {
+      // Greedy takes 'C' first (high urgency: first window closes at ~35 min,
+      // key ≈ 124 > ~100 for 'A'/'B'), pushing 'A' and 'B' into their 40-pt
+      // tails (total 85 + 39 + 39 = 163). Local search moves 'C' behind 'A'
+      // and 'B' so both catch their 90+ peaks; 'C' then falls into its late
+      // 140-min window with a net contribution of 40 − 54 = −14 (total ≈ 165,
+      // already better than 163), and the drop step removes 'C' to reach ~179.
+      final NightSchedule s = NightScheduler.plan(
+        grid: _grid,
+        tracks: <TargetTrack>[
+          _track(
+            'C',
+            (double m) => m <= 30 ? 85 : (m >= 140 ? 40 : 0),
+            dwell: const Duration(minutes: 30),
+          ),
+          _track('A', (double m) => m <= 20 ? 92 : (m <= 120 ? 40 : 0)),
+          _track('B', (double m) => m <= 30 ? 90 : (m <= 120 ? 40 : 0)),
+        ],
+      );
+      expect(s.entries.map((ScheduledObservation e) => e.id), <String>[
+        'A',
+        'B',
+      ]);
+      expect(s.unscheduled, <String>['C']);
+      expect(s.value, greaterThan(175));
+    });
+
+    test('fills an unavoidable wait before a bright rising target when total value improves', () {
+      final TargetTrack warmUp = _track(
+        'warmUp',
+        (double m) => (m >= 100 && m <= 120) ? 40 : 0,
+      );
+      final TargetTrack mainTarget = _track(
+        'main',
+        (double m) => m >= 120 ? 95 : 0,
+      );
+      // Alone, 'warmUp' (score 40, wait 100 min → cost 50) is rejected.
+      expect(
+        NightScheduler.plan(grid: _grid, tracks: <TargetTrack>[warmUp]).entries,
+        isEmpty,
+      );
+      final NightSchedule soloMain = NightScheduler.plan(
+        grid: _grid,
+        tracks: <TargetTrack>[mainTarget],
+      );
+      // Together, observing 'warmUp' during 100..115 turns 15 minutes of idle
+      // waiting into observing and raises total value well above solo 'main'.
+      final NightSchedule both = NightScheduler.plan(
+        grid: _grid,
+        tracks: <TargetTrack>[warmUp, mainTarget],
+      );
+      expect(both.entries.map((ScheduledObservation e) => e.id), <String>[
+        'warmUp',
+        'main',
+      ]);
+      expect(both.value, greaterThan(soloMain.value + 40));
+    });
+
+    test('schedules a slot ending right at dawn across non-integer steps', () {
+      final NightGrid oddGrid = NightGrid(
+        start: _t0,
+        step: const Duration(minutes: 7),
+        count: 15, // 98 minutes total
+      );
+      final List<double> mins = <double>[
+        for (int i = 0; i < oddGrid.count; i++) i * 7.0,
+      ];
+      final TargetTrack dawnTarget = TargetTrack(
+        id: 'dawn',
+        scores: <double>[for (final double m in mins) m >= 63 ? 75 : 0],
+        positions: <Horizontal>[for (final _ in mins) const Horizontal(90, 35)],
+        dwell: const Duration(minutes: 35),
+      );
+      final NightSchedule s = NightScheduler.plan(
+        grid: oddGrid,
+        from: _t0.add(const Duration(minutes: 63)),
+        tracks: <TargetTrack>[dawnTarget],
+      );
+      expect(s.entries, hasLength(1));
+      expect(s.entries.single.end, oddGrid.end);
+    });
+
+    test('handles zero urgencyHorizon without NaN', () {
+      final NightSchedule s = NightScheduler.plan(
+        grid: _grid,
+        options: const ScheduleOptions(urgencyHorizon: Duration.zero),
+        tracks: <TargetTrack>[
+          _track('stay', _always),
+          _track('setting', (double m) => m <= 15 ? 80 : 0),
+        ],
+      );
+      expect(s.entries.map((ScheduledObservation e) => e.id), <String>[
+        'setting',
+        'stay',
+      ]);
+    });
+
     test('is deterministic', () {
       List<String> ids() => NightScheduler.plan(
         grid: _grid,
@@ -239,6 +375,55 @@ void main() {
       );
       expect(
         () => NightGrid(start: _t0, step: Duration.zero, count: 5),
+        throwsArgumentError,
+      );
+    });
+  });
+
+  group('NightScheduler.simulate', () {
+    test(
+      'times targets in the given order and lists omitted or infeasible ones',
+      () {
+        // 'east' stays up all night while 'west' sets at 120 min; plan() would
+        // put 'west' first, whereas simulate() respects ['east', 'west'] and
+        // skips 'gone' (already below minScore by the time its turn arrives).
+        final NightSchedule s = NightScheduler.simulate(
+          grid: _grid,
+          tracks: <TargetTrack>[
+            _track('east', _always, az: 90),
+            _track('west', (double m) => m <= 120 ? 80 : 0, az: 270),
+            _track('gone', (double m) => m <= 20 ? 75 : 0, az: 260),
+            _track('omitted', _always, az: 45),
+          ],
+          order: const <String>['east', 'west', 'gone'],
+        );
+        expect(s.entries.map((ScheduledObservation e) => e.id), <String>[
+          'east',
+          'west',
+        ]);
+        expect(s.unscheduled, <String>['gone', 'omitted']);
+      },
+    );
+
+    test('rejects unknown or duplicate track ids in order', () {
+      final List<TargetTrack> tracks = <TargetTrack>[
+        _track('a', _always),
+        _track('b', _always),
+      ];
+      expect(
+        () => NightScheduler.simulate(
+          grid: _grid,
+          tracks: tracks,
+          order: const <String>['a', 'missing'],
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => NightScheduler.simulate(
+          grid: _grid,
+          tracks: tracks,
+          order: const <String>['a', 'a'],
+        ),
         throwsArgumentError,
       );
     });
