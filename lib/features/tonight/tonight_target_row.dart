@@ -1,0 +1,334 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/equipment/equipment_profile.dart';
+import '../../core/plan/tonight_plan.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../ui/format/sky_format.dart';
+import '../../ui/theme/app_theme.dart';
+import '../../ui/theme/palette.dart';
+import '../../ui/timeline/timeline.dart';
+import 'tonight_format.dart';
+
+/// One star-catalogue ledger row in the Tonight observing list.
+///
+/// Renders either plain-language beginner guidance or full technical figures
+/// depending on [experienceLevel], sharing the exact same computed [target].
+class TonightTargetRow extends StatelessWidget {
+  const TonightTargetRow({
+    required this.target,
+    required this.viewport,
+    required this.timeZoneId,
+    required this.experienceLevel,
+    super.key,
+    this.selected = false,
+    this.now,
+    this.onTap,
+  });
+
+  final PlannedTarget target;
+  final TimeSpan viewport;
+  final String timeZoneId;
+  final ExperienceLevel experienceLevel;
+  final bool selected;
+  final DateTime? now;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final CatalogCandidate c = target.candidate;
+    final String name = TonightFormat.displayName(c, l10n, locale);
+    final bool showDesignation = name != c.designation;
+    final int scoreInt = target.bestScore.round();
+
+    final Color scoreColor = target.bestScore >= 75
+        ? p.good
+        : (target.isVisible ? p.accent : p.muted);
+
+    final TimeSpan? scheduledSpan = target.scheduled == null
+        ? null
+        : TimeSpan(target.scheduled!.start, target.scheduled!.end);
+
+    final String timeBadge = target.scheduled != null
+        ? l10n.tonightScheduledSlot(
+            TonightFormat.localSpan(
+              target.scheduled!.start,
+              target.scheduled!.end,
+              timeZoneId,
+            ),
+          )
+        : (TonightFormat.primaryVisibleWindow(
+                    target.visibleSpans,
+                    timeZoneId,
+                  ) !=
+                  null
+              ? l10n.tonightVisibleWindow(
+                  TonightFormat.primaryVisibleWindow(
+                    target.visibleSpans,
+                    timeZoneId,
+                  )!,
+                )
+              : l10n.tonightBestAt(
+                  TonightFormat.localClock(target.bestTime, timeZoneId),
+                ));
+
+    final String? limiting = TonightFormat.limitingFactorLabel(
+      target.bestLimitingFactor,
+      l10n,
+    );
+
+    final Widget body = Container(
+      decoration: BoxDecoration(
+        color: selected ? p.surface : p.background,
+        border: Border(
+          left: BorderSide(
+            color: selected ? p.accent : p.background.withValues(alpha: 0),
+            width: 2.5,
+          ),
+          bottom: BorderSide(color: p.rule),
+        ),
+      ),
+      padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          // Top line: designation + serif name + sparkline + score.
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 2,
+                      children: <Widget>[
+                        if (showDesignation)
+                          Text(
+                            c.designation,
+                            style: sn
+                                .figures(size: 13)
+                                .copyWith(
+                                  color: target.isScheduled
+                                      ? p.accent
+                                      : p.muted,
+                                ),
+                          ),
+                        Text(
+                          name,
+                          style: text.titleSmall?.copyWith(color: p.text),
+                        ),
+                        if (c.secondaryDesignation != null)
+                          Text(
+                            c.secondaryDesignation!,
+                            style: sn.figures(size: 12, muted: true),
+                          ),
+                        if (c.constellation != null)
+                          Text(
+                            c.constellation!,
+                            style: sn.figures(size: 12, muted: true),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          TonightFormat.categoryLabel(c.category, l10n),
+                          style: text.labelSmall?.copyWith(color: p.muted),
+                        ),
+                        Text(
+                          timeBadge,
+                          style: sn
+                              .figures(size: 12, muted: !target.isScheduled)
+                              .copyWith(
+                                color: target.isScheduled ? p.accent : p.muted,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              AltitudeSparkline(
+                altitudesDeg: target.altitudesDeg,
+                span: viewport,
+                highlightSpan: scheduledSpan,
+                now: now,
+                thresholdDeg: 10,
+                timeZoneId: timeZoneId,
+                emphasized: selected,
+                width: 84,
+                height: 28,
+              ),
+              const SizedBox(width: 12),
+              SizedBox(
+                width: 34,
+                child: Text(
+                  '$scoreInt',
+                  textAlign: TextAlign.right,
+                  style: sn.figures(size: 17).copyWith(color: scoreColor),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (experienceLevel == ExperienceLevel.beginner)
+            _BeginnerDetails(target: target, limiting: limiting)
+          else
+            _AdvancedDetails(target: target, limiting: limiting),
+        ],
+      ),
+    );
+
+    return Semantics(
+      key: ValueKey<String>('tonight-target-${c.id}'),
+      container: true,
+      selected: selected,
+      child: onTap == null ? body : InkWell(onTap: onTap, child: body),
+    );
+  }
+}
+
+class _BeginnerDetails extends StatelessWidget {
+  const _BeginnerDetails({required this.target, this.limiting});
+
+  final PlannedTarget target;
+  final String? limiting;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final String difficulty = TonightFormat.difficultyLabel(
+      target.bestScore,
+      l10n,
+    );
+    final String direction = TonightFormat.beginnerDirection(target, l10n);
+
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: <Widget>[
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: target.isVisible
+                  ? p.rule
+                  : p.signal.withValues(alpha: 0.6),
+            ),
+            borderRadius: BorderRadius.circular(AppTheme.radius),
+          ),
+          child: Text(
+            difficulty,
+            style: text.labelSmall?.copyWith(
+              color: target.isVisible ? p.text : p.signal,
+            ),
+          ),
+        ),
+        Text(direction, style: text.bodySmall?.copyWith(color: p.text)),
+        if (limiting != null && target.bestScore < 75)
+          Text(limiting!, style: text.bodySmall?.copyWith(color: p.muted)),
+      ],
+    );
+  }
+}
+
+class _AdvancedDetails extends StatelessWidget {
+  const _AdvancedDetails({required this.target, this.limiting});
+
+  final PlannedTarget target;
+  final String? limiting;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+
+    final String altAz =
+        '${SkyFormat.signedDeg(target.effectivePosition.altitudeDeg)} / '
+        '${SkyFormat.azimuth(target.effectivePosition.azimuthDeg)}';
+    final String magText = SkyFormat.signed(target.magnitude);
+    final String? sbText = target.surfaceBrightness?.toStringAsFixed(1);
+    final String airmassText = target.bestAirmass == null
+        ? SkyFormat.none
+        : target.bestAirmass!.toStringAsFixed(2);
+    final String marginText = target.bestMarginMag == null
+        ? SkyFormat.none
+        : SkyFormat.signed(target.bestMarginMag!);
+    final String skyText = target.bestSkyMpsas == null
+        ? SkyFormat.none
+        : target.bestSkyMpsas!.toStringAsFixed(1);
+    final String raDec =
+        '${SkyFormat.ra(target.raHours)}  ${SkyFormat.dec(target.decDeg)}';
+
+    return Wrap(
+      spacing: 14,
+      runSpacing: 6,
+      children: <Widget>[
+        _FigurePair(label: l10n.tonightAdvAltAz, value: altAz, sn: sn, p: p),
+        _FigurePair(label: l10n.tonightAdvMag, value: magText, sn: sn, p: p),
+        if (sbText != null)
+          _FigurePair(label: l10n.tonightAdvSb, value: sbText, sn: sn, p: p),
+        _FigurePair(
+          label: l10n.tonightAdvAirmass,
+          value: airmassText,
+          sn: sn,
+          p: p,
+        ),
+        _FigurePair(
+          label: l10n.tonightAdvMargin,
+          value: marginText,
+          sn: sn,
+          p: p,
+        ),
+        _FigurePair(label: l10n.tonightAdvSky, value: skyText, sn: sn, p: p),
+        _FigurePair(label: l10n.tonightAdvRaDec, value: raDec, sn: sn, p: p),
+        if (limiting != null)
+          Text(limiting!, style: sn.figures(size: 12, muted: true)),
+      ],
+    );
+  }
+}
+
+class _FigurePair extends StatelessWidget {
+  const _FigurePair({
+    required this.label,
+    required this.value,
+    required this.sn,
+    required this.p,
+  });
+
+  final String label;
+  final String value;
+  final StarNoteTheme sn;
+  final Palette p;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme text = Theme.of(context).textTheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text('$label ', style: text.labelSmall?.copyWith(color: p.muted)),
+        Text(value, style: sn.figures(size: 12)),
+      ],
+    );
+  }
+}

@@ -1,0 +1,312 @@
+import 'dart:async' show unawaited;
+import 'dart:isolate';
+
+import 'package:flutter/foundation.dart';
+
+import '../../core/data/catalog_database.dart';
+import '../../core/data/sky_glow_atlas.dart';
+import '../../core/geo/observing_site.dart';
+import '../../core/plan/tonight_plan.dart';
+import '../../core/sky/observability.dart';
+import '../../core/sky/sky_brightness.dart';
+
+/// Supplies candidate targets and dark-sky brightness for [TonightController].
+///
+/// The default implementation loads the bundled `catalog.sqlite` and
+/// `skyglow.bin` once and caches them; tests can supply an in-memory source.
+abstract class TonightDataSource {
+  Future<List<CatalogCandidate>> loadCandidates();
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  );
+  Future<void> dispose();
+}
+
+/// Asset-backed [TonightDataSource] using `catalog.sqlite` and `skyglow.bin`.
+class AssetTonightDataSource implements TonightDataSource {
+  Future<List<CatalogCandidate>>? _candidatesFuture;
+  Future<SkyGlowAtlas>? _atlasFuture;
+
+  @override
+  Future<List<CatalogCandidate>> loadCandidates() =>
+      _candidatesFuture ??= _openAndLoadCandidates();
+
+  Future<List<CatalogCandidate>> _openAndLoadCandidates() async {
+    final CatalogDatabase db = await CatalogDatabase.openAsset();
+    try {
+      return await TonightPlanner.loadCandidates(db);
+    } finally {
+      await db.close();
+    }
+  }
+
+  @override
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  ) async {
+    final SkyGlowAtlas atlas = await (_atlasFuture ??=
+        SkyGlowAtlas.openAsset());
+    final SkyGlowSample sample = atlas.sample(latitudeDeg, longitudeDeg);
+    return (brightness: sample.brightness, covered: sample.covered);
+  }
+
+  @override
+  Future<void> dispose() async {
+    _candidatesFuture = null;
+    _atlasFuture = null;
+  }
+}
+
+/// Snapshot of state exposed by [TonightController].
+@immutable
+class TonightState {
+  const TonightState({
+    this.plan,
+    this.loading = false,
+    this.error,
+    this.eveningDate,
+    this.category,
+    this.onlyVisible = true,
+    this.sort = TonightSort.schedule,
+    this.selectedTargetId,
+  });
+
+  final TonightPlan? plan;
+  final bool loading;
+  final Object? error;
+  final LocalDate? eveningDate;
+  final TargetCategory? category;
+  final bool onlyVisible;
+  final TonightSort sort;
+  final String? selectedTargetId;
+
+  /// Filtered and sorted targets for the current controls.
+  List<PlannedTarget> get filteredTargets => plan == null
+      ? const <PlannedTarget>[]
+      : plan!.query(category: category, onlyVisible: onlyVisible, sort: sort);
+
+  static const Object _keep = Object();
+
+  TonightState copyWith({
+    Object? plan = _keep,
+    bool? loading,
+    Object? error = _keep,
+    Object? eveningDate = _keep,
+    Object? category = _keep,
+    bool? onlyVisible,
+    TonightSort? sort,
+    Object? selectedTargetId = _keep,
+  }) => TonightState(
+    plan: identical(plan, _keep) ? this.plan : plan as TonightPlan?,
+    loading: loading ?? this.loading,
+    error: identical(error, _keep) ? this.error : error,
+    eveningDate: identical(eveningDate, _keep)
+        ? this.eveningDate
+        : eveningDate as LocalDate?,
+    category: identical(category, _keep)
+        ? this.category
+        : category as TargetCategory?,
+    onlyVisible: onlyVisible ?? this.onlyVisible,
+    sort: sort ?? this.sort,
+    selectedTargetId: identical(selectedTargetId, _keep)
+        ? this.selectedTargetId
+        : selectedTargetId as String?,
+  );
+}
+
+/// Coordinates computing [TonightPlan] and holding the Tonight page's date,
+/// filter, and sort controls.
+class TonightController extends ValueNotifier<TonightState> {
+  TonightController({
+    TonightDataSource? dataSource,
+    DateTime Function()? clock,
+    this.useIsolate = true,
+    TonightPlan? initialPlan,
+  }) : _dataSource = dataSource ?? AssetTonightDataSource(),
+       _ownsDataSource = dataSource == null,
+       _clock = clock ?? _defaultClock,
+       super(
+         TonightState(plan: initialPlan, eveningDate: initialPlan?.eveningDate),
+       );
+
+  final TonightDataSource _dataSource;
+  final bool _ownsDataSource;
+  final DateTime Function() _clock;
+  final bool useIsolate;
+
+  ObservingSite? _lastSite;
+  Instrument? _lastInstrument;
+  int _generation = 0;
+  bool _disposed = false;
+
+  static DateTime _defaultClock() => DateTime.now().toUtc();
+
+  /// Current UTC instant according to the controller's clock.
+  DateTime get nowUtc => _clock().toUtc();
+
+  /// Recomputes the plan when [site] or [instrument] changes (or when forced).
+  Future<void> syncInputs({
+    required ObservingSite? site,
+    required Instrument instrument,
+    bool force = false,
+  }) async {
+    if (_disposed) {
+      return;
+    }
+    if (site == null) {
+      _generation++;
+      _lastSite = null;
+      _lastInstrument = instrument;
+      value = value.copyWith(plan: null, loading: false, error: null);
+      return;
+    }
+    final LocalDate targetDate =
+        value.eveningDate ??
+        LocalDate.forObservingInstant(nowUtc, site.timeZoneId);
+    final bool sameSite = _lastSite == site;
+    final bool sameInstrument =
+        _lastInstrument != null &&
+        _sameInstrument(_lastInstrument!, instrument);
+    final bool sameDate = value.plan?.eveningDate == targetDate;
+    if (!force &&
+        sameSite &&
+        sameInstrument &&
+        sameDate &&
+        value.plan != null) {
+      return;
+    }
+
+    _lastSite = site;
+    _lastInstrument = instrument;
+    final int gen = ++_generation;
+    value = value.copyWith(loading: true, error: null, eveningDate: targetDate);
+
+    try {
+      final List<CatalogCandidate> candidates = await _dataSource
+          .loadCandidates();
+      final ({SkyBrightness brightness, bool covered}) sky = await _dataSource
+          .darkSkyAt(site.latitudeDeg, site.longitudeDeg);
+      if (_disposed || gen != _generation) {
+        return;
+      }
+      final TonightPlan plan = useIsolate
+          ? await Isolate.run<TonightPlan>(
+              () => TonightPlanner.build(
+                site: site,
+                eveningDate: targetDate,
+                instrument: instrument,
+                darkSky: sky.brightness,
+                skyGlowCovered: sky.covered,
+                candidates: candidates,
+              ),
+            )
+          : TonightPlanner.build(
+              site: site,
+              eveningDate: targetDate,
+              instrument: instrument,
+              darkSky: sky.brightness,
+              skyGlowCovered: sky.covered,
+              candidates: candidates,
+            );
+      if (_disposed || gen != _generation) {
+        return;
+      }
+      value = value.copyWith(plan: plan, loading: false, error: null);
+    } on Object catch (e) {
+      if (_disposed || gen != _generation) {
+        return;
+      }
+      value = value.copyWith(loading: false, error: e);
+    }
+  }
+
+  /// Moves to the previous observing night.
+  Future<void> previousNight() => _shiftDays(-1);
+
+  /// Moves to the next observing night.
+  Future<void> nextNight() => _shiftDays(1);
+
+  /// Jumps back to tonight in the active site's time zone.
+  Future<void> resetToTonight() async {
+    final ObservingSite? site = _lastSite;
+    if (site == null) {
+      return;
+    }
+    final LocalDate tonight = LocalDate.forObservingInstant(
+      nowUtc,
+      site.timeZoneId,
+    );
+    await setDate(tonight);
+  }
+
+  /// Sets a specific observing evening date and recomputes.
+  Future<void> setDate(LocalDate date) async {
+    if (_disposed) {
+      return;
+    }
+    value = value.copyWith(eveningDate: date);
+    final ObservingSite? site = _lastSite;
+    final Instrument? instrument = _lastInstrument;
+    if (site != null && instrument != null) {
+      await syncInputs(site: site, instrument: instrument, force: true);
+    }
+  }
+
+  Future<void> _shiftDays(int delta) async {
+    final ObservingSite? site = _lastSite;
+    final LocalDate? current =
+        value.eveningDate ??
+        (site == null
+            ? null
+            : LocalDate.forObservingInstant(nowUtc, site.timeZoneId));
+    if (current == null) {
+      return;
+    }
+    await setDate(current.addDays(delta));
+  }
+
+  void setCategory(TargetCategory? category) {
+    if (value.category == category) {
+      return;
+    }
+    value = value.copyWith(category: category);
+  }
+
+  void setOnlyVisible({required bool onlyVisible}) {
+    if (value.onlyVisible == onlyVisible) {
+      return;
+    }
+    value = value.copyWith(onlyVisible: onlyVisible);
+  }
+
+  void setSort(TonightSort sort) {
+    if (value.sort == sort) {
+      return;
+    }
+    value = value.copyWith(sort: sort);
+  }
+
+  void selectTarget(String? id) {
+    value = value.copyWith(
+      selectedTargetId: value.selectedTargetId == id ? null : id,
+    );
+  }
+
+  static bool _sameInstrument(Instrument a, Instrument b) =>
+      a.apertureMm == b.apertureMm &&
+      a.minMagnification == b.minMagnification &&
+      a.maxMagnification == b.maxMagnification &&
+      a.lightLossMag == b.lightLossMag;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _generation++;
+    if (_ownsDataSource) {
+      unawaited(_dataSource.dispose());
+    }
+    super.dispose();
+  }
+}

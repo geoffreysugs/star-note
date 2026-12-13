@@ -814,4 +814,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardFinish => 'Finish';
+
+  @override
+  String get tonightPrevNight => 'Previous night';
+
+  @override
+  String get tonightNextNight => 'Next night';
+
+  @override
+  String get tonightJumpTonight => 'Tonight';
+
+  @override
+  String get tonightCalculating => 'Calculating tonight’s sky…';
+
+  @override
+  String get tonightLoadFailed =>
+      'Could not build the observing list. Check your location and try again.';
+
+  @override
+  String get tonightRetry => 'Retry';
+
+  @override
+  String get tonightSetupPromptTitle => 'Set your observing site to begin';
+
+  @override
+  String get tonightSetupPromptBody =>
+      'Choose a location and instrument so Star Note can calculate twilight, sky darkness, and what you can actually see tonight.';
+
+  @override
+  String get tonightDefaultEquipment => 'Naked eye (default)';
+
+  @override
+  String get tonightSummaryHeading => 'Tonight’s sky';
+
+  @override
+  String get tonightSuitabilityExcellent => 'Excellent night';
+
+  @override
+  String get tonightSuitabilityGood => 'Good conditions';
+
+  @override
+  String get tonightSuitabilityFair => 'Fair conditions';
+
+  @override
+  String get tonightSuitabilityPoor => 'Challenging sky';
+
+  @override
+  String get tonightSuitabilityDaylight => 'No astronomical night';
+
+  @override
+  String get tonightDarkWindow => 'Darkness';
+
+  @override
+  String get tonightDarkWindowNone => 'Sun stays up';
+
+  @override
+  String get tonightMoonLabel => 'Moon';
+
+  @override
+  String tonightMoonWaxing(int pct) {
+    return '$pct% waxing';
+  }
+
+  @override
+  String tonightMoonWaning(int pct) {
+    return '$pct% waning';
+  }
+
+  @override
+  String get tonightMoonBelowDark => 'Below horizon during dark hours';
+
+  @override
+  String get tonightSkyLabel => 'Sky';
+
+  @override
+  String tonightSkyBortle(int bortle) {
+    return 'Bortle $bortle';
+  }
+
+  @override
+  String get tonightTopPicks => 'Top picks';
+
+  @override
+  String get tonightTopPicksNone =>
+      'No targets clear the visibility threshold with the current setup.';
+
+  @override
+  String get tonightCategoryAll => 'All';
+
+  @override
+  String get tonightCategoryPlanet => 'Solar System';
+
+  @override
+  String get tonightCategoryGalaxy => 'Galaxies';
+
+  @override
+  String get tonightCategoryNebula => 'Nebulae';
+
+  @override
+  String get tonightCategoryCluster => 'Clusters';
+
+  @override
+  String get tonightCategoryStar => 'Stars';
+
+  @override
+  String get tonightFilterVisibleOnly => 'Visible only';
+
+  @override
+  String get tonightFilterShowAll => 'Include faint';
+
+  @override
+  String get tonightSortLabel => 'Sort';
+
+  @override
+  String get tonightSortSchedule => 'Observing order';
+
+  @override
+  String get tonightSortScore => 'Observability';
+
+  @override
+  String get tonightSortAltitude => 'Highest altitude';
+
+  @override
+  String get tonightSortMagnitude => 'Brightest';
+
+  @override
+  String get tonightSortBestTime => 'Best time';
+
+  @override
+  String tonightTargetCount(int count) {
+    return '$count targets';
+  }
+
+  @override
+  String get tonightEmptyFilter =>
+      'No targets match this filter. Try another category or include faint targets.';
+
+  @override
+  String tonightScheduledSlot(String window) {
+    return 'Scheduled $window';
+  }
+
+  @override
+  String tonightBestAt(String time) {
+    return 'Best $time';
+  }
+
+  @override
+  String tonightVisibleWindow(String window) {
+    return 'Visible $window';
+  }
+
+  @override
+  String tonightBeginnerDirection(String direction, int fists) {
+    return 'Look $direction, about $fists fists high';
+  }
+
+  @override
+  String tonightBeginnerHorizon(String direction) {
+    return 'Low toward $direction, near the horizon';
+  }
+
+  @override
+  String tonightBeginnerOverhead(String direction) {
+    return 'Nearly overhead ($direction)';
+  }
+
+  @override
+  String get tonightDifficultyEasy => 'Easy';
+
+  @override
+  String get tonightDifficultyModerate => 'Moderate';
+
+  @override
+  String get tonightDifficultyHard => 'Challenging';
+
+  @override
+  String get tonightDifficultyFaint => 'Too faint';
+
+  @override
+  String get tonightLimitingAltitude => 'Low altitude';
+
+  @override
+  String get tonightLimitingTwilight => 'Bright twilight';
+
+  @override
+  String get tonightLimitingMoonlight => 'Moonlight';
+
+  @override
+  String get tonightLimitingSky => 'Light pollution';
+
+  @override
+  String get tonightLimitingAperture => 'Needs larger aperture';
+
+  @override
+  String get compassN => 'north';
+
+  @override
+  String get compassNE => 'northeast';
+
+  @override
+  String get compassE => 'east';
+
+  @override
+  String get compassSE => 'southeast';
+
+  @override
+  String get compassS => 'south';
+
+  @override
+  String get compassSW => 'southwest';
+
+  @override
+  String get compassW => 'west';
+
+  @override
+  String get compassNW => 'northwest';
+
+  @override
+  String get tonightAdvScore => 'Score';
+
+  @override
+  String get tonightAdvMag => 'Mag';
+
+  @override
+  String get tonightAdvSb => 'SB';
+
+  @override
+  String get tonightAdvAltAz => 'Alt / Az';
+
+  @override
+  String get tonightAdvAirmass => 'Airmass';
+
+  @override
+  String get tonightAdvMargin => 'Margin';
+
+  @override
+  String get tonightAdvSky => 'Sky';
+
+  @override
+  String get tonightAdvRaDec => 'RA / Dec';
 }

@@ -38,7 +38,7 @@
   - [x] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）（lib/core/geo/map_tiles.dart 封裝 OSM 圖磚政策與座標正規化、三套外觀圖磚濾鏡；lib/features/location/map_picker_page.dart 地圖點選頁：自繪黃銅十字準星、縮放與置中控制、自動解析時區、離線/圖磚錯誤提示、© OpenStreetMap 標示與隱私說明；編輯頁加入「在地圖上點選」入口；測試以記憶體假 TileProvider 注入不連網）
   - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
 - [x] T1.5 設備檔與設定精靈（常見器材預設清單）（lib/core/equipment/ EquipmentProfile/EquipmentBook/EquipmentPresets 12 種常見器材/FileEquipmentStore 存 equipment.json，轉接 ObservabilityModel 的 Instrument 與太陽濾鏡標記；lib/features/equipment/ EquipmentController/EquipmentPage/EquipmentEditorPage/三步驟 SetupWizardPage 地點→設備→經驗程度；含多語系與 23 項單元/元件測試）
-- [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
+- [x] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式（lib/core/plan/tonight_plan.dart 整合 CatalogDatabase/SkyGlowAtlas/AstroEngine/ObservabilityModel/NightScheduler 產出完整夜空計畫與查詢；lib/features/tonight/ TonightController、TonightPage、TonightSummaryCard 含 NightTimeline 與前三推薦、TonightTargetRow 含 AltitudeSparkline 與新手白話/進階星表雙模式、分類與可見性篩選、五種排序與日期切換；取代 _PlaceholderHome 成為首頁；中英 l10n 與 12 項單元/元件測試）
 - [x] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline（lib/ui/timeline/：TwilightTimeline 從太陽下中天向兩側拆五階晨昏色帶、涵蓋白夜與極晝極夜、IANA 時區含半小時與 DST 整點刻度；NightTimeline 目標可見區間、黃銅排定時段、最高高度刻線、30 秒緩移「現在」指標；AltitudeSparkline 0°–90° 真實比例高度曲線、地平線交點內插與最高點標記；紅光模式零綠藍像素像素級驗證通過）
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11〔支線:display〕紅光模式與大字體模式

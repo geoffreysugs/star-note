@@ -1,0 +1,683 @@
+import 'dart:async' show unawaited;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/equipment/equipment_profile.dart';
+import '../../core/geo/observing_site.dart';
+import '../../core/plan/tonight_plan.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../ui/format/sky_format.dart';
+import '../../ui/theme/app_theme.dart';
+import '../../ui/theme/palette.dart';
+import '../debug/ephemeris_page.dart';
+import '../equipment/equipment_controller.dart';
+import '../equipment/equipment_page.dart';
+import '../equipment/equipment_presets_l10n.dart';
+import '../equipment/setup_wizard_page.dart';
+import '../location/locations_page.dart';
+import '../location/site_controller.dart';
+import 'tonight_controller.dart';
+import 'tonight_format.dart';
+import 'tonight_summary_card.dart';
+import 'tonight_target_row.dart';
+
+/// Main observing list screen: Tonight summary card, category/visibility
+/// filters, sort selector, and beginner/advanced presentation toggle.
+class TonightPage extends StatefulWidget {
+  const TonightPage({
+    super.key,
+    this.controller,
+    this.now,
+    this.liveNow = true,
+  });
+
+  /// Injected for tests; created internally otherwise.
+  final TonightController? controller;
+
+  /// Pinned "now" instant for deterministic widget tests.
+  final DateTime? now;
+
+  /// Whether the embedded [NightTimeline] animates its live clock pointer.
+  final bool liveNow;
+
+  @override
+  State<TonightPage> createState() => _TonightPageState();
+}
+
+class _TonightPageState extends State<TonightPage> {
+  late final TonightController _controller =
+      widget.controller ?? TonightController();
+  late final bool _ownsController = widget.controller == null;
+
+  SiteController? _sites;
+  EquipmentController? _equipment;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final SiteController nextSites = LocationScope.of(context).sites;
+    final EquipmentController nextEquipment = EquipmentScope.of(context);
+
+    if (_sites != nextSites) {
+      _sites?.removeListener(_onInputsChanged);
+      _sites = nextSites;
+      _sites!.addListener(_onInputsChanged);
+    }
+    if (_equipment != nextEquipment) {
+      _equipment?.removeListener(_onInputsChanged);
+      _equipment = nextEquipment;
+      _equipment!.addListener(_onInputsChanged);
+    }
+    _syncPlan();
+  }
+
+  @override
+  void dispose() {
+    _sites?.removeListener(_onInputsChanged);
+    _equipment?.removeListener(_onInputsChanged);
+    if (_ownsController) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void _onInputsChanged() {
+    _syncPlan();
+  }
+
+  void _syncPlan() {
+    final ObservingSite? site = _sites?.value.selected;
+    final EquipmentBook? eq = _equipment?.value;
+    if (eq == null) {
+      return;
+    }
+    unawaited(
+      _controller.syncInputs(site: site, instrument: eq.activeInstrument),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final SiteController sites = LocationScope.of(context).sites;
+    final EquipmentController equipment = EquipmentScope.of(context);
+
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[sites, equipment, _controller]),
+      builder: (BuildContext context, Widget? _) {
+        final ObservingSite? site = sites.value.selected;
+        final EquipmentBook eqBook = equipment.value;
+        final TonightState state = _controller.value;
+
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.appTitle),
+            actions: <Widget>[
+              if (site != null)
+                _ModeToggleButton(
+                  level: eqBook.experienceLevel,
+                  onToggle: () {
+                    final ExperienceLevel next =
+                        eqBook.experienceLevel == ExperienceLevel.beginner
+                        ? ExperienceLevel.advanced
+                        : ExperienceLevel.beginner;
+                    unawaited(equipment.setExperienceLevel(next));
+                  },
+                ),
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (BuildContext _) => const LocationsPage(),
+                  ),
+                ),
+                child: Text(l10n.locationsTitle),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (BuildContext _) => const EquipmentPage(),
+                  ),
+                ),
+                child: Text(l10n.equipmentTitle),
+              ),
+              PopupMenuButton<_HeaderAction>(
+                tooltip: l10n.ephemerisOpen,
+                icon: const Icon(Icons.more_horiz),
+                onSelected: (_HeaderAction action) {
+                  switch (action) {
+                    case _HeaderAction.wizard:
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => const SetupWizardPage(),
+                        ),
+                      );
+                    case _HeaderAction.ephemeris:
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => const EphemerisPage(),
+                        ),
+                      );
+                  }
+                },
+                itemBuilder: (BuildContext context) =>
+                    <PopupMenuEntry<_HeaderAction>>[
+                      PopupMenuItem<_HeaderAction>(
+                        value: _HeaderAction.wizard,
+                        child: Text(l10n.homeOpenWizard),
+                      ),
+                      PopupMenuItem<_HeaderAction>(
+                        value: _HeaderAction.ephemeris,
+                        child: Text(l10n.ephemerisOpen),
+                      ),
+                    ],
+              ),
+              const SizedBox(width: 4),
+            ],
+          ),
+          body: site == null
+              ? _EmptySiteView(equipmentBook: eqBook)
+              : _TonightBody(
+                  site: site,
+                  equipmentBook: eqBook,
+                  state: state,
+                  controller: _controller,
+                  now: widget.now,
+                  liveNow: widget.liveNow,
+                ),
+        );
+      },
+    );
+  }
+}
+
+enum _HeaderAction { wizard, ephemeris }
+
+class _ModeToggleButton extends StatelessWidget {
+  const _ModeToggleButton({required this.level, required this.onToggle});
+
+  final ExperienceLevel level;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final bool isAdvanced = level == ExperienceLevel.advanced;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: OutlinedButton(
+        key: const ValueKey<String>('tonight-mode-toggle'),
+        onPressed: onToggle,
+        style: OutlinedButton.styleFrom(
+          side: BorderSide(color: isAdvanced ? p.accent : p.rule),
+          foregroundColor: isAdvanced ? p.accent : p.text,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          minimumSize: const Size(0, 32),
+        ),
+        child: Text(
+          isAdvanced ? l10n.experienceAdvanced : l10n.experienceBeginner,
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptySiteView extends StatelessWidget {
+  const _EmptySiteView({required this.equipmentBook});
+
+  final EquipmentBook equipmentBook;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                l10n.homeNoLocation,
+                style: text.labelMedium?.copyWith(color: p.muted),
+              ),
+              const SizedBox(height: 6),
+              Text(l10n.tonightSetupPromptTitle, style: text.headlineSmall),
+              const SizedBox(height: 8),
+              Text(
+                l10n.tonightSetupPromptBody,
+                style: text.bodyMedium?.copyWith(color: p.muted),
+              ),
+              const SizedBox(height: 20),
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: <Widget>[
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext _) => const SetupWizardPage(),
+                      ),
+                    ),
+                    child: Text(l10n.homeOpenWizard),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext _) => const LocationsPage(),
+                      ),
+                    ),
+                    child: Text(l10n.homeChooseLocation),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext _) => const EphemerisPage(),
+                      ),
+                    ),
+                    child: Text(l10n.ephemerisOpen),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TonightBody extends StatelessWidget {
+  const _TonightBody({
+    required this.site,
+    required this.equipmentBook,
+    required this.state,
+    required this.controller,
+    this.now,
+    this.liveNow = true,
+  });
+
+  final ObservingSite site;
+  final EquipmentBook equipmentBook;
+  final TonightState state;
+  final TonightController controller;
+  final DateTime? now;
+  final bool liveNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final TonightPlan? plan = state.plan;
+    final List<PlannedTarget> filtered = state.filteredTargets;
+    final LocalDate todayLocal = LocalDate.forObservingInstant(
+      controller.nowUtc,
+      site.timeZoneId,
+    );
+    final LocalDate activeDate = state.eveningDate ?? todayLocal;
+    final bool isTonight = activeDate == todayLocal;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 960),
+        child: CustomScrollView(
+          slivers: <Widget>[
+            // Date & site/equipment context strip.
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: _ContextBar(
+                  site: site,
+                  equipmentBook: equipmentBook,
+                  activeDate: activeDate,
+                  isTonight: isTonight,
+                  onPrev: controller.previousNight,
+                  onNext: controller.nextNight,
+                  onResetTonight: controller.resetToTonight,
+                ),
+              ),
+            ),
+
+            if (state.loading && plan == null)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Text(
+                    l10n.tonightCalculating,
+                    style: text.bodyMedium?.copyWith(color: p.muted),
+                  ),
+                ),
+              )
+            else if (state.error != null && plan == null)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          l10n.tonightLoadFailed,
+                          style: text.bodyMedium?.copyWith(color: p.signal),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: () => controller.syncInputs(
+                            site: site,
+                            instrument: equipmentBook.activeInstrument,
+                            force: true,
+                          ),
+                          child: Text(l10n.tonightRetry),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            else if (plan != null) ...<Widget>[
+              // Tonight Summary Card.
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: TonightSummaryCard(
+                    plan: plan,
+                    selectedTargetId: state.selectedTargetId,
+                    onSelectTarget: controller.selectTarget,
+                    now: now,
+                    liveNow: liveNow,
+                  ),
+                ),
+              ),
+
+              // Filter & Sort bar.
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: _FilterSortBar(
+                    selectedCategory: state.category,
+                    onlyVisible: state.onlyVisible,
+                    sort: state.sort,
+                    count: filtered.length,
+                    onCategoryChanged: controller.setCategory,
+                    onOnlyVisibleChanged: (bool v) =>
+                        controller.setOnlyVisible(onlyVisible: v),
+                    onSortChanged: controller.setSort,
+                  ),
+                ),
+              ),
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Divider(height: AppTheme.hairline, color: p.rule),
+                ),
+              ),
+
+              // Target list or empty-filter message.
+              if (filtered.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      l10n.tonightEmptyFilter,
+                      style: text.bodyMedium?.copyWith(color: p.muted),
+                    ),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                  sliver: SliverList.builder(
+                    itemCount: filtered.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final PlannedTarget target = filtered[index];
+                      return TonightTargetRow(
+                        target: target,
+                        viewport: plan.viewport,
+                        timeZoneId: site.timeZoneId,
+                        experienceLevel: equipmentBook.experienceLevel,
+                        selected: target.candidate.id == state.selectedTargetId,
+                        now: now,
+                        onTap: () =>
+                            controller.selectTarget(target.candidate.id),
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContextBar extends StatelessWidget {
+  const _ContextBar({
+    required this.site,
+    required this.equipmentBook,
+    required this.activeDate,
+    required this.isTonight,
+    required this.onPrev,
+    required this.onNext,
+    required this.onResetTonight,
+  });
+
+  final ObservingSite site;
+  final EquipmentBook equipmentBook;
+  final LocalDate activeDate;
+  final bool isTonight;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+  final VoidCallback onResetTonight;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    final EquipmentProfile? activeEq = equipmentBook.selected;
+
+    final String equipmentLabel = activeEq == null
+        ? l10n.tonightDefaultEquipment
+        : '${activeEq.name} · ${EquipmentFormat.profileFigures(activeEq)}';
+
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      runSpacing: 8,
+      children: <Widget>[
+        // Date stepper.
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            IconButton(
+              key: const ValueKey<String>('tonight-prev-night'),
+              tooltip: l10n.tonightPrevNight,
+              onPressed: onPrev,
+              icon: const Icon(Icons.chevron_left, size: 20),
+              visualDensity: VisualDensity.compact,
+            ),
+            Text(activeDate.iso, style: sn.figures(size: 14)),
+            IconButton(
+              key: const ValueKey<String>('tonight-next-night'),
+              tooltip: l10n.tonightNextNight,
+              onPressed: onNext,
+              icon: const Icon(Icons.chevron_right, size: 20),
+              visualDensity: VisualDensity.compact,
+            ),
+            if (!isTonight)
+              TextButton(
+                onPressed: onResetTonight,
+                child: Text(l10n.tonightJumpTonight),
+              ),
+          ],
+        ),
+        // Active site & equipment summary.
+        Wrap(
+          spacing: 10,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            Text(site.name, style: text.bodySmall?.copyWith(color: p.text)),
+            Text(
+              '${SkyFormat.latitude(site.latitudeDeg)}  '
+              '${SkyFormat.longitude(site.longitudeDeg)}',
+              style: sn.figures(size: 12, muted: true),
+            ),
+            Text(
+              equipmentLabel,
+              style: text.bodySmall?.copyWith(color: p.muted),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _FilterSortBar extends StatelessWidget {
+  const _FilterSortBar({
+    required this.selectedCategory,
+    required this.onlyVisible,
+    required this.sort,
+    required this.count,
+    required this.onCategoryChanged,
+    required this.onOnlyVisibleChanged,
+    required this.onSortChanged,
+  });
+
+  final TargetCategory? selectedCategory;
+  final bool onlyVisible;
+  final TonightSort sort;
+  final int count;
+  final ValueChanged<TargetCategory?> onCategoryChanged;
+  final ValueChanged<bool> onOnlyVisibleChanged;
+  final ValueChanged<TonightSort> onSortChanged;
+
+  static const List<TargetCategory?> _categories = <TargetCategory?>[
+    null,
+    TargetCategory.planet,
+    TargetCategory.galaxy,
+    TargetCategory.nebula,
+    TargetCategory.cluster,
+    TargetCategory.star,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: <Widget>[
+            for (final TargetCategory? cat in _categories)
+              ChoiceChip(
+                key: ValueKey<String>('tonight-cat-${cat?.name ?? 'all'}'),
+                label: Text(TonightFormat.categoryLabel(cat, l10n)),
+                selected: selectedCategory == cat,
+                showCheckmark: false,
+                side: BorderSide(
+                  color: selectedCategory == cat ? p.accent : p.rule,
+                ),
+                labelStyle: text.labelMedium?.copyWith(
+                  color: selectedCategory == cat ? p.accent : p.text,
+                ),
+                onSelected: (_) => onCategoryChanged(cat),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: <Widget>[
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                FilterChip(
+                  key: const ValueKey<String>('tonight-visible-toggle'),
+                  label: Text(
+                    onlyVisible
+                        ? l10n.tonightFilterVisibleOnly
+                        : l10n.tonightFilterShowAll,
+                  ),
+                  selected: onlyVisible,
+                  showCheckmark: false,
+                  side: BorderSide(color: onlyVisible ? p.accent : p.rule),
+                  labelStyle: text.labelMedium?.copyWith(
+                    color: onlyVisible ? p.accent : p.text,
+                  ),
+                  onSelected: onOnlyVisibleChanged,
+                ),
+                PopupMenuButton<TonightSort>(
+                  key: const ValueKey<String>('tonight-sort-button'),
+                  onSelected: onSortChanged,
+                  itemBuilder: (BuildContext context) =>
+                      <PopupMenuEntry<TonightSort>>[
+                        for (final TonightSort s in TonightSort.values)
+                          PopupMenuItem<TonightSort>(
+                            value: s,
+                            child: Text(TonightFormat.sortLabel(s, l10n)),
+                          ),
+                      ],
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: p.rule),
+                      borderRadius: BorderRadius.circular(AppTheme.radius),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          '${l10n.tonightSortLabel}: ',
+                          style: text.labelSmall?.copyWith(color: p.muted),
+                        ),
+                        Text(
+                          TonightFormat.sortLabel(sort, l10n),
+                          style: text.labelMedium?.copyWith(color: p.text),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(Icons.arrow_drop_down, size: 18, color: p.muted),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Text(
+              l10n.tonightTargetCount(count),
+              style: sn.figures(size: 12, muted: true),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

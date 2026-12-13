@@ -787,6 +787,243 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wizardFinish => '完成設定';
+
+  @override
+  String get tonightPrevNight => '前一晚';
+
+  @override
+  String get tonightNextNight => '下一晚';
+
+  @override
+  String get tonightJumpTonight => '今晚';
+
+  @override
+  String get tonightCalculating => '正在計算今晚天象…';
+
+  @override
+  String get tonightLoadFailed => '無法產生觀測清單，請確認地點設定後重試。';
+
+  @override
+  String get tonightRetry => '重試';
+
+  @override
+  String get tonightSetupPromptTitle => '先設定觀測地點即可開始';
+
+  @override
+  String get tonightSetupPromptBody =>
+      '設定地點與器材後，觀星手帖就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
+
+  @override
+  String get tonightDefaultEquipment => '肉眼（預設）';
+
+  @override
+  String get tonightSummaryHeading => '今晚天況總結';
+
+  @override
+  String get tonightSuitabilityExcellent => '絕佳觀測夜';
+
+  @override
+  String get tonightSuitabilityGood => '條件良好';
+
+  @override
+  String get tonightSuitabilityFair => '尚可觀測';
+
+  @override
+  String get tonightSuitabilityPoor => '條件偏嚴苛';
+
+  @override
+  String get tonightSuitabilityDaylight => '極晝，無暗夜';
+
+  @override
+  String get tonightDarkWindow => '暗夜時段';
+
+  @override
+  String get tonightDarkWindowNone => '太陽不落';
+
+  @override
+  String get tonightMoonLabel => '月光';
+
+  @override
+  String tonightMoonWaxing(int pct) {
+    return '$pct% 漸盈';
+  }
+
+  @override
+  String tonightMoonWaning(int pct) {
+    return '$pct% 漸虧';
+  }
+
+  @override
+  String get tonightMoonBelowDark => '暗夜時段月亮在地平線下';
+
+  @override
+  String get tonightSkyLabel => '光害';
+
+  @override
+  String tonightSkyBortle(int bortle) {
+    return '波特爾 $bortle 級';
+  }
+
+  @override
+  String get tonightTopPicks => '今晚推薦';
+
+  @override
+  String get tonightTopPicksNone => '目前器材與天況下沒有達到可觀測門檻的目標。';
+
+  @override
+  String get tonightCategoryAll => '全部';
+
+  @override
+  String get tonightCategoryPlanet => '行星與月球';
+
+  @override
+  String get tonightCategoryGalaxy => '星系';
+
+  @override
+  String get tonightCategoryNebula => '星雲';
+
+  @override
+  String get tonightCategoryCluster => '星團';
+
+  @override
+  String get tonightCategoryStar => '亮星';
+
+  @override
+  String get tonightFilterVisibleOnly => '只看可見';
+
+  @override
+  String get tonightFilterShowAll => '含偏暗目標';
+
+  @override
+  String get tonightSortLabel => '排序';
+
+  @override
+  String get tonightSortSchedule => '建議順序';
+
+  @override
+  String get tonightSortScore => '可觀測度';
+
+  @override
+  String get tonightSortAltitude => '最高高度';
+
+  @override
+  String get tonightSortMagnitude => '亮度';
+
+  @override
+  String get tonightSortBestTime => '最佳時段';
+
+  @override
+  String tonightTargetCount(int count) {
+    return '$count 個目標';
+  }
+
+  @override
+  String get tonightEmptyFilter => '沒有符合條件的目標，可切換分類或顯示偏暗目標。';
+
+  @override
+  String tonightScheduledSlot(String window) {
+    return '排程 $window';
+  }
+
+  @override
+  String tonightBestAt(String time) {
+    return '最佳 $time';
+  }
+
+  @override
+  String tonightVisibleWindow(String window) {
+    return '可見 $window';
+  }
+
+  @override
+  String tonightBeginnerDirection(String direction, int fists) {
+    return '往$direction，約 $fists 個拳頭高';
+  }
+
+  @override
+  String tonightBeginnerHorizon(String direction) {
+    return '在$direction低空，貼近地平線';
+  }
+
+  @override
+  String tonightBeginnerOverhead(String direction) {
+    return '接近天頂（$direction）';
+  }
+
+  @override
+  String get tonightDifficultyEasy => '容易';
+
+  @override
+  String get tonightDifficultyModerate => '適中';
+
+  @override
+  String get tonightDifficultyHard => '進階';
+
+  @override
+  String get tonightDifficultyFaint => '過暗';
+
+  @override
+  String get tonightLimitingAltitude => '高度偏低';
+
+  @override
+  String get tonightLimitingTwilight => '暮光干擾';
+
+  @override
+  String get tonightLimitingMoonlight => '月光干擾';
+
+  @override
+  String get tonightLimitingSky => '光害限制';
+
+  @override
+  String get tonightLimitingAperture => '口徑不足';
+
+  @override
+  String get compassN => '北方';
+
+  @override
+  String get compassNE => '東北方';
+
+  @override
+  String get compassE => '東方';
+
+  @override
+  String get compassSE => '東南方';
+
+  @override
+  String get compassS => '南方';
+
+  @override
+  String get compassSW => '西南方';
+
+  @override
+  String get compassW => '西方';
+
+  @override
+  String get compassNW => '西北方';
+
+  @override
+  String get tonightAdvScore => '評分';
+
+  @override
+  String get tonightAdvMag => '星等';
+
+  @override
+  String get tonightAdvSb => '面亮度';
+
+  @override
+  String get tonightAdvAltAz => '高度 / 方位';
+
+  @override
+  String get tonightAdvAirmass => '大氣質量';
+
+  @override
+  String get tonightAdvMargin => '能見餘裕';
+
+  @override
+  String get tonightAdvSky => '天空亮度';
+
+  @override
+  String get tonightAdvRaDec => '赤經 / 赤緯';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1571,4 +1808,241 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get wizardFinish => '完成設定';
+
+  @override
+  String get tonightPrevNight => '前一晚';
+
+  @override
+  String get tonightNextNight => '下一晚';
+
+  @override
+  String get tonightJumpTonight => '今晚';
+
+  @override
+  String get tonightCalculating => '正在計算今晚天象…';
+
+  @override
+  String get tonightLoadFailed => '無法產生觀測清單，請確認地點設定後重試。';
+
+  @override
+  String get tonightRetry => '重試';
+
+  @override
+  String get tonightSetupPromptTitle => '先設定觀測地點即可開始';
+
+  @override
+  String get tonightSetupPromptBody =>
+      '設定地點與器材後，觀星手帖就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
+
+  @override
+  String get tonightDefaultEquipment => '肉眼（預設）';
+
+  @override
+  String get tonightSummaryHeading => '今晚天況總結';
+
+  @override
+  String get tonightSuitabilityExcellent => '絕佳觀測夜';
+
+  @override
+  String get tonightSuitabilityGood => '條件良好';
+
+  @override
+  String get tonightSuitabilityFair => '尚可觀測';
+
+  @override
+  String get tonightSuitabilityPoor => '條件偏嚴苛';
+
+  @override
+  String get tonightSuitabilityDaylight => '極晝，無暗夜';
+
+  @override
+  String get tonightDarkWindow => '暗夜時段';
+
+  @override
+  String get tonightDarkWindowNone => '太陽不落';
+
+  @override
+  String get tonightMoonLabel => '月光';
+
+  @override
+  String tonightMoonWaxing(int pct) {
+    return '$pct% 漸盈';
+  }
+
+  @override
+  String tonightMoonWaning(int pct) {
+    return '$pct% 漸虧';
+  }
+
+  @override
+  String get tonightMoonBelowDark => '暗夜時段月亮在地平線下';
+
+  @override
+  String get tonightSkyLabel => '光害';
+
+  @override
+  String tonightSkyBortle(int bortle) {
+    return '波特爾 $bortle 級';
+  }
+
+  @override
+  String get tonightTopPicks => '今晚推薦';
+
+  @override
+  String get tonightTopPicksNone => '目前器材與天況下沒有達到可觀測門檻的目標。';
+
+  @override
+  String get tonightCategoryAll => '全部';
+
+  @override
+  String get tonightCategoryPlanet => '行星與月球';
+
+  @override
+  String get tonightCategoryGalaxy => '星系';
+
+  @override
+  String get tonightCategoryNebula => '星雲';
+
+  @override
+  String get tonightCategoryCluster => '星團';
+
+  @override
+  String get tonightCategoryStar => '亮星';
+
+  @override
+  String get tonightFilterVisibleOnly => '只看可見';
+
+  @override
+  String get tonightFilterShowAll => '含偏暗目標';
+
+  @override
+  String get tonightSortLabel => '排序';
+
+  @override
+  String get tonightSortSchedule => '建議順序';
+
+  @override
+  String get tonightSortScore => '可觀測度';
+
+  @override
+  String get tonightSortAltitude => '最高高度';
+
+  @override
+  String get tonightSortMagnitude => '亮度';
+
+  @override
+  String get tonightSortBestTime => '最佳時段';
+
+  @override
+  String tonightTargetCount(int count) {
+    return '$count 個目標';
+  }
+
+  @override
+  String get tonightEmptyFilter => '沒有符合條件的目標，可切換分類或顯示偏暗目標。';
+
+  @override
+  String tonightScheduledSlot(String window) {
+    return '排程 $window';
+  }
+
+  @override
+  String tonightBestAt(String time) {
+    return '最佳 $time';
+  }
+
+  @override
+  String tonightVisibleWindow(String window) {
+    return '可見 $window';
+  }
+
+  @override
+  String tonightBeginnerDirection(String direction, int fists) {
+    return '往$direction，約 $fists 個拳頭高';
+  }
+
+  @override
+  String tonightBeginnerHorizon(String direction) {
+    return '在$direction低空，貼近地平線';
+  }
+
+  @override
+  String tonightBeginnerOverhead(String direction) {
+    return '接近天頂（$direction）';
+  }
+
+  @override
+  String get tonightDifficultyEasy => '容易';
+
+  @override
+  String get tonightDifficultyModerate => '適中';
+
+  @override
+  String get tonightDifficultyHard => '進階';
+
+  @override
+  String get tonightDifficultyFaint => '過暗';
+
+  @override
+  String get tonightLimitingAltitude => '高度偏低';
+
+  @override
+  String get tonightLimitingTwilight => '暮光干擾';
+
+  @override
+  String get tonightLimitingMoonlight => '月光干擾';
+
+  @override
+  String get tonightLimitingSky => '光害限制';
+
+  @override
+  String get tonightLimitingAperture => '口徑不足';
+
+  @override
+  String get compassN => '北方';
+
+  @override
+  String get compassNE => '東北方';
+
+  @override
+  String get compassE => '東方';
+
+  @override
+  String get compassSE => '東南方';
+
+  @override
+  String get compassS => '南方';
+
+  @override
+  String get compassSW => '西南方';
+
+  @override
+  String get compassW => '西方';
+
+  @override
+  String get compassNW => '西北方';
+
+  @override
+  String get tonightAdvScore => '評分';
+
+  @override
+  String get tonightAdvMag => '星等';
+
+  @override
+  String get tonightAdvSb => '面亮度';
+
+  @override
+  String get tonightAdvAltAz => '高度 / 方位';
+
+  @override
+  String get tonightAdvAirmass => '大氣質量';
+
+  @override
+  String get tonightAdvMargin => '能見餘裕';
+
+  @override
+  String get tonightAdvSky => '天空亮度';
+
+  @override
+  String get tonightAdvRaDec => '赤經 / 赤緯';
 }

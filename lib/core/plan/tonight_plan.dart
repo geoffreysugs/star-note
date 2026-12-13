@@ -1,0 +1,902 @@
+// Builds a complete night's observing plan for a site, date, and instrument:
+// twilight timetable, sky darkness, moon conditions, scored targets across
+// the night, and an optimised observing schedule.
+
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import '../../ui/timeline/twilight_segments.dart'
+    show TimeSpan, TwilightTimeline;
+import '../astro/astro_engine.dart';
+import '../astro/night.dart';
+import '../astro/types.dart';
+import '../data/catalog_database.dart';
+import '../geo/observing_site.dart';
+import '../geo/time_zone_rules.dart';
+import '../sky/observability.dart';
+import '../sky/sky_brightness.dart';
+import '../sky/sky_model.dart';
+import 'night_schedule.dart';
+
+/// Broad target category used for filtering the nightly list.
+enum TargetCategory {
+  planet,
+  galaxy,
+  nebula,
+  cluster,
+  star;
+
+  /// Maps an OpenNGC object type code to a [TargetCategory].
+  static TargetCategory fromDsoType(String type) => switch (type) {
+    'G' || 'GGroup' || 'GPair' || 'GTrpl' => TargetCategory.galaxy,
+    'OCl' || 'GCl' || '*Ass' => TargetCategory.cluster,
+    'PN' ||
+    'HII' ||
+    'EmN' ||
+    'RfN' ||
+    'SNR' ||
+    'Neb' ||
+    'Cl+N' ||
+    'DrkN' ||
+    'Nova' => TargetCategory.nebula,
+    _ => TargetCategory.star,
+  };
+}
+
+/// Sort order for the nightly target list.
+enum TonightSort {
+  /// Scheduled targets in observing order first, then remaining by score.
+  schedule,
+
+  /// Highest observability score first.
+  score,
+
+  /// Highest peak altitude first.
+  altitude,
+
+  /// Brightest (lowest magnitude) first.
+  magnitude,
+
+  /// Earliest best observing time first.
+  bestTime,
+}
+
+/// Eight-point compass direction for plain-language sky guidance.
+enum CompassDirection {
+  n,
+  ne,
+  e,
+  se,
+  s,
+  sw,
+  w,
+  nw;
+
+  static CompassDirection fromAzimuth(double azimuthDeg) {
+    final double wrapped = ((azimuthDeg % 360) + 360) % 360;
+    final int sector = ((wrapped + 22.5) ~/ 45) % 8;
+    return CompassDirection.values[sector];
+  }
+}
+
+/// Overall observing suitability for the night.
+enum NightSuitability { excellent, good, fair, poor, daylight }
+
+/// Local calendar date (year, month, day) of an observing evening.
+class LocalDate {
+  const LocalDate(this.year, this.month, this.day);
+
+  /// The observing evening date for [utcNow] in [timeZoneId].
+  ///
+  /// Before 06:00 local time, "tonight" still refers to the evening that began
+  /// yesterday so an observer out past midnight sees the current night.
+  factory LocalDate.forObservingInstant(DateTime utcNow, String timeZoneId) {
+    final DateTime utc = utcNow.toUtc();
+    final Duration offset = TimeZoneRules.offsetAt(timeZoneId, utc);
+    final DateTime local = utc.add(offset);
+    final DateTime evening = local.hour < 6
+        ? local.subtract(const Duration(days: 1))
+        : local;
+    return LocalDate(evening.year, evening.month, evening.day);
+  }
+
+  final int year;
+  final int month;
+  final int day;
+
+  /// Shifts by [days] calendar days.
+  LocalDate addDays(int days) {
+    final DateTime shifted = DateTime.utc(
+      year,
+      month,
+      day,
+    ).add(Duration(days: days));
+    return LocalDate(shifted.year, shifted.month, shifted.day);
+  }
+
+  /// ISO `YYYY-MM-DD` label.
+  String get iso =>
+      '${year.toString().padLeft(4, '0')}-'
+      '${month.toString().padLeft(2, '0')}-'
+      '${day.toString().padLeft(2, '0')}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is LocalDate &&
+      other.year == year &&
+      other.month == month &&
+      other.day == day;
+
+  @override
+  int get hashCode => Object.hash(year, month, day);
+
+  @override
+  String toString() => iso;
+}
+
+/// Immutable, isolate-safe candidate target loaded from the catalogue or
+/// solar system.
+class CatalogCandidate {
+  const CatalogCandidate({
+    required this.id,
+    required this.designation,
+    required this.category,
+    this.secondaryDesignation,
+    this.englishName,
+    this.chineseName,
+    this.dsoType,
+    this.constellation,
+    this.spectralType,
+    this.raHours,
+    this.decDeg,
+    this.photometry,
+    this.solarSystemBody,
+    this.messierNumber,
+    this.caldwellNumber,
+  });
+
+  factory CatalogCandidate.fromDso(DsoRow row) {
+    final String primary = row.messier != null
+        ? 'M${row.messier}'
+        : (row.caldwell != null ? 'C${row.caldwell}' : row.des);
+    final String? secondary = primary == row.des ? null : row.des;
+    final String? en = (row.names != null && row.names!.isNotEmpty)
+        ? row.names!.first
+        : null;
+    return CatalogCandidate(
+      id: row.id,
+      designation: primary,
+      secondaryDesignation: secondary,
+      englishName: en,
+      chineseName: row.zh,
+      category: TargetCategory.fromDsoType(row.type),
+      dsoType: row.type,
+      constellation: row.con.isEmpty ? null : row.con,
+      raHours: row.ra / 15.0,
+      decDeg: row.dec,
+      photometry: TargetPhotometry.fromCatalog(
+        vmag: row.vmag,
+        bmag: row.bmag,
+        majorArcmin: row.maj,
+        minorArcmin: row.min,
+      ),
+      messierNumber: row.messier,
+      caldwellNumber: row.caldwell,
+    );
+  }
+
+  factory CatalogCandidate.fromStar(StarRow row) {
+    final String? bayerCon = row.bayer != null && row.bayer!.isNotEmpty
+        ? (row.con != null && row.con!.isNotEmpty
+              ? '${row.bayer} ${row.con}'
+              : row.bayer)
+        : null;
+    final String? hrDes = row.hr != null ? 'HR ${row.hr}' : null;
+    final String? hipDes = row.hip != null ? 'HIP ${row.hip}' : null;
+    final String designation = bayerCon ?? hrDes ?? hipDes ?? 'HYG ${row.id}';
+    return CatalogCandidate(
+      id: 'HYG${row.id}',
+      designation: designation,
+      secondaryDesignation: bayerCon != null ? (hrDes ?? hipDes) : null,
+      englishName: row.name,
+      chineseName: row.zh,
+      category: TargetCategory.star,
+      constellation: row.con,
+      spectralType: row.sp,
+      raHours: row.ra / 15.0,
+      decDeg: row.dec,
+      photometry: TargetPhotometry(magnitude: row.mag),
+    );
+  }
+
+  factory CatalogCandidate.fromBody(Body body) => CatalogCandidate(
+    id: 'body:${body.name}',
+    designation: _bodySymbol(body),
+    category: TargetCategory.planet,
+    solarSystemBody: body,
+  );
+
+  final String id;
+
+  /// Primary catalogue designation (e.g. `M42`, `NGC 224`, `α CMa`, `♃`).
+  final String designation;
+
+  /// Secondary catalogue code when [designation] is Messier/Caldwell/Bayer.
+  final String? secondaryDesignation;
+
+  final String? englishName;
+  final String? chineseName;
+  final TargetCategory category;
+  final String? dsoType;
+  final String? constellation;
+  final String? spectralType;
+  final double? raHours;
+  final double? decDeg;
+  final TargetPhotometry? photometry;
+  final Body? solarSystemBody;
+  final int? messierNumber;
+  final int? caldwellNumber;
+
+  bool get isSolarSystem => solarSystemBody != null;
+
+  static String _bodySymbol(Body body) => switch (body) {
+    Body.mercury => '☿',
+    Body.venus => '♀',
+    Body.mars => '♂',
+    Body.jupiter => '♃',
+    Body.saturn => '♄',
+    Body.uranus => '♅',
+    Body.neptune => '♆',
+    Body.pluto => '♇',
+    Body.sun => '☉',
+    Body.moon => '☽',
+  };
+}
+
+/// Moon conditions across the planned night.
+class MoonNightSummary {
+  const MoonNightSummary({
+    required this.phaseAngleDeg,
+    required this.illuminatedFraction,
+    required this.isWaxing,
+    required this.maxAltitudeDeg,
+    required this.isUpDuringDark,
+    this.rise,
+    this.set,
+  });
+
+  final double phaseAngleDeg;
+  final double illuminatedFraction;
+  final bool isWaxing;
+  final double maxAltitudeDeg;
+  final bool isUpDuringDark;
+  final DateTime? rise;
+  final DateTime? set;
+}
+
+/// One scored target across the night.
+class PlannedTarget {
+  const PlannedTarget({
+    required this.candidate,
+    required this.raHours,
+    required this.decDeg,
+    required this.magnitude,
+    required this.bestScore,
+    required this.bestTime,
+    required this.bestPosition,
+    required this.bestLimitingFactor,
+    required this.peakAltitudeDeg,
+    required this.visibleSpans,
+    required this.track,
+    this.surfaceBrightness,
+    this.bestAirmass,
+    this.bestSkyMpsas,
+    this.bestMarginMag,
+    this.peakTime,
+    this.scheduled,
+    this.scheduleIndex,
+  });
+
+  final CatalogCandidate candidate;
+  final double raHours;
+  final double decDeg;
+  final double magnitude;
+  final double? surfaceBrightness;
+  final double bestScore;
+  final DateTime bestTime;
+  final Horizontal bestPosition;
+  final double? bestAirmass;
+  final double? bestSkyMpsas;
+  final double? bestMarginMag;
+  final LimitingFactor bestLimitingFactor;
+  final double peakAltitudeDeg;
+  final DateTime? peakTime;
+  final List<TimeSpan> visibleSpans;
+  final TargetTrack track;
+  final ScheduledObservation? scheduled;
+  final int? scheduleIndex;
+
+  bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
+  bool get isScheduled => scheduled != null;
+
+  /// Position at the scheduled start when scheduled, otherwise at best time.
+  Horizontal get effectivePosition => scheduled?.position ?? bestPosition;
+
+  /// Start of the scheduled slot when scheduled, otherwise best time.
+  DateTime get effectiveTime => scheduled?.start ?? bestTime;
+
+  /// Approximate height above the horizon in outstretched fists (~10° each).
+  int get fistsAboveHorizon =>
+      (effectivePosition.altitudeDeg / 10).round().clamp(0, 9);
+
+  CompassDirection get compassDirection =>
+      CompassDirection.fromAzimuth(effectivePosition.azimuthDeg);
+
+  /// Apparent altitude samples across the night grid for [AltitudeSparkline].
+  List<double> get altitudesDeg => <double>[
+    for (final Horizontal p in track.positions) p.altitudeDeg,
+  ];
+}
+
+/// Complete computed observing plan for one night.
+class TonightPlan {
+  const TonightPlan({
+    required this.site,
+    required this.eveningDate,
+    required this.night,
+    required this.viewport,
+    required this.grid,
+    required this.darkSky,
+    required this.skyGlowCovered,
+    required this.instrument,
+    required this.moon,
+    required this.suitabilityScore,
+    required this.suitability,
+    required this.schedule,
+    required this.targets,
+    required this.topRecommendations,
+    required this.visibleCount,
+  });
+
+  final ObservingSite site;
+  final LocalDate eveningDate;
+  final NightWindow night;
+  final TimeSpan viewport;
+  final NightGrid grid;
+  final SkyBrightness darkSky;
+  final bool skyGlowCovered;
+  final Instrument instrument;
+  final MoonNightSummary moon;
+  final int suitabilityScore;
+  final NightSuitability suitability;
+  final NightSchedule schedule;
+  final List<PlannedTarget> targets;
+  final List<PlannedTarget> topRecommendations;
+  final int visibleCount;
+
+  /// Filters and sorts [targets] without mutating the plan.
+  List<PlannedTarget> query({
+    TargetCategory? category,
+    bool onlyVisible = true,
+    TonightSort sort = TonightSort.schedule,
+  }) {
+    final List<PlannedTarget> list = <PlannedTarget>[
+      for (final PlannedTarget t in targets)
+        if ((category == null || t.candidate.category == category) &&
+            (!onlyVisible || t.isVisible))
+          t,
+    ];
+    list.sort((PlannedTarget a, PlannedTarget b) => _compare(a, b, sort));
+    return list;
+  }
+
+  static int _compare(PlannedTarget a, PlannedTarget b, TonightSort sort) {
+    final int primary = switch (sort) {
+      TonightSort.schedule => _compareSchedule(a, b),
+      TonightSort.score => b.bestScore.compareTo(a.bestScore),
+      TonightSort.altitude => b.peakAltitudeDeg.compareTo(a.peakAltitudeDeg),
+      TonightSort.magnitude => a.magnitude.compareTo(b.magnitude),
+      TonightSort.bestTime => a.effectiveTime.compareTo(b.effectiveTime),
+    };
+    if (primary != 0) {
+      return primary;
+    }
+    final int scoreTie = b.bestScore.compareTo(a.bestScore);
+    if (scoreTie != 0) {
+      return scoreTie;
+    }
+    return a.candidate.id.compareTo(b.candidate.id);
+  }
+
+  static int _compareSchedule(PlannedTarget a, PlannedTarget b) {
+    final int? ia = a.scheduleIndex;
+    final int? ib = b.scheduleIndex;
+    if (ia != null && ib != null) {
+      return ia.compareTo(ib);
+    }
+    if (ia != null) {
+      return -1;
+    }
+    if (ib != null) {
+      return 1;
+    }
+    return b.bestScore.compareTo(a.bestScore);
+  }
+}
+
+/// Computes a [TonightPlan] from site, date, instrument, dark-sky brightness,
+/// and candidate targets.
+abstract final class TonightPlanner {
+  /// Minimum observability score to count as visible with the active setup.
+  static const double visibleThreshold = 40;
+
+  /// Sampling cadence across the night viewport.
+  static const Duration gridStep = Duration(minutes: 10);
+
+  /// Maximum number of top visible targets passed to the local-search
+  /// scheduler so planning finishes in a few milliseconds.
+  static const int maxScheduledCandidates = 24;
+
+  /// Standard solar-system targets included in every night plan.
+  static List<CatalogCandidate> solarSystemCandidates() => <CatalogCandidate>[
+    CatalogCandidate.fromBody(Body.moon),
+    for (final Body b in Body.planets) CatalogCandidate.fromBody(b),
+  ];
+
+  /// Loads default DSO + bright-star candidates from [db] and prepends the
+  /// solar-system bodies.
+  static Future<List<CatalogCandidate>> loadCandidates(
+    CatalogDatabase db, {
+    double maxDsoMag = 12.0,
+    double maxStarMag = 3.0,
+  }) async {
+    final List<DsoRow> dsos = await db.dsoCandidates(maxMag: maxDsoMag);
+    final List<StarRow> stars = await db.starsBrighterThan(maxStarMag);
+    return <CatalogCandidate>[
+      ...solarSystemCandidates(),
+      for (final DsoRow r in dsos) CatalogCandidate.fromDso(r),
+      for (final StarRow s in stars) CatalogCandidate.fromStar(s),
+    ];
+  }
+
+  /// Synchronously builds a [TonightPlan]. Safe to call in a background
+  /// isolate because it only touches FFI [AstroEngine] and plain Dart values.
+  static TonightPlan build({
+    required ObservingSite site,
+    required LocalDate eveningDate,
+    required Instrument instrument,
+    required SkyBrightness darkSky,
+    required List<CatalogCandidate> candidates,
+    bool skyGlowCovered = true,
+    double minAltitudeDeg = 10,
+  }) {
+    final Observer observer = Observer(
+      latitudeDeg: site.latitudeDeg,
+      longitudeDeg: site.longitudeDeg,
+      elevationM: site.elevationM,
+    );
+    final DateTime localNoon = TimeZoneRules.localToUtc(
+      site.timeZoneId,
+      eveningDate.year,
+      eveningDate.month,
+      eveningDate.day,
+      12,
+    );
+    final NightWindow night = NightWindow.compute(observer, localNoon);
+    final TimeSpan viewport = TwilightTimeline.defaultViewport(night);
+    final int sampleCount = math.max(
+      2,
+      (viewport.duration.inMinutes / gridStep.inMinutes).ceil() + 1,
+    );
+    final NightGrid grid = NightGrid(
+      start: viewport.start,
+      step: gridStep,
+      count: sampleCount,
+    );
+
+    // 1. Sample Sun and Moon at every grid instant.
+    final List<DateTime> times = <DateTime>[
+      for (int i = 0; i < sampleCount; i++) grid.start.add(grid.step * i),
+    ];
+    final Float64List sunAlt = Float64List(sampleCount);
+    final List<MoonState> moonStates = <MoonState>[];
+    double moonMaxAlt = -90;
+    bool moonUpDuringDark = false;
+    final ({DateTime from, DateTime to})? darkest = night.darkestPeriod;
+
+    for (int i = 0; i < sampleCount; i++) {
+      final DateTime t = times[i];
+      sunAlt[i] = AstroEngine.position(
+        Body.sun,
+        t,
+        observer,
+        refraction: false,
+      ).horizontal.altitudeDeg;
+      final MoonState m = MoonState.at(t, observer);
+      moonStates.add(m);
+      final double mAlt = m.position.horizontal.altitudeDeg;
+      if (mAlt > moonMaxAlt) {
+        moonMaxAlt = mAlt;
+      }
+      if (mAlt > 0 &&
+          darkest != null &&
+          !t.isBefore(darkest.from) &&
+          !t.isAfter(darkest.to)) {
+        moonUpDuringDark = true;
+      }
+    }
+
+    final MoonState midnightMoon = MoonState.at(night.solarMidnight, observer);
+    final double searchDays =
+        viewport.duration.inMilliseconds / Duration.millisecondsPerDay;
+    final DateTime? moonRise = AstroEngine.nextRise(
+      Body.moon,
+      observer,
+      viewport.start,
+      limitDays: searchDays,
+    );
+    final DateTime? moonSet = AstroEngine.nextSet(
+      Body.moon,
+      observer,
+      viewport.start,
+      limitDays: searchDays,
+    );
+    final MoonNightSummary moonSummary = MoonNightSummary(
+      phaseAngleDeg: midnightMoon.phaseAngleDeg,
+      illuminatedFraction: midnightMoon.illuminatedFraction,
+      isWaxing: midnightMoon.isWaxing,
+      maxAltitudeDeg: moonMaxAlt,
+      isUpDuringDark: moonUpDuringDark,
+      rise: moonRise,
+      set: moonSet,
+    );
+
+    // 2. Partition solar-system vs fixed candidates.
+    final List<CatalogCandidate> solarCandidates = <CatalogCandidate>[];
+    final List<CatalogCandidate> fixedCandidates = <CatalogCandidate>[];
+    for (final CatalogCandidate c in candidates) {
+      if (c.isSolarSystem) {
+        solarCandidates.add(c);
+      } else if (c.raHours != null &&
+          c.decDeg != null &&
+          c.photometry != null) {
+        fixedCandidates.add(c);
+      }
+    }
+
+    final List<PlannedTarget> scoredTargets = <PlannedTarget>[];
+
+    // 3. Score solar-system bodies.
+    for (final CatalogCandidate c in solarCandidates) {
+      final Body body = c.solarSystemBody!;
+      final Illumination illum = AstroEngine.illumination(
+        body,
+        night.solarMidnight,
+      );
+      final TargetPhotometry photo = TargetPhotometry(
+        magnitude: illum.magnitude,
+      );
+      final List<double> scores = List<double>.filled(sampleCount, 0);
+      final List<Horizontal> positions = List<Horizontal>.filled(
+        sampleCount,
+        const Horizontal(0, -90),
+      );
+      final List<Equatorial> eqs = List<Equatorial>.filled(
+        sampleCount,
+        const Equatorial(0, 0),
+      );
+      final List<Observability> obsList = <Observability>[];
+      double peakAlt = -90;
+      int peakIdx = -1;
+
+      for (int i = 0; i < sampleCount; i++) {
+        final BodyPosition pos = body == Body.moon
+            ? moonStates[i].position
+            : AstroEngine.position(body, times[i], observer);
+        positions[i] = pos.horizontal;
+        eqs[i] = pos.j2000;
+        if (pos.horizontal.altitudeDeg > peakAlt) {
+          peakAlt = pos.horizontal.altitudeDeg;
+          peakIdx = i;
+        }
+        final MoonGeometry? moonGeom = body == Body.moon
+            ? null
+            : _moonGeometry(moonStates[i], pos.j2000);
+        final Observability obs = ObservabilityModel.score(
+          target: photo,
+          altitudeDeg: pos.horizontal.altitudeDeg,
+          darkSky: darkSky,
+          sunAltitudeDeg: sunAlt[i],
+          instrument: instrument,
+          moon: moonGeom,
+          minAltitudeDeg: minAltitudeDeg,
+        );
+        scores[i] = obs.score;
+        obsList.add(obs);
+      }
+
+      if (peakAlt <= 0) {
+        continue;
+      }
+      final int bestIdx = _bestSampleIndex(scores, positions);
+      final Observability bestObs = obsList[bestIdx];
+      final TargetTrack track = TargetTrack(
+        id: c.id,
+        scores: scores,
+        positions: positions,
+      );
+      scoredTargets.add(
+        PlannedTarget(
+          candidate: c,
+          raHours: eqs[bestIdx].raHours,
+          decDeg: eqs[bestIdx].decDeg,
+          magnitude: photo.magnitude,
+          bestScore: bestObs.score,
+          bestTime: times[bestIdx],
+          bestPosition: positions[bestIdx],
+          bestAirmass: airmass(positions[bestIdx].altitudeDeg),
+          bestSkyMpsas: bestObs.sky?.mpsas,
+          bestMarginMag: bestObs.marginMag,
+          bestLimitingFactor: bestObs.limitingFactor,
+          peakAltitudeDeg: peakAlt,
+          peakTime: peakIdx >= 0 ? times[peakIdx] : null,
+          visibleSpans: TimeSpan.aboveThreshold(
+            start: grid.start,
+            step: grid.step,
+            values: scores,
+            threshold: visibleThreshold,
+          ),
+          track: track,
+        ),
+      );
+    }
+
+    // 4. Batch-compute fixed objects across all grid instants.
+    final int nFixed = fixedCandidates.length;
+    if (nFixed > 0) {
+      final Float64List raArr = Float64List(nFixed);
+      final Float64List decArr = Float64List(nFixed);
+      final List<Equatorial> eqs = <Equatorial>[];
+      for (int k = 0; k < nFixed; k++) {
+        final double ra = fixedCandidates[k].raHours!;
+        final double dec = fixedCandidates[k].decDeg!;
+        raArr[k] = ra;
+        decArr[k] = dec;
+        eqs.add(Equatorial(ra, dec));
+      }
+
+      // Compute horizon positions per step (one native FFI call per step).
+      final List<Float64List> azByStep = <Float64List>[];
+      final List<Float64List> altByStep = <Float64List>[];
+      for (int i = 0; i < sampleCount; i++) {
+        final ({Float64List azimuthDeg, Float64List altitudeDeg}) h =
+            AstroEngine.fixedHorizon(raArr, decArr, times[i], observer);
+        azByStep.add(h.azimuthDeg);
+        altByStep.add(h.altitudeDeg);
+      }
+
+      for (int k = 0; k < nFixed; k++) {
+        double peakAlt = -90;
+        int peakIdx = -1;
+        for (int i = 0; i < sampleCount; i++) {
+          final double alt = altByStep[i][k];
+          if (alt > peakAlt) {
+            peakAlt = alt;
+            peakIdx = i;
+          }
+        }
+        if (peakAlt <= 0) {
+          continue;
+        }
+
+        final CatalogCandidate c = fixedCandidates[k];
+        final TargetPhotometry photo = c.photometry!;
+        final Equatorial eq = eqs[k];
+        final List<double> scores = List<double>.filled(sampleCount, 0);
+        final List<Horizontal> positions = List<Horizontal>.filled(
+          sampleCount,
+          const Horizontal(0, -90),
+        );
+        int bestIdx = 0;
+        double bestScore = -1;
+        Observability? bestObs;
+
+        for (int i = 0; i < sampleCount; i++) {
+          final double alt = altByStep[i][k];
+          final double az = azByStep[i][k];
+          positions[i] = Horizontal(az, alt);
+          final Observability obs = ObservabilityModel.score(
+            target: photo,
+            altitudeDeg: alt,
+            darkSky: darkSky,
+            sunAltitudeDeg: sunAlt[i],
+            instrument: instrument,
+            moon: _moonGeometry(moonStates[i], eq),
+            minAltitudeDeg: minAltitudeDeg,
+          );
+          scores[i] = obs.score;
+          if (obs.score > bestScore ||
+              (obs.score == bestScore &&
+                  alt > positions[bestIdx].altitudeDeg)) {
+            bestScore = obs.score;
+            bestIdx = i;
+            bestObs = obs;
+          }
+        }
+
+        final Observability resolvedBest = bestObs!;
+        final TargetTrack track = TargetTrack(
+          id: c.id,
+          scores: scores,
+          positions: positions,
+        );
+        scoredTargets.add(
+          PlannedTarget(
+            candidate: c,
+            raHours: eq.raHours,
+            decDeg: eq.decDeg,
+            magnitude: photo.magnitude,
+            surfaceBrightness: photo.isExtended
+                ? photo.meanSurfaceBrightness
+                : null,
+            bestScore: resolvedBest.score,
+            bestTime: times[bestIdx],
+            bestPosition: positions[bestIdx],
+            bestAirmass: airmass(positions[bestIdx].altitudeDeg),
+            bestSkyMpsas: resolvedBest.sky?.mpsas,
+            bestMarginMag: resolvedBest.marginMag,
+            bestLimitingFactor: resolvedBest.limitingFactor,
+            peakAltitudeDeg: peakAlt,
+            peakTime: peakIdx >= 0 ? times[peakIdx] : null,
+            visibleSpans: TimeSpan.aboveThreshold(
+              start: grid.start,
+              step: grid.step,
+              values: scores,
+              threshold: visibleThreshold,
+            ),
+            track: track,
+          ),
+        );
+      }
+    }
+
+    // 5. Schedule the top visible candidates into an observing order.
+    final List<PlannedTarget> visiblePool =
+        <PlannedTarget>[
+          for (final PlannedTarget t in scoredTargets)
+            if (t.isVisible) t,
+        ]..sort((PlannedTarget a, PlannedTarget b) {
+          final int cmp = b.bestScore.compareTo(a.bestScore);
+          return cmp != 0 ? cmp : a.candidate.id.compareTo(b.candidate.id);
+        });
+
+    final List<TargetTrack> scheduleTracks = <TargetTrack>[
+      for (final PlannedTarget t in visiblePool.take(maxScheduledCandidates))
+        t.track,
+    ];
+    final NightSchedule schedule = scheduleTracks.isEmpty
+        ? const NightSchedule(
+            entries: <ScheduledObservation>[],
+            unscheduled: <String>[],
+            value: 0,
+          )
+        : NightScheduler.plan(grid: grid, tracks: scheduleTracks);
+
+    final Map<String, ({ScheduledObservation entry, int index})> scheduledById =
+        <String, ({ScheduledObservation entry, int index})>{
+          for (int i = 0; i < schedule.entries.length; i++)
+            schedule.entries[i].id: (entry: schedule.entries[i], index: i),
+        };
+
+    final List<PlannedTarget> finalTargets = <PlannedTarget>[
+      for (final PlannedTarget t in scoredTargets)
+        if (scheduledById.containsKey(t.candidate.id))
+          PlannedTarget(
+            candidate: t.candidate,
+            raHours: t.raHours,
+            decDeg: t.decDeg,
+            magnitude: t.magnitude,
+            surfaceBrightness: t.surfaceBrightness,
+            bestScore: t.bestScore,
+            bestTime: t.bestTime,
+            bestPosition: t.bestPosition,
+            bestAirmass: t.bestAirmass,
+            bestSkyMpsas: t.bestSkyMpsas,
+            bestMarginMag: t.bestMarginMag,
+            bestLimitingFactor: t.bestLimitingFactor,
+            peakAltitudeDeg: t.peakAltitudeDeg,
+            peakTime: t.peakTime,
+            visibleSpans: t.visibleSpans,
+            track: t.track,
+            scheduled: scheduledById[t.candidate.id]!.entry,
+            scheduleIndex: scheduledById[t.candidate.id]!.index,
+          )
+        else
+          t,
+    ];
+
+    final Map<String, PlannedTarget> byId = <String, PlannedTarget>{
+      for (final PlannedTarget t in finalTargets) t.candidate.id: t,
+    };
+    final List<PlannedTarget> topRecommendations = <PlannedTarget>[
+      for (final ScheduledObservation e in schedule.entries.take(3))
+        if (byId.containsKey(e.id)) byId[e.id]!,
+    ];
+    if (topRecommendations.isEmpty) {
+      topRecommendations.addAll(visiblePool.take(3));
+    }
+
+    final ({int score, NightSuitability rating}) suitability =
+        _evaluateSuitability(night: night, darkSky: darkSky, moon: moonSummary);
+
+    return TonightPlan(
+      site: site,
+      eveningDate: eveningDate,
+      night: night,
+      viewport: viewport,
+      grid: grid,
+      darkSky: darkSky,
+      skyGlowCovered: skyGlowCovered,
+      instrument: instrument,
+      moon: moonSummary,
+      suitabilityScore: suitability.score,
+      suitability: suitability.rating,
+      schedule: schedule,
+      targets: List<PlannedTarget>.unmodifiable(finalTargets),
+      topRecommendations: List<PlannedTarget>.unmodifiable(topRecommendations),
+      visibleCount: visiblePool.length,
+    );
+  }
+
+  static MoonGeometry? _moonGeometry(MoonState moon, Equatorial targetJ2000) {
+    if (!moon.isUp) {
+      return null;
+    }
+    return MoonGeometry(
+      altitudeDeg: moon.position.horizontal.altitudeDeg,
+      phaseAngleDeg: MoonGeometry.fromElongationPhase(moon.phaseAngleDeg),
+      separationDeg: moon.separationFromDeg(targetJ2000),
+    );
+  }
+
+  static int _bestSampleIndex(List<double> scores, List<Horizontal> positions) {
+    int best = 0;
+    for (int i = 1; i < scores.length; i++) {
+      if (scores[i] > scores[best] ||
+          (scores[i] == scores[best] &&
+              positions[i].altitudeDeg > positions[best].altitudeDeg)) {
+        best = i;
+      }
+    }
+    return best;
+  }
+
+  static ({int score, NightSuitability rating}) _evaluateSuitability({
+    required NightWindow night,
+    required SkyBrightness darkSky,
+    required MoonNightSummary moon,
+  }) {
+    if (night.darkness == Darkness.polarDay) {
+      return (score: 0, rating: NightSuitability.daylight);
+    }
+    final double darknessPts = switch (night.darkness) {
+      Darkness.astronomical => 40,
+      Darkness.nautical => 28,
+      Darkness.civil => 15,
+      Darkness.bright => 5,
+      Darkness.polarDay => 0,
+    };
+    final double skyPts = ((darkSky.mpsas - 17.0) / 5.0).clamp(0.0, 1.0) * 35.0;
+    final double moonPts = moon.isUpDuringDark
+        ? 25.0 * (1.0 - 0.8 * moon.illuminatedFraction.clamp(0.0, 1.0))
+        : 25.0;
+    final int total = (darknessPts + skyPts + moonPts).round().clamp(0, 100);
+    final NightSuitability rating = switch (total) {
+      >= 75 => NightSuitability.excellent,
+      >= 55 => NightSuitability.good,
+      >= 35 => NightSuitability.fair,
+      _ => NightSuitability.poor,
+    };
+    return (score: total, rating: rating);
+  }
+}

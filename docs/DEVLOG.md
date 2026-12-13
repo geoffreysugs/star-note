@@ -2,6 +2,30 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
+- 核心規劃引擎：`lib/core/plan/tonight_plan.dart`、`lib/core/data/catalog_database.dart`
+  - `CatalogDatabase.dsoCandidates()` 查詢 Messier、Caldwell 與星等 ≤ 12.0 的深空候選天體；搭配亮星（≤ 3.0 等）與太陽系七大行星＋月球組成 `CatalogCandidate`（純 Dart 結構、可進背景 isolate）。
+  - `TonightPlanner.build()` 以當地正午起算 `NightWindow`、每 10 分鐘取樣太陽與月球狀態並以 `AstroEngine.fixedHorizon` 批次計算地平座標，經 `ObservabilityModel.score` 評分並對前 24 名可見目標執行 `NightScheduler.plan` 排出觀測順序，同時計算整晚適合度、暗夜時段、月光摘要與前三推薦。
+  - `TonightPlan.query()` 提供純函式分類篩選（全部／行星與月球／星系／星雲／星團／亮星）、可見性開關（只看可見／含偏暗目標）與五種排序（建議順序／可觀測度／最高高度／亮度／最佳時段）。
+  - `LocalDate.forObservingInstant()` 處理凌晨 06:00 前仍屬前一晚觀測夜的規則；極晝情境回傳 `NightSuitability.daylight` 不崩潰。
+- 清單頁與狀態管理：`lib/features/tonight/`（`tonight_controller.dart`、`tonight_format.dart`、`tonight_summary_card.dart`、`tonight_target_row.dart`、`tonight_page.dart`）
+  - `TonightController` 監聽地點與設備變更，懶載入 `catalog.sqlite` 與 `skyglow.bin`，於背景 `Isolate.run` 重算並以遞增世代編號丟棄過期結果；提供前一晚／下一晚／回今晚日期切換。
+  - `TonightSummaryCard`：以細線格線呈現今晚適合度、暗夜時段、月相與光害等級（Bortle / SQM），內嵌 `NightTimeline` 顯示晨昏色帶與排程目標，下方列前三推薦。
+  - `TonightTargetRow`：星表帳本風格列，右側附 `AltitudeSparkline` 與等寬評分；新手模式顯示白話方位與拳頭高度、難度標籤與主要限制因素；進階模式顯示高度／方位、星等、面亮度、大氣質量、能見餘裕、天空亮度與 J2000 赤經赤緯。
+  - `TonightPage` 取代 `lib/app.dart` 的 `_PlaceholderHome` 成為首頁，未設地點時顯示引導設定精靈與星曆核對入口，頂部新手／進階切換直接同步並持久化至 `EquipmentController`。
+- 多語系：`lib/l10n/app_en.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/app_zh.arb` 補齊所有今晚清單、分類、排序、方位與新手／進階文案並重新產生 `lib/l10n/generated/`。
+- 測試：`test/core/plan/tonight_plan_test.dart`（9 項，含真實 `catalog.sqlite`＋`skyglow.bin` 端對端驗證與極晝測試）、`test/features/tonight/tonight_page_test.dart`（3 項，涵蓋空地點引導、篩選／排序／雙模式／日期切換、360dp 手機與 1440px 桌機紅光繁中排版）。
+- DESIGN.md §8 審美檢查清單：
+  - 灰階下層次清楚（襯線標題、細線分隔、次要字級分明）✓
+  - 唯一強調色為黃銅色（`palette.accent`），`good`/`signal` 僅用於條件狀態 ✓
+  - 無純裝飾元素、無漸層、無毛玻璃、無卡片大陰影、無 emoji（使用古典符號 `☽`、`♃` 等）✓
+  - 所有時間、座標、星等、評分與數量皆採等寬表格數字（`sn.figures`）✓
+  - 以今晚資料、晨昏時間軸與高度曲線為主角，具天文台觀測手帖辨識度 ✓
+  - 紅光模式下全部元素沿用 `Palette.red` token，無硬編碼非紅色彩 ✓
+  - 360dp 窄寬度（含修正 `_TopPickChip` 長中文名溢出）與 1440px Windows 桌機寬度皆通過測試無溢出 ✓
+- 待注意：點擊目標目前僅做選取強調，完整目標卡片與詳細頁將於 T1.9 實作。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 466 項全過、`flutter build windows --debug` 建置通過。
+
 ## 2026-12-14 — 處理審查 ee8344c（OSM 圖磚快取 ImageCache 淘汰與背景清理）
 - `lib/core/geo/tile_cache.dart`：
   - `_CachedTileImageProvider._loadAsync` 在 `on TileLoadCancelledException` 回傳透明佔位圖前與 `on Object` 重拋前，皆排程 `scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(this))`，避免被取消的圖磚以透明圖留在 Flutter `ImageCache` 造成回到同區域時持續空白。

@@ -5,25 +5,18 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
-import 'core/equipment/equipment_profile.dart';
 import 'core/equipment/equipment_store.dart';
-import 'core/geo/observing_site.dart';
 import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
-import 'features/debug/ephemeris_page.dart';
 import 'features/equipment/equipment_controller.dart';
-import 'features/equipment/equipment_page.dart';
-import 'features/equipment/equipment_presets_l10n.dart';
-import 'features/equipment/setup_wizard_page.dart';
-import 'features/location/locations_page.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/locale_controller.dart';
+import 'features/tonight/tonight_controller.dart';
+import 'features/tonight/tonight_page.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
-import 'ui/format/sky_format.dart';
 import 'ui/theme/app_theme.dart';
-import 'ui/theme/palette.dart';
 
 /// Root widget of Star Note.
 class StarNoteApp extends StatefulWidget {
@@ -33,6 +26,7 @@ class StarNoteApp extends StatefulWidget {
     this.appearanceController,
     this.siteController,
     this.equipmentController,
+    this.tonightController,
     this.timeZones,
     this.placeSearch,
     this.mapTileProviderBuilder,
@@ -51,6 +45,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Saved equipment profiles and experience level; in memory when omitted.
   final EquipmentController? equipmentController;
+
+  /// Nightly observing plan controller; created internally when omitted.
+  final TonightController? tonightController;
 
   /// Coordinate → time zone grid; loaded from assets when not given.
   final TimeZoneGridSource? timeZones;
@@ -134,144 +131,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
               child: child ?? const SizedBox.shrink(),
             ),
           ),
-          home: widget.home ?? const _PlaceholderHome(),
-        );
-      },
-    );
-  }
-}
-
-/// Temporary home until the Tonight screen exists (T1.7).
-class _PlaceholderHome extends StatelessWidget {
-  const _PlaceholderHome();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final Palette p = StarNoteTheme.of(context).palette;
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              l10n.appTitle,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.appSubtitle,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: p.muted),
-            ),
-            const SizedBox(height: 24),
-            const _CurrentSite(),
-            const SizedBox(height: 16),
-            const _CurrentEquipment(),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              children: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext _) => const SetupWizardPage(),
-                    ),
-                  ),
-                  child: Text(l10n.homeOpenWizard),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (BuildContext _) => const EphemerisPage(),
-                    ),
-                  ),
-                  child: Text(l10n.ephemerisOpen),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The location in use, with a way to change it.
-class _CurrentSite extends StatelessWidget {
-  const _CurrentSite();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final StarNoteTheme sn = StarNoteTheme.of(context);
-    final SiteController sites = LocationScope.of(context).sites;
-    return ListenableBuilder(
-      listenable: sites,
-      builder: (BuildContext context, Widget? _) {
-        final ObservingSite? site = sites.value.selected;
-        return Column(
-          children: <Widget>[
-            Text(
-              site?.name ?? l10n.homeNoLocation,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            if (site != null)
-              Text(
-                '${SkyFormat.latitude(site.latitudeDeg)}  '
-                '${SkyFormat.longitude(site.longitudeDeg)}',
-                style: sn.figures(size: 12, muted: true),
-              ),
-            TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (BuildContext _) => const LocationsPage(),
-                ),
-              ),
-              child: Text(l10n.homeChooseLocation),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// The equipment profile in use, with a way to change it.
-class _CurrentEquipment extends StatelessWidget {
-  const _CurrentEquipment();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final StarNoteTheme sn = StarNoteTheme.of(context);
-    final EquipmentController equipment = EquipmentScope.of(context);
-    return ListenableBuilder(
-      listenable: equipment,
-      builder: (BuildContext context, Widget? _) {
-        final EquipmentBook book = equipment.value;
-        final EquipmentProfile? active = book.selected;
-        return Column(
-          children: <Widget>[
-            Text(
-              active?.name ?? l10n.homeNoEquipment,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            if (active != null)
-              Text(
-                '${EquipmentFormat.profileFigures(active)}  '
-                '${EquipmentFormat.experience(book.experienceLevel, l10n)}',
-                style: sn.figures(size: 12, muted: true),
-              ),
-            TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (BuildContext _) => const EquipmentPage(),
-                ),
-              ),
-              child: Text(l10n.homeChooseEquipment),
-            ),
-          ],
+          home:
+              widget.home ?? TonightPage(controller: widget.tonightController),
         );
       },
     );

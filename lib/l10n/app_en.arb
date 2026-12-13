@@ -1096,5 +1096,349 @@
   "wizardFinish": "Finish",
   "@wizardFinish": {
     "description": "Primary button on the final wizard step."
+  },
+  "tonightPrevNight": "Previous night",
+  "@tonightPrevNight": {
+    "description": "Button to shift the observing plan to the previous evening."
+  },
+  "tonightNextNight": "Next night",
+  "@tonightNextNight": {
+    "description": "Button to shift the observing plan to the next evening."
+  },
+  "tonightJumpTonight": "Tonight",
+  "@tonightJumpTonight": {
+    "description": "Button to jump back to tonight's observing plan."
+  },
+  "tonightCalculating": "Calculating tonight’s sky…",
+  "@tonightCalculating": {
+    "description": "Status message while the nightly plan is computing."
+  },
+  "tonightLoadFailed": "Could not build the observing list. Check your location and try again.",
+  "@tonightLoadFailed": {
+    "description": "Error message when building the nightly plan fails."
+  },
+  "tonightRetry": "Retry",
+  "@tonightRetry": {
+    "description": "Button to retry building the nightly plan."
+  },
+  "tonightSetupPromptTitle": "Set your observing site to begin",
+  "@tonightSetupPromptTitle": {
+    "description": "Empty-state heading when no observing site is saved yet."
+  },
+  "tonightSetupPromptBody": "Choose a location and instrument so Star Note can calculate twilight, sky darkness, and what you can actually see tonight.",
+  "@tonightSetupPromptBody": {
+    "description": "Empty-state body when no observing site is saved yet."
+  },
+  "tonightDefaultEquipment": "Naked eye (default)",
+  "@tonightDefaultEquipment": {
+    "description": "Label when no equipment profile is saved and naked-eye defaults are used."
+  },
+  "tonightSummaryHeading": "Tonight’s sky",
+  "@tonightSummaryHeading": {
+    "description": "Heading of the summary card at the top of the Tonight screen."
+  },
+  "tonightSuitabilityExcellent": "Excellent night",
+  "@tonightSuitabilityExcellent": {
+    "description": "Overall suitability rating for a dark, low-moon night."
+  },
+  "tonightSuitabilityGood": "Good conditions",
+  "@tonightSuitabilityGood": {
+    "description": "Overall suitability rating for a good observing night."
+  },
+  "tonightSuitabilityFair": "Fair conditions",
+  "@tonightSuitabilityFair": {
+    "description": "Overall suitability rating for a moderate observing night."
+  },
+  "tonightSuitabilityPoor": "Challenging sky",
+  "@tonightSuitabilityPoor": {
+    "description": "Overall suitability rating for a bright or heavily moonlit night."
+  },
+  "tonightSuitabilityDaylight": "No astronomical night",
+  "@tonightSuitabilityDaylight": {
+    "description": "Overall suitability rating during polar day."
+  },
+  "tonightDarkWindow": "Darkness",
+  "@tonightDarkWindow": {
+    "description": "Summary metric label for the darkest observing window."
+  },
+  "tonightDarkWindowNone": "Sun stays up",
+  "@tonightDarkWindowNone": {
+    "description": "Displayed when there is no dark period (polar day)."
+  },
+  "tonightMoonLabel": "Moon",
+  "@tonightMoonLabel": {
+    "description": "Summary metric label for lunar illumination."
+  },
+  "tonightMoonWaxing": "{pct}% waxing",
+  "@tonightMoonWaxing": {
+    "description": "Moon illumination percentage while waxing.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightMoonWaning": "{pct}% waning",
+  "@tonightMoonWaning": {
+    "description": "Moon illumination percentage while waning.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightMoonBelowDark": "Below horizon during dark hours",
+  "@tonightMoonBelowDark": {
+    "description": "Note when the Moon does not rise during the darkest window."
+  },
+  "tonightSkyLabel": "Sky",
+  "@tonightSkyLabel": {
+    "description": "Summary metric label for site light pollution."
+  },
+  "tonightSkyBortle": "Bortle {bortle}",
+  "@tonightSkyBortle": {
+    "description": "Bortle dark-sky class label.",
+    "placeholders": {
+      "bortle": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightTopPicks": "Top picks",
+  "@tonightTopPicks": {
+    "description": "Subheading for the top three recommended targets in the summary card."
+  },
+  "tonightTopPicksNone": "No targets clear the visibility threshold with the current setup.",
+  "@tonightTopPicksNone": {
+    "description": "Shown when no targets reach the visibility threshold."
+  },
+  "tonightCategoryAll": "All",
+  "@tonightCategoryAll": {
+    "description": "Filter chip showing all target categories."
+  },
+  "tonightCategoryPlanet": "Solar System",
+  "@tonightCategoryPlanet": {
+    "description": "Filter chip for planets and the Moon."
+  },
+  "tonightCategoryGalaxy": "Galaxies",
+  "@tonightCategoryGalaxy": {
+    "description": "Filter chip for galaxies."
+  },
+  "tonightCategoryNebula": "Nebulae",
+  "@tonightCategoryNebula": {
+    "description": "Filter chip for nebulae."
+  },
+  "tonightCategoryCluster": "Clusters",
+  "@tonightCategoryCluster": {
+    "description": "Filter chip for open and globular clusters."
+  },
+  "tonightCategoryStar": "Stars",
+  "@tonightCategoryStar": {
+    "description": "Filter chip for bright stars."
+  },
+  "tonightFilterVisibleOnly": "Visible only",
+  "@tonightFilterVisibleOnly": {
+    "description": "Filter toggle keeping only targets visible with the current instrument."
+  },
+  "tonightFilterShowAll": "Include faint",
+  "@tonightFilterShowAll": {
+    "description": "Filter toggle showing all above-horizon targets including faint ones."
+  },
+  "tonightSortLabel": "Sort",
+  "@tonightSortLabel": {
+    "description": "Label for the target sort control."
+  },
+  "tonightSortSchedule": "Observing order",
+  "@tonightSortSchedule": {
+    "description": "Sort option: scheduled observing order first."
+  },
+  "tonightSortScore": "Observability",
+  "@tonightSortScore": {
+    "description": "Sort option: highest observability score first."
+  },
+  "tonightSortAltitude": "Highest altitude",
+  "@tonightSortAltitude": {
+    "description": "Sort option: highest peak altitude first."
+  },
+  "tonightSortMagnitude": "Brightest",
+  "@tonightSortMagnitude": {
+    "description": "Sort option: brightest visual magnitude first."
+  },
+  "tonightSortBestTime": "Best time",
+  "@tonightSortBestTime": {
+    "description": "Sort option: earliest best observing time first."
+  },
+  "tonightTargetCount": "{count} targets",
+  "@tonightTargetCount": {
+    "description": "Count of targets currently matching the active filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightEmptyFilter": "No targets match this filter. Try another category or include faint targets.",
+  "@tonightEmptyFilter": {
+    "description": "Shown when the active filters yield an empty target list."
+  },
+  "tonightScheduledSlot": "Scheduled {window}",
+  "@tonightScheduledSlot": {
+    "description": "Badge showing the scheduled observing slot for a target.",
+    "placeholders": {
+      "window": {
+        "type": "String",
+        "example": "21:20–21:35"
+      }
+    }
+  },
+  "tonightBestAt": "Best {time}",
+  "@tonightBestAt": {
+    "description": "Time of best observability for a target.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "22:40"
+      }
+    }
+  },
+  "tonightVisibleWindow": "Visible {window}",
+  "@tonightVisibleWindow": {
+    "description": "Time window during which a target is visible.",
+    "placeholders": {
+      "window": {
+        "type": "String",
+        "example": "20:10–02:30"
+      }
+    }
+  },
+  "tonightBeginnerDirection": "Look {direction}, about {fists} fists high",
+  "@tonightBeginnerDirection": {
+    "description": "Plain-language sky direction and height in beginner mode.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "fists": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightBeginnerHorizon": "Low toward {direction}, near the horizon",
+  "@tonightBeginnerHorizon": {
+    "description": "Plain-language sky direction when target is very low.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightBeginnerOverhead": "Nearly overhead ({direction})",
+  "@tonightBeginnerOverhead": {
+    "description": "Plain-language sky direction when target is near the zenith.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightDifficultyEasy": "Easy",
+  "@tonightDifficultyEasy": {
+    "description": "Beginner visibility verdict for high-scoring targets."
+  },
+  "tonightDifficultyModerate": "Moderate",
+  "@tonightDifficultyModerate": {
+    "description": "Beginner visibility verdict for medium-scoring targets."
+  },
+  "tonightDifficultyHard": "Challenging",
+  "@tonightDifficultyHard": {
+    "description": "Beginner visibility verdict for borderline targets."
+  },
+  "tonightDifficultyFaint": "Too faint",
+  "@tonightDifficultyFaint": {
+    "description": "Beginner visibility verdict for targets below the visibility threshold."
+  },
+  "tonightLimitingAltitude": "Low altitude",
+  "@tonightLimitingAltitude": {
+    "description": "Limiting factor: target stays too low."
+  },
+  "tonightLimitingTwilight": "Bright twilight",
+  "@tonightLimitingTwilight": {
+    "description": "Limiting factor: sky is still bright with twilight."
+  },
+  "tonightLimitingMoonlight": "Moonlight",
+  "@tonightLimitingMoonlight": {
+    "description": "Limiting factor: scattered moonlight washes out the target."
+  },
+  "tonightLimitingSky": "Light pollution",
+  "@tonightLimitingSky": {
+    "description": "Limiting factor: light pollution limits contrast."
+  },
+  "tonightLimitingAperture": "Needs larger aperture",
+  "@tonightLimitingAperture": {
+    "description": "Limiting factor: target is too faint for the current instrument."
+  },
+  "compassN": "north",
+  "@compassN": {
+    "description": "Compass direction north."
+  },
+  "compassNE": "northeast",
+  "@compassNE": {
+    "description": "Compass direction northeast."
+  },
+  "compassE": "east",
+  "@compassE": {
+    "description": "Compass direction east."
+  },
+  "compassSE": "southeast",
+  "@compassSE": {
+    "description": "Compass direction southeast."
+  },
+  "compassS": "south",
+  "@compassS": {
+    "description": "Compass direction south."
+  },
+  "compassSW": "southwest",
+  "@compassSW": {
+    "description": "Compass direction southwest."
+  },
+  "compassW": "west",
+  "@compassW": {
+    "description": "Compass direction west."
+  },
+  "compassNW": "northwest",
+  "@compassNW": {
+    "description": "Compass direction northwest."
+  },
+  "tonightAdvScore": "Score",
+  "@tonightAdvScore": {
+    "description": "Advanced-mode label for observability score."
+  },
+  "tonightAdvMag": "Mag",
+  "@tonightAdvMag": {
+    "description": "Advanced-mode label for visual magnitude."
+  },
+  "tonightAdvSb": "SB",
+  "@tonightAdvSb": {
+    "description": "Advanced-mode label for surface brightness."
+  },
+  "tonightAdvAltAz": "Alt / Az",
+  "@tonightAdvAltAz": {
+    "description": "Advanced-mode label for altitude and azimuth."
+  },
+  "tonightAdvAirmass": "Airmass",
+  "@tonightAdvAirmass": {
+    "description": "Advanced-mode label for atmospheric airmass."
+  },
+  "tonightAdvMargin": "Margin",
+  "@tonightAdvMargin": {
+    "description": "Advanced-mode label for visibility margin in magnitudes."
+  },
+  "tonightAdvSky": "Sky",
+  "@tonightAdvSky": {
+    "description": "Advanced-mode label for local sky surface brightness."
+  },
+  "tonightAdvRaDec": "RA / Dec",
+  "@tonightAdvRaDec": {
+    "description": "Advanced-mode label for J2000 equatorial coordinates."
   }
 }

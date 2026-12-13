@@ -241,4 +241,21 @@ class CatalogDatabase extends _$CatalogDatabase {
               (Star t) => OrderingTerm.asc(t.id),
             ]))
           .get();
+
+  /// Deep-sky candidates for nightly planning: all Messier and Caldwell
+  /// entries plus other catalogued objects brighter than [maxMag].
+  Future<List<DsoRow>> dsoCandidates({double maxMag = 12.0}) =>
+      (select(dso)
+            ..where(
+              (Dso t) =>
+                  t.messier.isNotNull() |
+                  t.caldwell.isNotNull() |
+                  t.vmag.isSmallerOrEqualValue(maxMag) |
+                  (t.vmag.isNull() &
+                      t.bmag.isSmallerOrEqualValue(maxMag + 0.8)),
+            )
+            ..orderBy(<OrderClauseGenerator<Dso>>[
+              (Dso t) => OrderingTerm.asc(t.id),
+            ]))
+          .get();
 }

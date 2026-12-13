@@ -1571,6 +1571,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish'**
   String get wizardFinish;
+
+  /// Button to shift the observing plan to the previous evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous night'**
+  String get tonightPrevNight;
+
+  /// Button to shift the observing plan to the next evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Next night'**
+  String get tonightNextNight;
+
+  /// Button to jump back to tonight's observing plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get tonightJumpTonight;
+
+  /// Status message while the nightly plan is computing.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating tonight’s sky…'**
+  String get tonightCalculating;
+
+  /// Error message when building the nightly plan fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the observing list. Check your location and try again.'**
+  String get tonightLoadFailed;
+
+  /// Button to retry building the nightly plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get tonightRetry;
+
+  /// Empty-state heading when no observing site is saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your observing site to begin'**
+  String get tonightSetupPromptTitle;
+
+  /// Empty-state body when no observing site is saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location and instrument so Star Note can calculate twilight, sky darkness, and what you can actually see tonight.'**
+  String get tonightSetupPromptBody;
+
+  /// Label when no equipment profile is saved and naked-eye defaults are used.
+  ///
+  /// In en, this message translates to:
+  /// **'Naked eye (default)'**
+  String get tonightDefaultEquipment;
+
+  /// Heading of the summary card at the top of the Tonight screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight’s sky'**
+  String get tonightSummaryHeading;
+
+  /// Overall suitability rating for a dark, low-moon night.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent night'**
+  String get tonightSuitabilityExcellent;
+
+  /// Overall suitability rating for a good observing night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good conditions'**
+  String get tonightSuitabilityGood;
+
+  /// Overall suitability rating for a moderate observing night.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair conditions'**
+  String get tonightSuitabilityFair;
+
+  /// Overall suitability rating for a bright or heavily moonlit night.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenging sky'**
+  String get tonightSuitabilityPoor;
+
+  /// Overall suitability rating during polar day.
+  ///
+  /// In en, this message translates to:
+  /// **'No astronomical night'**
+  String get tonightSuitabilityDaylight;
+
+  /// Summary metric label for the darkest observing window.
+  ///
+  /// In en, this message translates to:
+  /// **'Darkness'**
+  String get tonightDarkWindow;
+
+  /// Displayed when there is no dark period (polar day).
+  ///
+  /// In en, this message translates to:
+  /// **'Sun stays up'**
+  String get tonightDarkWindowNone;
+
+  /// Summary metric label for lunar illumination.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get tonightMoonLabel;
+
+  /// Moon illumination percentage while waxing.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% waxing'**
+  String tonightMoonWaxing(int pct);
+
+  /// Moon illumination percentage while waning.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% waning'**
+  String tonightMoonWaning(int pct);
+
+  /// Note when the Moon does not rise during the darkest window.
+  ///
+  /// In en, this message translates to:
+  /// **'Below horizon during dark hours'**
+  String get tonightMoonBelowDark;
+
+  /// Summary metric label for site light pollution.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get tonightSkyLabel;
+
+  /// Bortle dark-sky class label.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle {bortle}'**
+  String tonightSkyBortle(int bortle);
+
+  /// Subheading for the top three recommended targets in the summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Top picks'**
+  String get tonightTopPicks;
+
+  /// Shown when no targets reach the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets clear the visibility threshold with the current setup.'**
+  String get tonightTopPicksNone;
+
+  /// Filter chip showing all target categories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tonightCategoryAll;
+
+  /// Filter chip for planets and the Moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar System'**
+  String get tonightCategoryPlanet;
+
+  /// Filter chip for galaxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxies'**
+  String get tonightCategoryGalaxy;
+
+  /// Filter chip for nebulae.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebulae'**
+  String get tonightCategoryNebula;
+
+  /// Filter chip for open and globular clusters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clusters'**
+  String get tonightCategoryCluster;
+
+  /// Filter chip for bright stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get tonightCategoryStar;
+
+  /// Filter toggle keeping only targets visible with the current instrument.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible only'**
+  String get tonightFilterVisibleOnly;
+
+  /// Filter toggle showing all above-horizon targets including faint ones.
+  ///
+  /// In en, this message translates to:
+  /// **'Include faint'**
+  String get tonightFilterShowAll;
+
+  /// Label for the target sort control.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get tonightSortLabel;
+
+  /// Sort option: scheduled observing order first.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing order'**
+  String get tonightSortSchedule;
+
+  /// Sort option: highest observability score first.
+  ///
+  /// In en, this message translates to:
+  /// **'Observability'**
+  String get tonightSortScore;
+
+  /// Sort option: highest peak altitude first.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest altitude'**
+  String get tonightSortAltitude;
+
+  /// Sort option: brightest visual magnitude first.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightest'**
+  String get tonightSortMagnitude;
+
+  /// Sort option: earliest best observing time first.
+  ///
+  /// In en, this message translates to:
+  /// **'Best time'**
+  String get tonightSortBestTime;
+
+  /// Count of targets currently matching the active filters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} targets'**
+  String tonightTargetCount(int count);
+
+  /// Shown when the active filters yield an empty target list.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets match this filter. Try another category or include faint targets.'**
+  String get tonightEmptyFilter;
+
+  /// Badge showing the scheduled observing slot for a target.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled {window}'**
+  String tonightScheduledSlot(String window);
+
+  /// Time of best observability for a target.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {time}'**
+  String tonightBestAt(String time);
+
+  /// Time window during which a target is visible.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible {window}'**
+  String tonightVisibleWindow(String window);
+
+  /// Plain-language sky direction and height in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Look {direction}, about {fists} fists high'**
+  String tonightBeginnerDirection(String direction, int fists);
+
+  /// Plain-language sky direction when target is very low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low toward {direction}, near the horizon'**
+  String tonightBeginnerHorizon(String direction);
+
+  /// Plain-language sky direction when target is near the zenith.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearly overhead ({direction})'**
+  String tonightBeginnerOverhead(String direction);
+
+  /// Beginner visibility verdict for high-scoring targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get tonightDifficultyEasy;
+
+  /// Beginner visibility verdict for medium-scoring targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get tonightDifficultyModerate;
+
+  /// Beginner visibility verdict for borderline targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenging'**
+  String get tonightDifficultyHard;
+
+  /// Beginner visibility verdict for targets below the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Too faint'**
+  String get tonightDifficultyFaint;
+
+  /// Limiting factor: target stays too low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low altitude'**
+  String get tonightLimitingAltitude;
+
+  /// Limiting factor: sky is still bright with twilight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright twilight'**
+  String get tonightLimitingTwilight;
+
+  /// Limiting factor: scattered moonlight washes out the target.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlight'**
+  String get tonightLimitingMoonlight;
+
+  /// Limiting factor: light pollution limits contrast.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution'**
+  String get tonightLimitingSky;
+
+  /// Limiting factor: target is too faint for the current instrument.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs larger aperture'**
+  String get tonightLimitingAperture;
+
+  /// Compass direction north.
+  ///
+  /// In en, this message translates to:
+  /// **'north'**
+  String get compassN;
+
+  /// Compass direction northeast.
+  ///
+  /// In en, this message translates to:
+  /// **'northeast'**
+  String get compassNE;
+
+  /// Compass direction east.
+  ///
+  /// In en, this message translates to:
+  /// **'east'**
+  String get compassE;
+
+  /// Compass direction southeast.
+  ///
+  /// In en, this message translates to:
+  /// **'southeast'**
+  String get compassSE;
+
+  /// Compass direction south.
+  ///
+  /// In en, this message translates to:
+  /// **'south'**
+  String get compassS;
+
+  /// Compass direction southwest.
+  ///
+  /// In en, this message translates to:
+  /// **'southwest'**
+  String get compassSW;
+
+  /// Compass direction west.
+  ///
+  /// In en, this message translates to:
+  /// **'west'**
+  String get compassW;
+
+  /// Compass direction northwest.
+  ///
+  /// In en, this message translates to:
+  /// **'northwest'**
+  String get compassNW;
+
+  /// Advanced-mode label for observability score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get tonightAdvScore;
+
+  /// Advanced-mode label for visual magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Mag'**
+  String get tonightAdvMag;
+
+  /// Advanced-mode label for surface brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'SB'**
+  String get tonightAdvSb;
+
+  /// Advanced-mode label for altitude and azimuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt / Az'**
+  String get tonightAdvAltAz;
+
+  /// Advanced-mode label for atmospheric airmass.
+  ///
+  /// In en, this message translates to:
+  /// **'Airmass'**
+  String get tonightAdvAirmass;
+
+  /// Advanced-mode label for visibility margin in magnitudes.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin'**
+  String get tonightAdvMargin;
+
+  /// Advanced-mode label for local sky surface brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get tonightAdvSky;
+
+  /// Advanced-mode label for J2000 equatorial coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'RA / Dec'**
+  String get tonightAdvRaDec;
 }
 
 class _AppLocalizationsDelegate
