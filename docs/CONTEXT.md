@@ -54,6 +54,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
     已處理：睡眠設為永不；2026-12-13 經使用者同意，Windows 更新設為「有人登入時不自動重開機」（原則 NoAutoRebootWithLoggedOnUsers=1），使用時段 06:00–24:00。更新要裝完需使用者自己找時間重開。
   - **狀態網頁** http://127.0.0.1:8765/ （只讀，每 5 秒更新）：這一輪 agy 正在讀／跑什麼、agy 額度、模型與今日用量、任務進度、git、待處理審查、autopilot.log。
     登入 Windows 時自動啟動（工作排程 StarNote-Dashboard），程式在 `tool/dashboard/`。
+    手機／筆電經 Tailscale 看：**http://desktop-d2ln49c.taila42532.ts.net:8765/**（`tailscale serve --bg --http=8765 http://127.0.0.1:8765`，只有自己的 tailnet 連得到，不開防火牆；要用名稱連，用 IP 會 404；關閉：`tailscale serve --http=8765 off`）。
   - 啟動後桌機會開一個「Star Note 自動接力」視窗，即時顯示 agy 每一步；對話結束或 SSH 斷線都不影響它。桌機必須有人登入 Windows。
   - **自動接力在跑時，對話中的 agy / Claude 不可以改程式或 commit**（會和背景的 agy 互撞），只能查狀態、讀檔、回答問題。要手動開發就先「停止」。
   - 開始前先用狀態指令確認沒有在跑；`start-autopilot.ps1` 也會擋掉重複啟動。
