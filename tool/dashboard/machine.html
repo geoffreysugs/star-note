@@ -40,10 +40,15 @@
   td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
   .note { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  /* 嵌在開發狀態頁的「電腦」分頁裡：不要自己的頁首與左右留白 */
+  .embed header { display: none; }
+  .embed main { padding: 0 0 24px; max-width: none; }
+  .embed body { background: transparent; }
   @media (max-width: 700px) { header { padding: 16px 20px; } main { padding: 0 20px 36px; } h2 { margin-top: 30px; } .two { grid-template-columns: 1fr; } .tile .v { font-size: 20px; } header .meta { margin-left: 0; } }
 </style>
 </head>
 <body>
+<script>if (/embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <header>
   <h1>電腦狀態</h1>
   <a href="/">← 開發狀態</a>

@@ -188,7 +188,25 @@
          font: 12px var(--mono); padding: 5px 9px; border-radius: 2px; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-3); font-size: 12.5px; }
 
+
+  /* 上方切換列：按了只顯示那一塊（網址 #hash 記住位置，可按返回） */
+  .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 30px; background: var(--bg);
+          border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 15px 0 13px; text-decoration: none; color: var(--ink-3);
+            font-size: 14px; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .tabs .cnt { font: 11.5px var(--mono); color: var(--ink-3); font-weight: 400; }
+  .view { display: none; }
+  .view.on { display: block; }
+  .view > section.first { border-top: 0; }
+  .view .grid > .side:first-child > section:first-child, .view .grid > .side > section:first-child { }
+  .narrow { max-width: 860px; }
+  .mframe { display: block; width: 100%; height: 1400px; border: 0; margin-top: 8px; }
+  .view[data-view="live"] .feed, .view[data-view="records"] .feed { max-height: 560px; }
   @media (max-width: 900px) {
+    .tabs { gap: 22px; }
     :root { --gap: 32px; }
     .wrap { padding: 0 20px; }
     .hero, .grid, .two { grid-template-columns: 1fr; }
@@ -197,7 +215,7 @@
     .bignum b { font-size: 42px; }
     section { padding: 30px 0 32px; }
     .top { padding: 16px 0; gap: 12px; flex-wrap: wrap; }
-    .top .upd { order: 3; width: 100%; font-size: 11.5px; }
+    .top .upd { font-size: 11.5px; }
     .ph { grid-template-columns: 3.4em minmax(0, 1fr) 5.6em; gap: 12px; }
     .task, .grp { margin-left: 0; }
     .task.sub { margin-left: 18px; }
@@ -234,27 +252,63 @@
     <div class="brand">觀星手帖<span>開發狀態</span></div>
     <div class="sp"></div>
     <span id="meta" class="upd mono"></span>
-    <a class="link" href="/machine" target="_blank" rel="noopener"><svg class="i"><use href="#i-cpu"/></svg>電腦狀態<svg class="i" style="width:13px;height:13px"><use href="#i-out"/></svg></a>
   </header>
+  <nav class="tabs" id="tabs">
+    <a href="#overview" data-v="overview">總覽</a>
+    <a href="#progress" data-v="progress">進度<span class="cnt" id="tabProg"></span></a>
+    <a href="#history" data-v="history">歷程</a>
+    <a href="#live" data-v="live">即時</a>
+    <a href="#records" data-v="records">紀錄</a>
+    <a href="#machine" data-v="machine"><svg class="i"><use href="#i-cpu"/></svg>電腦</a>
+  </nav>
   <div id="err" class="err"></div>
 
-  <div class="hero">
-    <div>
-      <p class="eyebrow">Autopilot</p>
-      <div id="state" class="state"><span class="pip"></span><span>讀取中…</span></div>
-      <h1 id="headline">—</h1>
-      <div id="headsub" class="sub"></div>
+  <div class="view" data-view="overview">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Autopilot</p>
+        <div id="state" class="state"><span class="pip"></span><span>讀取中…</span></div>
+        <h1 id="headline">—</h1>
+        <div id="headsub" class="sub"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Progress</p>
+        <div class="bignum"><b id="doneN">—</b><span id="totalN"></span></div>
+        <div class="meter"><i id="doneBar" style="width:0"></i></div>
+        <div id="facts" class="facts"></div>
+      </div>
     </div>
-    <div>
-      <p class="eyebrow">Progress</p>
-      <div class="bignum"><b id="doneN">—</b><span id="totalN"></span></div>
-      <div class="meter"><i id="doneBar" style="width:0"></i></div>
-      <div id="facts" class="facts"></div>
+    <div class="grid">
+      <div class="side">
+        <section>
+          <div class="hd"><h2>現在</h2></div>
+          <dl class="kv" id="now"></dl>
+        </section>
+        <section>
+          <div class="hd"><h2>待處理</h2></div>
+          <dl class="kv" id="todo"></dl>
+        </section>
+        <section>
+          <div class="hd"><h2>Git</h2></div>
+          <dl class="kv" id="git"></dl>
+        </section>
+      </div>
+      <div class="side">
+        <section>
+          <div class="hd"><h2>agy 額度</h2><span class="sp"></span><span id="quotaMeta" class="aside mono"></span></div>
+          <div id="quota"></div>
+        </section>
+        <section>
+          <div class="hd"><h2>模型與今日用量</h2></div>
+          <dl class="kv" id="usage"></dl>
+          <div class="note">Claude Code 的額度跟你的 Pro 帳號共用，到 claude.ai「設定 → 用量」看剩多少。</div>
+        </section>
+      </div>
     </div>
   </div>
 
-  <div class="grid">
-    <section>
+  <div class="view" data-view="progress">
+    <section class="first">
       <div class="hd"><h2>開發進度</h2><span class="aside">點階段看任務，點任務看規格與當時的開發紀錄</span></div>
       <div class="legend">
         <span class="g-ok"><svg class="i"><use href="#i-check"/></svg><span class="ink3">完成</span></span>
@@ -262,64 +316,46 @@
         <span class="g-todo"><svg class="i"><use href="#i-todo"/></svg><span class="ink3">未開始</span></span>
         <span class="g-block"><svg class="i"><use href="#i-block"/></svg><span class="ink3">擋住／暫緩</span></span>
       </div>
-      <div id="phases"></div>
+      <div id="phases" class="narrow"></div>
     </section>
+  </div>
 
-    <div class="side">
-      <section>
-        <div class="hd"><h2>現在</h2></div>
-        <dl class="kv" id="now"></dl>
-      </section>
-      <section>
-        <div class="hd"><h2>agy 額度</h2><span class="sp"></span><span id="quotaMeta" class="aside mono"></span></div>
-        <div id="quota"></div>
-      </section>
-      <section>
-        <div class="hd"><h2>模型與今日用量</h2></div>
-        <dl class="kv" id="usage"></dl>
-        <div class="note">Claude Code 的額度跟你的 Pro 帳號共用，到 claude.ai「設定 → 用量」看剩多少。</div>
-      </section>
-    </div>
-
-    <section class="full">
+  <div class="view" data-view="history">
+    <section class="first">
       <div class="hd"><h2>開發歷程</h2><span class="aside">每天做了什麼（DEVLOG），柱子是當天的 commit 數</span></div>
       <div id="days" class="days"></div>
       <div id="history"></div>
     </section>
+  </div>
 
-    <section data-fold="live">
-      <div class="hd"><h2>這一輪正在做什麼</h2><span class="sp"></span><svg class="i chev"><use href="#i-down"/></svg></div>
+  <div class="view" data-view="live">
+    <section class="first">
+      <div class="hd"><h2>這一輪正在做什麼</h2><span class="aside">主線</span></div>
       <div id="live" class="feed"></div>
     </section>
-    <div class="side">
-      <section>
-        <div class="hd"><h2>Git</h2></div>
-        <dl class="kv" id="git"></dl>
-      </section>
-      <section>
-        <div class="hd"><h2>待處理</h2></div>
-        <dl class="kv" id="todo"></dl>
-      </section>
-    </div>
-
-    <section class="full" id="lanesSec" style="display:none" data-fold="lanes">
-      <div class="hd"><h2>支線</h2><span class="aside">並行開發；點一條看它的每一步</span><span class="sp"></span><svg class="i chev"><use href="#i-down"/></svg></div>
+    <section id="lanesSec" style="display:none">
+      <div class="hd"><h2>支線</h2><span class="aside">並行開發；點一條看它的每一步</span></div>
       <div id="lanes"></div>
     </section>
+  </div>
 
-    <section class="full" data-fold="tables" data-closed>
-      <div class="hd"><h2>最近幾輪與 commit</h2><span class="sp"></span><svg class="i chev"><use href="#i-down"/></svg></div>
+  <div class="view" data-view="records">
+    <section class="first">
       <div class="two">
-        <div><p class="eyebrow">Runs</p><table id="runs"></table></div>
-        <div><p class="eyebrow">Commits</p><table id="commits"></table></div>
+        <div><div class="hd"><h2>最近幾輪</h2></div><table id="runs"></table></div>
+        <div><div class="hd"><h2>最近 commit</h2></div><table id="commits"></table></div>
       </div>
     </section>
-
-    <section class="full" data-fold="log" data-closed>
-      <div class="hd"><h2>自動接力紀錄</h2><span class="aside mono">autopilot.log</span><span class="sp"></span><svg class="i chev"><use href="#i-down"/></svg></div>
+    <section>
+      <div class="hd"><h2>自動接力紀錄</h2><span class="aside mono">autopilot.log</span></div>
       <div id="log" class="feed"></div>
     </section>
   </div>
+
+  <div class="view" data-view="machine">
+    <iframe id="machineFrame" title="電腦狀態" class="mframe"></iframe>
+  </div>
+
   <footer>狀態每 5 秒更新，進度與歷程每分鐘更新。這個網頁只讀取專案資料，不會改動任何東西。</footer>
 </div>
 <div id="tip" class="tip"></div>
@@ -448,6 +484,7 @@ function renderProgress(p) {
   lastP = p;
   const T = p.totals;
   $('doneN').textContent = T.done;
+  $('tabProg').textContent = T.done + '/' + T.total;
   $('totalN').textContent = '/ ' + T.total + ' 個任務';
   $('doneBar').style.width = (T.done / Math.max(1, T.total) * 100).toFixed(1) + '%';
   const days = p.started ? Math.floor((Date.now() - new Date(p.started)) / 864e5) + 1 : 0;
@@ -557,6 +594,25 @@ async function tickProgress() {
     if (txt !== progSig) { progSig = txt; renderProgress(JSON.parse(txt)); }
   } catch (e) { /* 狀態那邊會顯示連線錯誤 */ }
 }
+
+// ---------- 切換列 ----------
+const VIEWS = ['overview', 'progress', 'history', 'live', 'records', 'machine'];
+function showView() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  for (const el of document.querySelectorAll('.view')) el.classList.toggle('on', el.dataset.view === v);
+  for (const a of document.querySelectorAll('.tabs a')) a.classList.toggle('on', a.dataset.v === v);
+  const fr = $('machineFrame');
+  if (v === 'machine' && !fr.src) fr.src = '/machine?embed=1';
+  if (v === 'live' || v === 'records') for (const id of ['live', 'log']) $(id).scrollTop = 1e9;
+  document.querySelector('.tabs a.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+addEventListener('hashchange', () => { showView(); scrollTo(0, 0); });
+showView();
+// 電腦頁的高度跟著內容
+setInterval(() => {
+  const fr = $('machineFrame');
+  try { if (fr.src && fr.contentDocument && fr.contentDocument.body) fr.style.height = fr.contentDocument.documentElement.scrollHeight + 'px'; } catch (e) {}
+}, 1000);
 tick(); tickProgress();
 setInterval(tick, 5000);
 setInterval(tickProgress, 60000);
