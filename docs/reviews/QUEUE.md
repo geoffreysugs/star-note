@@ -29,3 +29,4 @@
 - [x] 7609962 審查 d0cfe8d 修正：地點檔讀取失敗時仍能啟動、未知時區替換、無資料夾提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、l10n、測試）；使用者資料檔不被覆蓋 [important] → 2026-12-13-7609962.md
 - [x] 1fe25f6 審查 6430d01 修正：地名搜尋所有連線/解碼錯誤都結束搜尋、隱私說明補上語言與 IP（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、l10n、測試）；外部服務隱私文案 [important] → 2026-12-13-1fe25f6.md
 - [ ] ad8c11c 審查 7609962 修正：未知時區載入時依座標格網查出地區 IANA 時區並持久化原未知 id 與未確認提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、app.dart、l10n、測試）
+- [ ] 59de2d7 審查 f38731e 修正：整晚排程避免排入負貢獻目標（貪婪法正淨值門檻、局部搜尋移除動作、預篩 minScore、夜晚終點容差與 simulate）（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important]
