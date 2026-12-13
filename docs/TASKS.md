@@ -55,6 +55,14 @@
   - 翻譯邏輯寫在 `server.py`（Python 標準函式庫，不加套件），並寫 `tool/dashboard/test_server.py`（unittest，結尾 `unittest.main()`，用 `python tool/dashboard/test_server.py` 執行）測試翻譯與總結。
   - 樣式沿用現有頁面（DESIGN.md 的去 AI 味：不要 emoji、漸層、圓角卡片陰影）；手機寬度要能看。不要改 `scripts/`，不要動 App 程式（lib/、test/）。這是開發工具，不需要 l10n。
   - 驗證：`python tool/dashboard/test_server.py` 全過；`flutter analyze` 照常無警告。
+- [ ] TD.2〔支線:dashboard〕狀態網頁美化，手機優先（使用者 2026-12-13 要求；接在 TD.1 之後）
+  - 使用者主要用**手機**經 Tailscale 看（約 390px 寬），桌機寬螢幕是次要。先設計手機版，再放寬。
+  - 版面：最上面是「一眼看懂」區——每條線一張狀態列（主線、各支線、canary）：大字的白話狀態＋已經多久＋用的模型，狀態用顏色點區分（進行中／等待額度／停止／出錯）；接著是 agy 額度（Gemini、Claude 兩組，5 小時與每週）與今日進度（commit 數、完成任務數）。
+  - 次要資訊（即時步驟、紀錄、最近 commit、程式架構、套件）改成可收合的區塊，預設收起，點標題展開；手機上不要左右捲動。
+  - 視覺照 `docs/design/DESIGN.md` 的夜間主題色彩與字體（IBM Plex Sans / Mono；字型檔在 assets 裡的話由 server.py 提供，不要連外部 CDN）；去 AI 味：不要 emoji、漸層、玻璃擬態、到處圓角卡片加陰影、紫藍配色。數字用等寬字、對齊。
+  - 觸控友善（可點區域至少 44px）、字級手機上至少 14px、深色背景對比足夠（WCAG AA）。
+  - 頁首顯示資料更新時間；連不上伺服器時有明顯但不刺眼的提示。
+  - 完成後用 DESIGN.md 的審美檢查清單檢查一次並記在 DEVLOG；`python tool/dashboard/test_server.py` 全過。
 
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）
