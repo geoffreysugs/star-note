@@ -27,6 +27,15 @@
   - 灰階下層次清楚（標題、細線分隔、次要字級分明）；僅保留單一強調色深石板藍（狀態色僅用於狀態點與狀態文字）；無純裝飾元素、無 emoji、無漸層與卡片陰影；數字與時間使用等寬字（`--mono` + `tnum`）；手機寬度（390px）不水平捲動、展開按鈕達 44px 觸控高度
 - 待注意：本任務僅改動開發工具 `tool/dashboard/`，未動 `scripts/` 與 App 程式；狀態網頁若已在背景執行，合併回 main 後重啟網頁即可套用新版
 - 驗證：`python tool/dashboard/test_server.py` 21 項全過、`flutter analyze` 無警告、`flutter test` 368 項全過
+## 2026-12-13 — T1.13 Windows App 圖示與標題列深淺色切換〔支線:icon〕
+- 圖示：`tool/icon/build_windows_icon.py`（純 Python 標準函式庫、SDF 超取樣決定性產生）輸出 `windows/runner/resources/app_icon.ico`（16、24、32、48、64、128、256 七種尺寸 32-bit RGBA PNG frames，取代 Flutter 預設圖示）
+  - 造型依 `DESIGN.md`「天文台的觀測紀錄本 × 黃銅儀器」：墨色小圓角底板（`#0F1214` / `#171B1E`）＋細框線與左側書背裝訂線（`#2A3034`）＋黃銅赤道儀刻度環（`#C9A15B`）＋游標副刻度（`#8A8579`）＋四角星標與暖白星點核心（`#D9D2C3`）；16×16 與 24×24 自動簡化次刻度與書背線以保持工作列與標題列清晰
+- 標題列深淺色：`windows/runner/flutter_window.{h,cpp}` 註冊 `io.starnote/window` MethodChannel（`setDarkTitleBar`），`win32_window.{h,cpp}` 新增 `SetDarkTitleBar` / `ApplyDarkTitleBar`：呼叫 `DwmSetWindowAttribute(DWMWA_USE_IMMERSIVE_DARK_MODE=20)`（失敗時 fallback 至舊版 Win10 屬性 19）並在視窗可見時觸發 `SWP_FRAMECHANGED` 重繪；預設啟動即為深色（避免夜間模式啟動閃白框），且覆寫後不再被系統主題變更訊息蓋回
+- Dart 同步：`lib/features/settings/window_chrome.dart`（`WindowChrome`）與 `AppearanceController` 串接——夜間與紅光對應深色標題列（`dark: true`），白天對應淺色標題列（`dark: false`）；非 Windows 平台與無 binding 的純 Dart 單元測試自動略過，缺少 handler 或舊系統拒絕屬性時安靜忽略
+- 測試：`test/features/settings/window_chrome_test.dart` 涵蓋純 Dart 建構、三種外觀對應、MethodChannel 參數與例外容錯、Windows / 非 Windows 目標平台自動同步，以及解析 `app_icon.ico` 驗證七尺寸 PNG 結構與全部像素符合 DESIGN.md 色票（無藍紫霓虹色、各尺寸皆有黃銅筆畫）
+- 審美檢查（DESIGN.md §8）：灰階下墨底、刻度環與星標明度層次分明 ✓；唯一強調色為黃銅 `#C9A15B` ✓；刻度環、十字絲與星標皆對應赤道儀度盤與星圖符號、無漸層光暈 ✓；圖示無數字（不適用）✓；放在一般圓角漸層 AI 圖示旁可一眼辨識為手帖與儀器風格 ✓；紅光模式開啟時系統標題列同步切為深色框（系統層級視窗外框由 Windows DWM 繪製）✓；16px–256px 各尺寸與 Windows debug 執行檔皆檢查通過 ✓
+- 待注意：Android 自適應圖示依任務說明留待手機版恢復開發時再做；Windows DWM 標題列底色由作業系統控制（深色為近黑灰，非純紅 `#000000`），若日後紅光模式需連標題列像素也零綠藍，可考慮全螢幕無邊框模式
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 364 項全過、`flutter build windows --debug` 建置通過
 ## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
 - 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
 - 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。

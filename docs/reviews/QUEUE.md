@@ -31,6 +31,7 @@
 - [ ] ad8c11c 審查 7609962 修正：未知時區載入時依座標格網查出地區 IANA 時區並持久化原未知 id 與未確認提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、app.dart、l10n、測試）
 - [ ] 59de2d7 審查 f38731e 修正：整晚排程避免排入負貢獻目標（貪婪法正淨值門檻、局部搜尋移除動作、預篩 minScore、夜晚終點容差與 simulate）（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important]
 - [ ] e043ed3 TD.1〔支線:dashboard〕狀態網頁白話化與自主運行檢查（tool/dashboard/server.py、index.html、modules.json、test_server.py）
+- [ ] d1cd4f2 T1.13〔支線:icon〕Windows App 圖示與標題列深淺色切換（tool/icon/build_windows_icon.py、windows/runner/resources/app_icon.ico、windows/runner/flutter_window.{h,cpp}、win32_window.{h,cpp}、lib/features/settings/window_chrome.dart、appearance_controller.dart、test/features/settings/window_chrome_test.dart）
 - [x] ad8c11c 審查 7609962 修正：未知時區載入時依座標格網查出地區 IANA 時區並持久化原未知 id 與未確認提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、app.dart、l10n、測試） → 2026-12-14-ad8c11c.md
 - [x] 59de2d7 審查 f38731e 修正：整晚排程避免排入負貢獻目標（貪婪法正淨值門檻、局部搜尋移除動作、預篩 minScore、夜晚終點容差與 simulate）（lib/core/plan/night_schedule.dart、test/core/plan/night_schedule_test.dart、docs/data/SCHEDULING.md） [important] → 2026-12-14-59de2d7.md
 - [x] 00e75e4 T1.3d 地圖點選：flutter_map + OSM 圖磚使用政策、夜間/紅光圖磚濾鏡、座標正規化、自繪天文準星與地點編輯頁整合（lib/core/geo/map_tiles.dart、lib/features/location/map_picker_page.dart、test/core/geo/map_tiles_test.dart、test/features/location/map_picker_page_test.dart） → 2026-12-14-00e75e4.md

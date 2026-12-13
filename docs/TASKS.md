@@ -43,7 +43,7 @@
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11〔支線:display〕紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
-- [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
+- [x] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）（tool/icon/build_windows_icon.py 依 DESIGN.md 色票產生 16–256 七尺寸 PNG-backed windows/runner/resources/app_icon.ico；Windows runner 新增 io.starnote/window channel setDarkTitleBar 呼叫 DwmSetWindowAttribute 20/19，lib/features/settings/window_chrome.dart + AppearanceController 自動同步夜/紅→深色、日→淺色）
 
 ## 開發工具
 - [x] TD.1〔支線:dashboard〕狀態網頁改白話（`tool/dashboard/`；使用者 2026-12-13 要求，交給 agy 寫）（`server.py` 白話翻譯 `live.log`、頁首主線與各支線一句總結、`autopilot.log` 狀態說明、`watchdog.jsonl` 自主運行檢查與逾時 15 分鐘警示；`modules.json` 模組中文名；`index.html` 沿用 TD.2 米白石板藍版面顯示；`test_server.py` 21 項單元測試）

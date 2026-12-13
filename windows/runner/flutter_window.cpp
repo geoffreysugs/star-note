@@ -1,6 +1,7 @@
 #include "flutter_window.h"
 
 #include <optional>
+#include <string>
 
 #include "flutter/generated_plugin_registrant.h"
 
@@ -25,6 +26,48 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+
+  window_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "io.starnote/window",
+          &flutter::StandardMethodCodec::GetInstance());
+  window_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() == "setDarkTitleBar") {
+          bool dark = true;
+          const auto* args = call.arguments();
+          if (const auto* flag = std::get_if<bool>(args)) {
+            dark = *flag;
+          } else if (const auto* map =
+                         std::get_if<flutter::EncodableMap>(args)) {
+            auto it = map->find(flutter::EncodableValue("dark"));
+            if (it != map->end()) {
+              if (const auto* val = std::get_if<bool>(&it->second)) {
+                dark = *val;
+              } else {
+                result->Error("INVALID_ARGS",
+                              "'dark' argument must be a boolean");
+                return;
+              }
+            } else {
+              result->Error("INVALID_ARGS",
+                            "Missing 'dark' boolean argument");
+              return;
+            }
+          } else {
+            result->Error("INVALID_ARGS",
+                          "Expected boolean or {'dark': bool}");
+            return;
+          }
+          this->SetDarkTitleBar(dark);
+          result->Success();
+          return;
+        }
+        result->NotImplemented();
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -40,6 +83,10 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (window_channel_) {
+    window_channel_->SetMethodCallHandler(nullptr);
+    window_channel_ = nullptr;
+  }
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
