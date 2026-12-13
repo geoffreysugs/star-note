@@ -1,0 +1,267 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:star_note/app.dart';
+import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
+import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/observing_site.dart';
+import 'package:star_note/core/geo/site_store.dart';
+import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/location/site_controller.dart';
+import 'package:star_note/features/settings/appearance_controller.dart';
+import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/tonight/target_detail_page.dart';
+import 'package:star_note/features/tonight/tonight_controller.dart';
+import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/ui/theme/palette.dart';
+import 'package:star_note/ui/timeline/timeline.dart';
+
+class _FakeDataSource implements TonightDataSource {
+  _FakeDataSource(this.candidates);
+
+  final List<CatalogCandidate> candidates;
+
+  @override
+  Future<List<CatalogCandidate>> loadCandidates() async => candidates;
+
+  @override
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  ) async => (brightness: SkyBrightness.fromBortle(3), covered: true);
+
+  @override
+  Future<void> dispose() async {}
+}
+
+List<CatalogCandidate> _candidates() => <CatalogCandidate>[
+  CatalogCandidate.fromBody(Body.jupiter),
+  const CatalogCandidate(
+    id: 'NGC1976',
+    designation: 'M42',
+    secondaryDesignation: 'NGC 1976',
+    englishName: 'Orion Nebula',
+    chineseName: '獵戶座大星雲',
+    category: TargetCategory.nebula,
+    dsoType: 'HII',
+    constellation: 'Ori',
+    raHours: 5.588,
+    decDeg: -5.391,
+    photometry: TargetPhotometry(
+      magnitude: 4.0,
+      majorArcmin: 85,
+      minorArcmin: 60,
+    ),
+    messierNumber: 42,
+  ),
+];
+
+void main() {
+  final ObservingSite hehuanshan = ObservingSite(
+    id: 'hehuan',
+    name: 'Hehuanshan',
+    latitudeDeg: 24.142,
+    longitudeDeg: 121.275,
+    elevationM: 3275,
+    timeZoneId: 'Asia/Taipei',
+  );
+  final DateTime fixedNow = DateTime.utc(2026, 12, 14, 13);
+
+  Future<
+    ({
+      SiteController sites,
+      EquipmentController equipment,
+      TonightController tonight,
+    })
+  >
+  buildControllers({ExperienceLevel level = ExperienceLevel.beginner}) async {
+    final SiteController sites = SiteController(
+      MemorySiteStore(
+        SiteBook(sites: <ObservingSite>[hehuanshan], selectedId: hehuanshan.id),
+      ),
+    );
+    await sites.load();
+    final EquipmentController equipment = EquipmentController(
+      MemoryEquipmentStore(EquipmentBook(experienceLevel: level)),
+    );
+    await equipment.load();
+    final TonightController tonight = TonightController(
+      dataSource: _FakeDataSource(_candidates()),
+      clock: () => fixedNow,
+      useIsolate: false,
+    );
+    return (sites: sites, equipment: equipment, tonight: tonight);
+  }
+
+  testWidgets(
+    'tapping a target card opens TargetDetailPage and toggles beginner/advanced depth',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          home: TonightPage(
+            controller: c.tonight,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Target card shows one-line catalogue summary before opening.
+      expect(find.textContaining('Emission nebula'), findsOneWidget);
+
+      // Tap M42 row -> opens TargetDetailPage and selects target.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TargetDetailPage), findsOneWidget);
+      expect(c.tonight.value.selectedTargetId, 'NGC1976');
+      expect(find.text('Orion Nebula'), findsWidgets);
+      expect(find.text('獵戶座大星雲'), findsOneWidget);
+      expect(find.text('Observing note'), findsOneWidget);
+      expect(find.text('Tonight’s visibility & altitude'), findsOneWidget);
+      expect(find.byType(NightTimeline), findsOneWidget);
+      expect(find.byType(AltitudeSparkline), findsOneWidget);
+      expect(find.text('Nightly ephemeris'), findsOneWidget);
+
+      // Beginner ledger shown initially (no RA / Dec row).
+      expect(find.text('Observing details'), findsOneWidget);
+      expect(find.text('RA / Dec'), findsNothing);
+
+      // Toggle to Advanced mode on detail page -> shows RA/Dec & Surface brightness.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('target-detail-mode-toggle')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(c.equipment.value.experienceLevel, ExperienceLevel.advanced);
+      expect(find.text('Catalogue & sky data'), findsOneWidget);
+      expect(find.text('RA / Dec'), findsOneWidget);
+      expect(find.text('Surface brightness'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'TargetDetailPage renders cleanly at 360dp and 1440px in zh_TW and has zero non-red pixels in red-light mode',
+    (WidgetTester tester) async {
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers(level: ExperienceLevel.advanced);
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: _candidates(),
+      );
+      final PlannedTarget m42 = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == 'NGC1976',
+      );
+
+      final AppearanceController appearance = AppearanceController(
+        Appearance.red,
+      );
+      addTearDown(appearance.dispose);
+
+      final GlobalKey boundaryKey = GlobalKey();
+
+      // 360dp narrow width.
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundaryKey,
+          child: StarNoteApp(
+            localeController: LocaleController(const Locale('zh', 'TW')),
+            appearanceController: appearance,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            home: TargetDetailPage(
+              target: m42,
+              plan: plan,
+              now: fixedNow,
+              liveNow: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('獵戶座大星雲'), findsOneWidget);
+      expect(find.text('Orion Nebula'), findsOneWidget);
+      expect(find.text('觀測筆記'), findsOneWidget);
+      expect(find.text('星表與天況數據'), findsOneWidget);
+      expect(find.text('逐時高度與評分'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Pixel-level red-light verification: every pixel must have G == 0 and B == 0.
+      await tester.runAsync(() async {
+        final RenderRepaintBoundary boundary =
+            boundaryKey.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        final ui.Image image = await boundary.toImage();
+        final ByteData? bytes = await image.toByteData();
+        image.dispose();
+        expect(bytes, isNotNull);
+        final Uint8List rgba = bytes!.buffer.asUint8List();
+        int nonRedPixels = 0;
+        for (int i = 0; i < rgba.length; i += 4) {
+          if (rgba[i + 1] != 0 || rgba[i + 2] != 0) {
+            nonRedPixels++;
+          }
+        }
+        expect(nonRedPixels, 0);
+      });
+
+      // 1440px Windows desktop width.
+      tester.view.physicalSize = const Size(1440, 900);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

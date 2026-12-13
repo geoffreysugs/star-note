@@ -1457,5 +1457,348 @@
   "tonightAdvRaDec": "RA / Dec",
   "@tonightAdvRaDec": {
     "description": "Advanced-mode label for J2000 equatorial coordinates."
+  },
+  "targetTypeGalaxy": "Galaxy",
+  "@targetTypeGalaxy": {
+    "description": "Object subtype label for a galaxy."
+  },
+  "targetTypeGalaxyPair": "Galaxy pair",
+  "@targetTypeGalaxyPair": {
+    "description": "Object subtype label for a galaxy pair."
+  },
+  "targetTypeGalaxyGroup": "Galaxy group",
+  "@targetTypeGalaxyGroup": {
+    "description": "Object subtype label for a galaxy group or triplet."
+  },
+  "targetTypeOpenCluster": "Open cluster",
+  "@targetTypeOpenCluster": {
+    "description": "Object subtype label for an open star cluster."
+  },
+  "targetTypeGlobularCluster": "Globular cluster",
+  "@targetTypeGlobularCluster": {
+    "description": "Object subtype label for a globular star cluster."
+  },
+  "targetTypePlanetaryNebula": "Planetary nebula",
+  "@targetTypePlanetaryNebula": {
+    "description": "Object subtype label for a planetary nebula."
+  },
+  "targetTypeEmissionNebula": "Emission nebula",
+  "@targetTypeEmissionNebula": {
+    "description": "Object subtype label for an HII region or emission nebula."
+  },
+  "targetTypeReflectionNebula": "Reflection nebula",
+  "@targetTypeReflectionNebula": {
+    "description": "Object subtype label for a reflection nebula."
+  },
+  "targetTypeSupernovaRemnant": "Supernova remnant",
+  "@targetTypeSupernovaRemnant": {
+    "description": "Object subtype label for a supernova remnant."
+  },
+  "targetTypeDarkNebula": "Dark nebula",
+  "@targetTypeDarkNebula": {
+    "description": "Object subtype label for a dark nebula."
+  },
+  "targetTypeClusterNebula": "Cluster with nebulosity",
+  "@targetTypeClusterNebula": {
+    "description": "Object subtype label for a star cluster embedded in nebulosity."
+  },
+  "targetTypeNebula": "Nebula",
+  "@targetTypeNebula": {
+    "description": "Generic object subtype label for a nebula."
+  },
+  "targetTypeAsterism": "Asterism",
+  "@targetTypeAsterism": {
+    "description": "Object subtype label for an asterism."
+  },
+  "targetTypeStar": "Bright star",
+  "@targetTypeStar": {
+    "description": "Object subtype label for a star."
+  },
+  "targetTypePlanet": "Planet",
+  "@targetTypePlanet": {
+    "description": "Object subtype label for a solar-system planet."
+  },
+  "targetTypeMoon": "Moon",
+  "@targetTypeMoon": {
+    "description": "Object subtype label for Earth's Moon."
+  },
+  "targetDetailNoteHeading": "Observing note",
+  "@targetDetailNoteHeading": {
+    "description": "Section heading for the plain-language observing note on the target detail page."
+  },
+  "targetDetailTimelineHeading": "Tonight’s visibility & altitude",
+  "@targetDetailTimelineHeading": {
+    "description": "Section heading for the single-target timeline and altitude curve."
+  },
+  "targetDetailRise": "Rises",
+  "@targetDetailRise": {
+    "description": "Label for the target's horizon rise time."
+  },
+  "targetDetailTransit": "Culminates",
+  "@targetDetailTransit": {
+    "description": "Label for the target's highest altitude (transit) time."
+  },
+  "targetDetailSet": "Sets",
+  "@targetDetailSet": {
+    "description": "Label for the target's horizon set time."
+  },
+  "targetDetailAlwaysUp": "Above horizon all night",
+  "@targetDetailAlwaysUp": {
+    "description": "Shown when a circumpolar target stays above the horizon throughout the night."
+  },
+  "targetDetailVisibleWindows": "Visible windows",
+  "@targetDetailVisibleWindows": {
+    "description": "Row label for all time spans when the target clears the visibility threshold."
+  },
+  "targetDetailVisibleNone": "Below threshold tonight",
+  "@targetDetailVisibleNone": {
+    "description": "Shown when the target has no time span clearing the visibility threshold."
+  },
+  "targetDetailScheduled": "Scheduled slot",
+  "@targetDetailScheduled": {
+    "description": "Row label for the target's scheduled observing slot."
+  },
+  "targetDetailScheduledDetail": "{window} · {minutes} min",
+  "@targetDetailScheduledDetail": {
+    "description": "Scheduled slot time range and dwell duration in minutes.",
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "targetDetailConditionsHeading": "Observing details",
+  "@targetDetailConditionsHeading": {
+    "description": "Section heading for beginner-mode observing details on the target detail page."
+  },
+  "targetDetailCatalogueHeading": "Catalogue & sky data",
+  "@targetDetailCatalogueHeading": {
+    "description": "Section heading for advanced-mode catalogue and sky parameters."
+  },
+  "targetDetailDirection": "Direction",
+  "@targetDetailDirection": {
+    "description": "Row label for sky direction at the effective observing time."
+  },
+  "targetDetailPeakAlt": "Peak altitude",
+  "@targetDetailPeakAlt": {
+    "description": "Row label for the target's highest altitude tonight."
+  },
+  "targetDetailMagnitude": "Visual magnitude",
+  "@targetDetailMagnitude": {
+    "description": "Row label for integrated visual magnitude."
+  },
+  "targetDetailSurfaceBrightness": "Surface brightness",
+  "@targetDetailSurfaceBrightness": {
+    "description": "Row label for mean surface brightness of an extended object."
+  },
+  "targetDetailAngularSize": "Angular size",
+  "@targetDetailAngularSize": {
+    "description": "Row label for apparent angular dimensions."
+  },
+  "targetDetailSpectralType": "Spectral type",
+  "@targetDetailSpectralType": {
+    "description": "Row label for stellar spectral classification."
+  },
+  "targetDetailConstellation": "Constellation",
+  "@targetDetailConstellation": {
+    "description": "Row label for IAU constellation code."
+  },
+  "targetDetailEquipment": "Active setup",
+  "@targetDetailEquipment": {
+    "description": "Row label for the active observing instrument."
+  },
+  "targetDetailSiteSky": "Site & sky",
+  "@targetDetailSiteSky": {
+    "description": "Row label for the observing site and dark-sky rating."
+  },
+  "targetDetailMoon": "Moon tonight",
+  "@targetDetailMoon": {
+    "description": "Row label for tonight's lunar conditions."
+  },
+  "targetDetailLimiting": "Main constraint",
+  "@targetDetailLimiting": {
+    "description": "Row label for the main limiting factor on observability."
+  },
+  "targetDetailLimitingNone": "Clear of major limits",
+  "@targetDetailLimitingNone": {
+    "description": "Shown when no single limiting factor degrades the target."
+  },
+  "targetDetailHourlyHeading": "Nightly ephemeris",
+  "@targetDetailHourlyHeading": {
+    "description": "Section heading for the hourly altitude, azimuth, airmass and score table."
+  },
+  "targetDetailColTime": "Time",
+  "@targetDetailColTime": {
+    "description": "Table column header: local time."
+  },
+  "targetDetailColAlt": "Alt",
+  "@targetDetailColAlt": {
+    "description": "Table column header: apparent altitude."
+  },
+  "targetDetailColAz": "Az",
+  "@targetDetailColAz": {
+    "description": "Table column header: azimuth."
+  },
+  "targetDetailColAirmass": "Air",
+  "@targetDetailColAirmass": {
+    "description": "Table column header: atmospheric airmass."
+  },
+  "targetDetailColScore": "Score",
+  "@targetDetailColScore": {
+    "description": "Table column header: observability score."
+  },
+  "targetDetailPeakFists": "{deg} (about {fists} fists)",
+  "@targetDetailPeakFists": {
+    "description": "Peak altitude with outstretched-fist height cue for beginner mode.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "fists": {
+        "type": "int"
+      }
+    }
+  },
+  "targetDetailSizeMoonCompare": "{size} (about {ratio}× full Moon)",
+  "@targetDetailSizeMoonCompare": {
+    "description": "Angular size accompanied by a full-Moon diameter comparison.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNoteScheduled": "Scheduled for {window}; reaches {peakAlt} around {peakTime}, when the airmass is lowest.",
+  "@targetNoteScheduled": {
+    "description": "Observer note opening sentence for a scheduled target.",
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNoteBestTime": "Best around {bestTime}, peaking at {peakAlt} near {peakTime}.",
+  "@targetNoteBestTime": {
+    "description": "Observer note opening sentence for an unscheduled visible target.",
+    "placeholders": {
+      "bestTime": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNoteFaint": "Peaks at {peakAlt} near {peakTime}, but remains below the visibility threshold for the current setup.",
+  "@targetNoteFaint": {
+    "description": "Observer note opening sentence for a target below the visibility threshold.",
+    "placeholders": {
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetExpectPlanet": "Bright enough to hold steady magnification; let the optics reach ambient temperature for sharper detail.",
+  "@targetExpectPlanet": {
+    "description": "Visual expectation note for planets."
+  },
+  "targetExpectMoon": "High-contrast surface detail along the terminator; lower magnification frames the full disc cleanly.",
+  "@targetExpectMoon": {
+    "description": "Visual expectation note for the Moon."
+  },
+  "targetExpectStar": "Clean point source; notice its colour tint and check focus against nearby field stars.",
+  "@targetExpectStar": {
+    "description": "Visual expectation note for bright stars."
+  },
+  "targetExpectDsoEasy": "Stands out clearly with the current setup; direct vision shows the core and main structure.",
+  "@targetExpectDsoEasy": {
+    "description": "Visual expectation note for high-scoring deep-sky objects."
+  },
+  "targetExpectDsoModerate": "Shows as a soft glow against the sky background; allow 15–20 minutes of dark adaptation and try averted vision.",
+  "@targetExpectDsoModerate": {
+    "description": "Visual expectation note for moderate deep-sky objects."
+  },
+  "targetExpectDsoHard": "Near the detection limit; wait for peak altitude, shield stray light, and use averted vision.",
+  "@targetExpectDsoHard": {
+    "description": "Visual expectation note for challenging deep-sky objects."
+  },
+  "targetExpectBelowLimit": "Likely unresolved with the current instrument and sky; a darker site or larger aperture is needed.",
+  "@targetExpectBelowLimit": {
+    "description": "Visual expectation note for targets below the visibility threshold."
+  },
+  "targetLimitExplainAltitude": "Stays low in the sky, so thick atmosphere dims and blurs the view.",
+  "@targetLimitExplainAltitude": {
+    "description": "Calm explanation when low altitude is the main constraint."
+  },
+  "targetLimitExplainTwilight": "Highest while twilight still brightens the sky background.",
+  "@targetLimitExplainTwilight": {
+    "description": "Calm explanation when twilight is the main constraint."
+  },
+  "targetLimitExplainMoonlight": "Scattered moonlight raises sky brightness and lowers contrast.",
+  "@targetLimitExplainMoonlight": {
+    "description": "Calm explanation when moonlight is the main constraint."
+  },
+  "targetLimitExplainSky": "Local light pollution washes out faint outer structure.",
+  "@targetLimitExplainSky": {
+    "description": "Calm explanation when light pollution is the main constraint."
+  },
+  "targetLimitExplainAperture": "Fainter than the comfortable reach of the active aperture.",
+  "@targetLimitExplainAperture": {
+    "description": "Calm explanation when instrument aperture is the main constraint."
+  },
+  "targetCardSummary": "{type} · Peaks {peakAlt} at {peakTime}",
+  "@targetCardSummary": {
+    "description": "One-line summary shown on a target card in the tonight list.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCardSummarySize": "{type} · {size} · Peaks {peakAlt} at {peakTime}",
+  "@targetCardSummarySize": {
+    "description": "One-line summary with angular size shown on a target card.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCardOpenTooltip": "View target details",
+  "@targetCardOpenTooltip": {
+    "description": "Semantic hint for opening the target detail page from a list row."
   }
 }

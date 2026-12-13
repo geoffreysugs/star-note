@@ -1,0 +1,1044 @@
+import 'dart:async' show unawaited;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/equipment/equipment_profile.dart';
+import '../../core/plan/tonight_plan.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../ui/format/sky_format.dart';
+import '../../ui/theme/app_theme.dart';
+import '../../ui/theme/palette.dart';
+import '../../ui/timeline/timeline.dart';
+import '../equipment/equipment_controller.dart';
+import '../equipment/equipment_presets_l10n.dart';
+import 'tonight_format.dart';
+
+/// Observatory-ledger detail sheet for a single [PlannedTarget].
+///
+/// Shares the exact computed [target] and [plan] from [TonightPage] and
+/// adapts its depth to the active [ExperienceLevel] (beginner vs advanced).
+class TargetDetailPage extends StatelessWidget {
+  const TargetDetailPage({
+    required this.target,
+    required this.plan,
+    super.key,
+    this.now,
+    this.liveNow = true,
+  });
+
+  final PlannedTarget target;
+  final TonightPlan plan;
+
+  /// Pinned "now" instant for deterministic widget tests.
+  final DateTime? now;
+
+  /// Whether the embedded [NightTimeline] animates its live clock pointer.
+  final bool liveNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final EquipmentController equipment = EquipmentScope.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+
+    return ListenableBuilder(
+      listenable: equipment,
+      builder: (BuildContext context, Widget? _) {
+        final EquipmentBook eqBook = equipment.value;
+        final ExperienceLevel level = eqBook.experienceLevel;
+        final bool isAdvanced = level == ExperienceLevel.advanced;
+
+        final CatalogCandidate c = target.candidate;
+        final String primaryName = TonightFormat.displayName(c, l10n, locale);
+        final String appBarTitle = primaryName == c.designation
+            ? primaryName
+            : '${c.designation}  $primaryName';
+
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(
+              appBarTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            actions: <Widget>[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: OutlinedButton(
+                  key: const ValueKey<String>('target-detail-mode-toggle'),
+                  onPressed: () {
+                    final ExperienceLevel next = isAdvanced
+                        ? ExperienceLevel.beginner
+                        : ExperienceLevel.advanced;
+                    unawaited(equipment.setExperienceLevel(next));
+                  },
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: isAdvanced ? p.accent : p.rule),
+                    foregroundColor: isAdvanced ? p.accent : p.text,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    minimumSize: const Size(0, 32),
+                  ),
+                  child: Text(
+                    isAdvanced
+                        ? l10n.experienceAdvanced
+                        : l10n.experienceBeginner,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          body: _TargetDetailBody(
+            target: target,
+            plan: plan,
+            equipmentBook: eqBook,
+            level: level,
+            now: now,
+            liveNow: liveNow,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _TargetDetailBody extends StatelessWidget {
+  const _TargetDetailBody({
+    required this.target,
+    required this.plan,
+    required this.equipmentBook,
+    required this.level,
+    this.now,
+    this.liveNow = true,
+  });
+
+  final PlannedTarget target;
+  final TonightPlan plan;
+  final EquipmentBook equipmentBook;
+  final ExperienceLevel level;
+  final DateTime? now;
+  final bool liveNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final String tz = plan.site.timeZoneId;
+    final bool isAdvanced = level == ExperienceLevel.advanced;
+
+    final HorizonEvents horizon = TonightFormat.horizonEvents(
+      target.track,
+      plan.grid,
+    );
+    final List<HourlySample> samples = TonightFormat.hourlySamples(
+      target,
+      plan.grid,
+    );
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 820),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 36),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              _HeaderPanel(
+                target: target,
+                eveningIso: plan.eveningDate.iso,
+                locale: locale,
+              ),
+              const SizedBox(height: 16),
+              _FieldNotePanel(target: target, timeZoneId: tz),
+              const SizedBox(height: 20),
+              _VisibilityPanel(
+                target: target,
+                plan: plan,
+                horizon: horizon,
+                now: now,
+                liveNow: liveNow,
+              ),
+              const SizedBox(height: 20),
+              if (isAdvanced)
+                _AdvancedLedger(
+                  target: target,
+                  plan: plan,
+                  equipmentBook: equipmentBook,
+                )
+              else
+                _BeginnerLedger(
+                  target: target,
+                  plan: plan,
+                  equipmentBook: equipmentBook,
+                ),
+              if (samples.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 20),
+                _HourlyEphemerisTable(
+                  samples: samples,
+                  timeZoneId: tz,
+                  heading: l10n.targetDetailHourlyHeading,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HeaderPanel extends StatelessWidget {
+  const _HeaderPanel({
+    required this.target,
+    required this.eveningIso,
+    required this.locale,
+  });
+
+  final PlannedTarget target;
+  final String eveningIso;
+  final Locale locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final CatalogCandidate c = target.candidate;
+    final String primaryName = TonightFormat.displayName(c, l10n, locale);
+    final String? altName = TonightFormat.alternateName(c, locale);
+    final bool showDesignation = primaryName != c.designation;
+    final String typeLabel = TonightFormat.objectTypeLabel(c, l10n);
+    final String? sizeText = TonightFormat.angularSize(c.photometry);
+    final int scoreInt = target.bestScore.round();
+    final Color scoreColor = target.bestScore >= 75
+        ? p.good
+        : (target.isVisible ? p.accent : p.muted);
+    final String difficulty = TonightFormat.difficultyLabel(
+      target.bestScore,
+      l10n,
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    if (showDesignation)
+                      Text(
+                        c.designation,
+                        style: sn
+                            .figures(size: 13)
+                            .copyWith(
+                              color: target.isScheduled ? p.accent : p.muted,
+                            ),
+                      ),
+                    if (c.secondaryDesignation != null)
+                      Text(
+                        c.secondaryDesignation!,
+                        style: sn.figures(size: 12, muted: true),
+                      ),
+                    if (c.constellation != null)
+                      Text(
+                        c.constellation!,
+                        style: sn.figures(size: 12, muted: true),
+                      ),
+                    if (c.spectralType != null && c.spectralType!.isNotEmpty)
+                      Text(
+                        c.spectralType!,
+                        style: sn.figures(size: 12, muted: true),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  primaryName,
+                  style: text.headlineSmall?.copyWith(color: p.text),
+                ),
+                if (altName != null) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(
+                    altName,
+                    style: text.bodySmall?.copyWith(color: p.muted),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Text(
+                      typeLabel,
+                      style: text.labelMedium?.copyWith(color: p.text),
+                    ),
+                    if (sizeText != null)
+                      Text(sizeText, style: sn.figures(size: 12, muted: true)),
+                    Text(eveningIso, style: sn.figures(size: 12, muted: true)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: <Widget>[
+                  Text(
+                    '$scoreInt',
+                    style: sn.figures(size: 32).copyWith(color: scoreColor),
+                  ),
+                  const SizedBox(width: 2),
+                  Text('/100', style: sn.figures(size: 12, muted: true)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: target.isVisible
+                        ? p.rule
+                        : p.signal.withValues(alpha: 0.6),
+                  ),
+                  borderRadius: BorderRadius.circular(AppTheme.radius),
+                ),
+                child: Text(
+                  difficulty,
+                  style: text.labelSmall?.copyWith(
+                    color: target.isVisible ? p.text : p.signal,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FieldNotePanel extends StatelessWidget {
+  const _FieldNotePanel({required this.target, required this.timeZoneId});
+
+  final PlannedTarget target;
+  final String timeZoneId;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final String timing = TonightFormat.observerNote(target, timeZoneId, l10n);
+    final String expectation = TonightFormat.visualExpectation(target, l10n);
+    final String? limitExplain = TonightFormat.limitingExplanation(
+      target.bestLimitingFactor,
+      l10n,
+    );
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: p.background,
+        border: Border(
+          left: BorderSide(
+            color: target.isVisible ? p.accent : p.rule,
+            width: 2.5,
+          ),
+          top: BorderSide(color: p.rule),
+          right: BorderSide(color: p.rule),
+          bottom: BorderSide(color: p.rule),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            l10n.targetDetailNoteHeading,
+            style: text.labelMedium?.copyWith(color: p.muted),
+          ),
+          const SizedBox(height: 6),
+          Text(timing, style: text.bodyMedium?.copyWith(color: p.text)),
+          const SizedBox(height: 6),
+          Text(expectation, style: text.bodySmall?.copyWith(color: p.text)),
+          if (limitExplain != null && target.bestScore < 80) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(limitExplain, style: text.bodySmall?.copyWith(color: p.muted)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _VisibilityPanel extends StatelessWidget {
+  const _VisibilityPanel({
+    required this.target,
+    required this.plan,
+    required this.horizon,
+    this.now,
+    this.liveNow = true,
+  });
+
+  final PlannedTarget target;
+  final TonightPlan plan;
+  final HorizonEvents horizon;
+  final DateTime? now;
+  final bool liveNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    final String tz = plan.site.timeZoneId;
+
+    final TimeSpan? scheduledSpan = target.scheduled == null
+        ? null
+        : TimeSpan(target.scheduled!.start, target.scheduled!.end);
+
+    final String name = TonightFormat.displayName(
+      target.candidate,
+      l10n,
+      locale,
+    );
+    final TimelineTrack track = TimelineTrack.fromTargetTrack(
+      grid: plan.grid,
+      track: target.track,
+      scheduled: target.scheduled,
+      code: target.candidate.designation,
+      label: name == target.candidate.designation ? null : name,
+      emphasized: true,
+    );
+
+    final String riseText = horizon.alwaysUp
+        ? l10n.targetDetailAlwaysUp
+        : (horizon.rise != null
+              ? TonightFormat.localClock(horizon.rise!, tz)
+              : SkyFormat.none);
+    final String transitTime = target.peakTime != null
+        ? TonightFormat.localClock(target.peakTime!, tz)
+        : SkyFormat.none;
+    final String transitValue =
+        '$transitTime · ${SkyFormat.signedDeg(target.peakAltitudeDeg)}';
+    final String setText = horizon.alwaysUp
+        ? l10n.targetDetailAlwaysUp
+        : (horizon.set != null
+              ? TonightFormat.localClock(horizon.set!, tz)
+              : SkyFormat.none);
+
+    final String visibleAll =
+        TonightFormat.allVisibleWindows(target.visibleSpans, tz, l10n) ??
+        l10n.targetDetailVisibleNone;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            child: Text(
+              l10n.targetDetailTimelineHeading,
+              style: text.titleSmall?.copyWith(color: p.text),
+            ),
+          ),
+          Divider(height: AppTheme.hairline, color: p.rule),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+            child: NightTimeline(
+              night: plan.night,
+              viewport: plan.viewport,
+              timeZoneId: tz,
+              tracks: <TimelineTrack>[track],
+              now: now,
+              liveNow: liveNow,
+            ),
+          ),
+          Divider(height: AppTheme.hairline, color: p.rule),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                return AltitudeSparkline(
+                  altitudesDeg: target.altitudesDeg,
+                  span: plan.viewport,
+                  highlightSpan: scheduledSpan,
+                  now: now,
+                  thresholdDeg: 10,
+                  timeZoneId: tz,
+                  emphasized: true,
+                  width: constraints.maxWidth,
+                  height: 88,
+                );
+              },
+            ),
+          ),
+          Divider(height: AppTheme.hairline, color: p.rule),
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final bool wide = constraints.maxWidth >= 480;
+              final List<Widget> cells = <Widget>[
+                _InstantCell(
+                  label: l10n.targetDetailRise,
+                  value: riseText,
+                  tabular: !horizon.alwaysUp,
+                ),
+                _InstantCell(
+                  label: l10n.targetDetailTransit,
+                  value: transitValue,
+                ),
+                _InstantCell(
+                  label: l10n.targetDetailSet,
+                  value: setText,
+                  tabular: !horizon.alwaysUp,
+                ),
+              ];
+              if (wide) {
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(child: cells[0]),
+                      VerticalDivider(width: AppTheme.hairline, color: p.rule),
+                      Expanded(child: cells[1]),
+                      VerticalDivider(width: AppTheme.hairline, color: p.rule),
+                      Expanded(child: cells[2]),
+                    ],
+                  ),
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  cells[0],
+                  Divider(height: AppTheme.hairline, color: p.rule),
+                  cells[1],
+                  Divider(height: AppTheme.hairline, color: p.rule),
+                  cells[2],
+                ],
+              );
+            },
+          ),
+          Divider(height: AppTheme.hairline, color: p.rule),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                _KeyValueRow(
+                  label: l10n.targetDetailVisibleWindows,
+                  value: visibleAll,
+                  tabular: target.visibleSpans.isNotEmpty,
+                ),
+                if (target.scheduled != null) ...<Widget>[
+                  const SizedBox(height: 6),
+                  _KeyValueRow(
+                    label: l10n.targetDetailScheduled,
+                    value: l10n.targetDetailScheduledDetail(
+                      TonightFormat.localSpan(
+                        target.scheduled!.start,
+                        target.scheduled!.end,
+                        tz,
+                      ),
+                      target.scheduled!.end
+                          .difference(target.scheduled!.start)
+                          .inMinutes,
+                    ),
+                    tabular: true,
+                    accentValue: true,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InstantCell extends StatelessWidget {
+  const _InstantCell({
+    required this.label,
+    required this.value,
+    this.tabular = true,
+  });
+
+  final String label;
+  final String value;
+  final bool tabular;
+
+  @override
+  Widget build(BuildContext context) {
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(label, style: text.labelSmall?.copyWith(color: p.muted)),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: tabular
+                ? sn.figures(size: 13)
+                : text.bodySmall?.copyWith(color: p.text),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BeginnerLedger extends StatelessWidget {
+  const _BeginnerLedger({
+    required this.target,
+    required this.plan,
+    required this.equipmentBook,
+  });
+
+  final PlannedTarget target;
+  final TonightPlan plan;
+  final EquipmentBook equipmentBook;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final CatalogCandidate c = target.candidate;
+    final String direction = TonightFormat.beginnerDirection(target, l10n);
+    final int peakFists = (target.peakAltitudeDeg / 10).round().clamp(0, 9);
+    final String peakText = l10n.targetDetailPeakFists(
+      '${target.peakAltitudeDeg.round()}°',
+      peakFists,
+    );
+    final String? sizeText = TonightFormat.angularSizeWithComparison(
+      c.photometry,
+      l10n,
+    );
+    final String limitingText =
+        TonightFormat.limitingFactorLabel(target.bestLimitingFactor, l10n) ??
+        l10n.targetDetailLimitingNone;
+    final EquipmentProfile? activeEq = equipmentBook.selected;
+    final String eqLabel = activeEq == null
+        ? l10n.tonightDefaultEquipment
+        : '${activeEq.name} · ${EquipmentFormat.profileFigures(activeEq)}';
+    final String siteSky =
+        '${plan.site.name} · ${l10n.tonightSkyBortle(plan.darkSky.bortle)}';
+    final int moonPct = (plan.moon.illuminatedFraction * 100).round();
+    final String moonBase = plan.moon.isWaxing
+        ? '☽ ${l10n.tonightMoonWaxing(moonPct)}'
+        : '☽ ${l10n.tonightMoonWaning(moonPct)}';
+    final String moonText = plan.moon.isUpDuringDark
+        ? moonBase
+        : '$moonBase · ${l10n.tonightMoonBelowDark}';
+
+    final List<({String label, String value, bool tabular})>
+    rows = <({String label, String value, bool tabular})>[
+      (label: l10n.targetDetailDirection, value: direction, tabular: false),
+      (label: l10n.targetDetailPeakAlt, value: peakText, tabular: true),
+      (
+        label: l10n.targetDetailMagnitude,
+        value: SkyFormat.signed(target.magnitude),
+        tabular: true,
+      ),
+      if (sizeText != null)
+        (label: l10n.targetDetailAngularSize, value: sizeText, tabular: true),
+      if (c.spectralType != null && c.spectralType!.isNotEmpty)
+        (
+          label: l10n.targetDetailSpectralType,
+          value: c.spectralType!,
+          tabular: true,
+        ),
+      if (c.constellation != null)
+        (
+          label: l10n.targetDetailConstellation,
+          value: c.constellation!,
+          tabular: true,
+        ),
+      (label: l10n.targetDetailLimiting, value: limitingText, tabular: false),
+      (label: l10n.targetDetailEquipment, value: eqLabel, tabular: false),
+      (label: l10n.targetDetailSiteSky, value: siteSky, tabular: false),
+      (label: l10n.targetDetailMoon, value: moonText, tabular: false),
+    ];
+
+    return _LedgerSection(
+      heading: l10n.targetDetailConditionsHeading,
+      rows: rows,
+    );
+  }
+}
+
+class _AdvancedLedger extends StatelessWidget {
+  const _AdvancedLedger({
+    required this.target,
+    required this.plan,
+    required this.equipmentBook,
+  });
+
+  final PlannedTarget target;
+  final TonightPlan plan;
+  final EquipmentBook equipmentBook;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String tz = plan.site.timeZoneId;
+    final CatalogCandidate c = target.candidate;
+
+    final String raDec =
+        '${SkyFormat.ra(target.raHours)}  ${SkyFormat.dec(target.decDeg)}';
+    final String effClock = TonightFormat.localClock(target.effectiveTime, tz);
+    final String altAz =
+        '${SkyFormat.signedDeg(target.effectivePosition.altitudeDeg)} / '
+        '${SkyFormat.azimuth(target.effectivePosition.azimuthDeg)}  ($effClock)';
+    final String peakClock = target.peakTime != null
+        ? TonightFormat.localClock(target.peakTime!, tz)
+        : SkyFormat.none;
+    final String peakAlt =
+        '${SkyFormat.signedDeg(target.peakAltitudeDeg)}  ($peakClock)';
+    final String airmassText = target.bestAirmass == null
+        ? SkyFormat.none
+        : target.bestAirmass!.toStringAsFixed(2);
+    final String? sbText = target.surfaceBrightness == null
+        ? null
+        : '${target.surfaceBrightness!.toStringAsFixed(1)} mag/arcsec²';
+    final String? sizeText = TonightFormat.angularSize(c.photometry);
+    final String marginText = target.bestMarginMag == null
+        ? SkyFormat.none
+        : '${SkyFormat.signed(target.bestMarginMag!)} mag';
+    final String skyText = target.bestSkyMpsas == null
+        ? SkyFormat.none
+        : '${target.bestSkyMpsas!.toStringAsFixed(1)} mag/arcsec²';
+    final String limitingText =
+        TonightFormat.limitingFactorLabel(target.bestLimitingFactor, l10n) ??
+        l10n.targetDetailLimitingNone;
+
+    final EquipmentProfile? activeEq = equipmentBook.selected;
+    final String eqLabel = activeEq == null
+        ? l10n.tonightDefaultEquipment
+        : '${activeEq.name} · ${EquipmentFormat.profileFigures(activeEq)}';
+    final String siteSky =
+        '${plan.site.name} · ${l10n.tonightSkyBortle(plan.darkSky.bortle)} '
+        '(${plan.darkSky.mpsas.toStringAsFixed(1)} mag/arcsec²)';
+    final int moonPct = (plan.moon.illuminatedFraction * 100).round();
+    final String moonBase = plan.moon.isWaxing
+        ? '☽ ${l10n.tonightMoonWaxing(moonPct)}'
+        : '☽ ${l10n.tonightMoonWaning(moonPct)}';
+    final String moonText = plan.moon.isUpDuringDark
+        ? moonBase
+        : '$moonBase · ${l10n.tonightMoonBelowDark}';
+
+    final List<({String label, String value, bool tabular})>
+    rows = <({String label, String value, bool tabular})>[
+      (label: l10n.tonightAdvRaDec, value: raDec, tabular: true),
+      (label: l10n.tonightAdvAltAz, value: altAz, tabular: true),
+      (label: l10n.targetDetailPeakAlt, value: peakAlt, tabular: true),
+      (label: l10n.tonightAdvAirmass, value: airmassText, tabular: true),
+      (
+        label: l10n.targetDetailMagnitude,
+        value: SkyFormat.signed(target.magnitude),
+        tabular: true,
+      ),
+      if (sbText != null)
+        (
+          label: l10n.targetDetailSurfaceBrightness,
+          value: sbText,
+          tabular: true,
+        ),
+      if (sizeText != null)
+        (label: l10n.targetDetailAngularSize, value: sizeText, tabular: true),
+      if (c.spectralType != null && c.spectralType!.isNotEmpty)
+        (
+          label: l10n.targetDetailSpectralType,
+          value: c.spectralType!,
+          tabular: true,
+        ),
+      (label: l10n.tonightAdvMargin, value: marginText, tabular: true),
+      (label: l10n.tonightAdvSky, value: skyText, tabular: true),
+      (label: l10n.targetDetailLimiting, value: limitingText, tabular: false),
+      (label: l10n.targetDetailEquipment, value: eqLabel, tabular: false),
+      (label: l10n.targetDetailSiteSky, value: siteSky, tabular: false),
+      (label: l10n.targetDetailMoon, value: moonText, tabular: false),
+    ];
+
+    return _LedgerSection(
+      heading: l10n.targetDetailCatalogueHeading,
+      rows: rows,
+    );
+  }
+}
+
+class _LedgerSection extends StatelessWidget {
+  const _LedgerSection({required this.heading, required this.rows});
+
+  final String heading;
+  final List<({String label, String value, bool tabular})> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: p.background,
+        border: Border.all(color: p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            child: Text(
+              heading,
+              style: text.titleSmall?.copyWith(color: p.text),
+            ),
+          ),
+          for (final ({String label, String value, bool tabular}) row
+              in rows) ...<Widget>[
+            Divider(height: AppTheme.hairline, color: p.rule),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              child: _KeyValueRow(
+                label: row.label,
+                value: row.value,
+                tabular: row.tabular,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _KeyValueRow extends StatelessWidget {
+  const _KeyValueRow({
+    required this.label,
+    required this.value,
+    this.tabular = false,
+    this.accentValue = false,
+  });
+
+  final String label;
+  final String value;
+  final bool tabular;
+  final bool accentValue;
+
+  @override
+  Widget build(BuildContext context) {
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final TextStyle? valueStyle = tabular
+        ? sn.figures(size: 13).copyWith(color: accentValue ? p.accent : p.text)
+        : text.bodySmall?.copyWith(color: accentValue ? p.accent : p.text);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: <Widget>[
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 108, maxWidth: 150),
+          child: Text(label, style: text.bodySmall?.copyWith(color: p.muted)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(value, textAlign: TextAlign.right, style: valueStyle),
+        ),
+      ],
+    );
+  }
+}
+
+class _HourlyEphemerisTable extends StatelessWidget {
+  const _HourlyEphemerisTable({
+    required this.samples,
+    required this.timeZoneId,
+    required this.heading,
+  });
+
+  final List<HourlySample> samples;
+  final String timeZoneId;
+  final String heading;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: p.background,
+        border: Border.all(color: p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+            child: Text(
+              heading,
+              style: text.titleSmall?.copyWith(color: p.text),
+            ),
+          ),
+          Divider(height: AppTheme.hairline, color: p.rule),
+          // Column header row.
+          Container(
+            color: p.surface,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.targetDetailColTime,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.targetDetailColAlt,
+                    textAlign: TextAlign.right,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.targetDetailColAz,
+                    textAlign: TextAlign.right,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.targetDetailColAirmass,
+                    textAlign: TextAlign.right,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.targetDetailColScore,
+                    textAlign: TextAlign.right,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final HourlySample s in samples) ...<Widget>[
+            Divider(height: AppTheme.hairline, color: p.rule),
+            Container(
+              color: s.isHighlighted ? p.surface : p.background,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      TonightFormat.localClock(s.time, timeZoneId),
+                      style: sn
+                          .figures(size: 12)
+                          .copyWith(color: s.isHighlighted ? p.accent : p.text),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      SkyFormat.signedDeg(s.position.altitudeDeg),
+                      textAlign: TextAlign.right,
+                      style: sn.figures(
+                        size: 12,
+                        muted: s.position.altitudeDeg <= 0,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      SkyFormat.azimuth(s.position.azimuthDeg),
+                      textAlign: TextAlign.right,
+                      style: sn.figures(size: 12, muted: true),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      s.airmassValue == null
+                          ? SkyFormat.none
+                          : s.airmassValue!.toStringAsFixed(2),
+                      textAlign: TextAlign.right,
+                      style: sn.figures(size: 12, muted: true),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      '${s.score.round()}',
+                      textAlign: TextAlign.right,
+                      style: sn
+                          .figures(size: 12)
+                          .copyWith(
+                            color: s.isHighlighted
+                                ? p.accent
+                                : (s.score >= TonightPlanner.visibleThreshold
+                                      ? p.text
+                                      : p.muted),
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

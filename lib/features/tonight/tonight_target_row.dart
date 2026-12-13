@@ -78,6 +78,11 @@ class TonightTargetRow extends StatelessWidget {
       target.bestLimitingFactor,
       l10n,
     );
+    final String summaryLine = TonightFormat.cardSummaryLine(
+      target,
+      timeZoneId,
+      l10n,
+    );
 
     final Widget body = Container(
       decoration: BoxDecoration(
@@ -90,7 +95,7 @@ class TonightTargetRow extends StatelessWidget {
           bottom: BorderSide(color: p.rule),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -133,25 +138,21 @@ class TonightTargetRow extends StatelessWidget {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          TonightFormat.categoryLabel(c.category, l10n),
-                          style: text.labelSmall?.copyWith(color: p.muted),
-                        ),
-                        Text(
-                          timeBadge,
-                          style: sn
-                              .figures(size: 12, muted: !target.isScheduled)
-                              .copyWith(
-                                color: target.isScheduled ? p.accent : p.muted,
-                              ),
-                        ),
-                      ],
+                    const SizedBox(height: 3),
+                    Text(
+                      summaryLine,
+                      style: text.bodySmall?.copyWith(color: p.muted),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      timeBadge,
+                      style: sn
+                          .figures(size: 12, muted: !target.isScheduled)
+                          .copyWith(
+                            color: target.isScheduled ? p.accent : p.muted,
+                          ),
                     ),
                   ],
                 ),
@@ -168,7 +169,7 @@ class TonightTargetRow extends StatelessWidget {
                 width: 84,
                 height: 28,
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               SizedBox(
                 width: 34,
                 child: Text(
@@ -177,6 +178,10 @@ class TonightTargetRow extends StatelessWidget {
                   style: sn.figures(size: 17).copyWith(color: scoreColor),
                 ),
               ),
+              if (onTap != null) ...<Widget>[
+                const SizedBox(width: 4),
+                Icon(Icons.chevron_right, size: 18, color: p.muted),
+              ],
             ],
           ),
           const SizedBox(height: 8),
@@ -192,6 +197,7 @@ class TonightTargetRow extends StatelessWidget {
       key: ValueKey<String>('tonight-target-${c.id}'),
       container: true,
       selected: selected,
+      hint: onTap != null ? l10n.targetCardOpenTooltip : null,
       child: onTap == null ? body : InkWell(onTap: onTap, child: body),
     );
   }

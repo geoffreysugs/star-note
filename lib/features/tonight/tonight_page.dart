@@ -16,6 +16,7 @@ import '../equipment/equipment_presets_l10n.dart';
 import '../equipment/setup_wizard_page.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
+import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
 import 'tonight_summary_card.dart';
@@ -448,8 +449,19 @@ class _TonightBody extends StatelessWidget {
                         experienceLevel: equipmentBook.experienceLevel,
                         selected: target.candidate.id == state.selectedTargetId,
                         now: now,
-                        onTap: () =>
-                            controller.selectTarget(target.candidate.id),
+                        onTap: () {
+                          controller.selectTarget(target.candidate.id);
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => TargetDetailPage(
+                                target: target,
+                                plan: plan,
+                                now: now,
+                                liveNow: liveNow,
+                              ),
+                            ),
+                          );
+                        },
                       );
                     },
                   ),

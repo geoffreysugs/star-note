@@ -1062,4 +1062,235 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tonightAdvRaDec => 'RA / Dec';
+
+  @override
+  String get targetTypeGalaxy => 'Galaxy';
+
+  @override
+  String get targetTypeGalaxyPair => 'Galaxy pair';
+
+  @override
+  String get targetTypeGalaxyGroup => 'Galaxy group';
+
+  @override
+  String get targetTypeOpenCluster => 'Open cluster';
+
+  @override
+  String get targetTypeGlobularCluster => 'Globular cluster';
+
+  @override
+  String get targetTypePlanetaryNebula => 'Planetary nebula';
+
+  @override
+  String get targetTypeEmissionNebula => 'Emission nebula';
+
+  @override
+  String get targetTypeReflectionNebula => 'Reflection nebula';
+
+  @override
+  String get targetTypeSupernovaRemnant => 'Supernova remnant';
+
+  @override
+  String get targetTypeDarkNebula => 'Dark nebula';
+
+  @override
+  String get targetTypeClusterNebula => 'Cluster with nebulosity';
+
+  @override
+  String get targetTypeNebula => 'Nebula';
+
+  @override
+  String get targetTypeAsterism => 'Asterism';
+
+  @override
+  String get targetTypeStar => 'Bright star';
+
+  @override
+  String get targetTypePlanet => 'Planet';
+
+  @override
+  String get targetTypeMoon => 'Moon';
+
+  @override
+  String get targetDetailNoteHeading => 'Observing note';
+
+  @override
+  String get targetDetailTimelineHeading => 'Tonight’s visibility & altitude';
+
+  @override
+  String get targetDetailRise => 'Rises';
+
+  @override
+  String get targetDetailTransit => 'Culminates';
+
+  @override
+  String get targetDetailSet => 'Sets';
+
+  @override
+  String get targetDetailAlwaysUp => 'Above horizon all night';
+
+  @override
+  String get targetDetailVisibleWindows => 'Visible windows';
+
+  @override
+  String get targetDetailVisibleNone => 'Below threshold tonight';
+
+  @override
+  String get targetDetailScheduled => 'Scheduled slot';
+
+  @override
+  String targetDetailScheduledDetail(String window, int minutes) {
+    return '$window · $minutes min';
+  }
+
+  @override
+  String get targetDetailConditionsHeading => 'Observing details';
+
+  @override
+  String get targetDetailCatalogueHeading => 'Catalogue & sky data';
+
+  @override
+  String get targetDetailDirection => 'Direction';
+
+  @override
+  String get targetDetailPeakAlt => 'Peak altitude';
+
+  @override
+  String get targetDetailMagnitude => 'Visual magnitude';
+
+  @override
+  String get targetDetailSurfaceBrightness => 'Surface brightness';
+
+  @override
+  String get targetDetailAngularSize => 'Angular size';
+
+  @override
+  String get targetDetailSpectralType => 'Spectral type';
+
+  @override
+  String get targetDetailConstellation => 'Constellation';
+
+  @override
+  String get targetDetailEquipment => 'Active setup';
+
+  @override
+  String get targetDetailSiteSky => 'Site & sky';
+
+  @override
+  String get targetDetailMoon => 'Moon tonight';
+
+  @override
+  String get targetDetailLimiting => 'Main constraint';
+
+  @override
+  String get targetDetailLimitingNone => 'Clear of major limits';
+
+  @override
+  String get targetDetailHourlyHeading => 'Nightly ephemeris';
+
+  @override
+  String get targetDetailColTime => 'Time';
+
+  @override
+  String get targetDetailColAlt => 'Alt';
+
+  @override
+  String get targetDetailColAz => 'Az';
+
+  @override
+  String get targetDetailColAirmass => 'Air';
+
+  @override
+  String get targetDetailColScore => 'Score';
+
+  @override
+  String targetDetailPeakFists(String deg, int fists) {
+    return '$deg (about $fists fists)';
+  }
+
+  @override
+  String targetDetailSizeMoonCompare(String size, String ratio) {
+    return '$size (about $ratio× full Moon)';
+  }
+
+  @override
+  String targetNoteScheduled(String window, String peakAlt, String peakTime) {
+    return 'Scheduled for $window; reaches $peakAlt around $peakTime, when the airmass is lowest.';
+  }
+
+  @override
+  String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
+    return 'Best around $bestTime, peaking at $peakAlt near $peakTime.';
+  }
+
+  @override
+  String targetNoteFaint(String peakAlt, String peakTime) {
+    return 'Peaks at $peakAlt near $peakTime, but remains below the visibility threshold for the current setup.';
+  }
+
+  @override
+  String get targetExpectPlanet =>
+      'Bright enough to hold steady magnification; let the optics reach ambient temperature for sharper detail.';
+
+  @override
+  String get targetExpectMoon =>
+      'High-contrast surface detail along the terminator; lower magnification frames the full disc cleanly.';
+
+  @override
+  String get targetExpectStar =>
+      'Clean point source; notice its colour tint and check focus against nearby field stars.';
+
+  @override
+  String get targetExpectDsoEasy =>
+      'Stands out clearly with the current setup; direct vision shows the core and main structure.';
+
+  @override
+  String get targetExpectDsoModerate =>
+      'Shows as a soft glow against the sky background; allow 15–20 minutes of dark adaptation and try averted vision.';
+
+  @override
+  String get targetExpectDsoHard =>
+      'Near the detection limit; wait for peak altitude, shield stray light, and use averted vision.';
+
+  @override
+  String get targetExpectBelowLimit =>
+      'Likely unresolved with the current instrument and sky; a darker site or larger aperture is needed.';
+
+  @override
+  String get targetLimitExplainAltitude =>
+      'Stays low in the sky, so thick atmosphere dims and blurs the view.';
+
+  @override
+  String get targetLimitExplainTwilight =>
+      'Highest while twilight still brightens the sky background.';
+
+  @override
+  String get targetLimitExplainMoonlight =>
+      'Scattered moonlight raises sky brightness and lowers contrast.';
+
+  @override
+  String get targetLimitExplainSky =>
+      'Local light pollution washes out faint outer structure.';
+
+  @override
+  String get targetLimitExplainAperture =>
+      'Fainter than the comfortable reach of the active aperture.';
+
+  @override
+  String targetCardSummary(String type, String peakAlt, String peakTime) {
+    return '$type · Peaks $peakAlt at $peakTime';
+  }
+
+  @override
+  String targetCardSummarySize(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · Peaks $peakAlt at $peakTime';
+  }
+
+  @override
+  String get targetCardOpenTooltip => 'View target details';
 }

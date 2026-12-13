@@ -2,6 +2,31 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.9 目標卡片與詳細頁
+- 格式化與資料輔助：`lib/features/tonight/tonight_format.dart`
+  - 新增 `alternateName`（中英雙語副名）、`objectTypeLabel`（對應 OpenNGC 細分類型如發射星雲／球狀星團／星系對與太陽系天體）、`angularSize` / `angularSizeWithComparison`（大目標附滿月直徑倍數對照）、`allVisibleWindows`（不截斷列出所有不相連可見時段）。
+  - 新增 `cardSummaryLine`、`observerNote`、`visualExpectation`、`limitingExplanation`，全部依據真實計算的排程、最佳時機、最高仰角、評分與限制因素產出平實筆記。
+  - 新增 `horizonEvents`（對 `TargetTrack` 跨 `0°` 仰角線性內插升起／落下時刻，辨識整夜在地平線上之拱極目標）與 `hourlySamples`（每小時取樣並標亮排程或最佳時段列）。
+- 目標卡片與導覽：`lib/features/tonight/tonight_target_row.dart`、`lib/features/tonight/tonight_page.dart`
+  - `TonightTargetRow` 補齊 DESIGN.md 的「一行描述」（細分類型 · 視大小 · 最高仰角與時刻）與右側細緻導覽箭頭，點擊同步選取目標並開啟 `TargetDetailPage`。
+- 目標詳細頁：`lib/features/tonight/target_detail_page.dart`
+  - 表頭卡片：等寬編號／副編號／星座／光譜型、襯線主名與他語副名、細分類型與視大小、右側大字等寬可觀測度評分與難度標籤；AppBar 支援即時切換新手／進階模式並同步至 `EquipmentController`。
+  - 觀測筆記區：2.5px 左側黃銅色條，呈現時機與中天筆記、器材預期視覺與主要限制說明。
+  - 可見時段與高度區：內嵌單目標 `NightTimeline`（完整晨昏色帶＋排程黃銅段）、全寬 88px `AltitudeSparkline`、升起／中天／落下三欄時刻、完整可見時段與排定時段（含停留分鐘數）。
+  - 條件／星表帳本：新手模式顯示白話方位與拳頭高度、最高仰角（含拳頭數）、星等、視大小（含滿月對照）、主要限制、器材、地點光害與月況；進階模式顯示 J2000 赤經赤緯、高度／方位、中天時刻、大氣質量、視星等、平均面亮度、視大小、能見餘裕、天空亮度與設備／月況。
+  - 逐時星曆表：等寬右對齊欄位（時間｜高度｜方位｜大氣｜評分），標亮排程或最佳時段列。
+- 多語系：`lib/l10n/app_en.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/app_zh.arb` 新增 66 項目標類型、筆記與詳細頁文案並重新產生 `lib/l10n/generated/`（零未翻譯項）。
+- 測試：`test/features/tonight/tonight_format_test.dart`（新增 5 項單元測試涵蓋雙語副名、OpenNGC 類型、視大小與滿月對照、升落線性內插與拱極判斷、逐時取樣）；`test/features/tonight/target_detail_test.dart`（2 項元件測試涵蓋點擊清單開詳細頁、新手／進階切換持久化、360dp 手機與 1440px 桌機繁中排版、紅光模式全畫面零綠藍像素驗證）。
+- DESIGN.md §8 審美檢查清單：
+  - 灰階下層次清楚（襯線主名、等寬數據、1px 細線帳本分區）✓
+  - 唯一強調色為黃銅色（`palette.accent`），無第二強調色 ✓
+  - 無純裝飾元素、無漸層、無毛玻璃、無卡片陰影、無 emoji ✓
+  - 所有數字、座標、時間與逐時表皆為等寬表格數字（`sn.figures`）並右對齊 ✓
+  - 版面具天文台觀測手帖／星表條目辨識度 ✓
+  - 紅光模式通過 `RepaintBoundary.toImage()` 像素級測試（0 個非紅像素）✓
+  - 360dp 窄寬度與 1440px 桌機寬度皆通過測試無溢出 ✓
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 478 項全過、`flutter build windows --debug` 建置通過。
+
 ## 2026-12-14 — 處理審查 0b4cf5d（多段可見時段格式修正與核心層去 UI 依賴）
 - 問題 1（可見時段格式）：`lib/features/tonight/tonight_format.dart` 將 `primaryVisibleWindow` 改為 `visibleWindows`，不再把 `spans.first.start` 與 `spans.last.end` 合併為單一區間，而是逐段以語系分隔符（`tonightVisibleWindowSeparator`：中文 `、`、英文 `, `）列出最多兩段，超過時以 `tonightVisibleWindowMore` 標示剩餘段數（並優先保留包含 `target.effectiveTime` 的時段）；同步更新 `lib/features/tonight/tonight_target_row.dart` 與 `lib/l10n/` 三份 ARB 及產生檔。
 - 問題 2（分層解耦）：將純 Dart 計算 `TimeSpan`、`SkyPhase`、`TwilightSegment` 與 `TwilightPhases`（`segmentsOf`、`defaultViewport`）抽離至 `lib/core/astro/time_span.dart` 與 `lib/core/astro/twilight_phases.dart`；`lib/ui/timeline/twilight_segments.dart` 改為 re-export 並委派給 `TwilightPhases`，僅保留色彩與刻度標籤邏輯；`lib/core/plan/tonight_plan.dart` 與 `lib/features/tonight/tonight_format.dart` 改匯入 `core/astro/`，消除核心規劃層對 `ui/` 與 `material_ui` 的依賴。

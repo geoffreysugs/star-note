@@ -1032,6 +1032,225 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tonightAdvRaDec => '赤經 / 赤緯';
+
+  @override
+  String get targetTypeGalaxy => '星系';
+
+  @override
+  String get targetTypeGalaxyPair => '星系對';
+
+  @override
+  String get targetTypeGalaxyGroup => '星系群';
+
+  @override
+  String get targetTypeOpenCluster => '疏散星團';
+
+  @override
+  String get targetTypeGlobularCluster => '球狀星團';
+
+  @override
+  String get targetTypePlanetaryNebula => '行星狀星雲';
+
+  @override
+  String get targetTypeEmissionNebula => '發射星雲';
+
+  @override
+  String get targetTypeReflectionNebula => '反射星雲';
+
+  @override
+  String get targetTypeSupernovaRemnant => '超新星殘骸';
+
+  @override
+  String get targetTypeDarkNebula => '暗星雲';
+
+  @override
+  String get targetTypeClusterNebula => '星團與星雲';
+
+  @override
+  String get targetTypeNebula => '星雲';
+
+  @override
+  String get targetTypeAsterism => '星群';
+
+  @override
+  String get targetTypeStar => '亮星';
+
+  @override
+  String get targetTypePlanet => '行星';
+
+  @override
+  String get targetTypeMoon => '月球';
+
+  @override
+  String get targetDetailNoteHeading => '觀測筆記';
+
+  @override
+  String get targetDetailTimelineHeading => '今晚可見時段與高度曲線';
+
+  @override
+  String get targetDetailRise => '升起';
+
+  @override
+  String get targetDetailTransit => '中天';
+
+  @override
+  String get targetDetailSet => '落下';
+
+  @override
+  String get targetDetailAlwaysUp => '整夜在地平線上';
+
+  @override
+  String get targetDetailVisibleWindows => '可見時段';
+
+  @override
+  String get targetDetailVisibleNone => '今晚未達可見門檻';
+
+  @override
+  String get targetDetailScheduled => '排定時段';
+
+  @override
+  String targetDetailScheduledDetail(String window, int minutes) {
+    return '$window · 約 $minutes 分鐘';
+  }
+
+  @override
+  String get targetDetailConditionsHeading => '觀測條件';
+
+  @override
+  String get targetDetailCatalogueHeading => '星表與天況數據';
+
+  @override
+  String get targetDetailDirection => '方位與仰角';
+
+  @override
+  String get targetDetailPeakAlt => '最高仰角';
+
+  @override
+  String get targetDetailMagnitude => '視星等';
+
+  @override
+  String get targetDetailSurfaceBrightness => '平均面亮度';
+
+  @override
+  String get targetDetailAngularSize => '視大小';
+
+  @override
+  String get targetDetailSpectralType => '光譜型';
+
+  @override
+  String get targetDetailConstellation => '星座';
+
+  @override
+  String get targetDetailEquipment => '目前器材';
+
+  @override
+  String get targetDetailSiteSky => '地點與天空';
+
+  @override
+  String get targetDetailMoon => '今晚月況';
+
+  @override
+  String get targetDetailLimiting => '主要限制';
+
+  @override
+  String get targetDetailLimitingNone => '無明顯限制';
+
+  @override
+  String get targetDetailHourlyHeading => '逐時高度與評分';
+
+  @override
+  String get targetDetailColTime => '時間';
+
+  @override
+  String get targetDetailColAlt => '高度';
+
+  @override
+  String get targetDetailColAz => '方位';
+
+  @override
+  String get targetDetailColAirmass => '大氣';
+
+  @override
+  String get targetDetailColScore => '評分';
+
+  @override
+  String targetDetailPeakFists(String deg, int fists) {
+    return '$deg（約 $fists 個拳頭高）';
+  }
+
+  @override
+  String targetDetailSizeMoonCompare(String size, String ratio) {
+    return '$size（約滿月直徑的 $ratio 倍）';
+  }
+
+  @override
+  String targetNoteScheduled(String window, String peakAlt, String peakTime) {
+    return '排定於 $window 觀測；約 $peakTime 達最高仰角 $peakAlt，此時穿過大氣最薄。';
+  }
+
+  @override
+  String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
+    return '最佳時機在 $bestTime 前後，約 $peakTime 升至最高 $peakAlt。';
+  }
+
+  @override
+  String targetNoteFaint(String peakAlt, String peakTime) {
+    return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+  }
+
+  @override
+  String get targetExpectPlanet => '亮度充足，可嘗試中高倍率；待鏡筒散熱平衡後細節會更穩定。';
+
+  @override
+  String get targetExpectMoon => '明暗交界線附近的環形山陰影最立體，低倍可看完整月面。';
+
+  @override
+  String get targetExpectStar => '俐落的點光源，可留意星色差異，也很適合作為對焦與尋星參考。';
+
+  @override
+  String get targetExpectDsoEasy => '在目前器材下輪廓清楚，直視即可辨認核心與主要形狀。';
+
+  @override
+  String get targetExpectDsoModerate => '呈柔和微光，建議暗適應 15–20 分鐘並搭配餘光法觀察外圍。';
+
+  @override
+  String get targetExpectDsoHard => '接近目前器材極限，建議等到最高仰角、避開雜散光並用餘光法辨認。';
+
+  @override
+  String get targetExpectBelowLimit => '目前器材與光害條件下不易看見，需要更暗的夜空或更大口徑。';
+
+  @override
+  String get targetLimitExplainAltitude => '仰角偏低，星光穿過較厚大氣層而變暗、晃動較明顯。';
+
+  @override
+  String get targetLimitExplainTwilight => '目標較高時仍受晨昏暮光影響，背景天光偏亮。';
+
+  @override
+  String get targetLimitExplainMoonlight => '月光散射拉高了天空背景亮度，壓縮了暗弱細節的對比。';
+
+  @override
+  String get targetLimitExplainSky => '當地光害較強，會淹沒微弱的外圍輪廓。';
+
+  @override
+  String get targetLimitExplainAperture => '目標亮度超出目前器材口徑的舒適極限。';
+
+  @override
+  String targetCardSummary(String type, String peakAlt, String peakTime) {
+    return '$type · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String targetCardSummarySize(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String get targetCardOpenTooltip => '檢視目標詳情';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2061,4 +2280,223 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightAdvRaDec => '赤經 / 赤緯';
+
+  @override
+  String get targetTypeGalaxy => '星系';
+
+  @override
+  String get targetTypeGalaxyPair => '星系對';
+
+  @override
+  String get targetTypeGalaxyGroup => '星系群';
+
+  @override
+  String get targetTypeOpenCluster => '疏散星團';
+
+  @override
+  String get targetTypeGlobularCluster => '球狀星團';
+
+  @override
+  String get targetTypePlanetaryNebula => '行星狀星雲';
+
+  @override
+  String get targetTypeEmissionNebula => '發射星雲';
+
+  @override
+  String get targetTypeReflectionNebula => '反射星雲';
+
+  @override
+  String get targetTypeSupernovaRemnant => '超新星殘骸';
+
+  @override
+  String get targetTypeDarkNebula => '暗星雲';
+
+  @override
+  String get targetTypeClusterNebula => '星團與星雲';
+
+  @override
+  String get targetTypeNebula => '星雲';
+
+  @override
+  String get targetTypeAsterism => '星群';
+
+  @override
+  String get targetTypeStar => '亮星';
+
+  @override
+  String get targetTypePlanet => '行星';
+
+  @override
+  String get targetTypeMoon => '月球';
+
+  @override
+  String get targetDetailNoteHeading => '觀測筆記';
+
+  @override
+  String get targetDetailTimelineHeading => '今晚可見時段與高度曲線';
+
+  @override
+  String get targetDetailRise => '升起';
+
+  @override
+  String get targetDetailTransit => '中天';
+
+  @override
+  String get targetDetailSet => '落下';
+
+  @override
+  String get targetDetailAlwaysUp => '整夜在地平線上';
+
+  @override
+  String get targetDetailVisibleWindows => '可見時段';
+
+  @override
+  String get targetDetailVisibleNone => '今晚未達可見門檻';
+
+  @override
+  String get targetDetailScheduled => '排定時段';
+
+  @override
+  String targetDetailScheduledDetail(String window, int minutes) {
+    return '$window · 約 $minutes 分鐘';
+  }
+
+  @override
+  String get targetDetailConditionsHeading => '觀測條件';
+
+  @override
+  String get targetDetailCatalogueHeading => '星表與天況數據';
+
+  @override
+  String get targetDetailDirection => '方位與仰角';
+
+  @override
+  String get targetDetailPeakAlt => '最高仰角';
+
+  @override
+  String get targetDetailMagnitude => '視星等';
+
+  @override
+  String get targetDetailSurfaceBrightness => '平均面亮度';
+
+  @override
+  String get targetDetailAngularSize => '視大小';
+
+  @override
+  String get targetDetailSpectralType => '光譜型';
+
+  @override
+  String get targetDetailConstellation => '星座';
+
+  @override
+  String get targetDetailEquipment => '目前器材';
+
+  @override
+  String get targetDetailSiteSky => '地點與天空';
+
+  @override
+  String get targetDetailMoon => '今晚月況';
+
+  @override
+  String get targetDetailLimiting => '主要限制';
+
+  @override
+  String get targetDetailLimitingNone => '無明顯限制';
+
+  @override
+  String get targetDetailHourlyHeading => '逐時高度與評分';
+
+  @override
+  String get targetDetailColTime => '時間';
+
+  @override
+  String get targetDetailColAlt => '高度';
+
+  @override
+  String get targetDetailColAz => '方位';
+
+  @override
+  String get targetDetailColAirmass => '大氣';
+
+  @override
+  String get targetDetailColScore => '評分';
+
+  @override
+  String targetDetailPeakFists(String deg, int fists) {
+    return '$deg（約 $fists 個拳頭高）';
+  }
+
+  @override
+  String targetDetailSizeMoonCompare(String size, String ratio) {
+    return '$size（約滿月直徑的 $ratio 倍）';
+  }
+
+  @override
+  String targetNoteScheduled(String window, String peakAlt, String peakTime) {
+    return '排定於 $window 觀測；約 $peakTime 達最高仰角 $peakAlt，此時穿過大氣最薄。';
+  }
+
+  @override
+  String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
+    return '最佳時機在 $bestTime 前後，約 $peakTime 升至最高 $peakAlt。';
+  }
+
+  @override
+  String targetNoteFaint(String peakAlt, String peakTime) {
+    return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+  }
+
+  @override
+  String get targetExpectPlanet => '亮度充足，可嘗試中高倍率；待鏡筒散熱平衡後細節會更穩定。';
+
+  @override
+  String get targetExpectMoon => '明暗交界線附近的環形山陰影最立體，低倍可看完整月面。';
+
+  @override
+  String get targetExpectStar => '俐落的點光源，可留意星色差異，也很適合作為對焦與尋星參考。';
+
+  @override
+  String get targetExpectDsoEasy => '在目前器材下輪廓清楚，直視即可辨認核心與主要形狀。';
+
+  @override
+  String get targetExpectDsoModerate => '呈柔和微光，建議暗適應 15–20 分鐘並搭配餘光法觀察外圍。';
+
+  @override
+  String get targetExpectDsoHard => '接近目前器材極限，建議等到最高仰角、避開雜散光並用餘光法辨認。';
+
+  @override
+  String get targetExpectBelowLimit => '目前器材與光害條件下不易看見，需要更暗的夜空或更大口徑。';
+
+  @override
+  String get targetLimitExplainAltitude => '仰角偏低，星光穿過較厚大氣層而變暗、晃動較明顯。';
+
+  @override
+  String get targetLimitExplainTwilight => '目標較高時仍受晨昏暮光影響，背景天光偏亮。';
+
+  @override
+  String get targetLimitExplainMoonlight => '月光散射拉高了天空背景亮度，壓縮了暗弱細節的對比。';
+
+  @override
+  String get targetLimitExplainSky => '當地光害較強，會淹沒微弱的外圍輪廓。';
+
+  @override
+  String get targetLimitExplainAperture => '目標亮度超出目前器材口徑的舒適極限。';
+
+  @override
+  String targetCardSummary(String type, String peakAlt, String peakTime) {
+    return '$type · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String targetCardSummarySize(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String get targetCardOpenTooltip => '檢視目標詳情';
 }

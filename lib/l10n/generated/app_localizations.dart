@@ -2015,6 +2015,407 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'RA / Dec'**
   String get tonightAdvRaDec;
+
+  /// Object subtype label for a galaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy'**
+  String get targetTypeGalaxy;
+
+  /// Object subtype label for a galaxy pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy pair'**
+  String get targetTypeGalaxyPair;
+
+  /// Object subtype label for a galaxy group or triplet.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy group'**
+  String get targetTypeGalaxyGroup;
+
+  /// Object subtype label for an open star cluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Open cluster'**
+  String get targetTypeOpenCluster;
+
+  /// Object subtype label for a globular star cluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Globular cluster'**
+  String get targetTypeGlobularCluster;
+
+  /// Object subtype label for a planetary nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Planetary nebula'**
+  String get targetTypePlanetaryNebula;
+
+  /// Object subtype label for an HII region or emission nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission nebula'**
+  String get targetTypeEmissionNebula;
+
+  /// Object subtype label for a reflection nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection nebula'**
+  String get targetTypeReflectionNebula;
+
+  /// Object subtype label for a supernova remnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Supernova remnant'**
+  String get targetTypeSupernovaRemnant;
+
+  /// Object subtype label for a dark nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark nebula'**
+  String get targetTypeDarkNebula;
+
+  /// Object subtype label for a star cluster embedded in nebulosity.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster with nebulosity'**
+  String get targetTypeClusterNebula;
+
+  /// Generic object subtype label for a nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebula'**
+  String get targetTypeNebula;
+
+  /// Object subtype label for an asterism.
+  ///
+  /// In en, this message translates to:
+  /// **'Asterism'**
+  String get targetTypeAsterism;
+
+  /// Object subtype label for a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright star'**
+  String get targetTypeStar;
+
+  /// Object subtype label for a solar-system planet.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet'**
+  String get targetTypePlanet;
+
+  /// Object subtype label for Earth's Moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get targetTypeMoon;
+
+  /// Section heading for the plain-language observing note on the target detail page.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing note'**
+  String get targetDetailNoteHeading;
+
+  /// Section heading for the single-target timeline and altitude curve.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight’s visibility & altitude'**
+  String get targetDetailTimelineHeading;
+
+  /// Label for the target's horizon rise time.
+  ///
+  /// In en, this message translates to:
+  /// **'Rises'**
+  String get targetDetailRise;
+
+  /// Label for the target's highest altitude (transit) time.
+  ///
+  /// In en, this message translates to:
+  /// **'Culminates'**
+  String get targetDetailTransit;
+
+  /// Label for the target's horizon set time.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get targetDetailSet;
+
+  /// Shown when a circumpolar target stays above the horizon throughout the night.
+  ///
+  /// In en, this message translates to:
+  /// **'Above horizon all night'**
+  String get targetDetailAlwaysUp;
+
+  /// Row label for all time spans when the target clears the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible windows'**
+  String get targetDetailVisibleWindows;
+
+  /// Shown when the target has no time span clearing the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Below threshold tonight'**
+  String get targetDetailVisibleNone;
+
+  /// Row label for the target's scheduled observing slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled slot'**
+  String get targetDetailScheduled;
+
+  /// Scheduled slot time range and dwell duration in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{window} · {minutes} min'**
+  String targetDetailScheduledDetail(String window, int minutes);
+
+  /// Section heading for beginner-mode observing details on the target detail page.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing details'**
+  String get targetDetailConditionsHeading;
+
+  /// Section heading for advanced-mode catalogue and sky parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalogue & sky data'**
+  String get targetDetailCatalogueHeading;
+
+  /// Row label for sky direction at the effective observing time.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get targetDetailDirection;
+
+  /// Row label for the target's highest altitude tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak altitude'**
+  String get targetDetailPeakAlt;
+
+  /// Row label for integrated visual magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual magnitude'**
+  String get targetDetailMagnitude;
+
+  /// Row label for mean surface brightness of an extended object.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface brightness'**
+  String get targetDetailSurfaceBrightness;
+
+  /// Row label for apparent angular dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Angular size'**
+  String get targetDetailAngularSize;
+
+  /// Row label for stellar spectral classification.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectral type'**
+  String get targetDetailSpectralType;
+
+  /// Row label for IAU constellation code.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellation'**
+  String get targetDetailConstellation;
+
+  /// Row label for the active observing instrument.
+  ///
+  /// In en, this message translates to:
+  /// **'Active setup'**
+  String get targetDetailEquipment;
+
+  /// Row label for the observing site and dark-sky rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Site & sky'**
+  String get targetDetailSiteSky;
+
+  /// Row label for tonight's lunar conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon tonight'**
+  String get targetDetailMoon;
+
+  /// Row label for the main limiting factor on observability.
+  ///
+  /// In en, this message translates to:
+  /// **'Main constraint'**
+  String get targetDetailLimiting;
+
+  /// Shown when no single limiting factor degrades the target.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear of major limits'**
+  String get targetDetailLimitingNone;
+
+  /// Section heading for the hourly altitude, azimuth, airmass and score table.
+  ///
+  /// In en, this message translates to:
+  /// **'Nightly ephemeris'**
+  String get targetDetailHourlyHeading;
+
+  /// Table column header: local time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get targetDetailColTime;
+
+  /// Table column header: apparent altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt'**
+  String get targetDetailColAlt;
+
+  /// Table column header: azimuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Az'**
+  String get targetDetailColAz;
+
+  /// Table column header: atmospheric airmass.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get targetDetailColAirmass;
+
+  /// Table column header: observability score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get targetDetailColScore;
+
+  /// Peak altitude with outstretched-fist height cue for beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'{deg} (about {fists} fists)'**
+  String targetDetailPeakFists(String deg, int fists);
+
+  /// Angular size accompanied by a full-Moon diameter comparison.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} (about {ratio}× full Moon)'**
+  String targetDetailSizeMoonCompare(String size, String ratio);
+
+  /// Observer note opening sentence for a scheduled target.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for {window}; reaches {peakAlt} around {peakTime}, when the airmass is lowest.'**
+  String targetNoteScheduled(String window, String peakAlt, String peakTime);
+
+  /// Observer note opening sentence for an unscheduled visible target.
+  ///
+  /// In en, this message translates to:
+  /// **'Best around {bestTime}, peaking at {peakAlt} near {peakTime}.'**
+  String targetNoteBestTime(String bestTime, String peakAlt, String peakTime);
+
+  /// Observer note opening sentence for a target below the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Peaks at {peakAlt} near {peakTime}, but remains below the visibility threshold for the current setup.'**
+  String targetNoteFaint(String peakAlt, String peakTime);
+
+  /// Visual expectation note for planets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright enough to hold steady magnification; let the optics reach ambient temperature for sharper detail.'**
+  String get targetExpectPlanet;
+
+  /// Visual expectation note for the Moon.
+  ///
+  /// In en, this message translates to:
+  /// **'High-contrast surface detail along the terminator; lower magnification frames the full disc cleanly.'**
+  String get targetExpectMoon;
+
+  /// Visual expectation note for bright stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean point source; notice its colour tint and check focus against nearby field stars.'**
+  String get targetExpectStar;
+
+  /// Visual expectation note for high-scoring deep-sky objects.
+  ///
+  /// In en, this message translates to:
+  /// **'Stands out clearly with the current setup; direct vision shows the core and main structure.'**
+  String get targetExpectDsoEasy;
+
+  /// Visual expectation note for moderate deep-sky objects.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows as a soft glow against the sky background; allow 15–20 minutes of dark adaptation and try averted vision.'**
+  String get targetExpectDsoModerate;
+
+  /// Visual expectation note for challenging deep-sky objects.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the detection limit; wait for peak altitude, shield stray light, and use averted vision.'**
+  String get targetExpectDsoHard;
+
+  /// Visual expectation note for targets below the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely unresolved with the current instrument and sky; a darker site or larger aperture is needed.'**
+  String get targetExpectBelowLimit;
+
+  /// Calm explanation when low altitude is the main constraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays low in the sky, so thick atmosphere dims and blurs the view.'**
+  String get targetLimitExplainAltitude;
+
+  /// Calm explanation when twilight is the main constraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest while twilight still brightens the sky background.'**
+  String get targetLimitExplainTwilight;
+
+  /// Calm explanation when moonlight is the main constraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scattered moonlight raises sky brightness and lowers contrast.'**
+  String get targetLimitExplainMoonlight;
+
+  /// Calm explanation when light pollution is the main constraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local light pollution washes out faint outer structure.'**
+  String get targetLimitExplainSky;
+
+  /// Calm explanation when instrument aperture is the main constraint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fainter than the comfortable reach of the active aperture.'**
+  String get targetLimitExplainAperture;
+
+  /// One-line summary shown on a target card in the tonight list.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · Peaks {peakAlt} at {peakTime}'**
+  String targetCardSummary(String type, String peakAlt, String peakTime);
+
+  /// One-line summary with angular size shown on a target card.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {size} · Peaks {peakAlt} at {peakTime}'**
+  String targetCardSummarySize(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  );
+
+  /// Semantic hint for opening the target detail page from a list row.
+  ///
+  /// In en, this message translates to:
+  /// **'View target details'**
+  String get targetCardOpenTooltip;
 }
 
 class _AppLocalizationsDelegate
