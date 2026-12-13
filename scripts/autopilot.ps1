@@ -147,7 +147,7 @@ $AgyNames = @(
     'flutter', 'dart',
     'git (?:status|diff|log|show|add|commit|mv|rm|restore|stash|branch|switch|rev-parse|ls-files|grep|blame|merge-base)',
     ('(?:tool[/\\]\.venv[/\\]Scripts[/\\])?(?:python|py)(?:\.exe)? (?:tool[/\\]' + $AgySafe + '\.py|-m pip install|-m venv tool[/\\]\.venv|--version|-V)'),
-    'Get-ChildItem|Get-Content|Get-Item|Select-String|Test-Path|Get-Location|Resolve-Path|Measure-Object|Select-Object|Sort-Object|Format-List|Format-Table|Out-String|ls|dir|cat|type|echo|Write-Output|findstr|where',
+    'Get-ChildItem|Get-Content|Get-Item|Get-Command|Select-String|Test-Path|Get-Location|Resolve-Path|Measure-Object|Select-Object|Sort-Object|Format-List|Format-Table|Out-String|ls|dir|cat|type|echo|Write-Output|findstr|where',
     'mkdir|New-Item -ItemType Directory', 'cd|Set-Location'
 )
 $AgyCmd = '(?:' + ($AgyNames -join '|') + ')(?: +' + $AgyArg + ')*'
