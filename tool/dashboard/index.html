@@ -49,6 +49,19 @@
   .phase { display: grid; grid-template-columns: 11em 1fr 4em; gap: 10px; align-items: center; padding: 3px 0; font-size: 13px; }
   .phase .bar > i { background: var(--green); }
   .tog { cursor: pointer; }
+  /* 可收合的區塊：點標題開合，狀態記在瀏覽器 */
+  section[data-fold] > h2:first-child { cursor: pointer; display: flex; align-items: baseline; gap: 8px; min-height: 28px; margin-bottom: 8px; }
+  section[data-fold] > h2:first-child::after { content: "收起"; margin-left: auto; font: 11px var(--mono); color: var(--faint); letter-spacing: 0; }
+  section.closed > h2:first-child::after { content: "展開"; }
+  section.closed > h2:first-child { margin-bottom: 0; }
+  section.closed > :not(h2:first-child) { display: none; }
+  section.closed { padding-bottom: 12px; }
+  .feed { max-height: 240px; }
+  .lane .feed { max-height: 160px; display: none; }
+  .lane.open .feed { display: block; }
+  .lane h3 { cursor: pointer; }
+  .lane .lastline { font: 12px var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lanes { gap: 10px; }
   .phase.tog:hover span:first-child { color: var(--amber); }
   .tasks, .tdet { display: none; }
   .tasks.open { display: block; margin: 2px 0 10px; border-left: 1px solid var(--line); padding-left: 10px; }
@@ -104,7 +117,7 @@
 </header>
 <div id="err" class="err"></div>
 <main>
-  <section>
+  <section data-fold="live">
     <h2>這一輪正在做什麼</h2>
     <div id="live" class="feed"></div>
   </section>
@@ -128,21 +141,21 @@
     <div id="todo"></div>
   </section>
 
-  <section>
+  <section data-fold="commits" data-closed>
     <h2>最近 commit</h2>
     <table id="commits"></table>
   </section>
-  <section>
+  <section data-fold="runs" data-closed>
     <h2>最近幾輪</h2>
     <table id="runs"></table>
   </section>
 
-  <section class="span2" id="lanesSec" style="display:none">
+  <section class="span2" id="lanesSec" style="display:none" data-fold="lanes">
     <h2>支線（並行開發）</h2>
     <div id="lanes" class="lanes"></div>
   </section>
 
-  <section class="span2">
+  <section class="span2" data-fold="arch" data-closed>
     <h2>程式架構 <span class="faint" style="letter-spacing:0;font-weight:400">— 從 lib/ 即時掃描；箭頭右邊是它用到的模組，點模組看檔案</span></h2>
     <div id="archTotals" class="dim mono" style="margin-bottom:12px"></div>
     <div id="arch" class="arch"></div>
@@ -152,7 +165,7 @@
     </div>
   </section>
 
-  <section class="span2">
+  <section class="span2" data-fold="log" data-closed>
     <h2>自動接力紀錄（autopilot.log）</h2>
     <div id="log" class="feed log"></div>
   </section>
@@ -250,7 +263,7 @@ function render(d) {
     ? r.pending.map(p => '<span class="mono">' + esc(p.hash.slice(0, 7)) + '</span> ' + esc(p.scope.slice(0, 50))).join('<br>')
     : '<span class="faint">無</span>') + '</span></div>';
   todo += '<div class="row"><span class="k">需要你處理</span><span>' + (d.blockers.length
-    ? d.blockers.map(esc).join('<br>') : '<span class="faint">無</span>') + '</span></div>';
+    ? d.blockers.map(b => '<span title="' + esc(b) + '">' + esc(b.split(/[：:—]/)[0].slice(0, 40)) + '</span>').join('<br>') : '<span class="faint">無</span>') + '</span></div>';
   $('todo').innerHTML = todo;
 
   $('commits').innerHTML = g.commits.map(c =>
@@ -270,10 +283,13 @@ function render(d) {
     if (!box) {
       box = document.createElement('div');
       box.className = 'lane'; box.id = 'lane-' + ln.name;
-      box.innerHTML = '<h3></h3><div class="st mono"></div><div class="feed"></div>';
+      box.innerHTML = '<h3></h3><div class="st mono"></div><div class="lastline"></div><div class="feed"></div>';
+      box.querySelector('h3').addEventListener('click', () => box.classList.toggle('open'));
       $('lanes').appendChild(box);
     }
-    box.querySelector('h3').textContent = 'lane/' + ln.name;
+    const lastEv = ln.live.length ? ln.live[ln.live.length - 1] : null;
+    box.querySelector('.lastline').textContent = lastEv ? lastEv.time + '  ' + lastEv.text : '';
+    box.querySelector('h3').textContent = 'lane/' + ln.name + (box.classList.contains('open') ? '  收起步驟' : '  看步驟');
     box.querySelector('.st').innerHTML = '<span class="' + (ln.running ? '' : 'faint') + '">' + esc(ln.phase) + '</span>'
       + (ln.since ? ' <span class="faint">自 ' + esc(ln.since) + '</span>' : '')
       + ' <span class="faint">· 未併回 main：' + ln.unmerged + ' 個 commit</span>';
@@ -315,6 +331,14 @@ function render(d) {
   }).join(''));
 }
 
+for (const s of document.querySelectorAll('section[data-fold]')) {
+  const saved = localStorage.getItem('fold-' + s.dataset.fold);
+  if (saved === 'closed' || (saved === null && s.hasAttribute('data-closed'))) s.classList.add('closed');
+  s.querySelector('h2').addEventListener('click', () => {
+    s.classList.toggle('closed');
+    localStorage.setItem('fold-' + s.dataset.fold, s.classList.contains('closed') ? 'closed' : 'open');
+  });
+}
 const openIds = new Set();
 document.addEventListener('click', e => {
   const m = e.target.closest('.mod');

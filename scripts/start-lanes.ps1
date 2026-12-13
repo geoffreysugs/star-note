@@ -49,7 +49,7 @@ foreach ($n in $Names) {
     }
     Remove-Item (Join-Path $wt 'scripts\STOP') -ErrorAction SilentlyContinue
     $taskName = "StarNote-Autopilot-Lane-$n"
-    $argList = "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $wt 'scripts\autopilot.ps1')`" -Dev agy -Lane $n -Until `"$Until`""
+    $argList = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$(Join-Path $wt 'scripts\autopilot.ps1')`" -Dev agy -Lane $n -Until `"$Until`""
     if ($Canary) { $argList += ' -Canary' }
     $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argList -WorkingDirectory $wt
     $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
