@@ -58,10 +58,11 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.localeController ?? LocaleController();
   late final AppearanceController _appearance =
       widget.appearanceController ?? AppearanceController();
-  late final SiteController _sites =
-      widget.siteController ?? (SiteController(MemorySiteStore())..load());
   late final TimeZoneGridSource _timeZones =
       widget.timeZones ?? TimeZoneGridSource();
+  late final SiteController _sites =
+      widget.siteController ??
+      (SiteController(MemorySiteStore(), timeZones: _timeZones)..load());
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 

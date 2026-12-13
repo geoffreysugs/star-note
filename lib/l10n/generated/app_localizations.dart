@@ -582,6 +582,18 @@ abstract class AppLocalizations {
   /// **'The time zone saved for {names} is not in this version\'s time zone data, so one based on longitude is used for now. Open Edit to check it.'**
   String locationsZoneReplaced(String names);
 
+  /// Notice when saved locations had an unknown time zone that was looked up again from coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved time zone is not in this version\'s time zone data, so it was updated from the coordinates ({entries}). Open Edit to check it.'**
+  String locationsZoneReplacedFromCoordinates(String entries);
+
+  /// One site and its new IANA time zone inside locationsZoneReplacedFromCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} → {zone}'**
+  String locationsZoneUpdatedEntry(String name, String zone);
+
   /// Goes between items when names are listed inline in a sentence.
   ///
   /// In en, this message translates to:

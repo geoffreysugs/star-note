@@ -22,7 +22,11 @@ class ObservingSite {
     required this.elevationM,
     required this.timeZoneId,
     this.timeZoneManual = false,
-  }) {
+    String? unknownTimeZoneId,
+  }) : unknownTimeZoneId =
+           (unknownTimeZoneId == null || unknownTimeZoneId.isEmpty)
+           ? null
+           : unknownTimeZoneId {
     final SiteProblem? problem = validate(
       name: name,
       latitudeDeg: latitudeDeg,
@@ -60,10 +64,28 @@ class ObservingSite {
     final double elevation = field<num>('elevationM').toDouble();
     final String storedZone = field<String>('timeZone');
     final bool manual = field<bool>('timeZoneManual');
+    final Object? rawUnknown = json['unknownTimeZone'];
+    if (rawUnknown != null && rawUnknown is! String) {
+      throw const FormatException(
+        'site field "unknownTimeZone" is missing or mistyped',
+      );
+    }
+    final String? savedUnknown = (rawUnknown is String && rawUnknown.isNotEmpty)
+        ? rawUnknown
+        : null;
     final bool zoneKnown = TimeZoneRules.isKnown(storedZone);
-    final String zone = zoneKnown
-        ? storedZone
-        : (lon.isFinite ? TimeZoneGrid.nauticalZone(lon) : storedZone);
+    final String? recoveredZone =
+        (savedUnknown != null && TimeZoneRules.isKnown(savedUnknown))
+        ? savedUnknown
+        : null;
+    final String zone =
+        recoveredZone ??
+        (zoneKnown
+            ? storedZone
+            : (lon.isFinite ? TimeZoneGrid.nauticalZone(lon) : storedZone));
+    final String? unverifiedUnknown = recoveredZone != null
+        ? null
+        : (!zoneKnown ? (savedUnknown ?? storedZone) : savedUnknown);
     final SiteProblem? problem = validate(
       name: name,
       latitudeDeg: lat,
@@ -81,13 +103,16 @@ class ObservingSite {
       longitudeDeg: lon,
       elevationM: elevation,
       timeZoneId: zone,
-      timeZoneManual: zoneKnown && manual,
+      timeZoneManual: zoneKnown && unverifiedUnknown == null && manual,
+      unknownTimeZoneId: unverifiedUnknown,
     );
-    if (!zoneKnown) {
-      onZoneReplaced?.call(site, storedZone);
+    if (unverifiedUnknown != null) {
+      onZoneReplaced?.call(site, unverifiedUnknown);
     }
     return site;
   }
+
+  static const Object _keep = Object();
 
   /// Longest name accepted, in UTF-16 code units.
   static const int maxNameLength = 60;
@@ -117,6 +142,12 @@ class ObservingSite {
 
   /// True when the user chose [timeZoneId] instead of the coordinate lookup.
   final bool timeZoneManual;
+
+  /// Original time zone id that was not recognised by the bundled tz database
+  /// when loaded, kept until the user saves the site again so the replacement
+  /// notice survives across restarts (and the original id can be restored if
+  /// a later tz update knows it).
+  final String? unknownTimeZoneId;
 
   /// The first problem with these values, or null if a site can be built.
   static SiteProblem? validate({
@@ -156,6 +187,7 @@ class ObservingSite {
     double? elevationM,
     String? timeZoneId,
     bool? timeZoneManual,
+    Object? unknownTimeZoneId = _keep,
   }) => ObservingSite(
     id: id,
     name: name ?? this.name,
@@ -164,6 +196,9 @@ class ObservingSite {
     elevationM: elevationM ?? this.elevationM,
     timeZoneId: timeZoneId ?? this.timeZoneId,
     timeZoneManual: timeZoneManual ?? this.timeZoneManual,
+    unknownTimeZoneId: identical(unknownTimeZoneId, _keep)
+        ? this.unknownTimeZoneId
+        : unknownTimeZoneId as String?,
   );
 
   Map<String, Object> toJson() => <String, Object>{
@@ -174,6 +209,7 @@ class ObservingSite {
     'elevationM': elevationM,
     'timeZone': timeZoneId,
     'timeZoneManual': timeZoneManual,
+    'unknownTimeZone': ?unknownTimeZoneId,
   };
 
   @override
@@ -185,7 +221,8 @@ class ObservingSite {
       other.longitudeDeg == longitudeDeg &&
       other.elevationM == elevationM &&
       other.timeZoneId == timeZoneId &&
-      other.timeZoneManual == timeZoneManual;
+      other.timeZoneManual == timeZoneManual &&
+      other.unknownTimeZoneId == unknownTimeZoneId;
 
   @override
   int get hashCode => Object.hash(
@@ -196,12 +233,14 @@ class ObservingSite {
     elevationM,
     timeZoneId,
     timeZoneManual,
+    unknownTimeZoneId,
   );
 
   @override
   String toString() =>
       'ObservingSite($id, $name, $latitudeDeg, $longitudeDeg, '
-      '${elevationM}m, $timeZoneId${timeZoneManual ? ' (manual)' : ''})';
+      '${elevationM}m, $timeZoneId${timeZoneManual ? ' (manual)' : ''}'
+      '${unknownTimeZoneId != null ? ' (was $unknownTimeZoneId)' : ''})';
 }
 
 /// Why a set of values cannot form an [ObservingSite].

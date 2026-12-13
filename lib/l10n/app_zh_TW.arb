@@ -81,6 +81,8 @@
   "locationsReadFailed": "這次沒能打開已存的地點（檔案可能正被其他程式使用），原檔沒有更動。現在做的修改不會保存，重新開啟 App 再試一次。",
   "locationsSessionOnly": "這台裝置沒有提供 App 存資料的資料夾，現在新增的地點在關閉 App 後就會消失。",
   "locationsZoneReplaced": "{names} 存的時區不在這個版本的時區資料裡，暫時改用依經度推算的時區，請點「編輯」確認。",
+  "locationsZoneReplacedFromCoordinates": "原本存的時區不在這個版本的時區資料裡，已依座標更新（{entries}），請點「編輯」確認。",
+  "locationsZoneUpdatedEntry": "{name} → {zone}",
   "listSeparator": "、",
   "siteNewTitle": "新增地點",
   "siteEditTitle": "編輯地點",

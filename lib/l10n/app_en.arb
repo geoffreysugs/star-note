@@ -335,6 +335,30 @@
       }
     }
   },
+  "locationsZoneReplacedFromCoordinates": "The saved time zone is not in this version's time zone data, so it was updated from the coordinates ({entries}). Open Edit to check it.",
+  "@locationsZoneReplacedFromCoordinates": {
+    "description": "Notice when saved locations had an unknown time zone that was looked up again from coordinates.",
+    "placeholders": {
+      "entries": {
+        "type": "String",
+        "example": "Sydney → Australia/Sydney"
+      }
+    }
+  },
+  "locationsZoneUpdatedEntry": "{name} → {zone}",
+  "@locationsZoneUpdatedEntry": {
+    "description": "One site and its new IANA time zone inside locationsZoneReplacedFromCoordinates.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sydney"
+      },
+      "zone": {
+        "type": "String",
+        "example": "Australia/Sydney"
+      }
+    }
+  },
   "listSeparator": ", ",
   "@listSeparator": {
     "description": "Goes between items when names are listed inline in a sentence."

@@ -8,16 +8,26 @@ import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
 import '../../core/geo/site_store.dart';
 import '../../core/geo/time_zone_grid.dart';
+import '../../core/geo/time_zone_rules.dart';
 
 /// Holds the [SiteBook] for the app and writes every change to a
 /// [SiteStore].
 class SiteController extends ValueNotifier<SiteBook> {
   /// [sessionOnly] marks a [store] that does not outlive the app (no storage
   /// folder was available), so the locations page can say so.
-  SiteController(this.store, {this._newId, this.sessionOnly = false})
-    : super(SiteBook());
+  ///
+  /// When [timeZones] is provided and a saved site's time zone is no longer
+  /// known to the bundled tz database, [load] looks up the regional IANA zone
+  /// from its coordinates instead of leaving the longitude-based fallback.
+  SiteController(
+    this.store, {
+    this.timeZones,
+    this._newId,
+    this.sessionOnly = false,
+  }) : super(SiteBook());
 
   final SiteStore store;
+  final TimeZoneGridSource? timeZones;
   final String Function()? _newId;
   int _counter = 0;
 
@@ -45,18 +55,37 @@ class SiteController extends ValueNotifier<SiteBook> {
       Map<String, String>.unmodifiable(_replacedZones);
   final Map<String, String> _replacedZones = <String, String>{};
 
+  /// Subset of [replacedZones] whose replacement came from the coordinate grid
+  /// rather than the longitude-only fallback.
+  Set<String> get replacedFromGrid =>
+      Set<String>.unmodifiable(_replacedFromGrid);
+  final Set<String> _replacedFromGrid = <String>{};
+
   /// Reads the saved book. Never throws: damaged data is moved aside (never
   /// deleted) and the app starts with an empty book; data that cannot be
   /// read at all is left untouched and the app starts with an empty book
   /// that is not saved.
   Future<void> load() async {
+    _replacedZones.clear();
+    _replacedFromGrid.clear();
     try {
-      value = await store.load(
+      SiteBook book = await store.load(
         onZoneReplaced: (ObservingSite site, String unknownZone) =>
             _replacedZones[site.id] = unknownZone,
       );
+      final TimeZoneGridSource? tzSource = timeZones;
+      if (_replacedZones.isNotEmpty && tzSource != null) {
+        try {
+          final TimeZoneGrid grid = await tzSource.grid;
+          book = _resolveZonesWithGrid(book, grid);
+        } on Object {
+          // Keep the longitude-based fallback; never stop startup.
+        }
+      }
+      value = book;
     } on FormatException {
       _replacedZones.clear();
+      _replacedFromGrid.clear();
       try {
         _setAsidePath = await store.setAsideUnreadable();
       } on Object {
@@ -66,11 +95,39 @@ class SiteController extends ValueNotifier<SiteBook> {
       value = SiteBook();
     } on Object {
       _replacedZones.clear();
+      _replacedFromGrid.clear();
       _readFailed = true;
       value = SiteBook();
     }
     _loaded = true;
     notifyListeners();
+  }
+
+  /// Replaces the temporary nautical zone on sites in [_replacedZones] with
+  /// the regional IANA zone from [grid] so daylight saving rules are kept.
+  SiteBook _resolveZonesWithGrid(SiteBook book, TimeZoneGrid grid) {
+    bool changed = false;
+    final List<ObservingSite> updated = <ObservingSite>[];
+    for (final ObservingSite s in book.sites) {
+      if (_replacedZones.containsKey(s.id) && !s.timeZoneManual) {
+        final String zone = grid.zoneAt(
+          latitudeDeg: s.latitudeDeg,
+          longitudeDeg: s.longitudeDeg,
+        );
+        if (TimeZoneRules.isKnown(zone)) {
+          _replacedFromGrid.add(s.id);
+          if (zone != s.timeZoneId) {
+            updated.add(s.copyWith(timeZoneId: zone));
+            changed = true;
+            continue;
+          }
+        }
+      }
+      updated.add(s);
+    }
+    return changed
+        ? SiteBook(sites: updated, selectedId: book.selectedId)
+        : book;
   }
 
   /// A fresh id for a new site.
@@ -85,15 +142,23 @@ class SiteController extends ValueNotifier<SiteBook> {
   }
 
   /// Adds or replaces [site]; a new site becomes the one in use.
+  ///
+  /// Saving a site confirms its time zone, clearing any unverified unknown
+  /// zone notice for it.
   Future<void> put(ObservingSite site) {
     final bool isNew = value.byId(site.id) == null;
+    final ObservingSite confirmed = site.unknownTimeZoneId == null
+        ? site
+        : site.copyWith(unknownTimeZoneId: null);
     // The new book below notifies listeners.
     _replacedZones.remove(site.id);
-    return _commit(value.put(site, select: isNew));
+    _replacedFromGrid.remove(site.id);
+    return _commit(value.put(confirmed, select: isNew));
   }
 
   Future<void> remove(String id) {
     _replacedZones.remove(id);
+    _replacedFromGrid.remove(id);
     return _commit(value.remove(id));
   }
 

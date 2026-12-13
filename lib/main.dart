@@ -12,9 +12,14 @@ import 'features/location/site_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final SiteStore? store = await _siteStore();
+  final TimeZoneGridSource timeZones = TimeZoneGridSource();
   final SiteController sites = store == null
-      ? SiteController(MemorySiteStore(), sessionOnly: true)
-      : SiteController(store);
+      ? SiteController(
+          MemorySiteStore(),
+          timeZones: timeZones,
+          sessionOnly: true,
+        )
+      : SiteController(store, timeZones: timeZones);
   // The file is a few kilobytes; reading it first avoids a flash of the
   // "no location" state. load() handles its own errors, but nothing here may
   // keep runApp from being reached.
@@ -23,7 +28,7 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved locations not loaded: $e');
   }
-  runApp(StarNoteApp(siteController: sites));
+  runApp(StarNoteApp(siteController: sites, timeZones: timeZones));
 }
 
 /// Saved sites live in the app's private folder; null if the platform gives

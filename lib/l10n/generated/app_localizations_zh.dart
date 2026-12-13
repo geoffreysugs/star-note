@@ -261,6 +261,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
+
+  @override
   String get listSeparator => '、';
 
   @override
@@ -640,6 +650,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String locationsZoneReplaced(String names) {
     return '$names 存的時區不在這個版本的時區資料裡，暫時改用依經度推算的時區，請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
   }
 
   @override

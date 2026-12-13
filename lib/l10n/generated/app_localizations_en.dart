@@ -263,6 +263,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return 'The saved time zone is not in this version\'s time zone data, so it was updated from the coordinates ($entries). Open Edit to check it.';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
+
+  @override
   String get listSeparator => ', ';
 
   @override

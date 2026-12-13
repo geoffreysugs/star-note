@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 處理審查 7609962（未知時區改依座標重查並跨次啟動保留提示）
+- 問題 1（合併建議 1 與 2）：
+  - `SiteController` 接收 `TimeZoneGridSource`（`main.dart` 與 `StarNoteApp` 皆傳入共用實例）：載入地點檔發現未知時區時，立即以 `grid.zoneAt(lat, lon)` 查出正確的地區 IANA 時區取代經度推算的 `Etc/GMT±N`（保留歐美、澳洲南部的夏令時間規則）；若格網載入失敗則退回經度時區，不影響啟動
+  - `ObservingSite` 新增選填 `unknownTimeZoneId`（JSON 欄位 `unknownTimeZone`，只在有未確認替換時寫出，維持 `formatVersion: 1` 相容）：即使使用者只切換選中地點觸發整本寫回，重開 App 後仍會觸發 `onZoneReplaced` 持續提示，直到使用者對該地點按儲存（`SiteController.put` 清空 `unknownTimeZoneId`）；若日後 tz 資料庫恢復原時區名稱，`fromJson` 也會自動還原
+  - 地點頁依是否已由座標格網更新顯示 `locationsZoneReplacedFromCoordinates`（「已依座標更新（名稱 → 時區），請點編輯確認」）或原本的經度退路提示（en、zh、zh_TW）
+- 順帶：`FileSiteStore.load` 與測試中的 BOM 字面字元改寫為 `\uFEFF`
+- 測試：補 `ObservingSite` 序列化保留與清除 `unknownTimeZone`、tz 恢復自動還原；補 `SiteController`「載入含未知時區的雪梨 → `select` 其他地點寫檔 → 同一個 `FileSiteStore` 重新載入 → 確認時區已是 `Australia/Sydney` 且提示仍在 → `put` 後提示消失」、格網失敗退回測試；補 `LocationsPage` 顯示「名稱 → 時區」測試
+- 待注意：另一份 open 審查 `2026-12-13-f38731e.md`（T1.10 整晚排程）也可於下一輪處理（支線 data 已全數完成並合併回 main）；`stash@{0}` 為先前測試啟動腳本中斷留下的半成品，本輪已完整實作並驗證，使用者確認後可決定是否丟棄該 stash
+- 驗證：`flutter analyze` 無問題、`flutter test` 360 項全過、`flutter build windows --debug` 通過
+
 ## 2026-12-13 — 開發狀態網頁、每輪用量紀錄、Android SDK
 - 新增狀態網頁 `tool/dashboard/`（Python 標準函式庫，只讀）＋ `scripts/start-dashboard.ps1`：http://127.0.0.1:8765/ ，每 5 秒更新，登入時自動啟動（工作排程 StarNote-Dashboard）
   - 顯示：這一輪 agy 的每一步、agy 額度（每分鐘查 `agy usage`）、模型與今日用量、任務進度（依 TASKS.md）、git、open 審查／待審／BLOCKERS、autopilot.log
