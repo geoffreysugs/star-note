@@ -194,6 +194,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
                       userAgentPackageName: OsmTilePolicy.packageName,
                       maxZoom: OsmTilePolicy.maxZoom,
                       minZoom: OsmTilePolicy.minZoom,
+                      panBuffer: OsmTilePolicy.panBuffer,
                       tileProvider: _tileProvider,
                       errorTileCallback: _onTileError,
                       tileBuilder: tileFilter == null

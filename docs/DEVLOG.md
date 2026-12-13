@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 00e75e4（T1.3d OSM 圖磚磁碟快取與 panBuffer）
+- `pubspec.yaml`：實測 `flutter_map: ^8.2.2`（解析至 8.4.0）會拉進 `path_provider` 外掛，在 Windows 未開開發人員模式（無 symlink 權限）時 `flutter pub get` 失敗；保留 `>=8.0.0 <8.2.0` 並加上註解說明原因。
+- `lib/core/geo/tile_cache.dart`：新增免外掛的 `TileCachePolicy`、`TileCacheStore` 與 `CachedNetworkTileProvider`（實作 OSM 圖磚使用政策要求的本機磁碟快取與請求中止）：
+  - 依 HTTP `Cache-Control`（`max-age`、`no-store`、`no-cache`）與 `Expires` 決定有效期限，缺省預設 7 天；有效期間直接讀磁碟不發網路請求。
+  - 過期時附帶 `If-None-Match`（`ETag`）與 `If-Modified-Since`（`Last-Modified`）重新驗證，收到 `304 Not Modified` 只更新中繼檔並續用快取位元組。
+  - 原子寫入 `.png` 與 `.meta`，磁碟快取上限 64 MiB（超限依修改時間淘汰最舊項目）；離線或 5xx 時可降級回傳過期快取。
+  - 透過 `dart:io` `HttpClient`（關閉 Dart 預設 `User-Agent`，只送 `OsmTilePolicy.userAgent`）實作 `supportsCancelLoading = true`，圖磚移出視野時立即 `abort()` 過時請求並回傳透明佔位圖。
+- `lib/core/geo/map_tiles.dart`、`lib/features/location/map_picker_page.dart`、`lib/features/location/app_storage.dart`、`lib/main.dart`：
+  - `OsmTilePolicy` 改回傳 `CachedNetworkTileProvider`、新增 `panBuffer = 0`、修正縮放範圍註解為 2..19。
+  - `MapPickerPage` 的 `TileLayer` 套用 `panBuffer: OsmTilePolicy.panBuffer`。
+  - `AppStorage.tileCacheDirectory()` 於 Windows 存 `%LOCALAPPDATA%\io.starnote\Star Note\tile_cache`（Android 存 `<filesDir>/tile_cache`），由 `main.dart` 接進 `StarNoteApp.mapTileProviderBuilder`。
+- 測試：`test/core/geo/map_tiles_test.dart` 補齊 10 項新測試（HTTP 快取標頭解析、跨實例磁碟命中、304 重新驗證、no-store、離線降級、容量淘汰、本機 loopback `HttpServer` 驗證自訂 `User-Agent` 與請求中止）；`test/features/location/map_picker_page_test.dart` 驗證 `TileLayer.panBuffer == 0`。
+- 審查檔：`docs/reviews/2026-12-14-00e75e4.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 415 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — T1.5 設備檔與設定精靈（常見器材預設清單）
 - 資料模型與儲存（`lib/core/equipment/`）：
   - `equipment_profile.dart`：`EquipmentProfile`（支援裸眼、雙筒、望遠鏡、口徑/倍率/焦距/光損、目鏡組、選填相機感光元件與像素、赤道儀/導星、太陽濾鏡與夜空濾鏡、光譜設備），可轉成評分模型的 `Instrument`（`toInstrument()`），並提供焦比、目鏡倍率、相機視野/像元解析度與太陽濾鏡安全旗標（`hasSolarFilter` / `solarFilters`）；`EquipmentBook` 管理多組設備檔、使用中設備、新手/進階經驗程度（`ExperienceLevel`）與精靈完成狀態（`setupCompleted`），含版本檢查與嚴格驗證。

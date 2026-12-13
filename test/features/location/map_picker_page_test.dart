@@ -270,6 +270,7 @@ void main() {
     await tester.pumpAndSettle();
 
     TileLayer layer() => tester.widget<TileLayer>(find.byType(TileLayer));
+    expect(layer().panBuffer, 0);
     expect(layer().tileBuilder, isNotNull);
     expect(
       tester

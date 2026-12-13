@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_map/flutter_map.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../ui/theme/palette.dart';
 import 'place_search.dart';
+import 'tile_cache.dart';
 
 /// Coordinates chosen on the map, normalized to standard WGS84 bounds.
 @immutable
@@ -36,7 +38,10 @@ class PickedCoordinates {
 ///
 /// - Uses the single canonical HTTPS host (no deprecated `{s}` subdomains).
 /// - Sends a clear application User-Agent rather than a generic library string.
-/// - Respects native zoom limits (0..19) and disables prefetching pan buffers.
+/// - Caches tiles on disk following HTTP `Cache-Control` / `Expires` / `ETag`
+///   headers and aborts stale in-flight requests.
+/// - Respects zoom limits (2..19, native max 19) and disables prefetching pan
+///   buffers (`panBuffer = 0`).
 abstract final class OsmTilePolicy {
   /// Standard OSM raster tile endpoint.
   static const String urlTemplate =
@@ -53,13 +58,20 @@ abstract final class OsmTilePolicy {
   static const double maxZoom = 19;
   static const int maxNativeZoom = 19;
 
-  /// Creates a fresh [NetworkTileProvider] carrying the required User-Agent.
+  /// Do not prefetch tiles outside the visible viewport.
+  static const int panBuffer = 0;
+
+  /// Creates a fresh [CachedNetworkTileProvider] carrying the required
+  /// User-Agent, HTTP disk cache (when [cacheDirectory] is provided), and
+  /// request cancellation support.
   ///
   /// [TileLayer] disposes its provider when unmounted, so each map instance
   /// must receive its own provider rather than sharing one.
-  static TileProvider defaultTileProvider() => NetworkTileProvider(
-    headers: const <String, String>{'User-Agent': userAgent},
-  );
+  static TileProvider defaultTileProvider({Directory? cacheDirectory}) =>
+      CachedNetworkTileProvider(
+        headers: <String, String>{'User-Agent': userAgent},
+        cacheDirectory: cacheDirectory,
+      );
 }
 
 /// Normalizes a map tap position into valid WGS84 degrees rounded to 5 decimal

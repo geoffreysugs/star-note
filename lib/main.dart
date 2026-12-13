@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/equipment/equipment_store.dart';
+import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/app_storage.dart';
@@ -14,6 +15,7 @@ import 'features/location/site_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final Directory? storageDir = await _storageDirectory();
+  final Directory? tileCacheDir = await _tileCacheDirectory();
   final TimeZoneGridSource timeZones = TimeZoneGridSource();
   final SiteController sites = storageDir == null
       ? SiteController(
@@ -43,6 +45,8 @@ Future<void> main() async {
       siteController: sites,
       equipmentController: equipment,
       timeZones: timeZones,
+      mapTileProviderBuilder: () =>
+          OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),
     ),
   );
 }
@@ -58,6 +62,20 @@ Future<Directory?> _storageDirectory() async {
     // Fall through to memory.
   } on FileSystemException {
     // Fall through to memory.
+  }
+  return null;
+}
+
+/// Private folder for cached OSM tiles; null disables disk persistence.
+Future<Directory?> _tileCacheDirectory() async {
+  try {
+    return await AppStorage.tileCacheDirectory();
+  } on PlatformException {
+    // Fall through to no disk cache.
+  } on MissingPluginException {
+    // Fall through to no disk cache.
+  } on FileSystemException {
+    // Fall through to no disk cache.
   }
   return null;
 }
