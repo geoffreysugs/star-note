@@ -28,3 +28,4 @@
 - [x] 6430d01 T1.3c 地名搜尋 Nominatim（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、site_editor_page.dart、site_controller.dart LocationScope、app.dart、l10n、AndroidManifest INTERNET 權限、測試）；外部服務送出搜尋文字（隱私）與 Android 權限 [important] → 2026-12-13-6430d01.md
 - [x] 7609962 審查 d0cfe8d 修正：地點檔讀取失敗時仍能啟動、未知時區替換、無資料夾提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、l10n、測試）；使用者資料檔不被覆蓋 [important] → 2026-12-13-7609962.md
 - [x] 1fe25f6 審查 6430d01 修正：地名搜尋所有連線/解碼錯誤都結束搜尋、隱私說明補上語言與 IP（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、l10n、測試）；外部服務隱私文案 [important] → 2026-12-13-1fe25f6.md
+- [ ] d78aa15 T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline（lib/ui/timeline/、test/ui/timeline/、lib/l10n/）
