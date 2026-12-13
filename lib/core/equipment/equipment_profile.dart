@@ -379,7 +379,12 @@ class EquipmentProfile {
   final Set<ObservingFilter> filters;
   final SpectrographKind spectrograph;
 
-  /// True when at least one certified solar filter is configured.
+  /// True when the user has declared at least one solar filter on this profile.
+  ///
+  /// This is a persistent self-declaration only (a filter may later be damaged
+  /// or missing); solar observing modules must still require an explicit
+  /// pre-observation safety check on every session before showing telescope
+  /// recommendations.
   bool get hasSolarFilter => filters.any((ObservingFilter f) => f.isSolar);
 
   /// The solar filters configured on this profile.

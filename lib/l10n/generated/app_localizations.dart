@@ -1131,7 +1131,7 @@ abstract class AppLocalizations {
   /// Safety note shown next to solar filter checkboxes.
   ///
   /// In en, this message translates to:
-  /// **'Only check a solar filter if you use a certified, undamaged filter mounted in front of the objective. Never observe the Sun without proper filtration.'**
+  /// **'Only tick a solar filter if you have a certified, undamaged filter that covers the front of the objective (or is built into a dedicated solar telescope). Eyepiece \"sun filters\" are not safe and do not count. Without a proper filter, never point a telescope, binoculars or finder at the Sun.'**
   String get equipmentSolarFilterWarning;
 
   /// Subheading for night-sky filters.

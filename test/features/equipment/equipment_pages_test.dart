@@ -12,6 +12,7 @@ import 'package:star_note/features/equipment/setup_wizard_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 void main() {
@@ -216,6 +217,138 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets(
+      'displays solar filter warning above checkboxes, saves solar tag, and clears on preset fill',
+      (WidgetTester tester) async {
+        final ({EquipmentController equipment, SiteController sites}) ctx =
+            await pumpApp(tester, home: const EquipmentPage());
+
+        final AppLocalizations l10n = AppLocalizations.of(
+          tester.element(find.byType(EquipmentPage)),
+        );
+
+        await tester.tap(find.text(l10n.equipmentAdd));
+        await tester.pumpAndSettle();
+
+        Finder editorScroll() => find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+
+        final Finder warningFinder = find.text(
+          l10n.equipmentSolarFilterWarning,
+        );
+        final Finder whiteLightTile = find.widgetWithText(
+          CheckboxListTile,
+          l10n.filterSolarWhiteLight,
+        );
+
+        // Scroll down until the solar filter warning is built, then position it
+        // in the upper third of the viewport so both the warning and the first
+        // solar filter checkbox below it are on screen together.
+        await tester.scrollUntilVisible(
+          warningFinder,
+          100,
+          scrollable: editorScroll(),
+        );
+        await Scrollable.ensureVisible(
+          tester.element(warningFinder),
+          alignment: 0.2,
+        );
+        await tester.pumpAndSettle();
+
+        expect(warningFinder, findsOneWidget);
+        expect(whiteLightTile, findsOneWidget);
+        expect(
+          tester.getTopLeft(warningFinder).dy,
+          lessThan(tester.getTopLeft(whiteLightTile).dy),
+        );
+
+        // Tick white-light solar film.
+        await tester.tap(whiteLightTile);
+        await tester.pumpAndSettle();
+        expect(tester.widget<CheckboxListTile>(whiteLightTile).value, isTrue);
+
+        // Scroll back to top and enter valid name and aperture.
+        final Finder nameField = find.byKey(
+          const ValueKey<EquipmentField>(EquipmentField.name),
+        );
+        await tester.scrollUntilVisible(
+          nameField,
+          -300,
+          scrollable: editorScroll(),
+        );
+        await tester.enterText(nameField, 'Solar 80ED');
+        await tester.enterText(
+          find.byKey(const ValueKey<EquipmentField>(EquipmentField.aperture)),
+          '80',
+        );
+        await tester.pumpAndSettle();
+
+        // Save and verify controller + equipment list solar tag.
+        final Finder saveButton = find.widgetWithText(
+          FilledButton,
+          l10n.equipmentSave,
+        );
+        await tester.scrollUntilVisible(
+          saveButton,
+          300,
+          scrollable: editorScroll(),
+        );
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+
+        expect(ctx.equipment.value.selected?.hasSolarFilter, isTrue);
+        expect(find.text(l10n.equipmentSolarSafeTag), findsOneWidget);
+
+        // Re-open editor and fill from a common preset: solar filter must be cleared.
+        await tester.tap(find.text(l10n.equipmentEdit));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text(l10n.equipmentPresetFill));
+        await tester.pumpAndSettle();
+
+        final Finder dobPreset = find.text(l10n.presetDobsonian200);
+        await tester.scrollUntilVisible(
+          dobPreset,
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView).last,
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.tap(dobPreset);
+        await tester.pumpAndSettle();
+
+        // Scroll to the solar filter checkbox and verify it was cleared.
+        await tester.scrollUntilVisible(
+          whiteLightTile,
+          200,
+          scrollable: editorScroll(),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<CheckboxListTile>(whiteLightTile).value, isFalse);
+
+        // Let the preset-filled SnackBar dismiss, then save and confirm tag is gone.
+        await tester.scrollUntilVisible(
+          saveButton,
+          300,
+          scrollable: editorScroll(),
+        );
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+        await tester.tap(saveButton);
+        await tester.pumpAndSettle();
+
+        expect(ctx.equipment.value.selected?.hasSolarFilter, isFalse);
+        expect(find.text(l10n.equipmentSolarSafeTag), findsNothing);
+      },
+    );
   });
 
   group('SetupWizardPage', () {

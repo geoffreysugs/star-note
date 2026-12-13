@@ -564,7 +564,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get equipmentSolarFilterWarning =>
-      'Only check a solar filter if you use a certified, undamaged filter mounted in front of the objective. Never observe the Sun without proper filtration.';
+      'Only tick a solar filter if you have a certified, undamaged filter that covers the front of the objective (or is built into a dedicated solar telescope). Eyepiece \"sun filters\" are not safe and do not count. Without a proper filter, never point a telescope, binoculars or finder at the Sun.';
 
   @override
   String get equipmentNightFiltersSubheading => 'Night-sky filters';

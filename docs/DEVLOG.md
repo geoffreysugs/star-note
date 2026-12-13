@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
+- 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
+- 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。
+- 測試（`test/features/equipment/equipment_pages_test.dart`）：新增太陽濾鏡流程元件測試，鎖住警語顯示且位於第一個太陽濾鏡勾選框上方、勾選儲存後 `hasSolarFilter == true` 與清單太陽濾鏡標籤顯示，以及代入常見器材預設後自動清除太陽濾鏡勾選的安全行為。
+- 審查檔：`docs/reviews/2026-12-14-64985c6.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 416 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 00e75e4（T1.3d OSM 圖磚磁碟快取與 panBuffer）
 - `pubspec.yaml`：實測 `flutter_map: ^8.2.2`（解析至 8.4.0）會拉進 `path_provider` 外掛，在 Windows 未開開發人員模式（無 symlink 權限）時 `flutter pub get` 失敗；保留 `>=8.0.0 <8.2.0` 並加上註解說明原因。
 - `lib/core/geo/tile_cache.dart`：新增免外掛的 `TileCachePolicy`、`TileCacheStore` 與 `CachedNetworkTileProvider`（實作 OSM 圖磚使用政策要求的本機磁碟快取與請求中止）：

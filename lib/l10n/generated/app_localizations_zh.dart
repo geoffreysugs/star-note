@@ -549,7 +549,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get equipmentSolarFilterWarning =>
-      '僅在確實備妥合格、無破損的物鏡端太陽濾鏡時才勾選。未裝合格濾鏡切勿以望遠鏡觀測太陽。';
+      '僅在確實備妥合格、無破損、裝在物鏡前端（或專用太陽望遠鏡內建）的太陽濾鏡時才勾選。目鏡端的「太陽濾鏡」不安全，不算。沒有合格濾鏡時，切勿用望遠鏡、雙筒或尋星鏡看太陽。';
 
   @override
   String get equipmentNightFiltersSubheading => '夜空濾鏡';
@@ -1300,7 +1300,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get equipmentSolarFilterWarning =>
-      '僅在確實備妥合格、無破損的物鏡端太陽濾鏡時才勾選。未裝合格濾鏡切勿以望遠鏡觀測太陽。';
+      '僅在確實備妥合格、無破損、裝在物鏡前端（或專用太陽望遠鏡內建）的太陽濾鏡時才勾選。目鏡端的「太陽濾鏡」不安全，不算。沒有合格濾鏡時，切勿用望遠鏡、雙筒或尋星鏡看太陽。';
 
   @override
   String get equipmentNightFiltersSubheading => '夜空濾鏡';
