@@ -122,5 +122,16 @@
   "placeErrorRefused": "搜尋服務忙碌或拒絕了這次查詢，請過一分鐘再試。",
   "placeErrorResponse": "搜尋服務回傳的內容無法解讀。",
   "placeAttribution": "地名資料 © OpenStreetMap 貢獻者，ODbL 授權；搜尋服務 Nominatim。",
-  "placeFilled": "已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。"
+  "placeFilled": "已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。",
+  "mapPickOpen": "在地圖上點選",
+  "mapPickTitle": "在地圖上點選",
+  "mapPickPrivacy": "地圖圖磚取自 OpenStreetMap，對方伺服器會看到你的網路位址（IP）與檢視區域。",
+  "mapPickPrompt": "點擊地圖選擇觀測地點。",
+  "mapPickConfirm": "使用這個座標",
+  "mapTileAttribution": "地圖圖磚 © OpenStreetMap 貢獻者，ODbL 授權。",
+  "mapTileError": "部分地圖圖磚無法載入。你仍可直接點擊選擇座標，或返回手動輸入。",
+  "mapPicked": "已從地圖填入座標。請核對，並自行填寫海拔。",
+  "mapZoomIn": "放大",
+  "mapZoomOut": "縮小",
+  "mapRecenter": "移回已選位置"
 }

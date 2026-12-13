@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — T1.3d 地圖點選（flutter_map + OSM 圖磚）
+- `pubspec.yaml` 引入 `flutter_map`（8.1.1）與 `latlong2`（0.9.1）。
+- `lib/core/geo/map_tiles.dart`：
+  - `OsmTilePolicy`：採用單一標準 HTTPS 端點 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`（不使用已淘汰的 `{s}` 子網域）、傳送與 Nominatim 一致的應用程式識別 `User-Agent`（`StarNote/1.0 (observing planner; io.starnote)`）、限制縮放層級 2–19，每次建立地圖各自配置獨立 `NetworkTileProvider` 供 `TileLayer` 正確 dispose。
+  - `normalizeMapCoordinates`：將地圖點擊座標正規化到 WGS84（緯度 `[-90, 90]`、經度跨換日線折回 `[-180, 180]`、四捨五入至小數 5 位並去除 `-0.0`）。
+  - `mapTileColorMatrix` / `mapTileColorFilter`：白天模式原色顯示；夜間模式反相壓暗至近墨色 `#1B1F22` 與暖紙字 `#CEC7B8` 避免眩光；紅光模式以 Rec.709 反相亮度僅輸出至 R 通道，G/B 列全為 0，確保圖磚不發出任何非紅像素。
+- `lib/features/location/map_picker_page.dart`：
+  - 自繪 1.5px 黃銅色天文十字準星標記（`_ReticlePainter`）、禁止地圖誤旋轉（保留拖曳與縮放）、右上 44×44 細線縮放與回置中按鈕、下方即時顯示等寬座標與自動解析 IANA 時區、底部固定顯示 `© OpenStreetMap contributors` 來源標示，頁首平實說明圖磚網路隱私，圖磚載入失敗時於地圖底部顯示不阻塞選取的提示列。
+  - `LocationScope` 與 `StarNoteApp` 新增選填 `mapTileProviderBuilder`，讓測試注入記憶體 PNG 假圖磚而不碰觸網路；`SiteEditorPage` 上方改為 `Wrap` 並列「用地名搜尋」與「在地圖上點選」，帶入既有座標並於選回後提示自行填寫海拔。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 11 組地圖點選字串並重產 `lib/l10n/generated/`。
+- 測試：`test/core/geo/map_tiles_test.dart`（8 項：政策、座標正規化、三種外觀矩陣與紅光零綠藍驗證）與 `test/features/location/map_picker_page_test.dart`（6 項：點擊回填編輯頁、既有座標與縮放按鈕、紅光/夜間/白天濾鏡即時切換、圖磚失敗提示不阻塞、繁中語系、360dp 與 1440px 版面不溢出）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、等寬數字、實心/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（準星與確認按鈕）
+  - [x] 無純裝飾元素
+  - [x] 座標與時區皆為等寬表格數字
+  - [x] 無陰影、3px 小圓角、自繪天文準星與低眩光底圖，具觀測手帖辨識度
+  - [x] 紅光模式無非紅色像素（`Palette.red.background` + 嚴格 G=0/B=0 圖磚矩陣，單元測試驗證）
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：OSM 圖磚需要網路；日後若有離線地圖或光害圖磚疊加需求（P2+），可在同一 `FlutterMap` 加入疊層。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 382 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-13 — 處理審查 f38731e（整晚行程排程避免排入負貢獻目標）
 - 問題 1（合併建議 1 與 2）：
   - `NightScheduler` 貪婪階段只接受本身對整晚總值有正貢獻的時段（`s.mean - idleCost(s) > 0`，不計入急迫加權），避免只剩需長時等待的勉強可見目標時仍排入而拉低總值

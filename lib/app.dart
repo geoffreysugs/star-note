@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
 import 'core/geo/observing_site.dart';
@@ -27,6 +28,7 @@ class StarNoteApp extends StatefulWidget {
     this.siteController,
     this.timeZones,
     this.placeSearch,
+    this.mapTileProviderBuilder,
     this.home,
   });
 
@@ -45,6 +47,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Place-name search; tests pass one with a fake network.
   final NominatimPlaceSearch? placeSearch;
+
+  /// Map tile provider factory; tests pass an in-memory provider.
+  final TileProvider Function()? mapTileProviderBuilder;
 
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
@@ -107,6 +112,7 @@ class _StarNoteAppState extends State<StarNoteApp> {
             sites: _sites,
             timeZones: _timeZones,
             places: _places,
+            mapTileProviderBuilder: widget.mapTileProviderBuilder,
             child: child ?? const SizedBox.shrink(),
           ),
           home: widget.home ?? const _PlaceholderHome(),

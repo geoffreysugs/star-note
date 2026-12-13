@@ -403,4 +403,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get placeFilled =>
       'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.';
+
+  @override
+  String get mapPickOpen => 'Pick on map';
+
+  @override
+  String get mapPickTitle => 'Pick on map';
+
+  @override
+  String get mapPickPrivacy =>
+      'Map tiles are fetched from OpenStreetMap, which sees your network (IP) address and the area you view.';
+
+  @override
+  String get mapPickPrompt => 'Tap the map to choose an observing spot.';
+
+  @override
+  String get mapPickConfirm => 'Use these coordinates';
+
+  @override
+  String get mapTileAttribution =>
+      'Map tiles © OpenStreetMap contributors, ODbL.';
+
+  @override
+  String get mapTileError =>
+      'Some map tiles could not load. You can still tap to pick coordinates, or go back and enter them by hand.';
+
+  @override
+  String get mapPicked =>
+      'Coordinates filled in from the map. Check them, and enter the elevation yourself.';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get mapRecenter => 'Center on chosen point';
 }

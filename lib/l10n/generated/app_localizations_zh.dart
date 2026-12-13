@@ -395,6 +395,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapPickOpen => '在地圖上點選';
+
+  @override
+  String get mapPickTitle => '在地圖上點選';
+
+  @override
+  String get mapPickPrivacy => '地圖圖磚取自 OpenStreetMap，對方伺服器會看到你的網路位址（IP）與檢視區域。';
+
+  @override
+  String get mapPickPrompt => '點擊地圖選擇觀測地點。';
+
+  @override
+  String get mapPickConfirm => '使用這個座標';
+
+  @override
+  String get mapTileAttribution => '地圖圖磚 © OpenStreetMap 貢獻者，ODbL 授權。';
+
+  @override
+  String get mapTileError => '部分地圖圖磚無法載入。你仍可直接點擊選擇座標，或返回手動輸入。';
+
+  @override
+  String get mapPicked => '已從地圖填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapZoomIn => '放大';
+
+  @override
+  String get mapZoomOut => '縮小';
+
+  @override
+  String get mapRecenter => '移回已選位置';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -787,4 +820,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapPickOpen => '在地圖上點選';
+
+  @override
+  String get mapPickTitle => '在地圖上點選';
+
+  @override
+  String get mapPickPrivacy => '地圖圖磚取自 OpenStreetMap，對方伺服器會看到你的網路位址（IP）與檢視區域。';
+
+  @override
+  String get mapPickPrompt => '點擊地圖選擇觀測地點。';
+
+  @override
+  String get mapPickConfirm => '使用這個座標';
+
+  @override
+  String get mapTileAttribution => '地圖圖磚 © OpenStreetMap 貢獻者，ODbL 授權。';
+
+  @override
+  String get mapTileError => '部分地圖圖磚無法載入。你仍可直接點擊選擇座標，或返回手動輸入。';
+
+  @override
+  String get mapPicked => '已從地圖填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapZoomIn => '放大';
+
+  @override
+  String get mapZoomOut => '縮小';
+
+  @override
+  String get mapRecenter => '移回已選位置';
 }

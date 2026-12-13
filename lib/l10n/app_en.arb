@@ -528,5 +528,49 @@
   "placeFilled": "Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.",
   "@placeFilled": {
     "description": "Snackbar after a found place fills the editor; elevation is not part of the search answer."
+  },
+  "mapPickOpen": "Pick on map",
+  "@mapPickOpen": {
+    "description": "Button in the location editor that opens the interactive map picker."
+  },
+  "mapPickTitle": "Pick on map",
+  "@mapPickTitle": {
+    "description": "Title of the map coordinate picker page."
+  },
+  "mapPickPrivacy": "Map tiles are fetched from OpenStreetMap, which sees your network (IP) address and the area you view.",
+  "@mapPickPrivacy": {
+    "description": "Explains what leaves the device when viewing the map."
+  },
+  "mapPickPrompt": "Tap the map to choose an observing spot.",
+  "@mapPickPrompt": {
+    "description": "Shown in the map footer before the user has tapped a coordinate."
+  },
+  "mapPickConfirm": "Use these coordinates",
+  "@mapPickConfirm": {
+    "description": "Button confirming the tapped map coordinates."
+  },
+  "mapTileAttribution": "Map tiles © OpenStreetMap contributors, ODbL.",
+  "@mapTileAttribution": {
+    "description": "Required attribution for OpenStreetMap raster tiles; keep the '© OpenStreetMap contributors' wording."
+  },
+  "mapTileError": "Some map tiles could not load. You can still tap to pick coordinates, or go back and enter them by hand.",
+  "@mapTileError": {
+    "description": "Notice when OpenStreetMap tiles fail to load (offline or blocked)."
+  },
+  "mapPicked": "Coordinates filled in from the map. Check them, and enter the elevation yourself.",
+  "@mapPicked": {
+    "description": "Snackbar after picking coordinates on the map; elevation is not provided by the map."
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Tooltip for the map zoom-in button."
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Tooltip for the map zoom-out button."
+  },
+  "mapRecenter": "Center on chosen point",
+  "@mapRecenter": {
+    "description": "Tooltip for the button that pans the map back to the chosen reticle."
   }
 }

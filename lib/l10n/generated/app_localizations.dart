@@ -833,6 +833,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.'**
   String get placeFilled;
+
+  /// Button in the location editor that opens the interactive map picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get mapPickOpen;
+
+  /// Title of the map coordinate picker page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get mapPickTitle;
+
+  /// Explains what leaves the device when viewing the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tiles are fetched from OpenStreetMap, which sees your network (IP) address and the area you view.'**
+  String get mapPickPrivacy;
+
+  /// Shown in the map footer before the user has tapped a coordinate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to choose an observing spot.'**
+  String get mapPickPrompt;
+
+  /// Button confirming the tapped map coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these coordinates'**
+  String get mapPickConfirm;
+
+  /// Required attribution for OpenStreetMap raster tiles; keep the '© OpenStreetMap contributors' wording.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tiles © OpenStreetMap contributors, ODbL.'**
+  String get mapTileAttribution;
+
+  /// Notice when OpenStreetMap tiles fail to load (offline or blocked).
+  ///
+  /// In en, this message translates to:
+  /// **'Some map tiles could not load. You can still tap to pick coordinates, or go back and enter them by hand.'**
+  String get mapTileError;
+
+  /// Snackbar after picking coordinates on the map; elevation is not provided by the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates filled in from the map. Check them, and enter the elevation yourself.'**
+  String get mapPicked;
+
+  /// Tooltip for the map zoom-in button.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// Tooltip for the map zoom-out button.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// Tooltip for the button that pans the map back to the chosen reticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Center on chosen point'**
+  String get mapRecenter;
 }
 
 class _AppLocalizationsDelegate
