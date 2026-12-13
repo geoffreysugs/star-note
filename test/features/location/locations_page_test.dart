@@ -319,6 +319,33 @@ void main() {
     expect(find.textContaining('Etc/GMT-8'), findsNWidgets(2));
   });
 
+  testWidgets(
+    'sites with a replaced time zone resolved from coordinates show new zone',
+    (WidgetTester tester) async {
+      final SiteController zoned = SiteController(
+        _ZoneStore(),
+        timeZones: TimeZoneGridSource.ready(_grid),
+      );
+      addTearDown(zoned.dispose);
+      await zoned.load();
+      await tester.pumpWidget(
+        StarNoteApp(
+          siteController: zoned,
+          timeZones: TimeZoneGridSource.ready(_grid),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await openLocations(tester);
+      expect(
+        find.textContaining(
+          'updated from the coordinates (Hut → Asia/Taipei, Ridge → Asia/Taipei)',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Asia/Taipei'), findsWidgets);
+    },
+  );
+
   for (final Size size in const <Size>[Size(360, 780), Size(1440, 900)]) {
     testWidgets('fits ${size.width.toInt()} wide in Chinese', (
       WidgetTester tester,

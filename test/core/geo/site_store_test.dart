@@ -81,7 +81,7 @@ void main() {
     final FileSiteStore store = FileSiteStore(dir);
     await store.save(SiteBook().put(taipei));
     final String json = store.file.readAsStringSync();
-    store.file.writeAsStringSync('﻿$json');
+    store.file.writeAsStringSync('\uFEFF$json');
     expect((await store.load()).sites, <ObservingSite>[taipei]);
   });
 

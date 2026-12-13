@@ -3,6 +3,8 @@
 只用 Python 標準函式庫。讀取專案裡的檔案與 git、agy 額度，提供：
   GET /            狀態網頁（tool/dashboard/index.html）
   GET /api/status  目前狀態的 JSON（網頁每幾秒抓一次）
+  GET /api/progress 開發進度與歷程（任務依階段、DEVLOG、每日 commit）
+  GET /machine     電腦健康狀態頁
 
 預設只聽 127.0.0.1（只有這台電腦能開）。--lan 會讓同一個區域網路的其他電腦也能看，
 但沒有登入保護，只在信任的家用網路使用。
@@ -23,11 +25,18 @@ import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG_DIR = ROOT / "logs" / "autopilot"
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from machine import Machine  # noqa: E402  電腦健康狀態（另開的 /machine 頁）
+from progress import progress  # noqa: E402  開發進度與歷程
+
+MACHINE = Machine(ROOT)
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # 不要在背景跳出主控台視窗
 QUOTA_TTL = 60  # agy 額度每 60 秒重新查一次
 
@@ -146,7 +155,13 @@ def tasks_state() -> dict:
             phases.append(current)
             continue
         m = TASK_RX.match(line)
-        if not m or current is None:
+        if not m:
+            # 任務底下縮排的說明行（例如 TD.1 的規格），附在上一個任務
+            d = re.match(r"^\s{2,}-\s(?!\[)(.*)$", line)
+            if d and current is not None and current["items"]:
+                current["items"][-1]["details"].append(d.group(1).strip())
+            continue
+        if current is None:
             continue
         mark, text = m.group(1), m.group(2).strip()
         code = re.match(r"(T[\w.]+|TC\.\d+)", text)
@@ -154,7 +169,8 @@ def tasks_state() -> dict:
         current["total"] += 1
         if mark == "x":
             current["done"] += 1
-        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90]})
+        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90],
+                                 "full": text, "details": []})
         if mark == "~":
             doing.append(title[:90])
         if mark == " " and nxt is None and "〔支線" not in text:
@@ -308,121 +324,22 @@ def all_runs_files() -> list[tuple[str, Path]]:
     return files
 
 
-# ---------- 程式架構（每次從 lib/ 與 pubspec 掃出來，跟著程式自動更新） ----------
-_arch = {"at": 0.0, "data": None}
-IMPORT_RX = re.compile(r"""^\s*(?:import|export)\s+['"]([^'"]+)['"]""", re.M)
-DOC_RX = re.compile(r"^\s*///\s?(.+)$", re.M)
-LAYER_OF = {"features": "功能頁", "ui": "介面元件", "core": "核心邏輯", "l10n": "多語系", "app": "App 進入點"}
+# ---------- 開發進度（progress.py；TASKS.md + DEVLOG.md + git，檔案沒變就用快取） ----------
+_progress = {"key": None, "data": None}
 
 
-def module_of(rel: Path) -> str:
-    """lib 底下的相對路徑 → 模組名稱（core/geo、features/location、ui/theme、l10n、app）。"""
-    parts = rel.parts
-    if len(parts) == 1:
-        return "app"
-    if parts[0] in ("core", "features", "ui") and len(parts) >= 3:
-        return f"{parts[0]}/{parts[1]}"
-    return parts[0]
-
-
-def architecture() -> dict:
-    if _arch["data"] is not None and time.time() - _arch["at"] < 60:
-        return _arch["data"]
-    lib = ROOT / "lib"
-    pkg = (re.search(r"(?m)^name:\s*(\S+)", read_text(ROOT / "pubspec.yaml")) or [None, "star_note"])[1]
-    mods: dict[str, dict] = {}
-    for f in sorted(lib.rglob("*.dart")):
-        rel = f.relative_to(lib)
-        generated = "generated" in rel.parts or f.name.endswith((".g.dart", ".freezed.dart"))
-        name = module_of(rel)
-        m = mods.setdefault(name, {"name": name, "files": [], "lines": 0, "deps": set(), "generated": 0})
-        text = read_text(f)
-        if generated:
-            m["generated"] += 1
-            continue
-        lines = text.count("\n") + 1
-        m["lines"] += lines
-        doc = DOC_RX.search(text)
-        m["files"].append({"path": rel.as_posix(), "lines": lines, "doc": doc.group(1).strip()[:140] if doc else ""})
-        for imp in IMPORT_RX.findall(text):
-            if imp.startswith(f"package:{pkg}/"):
-                target = Path(imp[len(f"package:{pkg}/"):])
-            elif not imp.startswith(("package:", "dart:")):
-                try:
-                    target = (f.parent / imp).resolve().relative_to(lib.resolve())
-                except ValueError:
-                    continue
-            else:
-                continue
-            dep = module_of(target)
-            if dep != name:
-                m["deps"].add(dep)
-    # 測試：test/ 底下對應路徑的檔案
-    tests_root = ROOT / "test"
-    test_files = list(tests_root.rglob("*_test.dart")) if tests_root.is_dir() else []
-    test_cases = 0
-    for t in test_files:
-        rel = t.relative_to(tests_root)
-        name = module_of(rel) if rel.parts[0] in ("core", "features", "ui", "l10n") else "app"
-        n = len(re.findall(r"(?m)^\s*(?:test|testWidgets)\(", read_text(t)))
-        test_cases += n
-        if name in mods:
-            mods[name].setdefault("tests", 0)
-            mods[name]["tests"] += n
-    # 誰依賴我
-    for m in mods.values():
-        m["deps"] = sorted(m["deps"])
-        m.setdefault("tests", 0)
-        m["layer"] = LAYER_OF.get(m["name"].split("/")[0], "其他")
-        m["used_by"] = sorted(o["name"] for o in mods.values() if m["name"] in o["deps"])
-        main = next((x for x in m["files"] if Path(x["path"]).stem == m["name"].split("/")[-1]), None) \
-            or max(m["files"], key=lambda x: x["lines"], default=None)
-        m["summary"] = main["doc"] if main and main["doc"] else next((x["doc"] for x in m["files"] if x["doc"]), "")
-    # 技術棧：pubspec dependencies
-    deps = []
-    section = None
-    for line in read_text(ROOT / "pubspec.yaml").splitlines():
-        if re.match(r"^(dependencies|dev_dependencies):", line):
-            section = line.split(":")[0]
-            continue
-        if re.match(r"^\S", line):
-            section = None
-            continue
-        mm = re.match(r"^  ([a-z_0-9]+):\s*(.*)$", line)
-        if section and mm and mm.group(1) not in ("flutter", "flutter_test", "flutter_localizations", "sdk"):
-            deps.append({"name": mm.group(1), "version": mm.group(2).strip() or "（sdk / git）", "dev": section == "dev_dependencies"})
-    # 其他組成
-    def count(glob: str, base: str) -> int:
-        p = ROOT / base
-        return len(list(p.rglob(glob))) if p.is_dir() else 0
-    others = [
-        {"name": "native/", "desc": "astronomy-engine C 原始碼，hook/build.dart 編譯，Dart FFI 呼叫", "count": count("*.[ch]", "native")},
-        {"name": "assets/", "desc": "星表、內容、字型等資料檔", "count": count("*.*", "assets")},
-        {"name": "tool/", "desc": "Python 預處理與對照資料產生（skyfield）", "count": count("*.py", "tool")},
-        {"name": "integration_test/", "desc": "實機 / 模擬器整合測試", "count": count("*.dart", "integration_test")},
-    ]
-    order = {"app": 0, "features": 1, "ui": 2, "l10n": 3, "core": 4}
-    modules = sorted(mods.values(), key=lambda m: (order.get(m["name"].split("/")[0], 9), m["name"]))
-    result = {
-        "modules": modules,
-        "deps": deps,
-        "others": others,
-        "totals": {
-            "files": sum(len(m["files"]) for m in modules),
-            "lines": sum(m["lines"] for m in modules),
-            "test_files": len(test_files),
-            "test_cases": test_cases,
-        },
-    }
-    _arch.update(at=time.time(), data=result)
-    return result
+def progress_state() -> dict:
+    files = [ROOT / "docs" / "TASKS.md", ROOT / "docs" / "DEVLOG.md", ROOT / ".git" / "HEAD"]
+    key = tuple(f.stat().st_mtime if f.exists() else 0 for f in files) + (run(["git", "rev-parse", "HEAD"]).strip(),)
+    if _progress["key"] != key:
+        _progress.update(key=key, data=progress(ROOT, read_text))
+    return _progress["data"]
 
 
 def status() -> dict:
     log_lines = tail(LOG_DIR / "autopilot.log", 150)
     return {
         "lanes": lanes_state(),
-        "arch": architecture(),
         "now": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "autopilot": autopilot_state(log_lines),
         "log": log_lines[-80:],
@@ -456,6 +373,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, body, "application/json; charset=utf-8")
             except Exception as e:  # 任何錯誤都回報給網頁，不讓伺服器掛掉
                 self._send(500, json.dumps({"error": str(e)}).encode("utf-8"), "application/json")
+        elif path == "/api/progress":
+            try:
+                body = json.dumps(progress_state(), ensure_ascii=False).encode("utf-8")
+                self._send(200, body, "application/json; charset=utf-8")
+            except Exception as e:
+                self._send(500, json.dumps({"error": str(e)}).encode("utf-8"), "application/json")
+        elif path in ("/machine", "/machine.html"):  # 電腦狀態頁（machine.py）
+            self._send(200, (HERE / "machine.html").read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/machine":
+            body = json.dumps(MACHINE.snapshot(), ensure_ascii=False).encode("utf-8")
+            self._send(200, body, "application/json; charset=utf-8")
         elif path == "/api/ping":
             self._send(200, b'{"ok":true}', "application/json")
         else:
@@ -471,6 +399,7 @@ def main() -> None:
     ap.add_argument("--lan", action="store_true", help="讓區域網路內的其他電腦也能開（沒有登入保護）")
     args = ap.parse_args()
     host = "0.0.0.0" if args.lan else "127.0.0.1"
+    MACHINE.start()
     ThreadingHTTPServer((host, args.port), Handler).serve_forever()
 
 

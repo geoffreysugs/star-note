@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>觀星手帖 · 電腦狀態</title>
+<style>
+  :root {
+    --bg: #f5f3ee; --line: #e2ded4; --grid: #ebe7df; --ink: #24231f; --dim: #56534b; --faint: #8b867b;
+    --series: #2e4a68; --ok: #4f7a50; --warn: #a1761f; --bad: #a3492f;
+    --mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", ui-monospace, Consolas, monospace;
+    --sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.65 var(--sans); font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 22px 40px; max-width: 1180px; margin: 0 auto; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  header a { color: var(--dim); font-size: 13px; }
+  header .meta { margin-left: auto; color: var(--faint); font: 12px var(--mono); }
+  main { padding: 0 40px 48px; max-width: 1180px; margin: 0 auto; }
+  h2 { margin: 40px 0 16px; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .verdict { margin-top: 16px; font-size: 15px; }
+  .verdict .lbl { font: 600 12px var(--mono); padding: 1px 6px; border: 1px solid currentColor; margin-right: 8px; }
+  .verdict ul { margin: 6px 0 0; padding-left: 1.2em; color: var(--dim); font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tile { background: var(--bg); padding: 16px 14px 16px 0; }
+  .tile .k { color: var(--dim); font-size: 12px; }
+  .tile .v { font: 600 22px/1.3 var(--mono); }
+  .tile .s { color: var(--faint); font: 12px var(--mono); }
+  .tile .st { font: 11px var(--mono); margin-left: 6px; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; }
+  .chart h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+  .chart h3 .now { font: 12px var(--mono); color: var(--dim); margin-left: auto; }
+  .chart svg { width: 100%; height: 130px; display: block; touch-action: none; }
+  .chart .axis { fill: var(--faint); font: 10px var(--mono); }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 2px; padding: 4px 8px; font: 12px var(--mono); display: none; z-index: 5; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--faint); font-weight: 400; font-size: 12px; }
+  td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+  .note { color: var(--faint); font-size: 12.5px; margin-top: 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  /* 嵌在開發狀態頁的「電腦」分頁裡：不要自己的頁首與左右留白 */
+  .embed header { display: none; }
+  .embed main { padding: 0 0 24px; max-width: none; }
+  .embed body { background: transparent; }
+  @media (max-width: 700px) { header { padding: 16px 20px; } main { padding: 0 20px 36px; } h2 { margin-top: 30px; } .two { grid-template-columns: 1fr; } .tile .v { font-size: 20px; } header .meta { margin-left: 0; } }
+</style>
+</head>
+<body>
+<script>if (/embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<header>
+  <h1>電腦狀態</h1>
+  <a href="/">← 開發狀態</a>
+  <span id="meta" class="meta">讀取中…</span>
+</header>
+<main>
+  <div id="verdict" class="verdict"></div>
+
+  <h2>現在</h2>
+  <div id="tiles" class="tiles"></div>
+
+  <h2>最近 24 小時 <span style="font-weight:400;letter-spacing:0;color:var(--faint)">— 每 30 秒取樣；手指／滑鼠移到圖上看數值</span></h2>
+  <div id="charts" class="charts"></div>
+
+  <div class="two">
+    <div>
+      <h2>硬碟健康</h2>
+      <table id="disks"></table>
+      <div id="tempnote" class="note"></div>
+    </div>
+    <div>
+      <h2>最吃記憶體的程式</h2>
+      <table id="top"></table>
+    </div>
+  </div>
+  <div class="note" style="margin-top:20px">
+    參考標準：記憶體超過 85% 會變慢、超過 95% 可能當機；硬碟剩餘低於 15% 要清理；
+    顯示卡溫度長時間超過 80°C 要注意散熱。CPU 使用率在建置與測試時衝到 100% 是正常的。
+  </div>
+</main>
+<div id="tip" class="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d = 0) => v == null ? '—' : Number(v).toFixed(d);
+
+// 狀態：一律附文字，不只靠顏色
+function level(v, [warn, bad], lowerIsWorse = false) {
+  if (v == null) return null;
+  if (lowerIsWorse) return v < bad ? 'bad' : v < warn ? 'warn' : 'ok';
+  return v >= bad ? 'bad' : v >= warn ? 'warn' : 'ok';
+}
+const LV = { ok: ['正常', 'var(--ok)'], warn: ['注意', 'var(--warn)'], bad: ['危險', 'var(--bad)'] };
+const tag = l => l ? '<span class="st" style="color:' + LV[l][1] + '">' + LV[l][0] + '</span>' : '';
+
+function uptime(boot) {
+  if (!boot) return '—';
+  const h = (Date.now() - new Date(boot.replace(' ', 'T'))) / 3600000;
+  return h >= 48 ? Math.floor(h / 24) + ' 天 ' + Math.floor(h % 24) + ' 小時' : Math.floor(h) + ' 小時 ' + Math.floor((h % 1) * 60) + ' 分';
+}
+
+// 單一序列折線圖：固定 y 範圍、淡格線、2px 線、十字線＋提示
+function lineChart(el, pts, key, yMin, yMax, unit, warnAt) {
+  const W = Math.max(280, Math.round(el.clientWidth || 600)), H = 130, L = 30, R = 6, T = 6, B = 18;  // 用實際寬度，字才不會被縮小
+  const data = pts.filter(p => p[key] != null);
+  if (!data.length) { el.innerHTML = '<div class="note">還沒有資料（伺服器剛啟動，30 秒後出現）</div>'; return; }
+  const t0 = new Date(data[0].t).getTime(), t1 = new Date(data[data.length - 1].t).getTime() || t0 + 1;
+  const x = t => L + (W - L - R) * ((t - t0) / Math.max(1, t1 - t0));
+  const y = v => T + (H - T - B) * (1 - (Math.min(yMax, Math.max(yMin, v)) - yMin) / (yMax - yMin));
+  let g = '';
+  for (const v of [yMin, (yMin + yMax) / 2, yMax]) {
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--grid)" stroke-width="1"/>'
+       + '<text class="axis" x="' + (L - 4) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + v + '</text>';
+  }
+  if (warnAt != null) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(warnAt) + '" y2="' + y(warnAt) + '" stroke="var(--warn)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>';
+  const tl = d => new Date(d).toTimeString().slice(0, 5);
+  g += '<text class="axis" x="' + L + '" y="' + (H - 4) + '">' + tl(t0) + '</text><text class="axis" x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + tl(t1) + '</text>';
+  // 斷點超過 10 分鐘（電腦關機或伺服器停）就斷開線
+  let d = '', prev = null;
+  for (const p of data) {
+    const t = new Date(p.t).getTime();
+    d += (prev == null || t - prev > 600000 ? 'M' : 'L') + x(t).toFixed(1) + ' ' + y(p[key]).toFixed(1) + ' ';
+    prev = t;
+  }
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + g
+    + '<path d="' + d + '" fill="none" stroke="var(--series)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'
+    + '<line class="cross" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--dim)" stroke-width="1" vector-effect="non-scaling-stroke" style="display:none"/>'
+    + '<rect x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '" fill="transparent"/></svg>';
+  const svg = el.querySelector('svg'), cross = svg.querySelector('.cross'), tip = $('tip');
+  const move = ev => {
+    const pt = ev.touches ? ev.touches[0] : ev, r = svg.getBoundingClientRect();
+    const tx = t0 + ((pt.clientX - r.left) / r.width * W - L) / (W - L - R) * (t1 - t0);
+    let best = data[0];
+    for (const p of data) if (Math.abs(new Date(p.t) - tx) < Math.abs(new Date(best.t) - tx)) best = p;
+    const bx = x(new Date(best.t).getTime());
+    cross.setAttribute('x1', bx); cross.setAttribute('x2', bx); cross.style.display = '';
+    tip.style.display = 'block';
+    tip.textContent = best.t.slice(5, 16).replace('T', ' ') + '  ' + fmt(best[key], 1) + unit;
+    tip.style.left = Math.min(window.innerWidth - 160, pt.clientX + 12) + 'px';
+    tip.style.top = (pt.clientY - 34) + 'px';
+  };
+  const out = () => { cross.style.display = 'none'; tip.style.display = 'none'; };
+  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true });
+  svg.addEventListener('touchstart', move, { passive: true });
+  svg.addEventListener('mouseleave', out); svg.addEventListener('touchend', out);
+}
+
+function render(m) {
+  const s = m.latest || {}, L = m.limits, st = m.static || {}, slow = m.slow || {};
+  $('meta').textContent = '更新於 ' + m.now.slice(11) + ' · 每 15 秒';
+
+  const issues = [];
+  const ram = level(s.ram_pct, L.ram_pct), disk = level(s.disk_free_pct, L.disk_free_pct, true), gpu = level(s.gpu_temp, L.gpu_temp);
+  if (ram && ram !== 'ok') issues.push('記憶體用了 ' + fmt(s.ram_pct) + '%，' + (ram === 'bad' ? '快滿了，可能當機' : '偏高，會變慢'));
+  if (disk && disk !== 'ok') issues.push('硬碟只剩 ' + fmt(s.disk_free_gb) + ' GB（' + fmt(s.disk_free_pct) + '%），' + (disk === 'bad' ? '要立刻清理' : '該清理了'));
+  if (gpu && gpu !== 'ok') issues.push('顯示卡 ' + fmt(s.gpu_temp) + '°C，' + (gpu === 'bad' ? '太熱，檢查風扇與灰塵' : '偏熱'));
+  for (const dk of slow.disks || []) if (dk.health && dk.health !== 'Healthy') issues.push('硬碟 ' + dk.name + ' 健康狀態：' + dk.health + '，請備份');
+  const worst = issues.length ? (issues.some(i => /危險|當機|立刻|太熱|備份/.test(i)) ? 'bad' : 'warn') : 'ok';
+  $('verdict').innerHTML = '<span class="lbl" style="color:' + LV[worst][1] + '">' + LV[worst][0] + '</span>'
+    + (issues.length ? '電腦有需要注意的地方' : '電腦狀況正常，可以繼續 24 小時跑')
+    + (issues.length ? '<ul>' + issues.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '');
+
+  const tiles = [
+    ['CPU 使用率', fmt(s.cpu) + '%', esc(m.cpu_count) + ' 執行緒', null],
+    ['記憶體', fmt(s.ram_used_gb, 1) + ' / ' + fmt(s.ram_total_gb) + ' GB', fmt(s.ram_pct) + '%', ram],
+    ['硬碟 C: 剩餘', fmt(s.disk_free_gb) + ' GB', '共 ' + fmt(s.disk_total_gb) + ' GB · ' + fmt(s.disk_free_pct) + '%', disk],
+    ['顯示卡溫度', fmt(s.gpu_temp) + '°C', '使用率 ' + fmt(s.gpu_util) + '% · 風扇 ' + fmt(s.gpu_fan) + '%', gpu],
+    ['CPU 溫度', slow.cpu_temp != null ? fmt(slow.cpu_temp, 1) + '°C' : '讀不到', slow.cpu_temp != null ? '' : '需要系統管理員權限', null],
+    ['已開機', uptime(m.boot), '自 ' + (m.boot || '—'), null],
+  ];
+  $('tiles').innerHTML = tiles.map(t => '<div class="tile"><div class="k">' + t[0] + tag(t[3]) + '</div><div class="v">' + t[1] + '</div><div class="s">' + t[2] + '</div></div>').join('');
+
+  const specs = [
+    ['cpu', 'CPU 使用率', 0, 100, '%', null, fmt(s.cpu) + '%'],
+    ['ram_pct', '記憶體使用率', 0, 100, '%', L.ram_pct[0], fmt(s.ram_pct) + '%'],
+    ['gpu_temp', '顯示卡溫度', 20, 100, '°C', L.gpu_temp[0], fmt(s.gpu_temp) + '°C'],
+  ];
+  const box = $('charts');
+  if (!box.children.length) box.innerHTML = specs.map(sp => '<div class="chart"><h3>' + sp[1] + '<span class="now"></span></h3><div id="c-' + sp[0] + '"></div></div>').join('');
+  specs.forEach((sp, i) => {
+    box.children[i].querySelector('.now').textContent = '現在 ' + sp[6];
+    lineChart($('c-' + sp[0]), m.history, sp[0], sp[2], sp[3], sp[4], sp[5]);
+  });
+
+  $('disks').innerHTML = '<tr><th>硬碟</th><th>類型</th><th>健康</th><th class="n">容量</th></tr>'
+    + (slow.disks || []).map(dk => '<tr><td>' + esc(dk.name) + '</td><td>' + esc(dk.type) + '</td><td>'
+      + (dk.health === 'Healthy' ? '<span style="color:var(--ok)">良好</span>' : '<span style="color:var(--bad)">' + esc(dk.health) + '</span>')
+      + '</td><td class="n">' + dk.size_gb + ' GB</td></tr>').join('');
+  $('tempnote').textContent = slow.cpu_temp_note || '';
+  $('top').innerHTML = '<tr><th>程式</th><th class="n">記憶體</th></tr>'
+    + (slow.top || []).map(p => '<tr><td>' + esc(p.name) + (p.count > 1 ? ' <span style="color:var(--faint)">×' + p.count + '</span>' : '') + '</td><td class="n">' + p.mb.toLocaleString() + ' MB</td></tr>').join('');
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/api/machine', { cache: 'no-store' });
+    render(await r.json());
+  } catch (e) {
+    $('meta').textContent = '連不上狀態伺服器：' + e.message;
+  }
+}
+tick();
+setInterval(tick, 15000);
+</script>
+</body>
+</html>

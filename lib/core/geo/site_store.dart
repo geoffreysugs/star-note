@@ -29,7 +29,15 @@ class MemorySiteStore implements SiteStore {
   int saves = 0;
 
   @override
-  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async => book;
+  Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async {
+    for (final ObservingSite s in book.sites) {
+      final String? unknown = s.unknownTimeZoneId;
+      if (unknown != null) {
+        onZoneReplaced?.call(s, unknown);
+      }
+    }
+    return book;
+  }
 
   @override
   Future<void> save(SiteBook book) async {
@@ -65,7 +73,7 @@ class FileSiteStore implements SiteStore {
     final List<int> bytes = await f.readAsBytes();
     String text = utf8.decode(bytes); // FormatException on bad bytes.
     // Tolerate a byte order mark left by a text editor.
-    if (text.startsWith('﻿')) {
+    if (text.startsWith('\uFEFF')) {
       text = text.substring(1);
     }
     return SiteBook.parse(text, onZoneReplaced: onZoneReplaced);

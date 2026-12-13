@@ -261,6 +261,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
+
+  @override
   String get listSeparator => '、';
 
   @override
@@ -385,6 +395,365 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapPickOpen => '在地圖上點選';
+
+  @override
+  String get mapPickTitle => '在地圖上點選';
+
+  @override
+  String get mapPickPrivacy => '地圖圖磚取自 OpenStreetMap，對方伺服器會看到你的網路位址（IP）與檢視區域。';
+
+  @override
+  String get mapPickPrompt => '點擊地圖選擇觀測地點。';
+
+  @override
+  String get mapPickConfirm => '使用這個座標';
+
+  @override
+  String get mapTileAttribution => '地圖圖磚 © OpenStreetMap 貢獻者，ODbL 授權。';
+
+  @override
+  String get mapTileError => '部分地圖圖磚無法載入。你仍可直接點擊選擇座標，或返回手動輸入。';
+
+  @override
+  String get mapPicked => '已從地圖填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapZoomIn => '放大';
+
+  @override
+  String get mapZoomOut => '縮小';
+
+  @override
+  String get mapRecenter => '移回已選位置';
+
+  @override
+  String get homeNoEquipment => '尚未設定設備（預設裸眼）';
+
+  @override
+  String get homeChooseEquipment => '設備';
+
+  @override
+  String get homeOpenWizard => '設定精靈';
+
+  @override
+  String get equipmentTitle => '設備';
+
+  @override
+  String get equipmentAdd => '新增';
+
+  @override
+  String get equipmentWizardAction => '設定精靈';
+
+  @override
+  String get equipmentEmpty => '還沒有存任何設備檔。在新增設備或從常見器材挑選之前，評分會以裸眼計算。';
+
+  @override
+  String get equipmentInUse => '使用中';
+
+  @override
+  String get equipmentEdit => '編輯';
+
+  @override
+  String get equipmentSaveFailed => '設備沒有存成功，請再試一次。';
+
+  @override
+  String equipmentSetAside(String path) {
+    return '原本的設備檔讀不出來，已改名保留為 $path，清單從空白開始。';
+  }
+
+  @override
+  String get equipmentReadFailed =>
+      '這次沒能打開已存的設備檔（檔案可能正被其他程式使用），原檔沒有更動。現在做的修改不會保存，重新開啟 App 再試一次。';
+
+  @override
+  String get equipmentSessionOnly =>
+      '這台裝置沒有提供 App 存資料的資料夾，現在新增的設備在關閉 App 後就會消失。';
+
+  @override
+  String get equipmentNewTitle => '新增設備';
+
+  @override
+  String get equipmentEditTitle => '編輯設備';
+
+  @override
+  String get equipmentPresetsHeading => '常見器材';
+
+  @override
+  String get equipmentPresetFill => '從常見器材代入';
+
+  @override
+  String get equipmentPresetFilled => '已代入常見器材規格。若你的器材略有不同，可直接修改。';
+
+  @override
+  String get equipmentName => '名稱';
+
+  @override
+  String get equipmentNameHint => '例如：8 吋杜布森、10×50 雙筒';
+
+  @override
+  String get equipmentOpticsKind => '光學類型';
+
+  @override
+  String get opticsNakedEye => '裸眼';
+
+  @override
+  String get opticsBinoculars => '雙筒望遠鏡';
+
+  @override
+  String get opticsTelescope => '望遠鏡';
+
+  @override
+  String get equipmentAperture => '口徑（mm）';
+
+  @override
+  String get equipmentMagnification => '倍率（×）';
+
+  @override
+  String get equipmentFocalLength => '焦距（mm，選填）';
+
+  @override
+  String get equipmentEyepieces => '目鏡焦距（mm，逗號分隔，選填）';
+
+  @override
+  String get equipmentEyepiecesHint => '例如：25, 10, 6';
+
+  @override
+  String get equipmentCameraHeading => '相機（選填）';
+
+  @override
+  String get equipmentSensorWidth => '感光元件寬度（mm）';
+
+  @override
+  String get equipmentSensorHeight => '感光元件高度（mm）';
+
+  @override
+  String get equipmentPixelSize => '像素大小（µm）';
+
+  @override
+  String get equipmentMountHeading => '腳架與導星';
+
+  @override
+  String get equipmentEquatorialMount => '赤道儀追蹤';
+
+  @override
+  String get equipmentGuider => '自動導星';
+
+  @override
+  String get equipmentFiltersHeading => '濾鏡';
+
+  @override
+  String get equipmentSolarFiltersSubheading => '太陽濾鏡';
+
+  @override
+  String get equipmentSolarFilterWarning =>
+      '僅在確實備妥合格、無破損、裝在物鏡前端（或專用太陽望遠鏡內建）的太陽濾鏡時才勾選。目鏡端的「太陽濾鏡」不安全，不算。沒有合格濾鏡時，切勿用望遠鏡、雙筒或尋星鏡看太陽。';
+
+  @override
+  String get equipmentNightFiltersSubheading => '夜空濾鏡';
+
+  @override
+  String get filterSolarWhiteLight => '白光太陽膜';
+
+  @override
+  String get filterSolarHAlpha => '太陽 H-alpha';
+
+  @override
+  String get filterSolarCaK => '太陽 Ca-K';
+
+  @override
+  String get filterLightPollution => '光害濾鏡（CLS / 寬頻）';
+
+  @override
+  String get filterUhc => 'UHC';
+
+  @override
+  String get filterOiii => 'OIII';
+
+  @override
+  String get filterDualBand => '雙窄頻（Hα + OIII）';
+
+  @override
+  String get filterHAlpha => 'H-alpha（深空）';
+
+  @override
+  String get filterSii => 'SII';
+
+  @override
+  String get equipmentSpectrographHeading => '光譜設備';
+
+  @override
+  String get spectrographNone => '無';
+
+  @override
+  String get spectrographGrating => '透射光柵（R ≈ 100）';
+
+  @override
+  String get spectrographHighRes => '狹縫光譜儀（R ≈ 1000+）';
+
+  @override
+  String get equipmentSummaryHeading => '光學摘要';
+
+  @override
+  String get equipmentGainLabel => '星等增益';
+
+  @override
+  String get equipmentFocalRatioLabel => '焦比';
+
+  @override
+  String get equipmentPowersLabel => '目鏡倍率';
+
+  @override
+  String get equipmentCameraFovLabel => '相機視野';
+
+  @override
+  String get equipmentSolarSafeTag => '太陽濾鏡';
+
+  @override
+  String get equipmentSave => '儲存';
+
+  @override
+  String get equipmentDelete => '刪除這組設備';
+
+  @override
+  String equipmentDeleteConfirm(String name) {
+    return '刪除「$name」？';
+  }
+
+  @override
+  String get equipmentDeleteBody => '刪除後無法復原。';
+
+  @override
+  String get equipmentDeleteAction => '刪除';
+
+  @override
+  String get equipmentErrorName => '請填名稱。';
+
+  @override
+  String equipmentErrorNameLong(int max) {
+    return '名稱最多 $max 個字。';
+  }
+
+  @override
+  String get equipmentErrorAperture => '口徑要在 7 到 2000 mm 之間。';
+
+  @override
+  String get equipmentErrorMagnification => '倍率要在 1 到 200 倍之間。';
+
+  @override
+  String get equipmentErrorFocalLength => '焦距要在 50 到 20000 mm 之間。';
+
+  @override
+  String get equipmentErrorEyepieces => '請填目鏡焦距（1–100 mm），多顆以逗號分隔。';
+
+  @override
+  String get equipmentErrorCameraIncomplete => '相機三個欄位請全部填寫，或全部留空。';
+
+  @override
+  String get equipmentErrorCameraSensor => '感光元件寬高要在 1 到 100 mm 之間。';
+
+  @override
+  String get equipmentErrorCameraPixel => '像素大小要在 0.5 到 50 µm 之間。';
+
+  @override
+  String get presetNakedEye => '裸眼';
+
+  @override
+  String get presetBino7x50 => '7×50 雙筒望遠鏡';
+
+  @override
+  String get presetBino10x50 => '10×50 雙筒望遠鏡';
+
+  @override
+  String get presetRefractor70 => '70mm f/10 折射鏡';
+
+  @override
+  String get presetRefractor80Ed => '80mm f/6 ED 折射鏡';
+
+  @override
+  String get presetRefractor102Ed => '102mm f/7 ED 折射鏡';
+
+  @override
+  String get presetNewtonian130 => '130mm f/5 牛頓反射鏡';
+
+  @override
+  String get presetDobsonian150 => '150mm f/8 杜布森（6 吋）';
+
+  @override
+  String get presetDobsonian200 => '200mm f/6 杜布森（8 吋）';
+
+  @override
+  String get presetSct203 => '203mm f/10 施密特-卡塞格林（8 吋）';
+
+  @override
+  String get presetDobsonian254 => '254mm f/4.7 杜布森（10 吋）';
+
+  @override
+  String get presetSmart50 => '50mm f/5 智慧望遠鏡';
+
+  @override
+  String get experienceHeading => '經驗程度';
+
+  @override
+  String get experienceBeginner => '新手模式';
+
+  @override
+  String get experienceBeginnerDesc => '用白話說明方位與高度、標示難度與關鍵時段。隨時可切換到進階模式。';
+
+  @override
+  String get experienceAdvanced => '進階模式';
+
+  @override
+  String get experienceAdvancedDesc => '顯示赤經赤緯、大氣質量、表面亮度、極限星等餘裕與完整評分參數。';
+
+  @override
+  String get wizardTitle => '設定精靈';
+
+  @override
+  String wizardStepCounter(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get wizardStepLocation => '地點';
+
+  @override
+  String get wizardStepLocationIntro => '先設定常去的觀測地點，讓升落時間、晨昏蒙影與光害估算對應你的天空。';
+
+  @override
+  String get wizardLocationCurrent => '目前使用的觀測地點';
+
+  @override
+  String get wizardLocationAdd => '新增地點';
+
+  @override
+  String get wizardLocationManage => '選擇或編輯地點';
+
+  @override
+  String get wizardStepEquipment => '設備';
+
+  @override
+  String get wizardStepEquipmentIntro => '從常見器材挑選一組開始，或自訂規格。清單會依口徑過濾掉實際看不到的目標。';
+
+  @override
+  String get wizardEquipmentCustom => '自訂設備';
+
+  @override
+  String get wizardStepExperience => '經驗程度';
+
+  @override
+  String get wizardStepExperienceIntro => '選擇觀測清單要呈現多少細節。兩種模式共用同一套計算，之後隨時能切換。';
+
+  @override
+  String get wizardBack => '上一步';
+
+  @override
+  String get wizardNext => '下一步';
+
+  @override
+  String get wizardFinish => '完成設定';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -643,6 +1012,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
+
+  @override
   String get listSeparator => '、';
 
   @override
@@ -767,4 +1146,363 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapPickOpen => '在地圖上點選';
+
+  @override
+  String get mapPickTitle => '在地圖上點選';
+
+  @override
+  String get mapPickPrivacy => '地圖圖磚取自 OpenStreetMap，對方伺服器會看到你的網路位址（IP）與檢視區域。';
+
+  @override
+  String get mapPickPrompt => '點擊地圖選擇觀測地點。';
+
+  @override
+  String get mapPickConfirm => '使用這個座標';
+
+  @override
+  String get mapTileAttribution => '地圖圖磚 © OpenStreetMap 貢獻者，ODbL 授權。';
+
+  @override
+  String get mapTileError => '部分地圖圖磚無法載入。你仍可直接點擊選擇座標，或返回手動輸入。';
+
+  @override
+  String get mapPicked => '已從地圖填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String get mapZoomIn => '放大';
+
+  @override
+  String get mapZoomOut => '縮小';
+
+  @override
+  String get mapRecenter => '移回已選位置';
+
+  @override
+  String get homeNoEquipment => '尚未設定設備（預設裸眼）';
+
+  @override
+  String get homeChooseEquipment => '設備';
+
+  @override
+  String get homeOpenWizard => '設定精靈';
+
+  @override
+  String get equipmentTitle => '設備';
+
+  @override
+  String get equipmentAdd => '新增';
+
+  @override
+  String get equipmentWizardAction => '設定精靈';
+
+  @override
+  String get equipmentEmpty => '還沒有存任何設備檔。在新增設備或從常見器材挑選之前，評分會以裸眼計算。';
+
+  @override
+  String get equipmentInUse => '使用中';
+
+  @override
+  String get equipmentEdit => '編輯';
+
+  @override
+  String get equipmentSaveFailed => '設備沒有存成功，請再試一次。';
+
+  @override
+  String equipmentSetAside(String path) {
+    return '原本的設備檔讀不出來，已改名保留為 $path，清單從空白開始。';
+  }
+
+  @override
+  String get equipmentReadFailed =>
+      '這次沒能打開已存的設備檔（檔案可能正被其他程式使用），原檔沒有更動。現在做的修改不會保存，重新開啟 App 再試一次。';
+
+  @override
+  String get equipmentSessionOnly =>
+      '這台裝置沒有提供 App 存資料的資料夾，現在新增的設備在關閉 App 後就會消失。';
+
+  @override
+  String get equipmentNewTitle => '新增設備';
+
+  @override
+  String get equipmentEditTitle => '編輯設備';
+
+  @override
+  String get equipmentPresetsHeading => '常見器材';
+
+  @override
+  String get equipmentPresetFill => '從常見器材代入';
+
+  @override
+  String get equipmentPresetFilled => '已代入常見器材規格。若你的器材略有不同，可直接修改。';
+
+  @override
+  String get equipmentName => '名稱';
+
+  @override
+  String get equipmentNameHint => '例如：8 吋杜布森、10×50 雙筒';
+
+  @override
+  String get equipmentOpticsKind => '光學類型';
+
+  @override
+  String get opticsNakedEye => '裸眼';
+
+  @override
+  String get opticsBinoculars => '雙筒望遠鏡';
+
+  @override
+  String get opticsTelescope => '望遠鏡';
+
+  @override
+  String get equipmentAperture => '口徑（mm）';
+
+  @override
+  String get equipmentMagnification => '倍率（×）';
+
+  @override
+  String get equipmentFocalLength => '焦距（mm，選填）';
+
+  @override
+  String get equipmentEyepieces => '目鏡焦距（mm，逗號分隔，選填）';
+
+  @override
+  String get equipmentEyepiecesHint => '例如：25, 10, 6';
+
+  @override
+  String get equipmentCameraHeading => '相機（選填）';
+
+  @override
+  String get equipmentSensorWidth => '感光元件寬度（mm）';
+
+  @override
+  String get equipmentSensorHeight => '感光元件高度（mm）';
+
+  @override
+  String get equipmentPixelSize => '像素大小（µm）';
+
+  @override
+  String get equipmentMountHeading => '腳架與導星';
+
+  @override
+  String get equipmentEquatorialMount => '赤道儀追蹤';
+
+  @override
+  String get equipmentGuider => '自動導星';
+
+  @override
+  String get equipmentFiltersHeading => '濾鏡';
+
+  @override
+  String get equipmentSolarFiltersSubheading => '太陽濾鏡';
+
+  @override
+  String get equipmentSolarFilterWarning =>
+      '僅在確實備妥合格、無破損、裝在物鏡前端（或專用太陽望遠鏡內建）的太陽濾鏡時才勾選。目鏡端的「太陽濾鏡」不安全，不算。沒有合格濾鏡時，切勿用望遠鏡、雙筒或尋星鏡看太陽。';
+
+  @override
+  String get equipmentNightFiltersSubheading => '夜空濾鏡';
+
+  @override
+  String get filterSolarWhiteLight => '白光太陽膜';
+
+  @override
+  String get filterSolarHAlpha => '太陽 H-alpha';
+
+  @override
+  String get filterSolarCaK => '太陽 Ca-K';
+
+  @override
+  String get filterLightPollution => '光害濾鏡（CLS / 寬頻）';
+
+  @override
+  String get filterUhc => 'UHC';
+
+  @override
+  String get filterOiii => 'OIII';
+
+  @override
+  String get filterDualBand => '雙窄頻（Hα + OIII）';
+
+  @override
+  String get filterHAlpha => 'H-alpha（深空）';
+
+  @override
+  String get filterSii => 'SII';
+
+  @override
+  String get equipmentSpectrographHeading => '光譜設備';
+
+  @override
+  String get spectrographNone => '無';
+
+  @override
+  String get spectrographGrating => '透射光柵（R ≈ 100）';
+
+  @override
+  String get spectrographHighRes => '狹縫光譜儀（R ≈ 1000+）';
+
+  @override
+  String get equipmentSummaryHeading => '光學摘要';
+
+  @override
+  String get equipmentGainLabel => '星等增益';
+
+  @override
+  String get equipmentFocalRatioLabel => '焦比';
+
+  @override
+  String get equipmentPowersLabel => '目鏡倍率';
+
+  @override
+  String get equipmentCameraFovLabel => '相機視野';
+
+  @override
+  String get equipmentSolarSafeTag => '太陽濾鏡';
+
+  @override
+  String get equipmentSave => '儲存';
+
+  @override
+  String get equipmentDelete => '刪除這組設備';
+
+  @override
+  String equipmentDeleteConfirm(String name) {
+    return '刪除「$name」？';
+  }
+
+  @override
+  String get equipmentDeleteBody => '刪除後無法復原。';
+
+  @override
+  String get equipmentDeleteAction => '刪除';
+
+  @override
+  String get equipmentErrorName => '請填名稱。';
+
+  @override
+  String equipmentErrorNameLong(int max) {
+    return '名稱最多 $max 個字。';
+  }
+
+  @override
+  String get equipmentErrorAperture => '口徑要在 7 到 2000 mm 之間。';
+
+  @override
+  String get equipmentErrorMagnification => '倍率要在 1 到 200 倍之間。';
+
+  @override
+  String get equipmentErrorFocalLength => '焦距要在 50 到 20000 mm 之間。';
+
+  @override
+  String get equipmentErrorEyepieces => '請填目鏡焦距（1–100 mm），多顆以逗號分隔。';
+
+  @override
+  String get equipmentErrorCameraIncomplete => '相機三個欄位請全部填寫，或全部留空。';
+
+  @override
+  String get equipmentErrorCameraSensor => '感光元件寬高要在 1 到 100 mm 之間。';
+
+  @override
+  String get equipmentErrorCameraPixel => '像素大小要在 0.5 到 50 µm 之間。';
+
+  @override
+  String get presetNakedEye => '裸眼';
+
+  @override
+  String get presetBino7x50 => '7×50 雙筒望遠鏡';
+
+  @override
+  String get presetBino10x50 => '10×50 雙筒望遠鏡';
+
+  @override
+  String get presetRefractor70 => '70mm f/10 折射鏡';
+
+  @override
+  String get presetRefractor80Ed => '80mm f/6 ED 折射鏡';
+
+  @override
+  String get presetRefractor102Ed => '102mm f/7 ED 折射鏡';
+
+  @override
+  String get presetNewtonian130 => '130mm f/5 牛頓反射鏡';
+
+  @override
+  String get presetDobsonian150 => '150mm f/8 杜布森（6 吋）';
+
+  @override
+  String get presetDobsonian200 => '200mm f/6 杜布森（8 吋）';
+
+  @override
+  String get presetSct203 => '203mm f/10 施密特-卡塞格林（8 吋）';
+
+  @override
+  String get presetDobsonian254 => '254mm f/4.7 杜布森（10 吋）';
+
+  @override
+  String get presetSmart50 => '50mm f/5 智慧望遠鏡';
+
+  @override
+  String get experienceHeading => '經驗程度';
+
+  @override
+  String get experienceBeginner => '新手模式';
+
+  @override
+  String get experienceBeginnerDesc => '用白話說明方位與高度、標示難度與關鍵時段。隨時可切換到進階模式。';
+
+  @override
+  String get experienceAdvanced => '進階模式';
+
+  @override
+  String get experienceAdvancedDesc => '顯示赤經赤緯、大氣質量、表面亮度、極限星等餘裕與完整評分參數。';
+
+  @override
+  String get wizardTitle => '設定精靈';
+
+  @override
+  String wizardStepCounter(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get wizardStepLocation => '地點';
+
+  @override
+  String get wizardStepLocationIntro => '先設定常去的觀測地點，讓升落時間、晨昏蒙影與光害估算對應你的天空。';
+
+  @override
+  String get wizardLocationCurrent => '目前使用的觀測地點';
+
+  @override
+  String get wizardLocationAdd => '新增地點';
+
+  @override
+  String get wizardLocationManage => '選擇或編輯地點';
+
+  @override
+  String get wizardStepEquipment => '設備';
+
+  @override
+  String get wizardStepEquipmentIntro => '從常見器材挑選一組開始，或自訂規格。清單會依口徑過濾掉實際看不到的目標。';
+
+  @override
+  String get wizardEquipmentCustom => '自訂設備';
+
+  @override
+  String get wizardStepExperience => '經驗程度';
+
+  @override
+  String get wizardStepExperienceIntro => '選擇觀測清單要呈現多少細節。兩種模式共用同一套計算，之後隨時能切換。';
+
+  @override
+  String get wizardBack => '上一步';
+
+  @override
+  String get wizardNext => '下一步';
+
+  @override
+  String get wizardFinish => '完成設定';
 }

@@ -35,15 +35,37 @@
   - [x] T1.3a 時區解析：座標 → IANA 時區（離線四元樹，timezone-boundary-builder 2026f，ODbL）、夏令時間與當地時間 ↔ UTC（package:timezone）（lib/core/geo/；邊界附近精度約 1.6 km，公海用經度時區）
   - [x] T1.3b 地點資料模型與常用地點（儲存、新增/改名/刪除、手動輸入座標與海拔、可手動改時區）+ 地點選擇頁（ObservingSite / SiteBook 存成 JSON 檔 sites.json，原子寫入、讀不出的檔改名保留；座標可填小數或度分秒；時區依座標自動判斷或手填 IANA；資料夾 Windows %APPDATA%\io.starnote\Star Note、Android filesDir 經 MainActivity channel，不用 plugin）
   - [x] T1.3c 地名搜尋（Nominatim：遵守使用政策——每秒 ≤ 1 次、識別用 User-Agent、不自動完成、結果快取；顯示 © OpenStreetMap 標示）（lib/core/geo/place_search.dart NominatimPlaceSearch：全 App 共用一個實例排隊限速、同查詢合併、LRU 50 筆記憶體快取（依語言分）、失敗不快取；dart:io 直連不加套件；編輯頁「用地名搜尋」→ 搜尋頁按 Enter/按鈕才送出，選結果填入座標，名稱空白時帶入；海拔需自填；Android 加 INTERNET 權限）
-  - [ ] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）
+  - [x] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）（lib/core/geo/map_tiles.dart 封裝 OSM 圖磚政策與座標正規化、三套外觀圖磚濾鏡；lib/features/location/map_picker_page.dart 地圖點選頁：自繪黃銅十字準星、縮放與置中控制、自動解析時區、離線/圖磚錯誤提示、© OpenStreetMap 標示與隱私說明；編輯頁加入「在地圖上點選」入口；測試以記憶體假 TileProvider 注入不連網）
   - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
-- [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
+- [x] T1.5 設備檔與設定精靈（常見器材預設清單）（lib/core/equipment/ EquipmentProfile/EquipmentBook/EquipmentPresets 12 種常見器材/FileEquipmentStore 存 equipment.json，轉接 ObservabilityModel 的 Instrument 與太陽濾鏡標記；lib/features/equipment/ EquipmentController/EquipmentPage/EquipmentEditorPage/三步驟 SetupWizardPage 地點→設備→經驗程度；含多語系與 23 項單元/元件測試）
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11 紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 - [x] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）（tool/icon/build_windows_icon.py 依 DESIGN.md 色票產生 16–256 七尺寸 PNG-backed windows/runner/resources/app_icon.ico；Windows runner 新增 io.starnote/window channel setDarkTitleBar 呼叫 DwmSetWindowAttribute 20/19，lib/features/settings/window_chrome.dart + AppearanceController 自動同步夜/紅→深色、日→淺色）
+
+## 開發工具
+- [ ] TD.1〔支線:dashboard〕狀態網頁改白話（`tool/dashboard/`；使用者 2026-12-13 要求，交給 agy 寫）
+  - 使用者常用手機遠端看這頁，看不懂 `read_file Path=C:\...` 這種原始事件。目標：不懂程式的人一眼看懂「現在在做什麼、進度如何、有沒有出問題」。
+  - 「這一輪正在做什麼」：把 live.log 的事件翻成白話中文，例如「正在看：地點頁 › locations_page.dart」「正在修改：…」「正在跑測試（flutter test）」「正在檢查程式（flutter analyze）」「正在建置 Windows 版」「提交了 commit：<訊息>」「被權限擋下：<指令>」。路徑去掉專案根目錄與 `.lanes\<名稱>\`；檔案所屬模組用 `modules.json` 的中文名稱；不認得的事件照原樣顯示。agy 說的話（say）保留。
+  - 頁首加一句白話總結，從 TASKS.md 的 `[~]`、autopilot.log 與 live.log 推出，例如「主線：agy 正在做 T1.3d 地圖點選（已 12 分鐘，剛跑完測試）」；支線各一句。
+  - autopilot.log 常見狀態（等待到…、執行失敗、被拒絕、額度用完、看門狗重新啟動）旁加一小段白話說明它代表什麼、需不需要使用者處理。
+  - 新增「自主運行檢查」區塊：讀 `logs/autopilot/watchdog.jsonl`（看門狗在每次額度重置後與登入時各寫一行，含 next_check 下次檢查時間，格式見 `scripts/watchdog.ps1`），顯示最後一次檢查時間、每條線在不在跑、最近 24 小時自動重啟的次數與原因；過了 next_check 15 分鐘還沒有新紀錄要明顯標示「看門狗沒有在跑」。canary 線（只寫心跳的測試線）標明「測試用，不做事」。
+  - 翻譯邏輯寫在 `server.py`（Python 標準函式庫，不加套件），並寫 `tool/dashboard/test_server.py`（unittest，結尾 `unittest.main()`，用 `python tool/dashboard/test_server.py` 執行）測試翻譯與總結。
+  - 樣式沿用現有頁面（DESIGN.md 的去 AI 味：不要 emoji、漸層、圓角卡片陰影）；手機寬度要能看。不要改 `scripts/`，不要動 App 程式（lib/、test/）。這是開發工具，不需要 l10n。
+  - 驗證：`python tool/dashboard/test_server.py` 全過；`flutter analyze` 照常無警告。
+  - 2026-12-13 使用者已請 Claude 改版（TD.2）：米白底、深炭灰字、唯一強調色深石板藍、極細邊框、SVG 線條圖示，「程式架構」已刪除，改成「開發進度」與「開發歷程」（`progress.py`）。TD.1 只加白話內容，**沿用這套樣式，不要改回深色、不要加回程式架構**。
+- [x] TD.2〔支線:dashboard〕狀態網頁美化，手機優先（使用者 2026-12-13 要求；由 Claude 在對話中完成：米白底、單一強調色、程式架構改成開發進度與開發歷程）
+  - 使用者主要用**手機**經 Tailscale 看（約 390px 寬），桌機寬螢幕是次要。先設計手機版，再放寬。
+  - 版面：最上面是「一眼看懂」區——每條線一張狀態列（主線、各支線、canary）：大字的白話狀態＋已經多久＋用的模型，狀態用顏色點區分（進行中／等待額度／停止／出錯）；接著是 agy 額度（Gemini、Claude 兩組，5 小時與每週）與今日進度（commit 數、完成任務數）。
+  - 次要資訊（即時步驟、紀錄、最近 commit、程式架構、套件）改成可收合的區塊，預設收起，點標題展開；手機上不要左右捲動。
+  - 視覺照 `docs/design/DESIGN.md` 的夜間主題色彩與字體（IBM Plex Sans / Mono；字型檔在 assets 裡的話由 server.py 提供，不要連外部 CDN）；去 AI 味：不要 emoji、漸層、玻璃擬態、到處圓角卡片加陰影、紫藍配色。數字用等寬字、對齊。
+  - 觸控友善（可點區域至少 44px）、字級手機上至少 14px、深色背景對比足夠（WCAG AA）。
+  - 頁首顯示資料更新時間；連不上伺服器時有明顯但不刺眼的提示。
+  - 保留既有功能：任務進度的階段可點開看每個任務、任務可再點開看完整說明（使用者要看 TD.1 這類規格）；程式架構可點模組看檔案。
+  - 「模型與今日用量」要顯示每條線**實際**在用的模型（從 runs.jsonl 最近一筆），Gemini 用完改用 agy Claude 時要看得出來。
+  - 完成後用 DESIGN.md 的審美檢查清單檢查一次並記在 DEVLOG；`python tool/dashboard/test_server.py` 全過。
 
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）

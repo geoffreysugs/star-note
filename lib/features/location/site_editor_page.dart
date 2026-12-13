@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/coordinate_input.dart';
+import '../../core/geo/map_tiles.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
 import '../../core/geo/time_zone_grid.dart';
@@ -11,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'map_picker_page.dart';
 import 'place_search_page.dart';
 import 'site_controller.dart';
 
@@ -163,6 +165,29 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     messenger.showSnackBar(SnackBar(content: Text(l10n.placeFilled)));
   }
 
+  /// Opens the map picker seeded with any valid coordinates already typed.
+  Future<void> _pickOnMap() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final PickedCoordinates? picked = await Navigator.of(context)
+        .push<PickedCoordinates>(
+          MaterialPageRoute<PickedCoordinates>(
+            builder: (BuildContext _) => MapPickerPage(
+              initialLatitudeDeg: _latValue,
+              initialLongitudeDeg: _lonValue,
+            ),
+          ),
+        );
+    if (picked == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _lat.text = CoordinateInput.plain(picked.latitudeDeg);
+      _lon.text = CoordinateInput.plain(picked.longitudeDeg);
+    });
+    messenger.showSnackBar(SnackBar(content: Text(l10n.mapPicked)));
+  }
+
   Future<void> _save() async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final SiteController sites = LocationScope.of(context).sites;
@@ -301,13 +326,21 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
             children: <Widget>[
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  key: const ValueKey<String>('findPlace'),
-                  onPressed: _findPlace,
-                  child: Text(l10n.placeSearchOpen),
-                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: <Widget>[
+                  TextButton(
+                    key: const ValueKey<String>('findPlace'),
+                    onPressed: _findPlace,
+                    child: Text(l10n.placeSearchOpen),
+                  ),
+                  TextButton(
+                    key: const ValueKey<String>('pickOnMap'),
+                    onPressed: _pickOnMap,
+                    child: Text(l10n.mapPickOpen),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               field(

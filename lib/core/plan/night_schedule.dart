@@ -8,9 +8,11 @@
 // 1. Greedy: at the current time, take the target with the best key —
 //    its mean score over the slot, raised for targets whose good window is
 //    about to close (so objects setting in the west come first), lowered for
-//    time lost to slewing and waiting.
-// 2. Local search: move one target to another position, or insert a target
-//    that did not fit, while the total value of the night improves.
+//    time lost to slewing and waiting. A target whose slot is worth less
+//    than the idle time it costs is not taken.
+// 2. Local search: move one target to another position, insert a target
+//    that did not fit, or drop one, while the total value of the night
+//    improves.
 // The model and its constants are described in docs/data/SCHEDULING.md.
 
 import 'dart:math' as math;
@@ -165,6 +167,91 @@ abstract final class NightScheduler {
     ScheduleOptions options = const ScheduleOptions(),
     DateTime? from,
   }) {
+    _validate(grid, tracks);
+    final _Planner p = _Planner(grid, options, _startMin(grid, from));
+
+    // Targets that never reach minScore can never have a slot; leaving them
+    // out changes nothing but saves the probing in every simulation.
+    final List<int> viable = <int>[
+      for (int k = 0; k < tracks.length; k++)
+        if (tracks[k].scores.any((double v) => v >= options.minScore)) k,
+    ];
+
+    _Run best = p.run(tracks, p.greedy(tracks, viable));
+    List<int> order = best.order;
+
+    for (int pass = 0; pass < options.maxImprovementPasses; pass++) {
+      bool improved = false;
+      void consider(List<int> cand) {
+        final _Run r = p.run(tracks, cand);
+        if (r.value > best.value + 1e-9) {
+          best = r;
+          improved = true;
+        }
+      }
+
+      // Move one scheduled target to another position.
+      for (int i = 0; i < order.length; i++) {
+        for (int j = 0; j < order.length; j++) {
+          if (i == j) continue;
+          final List<int> cand = List<int>.of(order);
+          final int x = cand.removeAt(i);
+          cand.insert(j, x);
+          consider(cand);
+        }
+        order = best.order;
+      }
+      // Insert a target that is not in the schedule.
+      final Set<int> inOrder = order.toSet();
+      for (final int k in viable) {
+        if (inOrder.contains(k)) continue;
+        for (int j = 0; j <= order.length; j++) {
+          consider(List<int>.of(order)..insert(j, k));
+        }
+        order = best.order;
+      }
+      // Drop a target whose slot is worth less than the time it takes from
+      // the targets after it.
+      for (int i = order.length - 1; i >= 0; i--) {
+        if (i >= order.length) continue;
+        consider(List<int>.of(order)..removeAt(i));
+        order = best.order;
+      }
+      if (!improved) break;
+    }
+
+    return _result(tracks, best);
+  }
+
+  /// Times [order] (track ids) exactly as given, with the same slot rules as
+  /// [plan]: each target takes its earliest feasible slot after the previous
+  /// one; a target with no slot when its turn comes is skipped and listed in
+  /// [NightSchedule.unscheduled], as are tracks missing from [order]. For
+  /// showing a hand-made order.
+  static NightSchedule simulate({
+    required NightGrid grid,
+    required List<TargetTrack> tracks,
+    required List<String> order,
+    ScheduleOptions options = const ScheduleOptions(),
+    DateTime? from,
+  }) {
+    _validate(grid, tracks);
+    final Map<String, int> index = <String, int>{
+      for (int k = 0; k < tracks.length; k++) tracks[k].id: k,
+    };
+    final Set<String> seen = <String>{};
+    final List<int> ks = <int>[];
+    for (final String id in order) {
+      final int? k = index[id];
+      if (k == null) throw ArgumentError('unknown track id $id in order');
+      if (!seen.add(id)) throw ArgumentError('duplicate id $id in order');
+      ks.add(k);
+    }
+    final _Planner p = _Planner(grid, options, _startMin(grid, from));
+    return _result(tracks, p.run(tracks, ks));
+  }
+
+  static void _validate(NightGrid grid, List<TargetTrack> tracks) {
     final Set<String> ids = <String>{};
     for (final TargetTrack t in tracks) {
       if (t.scores.length != grid.count) {
@@ -175,59 +262,23 @@ abstract final class NightScheduler {
       }
       if (!ids.add(t.id)) throw ArgumentError('duplicate track id ${t.id}');
     }
-    final double startMin = from == null || !from.isAfter(grid.start)
-        ? 0
-        : from.difference(grid.start).inMicroseconds /
-              Duration.microsecondsPerMinute;
-    final _Planner p = _Planner(grid, options, startMin);
+  }
 
-    final List<int> greedy = p.greedy(tracks);
-    List<int> order = greedy;
-    _Run best = p.run(tracks, order);
-    order = best.order;
+  static double _startMin(NightGrid grid, DateTime? from) =>
+      from == null || !from.isAfter(grid.start)
+      ? 0
+      : from.difference(grid.start).inMicroseconds /
+            Duration.microsecondsPerMinute;
 
-    for (int pass = 0; pass < options.maxImprovementPasses; pass++) {
-      bool improved = false;
-      // Move one scheduled target to another position.
-      for (int i = 0; i < order.length; i++) {
-        for (int j = 0; j < order.length; j++) {
-          if (i == j) continue;
-          final List<int> cand = List<int>.of(order);
-          final int x = cand.removeAt(i);
-          cand.insert(j, x);
-          final _Run r = p.run(tracks, cand);
-          if (r.value > best.value + 1e-9) {
-            best = r;
-            improved = true;
-          }
-        }
-        order = best.order;
-      }
-      // Insert a target that is not in the schedule.
-      final Set<int> inOrder = order.toSet();
-      for (int k = 0; k < tracks.length; k++) {
-        if (inOrder.contains(k)) continue;
-        for (int j = 0; j <= order.length; j++) {
-          final List<int> cand = List<int>.of(order)..insert(j, k);
-          final _Run r = p.run(tracks, cand);
-          if (r.value > best.value + 1e-9) {
-            best = r;
-            improved = true;
-          }
-        }
-        order = best.order;
-      }
-      if (!improved) break;
-    }
-
-    final Set<int> done = best.order.toSet();
+  static NightSchedule _result(List<TargetTrack> tracks, _Run run) {
+    final Set<int> done = run.order.toSet();
     return NightSchedule(
-      entries: best.entries,
+      entries: run.entries,
       unscheduled: <String>[
         for (int k = 0; k < tracks.length; k++)
           if (!done.contains(k)) tracks[k].id,
       ],
-      value: best.value,
+      value: run.value,
     );
   }
 
@@ -289,9 +340,12 @@ class _Planner {
   static double _dwellMin(TargetTrack t) =>
       t.dwell.inMicroseconds / Duration.microsecondsPerMinute;
 
+  /// Score at [m] minutes. Accepts the same rounding tolerance at the end
+  /// of the night as [slotMean], so a slot ending exactly at dawn is not
+  /// lost to floating-point error.
   double scoreAt(TargetTrack t, double m) {
-    if (m < 0 || m > spanMin) return 0;
-    final double f = m / stepMin;
+    if (m < 0 || m > spanMin + 1e-9) return 0;
+    final double f = math.min(m / stepMin, (grid.count - 1).toDouble());
     final int i = math.min(f.floor(), grid.count - 2);
     final double w = f - i;
     return t.scores[i] * (1 - w) + t.scores[i + 1] * w;
@@ -362,11 +416,17 @@ class _Planner {
 
   double greedyKey(TargetTrack t, _Slot s) {
     final double left = remainingAfter(t, s.startMin + _dwellMin(t));
-    final double urgency = 1 + o.urgencyWeight * math.exp(-left / _horizonMin);
+    final double decay = _horizonMin <= 0
+        ? (left <= 0 ? 1 : 0)
+        : math.exp(-left / _horizonMin);
+    final double urgency = 1 + o.urgencyWeight * decay;
     return s.mean * urgency - idleCost(s);
   }
 
-  List<int> greedy(List<TargetTrack> tracks) {
+  /// Greedy order over the [candidates] (indices into [tracks]). Only takes
+  /// a target whose slot adds to the night's value (mean score above the
+  /// idle cost of reaching it); the urgency bonus does not count here.
+  List<int> greedy(List<TargetTrack> tracks, List<int> candidates) {
     final List<int> order = <int>[];
     final Set<int> used = <int>{};
     double now = startMin;
@@ -375,10 +435,10 @@ class _Planner {
       int best = -1;
       _Slot? bestSlot;
       double bestKey = double.negativeInfinity;
-      for (int k = 0; k < tracks.length; k++) {
+      for (final int k in candidates) {
         if (used.contains(k)) continue;
         final _Slot? s = slot(tracks[k], now, at);
-        if (s == null) continue;
+        if (s == null || s.mean - idleCost(s) <= 0) continue;
         final double key = greedyKey(tracks[k], s);
         if (key > bestKey) {
           bestKey = key;

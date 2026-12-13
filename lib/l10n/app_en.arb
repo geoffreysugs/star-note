@@ -335,6 +335,30 @@
       }
     }
   },
+  "locationsZoneReplacedFromCoordinates": "The saved time zone is not in this version's time zone data, so it was updated from the coordinates ({entries}). Open Edit to check it.",
+  "@locationsZoneReplacedFromCoordinates": {
+    "description": "Notice when saved locations had an unknown time zone that was looked up again from coordinates.",
+    "placeholders": {
+      "entries": {
+        "type": "String",
+        "example": "Sydney → Australia/Sydney"
+      }
+    }
+  },
+  "locationsZoneUpdatedEntry": "{name} → {zone}",
+  "@locationsZoneUpdatedEntry": {
+    "description": "One site and its new IANA time zone inside locationsZoneReplacedFromCoordinates.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sydney"
+      },
+      "zone": {
+        "type": "String",
+        "example": "Australia/Sydney"
+      }
+    }
+  },
   "listSeparator": ", ",
   "@listSeparator": {
     "description": "Goes between items when names are listed inline in a sentence."
@@ -504,5 +528,492 @@
   "placeFilled": "Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.",
   "@placeFilled": {
     "description": "Snackbar after a found place fills the editor; elevation is not part of the search answer."
+  },
+  "mapPickOpen": "Pick on map",
+  "@mapPickOpen": {
+    "description": "Button in the location editor that opens the interactive map picker."
+  },
+  "mapPickTitle": "Pick on map",
+  "@mapPickTitle": {
+    "description": "Title of the map coordinate picker page."
+  },
+  "mapPickPrivacy": "Map tiles are fetched from OpenStreetMap, which sees your network (IP) address and the area you view.",
+  "@mapPickPrivacy": {
+    "description": "Explains what leaves the device when viewing the map."
+  },
+  "mapPickPrompt": "Tap the map to choose an observing spot.",
+  "@mapPickPrompt": {
+    "description": "Shown in the map footer before the user has tapped a coordinate."
+  },
+  "mapPickConfirm": "Use these coordinates",
+  "@mapPickConfirm": {
+    "description": "Button confirming the tapped map coordinates."
+  },
+  "mapTileAttribution": "Map tiles © OpenStreetMap contributors, ODbL.",
+  "@mapTileAttribution": {
+    "description": "Required attribution for OpenStreetMap raster tiles; keep the '© OpenStreetMap contributors' wording."
+  },
+  "mapTileError": "Some map tiles could not load. You can still tap to pick coordinates, or go back and enter them by hand.",
+  "@mapTileError": {
+    "description": "Notice when OpenStreetMap tiles fail to load (offline or blocked)."
+  },
+  "mapPicked": "Coordinates filled in from the map. Check them, and enter the elevation yourself.",
+  "@mapPicked": {
+    "description": "Snackbar after picking coordinates on the map; elevation is not provided by the map."
+  },
+  "mapZoomIn": "Zoom in",
+  "@mapZoomIn": {
+    "description": "Tooltip for the map zoom-in button."
+  },
+  "mapZoomOut": "Zoom out",
+  "@mapZoomOut": {
+    "description": "Tooltip for the map zoom-out button."
+  },
+  "mapRecenter": "Center on chosen point",
+  "@mapRecenter": {
+    "description": "Tooltip for the button that pans the map back to the chosen reticle."
+  },
+  "homeNoEquipment": "No equipment selected (naked eye)",
+  "@homeNoEquipment": {
+    "description": "Shown on home when no equipment profile has been saved yet."
+  },
+  "homeChooseEquipment": "Equipment",
+  "@homeChooseEquipment": {
+    "description": "Button on home that opens the equipment profiles page."
+  },
+  "homeOpenWizard": "Setup wizard",
+  "@homeOpenWizard": {
+    "description": "Button on home that opens the three-step setup wizard."
+  },
+  "equipmentTitle": "Equipment",
+  "@equipmentTitle": {
+    "description": "Title of the equipment profiles page."
+  },
+  "equipmentAdd": "Add",
+  "@equipmentAdd": {
+    "description": "AppBar button to add a new equipment profile."
+  },
+  "equipmentWizardAction": "Setup wizard",
+  "@equipmentWizardAction": {
+    "description": "Button to launch the setup wizard from the equipment page."
+  },
+  "equipmentEmpty": "No equipment profiles saved yet. Scoring defaults to the unaided eye until you add a setup or pick one from the common list.",
+  "@equipmentEmpty": {
+    "description": "Shown when the equipment list is empty."
+  },
+  "equipmentInUse": "In use",
+  "@equipmentInUse": {
+    "description": "Badge marking the currently selected equipment profile."
+  },
+  "equipmentEdit": "Edit",
+  "@equipmentEdit": {
+    "description": "Button on an equipment row to edit that profile."
+  },
+  "equipmentSaveFailed": "Could not save equipment changes. Try again.",
+  "@equipmentSaveFailed": {
+    "description": "Snackbar when saving equipment fails."
+  },
+  "equipmentSetAside": "The saved equipment file could not be read. It was renamed to {path}, and the list started empty.",
+  "@equipmentSetAside": {
+    "description": "Notice when a corrupt equipment.json was moved aside.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentReadFailed": "Could not open the saved equipment file (it may be in use by another program). The file was left untouched; changes made now will not be saved.",
+  "@equipmentReadFailed": {
+    "description": "Notice when equipment.json could not be opened."
+  },
+  "equipmentSessionOnly": "This device did not provide a private storage folder. Equipment changes will be lost when the app closes.",
+  "@equipmentSessionOnly": {
+    "description": "Notice when equipment is kept in memory only."
+  },
+  "equipmentNewTitle": "Add equipment",
+  "@equipmentNewTitle": {
+    "description": "Title of the equipment editor when creating a new profile."
+  },
+  "equipmentEditTitle": "Edit equipment",
+  "@equipmentEditTitle": {
+    "description": "Title of the equipment editor when editing an existing profile."
+  },
+  "equipmentPresetsHeading": "Common instruments",
+  "@equipmentPresetsHeading": {
+    "description": "Heading for the list of common equipment presets."
+  },
+  "equipmentPresetFill": "Fill from common list",
+  "@equipmentPresetFill": {
+    "description": "Button in the editor to pick a preset and prefill fields."
+  },
+  "equipmentPresetFilled": "Specifications filled from preset. Adjust any field if your setup differs.",
+  "@equipmentPresetFilled": {
+    "description": "Snackbar after filling the editor from a preset."
+  },
+  "equipmentName": "Name",
+  "@equipmentName": {
+    "description": "Label of the equipment profile name field."
+  },
+  "equipmentNameHint": "e.g. 8-inch Dobsonian, 10×50 binoculars",
+  "@equipmentNameHint": {
+    "description": "Hint text for the equipment name field."
+  },
+  "equipmentOpticsKind": "Instrument type",
+  "@equipmentOpticsKind": {
+    "description": "Heading for choosing naked eye, binoculars, or telescope."
+  },
+  "opticsNakedEye": "Naked eye",
+  "@opticsNakedEye": {
+    "description": "Optics kind: unaided eye."
+  },
+  "opticsBinoculars": "Binoculars",
+  "@opticsBinoculars": {
+    "description": "Optics kind: binoculars."
+  },
+  "opticsTelescope": "Telescope",
+  "@opticsTelescope": {
+    "description": "Optics kind: telescope."
+  },
+  "equipmentAperture": "Aperture (mm)",
+  "@equipmentAperture": {
+    "description": "Label for objective aperture in millimetres."
+  },
+  "equipmentMagnification": "Magnification (×)",
+  "@equipmentMagnification": {
+    "description": "Label for binocular magnification."
+  },
+  "equipmentFocalLength": "Focal length (mm, optional)",
+  "@equipmentFocalLength": {
+    "description": "Label for telescope focal length in millimetres."
+  },
+  "equipmentEyepieces": "Eyepieces (mm, comma-separated, optional)",
+  "@equipmentEyepieces": {
+    "description": "Label for telescope eyepiece focal lengths."
+  },
+  "equipmentEyepiecesHint": "e.g. 25, 10, 6",
+  "@equipmentEyepiecesHint": {
+    "description": "Hint for eyepiece focal lengths input."
+  },
+  "equipmentCameraHeading": "Camera (optional)",
+  "@equipmentCameraHeading": {
+    "description": "Section heading for optional imaging camera fields."
+  },
+  "equipmentSensorWidth": "Sensor width (mm)",
+  "@equipmentSensorWidth": {
+    "description": "Label for camera sensor width in millimetres."
+  },
+  "equipmentSensorHeight": "Sensor height (mm)",
+  "@equipmentSensorHeight": {
+    "description": "Label for camera sensor height in millimetres."
+  },
+  "equipmentPixelSize": "Pixel size (µm)",
+  "@equipmentPixelSize": {
+    "description": "Label for camera pixel pitch in micrometres."
+  },
+  "equipmentMountHeading": "Mount and guiding",
+  "@equipmentMountHeading": {
+    "description": "Section heading for mount and guider switches."
+  },
+  "equipmentEquatorialMount": "Equatorial tracking mount",
+  "@equipmentEquatorialMount": {
+    "description": "Checkbox label for an equatorial mount."
+  },
+  "equipmentGuider": "Autoguider",
+  "@equipmentGuider": {
+    "description": "Checkbox label for an autoguider."
+  },
+  "equipmentFiltersHeading": "Filters",
+  "@equipmentFiltersHeading": {
+    "description": "Section heading for optical filters."
+  },
+  "equipmentSolarFiltersSubheading": "Solar filters",
+  "@equipmentSolarFiltersSubheading": {
+    "description": "Subheading for solar filters."
+  },
+  "equipmentSolarFilterWarning": "Only tick a solar filter if you have a certified, undamaged filter that covers the front of the objective (or is built into a dedicated solar telescope). Eyepiece \"sun filters\" are not safe and do not count. Without a proper filter, never point a telescope, binoculars or finder at the Sun.",
+  "@equipmentSolarFilterWarning": {
+    "description": "Safety note shown next to solar filter checkboxes."
+  },
+  "equipmentNightFiltersSubheading": "Night-sky filters",
+  "@equipmentNightFiltersSubheading": {
+    "description": "Subheading for night-sky filters."
+  },
+  "filterSolarWhiteLight": "White-light solar film",
+  "@filterSolarWhiteLight": {
+    "description": "Solar filter: white-light objective film or glass."
+  },
+  "filterSolarHAlpha": "Solar H-alpha",
+  "@filterSolarHAlpha": {
+    "description": "Solar filter: dedicated narrowband H-alpha solar etalon."
+  },
+  "filterSolarCaK": "Solar Ca-K",
+  "@filterSolarCaK": {
+    "description": "Solar filter: Calcium-K solar filter."
+  },
+  "filterLightPollution": "Light pollution (CLS / broadband)",
+  "@filterLightPollution": {
+    "description": "Night-sky filter: broadband light-pollution reduction."
+  },
+  "filterUhc": "UHC",
+  "@filterUhc": {
+    "description": "Night-sky filter: Ultra High Contrast nebula filter."
+  },
+  "filterOiii": "OIII",
+  "@filterOiii": {
+    "description": "Night-sky filter: doubly ionized oxygen narrowband."
+  },
+  "filterDualBand": "Dual-band (Hα + OIII)",
+  "@filterDualBand": {
+    "description": "Night-sky filter: dual narrowband for colour cameras."
+  },
+  "filterHAlpha": "H-alpha (deep-sky)",
+  "@filterHAlpha": {
+    "description": "Night-sky filter: deep-sky H-alpha narrowband."
+  },
+  "filterSii": "SII",
+  "@filterSii": {
+    "description": "Night-sky filter: sulfur II narrowband."
+  },
+  "equipmentSpectrographHeading": "Spectroscopy",
+  "@equipmentSpectrographHeading": {
+    "description": "Section heading for spectroscopic equipment."
+  },
+  "spectrographNone": "None",
+  "@spectrographNone": {
+    "description": "No spectrograph attached."
+  },
+  "spectrographGrating": "Transmission grating (R ≈ 100)",
+  "@spectrographGrating": {
+    "description": "Low-resolution grating such as Star Analyser 100."
+  },
+  "spectrographHighRes": "Slit spectrograph (R ≈ 1000+)",
+  "@spectrographHighRes": {
+    "description": "Medium- or high-resolution slit spectrograph."
+  },
+  "equipmentSummaryHeading": "Optical summary",
+  "@equipmentSummaryHeading": {
+    "description": "Heading for the live-computed optical parameters strip."
+  },
+  "equipmentGainLabel": "Mag gain",
+  "@equipmentGainLabel": {
+    "description": "Short label for point-source limiting magnitude gain over naked eye."
+  },
+  "equipmentFocalRatioLabel": "Focal ratio",
+  "@equipmentFocalRatioLabel": {
+    "description": "Short label for telescope focal ratio."
+  },
+  "equipmentPowersLabel": "Eyepiece powers",
+  "@equipmentPowersLabel": {
+    "description": "Short label for calculated eyepiece magnifications."
+  },
+  "equipmentCameraFovLabel": "Camera FOV",
+  "@equipmentCameraFovLabel": {
+    "description": "Short label for calculated camera field of view."
+  },
+  "equipmentSolarSafeTag": "Solar filter",
+  "@equipmentSolarSafeTag": {
+    "description": "Short badge indicating a profile has a solar filter configured."
+  },
+  "equipmentSave": "Save",
+  "@equipmentSave": {
+    "description": "Primary save button in the equipment editor."
+  },
+  "equipmentDelete": "Delete this profile",
+  "@equipmentDelete": {
+    "description": "Button to delete the equipment profile being edited."
+  },
+  "equipmentDeleteConfirm": "Delete “{name}”?",
+  "@equipmentDeleteConfirm": {
+    "description": "Title of the delete confirmation dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentDeleteBody": "This cannot be undone.",
+  "@equipmentDeleteBody": {
+    "description": "Body of the equipment delete confirmation dialog."
+  },
+  "equipmentDeleteAction": "Delete",
+  "@equipmentDeleteAction": {
+    "description": "Confirm button in the equipment delete dialog."
+  },
+  "equipmentErrorName": "Enter a name.",
+  "@equipmentErrorName": {
+    "description": "Validation error when equipment name is empty."
+  },
+  "equipmentErrorNameLong": "Name can be at most {max} characters.",
+  "@equipmentErrorNameLong": {
+    "description": "Validation error when equipment name is too long.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "equipmentErrorAperture": "Aperture must be between 7 and 2000 mm.",
+  "@equipmentErrorAperture": {
+    "description": "Validation error for aperture."
+  },
+  "equipmentErrorMagnification": "Magnification must be between 1 and 200×.",
+  "@equipmentErrorMagnification": {
+    "description": "Validation error for binocular magnification."
+  },
+  "equipmentErrorFocalLength": "Focal length must be between 50 and 20000 mm.",
+  "@equipmentErrorFocalLength": {
+    "description": "Validation error for telescope focal length."
+  },
+  "equipmentErrorEyepieces": "Enter eyepiece focal lengths in mm (1–100), separated by commas.",
+  "@equipmentErrorEyepieces": {
+    "description": "Validation error for eyepiece list."
+  },
+  "equipmentErrorCameraIncomplete": "Fill all three camera fields, or leave them all blank.",
+  "@equipmentErrorCameraIncomplete": {
+    "description": "Validation error when only some camera fields are filled."
+  },
+  "equipmentErrorCameraSensor": "Sensor width and height must be between 1 and 100 mm.",
+  "@equipmentErrorCameraSensor": {
+    "description": "Validation error for camera sensor dimensions."
+  },
+  "equipmentErrorCameraPixel": "Pixel size must be between 0.5 and 50 µm.",
+  "@equipmentErrorCameraPixel": {
+    "description": "Validation error for camera pixel size."
+  },
+  "presetNakedEye": "Naked eye",
+  "@presetNakedEye": {
+    "description": "Preset name: unaided eye."
+  },
+  "presetBino7x50": "7×50 binoculars",
+  "@presetBino7x50": {
+    "description": "Preset name: 7x50 binoculars."
+  },
+  "presetBino10x50": "10×50 binoculars",
+  "@presetBino10x50": {
+    "description": "Preset name: 10x50 binoculars."
+  },
+  "presetRefractor70": "70mm f/10 refractor",
+  "@presetRefractor70": {
+    "description": "Preset name: 70mm f/10 entry refractor."
+  },
+  "presetRefractor80Ed": "80mm f/6 ED refractor",
+  "@presetRefractor80Ed": {
+    "description": "Preset name: 80mm f/6 ED refractor."
+  },
+  "presetRefractor102Ed": "102mm f/7 ED refractor",
+  "@presetRefractor102Ed": {
+    "description": "Preset name: 102mm f/7 ED refractor."
+  },
+  "presetNewtonian130": "130mm f/5 Newtonian",
+  "@presetNewtonian130": {
+    "description": "Preset name: 130mm f/5 Newtonian reflector."
+  },
+  "presetDobsonian150": "150mm f/8 Dobsonian (6\")",
+  "@presetDobsonian150": {
+    "description": "Preset name: 6-inch Dobsonian."
+  },
+  "presetDobsonian200": "200mm f/6 Dobsonian (8\")",
+  "@presetDobsonian200": {
+    "description": "Preset name: 8-inch Dobsonian."
+  },
+  "presetSct203": "203mm f/10 SCT (8\")",
+  "@presetSct203": {
+    "description": "Preset name: 8-inch Schmidt-Cassegrain."
+  },
+  "presetDobsonian254": "254mm f/4.7 Dobsonian (10\")",
+  "@presetDobsonian254": {
+    "description": "Preset name: 10-inch Dobsonian."
+  },
+  "presetSmart50": "50mm f/5 smart telescope",
+  "@presetSmart50": {
+    "description": "Preset name: 50mm f/5 compact smart telescope."
+  },
+  "experienceHeading": "Experience level",
+  "@experienceHeading": {
+    "description": "Heading for selecting beginner or advanced mode."
+  },
+  "experienceBeginner": "Beginner",
+  "@experienceBeginner": {
+    "description": "Beginner experience level label."
+  },
+  "experienceBeginnerDesc": "Plain-language directions, difficulty ratings, and essential times. You can switch to advanced mode anytime.",
+  "@experienceBeginnerDesc": {
+    "description": "Description of beginner mode."
+  },
+  "experienceAdvanced": "Advanced",
+  "@experienceAdvanced": {
+    "description": "Advanced experience level label."
+  },
+  "experienceAdvancedDesc": "Full coordinates, airmass, surface brightness, limiting magnitude margins, and scoring parameters.",
+  "@experienceAdvancedDesc": {
+    "description": "Description of advanced mode."
+  },
+  "wizardTitle": "Setup wizard",
+  "@wizardTitle": {
+    "description": "Title of the three-step setup wizard."
+  },
+  "wizardStepCounter": "Step {current} of {total}",
+  "@wizardStepCounter": {
+    "description": "Step counter in the setup wizard.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardStepLocation": "Location",
+  "@wizardStepLocation": {
+    "description": "Setup wizard step 1 title."
+  },
+  "wizardStepLocationIntro": "Choose where you observe from so rise, set, twilight, and light-pollution figures match your sky.",
+  "@wizardStepLocationIntro": {
+    "description": "Explanation for step 1 of the setup wizard."
+  },
+  "wizardLocationCurrent": "Current observing site",
+  "@wizardLocationCurrent": {
+    "description": "Label above the currently selected site in the wizard."
+  },
+  "wizardLocationAdd": "Add a location",
+  "@wizardLocationAdd": {
+    "description": "Button in wizard step 1 to add a new location."
+  },
+  "wizardLocationManage": "Choose or edit locations",
+  "@wizardLocationManage": {
+    "description": "Button in wizard step 1 to open the locations page."
+  },
+  "wizardStepEquipment": "Equipment",
+  "@wizardStepEquipment": {
+    "description": "Setup wizard step 2 title."
+  },
+  "wizardStepEquipmentIntro": "Pick a common instrument to start, or add your own. This filters out targets too faint for your aperture.",
+  "@wizardStepEquipmentIntro": {
+    "description": "Explanation for step 2 of the setup wizard."
+  },
+  "wizardEquipmentCustom": "Add custom equipment",
+  "@wizardEquipmentCustom": {
+    "description": "Button in wizard step 2 to open the custom equipment editor."
+  },
+  "wizardStepExperience": "Experience",
+  "@wizardStepExperience": {
+    "description": "Setup wizard step 3 title."
+  },
+  "wizardStepExperienceIntro": "Choose how much detail you want on the observing list. Both modes use the same calculations and can be switched anytime.",
+  "@wizardStepExperienceIntro": {
+    "description": "Explanation for step 3 of the setup wizard."
+  },
+  "wizardBack": "Back",
+  "@wizardBack": {
+    "description": "Button to return to the previous wizard step."
+  },
+  "wizardNext": "Next",
+  "@wizardNext": {
+    "description": "Button to advance to the next wizard step."
+  },
+  "wizardFinish": "Finish",
+  "@wizardFinish": {
+    "description": "Primary button on the final wizard step."
   }
 }
