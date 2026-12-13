@@ -129,7 +129,43 @@ void main() {
     expect(s.timeZoneId, 'Etc/GMT-8');
     // It follows the coordinates again so the editor can look it up.
     expect(s.timeZoneManual, isFalse);
+    expect(s.unknownTimeZoneId, 'Mars/Olympus');
     expect(told, <String>['a Mars/Olympus']);
+
+    // Serialising and parsing again preserves the unverified unknown zone id
+    // so the replacement notice is not lost when another site is saved.
+    final List<String> toldReload = <String>[];
+    final ObservingSite reloaded = ObservingSite.fromJson(
+      jsonDecode(jsonEncode(s.toJson())),
+      onZoneReplaced: (ObservingSite site, String zone) =>
+          toldReload.add('${site.id} $zone'),
+    );
+    expect(reloaded, s);
+    expect(reloaded.unknownTimeZoneId, 'Mars/Olympus');
+    expect(toldReload, <String>['a Mars/Olympus']);
+
+    // Clearing unknownTimeZoneId omits it from JSON.
+    final ObservingSite confirmed = s.copyWith(unknownTimeZoneId: null);
+    expect(confirmed.unknownTimeZoneId, isNull);
+    expect(confirmed.toJson().containsKey('unknownTimeZone'), isFalse);
+
+    // If a future tz database release restores the stored id, it recovers
+    // automatically and clears the unverified flag.
+    final ObservingSite recovered = ObservingSite.fromJson(<String, Object?>{
+      ...s.toJson(),
+      'unknownTimeZone': 'Asia/Taipei',
+    });
+    expect(recovered.timeZoneId, 'Asia/Taipei');
+    expect(recovered.unknownTimeZoneId, isNull);
+
+    // Mistyped unknownTimeZone is rejected.
+    expect(
+      () => ObservingSite.fromJson(<String, Object?>{
+        ...s.toJson(),
+        'unknownTimeZone': 42,
+      }),
+      throwsFormatException,
+    );
 
     // The rest of the book survives.
     final String book =

@@ -24,6 +24,102 @@
   - [x] 響應式檢查：360dp（含 1.6x、2.0x 大字體）與 1440px（夜間與白天紙本模式）widget 測試皆無溢位
 - 待注意：元件目前獨立於 `lib/ui/timeline/`，尚未掛入首頁或清單頁（留待主線 T1.7 清單頁與 T1.9 目標卡片串接）；`TimeSpan.aboveThreshold` 與 `SparklineGeometry` 假設輸入樣本為等距時間格網（與 `NightGrid` 一致）
 - 驗證：`dart format` 0 變更、`flutter gen-l10n` 一致、`flutter analyze` 無問題、`flutter test` 386 項全過（新增 29 項時間軸與 sparkline 測試）、`flutter build windows --debug` 通過
+## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
+- 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
+- 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。
+- 測試（`test/features/equipment/equipment_pages_test.dart`）：新增太陽濾鏡流程元件測試，鎖住警語顯示且位於第一個太陽濾鏡勾選框上方、勾選儲存後 `hasSolarFilter == true` 與清單太陽濾鏡標籤顯示，以及代入常見器材預設後自動清除太陽濾鏡勾選的安全行為。
+- 審查檔：`docs/reviews/2026-12-14-64985c6.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 416 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-14 — 處理審查 00e75e4（T1.3d OSM 圖磚磁碟快取與 panBuffer）
+- `pubspec.yaml`：實測 `flutter_map: ^8.2.2`（解析至 8.4.0）會拉進 `path_provider` 外掛，在 Windows 未開開發人員模式（無 symlink 權限）時 `flutter pub get` 失敗；保留 `>=8.0.0 <8.2.0` 並加上註解說明原因。
+- `lib/core/geo/tile_cache.dart`：新增免外掛的 `TileCachePolicy`、`TileCacheStore` 與 `CachedNetworkTileProvider`（實作 OSM 圖磚使用政策要求的本機磁碟快取與請求中止）：
+  - 依 HTTP `Cache-Control`（`max-age`、`no-store`、`no-cache`）與 `Expires` 決定有效期限，缺省預設 7 天；有效期間直接讀磁碟不發網路請求。
+  - 過期時附帶 `If-None-Match`（`ETag`）與 `If-Modified-Since`（`Last-Modified`）重新驗證，收到 `304 Not Modified` 只更新中繼檔並續用快取位元組。
+  - 原子寫入 `.png` 與 `.meta`，磁碟快取上限 64 MiB（超限依修改時間淘汰最舊項目）；離線或 5xx 時可降級回傳過期快取。
+  - 透過 `dart:io` `HttpClient`（關閉 Dart 預設 `User-Agent`，只送 `OsmTilePolicy.userAgent`）實作 `supportsCancelLoading = true`，圖磚移出視野時立即 `abort()` 過時請求並回傳透明佔位圖。
+- `lib/core/geo/map_tiles.dart`、`lib/features/location/map_picker_page.dart`、`lib/features/location/app_storage.dart`、`lib/main.dart`：
+  - `OsmTilePolicy` 改回傳 `CachedNetworkTileProvider`、新增 `panBuffer = 0`、修正縮放範圍註解為 2..19。
+  - `MapPickerPage` 的 `TileLayer` 套用 `panBuffer: OsmTilePolicy.panBuffer`。
+  - `AppStorage.tileCacheDirectory()` 於 Windows 存 `%LOCALAPPDATA%\io.starnote\Star Note\tile_cache`（Android 存 `<filesDir>/tile_cache`），由 `main.dart` 接進 `StarNoteApp.mapTileProviderBuilder`。
+- 測試：`test/core/geo/map_tiles_test.dart` 補齊 10 項新測試（HTTP 快取標頭解析、跨實例磁碟命中、304 重新驗證、no-store、離線降級、容量淘汰、本機 loopback `HttpServer` 驗證自訂 `User-Agent` 與請求中止）；`test/features/location/map_picker_page_test.dart` 驗證 `TileLayer.panBuffer == 0`。
+- 審查檔：`docs/reviews/2026-12-14-00e75e4.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 415 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-14 — T1.5 設備檔與設定精靈（常見器材預設清單）
+- 資料模型與儲存（`lib/core/equipment/`）：
+  - `equipment_profile.dart`：`EquipmentProfile`（支援裸眼、雙筒、望遠鏡、口徑/倍率/焦距/光損、目鏡組、選填相機感光元件與像素、赤道儀/導星、太陽濾鏡與夜空濾鏡、光譜設備），可轉成評分模型的 `Instrument`（`toInstrument()`），並提供焦比、目鏡倍率、相機視野/像元解析度與太陽濾鏡安全旗標（`hasSolarFilter` / `solarFilters`）；`EquipmentBook` 管理多組設備檔、使用中設備、新手/進階經驗程度（`ExperienceLevel`）與精靈完成狀態（`setupCompleted`），含版本檢查與嚴格驗證。
+  - `equipment_presets.dart`：內建 12 種常見器材預設清單（裸眼、7×50、10×50、70mm f/10、80mm f/6 ED、102mm f/7 ED、130mm f/5 牛頓、150mm/200mm/254mm 杜布森、203mm f/10 SCT、50mm f/5 智慧望遠鏡）。
+  - `equipment_store.dart`：`FileEquipmentStore` 以原子寫入存成 `equipment.json`，支援 UTF-8 BOM 容錯與損壞檔改名保留（`setAsideUnreadable`），並附 `MemoryEquipmentStore` 供測試與無儲存目錄時降級使用。
+- 狀態與介面（`lib/features/equipment/`、`lib/main.dart`、`lib/app.dart`）：
+  - `equipment_controller.dart`：`EquipmentController`（序列寫入佇列、讀取失敗不覆蓋原檔）與 `EquipmentScope`，已接上 `main.dart` 啟動載入與 `StarNoteApp` 首頁（顯示目前設備與經驗程度、設備頁與設定精靈入口）。
+  - `equipment_page.dart`：星表條目式設備清單（使用中左側黃銅細線標記、等寬光學數據、太陽濾鏡/光譜標籤）、頁首直接切換新手/進階模式，以及新增與設定精靈入口。
+  - `equipment_editor_page.dart`：新增/編輯/刪除設備檔、一鍵從常見器材代入規格、即時計算光學摘要（星等增益、焦比、目鏡倍率、相機視野）、太陽濾鏡安全提醒（`p.signal` 左框線警示，僅限合格無破損物鏡端濾鏡）。
+  - `setup_wizard_page.dart`：三步驟設定精靈（01 地點 → 02 設備常見器材/自訂 → 03 新手/進階經驗程度），完成後一次寫入設備、經驗程度與 `setupCompleted`。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊所有設備、預設機型、經驗程度與精靈文案並重產 `lib/l10n/generated/`。
+- 測試：新增 23 項測試——`test/core/equipment/equipment_profile_test.dart`（10 項）、`equipment_store_test.dart`（4 項）、`test/features/equipment/equipment_controller_test.dart`（3 項）、`equipment_pages_test.dart`（6 項，涵蓋表單驗證、預設代入、新增編輯刪除、三步驟精靈完整流程、紅光模式與 360dp/1440px 寬度）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、左側 3px 選中指示線、實心/外框/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（選中狀態、進度條與主要確認動作），太陽濾鏡提醒使用語意色 `p.signal`
+  - [x] 無純裝飾元素（光學摘要與每筆器材皆顯示真實計算數值）
+  - [x] 口徑、焦距、焦比、星等增益、步驟編號皆採等寬表格數字
+  - [x] 無陰影、3px 小圓角、平實觀測筆記口吻，延續星表手帖風格
+  - [x] 紅光模式僅使用 `Palette.red` 色階，無任何非紅色像素
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：目前首頁仍是暫時頁，待 T1.7 清單頁完成後可依 `setupCompleted == false` 在首次啟動引導進入 `SetupWizardPage`；日後太陽模組（P2）可直接檢查 `EquipmentProfile.hasSolarFilter`。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 405 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-13 — T1.3d 地圖點選（flutter_map + OSM 圖磚）
+- `pubspec.yaml` 引入 `flutter_map`（8.1.1）與 `latlong2`（0.9.1）。
+- `lib/core/geo/map_tiles.dart`：
+  - `OsmTilePolicy`：採用單一標準 HTTPS 端點 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`（不使用已淘汰的 `{s}` 子網域）、傳送與 Nominatim 一致的應用程式識別 `User-Agent`（`StarNote/1.0 (observing planner; io.starnote)`）、限制縮放層級 2–19，每次建立地圖各自配置獨立 `NetworkTileProvider` 供 `TileLayer` 正確 dispose。
+  - `normalizeMapCoordinates`：將地圖點擊座標正規化到 WGS84（緯度 `[-90, 90]`、經度跨換日線折回 `[-180, 180]`、四捨五入至小數 5 位並去除 `-0.0`）。
+  - `mapTileColorMatrix` / `mapTileColorFilter`：白天模式原色顯示；夜間模式反相壓暗至近墨色 `#1B1F22` 與暖紙字 `#CEC7B8` 避免眩光；紅光模式以 Rec.709 反相亮度僅輸出至 R 通道，G/B 列全為 0，確保圖磚不發出任何非紅像素。
+- `lib/features/location/map_picker_page.dart`：
+  - 自繪 1.5px 黃銅色天文十字準星標記（`_ReticlePainter`）、禁止地圖誤旋轉（保留拖曳與縮放）、右上 44×44 細線縮放與回置中按鈕、下方即時顯示等寬座標與自動解析 IANA 時區、底部固定顯示 `© OpenStreetMap contributors` 來源標示，頁首平實說明圖磚網路隱私，圖磚載入失敗時於地圖底部顯示不阻塞選取的提示列。
+  - `LocationScope` 與 `StarNoteApp` 新增選填 `mapTileProviderBuilder`，讓測試注入記憶體 PNG 假圖磚而不碰觸網路；`SiteEditorPage` 上方改為 `Wrap` 並列「用地名搜尋」與「在地圖上點選」，帶入既有座標並於選回後提示自行填寫海拔。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 11 組地圖點選字串並重產 `lib/l10n/generated/`。
+- 測試：`test/core/geo/map_tiles_test.dart`（8 項：政策、座標正規化、三種外觀矩陣與紅光零綠藍驗證）與 `test/features/location/map_picker_page_test.dart`（6 項：點擊回填編輯頁、既有座標與縮放按鈕、紅光/夜間/白天濾鏡即時切換、圖磚失敗提示不阻塞、繁中語系、360dp 與 1440px 版面不溢出）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、等寬數字、實心/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（準星與確認按鈕）
+  - [x] 無純裝飾元素
+  - [x] 座標與時區皆為等寬表格數字
+  - [x] 無陰影、3px 小圓角、自繪天文準星與低眩光底圖，具觀測手帖辨識度
+  - [x] 紅光模式無非紅色像素（`Palette.red.background` + 嚴格 G=0/B=0 圖磚矩陣，單元測試驗證）
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：OSM 圖磚需要網路；日後若有離線地圖或光害圖磚疊加需求（P2+），可在同一 `FlutterMap` 加入疊層。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 382 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-13 — 處理審查 f38731e（整晚行程排程避免排入負貢獻目標）
+- 問題 1（合併建議 1 與 2）：
+  - `NightScheduler` 貪婪階段只接受本身對整晚總值有正貢獻的時段（`s.mean - idleCost(s) > 0`，不計入急迫加權），避免只剩需長時等待的勉強可見目標時仍排入而拉低總值
+  - 局部搜尋新增「移除一個已排入目標（drop）」動作，若重排或插入後某目標變成負貢獻（或佔用後面更好目標的時段），只要移除後總值提高即接受；同時保留「高分晚升目標前若有必等空檔，插入低分目標可把空等轉成觀測而提高整晚總值」的行為
+- 順帶處理審查備註與邊界：
+  - `plan()` 先篩出至少有一個格點 `>= minScore` 的候選（`viable`），減少局部搜尋插入階段的無效模擬
+  - `scoreAt` 在夜晚終點採用與 `slotMean` 一致的 `1e-9` 容差，避免剛好在曙光結束的時段因浮點誤差被判不可行
+  - `greedyKey` 補上 `urgencyHorizon == Duration.zero` 的除零防呆；新增 `NightScheduler.simulate` 供自訂順序按相同規則計時；更新 `docs/data/SCHEDULING.md`
+- 測試：`test/core/plan/night_schedule_test.dart` 新增單一目標長等待負貢獻進 `unscheduled`（含急迫加權為正但淨貢獻為負的情境）、尾端負貢獻不排入、局部搜尋重排後自動移除負貢獻目標、必等空檔插入暖場目標提升總值、非整數步長剛好在清晨結束、`urgencyHorizon == 0`、`NightScheduler.simulate` 等 8 項測試
+- 待注意：呼叫端（T1.7 清單頁）面對上千筆目錄天體時，仍建議只將前 N 名候選送入 `NightScheduler.plan` 以控制 O(n²) 局部搜尋耗時
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 368 項全過、`flutter build windows --debug` 通過
+
+## 2026-12-13 — 看門狗與 canary：驗證無人時能自己跑
+- `scripts/watchdog.ps1`（工作排程 StarNote-Watchdog，每 10 分鐘與登入時）：檢查主線與各支線、意外結束就重啟、網頁沒回應就重啟，寫 `watchdog.jsonl`
+- `autopilot.ps1 -Canary`＋`start-lanes.ps1 -Canary`：不做事的測試線，只寫心跳（不呼叫 AI、不合併、不 push）
+- 實測：強制結束 canary（taskkill）→ 看門狗 2 秒內重啟，紀錄寫明「意外結束」；排程的看門狗 16:35 自動執行成功
+- 16:36 三條 agy 線把 Gemini 5 小時額度用到 0%，全部自動等到 18:45 重置後繼續（每週額度剩 48%）
+- 新增 TD.1（狀態網頁白話化＋自主運行檢查區塊），依使用者要求交給 agy，開支線 dashboard
+- 待注意：Windows 更新可能在晚上重開機，重開後需要有人登入（見 CONTEXT §4）
+
+## 2026-12-13 — 處理審查 7609962（未知時區改依座標重查並跨次啟動保留提示）
+- 問題 1（合併建議 1 與 2）：
+  - `SiteController` 接收 `TimeZoneGridSource`（`main.dart` 與 `StarNoteApp` 皆傳入共用實例）：載入地點檔發現未知時區時，立即以 `grid.zoneAt(lat, lon)` 查出正確的地區 IANA 時區取代經度推算的 `Etc/GMT±N`（保留歐美、澳洲南部的夏令時間規則）；若格網載入失敗則退回經度時區，不影響啟動
+  - `ObservingSite` 新增選填 `unknownTimeZoneId`（JSON 欄位 `unknownTimeZone`，只在有未確認替換時寫出，維持 `formatVersion: 1` 相容）：即使使用者只切換選中地點觸發整本寫回，重開 App 後仍會觸發 `onZoneReplaced` 持續提示，直到使用者對該地點按儲存（`SiteController.put` 清空 `unknownTimeZoneId`）；若日後 tz 資料庫恢復原時區名稱，`fromJson` 也會自動還原
+  - 地點頁依是否已由座標格網更新顯示 `locationsZoneReplacedFromCoordinates`（「已依座標更新（名稱 → 時區），請點編輯確認」）或原本的經度退路提示（en、zh、zh_TW）
+- 順帶：`FileSiteStore.load` 與測試中的 BOM 字面字元改寫為 `\uFEFF`
+- 測試：補 `ObservingSite` 序列化保留與清除 `unknownTimeZone`、tz 恢復自動還原；補 `SiteController`「載入含未知時區的雪梨 → `select` 其他地點寫檔 → 同一個 `FileSiteStore` 重新載入 → 確認時區已是 `Australia/Sydney` 且提示仍在 → `put` 後提示消失」、格網失敗退回測試；補 `LocationsPage` 顯示「名稱 → 時區」測試
+- 待注意：另一份 open 審查 `2026-12-13-f38731e.md`（T1.10 整晚排程）也可於下一輪處理（支線 data 已全數完成並合併回 main）；`stash@{0}` 為先前測試啟動腳本中斷留下的半成品，本輪已完整實作並驗證，使用者確認後可決定是否丟棄該 stash
+- 驗證：`flutter analyze` 無問題、`flutter test` 360 項全過、`flutter build windows --debug` 通過
 
 ## 2026-12-13 — 開發狀態網頁、每輪用量紀錄、Android SDK
 - 新增狀態網頁 `tool/dashboard/`（Python 標準函式庫，只讀）＋ `scripts/start-dashboard.ps1`：http://127.0.0.1:8765/ ，每 5 秒更新，登入時自動啟動（工作排程 StarNote-Dashboard）
@@ -34,6 +130,11 @@
 - 審查改為優先用 agy 的 Claude Opus 5.5（`-AgyReviewModel`，agy 的「Claude and GPT」額度與 Gemini 分開、不佔 Claude Pro）；用完才改用 Claude Code
   - agy 權限實測：deny 優先於 allow；`write_file(x)` 是路徑前綴比對 → 審查者的 deny 列出 docs/reviews 以外的每個頂層項目；執行後 `Assert-ReviewScope` 撤銷越界的 commit（revert）與未提交改動（審查前就存在的改動不動）
 - `flutter build apk --debug` 失敗：專案路徑含中文，Android Gradle 外掛拒絕（BLOCKERS B13）
+- 使用者決定**手機版暫緩**：AGENTS.md 規則 14，T1.3e 標 `[!]`，T1.13 只做 Windows 圖示
+- 支線改成可用 agy 跑：`scripts/start-lanes.ps1 -Names timeline,icon`（worktree `.lanes/<名稱>`、分支 `lane/<名稱>`、`-Until` 預設當天 23:59 自動結束）；`stop-autopilot.ps1` 也會停支線（`-LanesOnly` 只停支線）
+  - 2026-12-13 為了用掉快重置的 Gemini 額度，開了 timeline（T1.8）與 icon（T1.13）兩條，與主線同時跑
+- 狀態網頁加「支線」與「程式架構」（從 lib/ 掃模組、行數、測試數、模組間依賴、pubspec 套件；中文簡介在 `tool/dashboard/modules.json`，新模組請補一行）
+- 本 repo 原本沒有 git 作者設定，commit 會失敗；已在 repo 內設定（user.name geoffreysugs），未改全域設定
 - 待注意：網頁沒有登入保護，預設只聽 127.0.0.1；`-Lan` 只在信任的網路使用；agy 審查還沒實際跑過一輪
 
 ## 2026-12-13 — 讓 agy / Claude 在對話中開關自動接力

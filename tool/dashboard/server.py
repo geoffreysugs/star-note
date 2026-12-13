@@ -3,6 +3,8 @@
 只用 Python 標準函式庫。讀取專案裡的檔案與 git、agy 額度，提供：
   GET /            狀態網頁（tool/dashboard/index.html）
   GET /api/status  目前狀態的 JSON（網頁每幾秒抓一次）
+  GET /api/progress 開發進度與歷程（任務依階段、DEVLOG、每日 commit）
+  GET /machine     電腦健康狀態頁
 
 預設只聽 127.0.0.1（只有這台電腦能開）。--lan 會讓同一個區域網路的其他電腦也能看，
 但沒有登入保護，只在信任的家用網路使用。
@@ -23,11 +25,18 @@ import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG_DIR = ROOT / "logs" / "autopilot"
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from machine import Machine  # noqa: E402  電腦健康狀態（另開的 /machine 頁）
+from progress import progress  # noqa: E402  開發進度與歷程
+
+MACHINE = Machine(ROOT)
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # 不要在背景跳出主控台視窗
 QUOTA_TTL = 60  # agy 額度每 60 秒重新查一次
 
@@ -146,7 +155,13 @@ def tasks_state() -> dict:
             phases.append(current)
             continue
         m = TASK_RX.match(line)
-        if not m or current is None:
+        if not m:
+            # 任務底下縮排的說明行（例如 TD.1 的規格），附在上一個任務
+            d = re.match(r"^\s{2,}-\s(?!\[)(.*)$", line)
+            if d and current is not None and current["items"]:
+                current["items"][-1]["details"].append(d.group(1).strip())
+            continue
+        if current is None:
             continue
         mark, text = m.group(1), m.group(2).strip()
         code = re.match(r"(T[\w.]+|TC\.\d+)", text)
@@ -154,7 +169,8 @@ def tasks_state() -> dict:
         current["total"] += 1
         if mark == "x":
             current["done"] += 1
-        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90]})
+        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90],
+                                 "full": text, "details": []})
         if mark == "~":
             doing.append(title[:90])
         if mark == " " and nxt is None and "〔支線" not in text:
@@ -234,11 +250,15 @@ def agy_model() -> str:
 def runs_state() -> dict:
     today = dt.date.today().isoformat()
     runs = []
-    for line in read_text(LOG_DIR / "runs.jsonl").splitlines():
-        try:
-            runs.append(json.loads(line))
-        except ValueError:
-            continue
+    for line_name, path in all_runs_files():
+        for line in read_text(path).splitlines():
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            r["line"] = line_name
+            runs.append(r)
+    runs.sort(key=lambda r: str(r.get("time", "")))
     todays = [r for r in runs if str(r.get("time", "")).startswith(today)]
     totals: dict[str, dict] = {}
     for r in todays:
@@ -260,9 +280,66 @@ def live_state() -> list[dict]:
     return out
 
 
+# ---------- 支線（.lanes/<名稱>，各自的 worktree 與 logs） ----------
+def lanes_state() -> list[dict]:
+    lanes_dir = ROOT / ".lanes"
+    out = []
+    if not lanes_dir.is_dir():
+        return out
+    for d in sorted(p for p in lanes_dir.iterdir() if p.is_dir()):
+        log_dir = d / "logs" / "autopilot"
+        log_lines = tail(log_dir / "autopilot.log", 60)
+        pid_txt = read_text(log_dir / f"autopilot-{d.name}.pid").strip()
+        running = pid_txt.isdigit() and process_alive(int(pid_txt))
+        state = {"running": running, "phase": "沒有在執行", "since": ""}
+        if running:
+            # 重用主線的階段判斷（只看紀錄，不看 pid 檔）
+            for line in reversed(log_lines):
+                m_time = re.match(r"\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\]", line)
+                hit = next(((rx, lb) for rx, lb in PHASES if rx.search(line)), None)
+                if hit:
+                    m = hit[0].search(line)
+                    state["phase"] = hit[1] if hit[1] else f"等待到 {m.group(1)}（{m.group(2)}）"
+                    state["since"] = m_time.group(1)[11:16] if m_time else ""
+                    break
+            else:
+                state["phase"] = "執行中"
+        ahead = run(["git", "rev-list", "--count", f"main..lane/{d.name}"]).strip()
+        live = []
+        for line in tail(log_dir / "live.log", 60):
+            parts = line.split("\t", 2)
+            if len(parts) == 3:
+                live.append({"time": parts[0], "kind": parts[1], "text": parts[2]})
+        out.append({"name": d.name, **state, "unmerged": int(ahead) if ahead.isdigit() else 0,
+                    "log": log_lines[-25:], "live": live})
+    return out
+
+
+def all_runs_files() -> list[tuple[str, Path]]:
+    files = [("main", LOG_DIR / "runs.jsonl")]
+    lanes_dir = ROOT / ".lanes"
+    if lanes_dir.is_dir():
+        for d in sorted(p for p in lanes_dir.iterdir() if p.is_dir()):
+            files.append((d.name, d / "logs" / "autopilot" / "runs.jsonl"))
+    return files
+
+
+# ---------- 開發進度（progress.py；TASKS.md + DEVLOG.md + git，檔案沒變就用快取） ----------
+_progress = {"key": None, "data": None}
+
+
+def progress_state() -> dict:
+    files = [ROOT / "docs" / "TASKS.md", ROOT / "docs" / "DEVLOG.md", ROOT / ".git" / "HEAD"]
+    key = tuple(f.stat().st_mtime if f.exists() else 0 for f in files) + (run(["git", "rev-parse", "HEAD"]).strip(),)
+    if _progress["key"] != key:
+        _progress.update(key=key, data=progress(ROOT, read_text))
+    return _progress["data"]
+
+
 def status() -> dict:
     log_lines = tail(LOG_DIR / "autopilot.log", 150)
     return {
+        "lanes": lanes_state(),
         "now": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "autopilot": autopilot_state(log_lines),
         "log": log_lines[-80:],
@@ -296,6 +373,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, body, "application/json; charset=utf-8")
             except Exception as e:  # 任何錯誤都回報給網頁，不讓伺服器掛掉
                 self._send(500, json.dumps({"error": str(e)}).encode("utf-8"), "application/json")
+        elif path == "/api/progress":
+            try:
+                body = json.dumps(progress_state(), ensure_ascii=False).encode("utf-8")
+                self._send(200, body, "application/json; charset=utf-8")
+            except Exception as e:
+                self._send(500, json.dumps({"error": str(e)}).encode("utf-8"), "application/json")
+        elif path in ("/machine", "/machine.html"):  # 電腦狀態頁（machine.py）
+            self._send(200, (HERE / "machine.html").read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/machine":
+            body = json.dumps(MACHINE.snapshot(), ensure_ascii=False).encode("utf-8")
+            self._send(200, body, "application/json; charset=utf-8")
         elif path == "/api/ping":
             self._send(200, b'{"ok":true}', "application/json")
         else:
@@ -311,6 +399,7 @@ def main() -> None:
     ap.add_argument("--lan", action="store_true", help="讓區域網路內的其他電腦也能開（沒有登入保護）")
     args = ap.parse_args()
     host = "0.0.0.0" if args.lan else "127.0.0.1"
+    MACHINE.start()
     ThreadingHTTPServer((host, args.port), Handler).serve_forever()
 
 

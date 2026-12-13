@@ -18,8 +18,12 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # Pinned <8.2.0 because 8.2.0+ pulls in the path_provider plugin, which
+  # requires Windows Developer Mode (symlink support) to build.
+  flutter_map: ">=8.0.0 <8.2.0"
   hooks: ^2.2.0
   intl: ^0.20.3
+  latlong2: 0.9.1
   material_ui: ^1.13.0
   native_toolchain_c: ^0.19.6
   sqlite3: ^3.9.3

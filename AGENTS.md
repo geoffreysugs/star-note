@@ -40,6 +40,8 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
 12. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。
 13. 太陽相關功能必須經過濾鏡安全檢查。
+14. **手機版（Android）暫緩**（使用者 2026-12-13 決定）：目前只開發與驗證 Windows 版。共用的 Dart 程式照常寫（不要寫死 Windows），
+    但不要做 Android 專屬的功能、權限、資源或建置；遇到這類任務標 `[!]` 並註明「手機版暫緩」，換下一個。
 
 ## 環境提示（Windows 桌機）
 - flutter、dart、git 已在 PATH；`JAVA_HOME`、`ANDROID_HOME` 已設定（Android SDK 已裝，但專案路徑含中文會讓 APK 建置失敗，見 BLOCKERS B13；需要建 APK 的任務先標 `[!]`）。

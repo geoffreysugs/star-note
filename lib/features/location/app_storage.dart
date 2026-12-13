@@ -27,4 +27,24 @@ abstract final class AppStorage {
     }
     return null;
   }
+
+  /// Private per-app folder for cached map tiles; null if unavailable.
+  ///
+  /// - Windows: `%LOCALAPPDATA%\io.starnote\Star Note\tile_cache` (keeps
+  ///   rebuildable cache data out of roaming `%APPDATA%`), falling back to
+  ///   `<directory>/tile_cache`.
+  /// - Android: `<filesDir>/tile_cache`.
+  static Future<Directory?> tileCacheDirectory() async {
+    if (Platform.isWindows) {
+      final String? localAppData = Platform.environment['LOCALAPPDATA'];
+      if (localAppData != null && localAppData.isNotEmpty) {
+        return Directory('$localAppData\\io.starnote\\Star Note\\tile_cache');
+      }
+    }
+    final Directory? base = await directory();
+    if (base == null) {
+      return null;
+    }
+    return Directory('${base.path}${Platform.pathSeparator}tile_cache');
+  }
 }

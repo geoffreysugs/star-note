@@ -5,41 +5,77 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'core/equipment/equipment_store.dart';
+import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
+import 'features/equipment/equipment_controller.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final SiteStore? store = await _siteStore();
-  final SiteController sites = store == null
-      ? SiteController(MemorySiteStore(), sessionOnly: true)
-      : SiteController(store);
-  // The file is a few kilobytes; reading it first avoids a flash of the
-  // "no location" state. load() handles its own errors, but nothing here may
-  // keep runApp from being reached.
+  final Directory? storageDir = await _storageDirectory();
+  final Directory? tileCacheDir = await _tileCacheDirectory();
+  final TimeZoneGridSource timeZones = TimeZoneGridSource();
+  final SiteController sites = storageDir == null
+      ? SiteController(
+          MemorySiteStore(),
+          timeZones: timeZones,
+          sessionOnly: true,
+        )
+      : SiteController(FileSiteStore(storageDir), timeZones: timeZones);
+  final EquipmentController equipment = storageDir == null
+      ? EquipmentController(MemoryEquipmentStore(), sessionOnly: true)
+      : EquipmentController(FileEquipmentStore(storageDir));
+  // The files are a few kilobytes; reading them first avoids a flash of the
+  // empty state. load() handles its own errors, but nothing here may keep
+  // runApp from being reached.
   try {
     await sites.load();
   } on Object catch (e) {
     debugPrint('Saved locations not loaded: $e');
   }
-  runApp(StarNoteApp(siteController: sites));
+  try {
+    await equipment.load();
+  } on Object catch (e) {
+    debugPrint('Saved equipment not loaded: $e');
+  }
+  runApp(
+    StarNoteApp(
+      siteController: sites,
+      equipmentController: equipment,
+      timeZones: timeZones,
+      mapTileProviderBuilder: () =>
+          OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),
+    ),
+  );
 }
 
-/// Saved sites live in the app's private folder; null if the platform gives
+/// Private folder for saved sites and equipment; null if the platform gives
 /// none, in which case the app still runs and keeps them for this session.
-Future<SiteStore?> _siteStore() async {
+Future<Directory?> _storageDirectory() async {
   try {
-    final Directory? dir = await AppStorage.directory();
-    if (dir != null) {
-      return FileSiteStore(dir);
-    }
+    return await AppStorage.directory();
   } on PlatformException {
     // Fall through to memory.
   } on MissingPluginException {
     // Fall through to memory.
   } on FileSystemException {
     // Fall through to memory.
+  }
+  return null;
+}
+
+/// Private folder for cached OSM tiles; null disables disk persistence.
+Future<Directory?> _tileCacheDirectory() async {
+  try {
+    return await AppStorage.tileCacheDirectory();
+  } on PlatformException {
+    // Fall through to no disk cache.
+  } on MissingPluginException {
+    // Fall through to no disk cache.
+  } on FileSystemException {
+    // Fall through to no disk cache.
   }
   return null;
 }

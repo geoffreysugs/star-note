@@ -38,6 +38,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者開 Windows Terminal，`cd` 到專案資料夾，執行 `agy` 或 `claude`，貼上開場提示詞。
 - **同一時間只讓一方改程式**。Claude 審查時只寫 `docs/reviews/`，可以和 agy 錯開進行。
 - **自動接力**（無人值守、一直做下去、額度用完會等重置後自動繼續）：由 agy 或 Claude 在對話中幫使用者開關。
+  開發只用 agy 的 Gemini；Gemini 用完就等重置。agy 的 Claude 額度**只拿來審查，不寫程式**（使用者 2026-12-13 決定）。
   | 使用者說 | 執行（一次一行） |
   |---|---|
   | 「開始自動開發」「開自動接力」 | `powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1` |
@@ -46,8 +47,16 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
   | 「立刻停止」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -Now` |
   | 「進度如何」「狀態」 | `powershell -ExecutionPolicy Bypass -File scripts\autopilot-status.ps1` |
   | 「開狀態網頁」 | `powershell -ExecutionPolicy Bypass -File scripts\start-dashboard.ps1` |
+  | 「多開支線」 | `powershell -ExecutionPolicy Bypass -File scripts\start-lanes.ps1 -Names <名稱>`（TASKS 要有〔支線:<名稱>〕） |
+  | 「只停支線」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -LanesOnly` |
+  - **看門狗**（工作排程 StarNote-Watchdog，每次 agy 額度重置後、兩次重置的中間點＋登入時；使用者要求不要每 10 分鐘跑）：`scripts\watchdog.ps1`，不耗 AI 額度；某條線意外結束（不是使用者停止、也沒過預定時間）就自動重啟，結果寫 `logs/autopilot/watchdog.jsonl`。
+  - **canary 線**（`.lanes\canary`）：不做事的測試線，只每 10 分鐘寫心跳，用來證明無人時迴圈能一直跑（`start-lanes.ps1 -Canary`，預設跑到隔天中午）。
+  - 會讓自動接力中斷的：登出 Windows、關機、手動重開機（重開後要有人登入，看門狗與網頁會在登入時自動恢復）。
+    已處理：睡眠設為永不；2026-12-13 經使用者同意，Windows 更新設為「有人登入時不自動重開機」（原則 NoAutoRebootWithLoggedOnUsers=1），使用時段 06:00–24:00。更新要裝完需使用者自己找時間重開。
   - **狀態網頁** http://127.0.0.1:8765/ （只讀，每 5 秒更新）：這一輪 agy 正在讀／跑什麼、agy 額度、模型與今日用量、任務進度、git、待處理審查、autopilot.log。
     登入 Windows 時自動啟動（工作排程 StarNote-Dashboard），程式在 `tool/dashboard/`。
+    電腦健康狀態（CPU、記憶體、硬碟、顯示卡溫度、SSD 健康、最吃記憶體的程式、24 小時圖）：/machine（主頁右上「電腦狀態 ↗」另開視窗）。
+    手機／筆電經 Tailscale 看：**http://desktop-d2ln49c.taila42532.ts.net:8765/**（`tailscale serve --bg --http=8765 http://127.0.0.1:8765`，只有自己的 tailnet 連得到，不開防火牆；要用名稱連，用 IP 會 404；關閉：`tailscale serve --http=8765 off`）。
   - 啟動後桌機會開一個「Star Note 自動接力」視窗，即時顯示 agy 每一步；對話結束或 SSH 斷線都不影響它。桌機必須有人登入 Windows。
   - **自動接力在跑時，對話中的 agy / Claude 不可以改程式或 commit**（會和背景的 agy 互撞），只能查狀態、讀檔、回答問題。要手動開發就先「停止」。
   - 開始前先用狀態指令確認沒有在跑；`start-autopilot.ps1` 也會擋掉重複啟動。
@@ -69,17 +78,15 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-13（Claude Code，桌機設定完成時）
+更新時間：2026-12-14（agy，處理審查 64985c6 `769931a`）
 
-- **進度**：P0 全部完成；支線 data（T1.1/1.2/1.4/1.6/1.10）與 content（TC.1–TC.10）完成；P1 進行中。
-- **下一個任務**：T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）。
-- **待處理審查（status: open）**，agy 開工時先處理：
-  1. `docs/reviews/2026-12-13-7609962.md`（低）：未知時區被替換成 `Etc/GMT±N` 後，任何一次存檔就會寫回檔案，下次啟動提示消失、夏令時間差 1 小時。建議載入後依座標用 `grid.zoneAt` 重查，並補測試。
-  2. `docs/reviews/2026-12-13-f38731e.md`（低）：整晚排程的貪婪法會排入貢獻為負的目標（等很久看勉強可見的）。建議只接受 key > 0 或局部搜尋加「移除」動作，並補測試。
-- **待審 commit**：無（QUEUE 全部已勾）。
-- **未上傳**：本機比 GitHub 多幾個 commit（流程設定），等使用者說 push。
-- **最近一次驗證**：`flutter analyze` 無問題、`flutter test` 357 項全過、Windows debug 建置通過。
-- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK）。
-- **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962，改了 7 個 lib 檔，未驗證）。
-  不要直接套用；處理 7609962 時可以 `git stash show -p stash@{0}` 參考，確定不需要後由使用者決定是否刪除。
-- **自動接力**：沒有在跑。
+- **進度**：P0 全部完成；支線 data（T1.1/1.2/1.4/1.6/1.10）與 content（TC.1–TC.10）完成；P1 進行中（T1.3a–T1.3d、T1.5 完成，T1.3e 手機版暫緩）。
+- **下一個任務**：T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式。
+- **待處理審查（status: open）**：無。
+- **待審 commit**：`ee8344c`（審查 00e75e4 修正）、`769931a`（審查 64985c6 修正：太陽濾鏡安全警語與元件測試 [important]）。
+- **未上傳**：由自動接力腳本或使用者決定 push。
+- **最近一次驗證**：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 416 項全過、Windows debug 建置通過。
+- **手機版暫緩**（2026-12-13 使用者決定）：只做 Windows，Android 專屬工作標 `[!]`（AGENTS.md 規則 14）。
+- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK；手機版暫緩，不急）。
+- **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
+- **自動接力**：由外部腳本管理。
