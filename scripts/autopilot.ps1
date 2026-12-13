@@ -59,6 +59,19 @@ $StopFile = Join-Path $PSScriptRoot 'STOP'
 
 if ($Lane -and $Dev -ne 'claude') { throw '支線（-Lane）只支援 -Dev claude。' }
 
+# ---------- 同一時間只允許一個自動接力（主線） ----------
+$PidFile = Join-Path $LogDir $(if ($Lane) { "autopilot-$Lane.pid" } else { 'autopilot.pid' })
+if (Test-Path $PidFile) {
+    $old = (Get-Content $PidFile -Raw).Trim()
+    $p = if ($old -match '^\d+$') { Get-CimInstance Win32_Process -Filter "ProcessId=$old" -ErrorAction SilentlyContinue } else { $null }
+    if ($p -and $p.CommandLine -like '*autopilot.ps1*' -and [int]$old -ne $PID) {
+        Write-Host "自動接力已經在執行（PID $old），不重複啟動。"
+        exit 0
+    }
+}
+Set-Content -Path $PidFile -Value $PID -Encoding ascii
+try { $Host.UI.RawUI.WindowTitle = 'Star Note 自動接力（關閉此視窗會立刻停止；正常停止請用 scripts\stop-autopilot.ps1）' } catch { }
+
 # ---------- 讓電腦不要進入睡眠（只在本腳本執行期間有效） ----------
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);
@@ -313,6 +326,41 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
     return [pscustomobject]@{ Code = $code; IsError = $isErr; Text = $text; Raw = $out; Log = $log; Agent = 'claude' }
 }
 
+# 把 agy 的 stream-json 事件即時顯示在視窗上：灰字是 agy 說的話，青色是它用的工具，紅色是錯誤。只顯示、不寫入 autopilot.log。
+$script:agyMidLine = $false
+function Show-AgyEvent([string]$line) {
+    $ev = $null
+    try { $ev = $line | ConvertFrom-Json } catch { return }
+    $su = $ev.step_update
+    if (-not $su) { return }
+    if ($su.text_delta -and $su.step_type -eq 'agent_response') {
+        Write-Host -NoNewline -ForegroundColor Gray $su.text_delta
+        $script:agyMidLine = -not $su.text_delta.EndsWith("`n")
+        return
+    }
+    if ($su.step_type -ne 'tool' -or -not $su.tool_info) { return }
+    if ($su.state -notin 'ACTIVE', 'ERROR') { return }
+    if ($script:agyMidLine) { Write-Host ''; $script:agyMidLine = $false }
+    $ti = $su.tool_info
+    $prm = $ti.parameters
+    $detail = ''
+    foreach ($k in 'CommandLine', 'TargetFile', 'AbsolutePath', 'DirectoryPath', 'SearchPath', 'Query', 'Url') {
+        if ($prm -and $prm.$k) { $detail = [string]$prm.$k; break }
+    }
+    if (-not $detail -and $prm) {   # 其他工具：顯示第一個字串參數
+        $first = $prm.PSObject.Properties | Where-Object { $_.Value -is [string] -and $_.Value } | Select-Object -First 1
+        if ($first) { $detail = "$($first.Name)=$($first.Value)" -replace '\s+', ' ' }
+    }
+    if ($detail.Length -gt 160) { $detail = $detail.Substring(0, 160) + '…' }
+    $stamp = Get-Date -Format 'HH:mm:ss'
+    if ($su.state -eq 'ERROR') {
+        $msg = ([string]$ti.error.message -split "`n")[0]
+        Write-Host -ForegroundColor Red "  [$stamp] ✗ $($ti.name) $detail — $msg"
+    } else {
+        Write-Host -ForegroundColor Cyan "  [$stamp] → $($ti.name) $detail"
+    }
+}
+
 function Invoke-Agy([string]$Prompt, [string]$Label) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
     $log = Join-Path $LogDir "$Label-$stamp.json"
@@ -321,7 +369,9 @@ function Invoke-Agy([string]$Prompt, [string]$Label) {
     Write-Log "agy（$Label）開始…"
     $ErrorActionPreference = 'Continue'
     # stream-json：每個步驟一行 JSON（含執行的指令原文與錯誤），最後一行 event=result 與 json 格式相同。
-    $lines = @(& agy -p $Prompt --output-format stream-json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog)
+    $lines = @(& agy -p $Prompt --output-format stream-json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog |
+        ForEach-Object { Show-AgyEvent $_; $_ })
+    Write-Host ''
     $code = $LASTEXITCODE
     $kept = @($lines | Where-Object { $_ -notmatch '"text_delta"' })   # 逐字輸出不存，日誌才不會太大
     Set-Content -Path $log -Value ($kept -join "`n") -Encoding utf8
@@ -651,3 +701,4 @@ while (-not (Test-Path $StopFile)) {
 }
 Write-Log '自動接力已停止。'
 if (Test-Path $StopFile) { Remove-Item $StopFile }
+Remove-Item $PidFile -ErrorAction SilentlyContinue

@@ -49,6 +49,14 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\STAR NOTE\scr
 ```
 看 `logs\autopilot\autopilot.log` 確認正常。每次 agy 的步驟紀錄（執行過的指令、錯誤、最後結果）在 `logs\autopilot\dev-*.json`（stream-json，一行一個事件）。
 
+## 最簡單：叫 agy 或 Claude 幫你開關（2026-12-13 起）
+在終端機的 agy / claude 對話中直接說「開始自動開發」「停止」「進度如何」，它們會執行：
+- `scripts\start-autopilot.ps1`（`-Once` 只跑一輪）：用工作排程 `StarNote-Autopilot-Run` 在桌機另開一個看得到的視窗，即時顯示 agy 每一步。
+  對話結束或 SSH 斷線都不影響；已在跑就不會重複啟動。桌機必須有人登入 Windows。
+- `scripts\stop-autopilot.ps1`：目前步驟做完後停；`-Now` 立刻結束整棵程序樹（可能留下未提交改動）。
+- `scripts\autopilot-status.ps1`：是否在跑、最近紀錄、未上傳 commit、下一個任務、open 審查、agy 額度（只讀）。
+完整對照表見 `docs/CONTEXT.md` 第 4 節。下面是直接執行腳本的方式。
+
 ## 開始 24 小時自動接力
 
 **方式 A：手動開一個視窗跑（最簡單）**

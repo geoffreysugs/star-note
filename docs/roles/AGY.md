@@ -21,6 +21,14 @@
    - 更新 `docs/CONTEXT.md` 第 7 節「目前狀態」，一併 commit
 7. **回報給使用者**（短）：做了哪個任務、commit hash、驗證結果、需要使用者做的事、下一步建議（通常是「請讓 Claude 審查 <hash>」）。
 
+## 使用者要你開關自動接力時
+指令表在 `docs/CONTEXT.md` 第 4 節。重點：
+1. 先執行 `powershell -ExecutionPolicy Bypass -File scripts\autopilot-status.ps1` 看有沒有在跑。
+2. 開始前確認工作區乾淨（`git status`）；有你這次對話留下的未提交改動，先完成並 commit，或回報使用者。
+3. 執行 `scripts\start-autopilot.ps1`，把它的輸出轉述給使用者。
+4. **啟動之後，你在這個對話裡就不能再改任何檔案或 commit**——背景的 agy 會接手開發。只能查狀態、讀檔、回答問題。
+5. 使用者問進度 → 執行 `autopilot-status.ps1`，用幾行摘要回報（在做什麼、最近 commit、open 審查、額度）。
+
 ## 一次只做一件事
 - 一次對話只完成**一個**任務或**一份**審查意見，做完就回報並停下，等使用者指示。
 - 任務太大就拆小：在 TASKS.md 把它拆成子任務（例如 T1.7a、T1.7b），先做第一個。

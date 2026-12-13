@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 讓 agy / Claude 在對話中開關自動接力
+- 新增 `scripts/start-autopilot.ps1`、`stop-autopilot.ps1`、`autopilot-status.ps1`；CONTEXT.md 第 4 節有「使用者說什麼 → 執行什麼」對照表，AGY.md、CLAUDE_CODE.md、COLLABORATION.md 已更新
+  - 啟動用工作排程 `StarNote-Autopilot-Run`（互動式登入、無觸發條件）開視窗，所以呼叫它的對話結束或 SSH 斷線都不影響
+  - `autopilot.ps1` 加單一執行鎖（`logs/autopilot/autopilot.pid`），重複啟動直接結束；視窗即時顯示 agy 的話（灰）、工具與指令（青）、錯誤（紅）
+  - 規則：自動接力在跑時，對話中的 agy / Claude 不可改程式或 commit
+- 測試：啟動成功（另開視窗、PID 檔）、重複啟動被擋；`stop -Now` 第一版自己遞迴走 ParentProcessId 卡住超過 3 分鐘（推測 PID 重複使用形成循環），改用 `taskkill /T /F`，以假程序樹重測 1 秒內結束 3 個程序；狀態腳本實測正常
+- 測試期間背景 agy 跑了約 4 分鐘、已開始處理審查 7609962（改了 7 個 lib 檔、未驗證），用 taskkill 停止後收進 `stash@{0}`，未套用
+- 待注意：完整一輪（agy 做完任務 → 檢查 → Claude 審查 → push）仍未在新腳本上跑完過
+
 ## 2026-12-13 — 修正 agy 權限規則（試跑發現）
 - 試跑 `-Once`：agy 第一個指令寫成 `git status; git branch -a; git log -n 5 --oneline`，整行被拒，agy 隨即中止（18 秒、沒有 commit）。已手動停止試跑，工作區沒有留下改動
 - 追查時發現更嚴重的問題：Windows 上 agy 是「整行」比對且**不拆開 `;` 串接**，所以舊規則 `command(regex:git (status|…)( .*)?)` 會放行 `git status --short; Remove-Item victim.txt`（在暫存資料夾實測，檔案真的被刪）

@@ -37,7 +37,17 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 ## 4. 使用方式（2026-12-13 起：使用者在終端機手動操作，常常是遠端）
 - 使用者開 Windows Terminal，`cd` 到專案資料夾，執行 `agy` 或 `claude`，貼上開場提示詞。
 - **同一時間只讓一方改程式**。Claude 審查時只寫 `docs/reviews/`，可以和 agy 錯開進行。
-- 自動接力（`scripts/autopilot.ps1`）目前**沒有在跑**。若之後啟動它，手動開發前要先建立 `scripts\STOP` 停掉它。
+- **自動接力**（無人值守、一直做下去、額度用完會等重置後自動繼續）：由 agy 或 Claude 在對話中幫使用者開關。
+  | 使用者說 | 執行（一次一行） |
+  |---|---|
+  | 「開始自動開發」「開自動接力」 | `powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1` |
+  | 「先試跑一輪」 | `powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1 -Once` |
+  | 「停止」（做完目前步驟再停） | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1` |
+  | 「立刻停止」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -Now` |
+  | 「進度如何」「狀態」 | `powershell -ExecutionPolicy Bypass -File scripts\autopilot-status.ps1` |
+  - 啟動後桌機會開一個「Star Note 自動接力」視窗，即時顯示 agy 每一步；對話結束或 SSH 斷線都不影響它。桌機必須有人登入 Windows。
+  - **自動接力在跑時，對話中的 agy / Claude 不可以改程式或 commit**（會和背景的 agy 互撞），只能查狀態、讀檔、回答問題。要手動開發就先「停止」。
+  - 開始前先用狀態指令確認沒有在跑；`start-autopilot.ps1` 也會擋掉重複啟動。
 - **git push**：AI 不自己 push。對話結束時提醒使用者還有幾個 commit 沒上傳；只有使用者在對話中明確說「push」時才執行 `git push origin main`（一般 push，絕不 `--force`）。
 - 使用者常不在電腦前：回報要**短、先講結論**，需要使用者做的事單獨列出。
 
@@ -67,3 +77,6 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - **未上傳**：本機比 GitHub 多幾個 commit（流程設定），等使用者說 push。
 - **最近一次驗證**：`flutter analyze` 無問題、`flutter test` 357 項全過、Windows debug 建置通過。
 - **使用者待辦**：BLOCKERS B12（Android SDK 授權，晚點再做）。
+- **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962，改了 7 個 lib 檔，未驗證）。
+  不要直接套用；處理 7609962 時可以 `git stash show -p stash@{0}` 參考，確定不需要後由使用者決定是否刪除。
+- **自動接力**：沒有在跑。
