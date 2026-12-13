@@ -47,8 +47,11 @@ param(
     [int]$ReviewEvery = 2,
     [string]$AgyTimeout = '3h',
     [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
+    [string]$AgyDevFallbackModel = 'claude-opus-5-5-high',   # Gemini 額度用完時改用這個開發（'' = 改成等待）
+    [double]$AgyClaudeReserve = 0.15,   # agy 的 Claude 額度低於這個比例就不拿來開發，留給審查
     [switch]$Once,
     [string]$Lane = '',
+    [switch]$Canary,      # 不做事的測試線：只每 10 分鐘寫一行心跳，不呼叫 AI、不合併、不 push（驗證無人時能一直跑）
     [string]$Until = ''   # 到這個時間（例如 '2026-12-13 23:59'）後，做完目前這輪就結束
 )
 
@@ -494,14 +497,19 @@ function Invoke-Agy([string]$Prompt, [string]$Label, [string]$Model = '', [strin
     Add-RunRecord 'agy' $Label $model $ok $tokens $secs $committed $note
     Write-Log ("agy（{0}）用量：{1}，{2:N0} token，{3:N0} 秒{4}" -f $Label, $model, $tokens, $secs, $(if ($committed) { '，有新 commit' } else { '' }))
     Write-Live 'end' ("agy 結束：{0}（{1:N0} token，{2:N0} 秒）" -f $(if ($ok) { '完成' } else { '失敗' }), $tokens, $secs)
-    return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed; Denied = $denied }
+    return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed; Denied = $denied; Model = $Model }
 }
 
 function Invoke-Developer {
     if ($Dev -eq 'agy') {
         $wait = Get-AgyQuotaWait
-        if ($wait) { Wait-Until $wait 'agy 額度用完'; return $null }
-        return Invoke-Agy $TaskPrompt 'dev'
+        if (-not $wait) { return Invoke-Agy $TaskPrompt 'dev' }
+        # Gemini 用完：改用 agy 的 Claude 群組（獨立額度），但留 $AgyClaudeReserve 給審查
+        if ($AgyDevFallbackModel -and (Test-AgyGroupAvailable 'Claude' $AgyClaudeReserve)) {
+            Write-Log ("Gemini 額度用完（{0} 重置），改用 agy 的 {1} 開發。" -f $wait.ToString('MM-dd HH:mm'), $AgyDevFallbackModel)
+            return Invoke-Agy $TaskPrompt 'dev' $AgyDevFallbackModel
+        }
+        Wait-Until $wait 'agy 額度用完（Gemini 與 Claude 都不夠）'; return $null
     }
     $before = Get-Head
     $r = Invoke-Claude $TaskPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'dev'
@@ -519,7 +527,16 @@ $script:failStreak = 0
 function Complete-Run($r, [string]$what) {
     if ($r.IsError -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
         $reset = $null
-        if ($r.Agent -eq 'agy') { $reset = Get-AgyQuotaWait -Force }
+        if ($r.Agent -eq 'agy') {
+            if ($r.Model -match 'claude') {
+                # agy 的 Claude 也撞到上限：一小時內不再用它（開發與審查都是）
+                $script:agyReviewBlockedUntil = (Get-Date).AddHours(1)
+            } elseif ($AgyDevFallbackModel -and (Test-AgyGroupAvailable 'Claude' $AgyClaudeReserve)) {
+                Write-Log "agy 的 Gemini 額度用完（$what），下一輪改用 $AgyDevFallbackModel。"
+                return $false
+            }
+            $reset = Get-AgyQuotaWait -Force
+        }
         else { $reset = Get-LimitResetTime ($r.Text + "`n" + $r.Raw) }
         if (-not $reset) { $reset = (Get-Date).AddMinutes(30) }
         Wait-Until $reset "已達用量上限（$what）"
@@ -563,14 +580,14 @@ function Invoke-Debug([string]$why) {
 
 # agy 某個模型群組（例如 'Claude'）的每週與 5 小時額度是否都還有（≥ 3%）。查不到時當作沒有。
 $script:agyReviewBlockedUntil = [datetime]::MinValue
-function Test-AgyGroupAvailable([string]$match) {
-    if ((Get-Date) -lt $script:agyReviewBlockedUntil) { return $false }
+function Test-AgyGroupAvailable([string]$match, [double]$reserve = 0.03) {
+    if ($match -match 'Claude' -and (Get-Date) -lt $script:agyReviewBlockedUntil) { return $false }
     $ErrorActionPreference = 'Continue'
     try { $u = ((& agy usage --json 2>$null) -join "`n") | ConvertFrom-Json } catch { return $false }
     if (-not $u -or -not $u.command -or -not $u.command.data) { return $false }
     $g = $u.command.data.groups | Where-Object { $_.name -match $match } | Select-Object -First 1
     if (-not $g) { return $false }
-    foreach ($b in $g.buckets) { if ([double]$b.remaining_fraction -lt 0.03) { return $false } }
+    foreach ($b in $g.buckets) { if ([double]$b.remaining_fraction -lt $reserve) { return $false } }
     return $true
 }
 
@@ -797,6 +814,18 @@ $extras = @(); if ($useReview) { $extras += '審查' }; if ($useDebug) { $extras
 Write-Log ("自動接力啟動（{0}；Claude：{1}；專案：{2}）。建立 scripts\STOP 檔案即可停止。" -f $who, ($(if ($extras) { $extras -join '、' } else { '不使用' })), $Root)
 $done = 0
 $untilTime = if ($Until) { [datetime]::Parse($Until) } else { [datetime]::MaxValue }
+if ($Canary) {
+    $beats = 0
+    while (-not (Test-Path $StopFile)) {
+        if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
+        $beats++
+        Write-Log ("心跳 #{0}（canary：不做事，只確認無人時仍在執行）" -f $beats)
+        Wait-Until (Get-Date).AddMinutes(10) 'canary 心跳間隔'
+    }
+    Write-Log '自動接力已停止（canary）。'
+    Remove-Item $PidFile -ErrorAction SilentlyContinue
+    exit 0
+}
 while (-not (Test-Path $StopFile)) {
     if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
   try {
