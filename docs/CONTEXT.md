@@ -38,6 +38,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者開 Windows Terminal，`cd` 到專案資料夾，執行 `agy` 或 `claude`，貼上開場提示詞。
 - **同一時間只讓一方改程式**。Claude 審查時只寫 `docs/reviews/`，可以和 agy 錯開進行。
 - **自動接力**（無人值守、一直做下去、額度用完會等重置後自動繼續）：由 agy 或 Claude 在對話中幫使用者開關。
+  開發只用 agy 的 Gemini；Gemini 用完就等重置。agy 的 Claude 額度**只拿來審查，不寫程式**（使用者 2026-12-13 決定）。
   | 使用者說 | 執行（一次一行） |
   |---|---|
   | 「開始自動開發」「開自動接力」 | `powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1` |
