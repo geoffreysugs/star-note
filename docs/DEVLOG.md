@@ -16,6 +16,72 @@
   - 灰階下層次清楚（標題、細線分隔、次要字級分明）；僅保留單一強調色深石板藍（狀態色僅用於狀態點與狀態文字）；無純裝飾元素、無 emoji、無漸層與卡片陰影；數字與時間使用等寬字（`--mono` + `tnum`）；手機寬度（390px）不水平捲動、展開按鈕達 44px 觸控高度
 - 待注意：本任務僅改動開發工具 `tool/dashboard/`，未動 `scripts/` 與 App 程式；狀態網頁若已在背景執行，合併回 main 後重啟網頁即可套用新版
 - 驗證：`python tool/dashboard/test_server.py` 21 項全過、`flutter analyze` 無警告、`flutter test` 368 項全過
+## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
+- 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
+- 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。
+- 測試（`test/features/equipment/equipment_pages_test.dart`）：新增太陽濾鏡流程元件測試，鎖住警語顯示且位於第一個太陽濾鏡勾選框上方、勾選儲存後 `hasSolarFilter == true` 與清單太陽濾鏡標籤顯示，以及代入常見器材預設後自動清除太陽濾鏡勾選的安全行為。
+- 審查檔：`docs/reviews/2026-12-14-64985c6.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 416 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-14 — 處理審查 00e75e4（T1.3d OSM 圖磚磁碟快取與 panBuffer）
+- `pubspec.yaml`：實測 `flutter_map: ^8.2.2`（解析至 8.4.0）會拉進 `path_provider` 外掛，在 Windows 未開開發人員模式（無 symlink 權限）時 `flutter pub get` 失敗；保留 `>=8.0.0 <8.2.0` 並加上註解說明原因。
+- `lib/core/geo/tile_cache.dart`：新增免外掛的 `TileCachePolicy`、`TileCacheStore` 與 `CachedNetworkTileProvider`（實作 OSM 圖磚使用政策要求的本機磁碟快取與請求中止）：
+  - 依 HTTP `Cache-Control`（`max-age`、`no-store`、`no-cache`）與 `Expires` 決定有效期限，缺省預設 7 天；有效期間直接讀磁碟不發網路請求。
+  - 過期時附帶 `If-None-Match`（`ETag`）與 `If-Modified-Since`（`Last-Modified`）重新驗證，收到 `304 Not Modified` 只更新中繼檔並續用快取位元組。
+  - 原子寫入 `.png` 與 `.meta`，磁碟快取上限 64 MiB（超限依修改時間淘汰最舊項目）；離線或 5xx 時可降級回傳過期快取。
+  - 透過 `dart:io` `HttpClient`（關閉 Dart 預設 `User-Agent`，只送 `OsmTilePolicy.userAgent`）實作 `supportsCancelLoading = true`，圖磚移出視野時立即 `abort()` 過時請求並回傳透明佔位圖。
+- `lib/core/geo/map_tiles.dart`、`lib/features/location/map_picker_page.dart`、`lib/features/location/app_storage.dart`、`lib/main.dart`：
+  - `OsmTilePolicy` 改回傳 `CachedNetworkTileProvider`、新增 `panBuffer = 0`、修正縮放範圍註解為 2..19。
+  - `MapPickerPage` 的 `TileLayer` 套用 `panBuffer: OsmTilePolicy.panBuffer`。
+  - `AppStorage.tileCacheDirectory()` 於 Windows 存 `%LOCALAPPDATA%\io.starnote\Star Note\tile_cache`（Android 存 `<filesDir>/tile_cache`），由 `main.dart` 接進 `StarNoteApp.mapTileProviderBuilder`。
+- 測試：`test/core/geo/map_tiles_test.dart` 補齊 10 項新測試（HTTP 快取標頭解析、跨實例磁碟命中、304 重新驗證、no-store、離線降級、容量淘汰、本機 loopback `HttpServer` 驗證自訂 `User-Agent` 與請求中止）；`test/features/location/map_picker_page_test.dart` 驗證 `TileLayer.panBuffer == 0`。
+- 審查檔：`docs/reviews/2026-12-14-00e75e4.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 415 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-14 — T1.5 設備檔與設定精靈（常見器材預設清單）
+- 資料模型與儲存（`lib/core/equipment/`）：
+  - `equipment_profile.dart`：`EquipmentProfile`（支援裸眼、雙筒、望遠鏡、口徑/倍率/焦距/光損、目鏡組、選填相機感光元件與像素、赤道儀/導星、太陽濾鏡與夜空濾鏡、光譜設備），可轉成評分模型的 `Instrument`（`toInstrument()`），並提供焦比、目鏡倍率、相機視野/像元解析度與太陽濾鏡安全旗標（`hasSolarFilter` / `solarFilters`）；`EquipmentBook` 管理多組設備檔、使用中設備、新手/進階經驗程度（`ExperienceLevel`）與精靈完成狀態（`setupCompleted`），含版本檢查與嚴格驗證。
+  - `equipment_presets.dart`：內建 12 種常見器材預設清單（裸眼、7×50、10×50、70mm f/10、80mm f/6 ED、102mm f/7 ED、130mm f/5 牛頓、150mm/200mm/254mm 杜布森、203mm f/10 SCT、50mm f/5 智慧望遠鏡）。
+  - `equipment_store.dart`：`FileEquipmentStore` 以原子寫入存成 `equipment.json`，支援 UTF-8 BOM 容錯與損壞檔改名保留（`setAsideUnreadable`），並附 `MemoryEquipmentStore` 供測試與無儲存目錄時降級使用。
+- 狀態與介面（`lib/features/equipment/`、`lib/main.dart`、`lib/app.dart`）：
+  - `equipment_controller.dart`：`EquipmentController`（序列寫入佇列、讀取失敗不覆蓋原檔）與 `EquipmentScope`，已接上 `main.dart` 啟動載入與 `StarNoteApp` 首頁（顯示目前設備與經驗程度、設備頁與設定精靈入口）。
+  - `equipment_page.dart`：星表條目式設備清單（使用中左側黃銅細線標記、等寬光學數據、太陽濾鏡/光譜標籤）、頁首直接切換新手/進階模式，以及新增與設定精靈入口。
+  - `equipment_editor_page.dart`：新增/編輯/刪除設備檔、一鍵從常見器材代入規格、即時計算光學摘要（星等增益、焦比、目鏡倍率、相機視野）、太陽濾鏡安全提醒（`p.signal` 左框線警示，僅限合格無破損物鏡端濾鏡）。
+  - `setup_wizard_page.dart`：三步驟設定精靈（01 地點 → 02 設備常見器材/自訂 → 03 新手/進階經驗程度），完成後一次寫入設備、經驗程度與 `setupCompleted`。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊所有設備、預設機型、經驗程度與精靈文案並重產 `lib/l10n/generated/`。
+- 測試：新增 23 項測試——`test/core/equipment/equipment_profile_test.dart`（10 項）、`equipment_store_test.dart`（4 項）、`test/features/equipment/equipment_controller_test.dart`（3 項）、`equipment_pages_test.dart`（6 項，涵蓋表單驗證、預設代入、新增編輯刪除、三步驟精靈完整流程、紅光模式與 360dp/1440px 寬度）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、左側 3px 選中指示線、實心/外框/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（選中狀態、進度條與主要確認動作），太陽濾鏡提醒使用語意色 `p.signal`
+  - [x] 無純裝飾元素（光學摘要與每筆器材皆顯示真實計算數值）
+  - [x] 口徑、焦距、焦比、星等增益、步驟編號皆採等寬表格數字
+  - [x] 無陰影、3px 小圓角、平實觀測筆記口吻，延續星表手帖風格
+  - [x] 紅光模式僅使用 `Palette.red` 色階，無任何非紅色像素
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：目前首頁仍是暫時頁，待 T1.7 清單頁完成後可依 `setupCompleted == false` 在首次啟動引導進入 `SetupWizardPage`；日後太陽模組（P2）可直接檢查 `EquipmentProfile.hasSolarFilter`。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 405 項全過、`flutter build windows --debug` 通過。
+
+## 2026-12-13 — T1.3d 地圖點選（flutter_map + OSM 圖磚）
+- `pubspec.yaml` 引入 `flutter_map`（8.1.1）與 `latlong2`（0.9.1）。
+- `lib/core/geo/map_tiles.dart`：
+  - `OsmTilePolicy`：採用單一標準 HTTPS 端點 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`（不使用已淘汰的 `{s}` 子網域）、傳送與 Nominatim 一致的應用程式識別 `User-Agent`（`StarNote/1.0 (observing planner; io.starnote)`）、限制縮放層級 2–19，每次建立地圖各自配置獨立 `NetworkTileProvider` 供 `TileLayer` 正確 dispose。
+  - `normalizeMapCoordinates`：將地圖點擊座標正規化到 WGS84（緯度 `[-90, 90]`、經度跨換日線折回 `[-180, 180]`、四捨五入至小數 5 位並去除 `-0.0`）。
+  - `mapTileColorMatrix` / `mapTileColorFilter`：白天模式原色顯示；夜間模式反相壓暗至近墨色 `#1B1F22` 與暖紙字 `#CEC7B8` 避免眩光；紅光模式以 Rec.709 反相亮度僅輸出至 R 通道，G/B 列全為 0，確保圖磚不發出任何非紅像素。
+- `lib/features/location/map_picker_page.dart`：
+  - 自繪 1.5px 黃銅色天文十字準星標記（`_ReticlePainter`）、禁止地圖誤旋轉（保留拖曳與縮放）、右上 44×44 細線縮放與回置中按鈕、下方即時顯示等寬座標與自動解析 IANA 時區、底部固定顯示 `© OpenStreetMap contributors` 來源標示，頁首平實說明圖磚網路隱私，圖磚載入失敗時於地圖底部顯示不阻塞選取的提示列。
+  - `LocationScope` 與 `StarNoteApp` 新增選填 `mapTileProviderBuilder`，讓測試注入記憶體 PNG 假圖磚而不碰觸網路；`SiteEditorPage` 上方改為 `Wrap` 並列「用地名搜尋」與「在地圖上點選」，帶入既有座標並於選回後提示自行填寫海拔。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 11 組地圖點選字串並重產 `lib/l10n/generated/`。
+- 測試：`test/core/geo/map_tiles_test.dart`（8 項：政策、座標正規化、三種外觀矩陣與紅光零綠藍驗證）與 `test/features/location/map_picker_page_test.dart`（6 項：點擊回填編輯頁、既有座標與縮放按鈕、紅光/夜間/白天濾鏡即時切換、圖磚失敗提示不阻塞、繁中語系、360dp 與 1440px 版面不溢出）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、等寬數字、實心/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（準星與確認按鈕）
+  - [x] 無純裝飾元素
+  - [x] 座標與時區皆為等寬表格數字
+  - [x] 無陰影、3px 小圓角、自繪天文準星與低眩光底圖，具觀測手帖辨識度
+  - [x] 紅光模式無非紅色像素（`Palette.red.background` + 嚴格 G=0/B=0 圖磚矩陣，單元測試驗證）
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：OSM 圖磚需要網路；日後若有離線地圖或光害圖磚疊加需求（P2+），可在同一 `FlutterMap` 加入疊層。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 382 項全過、`flutter build windows --debug` 通過。
 
 ## 2026-12-13 — 處理審查 f38731e（整晚行程排程避免排入負貢獻目標）
 - 問題 1（合併建議 1 與 2）：

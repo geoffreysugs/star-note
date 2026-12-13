@@ -2,6 +2,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/observing_site.dart';
@@ -227,6 +228,7 @@ class LocationScope extends InheritedWidget {
     required this.timeZones,
     required this.places,
     required super.child,
+    this.mapTileProviderBuilder,
   });
 
   final SiteController sites;
@@ -234,6 +236,10 @@ class LocationScope extends InheritedWidget {
 
   /// One instance for the whole app, so its rate limit and cache are shared.
   final NominatimPlaceSearch places;
+
+  /// Creates a fresh [TileProvider] for each map picker; tests pass an
+  /// in-memory provider so widget tests never hit the network.
+  final TileProvider Function()? mapTileProviderBuilder;
 
   static LocationScope of(BuildContext context) {
     final LocationScope? scope = context
@@ -246,5 +252,6 @@ class LocationScope extends InheritedWidget {
   bool updateShouldNotify(LocationScope oldWidget) =>
       sites != oldWidget.sites ||
       timeZones != oldWidget.timeZones ||
-      places != oldWidget.places;
+      places != oldWidget.places ||
+      mapTileProviderBuilder != oldWidget.mapTileProviderBuilder;
 }
