@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 開發移到桌機：agy 開發、Claude 審查與除錯
+- 桌機環境：專案在 `C:\Users\蘇靖飛\Desktop\STAR NOTE`；Flutter 3.50.2 / Dart 3.14.2（`C:\dev\flutter`）、VS 2022 Community C++、Android Studio（JBR 為 JAVA_HOME）、Android 命令列工具（`C:\dev\android-sdk`，SDK 本體待授權，BLOCKERS B12）、Python 3.13 + `tool\.venv`（skyfield、numpy、fonttools、brotli）、Git、GitHub CLI、Claude Code CLI 2.1.341、agy 1.5.30。flutter analyze 無問題、357 項測試全過、Windows debug 建置通過
+- 分工：根目錄 `GEMINI.md` → `docs/reviews/REVIEWER.md`（agy 會自動讀根目錄 GEMINI.md，留著會以為自己是審查者）；新增 `AGENTS.md`（專案說明 + 開發規則，agy 自動讀取）；`CLAUDE.md` 改為引用 AGENTS.md 並寫 Claude 的審查／除錯角色
+- `scripts/autopilot.ps1`：`-Dev agy`（預設）/ `claude`、`-ReviewOnly`、`-NoDebug`、`-DebugAfter`、`-AgyTimeout`；每輪先從 GitHub 同步（fast-forward，不行就一般 merge，衝突則取消）
+  - agy 以 `agy -p … --output-format json --mode accept-edits --settings logs/autopilot/agy-settings.json` 執行；權限只在本次執行有效。實測：Windows 上指令規則是整行比對，要寫 `command(regex:git( .*)?)` 這種形式，`command(git status)` 不會匹配帶參數的指令；deny 規則可擋下 Remove-Item、git push、powershell -c
+  - agy 被拒絕的工具不會讓它失敗退出（exit 0，JSON 帶 `denied_actions`），所以以「有沒有新 commit」判斷成功
+  - 額度：開工前 `agy usage --json`，Gemini 群組任一額度剩不到 3% 就等到 reset_time
+  - 有新 commit 就跑 analyze/test，失敗或 agy 連續 2 次失敗 → Claude 除錯（只修到綠燈，不做新任務，QUEUE 標 [debug]）
+  - Gemini 跨模型審查只在 `-Dev claude` 時執行
+- 文件：COLLABORATION.md 改寫為新分工；reviews/README.md、BLOCKERS（B11 Claude CLI 登入、B12 Android SDK 授權）更新；舊路徑 D:\AI\STAR 已換掉（DEVLOG 舊紀錄保留原樣）
+- 待注意：尚未實際跑過完整一輪 autopilot（等使用者登入 Claude CLI 後用 `-Once` 試跑）；agy 額度用完時的真實錯誤格式未見過，目前靠 usage 預查 + 關鍵字判斷
+
 ## 2026-12-13 — 處理審查 6430d01（地名搜尋卡在「搜尋中」）
 - 問題 1：`NominatimPlaceSearch._fetch` 改 catch `IOException`（涵蓋 Socket / Http / TLS 的 `HandshakeException`）→ network；`TimeoutException` → network；`ioGet` 的 UTF-8 解碼 `FormatException` → badResponse。頁面 `_search` 加最後防線：其他任何例外都結束搜尋、顯示「回傳內容無法解讀」，按鈕恢復可按
 - 問題 2：隱私說明改為「送出輸入文字與介面語言；伺服器也會看到你的 IP；打字時不送出」（en、zh、zh_TW）

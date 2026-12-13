@@ -1,33 +1,51 @@
 ﻿<#
 .SYNOPSIS
-  Star Note 自動接力開發（Claude Code 開發 + 獨立的 Claude 審查者）。
+  Star Note 自動接力開發：Antigravity CLI（agy）開發 + Claude Code 審查與除錯。
 
 .DESCRIPTION
-  無限迴圈：
-    1. 呼叫 Claude Code（無頭模式）完成 docs/TASKS.md 的下一個任務（每個任務一個新對話，狀態都存在檔案裡）。
-    2. 遇到用量上限：解析「resets 3:45pm」之類的重置時間並等待；解析不到就每 30 分鐘重試。
-    3. 每完成幾個任務，開一個全新的 Claude 對話當審查者，審查 docs/reviews/QUEUE.md 中未審的 commit。
-    4. 沒有可做的任務（全部完成或都被阻擋）時，每小時檢查一次，等你處理 docs/BLOCKERS.md。
-  停止：在 scripts 資料夾建立名為 STOP 的檔案（New-Item scripts\STOP），目前的任務完成後就會停止。
+  無限迴圈，每一輪：
+    1. 從 GitHub 拉最新進度（git pull，只做一般合併，絕不強制）。
+    2. 開發者（預設 agy，無頭模式）完成 docs/TASKS.md 的下一個任務；每個任務一個新對話，狀態都存在檔案裡。
+       - 執行前先查 agy 額度（agy usage --json），用完就等到重置時間。
+       - agy 被拒絕的工具不會讓它失敗退出，所以用「有沒有新的 commit」判斷這輪是否完成。
+    3. 有新 commit 就跑 flutter analyze / flutter test；失敗就改派 Claude 除錯。
+       開發者連續失敗 DebugAfter 次也改派 Claude 除錯。
+    4. 每完成 ReviewEvery 個任務，開一個全新的 Claude 對話當審查者，審查 docs/reviews/QUEUE.md 中未審的 commit。
+    5. 上傳到 GitHub（一般 push）。
+    沒有可做的任務時每小時檢查一次，等你處理 docs/BLOCKERS.md。
+  停止：在 scripts 資料夾建立名為 STOP 的檔案（New-Item scripts\STOP），目前的步驟完成後就會停止。
 
-.PARAMETER MaxTurns
-  每個任務 Claude 最多的回合數（安全上限）。
-.PARAMETER ReviewEvery
-  每完成幾個開發任務做一次審查。
+.PARAMETER Dev
+  開發者：agy（預設）或 claude（舊流程）。
+.PARAMETER ReviewOnly
+  只審查與除錯、不開發（給只負責審查的電腦用）。
 .PARAMETER NoReview
   不做自動審查。
+.PARAMETER NoDebug
+  不讓 Claude 除錯。
+.PARAMETER DebugAfter
+  開發者連續失敗幾次後改派 Claude 除錯。
+.PARAMETER MaxTurns
+  每次 Claude 執行最多的回合數（安全上限）。
+.PARAMETER ReviewEvery
+  每完成幾個開發任務做一次審查。
+.PARAMETER AgyTimeout
+  agy 每個任務的時間上限（Go duration，例如 3h；0s 表示不限）。
 .PARAMETER Once
-  只跑一個開發任務 + 一次審查就結束（測試用）。
+  只跑一輪（一個開發任務 + 檢查 + 審查）就結束（測試用）。
 .PARAMETER Lane
-  支線名稱（例如 data、content）。支線在自己的 git worktree（.lanes\<名稱>，分支 lane/<名稱>）執行，
-  只做 TASKS.md 中標有〔支線:<名稱>〕的任務，不做審查；每輪開始先合併 main。
-  主線（不給 -Lane）跳過所有〔支線:…〕任務，並在每輪開始合併所有 lane/* 分支。
+  （舊，只支援 -Dev claude）支線名稱。支線在自己的 git worktree（.lanes\<名稱>，分支 lane/<名稱>）執行。
 #>
 [CmdletBinding()]
 param(
+    [ValidateSet('agy', 'claude')][string]$Dev = 'agy',
+    [switch]$ReviewOnly,
+    [switch]$NoReview,
+    [switch]$NoDebug,
+    [int]$DebugAfter = 2,
     [int]$MaxTurns = 150,
     [int]$ReviewEvery = 2,
-    [switch]$NoReview,
+    [string]$AgyTimeout = '3h',
     [switch]$Once,
     [string]$Lane = ''
 )
@@ -38,6 +56,8 @@ Set-Location $Root
 $LogDir = Join-Path $Root 'logs\autopilot'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 $StopFile = Join-Path $PSScriptRoot 'STOP'
+
+if ($Lane -and $Dev -ne 'claude') { throw '支線（-Lane）只支援 -Dev claude。' }
 
 # ---------- 讓電腦不要進入睡眠（只在本腳本執行期間有效） ----------
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @'
@@ -68,15 +88,21 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 $env:GEMINI_DEFAULT_AUTH_TYPE = 'gemini-api-key'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8; $OutputEncoding = [Text.Encoding]::UTF8
 
-# ---------- 前置檢查 ----------
-if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-    throw '找不到 claude 指令。請先依 docs/COLLABORATION.md 安裝 Claude Code CLI 並登入。'
-}
-$claudeHelp = (& claude --help 2>&1) -join "`n"
-$hasPromptsFlag = $claudeHelp -match '--permission-prompts'
+# ---------- 角色與前置檢查 ----------
 $useReview = (-not $NoReview) -and (-not $Lane)   # 審查只在主線做，避免兩邊同時改 docs/reviews
+$useDebug = (-not $NoDebug) -and (-not $Lane)
+$needClaude = $useReview -or $useDebug -or ($Dev -eq 'claude' -and -not $ReviewOnly)
+$hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
+if ($needClaude -and -not $hasClaude) {
+    throw '找不到 claude 指令。請先依 docs/COLLABORATION.md 安裝 Claude Code CLI 並登入；或加 -NoReview -NoDebug 只跑 agy 開發（不建議）。'
+}
+if ($Dev -eq 'agy' -and -not $ReviewOnly -and -not (Get-Command agy -ErrorAction SilentlyContinue)) {
+    throw '找不到 agy 指令。請先安裝 Antigravity CLI，並手動執行一次 agy 用 Google 帳號登入。'
+}
+$hasPromptsFlag = $false
+if ($hasClaude) { $hasPromptsFlag = ((& claude --help 2>&1) -join "`n") -match '--permission-prompts' }
 
-# Claude 在無人值守時「允許」使用的工具（其餘一律拒絕，不會卡住等人按允許）。
+# ---------- Claude 的工具白名單（其餘一律拒絕，不會卡住等人按允許） ----------
 # 刻意不包含：git push、刪除整個資料夾、修改權限設定。
 $AllowedTools = @(
     'Read', 'Edit', 'Write', 'Glob', 'Grep', 'WebSearch', 'WebFetch',
@@ -85,6 +111,7 @@ $AllowedTools = @(
     'Bash(git add *)', 'Bash(git commit *)', 'Bash(git mv *)', 'Bash(git rm *)',
     'Bash(git restore *)', 'Bash(git stash*)', 'Bash(git branch*)', 'Bash(git switch *)',
     'Bash(python *)', 'Bash(py *)', 'Bash(pip install *)', 'Bash(python -m pip install *)',
+    'Bash(tool/.venv/Scripts/python *)',
     'Bash(cmake *)', 'Bash(ls *)', 'Bash(cat *)', 'Bash(head *)', 'Bash(tail *)',
     'Bash(mkdir *)', 'Bash(cp *)', 'Bash(mv *)', 'Bash(wc *)', 'Bash(find *)', 'Bash(grep *)', 'Bash(sed *)',
     'Bash(curl *)',
@@ -92,19 +119,50 @@ $AllowedTools = @(
 )
 $DisallowedTools = @('Bash(git push*)', 'Bash(rm -rf*)', 'Bash(git reset --hard*)', 'Bash(git clean*)')
 
+# ---------- agy 的權限（只在本腳本的執行期間生效，經 --settings 傳入，不改 ~/.gemini 的全域設定） ----------
+# Windows 上 agy 的指令規則是「整行」比對，所以用 regex:...( .*)? 涵蓋參數；管線與 ; 串接會逐段比對。
+# 專案內的檔案新增/修改由 --mode accept-edits 自動允許。未列入的指令在無頭模式會被自動拒絕（不會卡住）。
+$AgySettings = @{
+    permissions = @{
+        allow = @(
+            'command(regex:flutter( .*)?)',
+            'command(regex:dart( .*)?)',
+            'command(regex:git (status|diff|log|show|add|commit|mv|rm|restore|stash|branch|switch|rev-parse|ls-files|grep|blame|merge-base)( .*)?)',
+            'command(regex:(tool[/\\]\.venv[/\\]Scripts[/\\])?(python|py)(\.exe)?( .*)?)',
+            'command(regex:(Get-ChildItem|Get-Content|Get-Item|Select-String|Test-Path|Get-Location|Resolve-Path|Measure-Object|Select-Object|Sort-Object|Format-List|Format-Table|Out-String|ls|dir|cat|type|echo|Write-Output|findstr|where)( .*)?)',
+            'command(regex:(mkdir|New-Item -ItemType Directory)( .*)?)',
+            'read_file(*)',
+            'read_url(*)'
+        )
+        deny = @(
+            'command(regex:git (push|reset|clean|rebase|checkout|remote|config|filter-branch|gc|reflog|update-ref|worktree)( .*)?)',
+            'command(regex:(rm|del|erase|rmdir|rd|Remove-Item|ri)( .*)?)',
+            'command(regex:(powershell|pwsh|cmd|bash|sh|wsl|Start-Process|Invoke-Expression|iex)( .*)?)',
+            'command(regex:(curl|wget|Invoke-WebRequest|iwr|Invoke-RestMethod|irm)( .*)?)',
+            'command(regex:(setx|reg|Set-ItemProperty|Set-ExecutionPolicy|winget|choco|scoop)( .*)?)',
+            'write_file(scripts)',
+            'write_file(.git)',
+            'write_file(.claude)',
+            'write_file(.gemini)'
+        )
+    }
+}
+$AgySettingsPath = Join-Path $LogDir 'agy-settings.json'
+[IO.File]::WriteAllText($AgySettingsPath, ($AgySettings | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+
+# ---------- 提示詞（避免使用 ASCII 雙引號：PowerShell 5.1 傳給原生程式時會弄壞引號） ----------
 $TaskPrompt = @'
 你是 Star Note（觀星手帖）的開發者，現在是無人值守的自動開發模式，沒有人會回覆你。
-請嚴格依照 CLAUDE.md 的「自動開發規則」：
+請嚴格依照 AGENTS.md 的「自動開發規則」：
 1. 先處理 docs/reviews/ 中 status: open 的審查意見（若有）。
 2. 否則完成 docs/TASKS.md 中下一個 [ ] 任務。
 3. 完成後更新 TASKS.md、DEVLOG.md、reviews/QUEUE.md，並 git commit。
-4. 需要使用者本人處理的事（安裝、帳號、金鑰、授權同意、決策）寫進 docs/BLOCKERS.md，把任務標 [!]，然後結束。
-環境提示：flutter、dart、ANDROID_HOME、JAVA_HOME 都已設定好，直接執行 `flutter ...`，不要在指令前設定環境變數或串接多個指令（會被權限擋下）。
-刪除專案內的檔案請用 `git rm <檔案>`（未追蹤的檔案先 git add 再 git rm -f）。
+4. 需要使用者本人處理的事（安裝、帳號、金鑰、授權同意、決策）寫進 docs/BLOCKERS.md，把任務標 [!]，commit 後結束。
+環境提示：flutter、dart、git 都在 PATH，ANDROID_HOME、JAVA_HOME 已設定。指令一次一個、直接執行（例如 flutter test），
+不要在指令前設定環境變數、不要用 cmd /c 或 powershell -c 包起來（會被權限擋下）。刪除專案內的檔案用 git rm。
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
 '@
 
-# 多線開發：每條線只碰自己的任務，盡量不改別條線的檔案，合併由腳本處理。
 if ($Lane) {
     $TaskPrompt += @"
 
@@ -117,17 +175,17 @@ if ($Lane) {
   確認 flutter analyze 與 flutter test 通過後 git add 並 git commit（訊息：Merge main into lane/$Lane），然後回報 DONE merge。
 - Python 工具：若需要 Python 套件，在本 worktree 用 python -m venv tool/.venv 建立自己的虛擬環境。
 "@
-} else {
+} elseif ($Dev -eq 'claude') {
     $TaskPrompt += @'
 
-【你是主線】另有支線同時在開發。跳過 docs/TASKS.md 中所有標有〔支線:…〕的任務，那些由支線負責。
-若下一個任務需要支線尚未完成的成果（例如清單頁需要評分模型與天體資料），先做其他不依賴它的任務；全都依賴時回報 NOTHING_TO_DO。
+【你是主線】跳過 docs/TASKS.md 中所有標有〔支線:…〕的任務。
+若下一個任務需要支線尚未完成的成果，先做其他不依賴它的任務；全都依賴時回報 NOTHING_TO_DO。
 '@
 }
 
 # 審查者：另一個全新的 Claude 對話，只能讀程式、跑檢查、寫 docs/reviews/。
 $ReviewAllowedTools = @(
-    'Read', 'Glob', 'Grep', 'Edit(docs/reviews/**)',
+    'Read', 'Glob', 'Grep', 'Edit(docs/reviews/**)', 'Write(docs/reviews/**)',
     'Bash(git show*)', 'Bash(git log*)', 'Bash(git diff*)', 'Bash(git status*)',
     'Bash(flutter analyze*)', 'Bash(flutter test*)', 'Bash(dart analyze*)', 'Bash(tail *)', 'Bash(head *)',
     'PowerShell(flutter analyze*)', 'PowerShell(flutter test*)',
@@ -135,35 +193,46 @@ $ReviewAllowedTools = @(
 )
 $ReviewDisallowedTools = @('Bash(git push*)', 'Bash(git reset*)', 'Bash(git checkout*)', 'Bash(rm *)')
 
-$ReviewPrompt = @'
-你是 Star Note（觀星手帖）的獨立程式碼審查者，不是開發者。現在是無人值守模式，沒有人會回覆你。
-請先閱讀 GEMINI.md（審查者規則，同樣適用於你）、docs/reviews/README.md（流程與格式）、CLAUDE.md、docs/design/DESIGN.md。
-審查 docs/reviews/QUEUE.md 中尚未勾選的 commit：用 git show 看變更，並執行 flutter analyze 與 flutter test（若已有 Flutter 專案）。
-flutter 已在 PATH：直接單獨執行 `flutter analyze`、`flutter test`，不要加管線、不要設定環境變數或串接指令（會被權限擋下）。
-用挑剔的角度找真正的問題：正確性、太陽安全、隱私與金鑰、去 AI 味設計、多語系、測試。不要為了挑而挑。
+$devName = if ($Dev -eq 'agy') { 'Antigravity CLI（agy，Gemini 系列模型）' } else { 'Claude Code' }
+$ReviewPrompt = @"
+你是 Star Note（觀星手帖）的獨立程式碼審查者，不是開發者。開發者是 $devName。現在是無人值守模式，沒有人會回覆你。
+請先閱讀 docs/reviews/REVIEWER.md（審查者規則）、docs/reviews/README.md（流程與格式）、AGENTS.md（開發規則）、docs/design/DESIGN.md。
+審查 docs/reviews/QUEUE.md 中尚未勾選的 commit：用 git show 看變更，並執行 flutter analyze 與 flutter test。
+flutter 已在 PATH：直接單獨執行 flutter analyze、flutter test，不要加管線、不要設定環境變數或串接指令（會被權限擋下）。
+用挑剔的角度找真正的問題：正確性、太陽安全、隱私與金鑰、去 AI 味設計、多語系、測試、是否真的照 AGENTS.md 完成（DEVLOG、TASKS、測試）。不要為了挑而挑。
 每個 commit 寫一份 docs/reviews/<今天日期>-<commit 前7碼>.md（照 README 格式，reviewer: claude-reviewer）；
-有需要修正的問題 status: open，沒有問題則註明「無問題」且 status: resolved。
+有需要修正的問題 status: open（寫清楚改成什麼，讓開發者照著能改），沒有問題則註明「無問題」且 status: resolved。
 完成後把 QUEUE.md 對應行改成 [x] 並附上審查檔名，然後 git add docs/reviews 並 git commit。
 只能修改 docs/reviews/ 底下的檔案，絕不修改程式碼或其他文件。最後一行回報：REVIEWED <數量>。
+"@
+
+$DebugPromptBase = @'
+你是 Star Note（觀星手帖）的除錯者（Claude Code）。開發者是 Antigravity CLI（agy）。現在是無人值守模式，沒有人會回覆你。
+先讀 CLAUDE.md 的「除錯」一節與 AGENTS.md，照規則處理。
+目標只有一個：讓 main 回到 flutter analyze 無警告、flutter test 全過，或讓卡住的任務能繼續。不要開始新任務，新任務留給 agy。
+改動要小、找根本原因；不可停用或刪除測試讓它通過。工作區若有 agy 留下的未提交改動，先判斷能否完成它，不行就保留給 agy，不要丟棄。
+修好後：DEVLOG 最上方加一段（標題加〔除錯:Claude〕）、git commit（英文訊息說明 why）、docs/reviews/QUEUE.md 加一行並在行尾標 [debug]。
+需要使用者處理的事寫進 docs/BLOCKERS.md。
+flutter、dart、git 已在 PATH，指令一次一個直接執行。最後一行回報：FIXED 或 BLOCKED <原因> 或 NO_PROBLEM。
 '@
 
+# ---------- 共用函式 ----------
 function Get-OpenTaskCount {
     $t = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
     $lines = [regex]::Matches($t, '(?m)^\s*-\s\[( |~)\][^\r\n]*') | ForEach-Object { $_.Value }
     if ($Lane) {
-        # 支線只算自己的任務，不算審查意見
         return @($lines | Where-Object { $_ -like "*〔支線:$Lane〕*" }).Count
     }
     $open = @($lines | Where-Object { $_ -notlike '*〔支線:*' }).Count
     $rev = 0
     Get-ChildItem (Join-Path $Root 'docs\reviews') -Filter '*.md' -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notin 'README.md', 'QUEUE.md' } |
+        Where-Object { $_.Name -notin 'README.md', 'QUEUE.md', 'REVIEWER.md', 'MILESTONES.md' } |
         ForEach-Object { if ((Get-Content $_.FullName -Raw -Encoding utf8) -match '(?m)^status:\s*open') { $rev++ } }
     return $open + $rev
 }
 
 function Get-LimitResetTime([string]$text) {
-    # 例：「You've hit your session limit · resets 3:45pm」「resets Mon 12:00am」
+    # Claude 的格式，例：「You've hit your session limit · resets 3:45pm」「resets Mon 12:00am」
     $m = [regex]::Match($text, '(?i)resets\s+(?:(mon|tue|wed|thu|fri|sat|sun)\w*\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)')
     if (-not $m.Success) { return $null }
     $h = [int]$m.Groups[2].Value % 12; if ($m.Groups[4].Value -ieq 'pm') { $h += 12 }
@@ -180,7 +249,37 @@ function Get-LimitResetTime([string]$text) {
 }
 
 function Test-IsLimit([string]$text) {
-    return $text -match '(?i)(hit your .{0,20}limit|usage limit|rate.?limit|\b429\b|limiting requests|overloaded)'
+    return $text -match '(?i)(hit your .{0,20}limit|usage limit|rate.?limit|\b429\b|limiting requests|overloaded|quota|RESOURCE_EXHAUSTED|limit remaining)'
+}
+
+# agy 額度：agy usage --json 列出各模型群組的每週 / 5 小時額度與重置時間。
+# 回傳應等待到的時間；額度足夠時回傳 $null。$Force 表示已確定撞到上限，取最近的重置時間。
+function Get-AgyQuotaWait([switch]$Force) {
+    $ErrorActionPreference = 'Continue'
+    try {
+        $u = ((& agy usage --json 2>$null) -join "`n") | ConvertFrom-Json
+    } catch { return $null }
+    if (-not $u -or -not $u.command -or -not $u.command.data) { return $null }
+    $resets = @()
+    $all = @()
+    foreach ($g in $u.command.data.groups) {
+        if ($g.name -notmatch 'Gemini') { continue }   # agy 預設使用 Gemini 群組
+        foreach ($b in $g.buckets) {
+            if (-not $b.reset_time) { continue }
+            $t = ([datetime]::Parse($b.reset_time, [Globalization.CultureInfo]::InvariantCulture,
+                    [Globalization.DateTimeStyles]::AdjustToUniversal -bor [Globalization.DateTimeStyles]::AssumeUniversal)).ToLocalTime()
+            $all += $t
+            if ([double]$b.remaining_fraction -lt 0.03) { $resets += $t }
+        }
+    }
+    if ($resets.Count -gt 0) { return ($resets | Sort-Object -Descending | Select-Object -First 1).AddMinutes(3) }
+    if ($Force -and $all.Count -gt 0) { return ($all | Sort-Object | Select-Object -First 1).AddMinutes(3) }
+    return $null
+}
+
+function Get-Head {
+    $ErrorActionPreference = 'Continue'
+    return ((git rev-parse HEAD 2>$null) -join '').Trim()
 }
 
 function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowed, [string]$Mode, [string]$Label) {
@@ -191,6 +290,7 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
         '--allowedTools') + $Allowed + @('--disallowedTools') + $Disallowed
     if ($hasPromptsFlag) { $cArgs += @('--permission-prompts', 'none') }
     Write-Log "Claude（$Label）開始…"
+    $ErrorActionPreference = 'Continue'
     $out = (& claude @cArgs 2>&1) -join "`n"
     $code = $LASTEXITCODE
     Set-Content -Path $log -Value $out -Encoding utf8
@@ -198,7 +298,50 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
     try { $result = $out | ConvertFrom-Json } catch { }
     $text = if ($result -and $result.result) { [string]$result.result } else { $out }
     $isErr = ($code -ne 0) -or ($result -and $result.is_error)
-    return [pscustomobject]@{ Code = $code; IsError = $isErr; Text = $text; Raw = $out; Log = $log }
+    return [pscustomobject]@{ Code = $code; IsError = $isErr; Text = $text; Raw = $out; Log = $log; Agent = 'claude' }
+}
+
+function Invoke-Agy([string]$Prompt, [string]$Label) {
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $log = Join-Path $LogDir "$Label-$stamp.json"
+    $errLog = Join-Path $LogDir "$Label-$stamp.stderr.txt"
+    $before = Get-Head
+    Write-Log "agy（$Label）開始…"
+    $ErrorActionPreference = 'Continue'
+    $out = (& agy -p $Prompt --output-format json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog) -join "`n"
+    $code = $LASTEXITCODE
+    Set-Content -Path $log -Value $out -Encoding utf8
+    $stderr = if (Test-Path $errLog) { (Get-Content $errLog -Raw -Encoding utf8) } else { '' }
+    $result = $null
+    try { $result = $out | ConvertFrom-Json } catch { }
+    $text = ''
+    if ($result) {
+        $text = [string]$result.response
+        if ($result.error) { $text += "`n" + ($result.error | ConvertTo-Json -Compress -Depth 5) }
+        if ($result.denied_actions) {
+            $d = ($result.denied_actions | ForEach-Object { "$($_.action)/$($_.display_name)" }) -join ', '
+            Write-Log "agy 有工具被拒絕：$d（詳見 $errLog；若是正常需要，請把規則加進 autopilot.ps1 的 AgySettings）"
+        }
+    } else { $text = $out }
+    $committed = ((Get-Head) -ne $before)
+    $declared = $text -match '(NOTHING_TO_DO|BLOCKED)'
+    $ok = ($code -eq 0) -and $result -and ($result.status -eq 'SUCCESS') -and ($committed -or $declared)
+    if (-not $ok -and $result -and $result.status -eq 'SUCCESS' -and -not $committed) {
+        Write-Log 'agy 回報完成但沒有產生新的 commit，視為失敗。'
+    }
+    return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed }
+}
+
+function Invoke-Developer {
+    if ($Dev -eq 'agy') {
+        $wait = Get-AgyQuotaWait
+        if ($wait) { Wait-Until $wait 'agy 額度用完'; return $null }
+        return Invoke-Agy $TaskPrompt 'dev'
+    }
+    $before = Get-Head
+    $r = Invoke-Claude $TaskPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'dev'
+    $r | Add-Member -NotePropertyName Committed -NotePropertyValue ((Get-Head) -ne $before)
+    return $r
 }
 
 function Get-PendingReviewCount {
@@ -210,7 +353,9 @@ function Get-PendingReviewCount {
 $script:failStreak = 0
 function Complete-Run($r, [string]$what) {
     if ($r.IsError -and ((Test-IsLimit $r.Text) -or (Test-IsLimit $r.Raw))) {
-        $reset = Get-LimitResetTime ($r.Text + "`n" + $r.Raw)
+        $reset = $null
+        if ($r.Agent -eq 'agy') { $reset = Get-AgyQuotaWait -Force }
+        else { $reset = Get-LimitResetTime ($r.Text + "`n" + $r.Raw) }
         if (-not $reset) { $reset = (Get-Date).AddMinutes(30) }
         Wait-Until $reset "已達用量上限（$what）"
         return $false
@@ -228,7 +373,31 @@ function Complete-Run($r, [string]$what) {
     return $true
 }
 
+# main 是否健康：flutter analyze 與 flutter test 都通過。回傳失敗說明，健康則回傳 $null。
+function Test-Health {
+    $ErrorActionPreference = 'Continue'
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    Write-Log '檢查 flutter analyze / flutter test…'
+    $a = (& flutter analyze 2>&1) -join "`n"; $aCode = $LASTEXITCODE
+    Set-Content -Path (Join-Path $LogDir "health-analyze-$stamp.log") -Value $a -Encoding utf8
+    if ($aCode -ne 0) { return 'flutter analyze 有問題' }
+    $t = (& flutter test 2>&1) -join "`n"; $tCode = $LASTEXITCODE
+    Set-Content -Path (Join-Path $LogDir "health-test-$stamp.log") -Value $t -Encoding utf8
+    if ($tCode -ne 0) { return 'flutter test 有測試失敗' }
+    Write-Log 'analyze / test 都通過。'
+    return $null
+}
+
+function Invoke-Debug([string]$why) {
+    if (-not $useDebug) { return }
+    Write-Log "改派 Claude 除錯：$why"
+    $prompt = $DebugPromptBase + "`n本次原因：$why。相關紀錄在 logs/autopilot/（最新的 health-*.log 或 dev-*.json）。"
+    $r = Invoke-Claude $prompt ($AllowedTools + @('Read(logs/**)')) $DisallowedTools 'acceptEdits' 'debug'
+    if (Complete-Run $r 'Claude 除錯') { $script:failStreak = 0 }
+}
+
 function Invoke-Review {
+    if (-not $useReview) { return }
     $n = Get-PendingReviewCount
     if ($n -eq 0) { return }
     Write-Log "審查者檢查 $n 個 commit…"
@@ -236,10 +405,9 @@ function Invoke-Review {
     [void](Complete-Run $r '審查')
 }
 
-# ---------- Gemini 跨模型審查（只在重要時） ----------
+# ---------- Gemini 跨模型審查（只在 -Dev claude 時；agy 開發時開發與審查本來就是不同模型） ----------
 $gemini = Get-Command gemini -ErrorAction SilentlyContinue
-$useGemini = $useReview -and $gemini -and $env:GEMINI_API_KEY
-if ($useReview -and -not $useGemini) { Write-Log 'Gemini 審查未啟用（需要 Gemini CLI 與 GEMINI_API_KEY）。' }
+$useGemini = $useReview -and ($Dev -eq 'claude') -and $gemini -and $env:GEMINI_API_KEY
 $QueuePath = Join-Path $Root 'docs\reviews\QUEUE.md'
 $MilestonePath = Join-Path $Root 'docs\reviews\MILESTONES.md'
 $GeminiInput = Join-Path $Root 'docs\reviews\_gemini_input'
@@ -266,6 +434,7 @@ function Get-UnreviewedMilestones {
 
 function Invoke-Gemini([string]$Prompt, [string]$Label) {
     # 回傳：ok / limit / error。執行後自動還原 Gemini 在 docs/reviews/ 以外的任何改動。
+    $ErrorActionPreference = 'Continue'
     $before = @(git status --porcelain --untracked-files=all | ForEach-Object { $_.Substring(3) })
     $gArgs = @('-p', $Prompt)
     $gHelp = (& gemini --help 2>&1) -join "`n"
@@ -305,7 +474,7 @@ function Invoke-GeminiIfImportant {
         $list = ($commits | ForEach-Object { "- $_ → docs/reviews/$today-$($_.Substring(0,7))-gemini.md" }) -join "`n"
         $prompt = @"
 你是 Star Note（觀星手帖）的跨模型審查者（Gemini）。開發與第一輪審查都由 Claude 完成，你的價值是找出 Claude 可能共同忽略的盲點。
-先讀 GEMINI.md、docs/reviews/README.md、CLAUDE.md、docs/design/DESIGN.md。
+先讀 docs/reviews/REVIEWER.md、docs/reviews/README.md、AGENTS.md、docs/design/DESIGN.md。
 以下 commit 被標為重要，變更內容在 docs/reviews/_gemini_input/<commit>.diff，也可以讀取專案中任何相關檔案了解上下文；
 同一 commit 的 Claude 審查檔在 docs/reviews/ 中（檔名含 commit 前 7 碼），請避免重複，專注在它沒發現的問題。
 每個 commit 寫一份審查檔，路徑如下（照 README 格式，reviewer: gemini；有需修正的問題 status: open，否則 status: resolved 並註明無問題）：
@@ -333,7 +502,7 @@ $list
         $file = "docs/reviews/$today-$phase-milestone-gemini.md"
         $prompt = @"
 你是 Star Note（觀星手帖）的跨模型審查者（Gemini）。專案的 $phase 階段剛全部完成，請做一次整體審查。
-先讀 GEMINI.md、docs/reviews/README.md、CLAUDE.md、docs/PROJECT_PLAN.md、docs/design/DESIGN.md、docs/TASKS.md，
+先讀 docs/reviews/REVIEWER.md、docs/reviews/README.md、AGENTS.md、docs/PROJECT_PLAN.md、docs/design/DESIGN.md、docs/TASKS.md，
 再瀏覽 lib/、test/ 等程式碼；近期 commit 紀錄在 docs/reviews/_gemini_input/git-log.txt。
 從資深工程師與產品設計師角度審查：架構、天文計算正確性與測試、太陽安全、隱私、介面是否有 AI 味、多語系、可維護性，
 並確認 $phase 的完成標準（見 PROJECT_PLAN §6）是否真的達成。依嚴重度排序，每項附檔案位置與建議改法。
@@ -350,21 +519,39 @@ $list
     }
 }
 
-# ---------- 上傳到 GitHub（由腳本執行，AI 本身不能 push；只做一般 push，絕不強制覆蓋） ----------
-function Push-Remote {
+# ---------- 與 GitHub 同步（由腳本執行，AI 本身不能 push；只做一般 pull/push，絕不強制覆蓋） ----------
+function Sync-Remote {
     # git 會把一般進度訊息寫到 stderr；PS 5.1 在 Stop 模式下會把它當成致命錯誤而結束整個腳本
+    $ErrorActionPreference = 'Continue'
+    if ($Lane) { return }
+    if (-not (git remote 2>$null | Select-String -SimpleMatch 'origin')) { return }
+    if (Test-Path (Join-Path (git rev-parse --git-dir) 'MERGE_HEAD')) { return }
+    $branch = ((git rev-parse --abbrev-ref HEAD 2>$null) -join '').Trim()
+    git fetch -q origin $branch 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) { Write-Log '從 GitHub 取得最新進度失敗（下一輪再試）。'; return }
+    $behind = ((git rev-list --count "HEAD..origin/$branch" 2>$null) -join '').Trim()
+    if (-not $behind -or $behind -eq '0') { return }
+    $out = (git merge --ff-only "origin/$branch" 2>&1) -join "`n"
+    if ($LASTEXITCODE -eq 0) { Write-Log "已從 GitHub 同步 $behind 個 commit。"; return }
+    $out = (git merge --no-edit "origin/$branch" 2>&1) -join "`n"
+    if ($LASTEXITCODE -eq 0) { Write-Log "已合併 GitHub 上的 $behind 個 commit。"; return }
+    git merge --abort 2>$null | Out-Null
+    Write-Log "從 GitHub 合併時有衝突或工作區有未提交改動，已取消（需要人工處理）：$out"
+}
+
+function Push-Remote {
     $ErrorActionPreference = 'Continue'
     if (-not (git remote 2>$null | Select-String -SimpleMatch 'origin')) { return }
     $out = (git push origin HEAD 2>&1) -join "`n"
     if ($LASTEXITCODE -eq 0) { Write-Log '已上傳到 GitHub。' }
-    else { Write-Log "上傳 GitHub 失敗（下一輪再試）：$out" }
+    else { Write-Log "上傳 GitHub 失敗（下一輪先同步再試）：$out" }
 }
 
-# ---------- 多線合併（一般 merge，絕不 reset / 強制） ----------
+# ---------- 多線合併（舊；一般 merge，絕不 reset / 強制） ----------
 function Sync-Lanes {
-    $ErrorActionPreference = 'Continue'   # 同 Push-Remote：git merge 的 stderr 不可結束腳本
+    $ErrorActionPreference = 'Continue'
     if (Test-Path (Join-Path (git rev-parse --git-dir) 'MERGE_HEAD')) {
-        return   # 上一輪留下未完成的合併，交給 Claude 處理
+        return   # 上一輪留下未完成的合併，交給開發者處理
     }
     if ($Lane) {
         if ((git rev-list --count 'HEAD..main') -eq '0') { return }
@@ -385,25 +572,50 @@ function Sync-Lanes {
 }
 
 # ---------- 主迴圈 ----------
-$who = if ($Lane) { "支線 $Lane" } else { '主線' }
-Write-Log "自動接力啟動（$who，專案：$Root）。建立 scripts\STOP 檔案即可停止。"
+$who = if ($Lane) { "支線 $Lane" } elseif ($ReviewOnly) { '只審查' } else { "主線（開發：$Dev）" }
+$extras = @(); if ($useReview) { $extras += '審查' }; if ($useDebug) { $extras += '除錯' }
+Write-Log ("自動接力啟動（{0}；Claude：{1}；專案：{2}）。建立 scripts\STOP 檔案即可停止。" -f $who, ($(if ($extras) { $extras -join '、' } else { '不使用' })), $Root)
 $done = 0
 while (-not (Test-Path $StopFile)) {
   try {
+    Sync-Remote
     Sync-Lanes
+
+    if ($ReviewOnly) {
+        $before = Get-Head
+        Invoke-Review
+        $bad = if ($useDebug) { Test-Health } else { $null }
+        if ($bad) { Invoke-Debug "main 上 $bad" }
+        if ((Get-Head) -ne $before) { Push-Remote }
+        if ($Once) { break }
+        Wait-Until (Get-Date).AddMinutes(30) '等待下一批待審 commit'
+        continue
+    }
+
     if ((Get-OpenTaskCount) -eq 0) {
-        if ($useReview) { Invoke-Review; Invoke-GeminiIfImportant }
+        Invoke-Review; Invoke-GeminiIfImportant
         Push-Remote
         if ($Once) { break }
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
         continue
     }
 
-    $r = Invoke-Claude $TaskPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'dev'
-    if (-not (Complete-Run $r '開發')) { if ($Once) { break } else { continue } }
+    $r = Invoke-Developer
+    if (-not $r) { if ($Once) { break } else { continue } }   # 在等額度
+    if (-not (Complete-Run $r '開發')) {
+        if ($useDebug -and $script:failStreak -ge $DebugAfter) {
+            Invoke-Debug "開發者（$Dev）連續 $($script:failStreak) 次失敗或沒有產生 commit"
+            Push-Remote
+        }
+        if ($Once) { break } else { continue }
+    }
     $done++
 
-    if ($useReview -and ($Once -or ($done % $ReviewEvery -eq 0))) { Invoke-Review; Invoke-GeminiIfImportant }
+    if ($r.Committed -and $useDebug) {
+        $bad = Test-Health
+        if ($bad) { Invoke-Debug "開發者 commit 後 $bad" }
+    }
+    if ($Once -or ($done % $ReviewEvery -eq 0)) { Invoke-Review; Invoke-GeminiIfImportant }
     Push-Remote
     if ($Once) { break }
     if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
