@@ -4,6 +4,9 @@
 
 @AGENTS.md
 
+## 終端機手動模式（2026-12-13 起的主要用法）
+使用者在終端機執行 `claude` 時：先讀 `docs/CONTEXT.md`，再照 `docs/roles/CLAUDE_CODE.md` 工作。
+
 ## Claude 在這個專案做什麼
 自 2026-12-13 起，**開發交給 agy**，Claude Code 負責**審查**與**除錯**。
 

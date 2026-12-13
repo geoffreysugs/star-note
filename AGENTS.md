@@ -2,6 +2,9 @@
 
 給時間與地點，產生觀測清單（夜空、太陽、光譜、天象）的 Windows + Android App。
 
+> **每次開新對話先讀 `docs/CONTEXT.md`（背景與目前狀態）。**
+> agy（開發者）接著讀 `docs/roles/AGY.md`；Claude Code（審查／除錯）接著讀 `docs/roles/CLAUDE_CODE.md`。
+
 - 完整計畫：`docs/PROJECT_PLAN.md`
 - 設計準則（必讀，去 AI 味）：`docs/design/DESIGN.md`
 - 任務清單與進度：`docs/TASKS.md`
@@ -32,7 +35,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
    - 大型架構調整（資料庫結構、狀態管理、目錄重組）
 7. 卡住（缺工具、缺帳號、需要使用者決定）：任務標 `[!]` 並在 `docs/BLOCKERS.md` 寫清楚需要使用者做什麼，然後換下一個任務。**不要猜測使用者的帳號、金鑰或個人資料。**
 8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（本 repo 根目錄）以外的任何東西**（開發工具安裝於 `C:\dev` 除外）。
-9. 禁止：`git push`（任何形式）、`git reset --hard`、`git clean`、刪除使用者資料、修改 `.claude/` 或 `~/.gemini/` 的權限設定、停用測試讓它通過、把 API 金鑰寫進程式碼。
+9. 禁止：自行 `git push`（無人值守時一律不可；手動模式只有使用者在對話中明確說「push」時才可一般 push）、`git push --force`、`git reset --hard`、`git clean`、刪除使用者資料、修改 `.claude/` 或 `~/.gemini/` 的權限設定、停用測試讓它通過、把 API 金鑰寫進程式碼。
 10. UI 工作：先重讀 `docs/design/DESIGN.md`，完成後跑一次其中的審美檢查清單並記在 DEVLOG。
 11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
 12. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。

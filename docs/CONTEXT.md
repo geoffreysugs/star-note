@@ -1,0 +1,69 @@
+# 背景資料（給 agy 與 Claude Code 的共同起點）
+
+> 每次在終端機開新對話，先讀這份，再讀自己的角色檔：
+> agy → `docs/roles/AGY.md`；Claude Code → `docs/roles/CLAUDE_CODE.md`。
+> 每次對話結束前，更新本檔最下方的「目前狀態」。
+
+## 1. 專案一句話
+Star Note（觀星手帖）：輸入時間與地點，產生排好順序的觀測清單（夜空、太陽、光譜、天象），附天文攝影軟體教學。
+Windows + Android，Flutter 單一程式碼，完全免費，繁中 + 英文。詳細計畫：`docs/PROJECT_PLAN.md`。
+
+## 2. 該讀哪些檔
+| 檔案 | 內容 |
+|---|---|
+| `AGENTS.md` | 專案說明、技術棧、**開發規則 13 條**（兩邊都要遵守） |
+| `CLAUDE.md` | Claude 的審查／除錯角色 |
+| `docs/TASKS.md` | 任務清單：`[ ]` 未開始、`[~]` 進行中、`[x]` 完成、`[!]` 被阻擋 |
+| `docs/DEVLOG.md` | 工作日誌（最新在最上面） |
+| `docs/design/DESIGN.md` | 設計準則（去 AI 味）；UI 工作前必讀 |
+| `docs/reviews/` | 審查意見；`QUEUE.md` 是待審清單；`REVIEWER.md` 是審查者規則 |
+| `docs/BLOCKERS.md` | 需要使用者本人處理的事 |
+| `docs/COLLABORATION.md` | 自動接力腳本（autopilot）的說明 |
+
+## 3. 分工
+| 角色 | 誰 | 做什麼 |
+|---|---|---|
+| 開發者 | **agy**（Antigravity CLI） | 寫程式、測試、commit；先處理 `status: open` 的審查意見 |
+| 審查者 + 除錯 | **Claude Code** | 審查 QUEUE 裡的 commit、寫審查檔；analyze/test 壞掉或 agy 卡住時修好 |
+| 決策、帳號、上傳 | **使用者** | BLOCKERS、登入、授權、決定方向 |
+
+兩邊不直接對話，**一律透過檔案交接**：
+```
+agy 完成任務 → commit → QUEUE.md 加一行「- [ ] <hash> <範圍>」
+Claude 審查 → docs/reviews/<日期>-<hash>.md（有問題 status: open）→ QUEUE 打勾 → commit
+agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（註明 commit）
+```
+
+## 4. 使用方式（2026-12-13 起：使用者在終端機手動操作，常常是遠端）
+- 使用者開 Windows Terminal，`cd` 到專案資料夾，執行 `agy` 或 `claude`，貼上開場提示詞。
+- **同一時間只讓一方改程式**。Claude 審查時只寫 `docs/reviews/`，可以和 agy 錯開進行。
+- 自動接力（`scripts/autopilot.ps1`）目前**沒有在跑**。若之後啟動它，手動開發前要先建立 `scripts\STOP` 停掉它。
+- **git push**：AI 不自己 push。對話結束時提醒使用者還有幾個 commit 沒上傳；只有使用者在對話中明確說「push」時才執行 `git push origin main`（一般 push，絕不 `--force`）。
+- 使用者常不在電腦前：回報要**短、先講結論**，需要使用者做的事單獨列出。
+
+## 5. 環境（桌機）
+- 專案：`C:\Users\蘇靖飛\Desktop\STAR NOTE`（git main，遠端 `geoffreysugs/star-note`，私人）
+- Windows 10 Home、Pentium G5400（2 核，建置偏慢：Windows 建置約 80 秒、全部測試約 35 秒）、24 GB RAM
+- Flutter 3.50.2 / Dart 3.14.2（`C:\dev\flutter`）；VS 2022 C++；Python 3.13 + `tool\.venv`（skyfield、numpy、fonttools、brotli）
+- Android：只裝了命令列工具（`C:\dev\android-sdk`），**SDK 本體未裝**（等使用者同意授權，BLOCKERS B12）→ 需要 Android 的任務先標 `[!]`
+- JAVA_HOME = Android Studio 內建 JBR（Java 25，建 APK 時可能要換 17/21，到時再確認）
+- Shell 是 Windows PowerShell 5.1：沒有 `&&`（用 `;`）、含中文的 `.ps1` 要存 UTF-8 **含 BOM**、原生指令寫 stderr 在 `$ErrorActionPreference='Stop'` 下會變成錯誤
+
+## 6. 檔案範圍與禁止事項（摘要，完整見 AGENTS.md）
+- 只改專案資料夾內的檔案；開發工具可裝在 `C:\dev`。電腦上其他檔案可讀不可改。
+- 禁止：`git push --force`、`git reset --hard`、`git clean`、停用或刪測試讓它通過、把金鑰寫進程式、猜使用者的帳號或個資。
+- 帳號、金鑰、授權同意、上架 → 寫進 BLOCKERS，交給使用者。
+- 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
+
+## 7. 目前狀態（每次對話結束時更新這一節）
+更新時間：2026-12-13（Claude Code，桌機設定完成時）
+
+- **進度**：P0 全部完成；支線 data（T1.1/1.2/1.4/1.6/1.10）與 content（TC.1–TC.10）完成；P1 進行中。
+- **下一個任務**：T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）。
+- **待處理審查（status: open）**，agy 開工時先處理：
+  1. `docs/reviews/2026-12-13-7609962.md`（低）：未知時區被替換成 `Etc/GMT±N` 後，任何一次存檔就會寫回檔案，下次啟動提示消失、夏令時間差 1 小時。建議載入後依座標用 `grid.zoneAt` 重查，並補測試。
+  2. `docs/reviews/2026-12-13-f38731e.md`（低）：整晚排程的貪婪法會排入貢獻為負的目標（等很久看勉強可見的）。建議只接受 key > 0 或局部搜尋加「移除」動作，並補測試。
+- **待審 commit**：無（QUEUE 全部已勾）。
+- **未上傳**：本機比 GitHub 多幾個 commit（流程設定），等使用者說 push。
+- **最近一次驗證**：`flutter analyze` 無問題、`flutter test` 357 項全過、Windows debug 建置通過。
+- **使用者待辦**：BLOCKERS B12（Android SDK 授權，晚點再做）。
