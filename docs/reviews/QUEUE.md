@@ -28,3 +28,4 @@
 - [x] 6430d01 T1.3c 地名搜尋 Nominatim（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、site_editor_page.dart、site_controller.dart LocationScope、app.dart、l10n、AndroidManifest INTERNET 權限、測試）；外部服務送出搜尋文字（隱私）與 Android 權限 [important] → 2026-12-13-6430d01.md
 - [x] 7609962 審查 d0cfe8d 修正：地點檔讀取失敗時仍能啟動、未知時區替換、無資料夾提示（lib/core/geo/observing_site.dart、site_store.dart、lib/features/location/、main.dart、l10n、測試）；使用者資料檔不被覆蓋 [important] → 2026-12-13-7609962.md
 - [x] 1fe25f6 審查 6430d01 修正：地名搜尋所有連線/解碼錯誤都結束搜尋、隱私說明補上語言與 IP（lib/core/geo/place_search.dart、lib/features/location/place_search_page.dart、l10n、測試）；外部服務隱私文案 [important] → 2026-12-13-1fe25f6.md
+- [ ] d1cd4f2 T1.13〔支線:icon〕Windows App 圖示與標題列深淺色切換（tool/icon/build_windows_icon.py、windows/runner/resources/app_icon.ico、windows/runner/flutter_window.{h,cpp}、win32_window.{h,cpp}、lib/features/settings/window_chrome.dart、appearance_controller.dart、test/features/settings/window_chrome_test.dart）
