@@ -37,7 +37,7 @@
   - [x] T1.3c 地名搜尋（Nominatim：遵守使用政策——每秒 ≤ 1 次、識別用 User-Agent、不自動完成、結果快取；顯示 © OpenStreetMap 標示）（lib/core/geo/place_search.dart NominatimPlaceSearch：全 App 共用一個實例排隊限速、同查詢合併、LRU 50 筆記憶體快取（依語言分）、失敗不快取；dart:io 直連不加套件；編輯頁「用地名搜尋」→ 搜尋頁按 Enter/按鈕才送出，選結果填入座標，名稱空白時帶入；海拔需自填；Android 加 INTERNET 權限）
   - [x] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）（lib/core/geo/map_tiles.dart 封裝 OSM 圖磚政策與座標正規化、三套外觀圖磚濾鏡；lib/features/location/map_picker_page.dart 地圖點選頁：自繪黃銅十字準星、縮放與置中控制、自動解析時區、離線/圖磚錯誤提示、© OpenStreetMap 標示與隱私說明；編輯頁加入「在地圖上點選」入口；測試以記憶體假 TileProvider 注入不連網）
   - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
-- [ ] T1.5 設備檔與設定精靈（常見器材預設清單）
+- [x] T1.5 設備檔與設定精靈（常見器材預設清單）（lib/core/equipment/ EquipmentProfile/EquipmentBook/EquipmentPresets 12 種常見器材/FileEquipmentStore 存 equipment.json，轉接 ObservabilityModel 的 Instrument 與太陽濾鏡標記；lib/features/equipment/ EquipmentController/EquipmentPage/EquipmentEditorPage/三步驟 SetupWizardPage 地點→設備→經驗程度；含多語系與 23 項單元/元件測試）
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
 - [ ] T1.9 目標卡片與詳細頁

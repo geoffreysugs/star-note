@@ -440,4 +440,345 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapRecenter => 'Center on chosen point';
+
+  @override
+  String get homeNoEquipment => 'No equipment selected (naked eye)';
+
+  @override
+  String get homeChooseEquipment => 'Equipment';
+
+  @override
+  String get homeOpenWizard => 'Setup wizard';
+
+  @override
+  String get equipmentTitle => 'Equipment';
+
+  @override
+  String get equipmentAdd => 'Add';
+
+  @override
+  String get equipmentWizardAction => 'Setup wizard';
+
+  @override
+  String get equipmentEmpty =>
+      'No equipment profiles saved yet. Scoring defaults to the unaided eye until you add a setup or pick one from the common list.';
+
+  @override
+  String get equipmentInUse => 'In use';
+
+  @override
+  String get equipmentEdit => 'Edit';
+
+  @override
+  String get equipmentSaveFailed =>
+      'Could not save equipment changes. Try again.';
+
+  @override
+  String equipmentSetAside(String path) {
+    return 'The saved equipment file could not be read. It was renamed to $path, and the list started empty.';
+  }
+
+  @override
+  String get equipmentReadFailed =>
+      'Could not open the saved equipment file (it may be in use by another program). The file was left untouched; changes made now will not be saved.';
+
+  @override
+  String get equipmentSessionOnly =>
+      'This device did not provide a private storage folder. Equipment changes will be lost when the app closes.';
+
+  @override
+  String get equipmentNewTitle => 'Add equipment';
+
+  @override
+  String get equipmentEditTitle => 'Edit equipment';
+
+  @override
+  String get equipmentPresetsHeading => 'Common instruments';
+
+  @override
+  String get equipmentPresetFill => 'Fill from common list';
+
+  @override
+  String get equipmentPresetFilled =>
+      'Specifications filled from preset. Adjust any field if your setup differs.';
+
+  @override
+  String get equipmentName => 'Name';
+
+  @override
+  String get equipmentNameHint => 'e.g. 8-inch Dobsonian, 10×50 binoculars';
+
+  @override
+  String get equipmentOpticsKind => 'Instrument type';
+
+  @override
+  String get opticsNakedEye => 'Naked eye';
+
+  @override
+  String get opticsBinoculars => 'Binoculars';
+
+  @override
+  String get opticsTelescope => 'Telescope';
+
+  @override
+  String get equipmentAperture => 'Aperture (mm)';
+
+  @override
+  String get equipmentMagnification => 'Magnification (×)';
+
+  @override
+  String get equipmentFocalLength => 'Focal length (mm, optional)';
+
+  @override
+  String get equipmentEyepieces => 'Eyepieces (mm, comma-separated, optional)';
+
+  @override
+  String get equipmentEyepiecesHint => 'e.g. 25, 10, 6';
+
+  @override
+  String get equipmentCameraHeading => 'Camera (optional)';
+
+  @override
+  String get equipmentSensorWidth => 'Sensor width (mm)';
+
+  @override
+  String get equipmentSensorHeight => 'Sensor height (mm)';
+
+  @override
+  String get equipmentPixelSize => 'Pixel size (µm)';
+
+  @override
+  String get equipmentMountHeading => 'Mount and guiding';
+
+  @override
+  String get equipmentEquatorialMount => 'Equatorial tracking mount';
+
+  @override
+  String get equipmentGuider => 'Autoguider';
+
+  @override
+  String get equipmentFiltersHeading => 'Filters';
+
+  @override
+  String get equipmentSolarFiltersSubheading => 'Solar filters';
+
+  @override
+  String get equipmentSolarFilterWarning =>
+      'Only check a solar filter if you use a certified, undamaged filter mounted in front of the objective. Never observe the Sun without proper filtration.';
+
+  @override
+  String get equipmentNightFiltersSubheading => 'Night-sky filters';
+
+  @override
+  String get filterSolarWhiteLight => 'White-light solar film';
+
+  @override
+  String get filterSolarHAlpha => 'Solar H-alpha';
+
+  @override
+  String get filterSolarCaK => 'Solar Ca-K';
+
+  @override
+  String get filterLightPollution => 'Light pollution (CLS / broadband)';
+
+  @override
+  String get filterUhc => 'UHC';
+
+  @override
+  String get filterOiii => 'OIII';
+
+  @override
+  String get filterDualBand => 'Dual-band (Hα + OIII)';
+
+  @override
+  String get filterHAlpha => 'H-alpha (deep-sky)';
+
+  @override
+  String get filterSii => 'SII';
+
+  @override
+  String get equipmentSpectrographHeading => 'Spectroscopy';
+
+  @override
+  String get spectrographNone => 'None';
+
+  @override
+  String get spectrographGrating => 'Transmission grating (R ≈ 100)';
+
+  @override
+  String get spectrographHighRes => 'Slit spectrograph (R ≈ 1000+)';
+
+  @override
+  String get equipmentSummaryHeading => 'Optical summary';
+
+  @override
+  String get equipmentGainLabel => 'Mag gain';
+
+  @override
+  String get equipmentFocalRatioLabel => 'Focal ratio';
+
+  @override
+  String get equipmentPowersLabel => 'Eyepiece powers';
+
+  @override
+  String get equipmentCameraFovLabel => 'Camera FOV';
+
+  @override
+  String get equipmentSolarSafeTag => 'Solar filter';
+
+  @override
+  String get equipmentSave => 'Save';
+
+  @override
+  String get equipmentDelete => 'Delete this profile';
+
+  @override
+  String equipmentDeleteConfirm(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get equipmentDeleteBody => 'This cannot be undone.';
+
+  @override
+  String get equipmentDeleteAction => 'Delete';
+
+  @override
+  String get equipmentErrorName => 'Enter a name.';
+
+  @override
+  String equipmentErrorNameLong(int max) {
+    return 'Name can be at most $max characters.';
+  }
+
+  @override
+  String get equipmentErrorAperture =>
+      'Aperture must be between 7 and 2000 mm.';
+
+  @override
+  String get equipmentErrorMagnification =>
+      'Magnification must be between 1 and 200×.';
+
+  @override
+  String get equipmentErrorFocalLength =>
+      'Focal length must be between 50 and 20000 mm.';
+
+  @override
+  String get equipmentErrorEyepieces =>
+      'Enter eyepiece focal lengths in mm (1–100), separated by commas.';
+
+  @override
+  String get equipmentErrorCameraIncomplete =>
+      'Fill all three camera fields, or leave them all blank.';
+
+  @override
+  String get equipmentErrorCameraSensor =>
+      'Sensor width and height must be between 1 and 100 mm.';
+
+  @override
+  String get equipmentErrorCameraPixel =>
+      'Pixel size must be between 0.5 and 50 µm.';
+
+  @override
+  String get presetNakedEye => 'Naked eye';
+
+  @override
+  String get presetBino7x50 => '7×50 binoculars';
+
+  @override
+  String get presetBino10x50 => '10×50 binoculars';
+
+  @override
+  String get presetRefractor70 => '70mm f/10 refractor';
+
+  @override
+  String get presetRefractor80Ed => '80mm f/6 ED refractor';
+
+  @override
+  String get presetRefractor102Ed => '102mm f/7 ED refractor';
+
+  @override
+  String get presetNewtonian130 => '130mm f/5 Newtonian';
+
+  @override
+  String get presetDobsonian150 => '150mm f/8 Dobsonian (6\")';
+
+  @override
+  String get presetDobsonian200 => '200mm f/6 Dobsonian (8\")';
+
+  @override
+  String get presetSct203 => '203mm f/10 SCT (8\")';
+
+  @override
+  String get presetDobsonian254 => '254mm f/4.7 Dobsonian (10\")';
+
+  @override
+  String get presetSmart50 => '50mm f/5 smart telescope';
+
+  @override
+  String get experienceHeading => 'Experience level';
+
+  @override
+  String get experienceBeginner => 'Beginner';
+
+  @override
+  String get experienceBeginnerDesc =>
+      'Plain-language directions, difficulty ratings, and essential times. You can switch to advanced mode anytime.';
+
+  @override
+  String get experienceAdvanced => 'Advanced';
+
+  @override
+  String get experienceAdvancedDesc =>
+      'Full coordinates, airmass, surface brightness, limiting magnitude margins, and scoring parameters.';
+
+  @override
+  String get wizardTitle => 'Setup wizard';
+
+  @override
+  String wizardStepCounter(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get wizardStepLocation => 'Location';
+
+  @override
+  String get wizardStepLocationIntro =>
+      'Choose where you observe from so rise, set, twilight, and light-pollution figures match your sky.';
+
+  @override
+  String get wizardLocationCurrent => 'Current observing site';
+
+  @override
+  String get wizardLocationAdd => 'Add a location';
+
+  @override
+  String get wizardLocationManage => 'Choose or edit locations';
+
+  @override
+  String get wizardStepEquipment => 'Equipment';
+
+  @override
+  String get wizardStepEquipmentIntro =>
+      'Pick a common instrument to start, or add your own. This filters out targets too faint for your aperture.';
+
+  @override
+  String get wizardEquipmentCustom => 'Add custom equipment';
+
+  @override
+  String get wizardStepExperience => 'Experience';
+
+  @override
+  String get wizardStepExperienceIntro =>
+      'Choose how much detail you want on the observing list. Both modes use the same calculations and can be switched anytime.';
+
+  @override
+  String get wizardBack => 'Back';
+
+  @override
+  String get wizardNext => 'Next';
+
+  @override
+  String get wizardFinish => 'Finish';
 }

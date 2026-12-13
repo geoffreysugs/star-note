@@ -899,6 +899,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Center on chosen point'**
   String get mapRecenter;
+
+  /// Shown on home when no equipment profile has been saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment selected (naked eye)'**
+  String get homeNoEquipment;
+
+  /// Button on home that opens the equipment profiles page.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get homeChooseEquipment;
+
+  /// Button on home that opens the three-step setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup wizard'**
+  String get homeOpenWizard;
+
+  /// Title of the equipment profiles page.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get equipmentTitle;
+
+  /// AppBar button to add a new equipment profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get equipmentAdd;
+
+  /// Button to launch the setup wizard from the equipment page.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup wizard'**
+  String get equipmentWizardAction;
+
+  /// Shown when the equipment list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment profiles saved yet. Scoring defaults to the unaided eye until you add a setup or pick one from the common list.'**
+  String get equipmentEmpty;
+
+  /// Badge marking the currently selected equipment profile.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get equipmentInUse;
+
+  /// Button on an equipment row to edit that profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get equipmentEdit;
+
+  /// Snackbar when saving equipment fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save equipment changes. Try again.'**
+  String get equipmentSaveFailed;
+
+  /// Notice when a corrupt equipment.json was moved aside.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved equipment file could not be read. It was renamed to {path}, and the list started empty.'**
+  String equipmentSetAside(String path);
+
+  /// Notice when equipment.json could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the saved equipment file (it may be in use by another program). The file was left untouched; changes made now will not be saved.'**
+  String get equipmentReadFailed;
+
+  /// Notice when equipment is kept in memory only.
+  ///
+  /// In en, this message translates to:
+  /// **'This device did not provide a private storage folder. Equipment changes will be lost when the app closes.'**
+  String get equipmentSessionOnly;
+
+  /// Title of the equipment editor when creating a new profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add equipment'**
+  String get equipmentNewTitle;
+
+  /// Title of the equipment editor when editing an existing profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit equipment'**
+  String get equipmentEditTitle;
+
+  /// Heading for the list of common equipment presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Common instruments'**
+  String get equipmentPresetsHeading;
+
+  /// Button in the editor to pick a preset and prefill fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from common list'**
+  String get equipmentPresetFill;
+
+  /// Snackbar after filling the editor from a preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications filled from preset. Adjust any field if your setup differs.'**
+  String get equipmentPresetFilled;
+
+  /// Label of the equipment profile name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get equipmentName;
+
+  /// Hint text for the equipment name field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 8-inch Dobsonian, 10×50 binoculars'**
+  String get equipmentNameHint;
+
+  /// Heading for choosing naked eye, binoculars, or telescope.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument type'**
+  String get equipmentOpticsKind;
+
+  /// Optics kind: unaided eye.
+  ///
+  /// In en, this message translates to:
+  /// **'Naked eye'**
+  String get opticsNakedEye;
+
+  /// Optics kind: binoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'Binoculars'**
+  String get opticsBinoculars;
+
+  /// Optics kind: telescope.
+  ///
+  /// In en, this message translates to:
+  /// **'Telescope'**
+  String get opticsTelescope;
+
+  /// Label for objective aperture in millimetres.
+  ///
+  /// In en, this message translates to:
+  /// **'Aperture (mm)'**
+  String get equipmentAperture;
+
+  /// Label for binocular magnification.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnification (×)'**
+  String get equipmentMagnification;
+
+  /// Label for telescope focal length in millimetres.
+  ///
+  /// In en, this message translates to:
+  /// **'Focal length (mm, optional)'**
+  String get equipmentFocalLength;
+
+  /// Label for telescope eyepiece focal lengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyepieces (mm, comma-separated, optional)'**
+  String get equipmentEyepieces;
+
+  /// Hint for eyepiece focal lengths input.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 25, 10, 6'**
+  String get equipmentEyepiecesHint;
+
+  /// Section heading for optional imaging camera fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera (optional)'**
+  String get equipmentCameraHeading;
+
+  /// Label for camera sensor width in millimetres.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor width (mm)'**
+  String get equipmentSensorWidth;
+
+  /// Label for camera sensor height in millimetres.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor height (mm)'**
+  String get equipmentSensorHeight;
+
+  /// Label for camera pixel pitch in micrometres.
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel size (µm)'**
+  String get equipmentPixelSize;
+
+  /// Section heading for mount and guider switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Mount and guiding'**
+  String get equipmentMountHeading;
+
+  /// Checkbox label for an equatorial mount.
+  ///
+  /// In en, this message translates to:
+  /// **'Equatorial tracking mount'**
+  String get equipmentEquatorialMount;
+
+  /// Checkbox label for an autoguider.
+  ///
+  /// In en, this message translates to:
+  /// **'Autoguider'**
+  String get equipmentGuider;
+
+  /// Section heading for optical filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get equipmentFiltersHeading;
+
+  /// Subheading for solar filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar filters'**
+  String get equipmentSolarFiltersSubheading;
+
+  /// Safety note shown next to solar filter checkboxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Only check a solar filter if you use a certified, undamaged filter mounted in front of the objective. Never observe the Sun without proper filtration.'**
+  String get equipmentSolarFilterWarning;
+
+  /// Subheading for night-sky filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Night-sky filters'**
+  String get equipmentNightFiltersSubheading;
+
+  /// Solar filter: white-light objective film or glass.
+  ///
+  /// In en, this message translates to:
+  /// **'White-light solar film'**
+  String get filterSolarWhiteLight;
+
+  /// Solar filter: dedicated narrowband H-alpha solar etalon.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar H-alpha'**
+  String get filterSolarHAlpha;
+
+  /// Solar filter: Calcium-K solar filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Ca-K'**
+  String get filterSolarCaK;
+
+  /// Night-sky filter: broadband light-pollution reduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution (CLS / broadband)'**
+  String get filterLightPollution;
+
+  /// Night-sky filter: Ultra High Contrast nebula filter.
+  ///
+  /// In en, this message translates to:
+  /// **'UHC'**
+  String get filterUhc;
+
+  /// Night-sky filter: doubly ionized oxygen narrowband.
+  ///
+  /// In en, this message translates to:
+  /// **'OIII'**
+  String get filterOiii;
+
+  /// Night-sky filter: dual narrowband for colour cameras.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-band (Hα + OIII)'**
+  String get filterDualBand;
+
+  /// Night-sky filter: deep-sky H-alpha narrowband.
+  ///
+  /// In en, this message translates to:
+  /// **'H-alpha (deep-sky)'**
+  String get filterHAlpha;
+
+  /// Night-sky filter: sulfur II narrowband.
+  ///
+  /// In en, this message translates to:
+  /// **'SII'**
+  String get filterSii;
+
+  /// Section heading for spectroscopic equipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectroscopy'**
+  String get equipmentSpectrographHeading;
+
+  /// No spectrograph attached.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get spectrographNone;
+
+  /// Low-resolution grating such as Star Analyser 100.
+  ///
+  /// In en, this message translates to:
+  /// **'Transmission grating (R ≈ 100)'**
+  String get spectrographGrating;
+
+  /// Medium- or high-resolution slit spectrograph.
+  ///
+  /// In en, this message translates to:
+  /// **'Slit spectrograph (R ≈ 1000+)'**
+  String get spectrographHighRes;
+
+  /// Heading for the live-computed optical parameters strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Optical summary'**
+  String get equipmentSummaryHeading;
+
+  /// Short label for point-source limiting magnitude gain over naked eye.
+  ///
+  /// In en, this message translates to:
+  /// **'Mag gain'**
+  String get equipmentGainLabel;
+
+  /// Short label for telescope focal ratio.
+  ///
+  /// In en, this message translates to:
+  /// **'Focal ratio'**
+  String get equipmentFocalRatioLabel;
+
+  /// Short label for calculated eyepiece magnifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyepiece powers'**
+  String get equipmentPowersLabel;
+
+  /// Short label for calculated camera field of view.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera FOV'**
+  String get equipmentCameraFovLabel;
+
+  /// Short badge indicating a profile has a solar filter configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar filter'**
+  String get equipmentSolarSafeTag;
+
+  /// Primary save button in the equipment editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get equipmentSave;
+
+  /// Button to delete the equipment profile being edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this profile'**
+  String get equipmentDelete;
+
+  /// Title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String equipmentDeleteConfirm(String name);
+
+  /// Body of the equipment delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get equipmentDeleteBody;
+
+  /// Confirm button in the equipment delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get equipmentDeleteAction;
+
+  /// Validation error when equipment name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get equipmentErrorName;
+
+  /// Validation error when equipment name is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Name can be at most {max} characters.'**
+  String equipmentErrorNameLong(int max);
+
+  /// Validation error for aperture.
+  ///
+  /// In en, this message translates to:
+  /// **'Aperture must be between 7 and 2000 mm.'**
+  String get equipmentErrorAperture;
+
+  /// Validation error for binocular magnification.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnification must be between 1 and 200×.'**
+  String get equipmentErrorMagnification;
+
+  /// Validation error for telescope focal length.
+  ///
+  /// In en, this message translates to:
+  /// **'Focal length must be between 50 and 20000 mm.'**
+  String get equipmentErrorFocalLength;
+
+  /// Validation error for eyepiece list.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter eyepiece focal lengths in mm (1–100), separated by commas.'**
+  String get equipmentErrorEyepieces;
+
+  /// Validation error when only some camera fields are filled.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill all three camera fields, or leave them all blank.'**
+  String get equipmentErrorCameraIncomplete;
+
+  /// Validation error for camera sensor dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor width and height must be between 1 and 100 mm.'**
+  String get equipmentErrorCameraSensor;
+
+  /// Validation error for camera pixel size.
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel size must be between 0.5 and 50 µm.'**
+  String get equipmentErrorCameraPixel;
+
+  /// Preset name: unaided eye.
+  ///
+  /// In en, this message translates to:
+  /// **'Naked eye'**
+  String get presetNakedEye;
+
+  /// Preset name: 7x50 binoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'7×50 binoculars'**
+  String get presetBino7x50;
+
+  /// Preset name: 10x50 binoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'10×50 binoculars'**
+  String get presetBino10x50;
+
+  /// Preset name: 70mm f/10 entry refractor.
+  ///
+  /// In en, this message translates to:
+  /// **'70mm f/10 refractor'**
+  String get presetRefractor70;
+
+  /// Preset name: 80mm f/6 ED refractor.
+  ///
+  /// In en, this message translates to:
+  /// **'80mm f/6 ED refractor'**
+  String get presetRefractor80Ed;
+
+  /// Preset name: 102mm f/7 ED refractor.
+  ///
+  /// In en, this message translates to:
+  /// **'102mm f/7 ED refractor'**
+  String get presetRefractor102Ed;
+
+  /// Preset name: 130mm f/5 Newtonian reflector.
+  ///
+  /// In en, this message translates to:
+  /// **'130mm f/5 Newtonian'**
+  String get presetNewtonian130;
+
+  /// Preset name: 6-inch Dobsonian.
+  ///
+  /// In en, this message translates to:
+  /// **'150mm f/8 Dobsonian (6\")'**
+  String get presetDobsonian150;
+
+  /// Preset name: 8-inch Dobsonian.
+  ///
+  /// In en, this message translates to:
+  /// **'200mm f/6 Dobsonian (8\")'**
+  String get presetDobsonian200;
+
+  /// Preset name: 8-inch Schmidt-Cassegrain.
+  ///
+  /// In en, this message translates to:
+  /// **'203mm f/10 SCT (8\")'**
+  String get presetSct203;
+
+  /// Preset name: 10-inch Dobsonian.
+  ///
+  /// In en, this message translates to:
+  /// **'254mm f/4.7 Dobsonian (10\")'**
+  String get presetDobsonian254;
+
+  /// Preset name: 50mm f/5 compact smart telescope.
+  ///
+  /// In en, this message translates to:
+  /// **'50mm f/5 smart telescope'**
+  String get presetSmart50;
+
+  /// Heading for selecting beginner or advanced mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience level'**
+  String get experienceHeading;
+
+  /// Beginner experience level label.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get experienceBeginner;
+
+  /// Description of beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain-language directions, difficulty ratings, and essential times. You can switch to advanced mode anytime.'**
+  String get experienceBeginnerDesc;
+
+  /// Advanced experience level label.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get experienceAdvanced;
+
+  /// Description of advanced mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Full coordinates, airmass, surface brightness, limiting magnitude margins, and scoring parameters.'**
+  String get experienceAdvancedDesc;
+
+  /// Title of the three-step setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup wizard'**
+  String get wizardTitle;
+
+  /// Step counter in the setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String wizardStepCounter(int current, int total);
+
+  /// Setup wizard step 1 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get wizardStepLocation;
+
+  /// Explanation for step 1 of the setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you observe from so rise, set, twilight, and light-pollution figures match your sky.'**
+  String get wizardStepLocationIntro;
+
+  /// Label above the currently selected site in the wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Current observing site'**
+  String get wizardLocationCurrent;
+
+  /// Button in wizard step 1 to add a new location.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a location'**
+  String get wizardLocationAdd;
+
+  /// Button in wizard step 1 to open the locations page.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or edit locations'**
+  String get wizardLocationManage;
+
+  /// Setup wizard step 2 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get wizardStepEquipment;
+
+  /// Explanation for step 2 of the setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a common instrument to start, or add your own. This filters out targets too faint for your aperture.'**
+  String get wizardStepEquipmentIntro;
+
+  /// Button in wizard step 2 to open the custom equipment editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add custom equipment'**
+  String get wizardEquipmentCustom;
+
+  /// Setup wizard step 3 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get wizardStepExperience;
+
+  /// Explanation for step 3 of the setup wizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how much detail you want on the observing list. Both modes use the same calculations and can be switched anytime.'**
+  String get wizardStepExperienceIntro;
+
+  /// Button to return to the previous wizard step.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get wizardBack;
+
+  /// Button to advance to the next wizard step.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wizardNext;
+
+  /// Primary button on the final wizard step.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get wizardFinish;
 }
 
 class _AppLocalizationsDelegate

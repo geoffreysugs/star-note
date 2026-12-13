@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.5 設備檔與設定精靈（常見器材預設清單）
+- 資料模型與儲存（`lib/core/equipment/`）：
+  - `equipment_profile.dart`：`EquipmentProfile`（支援裸眼、雙筒、望遠鏡、口徑/倍率/焦距/光損、目鏡組、選填相機感光元件與像素、赤道儀/導星、太陽濾鏡與夜空濾鏡、光譜設備），可轉成評分模型的 `Instrument`（`toInstrument()`），並提供焦比、目鏡倍率、相機視野/像元解析度與太陽濾鏡安全旗標（`hasSolarFilter` / `solarFilters`）；`EquipmentBook` 管理多組設備檔、使用中設備、新手/進階經驗程度（`ExperienceLevel`）與精靈完成狀態（`setupCompleted`），含版本檢查與嚴格驗證。
+  - `equipment_presets.dart`：內建 12 種常見器材預設清單（裸眼、7×50、10×50、70mm f/10、80mm f/6 ED、102mm f/7 ED、130mm f/5 牛頓、150mm/200mm/254mm 杜布森、203mm f/10 SCT、50mm f/5 智慧望遠鏡）。
+  - `equipment_store.dart`：`FileEquipmentStore` 以原子寫入存成 `equipment.json`，支援 UTF-8 BOM 容錯與損壞檔改名保留（`setAsideUnreadable`），並附 `MemoryEquipmentStore` 供測試與無儲存目錄時降級使用。
+- 狀態與介面（`lib/features/equipment/`、`lib/main.dart`、`lib/app.dart`）：
+  - `equipment_controller.dart`：`EquipmentController`（序列寫入佇列、讀取失敗不覆蓋原檔）與 `EquipmentScope`，已接上 `main.dart` 啟動載入與 `StarNoteApp` 首頁（顯示目前設備與經驗程度、設備頁與設定精靈入口）。
+  - `equipment_page.dart`：星表條目式設備清單（使用中左側黃銅細線標記、等寬光學數據、太陽濾鏡/光譜標籤）、頁首直接切換新手/進階模式，以及新增與設定精靈入口。
+  - `equipment_editor_page.dart`：新增/編輯/刪除設備檔、一鍵從常見器材代入規格、即時計算光學摘要（星等增益、焦比、目鏡倍率、相機視野）、太陽濾鏡安全提醒（`p.signal` 左框線警示，僅限合格無破損物鏡端濾鏡）。
+  - `setup_wizard_page.dart`：三步驟設定精靈（01 地點 → 02 設備常見器材/自訂 → 03 新手/進階經驗程度），完成後一次寫入設備、經驗程度與 `setupCompleted`。
+- 多語系：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊所有設備、預設機型、經驗程度與精靈文案並重產 `lib/l10n/generated/`。
+- 測試：新增 23 項測試——`test/core/equipment/equipment_profile_test.dart`（10 項）、`equipment_store_test.dart`（4 項）、`test/features/equipment/equipment_controller_test.dart`（3 項）、`equipment_pages_test.dart`（6 項，涵蓋表單驗證、預設代入、新增編輯刪除、三步驟精靈完整流程、紅光模式與 360dp/1440px 寬度）。
+- DESIGN.md 審美檢查清單：
+  - [x] 灰階檢視層次清楚（細線分隔、左側 3px 選中指示線、實心/外框/文字按鈕區分）
+  - [x] 僅單一黃銅強調色（選中狀態、進度條與主要確認動作），太陽濾鏡提醒使用語意色 `p.signal`
+  - [x] 無純裝飾元素（光學摘要與每筆器材皆顯示真實計算數值）
+  - [x] 口徑、焦距、焦比、星等增益、步驟編號皆採等寬表格數字
+  - [x] 無陰影、3px 小圓角、平實觀測筆記口吻，延續星表手帖風格
+  - [x] 紅光模式僅使用 `Palette.red` 色階，無任何非紅色像素
+  - [x] 360dp 手機與 1440px 桌機皆通過無溢出測試
+- 待注意：目前首頁仍是暫時頁，待 T1.7 清單頁完成後可依 `setupCompleted == false` 在首次啟動引導進入 `SetupWizardPage`；日後太陽模組（P2）可直接檢查 `EquipmentProfile.hasSolarFilter`。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 405 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-13 — T1.3d 地圖點選（flutter_map + OSM 圖磚）
 - `pubspec.yaml` 引入 `flutter_map`（8.1.1）與 `latlong2`（0.9.1）。
 - `lib/core/geo/map_tiles.dart`：
