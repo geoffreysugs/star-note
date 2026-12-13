@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert' show jsonDecode, jsonEncode, utf8;
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -182,7 +183,7 @@ class TileCacheStore {
   final int maxBytes;
   final Duration defaultTtl;
 
-  int _writesSincePrune = 0;
+  Future<void>? _pruneInFlight;
 
   static DateTime _utcNow() => DateTime.now().toUtc();
 
@@ -249,11 +250,6 @@ class TileCacheStore {
     });
     await _atomicWriteBytes(tile, entry.bytes);
     await _atomicWriteBytes(meta, utf8.encode(metaJson));
-    _writesSincePrune++;
-    if (_writesSincePrune >= 20) {
-      _writesSincePrune = 0;
-      await pruneIfNeeded();
-    }
   }
 
   Future<void> _writeMetaOnly(
@@ -293,27 +289,87 @@ class TileCacheStore {
     }
   }
 
-  /// Evicts the oldest cached tiles (by modification time) until total disk
-  /// usage is at or below [maxBytes].
-  Future<void> pruneIfNeeded() async {
+  /// Evicts the least-recently-used cached tiles (by modification time,
+  /// refreshed on cache hits) until total disk usage is at or below
+  /// [maxBytes], and removes orphaned `.tmp` files older than one hour.
+  Future<void> pruneIfNeeded() {
+    final Future<void>? inFlight = _pruneInFlight;
+    if (inFlight != null) {
+      return inFlight;
+    }
+    final Future<void> run = _pruneOnce();
+    _pruneInFlight = run;
+    return run.whenComplete(() {
+      if (identical(_pruneInFlight, run)) {
+        _pruneInFlight = null;
+      }
+    });
+  }
+
+  Future<void> _pruneOnce() async {
     if (!directory.existsSync() || maxBytes <= 0) {
       return;
     }
+    final String dirPath = directory.path;
+    final int budget = maxBytes;
+    final int staleTmpCutoffMs = _clock()
+        .toUtc()
+        .subtract(const Duration(hours: 1))
+        .millisecondsSinceEpoch;
+    await Isolate.run(
+      () => _pruneDirectorySync(dirPath, budget, staleTmpCutoffMs),
+    );
+  }
+
+  static void _pruneDirectorySync(
+    String dirPath,
+    int maxBytes,
+    int staleTmpCutoffMs,
+  ) {
+    final Directory dir = Directory(dirPath);
+    if (!dir.existsSync() || maxBytes <= 0) {
+      return;
+    }
+    final DateTime staleTmpCutoff = DateTime.fromMillisecondsSinceEpoch(
+      staleTmpCutoffMs,
+      isUtc: true,
+    );
     final List<({File tile, File meta, int size, DateTime modified})> entries =
         <({File tile, File meta, int size, DateTime modified})>[];
     int totalBytes = 0;
     try {
-      await for (final FileSystemEntity entity in directory.list(
+      for (final FileSystemEntity entity in dir.listSync(
         recursive: true,
         followLinks: false,
       )) {
-        if (entity is! File || !entity.path.endsWith('.png')) {
+        if (entity is! File) {
+          continue;
+        }
+        if (entity.path.endsWith('.tmp')) {
+          final FileStat stat = entity.statSync();
+          if (stat.type != FileSystemEntityType.notFound &&
+              stat.modified.toUtc().isBefore(staleTmpCutoff)) {
+            try {
+              entity.deleteSync();
+            } on FileSystemException {
+              // Ignore temp files locked by a concurrent write.
+            }
+          }
+          continue;
+        }
+        if (!entity.path.endsWith('.png')) {
           continue;
         }
         final FileStat stat = entity.statSync();
+        if (stat.type == FileSystemEntityType.notFound) {
+          continue;
+        }
         final String base = entity.path.substring(0, entity.path.length - 4);
         final File meta = File('$base.meta');
-        final int metaSize = meta.existsSync() ? meta.statSync().size : 0;
+        final FileStat metaStat = meta.statSync();
+        final int metaSize = metaStat.type == FileSystemEntityType.notFound
+            ? 0
+            : metaStat.size;
         final int entrySize = stat.size + metaSize;
         totalBytes += entrySize;
         entries.add((
@@ -336,15 +392,23 @@ class TileCacheStore {
       }
       try {
         if (e.tile.existsSync()) {
-          await e.tile.delete();
+          e.tile.deleteSync();
         }
         if (e.meta.existsSync()) {
-          await e.meta.delete();
+          e.meta.deleteSync();
         }
         totalBytes -= e.size;
       } on FileSystemException {
         // Ignore files locked by a concurrent read.
       }
+    }
+  }
+
+  Future<void> _touchTile(int z, int x, int y, DateTime timestampUtc) async {
+    try {
+      await _tileFile(z, x, y).setLastModified(timestampUtc);
+    } on FileSystemException {
+      // Best-effort LRU timestamp refresh.
     }
   }
 
@@ -362,6 +426,7 @@ class TileCacheStore {
     final DateTime now = _clock().toUtc();
     final CachedTileEntry? cached = await read(z, x, y);
     if (cached != null && now.isBefore(cached.expiresAtUtc)) {
+      await _touchTile(z, x, y, now);
       return cached.bytes;
     }
 
@@ -410,6 +475,7 @@ class TileCacheStore {
           // Non-fatal: still return the cached tile bytes.
         }
       }
+      await _touchTile(z, x, y, responseNow);
       return cached.bytes;
     }
 
@@ -543,6 +609,9 @@ class CachedNetworkTileProvider extends TileProvider {
                maxBytes: maxCacheBytes,
              ) {
     _get = get ?? createDartIoTileGet(_client!);
+    if (_store != null) {
+      unawaited(_store.pruneIfNeeded());
+    }
   }
 
   /// Directory where cached tiles are persisted; null disables disk caching.
@@ -652,12 +721,18 @@ class _CachedTileImageProvider extends ImageProvider<_CachedTileImageProvider> {
       );
       return await decode(buffer);
     } on TileLoadCancelledException {
+      // Evict before returning the transparent placeholder so Flutter's
+      // ImageCache never retains it under this tile's URL key.
+      scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(this));
       // Per flutter_map's TileProvider contract, cancelled tiles must resolve
       // to the transparent placeholder rather than throwing.
       final ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(
         TileProvider.transparentImage,
       );
       return decode(buffer);
+    } on Object {
+      scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(this));
+      rethrow;
     }
   }
 

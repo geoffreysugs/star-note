@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/geo/map_tiles.dart';
@@ -352,7 +353,7 @@ void main() {
       },
     );
 
-    test('prunes oldest cached tiles when disk budget is exceeded', () async {
+    test('prunes oldest cached tiles when disk budget is exceeded and removes stale tmp files', () async {
       final TileCacheStore store = TileCacheStore(
         tempDir,
         clock: () => now,
@@ -372,6 +373,20 @@ void main() {
         // Ensure distinct file timestamps on filesystems with coarse mtime.
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
+
+      // Plant one orphaned .tmp older than 1 hour and one active .tmp.
+      final File staleTmp = File(
+        '${tempDir.path}${Platform.pathSeparator}10'
+        '${Platform.pathSeparator}0${Platform.pathSeparator}orphan.png.tmp',
+      )..writeAsBytesSync(<int>[1, 2, 3]);
+      staleTmp.setLastModifiedSync(now.subtract(const Duration(hours: 2)));
+
+      final File freshTmp = File(
+        '${tempDir.path}${Platform.pathSeparator}10'
+        '${Platform.pathSeparator}0${Platform.pathSeparator}active.png.tmp',
+      )..writeAsBytesSync(<int>[1, 2, 3]);
+      freshTmp.setLastModifiedSync(now);
+
       await store.pruneIfNeeded();
       final int remaining = tempDir
           .listSync(recursive: true)
@@ -380,9 +395,15 @@ void main() {
           .length;
       expect(remaining, lessThan(4));
       expect(remaining, greaterThan(0));
+      expect(staleTmp.existsSync(), isFalse);
+      expect(freshTmp.existsSync(), isTrue);
     });
 
     test('dart:io fetcher sends custom User-Agent without Dart default and supports cancel', () async {
+      final HttpOverrides? savedOverrides = HttpOverrides.current;
+      HttpOverrides.global = null;
+      addTearDown(() => HttpOverrides.global = savedOverrides);
+
       final HttpServer server = await HttpServer.bind(
         InternetAddress.loopbackIPv4,
         0,
@@ -425,6 +446,220 @@ void main() {
       await expectLater(slowFuture, throwsA(isA<TileLoadCancelledException>()));
       holdResponse.complete();
     });
+  });
+
+  group('CachedNetworkTileProvider ImageCache eviction', () {
+    testWidgets(
+      'evicts cancelled tile from ImageCache so revisiting the tile reloads it',
+      (WidgetTester tester) async {
+        PaintingBinding.instance.imageCache.clear();
+        int requests = 0;
+        final Completer<void> firstInFlight = Completer<void>();
+
+        final CachedNetworkTileProvider tileProvider =
+            CachedNetworkTileProvider(
+              get:
+                  (
+                    Uri uri,
+                    Map<String, String> headers, {
+                    Future<void>? cancel,
+                  }) async {
+                    requests++;
+                    if (requests == 1) {
+                      firstInFlight.complete();
+                      await cancel;
+                      throw const TileLoadCancelledException();
+                    }
+                    return (
+                      statusCode: HttpStatus.ok,
+                      bytes: TileProvider.transparentImage,
+                      headers: const <String, String>{},
+                    );
+                  },
+            );
+        addTearDown(tileProvider.dispose);
+
+        final TileLayer options = TileLayer(
+          urlTemplate: OsmTilePolicy.urlTemplate,
+          tileProvider: tileProvider,
+        );
+        const TileCoordinates coords = TileCoordinates(858, 438, 10);
+
+        final Completer<void> cancelFirst = Completer<void>();
+        final ImageProvider<Object> firstImage = tileProvider
+            .getImageWithCancelLoadingSupport(
+              coords,
+              options,
+              cancelFirst.future,
+            );
+
+        await tester.runAsync(() async {
+          final Completer<void> firstResolved = Completer<void>();
+          final ImageStream firstStream = firstImage.resolve(
+            ImageConfiguration.empty,
+          );
+          final ImageStreamListener firstListener = ImageStreamListener(
+            (ImageInfo info, bool synchronousCall) {
+              info.dispose();
+              if (!firstResolved.isCompleted) {
+                firstResolved.complete();
+              }
+            },
+            onError: (Object error, StackTrace? stack) {
+              if (!firstResolved.isCompleted) {
+                firstResolved.completeError(error, stack);
+              }
+            },
+          );
+          firstStream.addListener(firstListener);
+          try {
+            await firstInFlight.future;
+            cancelFirst.complete();
+            await firstResolved.future;
+          } finally {
+            firstStream.removeListener(firstListener);
+          }
+        });
+        await tester.pump();
+
+        expect(requests, 1);
+        expect(
+          PaintingBinding.instance.imageCache.containsKey(firstImage),
+          isFalse,
+        );
+
+        // Revisiting the same tile must invoke get again rather than serving
+        // the cancelled transparent placeholder from ImageCache.
+        final Completer<void> cancelSecond = Completer<void>();
+        final ImageProvider<Object> secondImage = tileProvider
+            .getImageWithCancelLoadingSupport(
+              coords,
+              options,
+              cancelSecond.future,
+            );
+        await tester.runAsync(() async {
+          final Completer<void> secondResolved = Completer<void>();
+          final ImageStream secondStream = secondImage.resolve(
+            ImageConfiguration.empty,
+          );
+          final ImageStreamListener secondListener = ImageStreamListener((
+            ImageInfo info,
+            bool synchronousCall,
+          ) {
+            info.dispose();
+            if (!secondResolved.isCompleted) {
+              secondResolved.complete();
+            }
+          });
+          secondStream.addListener(secondListener);
+          try {
+            await secondResolved.future;
+          } finally {
+            secondStream.removeListener(secondListener);
+          }
+        });
+        await tester.pump();
+        expect(requests, 2);
+      },
+    );
+
+    testWidgets(
+      'evicts failed tile from ImageCache so a subsequent resolve retries',
+      (WidgetTester tester) async {
+        PaintingBinding.instance.imageCache.clear();
+        int requests = 0;
+
+        final CachedNetworkTileProvider tileProvider =
+            CachedNetworkTileProvider(
+              get:
+                  (
+                    Uri uri,
+                    Map<String, String> headers, {
+                    Future<void>? cancel,
+                  }) async {
+                    requests++;
+                    if (requests == 1) {
+                      throw const SocketException('offline');
+                    }
+                    return (
+                      statusCode: HttpStatus.ok,
+                      bytes: TileProvider.transparentImage,
+                      headers: const <String, String>{},
+                    );
+                  },
+            );
+        addTearDown(tileProvider.dispose);
+
+        final TileLayer options = TileLayer(
+          urlTemplate: OsmTilePolicy.urlTemplate,
+          tileProvider: tileProvider,
+        );
+        const TileCoordinates coords = TileCoordinates(859, 438, 10);
+
+        final ImageProvider<Object> firstImage = tileProvider
+            .getImageWithCancelLoadingSupport(
+              coords,
+              options,
+              Completer<void>().future,
+            );
+        final Object? error = await tester.runAsync<Object>(() async {
+          final Completer<Object> firstError = Completer<Object>();
+          final ImageStream firstStream = firstImage.resolve(
+            ImageConfiguration.empty,
+          );
+          final ImageStreamListener firstListener = ImageStreamListener(
+            (ImageInfo info, bool synchronousCall) => info.dispose(),
+            onError: (Object err, StackTrace? stack) {
+              if (!firstError.isCompleted) {
+                firstError.complete(err);
+              }
+            },
+          );
+          firstStream.addListener(firstListener);
+          try {
+            return await firstError.future;
+          } finally {
+            firstStream.removeListener(firstListener);
+          }
+        });
+        expect(error, isA<SocketException>());
+        await tester.pump();
+        expect(
+          PaintingBinding.instance.imageCache.containsKey(firstImage),
+          isFalse,
+        );
+
+        final ImageProvider<Object> secondImage = tileProvider
+            .getImageWithCancelLoadingSupport(
+              coords,
+              options,
+              Completer<void>().future,
+            );
+        await tester.runAsync(() async {
+          final Completer<void> secondResolved = Completer<void>();
+          final ImageStream secondStream = secondImage.resolve(
+            ImageConfiguration.empty,
+          );
+          final ImageStreamListener secondListener = ImageStreamListener((
+            ImageInfo info,
+            bool synchronousCall,
+          ) {
+            info.dispose();
+            if (!secondResolved.isCompleted) {
+              secondResolved.complete();
+            }
+          });
+          secondStream.addListener(secondListener);
+          try {
+            await secondResolved.future;
+          } finally {
+            secondStream.removeListener(secondListener);
+          }
+        });
+        await tester.pump();
+        expect(requests, 2);
+      },
+    );
   });
 
   group('normalizeMapCoordinates', () {

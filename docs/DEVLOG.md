@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 ee8344c（OSM 圖磚快取 ImageCache 淘汰與背景清理）
+- `lib/core/geo/tile_cache.dart`：
+  - `_CachedTileImageProvider._loadAsync` 在 `on TileLoadCancelledException` 回傳透明佔位圖前與 `on Object` 重拋前，皆排程 `scheduleMicrotask(() => PaintingBinding.instance.imageCache.evict(this))`，避免被取消的圖磚以透明圖留在 Flutter `ImageCache` 造成回到同區域時持續空白。
+  - `TileCacheStore.pruneIfNeeded()` 改以 `Isolate.run` 在背景 isolate 執行磁碟掃描與淘汰（避免阻塞 UI isolate，同時維持零 `avoid_slow_async_io` 警告），並加入 `_pruneInFlight` 防止重入；移出 `write()` 的每 20 次寫入觸發，改在 `CachedNetworkTileProvider` 建立時以 `unawaited(_store.pruneIfNeeded())` 每次開啟地圖頁最多清理一次。
+  - 新鮮快取命中與 304 重新驗證時呼叫 `_touchTile` 更新檔案修改時間（失敗忽略），使淘汰行為接近 LRU；`pruneIfNeeded()` 列舉時同步清除修改時間超過 1 小時的孤立 `*.tmp` 檔。
+- `test/core/geo/map_tiles_test.dart`：
+  - 新增 `CachedNetworkTileProvider ImageCache eviction` 元件測試，驗證被取消與失敗的圖磚都會從 `PaintingBinding.instance.imageCache` 淘汰，且重新 `resolve` 會再次向 `get` 請求。
+  - 在既有 `pruneIfNeeded` 測試補上過期 `.tmp`（超過 1 小時被刪）與近期 `.tmp`（保留）的驗證；並於 loopback `HttpServer` 測試中暫時解除 `testWidgets` 所裝的 `HttpOverrides`。
+- 審查檔：`docs/reviews/2026-12-14-ee8344c.md` 標記為 `resolved`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 418 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
 - 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
 - 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。
