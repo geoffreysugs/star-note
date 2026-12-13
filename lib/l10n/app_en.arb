@@ -1311,6 +1311,23 @@
       }
     }
   },
+  "tonightVisibleWindowSeparator": ", ",
+  "@tonightVisibleWindowSeparator": {
+    "description": "Separator placed between multiple disjoint visible time spans for one target."
+  },
+  "tonightVisibleWindowMore": "{windows} (+{count})",
+  "@tonightVisibleWindowMore": {
+    "description": "Appends the count of additional visible time spans when more than two disjoint intervals exist.",
+    "placeholders": {
+      "windows": {
+        "type": "String",
+        "example": "19:00–20:30, 04:00–05:00"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tonightBeginnerDirection": "Look {direction}, about {fists} fists high",
   "@tonightBeginnerDirection": {
     "description": "Plain-language sky direction and height in beginner mode.",

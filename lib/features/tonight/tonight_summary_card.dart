@@ -62,7 +62,7 @@ class TonightSummaryCard extends StatelessWidget {
     final String skySub =
         '${plan.darkSky.mpsas.toStringAsFixed(1)} mag/arcsec²';
 
-    // Show up to 6 top scheduled (or visible) tracks on the overview timeline.
+    // Show up to 5 top scheduled (or visible) tracks on the overview timeline.
     final List<PlannedTarget> timelineTargets = _timelineTargets(plan);
     final List<TimelineTrack> tracks = <TimelineTrack>[
       for (final PlannedTarget t in timelineTargets)

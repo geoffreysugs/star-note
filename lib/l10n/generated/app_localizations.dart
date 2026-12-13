@@ -1836,6 +1836,18 @@ abstract class AppLocalizations {
   /// **'Visible {window}'**
   String tonightVisibleWindow(String window);
 
+  /// Separator placed between multiple disjoint visible time spans for one target.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get tonightVisibleWindowSeparator;
+
+  /// Appends the count of additional visible time spans when more than two disjoint intervals exist.
+  ///
+  /// In en, this message translates to:
+  /// **'{windows} (+{count})'**
+  String tonightVisibleWindowMore(String windows, int count);
+
   /// Plain-language sky direction and height in beginner mode.
   ///
   /// In en, this message translates to:

@@ -290,6 +290,8 @@
   "tonightScheduledSlot": "排程 {window}",
   "tonightBestAt": "最佳 {time}",
   "tonightVisibleWindow": "可見 {window}",
+  "tonightVisibleWindowSeparator": "、",
+  "tonightVisibleWindowMore": "{windows}（+{count}）",
   "tonightBeginnerDirection": "往{direction}，約 {fists} 個拳頭高",
   "tonightBeginnerHorizon": "在{direction}低空，貼近地平線",
   "tonightBeginnerOverhead": "接近天頂（{direction}）",

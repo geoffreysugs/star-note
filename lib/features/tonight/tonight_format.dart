@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart' show Locale;
 
 import '../../core/astro/night.dart';
+import '../../core/astro/time_span.dart';
 import '../../core/astro/types.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
-import '../../ui/timeline/twilight_segments.dart' show TimeSpan;
 
 /// Localised formatting helpers for the Tonight observing list.
 abstract final class TonightFormat {
@@ -154,11 +154,47 @@ abstract final class TonightFormat {
   static String localSpan(DateTime from, DateTime to, String timeZoneId) =>
       '${localClock(from, timeZoneId)}–${localClock(to, timeZoneId)}';
 
-  /// Formats the first visible [TimeSpan] in [timeZoneId], or `null` if none.
-  static String? primaryVisibleWindow(List<TimeSpan> spans, String timeZoneId) {
+  /// Formats up to [maxSpans] visible [TimeSpan]s in [timeZoneId], joined with
+  /// a locale-appropriate separator, or `null` if [spans] is empty.
+  ///
+  /// When [spans] contains more than [maxSpans] intervals and
+  /// [preferredInstant] falls inside a later span, that span is preserved in
+  /// chronological order alongside the earliest spans, and any omitted count is
+  /// appended via [AppLocalizations.tonightVisibleWindowMore].
+  static String? visibleWindows(
+    List<TimeSpan> spans,
+    String timeZoneId,
+    AppLocalizations l10n, {
+    DateTime? preferredInstant,
+    int maxSpans = 2,
+  }) {
     if (spans.isEmpty) {
       return null;
     }
-    return localSpan(spans.first.start, spans.last.end, timeZoneId);
+    final int limit = maxSpans < 1 ? 1 : maxSpans;
+    final List<TimeSpan> selected;
+    if (spans.length <= limit) {
+      selected = spans;
+    } else {
+      int preferredIdx = -1;
+      if (preferredInstant != null) {
+        preferredIdx = spans.indexWhere(
+          (TimeSpan s) => s.contains(preferredInstant),
+        );
+      }
+      if (preferredIdx >= limit) {
+        selected = <TimeSpan>[...spans.take(limit - 1), spans[preferredIdx]];
+      } else {
+        selected = spans.take(limit).toList();
+      }
+    }
+    final String joined = selected
+        .map((TimeSpan s) => localSpan(s.start, s.end, timeZoneId))
+        .join(l10n.tonightVisibleWindowSeparator);
+    final int omitted = spans.length - selected.length;
+    if (omitted > 0) {
+      return l10n.tonightVisibleWindowMore(joined, omitted);
+    }
+    return joined;
   }
 }

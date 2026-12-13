@@ -966,6 +966,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tonightVisibleWindowSeparator => ', ';
+
+  @override
+  String tonightVisibleWindowMore(String windows, int count) {
+    return '$windows (+$count)';
+  }
+
+  @override
   String tonightBeginnerDirection(String direction, int fists) {
     return 'Look $direction, about $fists fists high';
   }

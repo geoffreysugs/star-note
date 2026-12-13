@@ -5,10 +5,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import '../../ui/timeline/twilight_segments.dart'
-    show TimeSpan, TwilightTimeline;
 import '../astro/astro_engine.dart';
 import '../astro/night.dart';
+import '../astro/time_span.dart';
+import '../astro/twilight_phases.dart';
 import '../astro/types.dart';
 import '../data/catalog_database.dart';
 import '../geo/observing_site.dart';
@@ -483,7 +483,7 @@ abstract final class TonightPlanner {
       12,
     );
     final NightWindow night = NightWindow.compute(observer, localNoon);
-    final TimeSpan viewport = TwilightTimeline.defaultViewport(night);
+    final TimeSpan viewport = TwilightPhases.defaultViewport(night);
     final int sampleCount = math.max(
       2,
       (viewport.duration.inMinutes / gridStep.inMinutes).ceil() + 1,

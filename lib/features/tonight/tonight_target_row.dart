@@ -54,6 +54,12 @@ class TonightTargetRow extends StatelessWidget {
         ? null
         : TimeSpan(target.scheduled!.start, target.scheduled!.end);
 
+    final String? visibleText = TonightFormat.visibleWindows(
+      target.visibleSpans,
+      timeZoneId,
+      l10n,
+      preferredInstant: target.effectiveTime,
+    );
     final String timeBadge = target.scheduled != null
         ? l10n.tonightScheduledSlot(
             TonightFormat.localSpan(
@@ -62,17 +68,8 @@ class TonightTargetRow extends StatelessWidget {
               timeZoneId,
             ),
           )
-        : (TonightFormat.primaryVisibleWindow(
-                    target.visibleSpans,
-                    timeZoneId,
-                  ) !=
-                  null
-              ? l10n.tonightVisibleWindow(
-                  TonightFormat.primaryVisibleWindow(
-                    target.visibleSpans,
-                    timeZoneId,
-                  )!,
-                )
+        : (visibleText != null
+              ? l10n.tonightVisibleWindow(visibleText)
               : l10n.tonightBestAt(
                   TonightFormat.localClock(target.bestTime, timeZoneId),
                 ));

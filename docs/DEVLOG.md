@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 0b4cf5d（多段可見時段格式修正與核心層去 UI 依賴）
+- 問題 1（可見時段格式）：`lib/features/tonight/tonight_format.dart` 將 `primaryVisibleWindow` 改為 `visibleWindows`，不再把 `spans.first.start` 與 `spans.last.end` 合併為單一區間，而是逐段以語系分隔符（`tonightVisibleWindowSeparator`：中文 `、`、英文 `, `）列出最多兩段，超過時以 `tonightVisibleWindowMore` 標示剩餘段數（並優先保留包含 `target.effectiveTime` 的時段）；同步更新 `lib/features/tonight/tonight_target_row.dart` 與 `lib/l10n/` 三份 ARB 及產生檔。
+- 問題 2（分層解耦）：將純 Dart 計算 `TimeSpan`、`SkyPhase`、`TwilightSegment` 與 `TwilightPhases`（`segmentsOf`、`defaultViewport`）抽離至 `lib/core/astro/time_span.dart` 與 `lib/core/astro/twilight_phases.dart`；`lib/ui/timeline/twilight_segments.dart` 改為 re-export 並委派給 `TwilightPhases`，僅保留色彩與刻度標籤邏輯；`lib/core/plan/tonight_plan.dart` 與 `lib/features/tonight/tonight_format.dart` 改匯入 `core/astro/`，消除核心規劃層對 `ui/` 與 `material_ui` 的依賴。
+- 備註修正：`lib/features/tonight/tonight_summary_card.dart` 第 65 行註解由「up to 6」改為「up to 5」與 `take(5)` 一致。
+- 測試：新增 `test/features/tonight/tonight_format_test.dart`（5 項），驗證空清單、單段、兩段不相連時段（確認不合併為首尾跨距）、三段截斷與 `preferredInstant` 保留邏輯（中英兩語系）。
+- 審查檔：`docs/reviews/2026-12-14-0b4cf5d.md` 標記為 `resolved`。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 471 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
 - 核心規劃引擎：`lib/core/plan/tonight_plan.dart`、`lib/core/data/catalog_database.dart`
   - `CatalogDatabase.dsoCandidates()` 查詢 Messier、Caldwell 與星等 ≤ 12.0 的深空候選天體；搭配亮星（≤ 3.0 等）與太陽系七大行星＋月球組成 `CatalogCandidate`（純 Dart 結構、可進背景 isolate）。

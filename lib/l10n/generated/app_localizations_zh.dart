@@ -936,6 +936,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get tonightVisibleWindowSeparator => '、';
+
+  @override
+  String tonightVisibleWindowMore(String windows, int count) {
+    return '$windows（+$count）';
+  }
+
+  @override
   String tonightBeginnerDirection(String direction, int fists) {
     return '往$direction，約 $fists 個拳頭高';
   }
@@ -1954,6 +1962,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String tonightVisibleWindow(String window) {
     return '可見 $window';
+  }
+
+  @override
+  String get tonightVisibleWindowSeparator => '、';
+
+  @override
+  String tonightVisibleWindowMore(String windows, int count) {
+    return '$windows（+$count）';
   }
 
   @override
