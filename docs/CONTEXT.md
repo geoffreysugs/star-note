@@ -48,12 +48,13 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
   | 「開狀態網頁」 | `powershell -ExecutionPolicy Bypass -File scripts\start-dashboard.ps1` |
   | 「多開支線」 | `powershell -ExecutionPolicy Bypass -File scripts\start-lanes.ps1 -Names <名稱>`（TASKS 要有〔支線:<名稱>〕） |
   | 「只停支線」 | `powershell -ExecutionPolicy Bypass -File scripts\stop-autopilot.ps1 -LanesOnly` |
-  - **看門狗**（工作排程 StarNote-Watchdog，每 10 分鐘＋登入時）：`scripts\watchdog.ps1`，不耗 AI 額度；某條線意外結束（不是使用者停止、也沒過預定時間）就自動重啟，結果寫 `logs/autopilot/watchdog.jsonl`。
+  - **看門狗**（工作排程 StarNote-Watchdog，每次 agy 額度重置後＋登入時；使用者要求不要每 10 分鐘跑）：`scripts\watchdog.ps1`，不耗 AI 額度；某條線意外結束（不是使用者停止、也沒過預定時間）就自動重啟，結果寫 `logs/autopilot/watchdog.jsonl`。
   - **canary 線**（`.lanes\canary`）：不做事的測試線，只每 10 分鐘寫心跳，用來證明無人時迴圈能一直跑（`start-lanes.ps1 -Canary`，預設跑到隔天中午）。
   - 會讓自動接力中斷的：登出 Windows、關機、手動重開機（重開後要有人登入，看門狗與網頁會在登入時自動恢復）。
     已處理：睡眠設為永不；2026-12-13 經使用者同意，Windows 更新設為「有人登入時不自動重開機」（原則 NoAutoRebootWithLoggedOnUsers=1），使用時段 06:00–24:00。更新要裝完需使用者自己找時間重開。
   - **狀態網頁** http://127.0.0.1:8765/ （只讀，每 5 秒更新）：這一輪 agy 正在讀／跑什麼、agy 額度、模型與今日用量、任務進度、git、待處理審查、autopilot.log。
     登入 Windows 時自動啟動（工作排程 StarNote-Dashboard），程式在 `tool/dashboard/`。
+    電腦健康狀態（CPU、記憶體、硬碟、顯示卡溫度、SSD 健康、最吃記憶體的程式、24 小時圖）：/machine（主頁右上「電腦狀態 ↗」另開視窗）。
     手機／筆電經 Tailscale 看：**http://desktop-d2ln49c.taila42532.ts.net:8765/**（`tailscale serve --bg --http=8765 http://127.0.0.1:8765`，只有自己的 tailnet 連得到，不開防火牆；要用名稱連，用 IP 會 404；關閉：`tailscale serve --http=8765 off`）。
   - 啟動後桌機會開一個「Star Note 自動接力」視窗，即時顯示 agy 每一步；對話結束或 SSH 斷線都不影響它。桌機必須有人登入 Windows。
   - **自動接力在跑時，對話中的 agy / Claude 不可以改程式或 commit**（會和背景的 agy 互撞），只能查狀態、讀檔、回答問題。要手動開發就先「停止」。

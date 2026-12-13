@@ -54,7 +54,7 @@ if ($Once) { $argList += ' -Once' }
 if ($NoReview) { $argList += ' -NoReview' }
 if ($NoDebug) { $argList += ' -NoDebug' }
 
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $argList -WorkingDirectory $Root
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ("`"$(Join-Path $PSScriptRoot 'run-hidden.vbs')`" powershell.exe " + $argList) -WorkingDirectory $Root
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
