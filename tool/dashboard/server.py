@@ -146,7 +146,13 @@ def tasks_state() -> dict:
             phases.append(current)
             continue
         m = TASK_RX.match(line)
-        if not m or current is None:
+        if not m:
+            # 任務底下縮排的說明行（例如 TD.1 的規格），附在上一個任務
+            d = re.match(r"^\s{2,}-\s(?!\[)(.*)$", line)
+            if d and current is not None and current["items"]:
+                current["items"][-1]["details"].append(d.group(1).strip())
+            continue
+        if current is None:
             continue
         mark, text = m.group(1), m.group(2).strip()
         code = re.match(r"(T[\w.]+|TC\.\d+)", text)
@@ -154,7 +160,8 @@ def tasks_state() -> dict:
         current["total"] += 1
         if mark == "x":
             current["done"] += 1
-        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90]})
+        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90],
+                                 "full": text, "details": []})
         if mark == "~":
             doing.append(title[:90])
         if mark == " " and nxt is None and "〔支線" not in text:

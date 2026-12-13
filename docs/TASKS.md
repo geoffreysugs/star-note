@@ -62,6 +62,8 @@
   - 視覺照 `docs/design/DESIGN.md` 的夜間主題色彩與字體（IBM Plex Sans / Mono；字型檔在 assets 裡的話由 server.py 提供，不要連外部 CDN）；去 AI 味：不要 emoji、漸層、玻璃擬態、到處圓角卡片加陰影、紫藍配色。數字用等寬字、對齊。
   - 觸控友善（可點區域至少 44px）、字級手機上至少 14px、深色背景對比足夠（WCAG AA）。
   - 頁首顯示資料更新時間；連不上伺服器時有明顯但不刺眼的提示。
+  - 保留既有功能：任務進度的階段可點開看每個任務、任務可再點開看完整說明（使用者要看 TD.1 這類規格）；程式架構可點模組看檔案。
+  - 「模型與今日用量」要顯示每條線**實際**在用的模型（從 runs.jsonl 最近一筆），Gemini 用完改用 agy Claude 時要看得出來。
   - 完成後用 DESIGN.md 的審美檢查清單檢查一次並記在 DEVLOG；`python tool/dashboard/test_server.py` 全過。
 
 ## 支線 data：資料與演算法
