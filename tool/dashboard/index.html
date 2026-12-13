@@ -49,9 +49,21 @@
   .eyebrow { font: 500 11.5px var(--mono); color: var(--ink-3); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
   .state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
   .pip { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
-  .on .pip { background: var(--ok); } .wait .pip { background: var(--warn); } .off .pip { background: var(--bad); }
-  .hero h1 { margin: 0; font-size: 30px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
-  .hero .sub { margin-top: 10px; color: var(--ink-2); }
+  .on .pip { background: var(--ok); } .wait .pip { background: var(--warn); } .off .pip { background: var(--ink-3); } .bad-st .pip { background: var(--bad); }
+  .hero h1 { margin: 0; font-size: 24px; line-height: 1.42; font-weight: 600; letter-spacing: -.01em; }
+  .hero .sub { margin-top: 8px; color: var(--ink-2); font-size: 13.5px; }
+  .sum-list { margin-top: 18px; border-top: 1px solid var(--line); }
+  .sum-row { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .sum-row .pip { flex: none; transform: translateY(-1px); }
+  .sum-row.on { color: var(--ink); }
+  .sum-row.bad-st { color: var(--bad); }
+  .wd-alert { display: none; padding: 13px 16px; margin: 16px 0 0; border: 1px solid var(--bad); border-left-width: 3px; color: var(--bad); font-size: 14px; line-height: 1.55; }
+  .wd-alert b { font-weight: 600; margin-right: 6px; }
+  .wd-lines { display: flex; flex-direction: column; gap: 5px; }
+  .wd-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; line-height: 1.5; }
+  .wd-line .pip { flex: none; transform: translateY(-1px); }
+  .wd-restarts { margin-top: 6px; border-left: 1px solid var(--line-2); padding-left: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .wd-toggle { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-size: 13px; border-bottom: 1px solid currentColor; margin-top: 2px; }
   .bignum { display: flex; align-items: baseline; gap: 10px; }
   .bignum b { font: 600 52px/1 var(--mono); letter-spacing: -.04em; }
   .bignum span { color: var(--ink-3); font: 18px var(--mono); }
@@ -165,8 +177,13 @@
 
   /* 紀錄、表格、支線 */
   .feed { max-height: 340px; overflow: auto; font: 12.5px/1.7 var(--mono); border-left: 1px solid var(--line); padding-left: 16px; }
+  .feed.plain { font: 14px/1.7 var(--sans); }
   .feed div { white-space: pre-wrap; word-break: break-word; }
-  .feed .t { color: var(--ink-3); margin-right: 10px; }
+  .feed .t { font: 12px var(--mono); color: var(--ink-3); margin-right: 10px; }
+  .live-sum { margin: -8px 0 18px; color: var(--ink-2); font-size: 14px; }
+  .log-item { padding: 3px 0; }
+  .log-note { font: 13px/1.55 var(--sans); color: var(--ink-3); padding: 1px 0 6px 14px; border-left: 1px solid var(--line-2); margin: 2px 0 4px 4px; }
+  .log-note.need { color: var(--bad); border-left-color: var(--bad); font-weight: 500; }
   .k-tool { color: var(--ink-2); } .k-error, .bad { color: var(--bad); } .k-say { color: var(--ink); }
   .k-start, .k-end, .k-claude { color: var(--accent); } .good { color: var(--ok); }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -210,8 +227,8 @@
     :root { --gap: 32px; }
     .wrap { padding: 0 20px; }
     .hero, .grid, .two { grid-template-columns: 1fr; }
-    .hero { padding: 36px 0 34px; gap: 32px; }
-    .hero h1 { font-size: 23px; }
+    .hero { padding: 32px 0 30px; gap: 28px; }
+    .hero h1 { font-size: 20px; }
     .bignum b { font-size: 42px; }
     section { padding: 30px 0 32px; }
     .top { padding: 16px 0; gap: 12px; flex-wrap: wrap; }
@@ -262,6 +279,7 @@
     <a href="#machine" data-v="machine"><svg class="i"><use href="#i-cpu"/></svg>電腦</a>
   </nav>
   <div id="err" class="err"></div>
+  <div id="wdAlert" class="wd-alert"></div>
 
   <div class="view" data-view="overview">
     <div class="hero">
@@ -270,6 +288,7 @@
         <div id="state" class="state"><span class="pip"></span><span>讀取中…</span></div>
         <h1 id="headline">—</h1>
         <div id="headsub" class="sub"></div>
+        <div id="laneSummaries" class="sum-list" style="display:none"></div>
       </div>
       <div>
         <p class="eyebrow">Progress</p>
@@ -280,6 +299,10 @@
     </div>
     <div class="grid">
       <div class="side">
+        <section>
+          <div class="hd"><h2>自主運行檢查</h2><span class="sp"></span><span id="wdMeta" class="aside mono"></span></div>
+          <dl class="kv" id="watchdog"></dl>
+        </section>
         <section>
           <div class="hd"><h2>現在</h2></div>
           <dl class="kv" id="now"></dl>
@@ -330,8 +353,9 @@
 
   <div class="view" data-view="live">
     <section class="first">
-      <div class="hd"><h2>這一輪正在做什麼</h2><span class="aside">主線</span></div>
-      <div id="live" class="feed"></div>
+      <div class="hd"><h2>這一輪正在做什麼</h2><span class="aside">主線（白話步驟）</span></div>
+      <div id="liveSummary" class="live-sum"></div>
+      <div id="live" class="feed plain"></div>
     </section>
     <section id="lanesSec" style="display:none">
       <div class="hd"><h2>支線</h2><span class="aside">並行開發；點一條看它的每一步</span></div>
@@ -389,24 +413,101 @@ function keepBottom(el, html) {
 }
 
 // ---------- 狀態（每 5 秒） ----------
+let showAllRestarts = false, lastStatus = null;
+const stCls = st => st === 'on' ? 'on' : st === 'wait' ? 'wait' : st === 'bad' ? 'bad-st' : 'off';
+
+function renderLogEntries(entries) {
+  let prevNote = '';
+  return entries.map(e => {
+    const line = e.raw || '';
+    const cls = e.level === 'bad' || /失敗|錯誤|拒絕|中止/.test(line) ? 'bad'
+      : e.level === 'ok' || /完成|已上傳|通過/.test(line) ? 'good' : '';
+    const showNote = e.note && e.note !== prevNote;
+    prevNote = e.note || '';
+    return '<div class="log-item"><div class="' + cls + '">' + esc(line) + '</div>'
+      + (showNote ? '<div class="log-note' + (e.action_needed ? ' need' : '') + '">' + esc(e.note) + '</div>' : '')
+      + '</div>';
+  }).join('');
+}
+
 function render(d) {
+  lastStatus = d;
   const a = d.autopilot;
   const waiting = a.running && a.phase.startsWith('等待');
-  $('state').className = 'state ' + (a.running ? (waiting ? 'wait' : 'on') : 'off');
-  $('state').lastElementChild.textContent = a.running ? (waiting ? '等待中' : '執行中') : '沒有在執行';
-  const wm = a.phase.match(/^等待到 (\S+ \S+)（(.+)）$/);
-  $('headline').textContent = !a.running ? '自動接力沒有在執行' : wm ? '等額度重置，' + wm[1].slice(6) + ' 繼續' : a.phase;
-  $('headsub').innerHTML = (wm ? esc(wm[2]) + '。' : '') + (a.since ? '自 ' + esc(a.since) + ' 起' : '')
-    + (a.stop_pending ? '<span class="chip">本輪結束後停止</span>' : '');
+  const mainSt = a.state || (a.running ? (waiting ? 'wait' : 'on') : 'off');
+  $('state').className = 'state ' + stCls(mainSt);
+  $('state').lastElementChild.textContent = a.running ? (waiting ? '等待額度／排程中' : '自動開發執行中') : '目前沒有在執行';
+  $('headline').textContent = a.summary || (!a.running ? '主線：目前沒有在執行' : a.phase);
+  const wm = a.phase.match(/^等待到 ([^\s（]+ [^\s（]+)（(.+)）$/);
+  const exp = wm ? '額度重置或排程時間一到就會自動繼續，不需要手動處理。' : '';
+  $('headsub').innerHTML = (exp ? esc(exp) + ' ' : '')
+    + (a.since ? '<span class="ink3">自 ' + esc(a.since) + ' 起</span>' : '')
+    + (a.model && a.running ? ' <span class="chip">' + esc(a.model) + '</span>' : '')
+    + (a.stop_pending ? ' <span class="chip">本輪結束後停止</span>' : '');
   $('meta').textContent = '更新於 ' + d.now.slice(11);
+
+  const sideSums = (d.summaries || []).slice(1);
+  if (sideSums.length) {
+    $('laneSummaries').style.display = '';
+    $('laneSummaries').innerHTML = sideSums.map(s =>
+      '<div class="sum-row ' + stCls(s.state) + '"><span class="pip"></span><span>' + esc(s.text)
+      + (s.model && s.state === 'on' ? ' <span class="chip">' + esc(s.model) + '</span>' : '')
+      + '</span></div>').join('');
+  } else {
+    $('laneSummaries').style.display = 'none';
+  }
+
+  // 看門狗自主運行檢查
+  const wd = d.watchdog || {};
+  if (wd.overdue) {
+    $('wdAlert').style.display = 'block';
+    $('wdAlert').innerHTML = '<b>看門狗沒有在跑</b>' + esc(wd.alert.replace(/^看門狗沒有在跑[：:]?/, ''))
+      + '（若電腦曾休眠或登出，登入後會自動恢復；否則請檢查工作排程 StarNote-Watchdog）';
+  } else {
+    $('wdAlert').style.display = 'none';
+  }
+  $('wdMeta').textContent = wd.last_check ? '上次 ' + wd.last_check : '';
+  if (!wd.present) {
+    $('watchdog').innerHTML = '<dt>狀態</dt><dd class="ink3">尚無看門狗檢查紀錄（看門狗會在登入時與額度重置後寫入紀錄）</dd>';
+  } else {
+    const wdLines = (wd.lines || []).map(ln => {
+      const cls = ln.running ? 'on' : 'off';
+      const stTxt = ln.running ? '在跑' : '沒有在跑';
+      return '<div class="wd-line ' + cls + '"><span class="pip"></span><span>' + esc(ln.label) + '</span>'
+        + (ln.tag ? '<span class="chip">' + esc(ln.tag) + '</span>' : '')
+        + '<span class="' + (ln.running ? 'good' : 'ink3') + '">· ' + stTxt + '</span>'
+        + (ln.note ? '<span class="ink3" style="font-size:12.5px">（' + esc(ln.note) + '）</span>' : '')
+        + '</div>';
+    }).join('');
+    const rs = wd.restarts_24h || [];
+    const shownRs = showAllRestarts ? rs : rs.slice(0, 4);
+    const rsHtml = rs.length === 0
+      ? '<span class="ink3">0 次（最近 24 小時沒有意外中斷）</span>'
+      : '<div><b class="mono">' + wd.restart_count_24h + '</b> 次自動重啟（看門狗已處理，不需手動介入）</div>'
+        + '<div class="wd-restarts">' + shownRs.map(r =>
+          '<div><span class="mono ink3">' + esc(r.time) + '</span>　<b>' + esc(r.label) + '</b> — ' + esc(r.reason) + '</div>'
+        ).join('') + '</div>'
+        + (rs.length > 4 ? '<button class="wd-toggle" id="moreRestarts">' + (showAllRestarts ? '收合重啟紀錄' : '看全部 ' + rs.length + ' 次紀錄') + '</button>' : '');
+    $('watchdog').innerHTML =
+      '<dt>看門狗</dt><dd>' + (wd.overdue
+        ? '<span class="bad" style="font-weight:600">看門狗沒有在跑</span><div class="ink2" style="font-size:13px;margin-top:2px">原定 '
+          + esc(wd.next_check) + ' 檢查，已逾時 ' + wd.overdue_minutes + ' 分鐘沒有新紀錄</div>'
+        : '<span class="good">正常運作</span>') + '</dd>'
+      + '<dt>檢查時間</dt><dd><span class="mono">' + esc(wd.last_check) + '</span>'
+      + (wd.next_check ? '<span class="ink3">（下次 ' + esc(wd.next_check) + (wd.next_kind_label ? '，' + esc(wd.next_kind_label) : '') + '）</span>' : '') + '</dd>'
+      + '<dt>各線狀態</dt><dd><div class="wd-lines">' + (wdLines || '<span class="ink3">—</span>') + '</div></dd>'
+      + '<dt>24h 重啟</dt><dd>' + rsHtml + '</dd>';
+  }
 
   const tk = d.tasks;
   $('now').innerHTML = '<dt>進行中</dt><dd>' + (tk.doing.length ? tk.doing.map(esc).join('<br>') : '<span class="ink3">沒有</span>') + '</dd>'
     + '<dt>下一個</dt><dd>' + esc(tk.next || '—') + '</dd>';
 
+  $('liveSummary').textContent = a.summary || '';
   keepBottom($('live'), d.live.length
-    ? d.live.map(e => '<div class="k-' + esc(e.kind) + '"><span class="t">' + esc(e.time) + '</span>' + esc(e.text) + '</div>').join('')
-    : '<div class="ink3">還沒有紀錄。下一輪開始後，agy 讀了哪些檔案、跑了哪些指令會出現在這裡。</div>');
+    ? d.live.map(e => '<div class="k-' + esc(e.kind) + '"' + (e.raw && e.raw !== e.text ? ' title="' + esc(e.raw) + '"' : '')
+      + '><span class="t">' + esc(e.time) + '</span>' + esc(e.text) + '</div>').join('')
+    : '<div class="ink3">還沒有紀錄。下一輪開始後，agy 看了哪些檔案、跑了哪些測試會用白話顯示在這裡。</div>');
 
   const q = d.quota;
   let qh = '';
@@ -422,8 +523,13 @@ function render(d) {
   $('quotaMeta').textContent = q.checked;
 
   const t = d.runs.today, ag = t.agy || {}, cl = t.claude || {};
+  const byLine = d.models.by_line || {};
+  const altModels = Object.entries(byLine).filter(([k, v]) => k !== 'main' && v && v !== d.models.agy)
+    .map(([k, v]) => '支線 ' + k + '：' + v);
   $('usage').innerHTML =
-    '<dt>agy</dt><dd>' + esc(d.models.agy || '未知') + '<div class="mono ink3">' + (ag.runs || 0) + ' 輪 · ' + (ag.commits || 0) + ' commit · '
+    '<dt>agy</dt><dd>' + esc(d.models.agy || '未知')
+    + (altModels.length ? '<div class="ink2" style="font-size:12.5px">' + altModels.map(esc).join(' · ') + '</div>' : '')
+    + '<div class="mono ink3">' + (ag.runs || 0) + ' 輪 · ' + (ag.commits || 0) + ' commit · '
     + fmtTok(ag.tokens) + ' token · ' + fmtSec(ag.seconds) + '</div></dd>'
     + '<dt>Claude</dt><dd>' + esc(d.models.claude) + '<div class="mono ink3">' + (cl.runs || 0) + ' 次 · ' + fmtTok(cl.tokens) + ' token · '
     + fmtSec(cl.seconds) + '</div></dd>';
@@ -459,23 +565,23 @@ function render(d) {
     if (!box) {
       box = document.createElement('div');
       box.className = 'lane'; box.id = 'lane-' + ln.name;
-      box.innerHTML = '<button class="lr"><span class="nm"></span><span class="ph2"><span class="st"></span><span class="last"></span></span><span class="un mono ink3"></span></button><div class="feed"></div>';
+      box.innerHTML = '<button class="lr"><span class="nm"></span><span class="ph2"><span class="st"></span><span class="last"></span></span><span class="un mono ink3"></span></button><div class="feed plain"></div>';
       box.querySelector('.lr').addEventListener('click', () => box.classList.toggle('open'));
       $('lanes').appendChild(box);
     }
     const lastEv = ln.live.length ? ln.live[ln.live.length - 1] : null;
-    box.querySelector('.nm').textContent = ln.name;
-    box.querySelector('.st').innerHTML = '<span class="' + (ln.running ? '' : 'ink3') + '">' + esc(ln.phase) + '</span>' + (ln.since ? ' <span class="ink3">自 ' + esc(ln.since) + '</span>' : '');
-    box.querySelector('.last').textContent = lastEv ? lastEv.time + '  ' + lastEv.text : '';
-    box.querySelector('.un').textContent = ln.unmerged ? ln.unmerged + ' 個 commit 未併回' : '已併回';
-    keepBottom(box.querySelector('.feed'), (ln.live.length ? ln.live : ln.log.map(l => ({ time: '', kind: '', text: l })))
-      .map(e => '<div class="k-' + esc(e.kind) + '">' + (e.time ? '<span class="t">' + esc(e.time) + '</span>' : '') + esc(e.text) + '</div>').join(''));
+    box.querySelector('.nm').innerHTML = esc(ln.name) + (ln.tag ? '<span class="chip">' + esc(ln.tag) + '</span>' : '');
+    box.querySelector('.st').innerHTML = '<span class="' + (ln.running ? '' : 'ink3') + '">' + esc(ln.summary || ln.phase) + '</span>';
+    box.querySelector('.last').textContent = lastEv ? '最新：' + lastEv.time + '  ' + lastEv.text : '';
+    box.querySelector('.un').textContent = ln.is_canary ? '測試線' : (ln.unmerged ? ln.unmerged + ' 個 commit 未併回' : '已併回');
+    const laneFeedHtml = ln.live.length
+      ? ln.live.map(e => '<div class="k-' + esc(e.kind) + '"' + (e.raw && e.raw !== e.text ? ' title="' + esc(e.raw) + '"' : '')
+        + '>' + (e.time ? '<span class="t">' + esc(e.time) + '</span>' : '') + esc(e.text) + '</div>').join('')
+      : renderLogEntries(ln.log_entries || ln.log.map(l => ({ raw: l, note: '', level: '' })));
+    keepBottom(box.querySelector('.feed'), laneFeedHtml);
   }
 
-  keepBottom($('log'), d.log.map(l => {
-    const cls = /失敗|錯誤|拒絕|中止/.test(l) ? 'bad' : /完成|已上傳|通過/.test(l) ? 'good' : '';
-    return '<div class="' + cls + '">' + esc(l) + '</div>';
-  }).join(''));
+  keepBottom($('log'), renderLogEntries(d.log_entries || d.log.map(l => ({ raw: l, note: '', level: '' }))));
 }
 
 // ---------- 進度與歷程（每分鐘） ----------
@@ -558,6 +664,7 @@ for (const s of document.querySelectorAll('section[data-fold]')) {
   });
 }
 document.addEventListener('click', e => {
+  if (e.target.closest('#moreRestarts')) { showAllRestarts = !showAllRestarts; if (lastStatus) render(lastStatus); return; }
   if (e.target.closest('#moreDays')) { showAllDays = !showAllDays; renderProgress(lastP); return; }
   const t = e.target.closest('.tog');
   if (!t) return;
