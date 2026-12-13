@@ -46,6 +46,7 @@ param(
     [int]$MaxTurns = 150,
     [int]$ReviewEvery = 2,
     [string]$AgyTimeout = '3h',
+    [string]$AgyDevModel = 'gemini-4-neon-medium',   # agy 開發用的模型（'' = 用 agy 設定檔的預設）。使用者 2026-12-13 決定改用 Neon 中
     [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
     [string]$AgyDevFallbackModel = '',   # Gemini 額度用完時改用這個開發（'' = 等 Gemini 重置）。使用者 2026-12-13 決定：agy 的 Claude 只做審查
     [double]$AgyClaudeReserve = 0.15,   # agy 的 Claude 額度低於這個比例就不拿來開發，留給審查
@@ -503,7 +504,7 @@ function Invoke-Agy([string]$Prompt, [string]$Label, [string]$Model = '', [strin
 function Invoke-Developer {
     if ($Dev -eq 'agy') {
         $wait = Get-AgyQuotaWait
-        if (-not $wait) { return Invoke-Agy $TaskPrompt 'dev' }
+        if (-not $wait) { return Invoke-Agy $TaskPrompt 'dev' $AgyDevModel }
         # Gemini 用完：改用 agy 的 Claude 群組（獨立額度），但留 $AgyClaudeReserve 給審查
         if ($AgyDevFallbackModel -and (Test-AgyGroupAvailable 'Claude' $AgyClaudeReserve)) {
             Write-Log ("Gemini 額度用完（{0} 重置），改用 agy 的 {1} 開發。" -f $wait.ToString('MM-dd HH:mm'), $AgyDevFallbackModel)
