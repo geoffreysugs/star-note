@@ -10,11 +10,13 @@ namespace {
 /// Window attribute that enables dark mode window decorations.
 ///
 /// Redefined in case the developer's machine has a Windows SDK older than
-/// version 10.0.22000.0.
+/// version 10.0.22000.0. Windows 10 builds prior to 20H1 (build 18985) used
+/// undocumented attribute 19 before Microsoft settled on 20.
 /// See: https://docs.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute
 #ifndef DWMWA_USE_IMMERSIVE_DARK_MODE
 #define DWMWA_USE_IMMERSIVE_DARK_MODE 20
 #endif
+constexpr DWORD kDwmwaUseImmersiveDarkModeLegacy = 19;
 
 constexpr const wchar_t kWindowClassName[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
 
@@ -144,7 +146,11 @@ bool Win32Window::Create(const std::wstring& title,
     return false;
   }
 
-  UpdateTheme(window);
+  if (has_dark_title_bar_override_) {
+    ApplyDarkTitleBar(window, dark_title_bar_override_);
+  } else {
+    UpdateTheme(window);
+  }
 
   return OnCreate();
 }
@@ -214,7 +220,11 @@ Win32Window::MessageHandler(HWND hwnd,
       return 0;
 
     case WM_DWMCOLORIZATIONCOLORCHANGED:
-      UpdateTheme(hwnd);
+      if (has_dark_title_bar_override_) {
+        ApplyDarkTitleBar(hwnd, dark_title_bar_override_);
+      } else {
+        UpdateTheme(hwnd);
+      }
       return 0;
   }
 
@@ -263,6 +273,14 @@ void Win32Window::SetQuitOnClose(bool quit_on_close) {
   quit_on_close_ = quit_on_close;
 }
 
+void Win32Window::SetDarkTitleBar(bool dark) {
+  dark_title_bar_override_ = dark;
+  has_dark_title_bar_override_ = true;
+  if (window_handle_) {
+    ApplyDarkTitleBar(window_handle_, dark);
+  }
+}
+
 bool Win32Window::OnCreate() {
   // No-op; provided for subclasses.
   return true;
@@ -270,6 +288,23 @@ bool Win32Window::OnCreate() {
 
 void Win32Window::OnDestroy() {
   // No-op; provided for subclasses.
+}
+
+void Win32Window::ApplyDarkTitleBar(HWND const window, bool dark) {
+  BOOL enable_dark_mode = dark ? TRUE : FALSE;
+  HRESULT hr = DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
+                                     &enable_dark_mode,
+                                     sizeof(enable_dark_mode));
+  if (FAILED(hr)) {
+    DwmSetWindowAttribute(window, kDwmwaUseImmersiveDarkModeLegacy,
+                          &enable_dark_mode, sizeof(enable_dark_mode));
+  }
+  // Force non-client frame redraw on Windows 10 when toggled while visible.
+  if (IsWindowVisible(window)) {
+    SetWindowPos(window, nullptr, 0, 0, 0, 0,
+                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE |
+                     SWP_FRAMECHANGED);
+  }
 }
 
 void Win32Window::UpdateTheme(HWND const window) {
@@ -281,8 +316,6 @@ void Win32Window::UpdateTheme(HWND const window) {
                                &light_mode_size);
 
   if (result == ERROR_SUCCESS) {
-    BOOL enable_dark_mode = light_mode == 0;
-    DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
-                          &enable_dark_mode, sizeof(enable_dark_mode));
+    ApplyDarkTitleBar(window, light_mode == 0);
   }
 }

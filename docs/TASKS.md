@@ -43,7 +43,7 @@
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11 紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
-- [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
+- [x] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）（tool/icon/build_windows_icon.py 依 DESIGN.md 色票產生 16–256 七尺寸 PNG-backed windows/runner/resources/app_icon.ico；Windows runner 新增 io.starnote/window channel setDarkTitleBar 呼叫 DwmSetWindowAttribute 20/19，lib/features/settings/window_chrome.dart + AppearanceController 自動同步夜/紅→深色、日→淺色）
 
 ## 支線 data：資料與演算法
 （由 `autopilot.ps1 -Lane data` 在 .lanes/data、分支 lane/data 開發；主線跳過。依序做，後面的依賴前面的成果。）

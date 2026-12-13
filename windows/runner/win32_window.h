@@ -55,6 +55,11 @@ class Win32Window {
   // Return a RECT representing the bounds of the current client area.
   RECT GetClientArea();
 
+  // Overrides the DWM title-bar dark/light frame attribute to match the
+  // in-app appearance (Night / Red -> dark, Day -> light). Once called,
+  // system theme changes no longer override the app's choice.
+  void SetDarkTitleBar(bool dark);
+
  protected:
   // Processes and route salient window messages for mouse handling,
   // size change and DPI. Delegates handling of these to member overloads that
@@ -89,8 +94,11 @@ class Win32Window {
 
   // Update the window frame's theme to match the system theme.
   static void UpdateTheme(HWND const window);
+  static void ApplyDarkTitleBar(HWND const window, bool dark);
 
   bool quit_on_close_ = false;
+  bool dark_title_bar_override_ = true;
+  bool has_dark_title_bar_override_ = true;
 
   // window handle for top level window.
   HWND window_handle_ = nullptr;
