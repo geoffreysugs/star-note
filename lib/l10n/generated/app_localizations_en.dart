@@ -393,4 +393,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get placeFilled =>
       'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.';
+
+  @override
+  String timelineSemanticsTitle(String start, String end) {
+    return 'Night timeline, $start to $end';
+  }
+
+  @override
+  String timelineTrackVisible(String name, String windows) {
+    return '$name: visible $windows';
+  }
+
+  @override
+  String timelineTrackScheduled(String name, String windows, String scheduled) {
+    return '$name: visible $windows, scheduled $scheduled';
+  }
+
+  @override
+  String timelineTrackNotVisible(String name) {
+    return '$name: not visible in this window';
+  }
+
+  @override
+  String sparklineSemanticsPeak(String altitude) {
+    return 'Altitude curve, highest $altitude';
+  }
+
+  @override
+  String sparklineSemanticsPeakAt(String altitude, String time) {
+    return 'Altitude curve, highest $altitude at $time';
+  }
+
+  @override
+  String get sparklineSemanticsBelowHorizon => 'Below the horizon all night';
 }

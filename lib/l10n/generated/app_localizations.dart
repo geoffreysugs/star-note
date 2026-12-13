@@ -821,6 +821,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.'**
   String get placeFilled;
+
+  /// Screen-reader summary of the night timeline header.
+  ///
+  /// In en, this message translates to:
+  /// **'Night timeline, {start} to {end}'**
+  String timelineSemanticsTitle(String start, String end);
+
+  /// Screen-reader label for one target row on the night timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: visible {windows}'**
+  String timelineTrackVisible(String name, String windows);
+
+  /// Screen-reader label for a target row that also has a scheduled or highlighted observing window.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: visible {windows}, scheduled {scheduled}'**
+  String timelineTrackScheduled(String name, String windows, String scheduled);
+
+  /// Screen-reader label for a target row with no visible interval in the displayed time span.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: not visible in this window'**
+  String timelineTrackNotVisible(String name);
+
+  /// Screen-reader label for an altitude sparkline when no clock time is attached.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude curve, highest {altitude}'**
+  String sparklineSemanticsPeak(String altitude);
+
+  /// Screen-reader label for an altitude sparkline with the time of highest altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude curve, highest {altitude} at {time}'**
+  String sparklineSemanticsPeakAt(String altitude, String time);
+
+  /// Screen-reader label for an altitude sparkline whose curve stays at or below 0°.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the horizon all night'**
+  String get sparklineSemanticsBelowHorizon;
 }
 
 class _AppLocalizationsDelegate

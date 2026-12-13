@@ -120,5 +120,12 @@
   "placeErrorRefused": "搜尋服務忙碌或拒絕了這次查詢，請過一分鐘再試。",
   "placeErrorResponse": "搜尋服務回傳的內容無法解讀。",
   "placeAttribution": "地名資料 © OpenStreetMap 貢獻者，ODbL 授權；搜尋服務 Nominatim。",
-  "placeFilled": "已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。"
+  "placeFilled": "已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。",
+  "timelineSemanticsTitle": "夜間時間軸，{start} 至 {end}",
+  "timelineTrackVisible": "{name}：可見時段 {windows}",
+  "timelineTrackScheduled": "{name}：可見 {windows}，排定 {scheduled}",
+  "timelineTrackNotVisible": "{name}：此時段內不可見",
+  "sparklineSemanticsPeak": "高度曲線，最高 {altitude}",
+  "sparklineSemanticsPeakAt": "高度曲線，{time} 最高 {altitude}",
+  "sparklineSemanticsBelowHorizon": "整晚在地平線下"
 }
