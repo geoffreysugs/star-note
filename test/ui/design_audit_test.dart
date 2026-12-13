@@ -309,10 +309,47 @@ void main() {
   });
 
   group('DESIGN.md copy tone audit (ARB files)', () {
-    final RegExp forbidden = RegExp(r'[!！✨🚀🔥💡🎉🌟⭐🔭]');
+    // Blocks exclamation marks, emoji pictographs/emoticons (U+1F000–U+1FAFF),
+    // Dingbats (U+2700–U+27BF), star/circle emoji (U+2B50, U+2B55), and emoji
+    // variation selector (U+FE0F), while keeping astronomical symbols in
+    // U+2600–U+26FF (e.g. ☽ U+263D, ♄ U+2644).
+    final RegExp forbidden = RegExp(
+      r'[!！\u{1F000}-\u{1FAFF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}]',
+      unicode: true,
+    );
+
+    test('forbidden pattern catches emoji and exclamation marks but allows '
+        'astronomical symbols', () {
+      for (final String disallowed in <String>[
+        'Hello!',
+        '你好！',
+        '✨',
+        '🌙',
+        '🪐',
+        '✅',
+        '👉',
+        '⭐',
+        '⭕',
+        '\u2600\uFE0F',
+      ]) {
+        expect(
+          forbidden.hasMatch(disallowed),
+          isTrue,
+          reason: 'Expected "$disallowed" to be rejected',
+        );
+      }
+      for (final String allowed in <String>['☽', '♄', '☉', '12.3° · 20:00']) {
+        expect(
+          forbidden.hasMatch(allowed),
+          isFalse,
+          reason: 'Expected "$allowed" to be allowed',
+        );
+      }
+    });
 
     for (final String path in <String>[
       'lib/l10n/app_zh_TW.arb',
+      'lib/l10n/app_zh.arb',
       'lib/l10n/app_en.arb',
     ]) {
       test('$path has no exclamation marks or emoji', () {

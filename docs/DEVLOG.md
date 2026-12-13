@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 add5211（ARB 文案語氣稽核納入 app_zh.arb 與 Unicode emoji 範圍）
+- 測試（`test/ui/design_audit_test.dart`）：
+  - 在 `DESIGN.md copy tone audit (ARB files)` 清單加入 `lib/l10n/app_zh.arb`，確保三份出貨 ARB 檔（`app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`）皆受檢查。
+  - 將 `forbidden` 正規式由手列 10 字元改為 Unicode 範圍（`[!！\u{1F000}-\u{1FAFF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}]`，`unicode: true`），涵蓋表情／圖形符號、Dingbats、⭐⭕ 與 emoji 變體選擇字元，並保留 U+2600–U+26FF 之天文符號（如 ☽、♄、☉）。
+  - 新增正規式驗證測試，確認拒絕驚嘆號與各類 emoji、允許天文符號與一般數據格式。
+- 審查檔：`docs/reviews/2026-12-14-add5211.md` 標記為 `resolved`。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 499 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 34b3981（非夜間中天目標之觀測筆記與卡片摘要改用「天黑後最高」文案）
 - 多語系（`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 與 `lib/l10n/generated/`）：新增 `targetNoteScheduledDark`、`targetNoteBestTimeDark`、`targetNoteFaintDark`、`targetCardSummaryDark`、`targetCardSummarySizeDark` 五組文案，供無夜間中天之目標明確表達「天黑後最高／highest after dark」，避免與詳細頁帳本欄位矛盾。
 - 格式化邏輯（`lib/features/tonight/tonight_format.dart`）：`cardSummaryLine` 與 `observerNote` 先計算 `nightTransit(target, night, grid)`；為 `null` 時切換至 Dark 版文案並以 `darkPeak` 填入時間與仰角，有夜間中天時維持原本「升至最高／達最高仰角」文案。
