@@ -46,7 +46,7 @@
 - [ ] T1.13〔支線:icon〕App 圖示（目前只做 Windows .ico；Android 自適應圖示等手機版開發時再做，依 DESIGN.md 自繪，不用 Flutter 預設）；Windows 標題列依外觀切換深/淺色（DwmSetWindowAttribute DWMWA_USE_IMMERSIVE_DARK_MODE，經 platform channel）
 
 ## 開發工具
-- [ ] TD.1〔支線:dashboard〕狀態網頁改白話（`tool/dashboard/`；使用者 2026-12-13 要求，交給 agy 寫）
+- [x] TD.1〔支線:dashboard〕狀態網頁改白話（`tool/dashboard/`；使用者 2026-12-13 要求，交給 agy 寫）（`server.py` 白話翻譯 `live.log`、頁首主線與各支線一句總結、`autopilot.log` 狀態說明、`watchdog.jsonl` 自主運行檢查與逾時 15 分鐘警示；`modules.json` 模組中文名；`index.html` 沿用 TD.2 米白石板藍版面顯示；`test_server.py` 21 項單元測試）
   - 使用者常用手機遠端看這頁，看不懂 `read_file Path=C:\...` 這種原始事件。目標：不懂程式的人一眼看懂「現在在做什麼、進度如何、有沒有出問題」。
   - 「這一輪正在做什麼」：把 live.log 的事件翻成白話中文，例如「正在看：地點頁 › locations_page.dart」「正在修改：…」「正在跑測試（flutter test）」「正在檢查程式（flutter analyze）」「正在建置 Windows 版」「提交了 commit：<訊息>」「被權限擋下：<指令>」。路徑去掉專案根目錄與 `.lanes\<名稱>\`；檔案所屬模組用 `modules.json` 的中文名稱；不認得的事件照原樣顯示。agy 說的話（say）保留。
   - 頁首加一句白話總結，從 TASKS.md 的 `[~]`、autopilot.log 與 live.log 推出，例如「主線：agy 正在做 T1.3d 地圖點選（已 12 分鐘，剛跑完測試）」；支線各一句。

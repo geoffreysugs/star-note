@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — TD.1〔支線:dashboard〕狀態網頁白話化與自主運行檢查
+- 做了什麼：
+  - `tool/dashboard/modules.json`：建立各目錄模組中文短名對照表（地點頁、時間軸與高度圖、天文計算引擎、審查紀錄、狀態網頁等），供白話翻譯使用
+  - `tool/dashboard/server.py`（純 Python 標準函式庫）：
+    - `live.log` 白話翻譯（`translate_live_event`、`translate_command`、`clean_path`、`describe_file`）：剝除專案根目錄與 `.lanes/<名稱>/`，依 `modules.json` 轉成「正在看／修改／寫入：模組 › 檔名」「正在跑測試（flutter test）」「正在檢查程式（flutter analyze）」「正在建置 Windows 版」「提交了 commit：<訊息>」「被權限擋下：<指令或檔案>」等；保留 `say` 原文與不認得的事件，並附 `raw` 供滑鼠懸停檢視
+    - 頁首白話總結（`summarize_line`）：整合 `TASKS.md` 的 `[~]`、`autopilot.log` 與 `live.log`，為主線與每條支線產生一句白話狀態（含經過時間與最近動作，並處理巢狀全形括號的等待理由）；canary 線標明「測試用，不做事」
+    - `autopilot.log` 常見狀態白話說明（`explain_autopilot_line`）：為等待額度、連續失敗、權限被拒、看門狗重啟、合併衝突等行加上代表意義與是否需要使用者處理
+    - 自主運行檢查（`watchdog_state`）：解析 `logs/autopilot/watchdog.jsonl`，輸出最後檢查時間、下次檢查時間、各線是否在跑、最近 24 小時自動重啟次數與白話原因；超過 `next_check` 15 分鐘無新紀錄即標示「看門狗沒有在跑」
+  - `tool/dashboard/index.html`：沿用 TD.2 米白底（`#f5f3ee`）、深炭灰字、深石板藍強調色與極細邊框樣式，未加回程式架構；頁首補上主線與各支線白話總結、新增頂部看門狗逾時橫幅與「自主運行檢查」區塊、即時分頁與支線展開改顯示白話步驟、紀錄分頁於 `autopilot.log` 常見狀態旁附加白話說明
+  - `tool/dashboard/test_server.py`：21 項 `unittest` 涵蓋路徑清理、模組對照、`live.log` 翻譯、頁首總結、巢狀括號等待解析、`autopilot.log` 說明、看門狗 24h 重啟統計與逾時判定、頁面樣式檢查
+- DESIGN.md 審美檢查清單：
+  - 灰階下層次清楚（標題、細線分隔、次要字級分明）；僅保留單一強調色深石板藍（狀態色僅用於狀態點與狀態文字）；無純裝飾元素、無 emoji、無漸層與卡片陰影；數字與時間使用等寬字（`--mono` + `tnum`）；手機寬度（390px）不水平捲動、展開按鈕達 44px 觸控高度
+- 待注意：本任務僅改動開發工具 `tool/dashboard/`，未動 `scripts/` 與 App 程式；狀態網頁若已在背景執行，合併回 main 後重啟網頁即可套用新版
+- 驗證：`python tool/dashboard/test_server.py` 21 項全過、`flutter analyze` 無警告、`flutter test` 368 項全過
+
 ## 2026-12-13 — 處理審查 f38731e（整晚行程排程避免排入負貢獻目標）
 - 問題 1（合併建議 1 與 2）：
   - `NightScheduler` 貪婪階段只接受本身對整晚總值有正貢獻的時段（`s.mean - idleCost(s) > 0`，不計入急迫加權），避免只剩需長時等待的勉強可見目標時仍排入而拉低總值
