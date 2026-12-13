@@ -51,7 +51,7 @@
   - 「這一輪正在做什麼」：把 live.log 的事件翻成白話中文，例如「正在看：地點頁 › locations_page.dart」「正在修改：…」「正在跑測試（flutter test）」「正在檢查程式（flutter analyze）」「正在建置 Windows 版」「提交了 commit：<訊息>」「被權限擋下：<指令>」。路徑去掉專案根目錄與 `.lanes\<名稱>\`；檔案所屬模組用 `modules.json` 的中文名稱；不認得的事件照原樣顯示。agy 說的話（say）保留。
   - 頁首加一句白話總結，從 TASKS.md 的 `[~]`、autopilot.log 與 live.log 推出，例如「主線：agy 正在做 T1.3d 地圖點選（已 12 分鐘，剛跑完測試）」；支線各一句。
   - autopilot.log 常見狀態（等待到…、執行失敗、被拒絕、額度用完、看門狗重新啟動）旁加一小段白話說明它代表什麼、需不需要使用者處理。
-  - 新增「自主運行檢查」區塊：讀 `logs/autopilot/watchdog.jsonl`（看門狗每 10 分鐘一行，格式見 `scripts/watchdog.ps1`），顯示最後一次檢查時間、每條線在不在跑、最近 24 小時自動重啟的次數與原因；超過 25 分鐘沒有新紀錄要明顯標示「看門狗沒有在跑」。canary 線（只寫心跳的測試線）標明「測試用，不做事」。
+  - 新增「自主運行檢查」區塊：讀 `logs/autopilot/watchdog.jsonl`（看門狗在每次額度重置後與登入時各寫一行，含 next_check 下次檢查時間，格式見 `scripts/watchdog.ps1`），顯示最後一次檢查時間、每條線在不在跑、最近 24 小時自動重啟的次數與原因；過了 next_check 15 分鐘還沒有新紀錄要明顯標示「看門狗沒有在跑」。canary 線（只寫心跳的測試線）標明「測試用，不做事」。
   - 翻譯邏輯寫在 `server.py`（Python 標準函式庫，不加套件），並寫 `tool/dashboard/test_server.py`（unittest，結尾 `unittest.main()`，用 `python tool/dashboard/test_server.py` 執行）測試翻譯與總結。
   - 樣式沿用現有頁面（DESIGN.md 的去 AI 味：不要 emoji、漸層、圓角卡片陰影）；手機寬度要能看。不要改 `scripts/`，不要動 App 程式（lib/、test/）。這是開發工具，不需要 l10n。
   - 驗證：`python tool/dashboard/test_server.py` 全過；`flutter analyze` 照常無警告。
@@ -62,6 +62,8 @@
   - 視覺照 `docs/design/DESIGN.md` 的夜間主題色彩與字體（IBM Plex Sans / Mono；字型檔在 assets 裡的話由 server.py 提供，不要連外部 CDN）；去 AI 味：不要 emoji、漸層、玻璃擬態、到處圓角卡片加陰影、紫藍配色。數字用等寬字、對齊。
   - 觸控友善（可點區域至少 44px）、字級手機上至少 14px、深色背景對比足夠（WCAG AA）。
   - 頁首顯示資料更新時間；連不上伺服器時有明顯但不刺眼的提示。
+  - 保留既有功能：任務進度的階段可點開看每個任務、任務可再點開看完整說明（使用者要看 TD.1 這類規格）；程式架構可點模組看檔案。
+  - 「模型與今日用量」要顯示每條線**實際**在用的模型（從 runs.jsonl 最近一筆），Gemini 用完改用 agy Claude 時要看得出來。
   - 完成後用 DESIGN.md 的審美檢查清單檢查一次並記在 DEVLOG；`python tool/dashboard/test_server.py` 全過。
 
 ## 支線 data：資料與演算法

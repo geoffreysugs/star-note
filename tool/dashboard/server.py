@@ -23,11 +23,17 @@ import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG_DIR = ROOT / "logs" / "autopilot"
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from machine import Machine  # noqa: E402  電腦健康狀態（另開的 /machine 頁）
+
+MACHINE = Machine(ROOT)
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # 不要在背景跳出主控台視窗
 QUOTA_TTL = 60  # agy 額度每 60 秒重新查一次
 
@@ -146,7 +152,13 @@ def tasks_state() -> dict:
             phases.append(current)
             continue
         m = TASK_RX.match(line)
-        if not m or current is None:
+        if not m:
+            # 任務底下縮排的說明行（例如 TD.1 的規格），附在上一個任務
+            d = re.match(r"^\s{2,}-\s(?!\[)(.*)$", line)
+            if d and current is not None and current["items"]:
+                current["items"][-1]["details"].append(d.group(1).strip())
+            continue
+        if current is None:
             continue
         mark, text = m.group(1), m.group(2).strip()
         code = re.match(r"(T[\w.]+|TC\.\d+)", text)
@@ -154,7 +166,8 @@ def tasks_state() -> dict:
         current["total"] += 1
         if mark == "x":
             current["done"] += 1
-        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90]})
+        current["items"].append({"mark": mark, "code": code.group(1) if code else "", "title": title[:90],
+                                 "full": text, "details": []})
         if mark == "~":
             doing.append(title[:90])
         if mark == " " and nxt is None and "〔支線" not in text:
@@ -465,6 +478,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, body, "application/json; charset=utf-8")
             except Exception as e:  # 任何錯誤都回報給網頁，不讓伺服器掛掉
                 self._send(500, json.dumps({"error": str(e)}).encode("utf-8"), "application/json")
+        elif path in ("/machine", "/machine.html"):  # 電腦狀態頁（machine.py）
+            self._send(200, (HERE / "machine.html").read_bytes(), "text/html; charset=utf-8")
+        elif path == "/api/machine":
+            body = json.dumps(MACHINE.snapshot(), ensure_ascii=False).encode("utf-8")
+            self._send(200, body, "application/json; charset=utf-8")
         elif path == "/api/ping":
             self._send(200, b'{"ok":true}', "application/json")
         else:
@@ -480,6 +498,7 @@ def main() -> None:
     ap.add_argument("--lan", action="store_true", help="讓區域網路內的其他電腦也能開（沒有登入保護）")
     args = ap.parse_args()
     host = "0.0.0.0" if args.lan else "127.0.0.1"
+    MACHINE.start()
     ThreadingHTTPServer((host, args.port), Handler).serve_forever()
 
 
