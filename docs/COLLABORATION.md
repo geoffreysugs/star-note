@@ -47,7 +47,7 @@ Android SDK 本體尚未安裝（需要你同意授權，見 BLOCKERS）。
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\STAR NOTE\scripts\autopilot.ps1" -Once
 ```
-看 `logs\autopilot\autopilot.log` 確認正常。每次 agy 的完整輸出在 `logs\autopilot\dev-*.json`，被拒絕的工具在 `dev-*.stderr.txt`。
+看 `logs\autopilot\autopilot.log` 確認正常。每次 agy 的步驟紀錄（執行過的指令、錯誤、最後結果）在 `logs\autopilot\dev-*.json`（stream-json，一行一個事件）。
 
 ## 開始 24 小時自動接力
 
@@ -98,7 +98,10 @@ Unregister-ScheduledTask -TaskName 'StarNote-Autopilot' -Confirm:$false
 - **agy 的權限**由腳本經 `--settings` 傳入，只在腳本執行期間有效，不改你 `~\.gemini\antigravity-cli\settings.json` 的全域設定：
   - 允許：flutter、dart、一般 git 操作（status/diff/log/show/add/commit/mv/rm/restore/stash/branch/switch…）、Python、唯讀的檔案查看指令、讀取網頁；專案內的檔案新增與修改由 `--mode accept-edits` 自動允許。
   - 禁止：`git push / reset / clean / rebase / checkout / remote / config`、刪除指令（刪檔只能用 `git rm`）、另開 shell（powershell/cmd/bash）、下載指令、改系統設定或安裝軟體、修改 `scripts/`、`.git/`、`.claude/`、`.gemini/`。
-  - 未列入的指令一律被自動拒絕而不是卡住等人；被拒絕的工具會記在 autopilot.log，如果是正常需要，再把規則加進 `autopilot.ps1` 的 `$AgySettings`。
+  - Windows 上 agy 對整行指令做比對，`;` 串接**不會**拆開檢查（實測 `git status( .*)?` 這種寫法會放行 `git status; Remove-Item x`）。
+    所以允許規則逐一比對每個參數：整行只能由允許的指令以 `; && || |` 串接而成，引號外的 `( ) { } $ @ > `` ` 一律拒絕。規則測試案例在 DEVLOG 2026-12-13。
+  - 未列入的指令一律被自動拒絕而不是卡住等人，但 **agy 一被拒絕這輪就會中止**。被拒絕的指令原文會記在 autopilot.log（`agy 被拒絕：…`），
+    如果是正常需要，再調整 `autopilot.ps1` 的 `$AgyNames`。因權限中止的失敗不會改派 Claude 除錯。
 - **Claude 的權限**同樣由腳本的白名單限制；審查者只能寫 `docs/reviews/`。
 - 帳號、金鑰、授權同意、安裝軟體一律寫進 BLOCKERS.md 交給你。
 - 所有執行紀錄存在 `logs/autopilot/`（不進 git）。

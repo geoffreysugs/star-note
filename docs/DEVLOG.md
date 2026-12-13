@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-13 — 修正 agy 權限規則（試跑發現）
+- 試跑 `-Once`：agy 第一個指令寫成 `git status; git branch -a; git log -n 5 --oneline`，整行被拒，agy 隨即中止（18 秒、沒有 commit）。已手動停止試跑，工作區沒有留下改動
+- 追查時發現更嚴重的問題：Windows 上 agy 是「整行」比對且**不拆開 `;` 串接**，所以舊規則 `command(regex:git (status|…)( .*)?)` 會放行 `git status --short; Remove-Item victim.txt`（在暫存資料夾實測，檔案真的被刪）
+- 新規則（`autopilot.ps1` 的 `$AgyArg/$AgyNames/$AgyLine`）：整行必須由允許的指令以 `; && || |` 串接；每個參數是引號字串（雙引號內不可有 `$`、`` ` ``）或不含 `( ) { } $ @ > ; & | `` ` `` 的字；Python 只能跑 `tool/**.py`、`-m pip install`、`-m venv tool/.venv`（不允許 `-c`）
+  - 23 個離線案例全對（含 `$(...)`、`(Remove-Item x)`、`> out.txt`、`ForEach-Object { }`、`& Remove-Item`、`@(...)`、`powershell -c` 都拒絕；單引號 `''` 跳脫、`2>&1 | Select-Object`、commit 訊息內的括號與分號都放行）
+  - agy 實測：兩種繞過都被拒、檔案未刪；`git status; git branch -a; git log …` 與 `flutter --version | Select-Object -First 1` 放行
+- agy 改用 `--output-format stream-json`：日誌記下每個被拒指令的原文（`agy 被拒絕：…`）；逐字輸出不存檔
+- 因權限中止的失敗不再改派 Claude 除錯（Claude 修不了權限）；開發提示詞寫明允許與禁止的指令
+- 待注意：寫入並執行程式碼（flutter test、tool/*.py）本質上能做任何事，權限規則是防止意外，不是防惡意
+
 ## 2026-12-13 — 開發移到桌機：agy 開發、Claude 審查與除錯
 - 桌機環境：專案在 `C:\Users\蘇靖飛\Desktop\STAR NOTE`；Flutter 3.50.2 / Dart 3.14.2（`C:\dev\flutter`）、VS 2022 Community C++、Android Studio（JBR 為 JAVA_HOME）、Android 命令列工具（`C:\dev\android-sdk`，SDK 本體待授權，BLOCKERS B12）、Python 3.13 + `tool\.venv`（skyfield、numpy、fonttools、brotli）、Git、GitHub CLI、Claude Code CLI 2.1.341、agy 1.5.30。flutter analyze 無問題、357 項測試全過、Windows debug 建置通過
 - 分工：根目錄 `GEMINI.md` → `docs/reviews/REVIEWER.md`（agy 會自動讀根目錄 GEMINI.md，留著會以為自己是審查者）；新增 `AGENTS.md`（專案說明 + 開發規則，agy 自動讀取）；`CLAUDE.md` 改為引用 AGENTS.md 並寫 Claude 的審查／除錯角色

@@ -120,17 +120,25 @@ $AllowedTools = @(
 $DisallowedTools = @('Bash(git push*)', 'Bash(rm -rf*)', 'Bash(git reset --hard*)', 'Bash(git clean*)')
 
 # ---------- agy 的權限（只在本腳本的執行期間生效，經 --settings 傳入，不改 ~/.gemini 的全域設定） ----------
-# Windows 上 agy 的指令規則是「整行」比對，所以用 regex:...( .*)? 涵蓋參數；管線與 ; 串接會逐段比對。
-# 專案內的檔案新增/修改由 --mode accept-edits 自動允許。未列入的指令在無頭模式會被自動拒絕（不會卡住）。
+# Windows 上 agy 的指令規則是「整行」比對，而且 ; 串接不會拆開逐段比對（實測：git status( .*)? 會放行
+# 「git status; Remove-Item x」）。所以規則逐一比對每個參數：整行只能由允許的指令組成，可用 ; && || | 串接，
+# 不在引號內的 ( ) { } $ @ > ` 一律不允許（防止 $(...)、(...) 子運算式與重導向），雙引號內也不允許 $ 與 `。
+# 專案內的檔案新增/修改由 --mode accept-edits 自動允許。未列入的指令在無頭模式會被自動拒絕（不會卡住，但該輪會結束）。
+$AgyArg = '(?:2>&1|"[^"$`]*"|''(?:[^'']|'''')*''|[^\s;&|`$<>(){}"''@]+)'
+$AgySafe = '[^\s;&|`$<>(){}"''@]+'
+$AgyNames = @(
+    'flutter', 'dart',
+    'git (?:status|diff|log|show|add|commit|mv|rm|restore|stash|branch|switch|rev-parse|ls-files|grep|blame|merge-base)',
+    ('(?:tool[/\\]\.venv[/\\]Scripts[/\\])?(?:python|py)(?:\.exe)? (?:tool[/\\]' + $AgySafe + '\.py|-m pip install|-m venv tool[/\\]\.venv)'),
+    'Get-ChildItem|Get-Content|Get-Item|Select-String|Test-Path|Get-Location|Resolve-Path|Measure-Object|Select-Object|Sort-Object|Format-List|Format-Table|Out-String|ls|dir|cat|type|echo|Write-Output|findstr|where',
+    'mkdir|New-Item -ItemType Directory', 'cd|Set-Location'
+)
+$AgyCmd = '(?:' + ($AgyNames -join '|') + ')(?: +' + $AgyArg + ')*'
+$AgyLine = $AgyCmd + '(?: *(?:;|&&|\|\||\|) *' + $AgyCmd + ')*'
 $AgySettings = @{
     permissions = @{
         allow = @(
-            'command(regex:flutter( .*)?)',
-            'command(regex:dart( .*)?)',
-            'command(regex:git (status|diff|log|show|add|commit|mv|rm|restore|stash|branch|switch|rev-parse|ls-files|grep|blame|merge-base)( .*)?)',
-            'command(regex:(tool[/\\]\.venv[/\\]Scripts[/\\])?(python|py)(\.exe)?( .*)?)',
-            'command(regex:(Get-ChildItem|Get-Content|Get-Item|Select-String|Test-Path|Get-Location|Resolve-Path|Measure-Object|Select-Object|Sort-Object|Format-List|Format-Table|Out-String|ls|dir|cat|type|echo|Write-Output|findstr|where)( .*)?)',
-            'command(regex:(mkdir|New-Item -ItemType Directory)( .*)?)',
+            "command(regex:$AgyLine)",
             'read_file(*)',
             'read_url(*)'
         )
@@ -158,8 +166,12 @@ $TaskPrompt = @'
 2. 否則完成 docs/TASKS.md 中下一個 [ ] 任務。
 3. 完成後更新 TASKS.md、DEVLOG.md、reviews/QUEUE.md，並 git commit。
 4. 需要使用者本人處理的事（安裝、帳號、金鑰、授權同意、決策）寫進 docs/BLOCKERS.md，把任務標 [!]，commit 後結束。
-環境提示：flutter、dart、git 都在 PATH，ANDROID_HOME、JAVA_HOME 已設定。指令一次一個、直接執行（例如 flutter test），
-不要在指令前設定環境變數、不要用 cmd /c 或 powershell -c 包起來（會被權限擋下）。刪除專案內的檔案用 git rm。
+環境提示：flutter、dart、git 都在 PATH，ANDROID_HOME、JAVA_HOME 已設定。
+指令權限很嚴格，任何一行被拒絕，這次執行就會立刻中止、白做工。所以：
+- 最好一次只執行一個指令（例如 flutter test）。若要串接（; 或 |），每一段都必須是允許的指令。
+- 允許：flutter、dart、git status/diff/log/show/add/commit/mv/rm/restore/stash/branch/switch、tool 底下的 Python 腳本、Get-ChildItem/Get-Content/Select-String 等唯讀指令、mkdir。
+- 不要用：$() 或 ( ) 子運算式、ForEach-Object、重導向 >、環境變數設定、cmd /c、powershell -c、Remove-Item（刪檔用 git rm）、git push/checkout/reset。
+- 讀寫檔案請用你的檔案工具，不要用指令。
 只做一個任務，完成並 commit 後就結束這次執行。最後用一行回報：DONE <任務編號> 或 BLOCKED <任務編號> 或 NOTHING_TO_DO。
 '@
 
@@ -308,20 +320,29 @@ function Invoke-Agy([string]$Prompt, [string]$Label) {
     $before = Get-Head
     Write-Log "agy（$Label）開始…"
     $ErrorActionPreference = 'Continue'
-    $out = (& agy -p $Prompt --output-format json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog) -join "`n"
+    # stream-json：每個步驟一行 JSON（含執行的指令原文與錯誤），最後一行 event=result 與 json 格式相同。
+    $lines = @(& agy -p $Prompt --output-format stream-json --mode accept-edits --settings $AgySettingsPath --print-timeout $AgyTimeout 2>$errLog)
     $code = $LASTEXITCODE
-    Set-Content -Path $log -Value $out -Encoding utf8
+    $kept = @($lines | Where-Object { $_ -notmatch '"text_delta"' })   # 逐字輸出不存，日誌才不會太大
+    Set-Content -Path $log -Value ($kept -join "`n") -Encoding utf8
+    $out = $lines -join "`n"
     $stderr = if (Test-Path $errLog) { (Get-Content $errLog -Raw -Encoding utf8) } else { '' }
     $result = $null
-    try { $result = $out | ConvertFrom-Json } catch { }
+    foreach ($l in $kept) {
+        $ev = $null
+        try { $ev = $l | ConvertFrom-Json } catch { continue }
+        if ($ev.event -eq 'result') { $result = $ev.result }
+        elseif ($ev.event -eq 'step_update' -and $ev.step_update.state -eq 'ERROR' -and $ev.step_update.tool_info) {
+            $ti = $ev.step_update.tool_info
+            $what = if ($ti.parameters.CommandLine) { $ti.parameters.CommandLine } else { $ti.name }
+            if ([string]$ti.error.message -match 'denied') { Write-Log "agy 被拒絕：$what（若是正常需要，請調整 autopilot.ps1 的 AgySettings）" }
+        }
+    }
     $text = ''
     if ($result) {
         $text = [string]$result.response
         if ($result.error) { $text += "`n" + ($result.error | ConvertTo-Json -Compress -Depth 5) }
-        if ($result.denied_actions) {
-            $d = ($result.denied_actions | ForEach-Object { "$($_.action)/$($_.display_name)" }) -join ', '
-            Write-Log "agy 有工具被拒絕：$d（詳見 $errLog；若是正常需要，請把規則加進 autopilot.ps1 的 AgySettings）"
-        }
+        if ($result.denied_actions) { Write-Log "agy 這輪因權限被拒而中止（詳見 $log）" }
     } else { $text = $out }
     $committed = ((Get-Head) -ne $before)
     $declared = $text -match '(NOTHING_TO_DO|BLOCKED)'
@@ -329,7 +350,8 @@ function Invoke-Agy([string]$Prompt, [string]$Label) {
     if (-not $ok -and $result -and $result.status -eq 'SUCCESS' -and -not $committed) {
         Write-Log 'agy 回報完成但沒有產生新的 commit，視為失敗。'
     }
-    return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed }
+    $denied = [bool]($result -and $result.denied_actions)
+    return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed; Denied = $denied }
 }
 
 function Invoke-Developer {
@@ -603,7 +625,8 @@ while (-not (Test-Path $StopFile)) {
     $r = Invoke-Developer
     if (-not $r) { if ($Once) { break } else { continue } }   # 在等額度
     if (-not (Complete-Run $r '開發')) {
-        if ($useDebug -and $script:failStreak -ge $DebugAfter) {
+        # 因權限被拒而中止不是程式問題，Claude 修不了，不改派除錯
+        if ($useDebug -and $script:failStreak -ge $DebugAfter -and -not $r.Denied) {
             Invoke-Debug "開發者（$Dev）連續 $($script:failStreak) 次失敗或沒有產生 commit"
             Push-Remote
         }
