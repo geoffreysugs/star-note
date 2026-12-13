@@ -43,7 +43,18 @@ function Get-NextCheck {
             }
         }
     } catch { }
-    return $next
+    # 使用者要求：兩次重置之間多檢查一次。上一次排的若已是「中間檢查」，這次就排到重置；
+    # 否則距離重置超過 1 小時就先排在中間點。
+    $prevKind = ''
+    try {
+        $last = Get-Content (Join-Path $LogDir 'watchdog.jsonl') -Tail 1 -ErrorAction Stop | ConvertFrom-Json
+        $prevKind = [string]$last.next_kind
+    } catch { }
+    $gap = $next - (Get-Date)
+    if ($prevKind -ne 'mid' -and $gap.TotalMinutes -gt 60) {
+        return [pscustomobject]@{ At = (Get-Date).AddMinutes($gap.TotalMinutes / 2); Kind = 'mid' }
+    }
+    return [pscustomobject]@{ At = $next; Kind = 'reset' }
 }
 function Register-Watchdog([datetime]$at) {
     $arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
@@ -54,12 +65,12 @@ function Register-Watchdog([datetime]$at) {
     $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -StartWhenAvailable
     Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger @($once, $logon) -Principal $principal `
-        -Settings $settings -Description 'Star Note 看門狗：每次 agy 額度重置後與登入時檢查自動接力，意外結束就重啟（不耗 AI 額度）' -Force | Out-Null
+        -Settings $settings -Description 'Star Note 看門狗：每次 agy 額度重置後、兩次重置中間與登入時檢查自動接力，意外結束就重啟（不耗 AI 額度）' -Force | Out-Null
 }
 if ($Install) {
-    $at = Get-NextCheck
+    $at = (Get-NextCheck).At
     Register-Watchdog $at
-    Write-Host ("已排程看門狗：每次額度重置後檢查（下一次 {0}），登入時也會檢查。" -f $at.ToString('MM-dd HH:mm'))
+    Write-Host ("已排程看門狗：每次額度重置後與兩次重置的中間各檢查一次（下一次 {0}），登入時也會檢查。" -f $at.ToString('MM-dd HH:mm'))
     exit 0
 }
 
@@ -128,11 +139,11 @@ if (-not $web -and (Get-ScheduledTask -TaskName 'StarNote-Dashboard' -ErrorActio
 $ahead = ((git -C $Root rev-list --count '@{u}..HEAD' 2>$null) -join '').Trim()
 
 $nextCheck = Get-NextCheck
-if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { Register-Watchdog $nextCheck }
+if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { Register-Watchdog $nextCheck.At }
 
 $rec = [ordered]@{
     time = (Get-Date).ToString('s'); lines = $lines; web = $web; web_action = $webAction
-    next_check = $nextCheck.ToString('s')
+    next_check = $nextCheck.At.ToString('s'); next_kind = $nextCheck.Kind
     unpushed = if ($ahead -match '^\d+$') { [int]$ahead } else { $null }
     head = ((git -C $Root rev-parse --short HEAD 2>$null) -join '').Trim()
 }
