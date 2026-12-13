@@ -1697,6 +1697,21 @@
       }
     }
   },
+  "targetNoteScheduledDark": "Scheduled for {window}; highest after dark at {peakTime} ({peakAlt}).",
+  "@targetNoteScheduledDark": {
+    "description": "Observer note opening sentence for a scheduled target that does not culminate during dark hours.",
+    "placeholders": {
+      "window": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
   "targetNoteBestTime": "Best around {bestTime}, peaking at {peakAlt} near {peakTime}.",
   "@targetNoteBestTime": {
     "description": "Observer note opening sentence for an unscheduled visible target.",
@@ -1712,9 +1727,36 @@
       }
     }
   },
+  "targetNoteBestTimeDark": "Best around {bestTime}; highest after dark at {peakTime} ({peakAlt}).",
+  "@targetNoteBestTimeDark": {
+    "description": "Observer note opening sentence for an unscheduled visible target that does not culminate during dark hours.",
+    "placeholders": {
+      "bestTime": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
   "targetNoteFaint": "Peaks at {peakAlt} near {peakTime}, but remains below the visibility threshold for the current setup.",
   "@targetNoteFaint": {
     "description": "Observer note opening sentence for a target below the visibility threshold.",
+    "placeholders": {
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNoteFaintDark": "Highest after dark {peakAlt} at {peakTime}, but remains below the visibility threshold for the current setup.",
+  "@targetNoteFaintDark": {
+    "description": "Observer note opening sentence for a below-threshold target that does not culminate during dark hours.",
     "placeholders": {
       "peakAlt": {
         "type": "String"
@@ -1787,9 +1829,42 @@
       }
     }
   },
+  "targetCardSummaryDark": "{type} · Highest after dark {peakAlt} at {peakTime}",
+  "@targetCardSummaryDark": {
+    "description": "One-line summary shown on a target card when the target does not culminate during dark hours.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
   "targetCardSummarySize": "{type} · {size} · Peaks {peakAlt} at {peakTime}",
   "@targetCardSummarySize": {
     "description": "One-line summary with angular size shown on a target card.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "peakAlt": {
+        "type": "String"
+      },
+      "peakTime": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCardSummarySizeDark": "{type} · {size} · Highest after dark {peakAlt} at {peakTime}",
+  "@targetCardSummarySizeDark": {
+    "description": "One-line summary with angular size shown on a target card when the target does not culminate during dark hours.",
     "placeholders": {
       "type": {
         "type": "String"

@@ -446,17 +446,25 @@ abstract final class TonightFormat {
   ) {
     final String type = objectTypeLabel(target.candidate, l10n);
     final String? size = angularSize(target.candidate.photometry);
-    final ({DateTime time, double altitudeDeg}) peak = darkPeak(
+    final ({DateTime time, double altitudeDeg})? transit = nightTransit(
       target,
       night,
       grid,
     );
+    final ({DateTime time, double altitudeDeg}) peak =
+        transit ?? darkPeak(target, night, grid);
     final String peakAlt = '${peak.altitudeDeg.round()}°';
     final String peakTime = localClock(peak.time, timeZoneId);
-    if (size != null) {
-      return l10n.targetCardSummarySize(type, size, peakAlt, peakTime);
+    if (transit != null) {
+      if (size != null) {
+        return l10n.targetCardSummarySize(type, size, peakAlt, peakTime);
+      }
+      return l10n.targetCardSummary(type, peakAlt, peakTime);
     }
-    return l10n.targetCardSummary(type, peakAlt, peakTime);
+    if (size != null) {
+      return l10n.targetCardSummarySizeDark(type, size, peakAlt, peakTime);
+    }
+    return l10n.targetCardSummaryDark(type, peakAlt, peakTime);
   }
 
   /// Opening sentence of the observer's note, grounded in dark-sky timing.
@@ -467,11 +475,13 @@ abstract final class TonightFormat {
     String timeZoneId,
     AppLocalizations l10n,
   ) {
-    final ({DateTime time, double altitudeDeg}) peak = darkPeak(
+    final ({DateTime time, double altitudeDeg})? transit = nightTransit(
       target,
       night,
       grid,
     );
+    final ({DateTime time, double altitudeDeg}) peak =
+        transit ?? darkPeak(target, night, grid);
     final String peakAlt = '${peak.altitudeDeg.toStringAsFixed(1)}°';
     final String peakTime = localClock(peak.time, timeZoneId);
     if (target.scheduled != null) {
@@ -480,13 +490,19 @@ abstract final class TonightFormat {
         target.scheduled!.end,
         timeZoneId,
       );
-      return l10n.targetNoteScheduled(window, peakAlt, peakTime);
+      return transit != null
+          ? l10n.targetNoteScheduled(window, peakAlt, peakTime)
+          : l10n.targetNoteScheduledDark(window, peakAlt, peakTime);
     }
     if (target.isVisible) {
       final String bestTime = localClock(target.bestTime, timeZoneId);
-      return l10n.targetNoteBestTime(bestTime, peakAlt, peakTime);
+      return transit != null
+          ? l10n.targetNoteBestTime(bestTime, peakAlt, peakTime)
+          : l10n.targetNoteBestTimeDark(bestTime, peakAlt, peakTime);
     }
-    return l10n.targetNoteFaint(peakAlt, peakTime);
+    return transit != null
+        ? l10n.targetNoteFaint(peakAlt, peakTime)
+        : l10n.targetNoteFaintDark(peakAlt, peakTime);
   }
 
   /// Practical visual expectation tailored to object type and observability.

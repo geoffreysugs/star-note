@@ -371,8 +371,11 @@
   "targetDetailPeakFists": "{deg}（約 {fists} 個拳頭高）",
   "targetDetailSizeMoonCompare": "{size}（約滿月直徑的 {ratio} 倍）",
   "targetNoteScheduled": "排定於 {window} 觀測；約 {peakTime} 達最高仰角 {peakAlt}，此時穿過大氣最薄。",
+  "targetNoteScheduledDark": "排定於 {window} 觀測；天黑後仰角最高的時刻是 {peakTime}（{peakAlt}）。",
   "targetNoteBestTime": "最佳時機在 {bestTime} 前後，約 {peakTime} 升至最高 {peakAlt}。",
+  "targetNoteBestTimeDark": "最佳時機在 {bestTime} 前後；天黑後仰角最高的時刻是 {peakTime}（{peakAlt}）。",
   "targetNoteFaint": "約 {peakTime} 達最高仰角 {peakAlt}，但在目前器材與天況下仍偏暗。",
+  "targetNoteFaintDark": "天黑後最高 {peakAlt}（{peakTime}），但在目前器材與天況下仍偏暗。",
   "targetExpectPlanet": "亮度充足，可嘗試中高倍率；待鏡筒散熱平衡後細節會更穩定。",
   "targetExpectMoon": "明暗交界線附近的環形山陰影最立體，低倍可看完整月面。",
   "targetExpectStar": "俐落的點光源，可留意星色差異，也很適合作為對焦與尋星參考。",
@@ -386,6 +389,8 @@
   "targetLimitExplainSky": "當地光害較強，會淹沒微弱的外圍輪廓。",
   "targetLimitExplainAperture": "目標太暗，超出目前器材口徑能輕鬆看到的極限。",
   "targetCardSummary": "{type} · {peakTime} 達最高 {peakAlt}",
+  "targetCardSummaryDark": "{type} · 天黑後最高 {peakAlt}（{peakTime}）",
   "targetCardSummarySize": "{type} · {size} · {peakTime} 達最高 {peakAlt}",
+  "targetCardSummarySizeDark": "{type} · {size} · 天黑後最高 {peakAlt}（{peakTime}）",
   "targetCardOpenTooltip": "檢視目標詳情"
 }

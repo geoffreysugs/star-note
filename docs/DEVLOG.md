@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 34b3981（非夜間中天目標之觀測筆記與卡片摘要改用「天黑後最高」文案）
+- 多語系（`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 與 `lib/l10n/generated/`）：新增 `targetNoteScheduledDark`、`targetNoteBestTimeDark`、`targetNoteFaintDark`、`targetCardSummaryDark`、`targetCardSummarySizeDark` 五組文案，供無夜間中天之目標明確表達「天黑後最高／highest after dark」，避免與詳細頁帳本欄位矛盾。
+- 格式化邏輯（`lib/features/tonight/tonight_format.dart`）：`cardSummaryLine` 與 `observerNote` 先計算 `nightTransit(target, night, grid)`；為 `null` 時切換至 Dark 版文案並以 `darkPeak` 填入時間與仰角，有夜間中天時維持原本「升至最高／達最高仰角」文案。
+- 測試（`test/features/tonight/tonight_format_test.dart`）：在 `settingTarget`（含一般、已排程、含視大小、低於門檻）與 `transitTarget` 補齊中英文筆記與卡片摘要斷言，確認非夜間中天不再出現「升至最高／Peaks」，夜間中天維持原文案。
+- 審查檔：`docs/reviews/2026-12-14-34b3981.md` 標記為 `resolved`。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 497 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖
 - 主題與浮層元件統一（`lib/ui/theme/app_theme.dart`）：補齊 Material 3 浮層與控制項主題（`dialogTheme`、`popupMenuTheme`、`snackBarTheme`、`tooltipTheme`、`checkboxTheme`、`switchTheme`），全面採用 `p.surface`、1px `p.rule` 細線、3px 小圓角與零陰影，消除預設 28px 大圓角與紅光模式下刺眼的 `inverseSurface` 底色。
 - 字體與字級對齊 DESIGN.md §4/§5：

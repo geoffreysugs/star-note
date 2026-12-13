@@ -1195,13 +1195,36 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String targetNoteScheduledDark(
+    String window,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '排定於 $window 觀測；天黑後仰角最高的時刻是 $peakTime（$peakAlt）。';
+  }
+
+  @override
   String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
     return '最佳時機在 $bestTime 前後，約 $peakTime 升至最高 $peakAlt。';
   }
 
   @override
+  String targetNoteBestTimeDark(
+    String bestTime,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '最佳時機在 $bestTime 前後；天黑後仰角最高的時刻是 $peakTime（$peakAlt）。';
+  }
+
+  @override
   String targetNoteFaint(String peakAlt, String peakTime) {
     return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+  }
+
+  @override
+  String targetNoteFaintDark(String peakAlt, String peakTime) {
+    return '天黑後最高 $peakAlt（$peakTime），但在目前器材與天況下仍偏暗。';
   }
 
   @override
@@ -1246,6 +1269,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String targetCardSummaryDark(String type, String peakAlt, String peakTime) {
+    return '$type · 天黑後最高 $peakAlt（$peakTime）';
+  }
+
+  @override
   String targetCardSummarySize(
     String type,
     String size,
@@ -1253,6 +1281,16 @@ class AppLocalizationsZh extends AppLocalizations {
     String peakTime,
   ) {
     return '$type · $size · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String targetCardSummarySizeDark(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · 天黑後最高 $peakAlt（$peakTime）';
   }
 
   @override
@@ -2449,13 +2487,36 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String targetNoteScheduledDark(
+    String window,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '排定於 $window 觀測；天黑後仰角最高的時刻是 $peakTime（$peakAlt）。';
+  }
+
+  @override
   String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
     return '最佳時機在 $bestTime 前後，約 $peakTime 升至最高 $peakAlt。';
   }
 
   @override
+  String targetNoteBestTimeDark(
+    String bestTime,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '最佳時機在 $bestTime 前後；天黑後仰角最高的時刻是 $peakTime（$peakAlt）。';
+  }
+
+  @override
   String targetNoteFaint(String peakAlt, String peakTime) {
     return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+  }
+
+  @override
+  String targetNoteFaintDark(String peakAlt, String peakTime) {
+    return '天黑後最高 $peakAlt（$peakTime），但在目前器材與天況下仍偏暗。';
   }
 
   @override
@@ -2500,6 +2561,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String targetCardSummaryDark(String type, String peakAlt, String peakTime) {
+    return '$type · 天黑後最高 $peakAlt（$peakTime）';
+  }
+
+  @override
   String targetCardSummarySize(
     String type,
     String size,
@@ -2507,6 +2573,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String peakTime,
   ) {
     return '$type · $size · $peakTime 達最高 $peakAlt';
+  }
+
+  @override
+  String targetCardSummarySizeDark(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · 天黑後最高 $peakAlt（$peakTime）';
   }
 
   @override

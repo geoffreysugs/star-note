@@ -2322,17 +2322,43 @@ abstract class AppLocalizations {
   /// **'Scheduled for {window}; reaches {peakAlt} around {peakTime}, when the airmass is lowest.'**
   String targetNoteScheduled(String window, String peakAlt, String peakTime);
 
+  /// Observer note opening sentence for a scheduled target that does not culminate during dark hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled for {window}; highest after dark at {peakTime} ({peakAlt}).'**
+  String targetNoteScheduledDark(
+    String window,
+    String peakAlt,
+    String peakTime,
+  );
+
   /// Observer note opening sentence for an unscheduled visible target.
   ///
   /// In en, this message translates to:
   /// **'Best around {bestTime}, peaking at {peakAlt} near {peakTime}.'**
   String targetNoteBestTime(String bestTime, String peakAlt, String peakTime);
 
+  /// Observer note opening sentence for an unscheduled visible target that does not culminate during dark hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Best around {bestTime}; highest after dark at {peakTime} ({peakAlt}).'**
+  String targetNoteBestTimeDark(
+    String bestTime,
+    String peakAlt,
+    String peakTime,
+  );
+
   /// Observer note opening sentence for a target below the visibility threshold.
   ///
   /// In en, this message translates to:
   /// **'Peaks at {peakAlt} near {peakTime}, but remains below the visibility threshold for the current setup.'**
   String targetNoteFaint(String peakAlt, String peakTime);
+
+  /// Observer note opening sentence for a below-threshold target that does not culminate during dark hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest after dark {peakAlt} at {peakTime}, but remains below the visibility threshold for the current setup.'**
+  String targetNoteFaintDark(String peakAlt, String peakTime);
 
   /// Visual expectation note for planets.
   ///
@@ -2412,11 +2438,28 @@ abstract class AppLocalizations {
   /// **'{type} · Peaks {peakAlt} at {peakTime}'**
   String targetCardSummary(String type, String peakAlt, String peakTime);
 
+  /// One-line summary shown on a target card when the target does not culminate during dark hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · Highest after dark {peakAlt} at {peakTime}'**
+  String targetCardSummaryDark(String type, String peakAlt, String peakTime);
+
   /// One-line summary with angular size shown on a target card.
   ///
   /// In en, this message translates to:
   /// **'{type} · {size} · Peaks {peakAlt} at {peakTime}'**
   String targetCardSummarySize(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  );
+
+  /// One-line summary with angular size shown on a target card when the target does not culminate during dark hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {size} · Highest after dark {peakAlt} at {peakTime}'**
+  String targetCardSummarySizeDark(
     String type,
     String size,
     String peakAlt,

@@ -392,7 +392,8 @@ void main() {
       expect(peak.time, DateTime.utc(2026, 4, 15, 10));
       expect(peak.altitudeDeg, 35.0);
 
-      // Observer note and card summary must cite 18:00 / 35°, never 17:00 / 45°.
+      // Observer note and card summary must cite 18:00 / 35°, never 17:00 / 45°,
+      // and use the "highest after dark" wording when there is no night transit.
       final String noteEn = TonightFormat.observerNote(
         settingTarget,
         night,
@@ -408,8 +409,12 @@ void main() {
         zhTw,
       );
       expect(noteEn, contains('18:00'));
+      expect(noteEn, contains('highest after dark'));
+      expect(noteEn, isNot(contains('peaking')));
       expect(noteEn, isNot(contains('17:00')));
       expect(noteZh, contains('18:00'));
+      expect(noteZh, contains('天黑後'));
+      expect(noteZh, isNot(contains('升至最高')));
       expect(noteZh, isNot(contains('17:00')));
 
       final String summaryEn = TonightFormat.cardSummaryLine(
@@ -419,9 +424,127 @@ void main() {
         tz,
         en,
       );
+      final String summaryZh = TonightFormat.cardSummaryLine(
+        settingTarget,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
       expect(summaryEn, contains('18:00'));
       expect(summaryEn, contains('35°'));
+      expect(summaryEn, contains('Highest after dark'));
+      expect(summaryEn, isNot(contains('Peaks')));
       expect(summaryEn, isNot(contains('17:00')));
+      expect(summaryZh, contains('天黑後最高 35°（18:00）'));
+      expect(summaryZh, isNot(contains('達最高')));
+
+      // Scheduled and faint non-transiting targets also use Dark wording, and
+      // angular size uses targetCardSummarySizeDark.
+      final PlannedTarget settingScheduled = PlannedTarget(
+        candidate: const CatalogCandidate(
+          id: 'NGC1976',
+          designation: 'M42',
+          category: TargetCategory.nebula,
+          dsoType: 'HII',
+          photometry: TargetPhotometry(
+            magnitude: 4.0,
+            majorArcmin: 85,
+            minorArcmin: 60,
+          ),
+        ),
+        raHours: settingTarget.raHours,
+        decDeg: settingTarget.decDeg,
+        magnitude: settingTarget.magnitude,
+        bestScore: settingTarget.bestScore,
+        bestTime: settingTarget.bestTime,
+        bestPosition: settingTarget.bestPosition,
+        bestLimitingFactor: settingTarget.bestLimitingFactor,
+        peakAltitudeDeg: settingTarget.peakAltitudeDeg,
+        peakTime: settingTarget.peakTime,
+        visibleSpans: settingTarget.visibleSpans,
+        track: settingTarget.track,
+        scheduled: ScheduledObservation(
+          id: 'NGC1976',
+          start: DateTime.utc(2026, 4, 15, 10),
+          end: DateTime.utc(2026, 4, 15, 10, 20),
+          meanScore: 72,
+          slew: Duration.zero,
+          wait: Duration.zero,
+          position: fallingPos[1],
+        ),
+      );
+      final String schedNoteEn = TonightFormat.observerNote(
+        settingScheduled,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String schedNoteZh = TonightFormat.observerNote(
+        settingScheduled,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      expect(schedNoteEn, contains('highest after dark'));
+      expect(schedNoteEn, isNot(contains('airmass is lowest')));
+      expect(schedNoteZh, contains('天黑後'));
+      expect(schedNoteZh, isNot(contains('達最高仰角')));
+
+      final String sizedSummaryEn = TonightFormat.cardSummaryLine(
+        settingScheduled,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String sizedSummaryZh = TonightFormat.cardSummaryLine(
+        settingScheduled,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      expect(sizedSummaryEn, contains('1.4° × 1.0°'));
+      expect(sizedSummaryEn, contains('Highest after dark'));
+      expect(sizedSummaryEn, isNot(contains('Peaks')));
+      expect(sizedSummaryZh, contains('1.4° × 1.0°'));
+      expect(sizedSummaryZh, contains('天黑後最高 35°（18:00）'));
+
+      final PlannedTarget settingFaint = PlannedTarget(
+        candidate: settingTarget.candidate,
+        raHours: settingTarget.raHours,
+        decDeg: settingTarget.decDeg,
+        magnitude: 14.0,
+        bestScore: 10,
+        bestTime: settingTarget.bestTime,
+        bestPosition: settingTarget.bestPosition,
+        bestLimitingFactor: LimitingFactor.aperture,
+        peakAltitudeDeg: settingTarget.peakAltitudeDeg,
+        peakTime: settingTarget.peakTime,
+        visibleSpans: const <TimeSpan>[],
+        track: settingTarget.track,
+      );
+      final String faintNoteEn = TonightFormat.observerNote(
+        settingFaint,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String faintNoteZh = TonightFormat.observerNote(
+        settingFaint,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      expect(faintNoteEn, contains('Highest after dark'));
+      expect(faintNoteEn, isNot(contains('Peaks')));
+      expect(faintNoteZh, contains('天黑後最高'));
+      expect(faintNoteZh, isNot(contains('達最高仰角')));
 
       // Monotonically ascending target toward dawn (peaks at index n-1, 06:00 daylight).
       final List<Horizontal> risingPos = <Horizontal>[
@@ -494,6 +617,44 @@ void main() {
       expect(transit, isNotNull);
       expect(transit!.time, DateTime.utc(2026, 4, 15, 16));
       expect(transit.altitudeDeg, 65.0);
+
+      // True night transit keeps the standard "peaking / 升至最高 / Peaks" wording.
+      final String transitNoteEn = TonightFormat.observerNote(
+        transitTarget,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String transitNoteZh = TonightFormat.observerNote(
+        transitTarget,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      final String transitSummaryEn = TonightFormat.cardSummaryLine(
+        transitTarget,
+        night,
+        grid,
+        tz,
+        en,
+      );
+      final String transitSummaryZh = TonightFormat.cardSummaryLine(
+        transitTarget,
+        night,
+        grid,
+        tz,
+        zhTw,
+      );
+      expect(transitNoteEn, contains('peaking at 65.0° near 00:00'));
+      expect(transitNoteEn, isNot(contains('highest after dark')));
+      expect(transitNoteZh, contains('升至最高 65.0°'));
+      expect(transitNoteZh, isNot(contains('天黑後')));
+      expect(transitSummaryEn, contains('Peaks 65° at 00:00'));
+      expect(transitSummaryEn, isNot(contains('Highest after dark')));
+      expect(transitSummaryZh, contains('00:00 達最高 65°'));
+      expect(transitSummaryZh, isNot(contains('天黑後')));
 
       // Polar day: no night transit; darkPeak falls back to bestTime.
       final NightWindow polarDay = NightWindow(

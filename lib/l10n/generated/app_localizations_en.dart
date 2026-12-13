@@ -1225,13 +1225,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String targetNoteScheduledDark(
+    String window,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return 'Scheduled for $window; highest after dark at $peakTime ($peakAlt).';
+  }
+
+  @override
   String targetNoteBestTime(String bestTime, String peakAlt, String peakTime) {
     return 'Best around $bestTime, peaking at $peakAlt near $peakTime.';
   }
 
   @override
+  String targetNoteBestTimeDark(
+    String bestTime,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return 'Best around $bestTime; highest after dark at $peakTime ($peakAlt).';
+  }
+
+  @override
   String targetNoteFaint(String peakAlt, String peakTime) {
     return 'Peaks at $peakAlt near $peakTime, but remains below the visibility threshold for the current setup.';
+  }
+
+  @override
+  String targetNoteFaintDark(String peakAlt, String peakTime) {
+    return 'Highest after dark $peakAlt at $peakTime, but remains below the visibility threshold for the current setup.';
   }
 
   @override
@@ -1288,6 +1311,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String targetCardSummaryDark(String type, String peakAlt, String peakTime) {
+    return '$type · Highest after dark $peakAlt at $peakTime';
+  }
+
+  @override
   String targetCardSummarySize(
     String type,
     String size,
@@ -1295,6 +1323,16 @@ class AppLocalizationsEn extends AppLocalizations {
     String peakTime,
   ) {
     return '$type · $size · Peaks $peakAlt at $peakTime';
+  }
+
+  @override
+  String targetCardSummarySizeDark(
+    String type,
+    String size,
+    String peakAlt,
+    String peakTime,
+  ) {
+    return '$type · $size · Highest after dark $peakAlt at $peakTime';
   }
 
   @override
