@@ -335,30 +335,6 @@
       }
     }
   },
-  "locationsZoneReplacedFromCoordinates": "The saved time zone is not in this version's time zone data, so it was updated from the coordinates ({entries}). Open Edit to check it.",
-  "@locationsZoneReplacedFromCoordinates": {
-    "description": "Notice when saved locations had an unknown time zone that was looked up again from coordinates.",
-    "placeholders": {
-      "entries": {
-        "type": "String",
-        "example": "Sydney → Australia/Sydney"
-      }
-    }
-  },
-  "locationsZoneUpdatedEntry": "{name} → {zone}",
-  "@locationsZoneUpdatedEntry": {
-    "description": "One site and its new IANA time zone inside locationsZoneReplacedFromCoordinates.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Sydney"
-      },
-      "zone": {
-        "type": "String",
-        "example": "Australia/Sydney"
-      }
-    }
-  },
   "listSeparator": ", ",
   "@listSeparator": {
     "description": "Goes between items when names are listed inline in a sentence."
@@ -528,6 +504,111 @@
   "placeFilled": "Coordinates filled in from OpenStreetMap. Check them, and enter the elevation yourself.",
   "@placeFilled": {
     "description": "Snackbar after a found place fills the editor; elevation is not part of the search answer."
+  },
+  "timelineSemanticsTitle": "Night timeline, {start} to {end}",
+  "@timelineSemanticsTitle": {
+    "description": "Screen-reader summary of the night timeline header.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "17:00"
+      },
+      "end": {
+        "type": "String",
+        "example": "06:30"
+      }
+    }
+  },
+  "timelineTrackVisible": "{name}: visible {windows}",
+  "@timelineTrackVisible": {
+    "description": "Screen-reader label for one target row on the night timeline.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "windows": {
+        "type": "String",
+        "example": "19:20–03:10"
+      }
+    }
+  },
+  "timelineTrackScheduled": "{name}: visible {windows}, scheduled {scheduled}",
+  "@timelineTrackScheduled": {
+    "description": "Screen-reader label for a target row that also has a scheduled or highlighted observing window.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "windows": {
+        "type": "String",
+        "example": "19:20–03:10"
+      },
+      "scheduled": {
+        "type": "String",
+        "example": "22:15–22:45"
+      }
+    }
+  },
+  "timelineTrackNotVisible": "{name}: not visible in this window",
+  "@timelineTrackNotVisible": {
+    "description": "Screen-reader label for a target row with no visible interval in the displayed time span.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sparklineSemanticsPeak": "Altitude curve, highest {altitude}",
+  "@sparklineSemanticsPeak": {
+    "description": "Screen-reader label for an altitude sparkline when no clock time is attached.",
+    "placeholders": {
+      "altitude": {
+        "type": "String",
+        "example": "+68.4°"
+      }
+    }
+  },
+  "sparklineSemanticsPeakAt": "Altitude curve, highest {altitude} at {time}",
+  "@sparklineSemanticsPeakAt": {
+    "description": "Screen-reader label for an altitude sparkline with the time of highest altitude.",
+    "placeholders": {
+      "altitude": {
+        "type": "String",
+        "example": "+68.4°"
+      },
+      "time": {
+        "type": "String",
+        "example": "22:40"
+      }
+    }
+  },
+  "sparklineSemanticsBelowHorizon": "Below the horizon all night",
+  "@sparklineSemanticsBelowHorizon": {
+    "description": "Screen-reader label for an altitude sparkline whose curve stays at or below 0°."
+  },
+  "locationsZoneReplacedFromCoordinates": "The saved time zone is not in this version's time zone data, so it was updated from the coordinates ({entries}). Open Edit to check it.",
+  "@locationsZoneReplacedFromCoordinates": {
+    "description": "Notice when saved locations had an unknown time zone that was looked up again from coordinates.",
+    "placeholders": {
+      "entries": {
+        "type": "String",
+        "example": "Sydney → Australia/Sydney"
+      }
+    }
+  },
+  "locationsZoneUpdatedEntry": "{name} → {zone}",
+  "@locationsZoneUpdatedEntry": {
+    "description": "One site and its new IANA time zone inside locationsZoneReplacedFromCoordinates.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sydney"
+      },
+      "zone": {
+        "type": "String",
+        "example": "Australia/Sydney"
+      }
+    }
   },
   "mapPickOpen": "Pick on map",
   "@mapPickOpen": {

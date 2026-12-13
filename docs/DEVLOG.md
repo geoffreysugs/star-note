@@ -36,6 +36,28 @@
 - 審美檢查（DESIGN.md §8）：灰階下墨底、刻度環與星標明度層次分明 ✓；唯一強調色為黃銅 `#C9A15B` ✓；刻度環、十字絲與星標皆對應赤道儀度盤與星圖符號、無漸層光暈 ✓；圖示無數字（不適用）✓；放在一般圓角漸層 AI 圖示旁可一眼辨識為手帖與儀器風格 ✓；紅光模式開啟時系統標題列同步切為深色框（系統層級視窗外框由 Windows DWM 繪製）✓；16px–256px 各尺寸與 Windows debug 執行檔皆檢查通過 ✓
 - 待注意：Android 自適應圖示依任務說明留待手機版恢復開發時再做；Windows DWM 標題列底色由作業系統控制（深色為近黑灰，非純紅 `#000000`），若日後紅光模式需連標題列像素也零綠藍，可考慮全螢幕無邊框模式
 - 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 364 項全過、`flutter build windows --debug` 建置通過
+## 2026-12-13 — T1.8 時間軸元件與高度 sparkline〔支線:timeline〕
+- 核心幾何與晨昏色帶：`lib/ui/timeline/twilight_segments.dart`
+  - `TimeSpan`（UTC 閉區間、交集、`aboveThreshold` 線性內插跨越點，支援雙可見時窗與非有限樣本防呆）
+  - `TwilightTimeline.segmentsOf`：由 `NightWindow.solarMidnight` 向傍晚與清晨兩側展開五階色帶（`night` / `astronomical` / `nautical` / `civil` / `day`），涵蓋中低緯完整九段夜、南半球、三種白夜層級（天文／航海／民用曙暮光見底）、極夜正午曙暮光、24 小時極夜與極晝、非對稱極區過渡夜
+  - `TwilightTimeline.computeHourTicks`：依實際刻度字串寬度與圖寬自動挑 1/2/3/4/6/12 小時步距，透過 `TimeZoneRules` 對齊當地整點（含印度 +5:30、尼泊爾 +5:45、豪勳爵島 30 分鐘夏令時間跳變與未知時區退回 `utcOffset`）
+  - `bandColor` / `rowBandColor` 完全由 `Palette` token 線性插值，不引入任何色碼常數
+- 時間軸元件：`lib/ui/timeline/night_timeline.dart`
+  - `NightTimeline`：上方等寬 `HH:MM` 時間軸＋五階晨昏色帶＋太陽下中天刻線，下方逐列繪製背景晨昏淡色柱、整點細格線、目標可見時段、黃銅色排定／精華時段與最高高度刻線；支援 `TimelineTrack.fromTargetTrack`（串接 `NightScheduler`）與 `TimelineTrack.fromAltitudes`
+  - 「現在」指示線：`now` 指定時刻或 `liveNow` 每 30 秒推進一次（符合 DESIGN.md §6 全 App 唯一持續動態），卸載即取消計時器
+  - 無障礙與多語系：每列與標題具備獨立 `Semantics` 容器（`zh_TW` / `zh` / `en` 新字串 7 組），大字體（1.6x–2.0x）自動加高列高並拉開時間刻度步距
+- 高度曲線小圖：`lib/ui/timeline/altitude_sparkline.dart`
+  - `SparklineGeometry` + `AltitudeSparkline`（及 `.fromPositions`）：固定 0° 地平線至 90° 天頂真實垂直比例（不自動放大低空目標以免誤導），線性內插地平線升落交點、分離黃昏落下與清晨再升兩段弧線、支援排定時段黃銅描邊、最低高度虛線參考線、「現在」細線與最高點圓點標記
+- 審美檢查（DESIGN.md §8）：
+  - [x] 灰階層次：晨昏五階色帶在夜間與紙本模式皆具單調遞增／遞減亮度（單元測試驗證），目標橫條與背景對比度 ≥ 3:1、文字 ≥ 4.5:1
+  - [x] 單一強調色：僅用 `palette.accent`（黃銅）標示排定時段、選中列左線、最高點與「現在」指標
+  - [x] 無純裝飾元素：每條色帶、刻線、曲線與圓點皆對應真實天文計算結果，無圖示或陰影卡片
+  - [x] 等寬數字對齊：時間刻度與星表編號一律使用 `StarNoteTheme.figures`（IBM Plex Mono + `tabularFigures`）
+  - [x] 去 AI 味辨識度：1px 細格線、2.5px 微圓角橫條、觀測日誌表格式排版
+  - [x] 紅光模式零非紅像素：以 `RepaintBoundary.toImage()` 逐像素檢查整張時間軸與 sparkline 畫布，G=0、B=0
+  - [x] 響應式檢查：360dp（含 1.6x、2.0x 大字體）與 1440px（夜間與白天紙本模式）widget 測試皆無溢位
+- 待注意：元件目前獨立於 `lib/ui/timeline/`，尚未掛入首頁或清單頁（留待主線 T1.7 清單頁與 T1.9 目標卡片串接）；`TimeSpan.aboveThreshold` 與 `SparklineGeometry` 假設輸入樣本為等距時間格網（與 `NightGrid` 一致）
+- 驗證：`dart format` 0 變更、`flutter gen-l10n` 一致、`flutter analyze` 無問題、`flutter test` 386 項全過（新增 29 項時間軸與 sparkline 測試）、`flutter build windows --debug` 通過
 ## 2026-12-14 — 處理審查 64985c6（T1.5 太陽濾鏡安全警語與元件測試）
 - 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`lib/l10n/generated/`）：強化 `equipmentSolarFilterWarning` 安全警語，中英一致明示須為合格無破損且裝於物鏡前端（或專用太陽望遠鏡內建）的濾鏡、目鏡端「太陽濾鏡」不安全不算，且涵蓋望遠鏡、雙筒與尋星鏡。
 - 模型註解（`lib/core/equipment/equipment_profile.dart`）：`hasSolarFilter` 文件註解改為說明此為使用者持久化自我申報，未來 P2 太陽模組每次進入仍須要求再次確認濾鏡安全。

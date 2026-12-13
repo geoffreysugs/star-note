@@ -39,7 +39,7 @@
   - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
 - [x] T1.5 設備檔與設定精靈（常見器材預設清單）（lib/core/equipment/ EquipmentProfile/EquipmentBook/EquipmentPresets 12 種常見器材/FileEquipmentStore 存 equipment.json，轉接 ObservabilityModel 的 Instrument 與太陽濾鏡標記；lib/features/equipment/ EquipmentController/EquipmentPage/EquipmentEditorPage/三步驟 SetupWizardPage 地點→設備→經驗程度；含多語系與 23 項單元/元件測試）
 - [ ] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式
-- [ ] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline
+- [x] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline（lib/ui/timeline/：TwilightTimeline 從太陽下中天向兩側拆五階晨昏色帶、涵蓋白夜與極晝極夜、IANA 時區含半小時與 DST 整點刻度；NightTimeline 目標可見區間、黃銅排定時段、最高高度刻線、30 秒緩移「現在」指標；AltitudeSparkline 0°–90° 真實比例高度曲線、地平線交點內插與最高點標記；紅光模式零綠藍像素像素級驗證通過）
 - [ ] T1.9 目標卡片與詳細頁
 - [ ] T1.11〔支線:display〕紅光模式與大字體模式
 - [ ] T1.12 UI 審美全面檢查（DESIGN.md 清單）+ 截圖

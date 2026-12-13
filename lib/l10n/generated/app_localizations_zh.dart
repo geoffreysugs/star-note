@@ -261,16 +261,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String locationsZoneReplacedFromCoordinates(String entries) {
-    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
-  }
-
-  @override
-  String locationsZoneUpdatedEntry(String name, String zone) {
-    return '$name → $zone';
-  }
-
-  @override
   String get listSeparator => '、';
 
   @override
@@ -395,6 +385,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String timelineSemanticsTitle(String start, String end) {
+    return '夜間時間軸，$start 至 $end';
+  }
+
+  @override
+  String timelineTrackVisible(String name, String windows) {
+    return '$name：可見時段 $windows';
+  }
+
+  @override
+  String timelineTrackScheduled(String name, String windows, String scheduled) {
+    return '$name：可見 $windows，排定 $scheduled';
+  }
+
+  @override
+  String timelineTrackNotVisible(String name) {
+    return '$name：此時段內不可見';
+  }
+
+  @override
+  String sparklineSemanticsPeak(String altitude) {
+    return '高度曲線，最高 $altitude';
+  }
+
+  @override
+  String sparklineSemanticsPeakAt(String altitude, String time) {
+    return '高度曲線，$time 最高 $altitude';
+  }
+
+  @override
+  String get sparklineSemanticsBelowHorizon => '整晚在地平線下';
+
+  @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
 
   @override
   String get mapPickOpen => '在地圖上點選';
@@ -1012,16 +1045,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String locationsZoneReplacedFromCoordinates(String entries) {
-    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
-  }
-
-  @override
-  String locationsZoneUpdatedEntry(String name, String zone) {
-    return '$name → $zone';
-  }
-
-  @override
   String get listSeparator => '、';
 
   @override
@@ -1146,6 +1169,49 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get placeFilled => '已從 OpenStreetMap 填入座標。請核對，並自行填寫海拔。';
+
+  @override
+  String timelineSemanticsTitle(String start, String end) {
+    return '夜間時間軸，$start 至 $end';
+  }
+
+  @override
+  String timelineTrackVisible(String name, String windows) {
+    return '$name：可見時段 $windows';
+  }
+
+  @override
+  String timelineTrackScheduled(String name, String windows, String scheduled) {
+    return '$name：可見 $windows，排定 $scheduled';
+  }
+
+  @override
+  String timelineTrackNotVisible(String name) {
+    return '$name：此時段內不可見';
+  }
+
+  @override
+  String sparklineSemanticsPeak(String altitude) {
+    return '高度曲線，最高 $altitude';
+  }
+
+  @override
+  String sparklineSemanticsPeakAt(String altitude, String time) {
+    return '高度曲線，$time 最高 $altitude';
+  }
+
+  @override
+  String get sparklineSemanticsBelowHorizon => '整晚在地平線下';
+
+  @override
+  String locationsZoneReplacedFromCoordinates(String entries) {
+    return '原本存的時區不在這個版本的時區資料裡，已依座標更新（$entries），請點「編輯」確認。';
+  }
+
+  @override
+  String locationsZoneUpdatedEntry(String name, String zone) {
+    return '$name → $zone';
+  }
 
   @override
   String get mapPickOpen => '在地圖上點選';
