@@ -2205,6 +2205,105 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get tonightLimitingWeather => '天氣受限';
+
+  @override
+  String get targetLimitExplainWeather => '預報顯示雲量、水氣霾害或氣流不穩，會降低此目標的可見程度。';
+
+  @override
+  String get weatherSummaryLabel => '天氣條件';
+
+  @override
+  String get weatherVerdictGo => '值得出門';
+
+  @override
+  String get weatherVerdictMarginal => '勉強可看';
+
+  @override
+  String get weatherVerdictStayHome => '建議在家';
+
+  @override
+  String get weatherLevelExcellent => '極佳';
+
+  @override
+  String get weatherLevelGood => '良好';
+
+  @override
+  String get weatherLevelAverage => '普通';
+
+  @override
+  String get weatherLevelPoor => '偏弱';
+
+  @override
+  String get weatherLevelBad => '不佳';
+
+  @override
+  String get weatherCloudLabel => '雲量';
+
+  @override
+  String weatherCloudDetail(int total, int low, int mid, int high) {
+    return '$total%（低/中/高 $low/$mid/$high%）';
+  }
+
+  @override
+  String get weatherTransparencyLabel => '透明度';
+
+  @override
+  String get weatherSeeingLabel => '視寧度';
+
+  @override
+  String get weatherHumidityLabel => '濕度';
+
+  @override
+  String get weatherDewPointLabel => '露點';
+
+  @override
+  String weatherDewPointRisk(String dewPointC) {
+    return '$dewPointC°C（易起霧）';
+  }
+
+  @override
+  String get weatherWindLabel => '風速';
+
+  @override
+  String weatherWindSpeed(int kmh) {
+    return '$kmh km/h';
+  }
+
+  @override
+  String get weatherRefresh => '更新';
+
+  @override
+  String get weatherLoading => '正在取得 Open-Meteo 天氣預報…';
+
+  @override
+  String get weatherUpdating => '更新中…';
+
+  @override
+  String get weatherOutOfRange => '所選日期超出 7 天預報範圍。';
+
+  @override
+  String get weatherUnavailable => '無法取得天氣預報（離線模式，評分未計入天氣）。';
+
+  @override
+  String weatherStatusUpdated(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String weatherStatusCached(String time) {
+    return '快取 $time';
+  }
+
+  @override
+  String weatherStatusStale(String time) {
+    return '離線 · 快取 $time';
+  }
+
+  @override
+  String get weatherStatusOffline => '離線';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4407,4 +4506,103 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get tonightLimitingWeather => '天氣受限';
+
+  @override
+  String get targetLimitExplainWeather => '預報顯示雲量、水氣霾害或氣流不穩，會降低此目標的可見程度。';
+
+  @override
+  String get weatherSummaryLabel => '天氣條件';
+
+  @override
+  String get weatherVerdictGo => '值得出門';
+
+  @override
+  String get weatherVerdictMarginal => '勉強可看';
+
+  @override
+  String get weatherVerdictStayHome => '建議在家';
+
+  @override
+  String get weatherLevelExcellent => '極佳';
+
+  @override
+  String get weatherLevelGood => '良好';
+
+  @override
+  String get weatherLevelAverage => '普通';
+
+  @override
+  String get weatherLevelPoor => '偏弱';
+
+  @override
+  String get weatherLevelBad => '不佳';
+
+  @override
+  String get weatherCloudLabel => '雲量';
+
+  @override
+  String weatherCloudDetail(int total, int low, int mid, int high) {
+    return '$total%（低/中/高 $low/$mid/$high%）';
+  }
+
+  @override
+  String get weatherTransparencyLabel => '透明度';
+
+  @override
+  String get weatherSeeingLabel => '視寧度';
+
+  @override
+  String get weatherHumidityLabel => '濕度';
+
+  @override
+  String get weatherDewPointLabel => '露點';
+
+  @override
+  String weatherDewPointRisk(String dewPointC) {
+    return '$dewPointC°C（易起霧）';
+  }
+
+  @override
+  String get weatherWindLabel => '風速';
+
+  @override
+  String weatherWindSpeed(int kmh) {
+    return '$kmh km/h';
+  }
+
+  @override
+  String get weatherRefresh => '更新';
+
+  @override
+  String get weatherLoading => '正在取得 Open-Meteo 天氣預報…';
+
+  @override
+  String get weatherUpdating => '更新中…';
+
+  @override
+  String get weatherOutOfRange => '所選日期超出 7 天預報範圍。';
+
+  @override
+  String get weatherUnavailable => '無法取得天氣預報（離線模式，評分未計入天氣）。';
+
+  @override
+  String weatherStatusUpdated(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String weatherStatusCached(String time) {
+    return '快取 $time';
+  }
+
+  @override
+  String weatherStatusStale(String time) {
+    return '離線 · 快取 $time';
+  }
+
+  @override
+  String get weatherStatusOffline => '離線';
 }

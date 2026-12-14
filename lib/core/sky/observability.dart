@@ -166,6 +166,39 @@ enum LimitingFactor {
   /// The target is too faint for the instrument even under this sky; more
   /// aperture would help.
   aperture,
+
+  /// Clouds, haze, or poor seeing degrade visibility.
+  weather,
+}
+
+/// How strongly a target depends on seeing vs. transparency and clouds.
+enum WeatherSensitivity {
+  /// Galaxies, nebulae, and clusters: cloud cover and transparency dominate.
+  deepSky,
+
+  /// Planets and Moon: atmospheric steadiness (seeing) dominates.
+  planetary,
+
+  /// Bright stars: affected by clouds and moderately by transparency/seeing.
+  star,
+}
+
+/// Normalized local weather inputs for [ObservabilityModel.score].
+class WeatherCondition {
+  const WeatherCondition({
+    required this.effectiveCloudFraction,
+    required this.transparency,
+    required this.seeing,
+  });
+
+  /// Layer-weighted cloud obstruction in `0..1` (0 = clear, 1 = overcast).
+  final double effectiveCloudFraction;
+
+  /// Atmospheric transparency index in `0..1` (1 = crystal clear, dry).
+  final double transparency;
+
+  /// Atmospheric seeing index in `0..1` (1 = steady laminar air).
+  final double seeing;
 }
 
 /// Result of scoring one target at one moment.
@@ -177,6 +210,7 @@ class Observability {
     required this.sky,
     required this.limitingMagnitude,
     required this.limitingFactor,
+    this.weatherFactor = 1.0,
   });
 
   /// 0..100.
@@ -194,6 +228,10 @@ class Observability {
   /// below the horizon.
   final double? limitingMagnitude;
   final LimitingFactor limitingFactor;
+
+  /// Multiplicative weather attenuation in `0..1` (`1.0` when no weather is
+  /// supplied).
+  final double weatherFactor;
 }
 
 /// Observability score v1.
@@ -214,6 +252,8 @@ abstract final class ObservabilityModel {
     MoonGeometry? moon,
     double minAltitudeDeg = 10,
     double extinctionK = defaultExtinctionK,
+    WeatherCondition? weather,
+    WeatherSensitivity weatherSensitivity = WeatherSensitivity.deepSky,
   }) {
     if (altitudeDeg <= 0) {
       return Observability(
@@ -243,22 +283,65 @@ abstract final class ObservabilityModel {
 
     final double visibility = 1 / (1 + math.exp(-marginSlope * margin));
     final double altFactor = altitudeFactor(altitudeDeg, minAltitudeDeg);
+    final double wFactor = weather == null
+        ? 1.0
+        : weatherFactor(weather, sensitivity: weatherSensitivity);
+    final LimitingFactor baseLimit = _limitingFactor(
+      sky: sky,
+      margin: margin,
+      altFactor: altFactor,
+      target: target,
+      altitudeDeg: altitudeDeg,
+      instrument: instrument,
+      extinctionK: extinctionK,
+    );
+    final LimitingFactor effectiveLimit =
+        weather != null &&
+            wFactor < 0.6 &&
+            altFactor >= 0.5 &&
+            (baseLimit == LimitingFactor.none || visibility >= 0.5)
+        ? LimitingFactor.weather
+        : baseLimit;
     return Observability(
-      score: 100 * visibility * altFactor,
+      score: 100 * visibility * altFactor * wFactor,
       altitudeDeg: altitudeDeg,
       marginMag: margin,
       sky: sky,
       limitingMagnitude: lm,
-      limitingFactor: _limitingFactor(
-        sky: sky,
-        margin: margin,
-        altFactor: altFactor,
-        target: target,
-        altitudeDeg: altitudeDeg,
-        instrument: instrument,
-        extinctionK: extinctionK,
-      ),
+      limitingFactor: effectiveLimit,
+      weatherFactor: wFactor,
     );
+  }
+
+  /// Multiplicative attenuation in `0..1` from [weather] according to
+  /// [sensitivity].
+  ///
+  /// Planets prioritize seeing (steadiness) and tolerate thin high clouds
+  /// slightly better than faint deep-sky objects; deep-sky targets prioritize
+  /// clear skies and transparency.
+  static double weatherFactor(
+    WeatherCondition weather, {
+    WeatherSensitivity sensitivity = WeatherSensitivity.deepSky,
+  }) {
+    final double c = weather.effectiveCloudFraction.clamp(0.0, 1.0);
+    final double t = weather.transparency.clamp(0.0, 1.0);
+    final double s = weather.seeing.clamp(0.0, 1.0);
+    final double clear = 1.0 - c;
+    return switch (sensitivity) {
+      WeatherSensitivity.deepSky =>
+        (math.pow(clear, 1.4).toDouble() *
+                (0.82 * (0.20 + 0.80 * t) + 0.18 * (0.50 + 0.50 * s)))
+            .clamp(0.0, 1.0),
+      WeatherSensitivity.planetary =>
+        (clear * (0.78 * (0.20 + 0.80 * s) + 0.22 * (0.40 + 0.60 * t))).clamp(
+          0.0,
+          1.0,
+        ),
+      WeatherSensitivity.star =>
+        (math.pow(clear, 1.1).toDouble() *
+                (0.60 * (0.30 + 0.70 * t) + 0.40 * (0.40 + 0.60 * s)))
+            .clamp(0.0, 1.0),
+    };
   }
 
   /// Faintest point source visible through [instrument] against a sky of

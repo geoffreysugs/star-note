@@ -11,6 +11,7 @@ import 'core/geo/device_location.dart';
 import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
+import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
@@ -37,6 +38,7 @@ class StarNoteApp extends StatefulWidget {
     this.siteController,
     this.equipmentController,
     this.tonightController,
+    this.weatherService,
     this.solarController,
     this.spectrumController,
     this.targetNotesController,
@@ -68,6 +70,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Nightly observing plan controller; created internally when omitted.
   final TonightController? tonightController;
+
+  /// Optional Open-Meteo weather service passed to [TonightPage].
+  final OpenMeteoService? weatherService;
 
   /// Solar observing controller (safety gate, daytime curve, activity, imagery).
   final SolarController? solarController;
@@ -244,7 +249,11 @@ class _StarNoteAppState extends State<StarNoteApp> {
             );
           },
           home:
-              widget.home ?? TonightPage(controller: widget.tonightController),
+              widget.home ??
+              TonightPage(
+                controller: widget.tonightController,
+                weatherService: widget.weatherService,
+              ),
         );
       },
     );

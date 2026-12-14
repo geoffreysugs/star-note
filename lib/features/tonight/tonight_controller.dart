@@ -9,6 +9,7 @@ import '../../core/geo/observing_site.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
 import '../../core/sky/sky_brightness.dart';
+import '../../core/weather/weather.dart';
 
 /// Supplies candidate targets and dark-sky brightness for [TonightController].
 ///
@@ -71,6 +72,8 @@ class TonightState {
     this.onlyVisible = true,
     this.sort = TonightSort.schedule,
     this.selectedTargetId,
+    this.weatherResult,
+    this.weatherLoading = false,
   });
 
   final TonightPlan? plan;
@@ -81,6 +84,8 @@ class TonightState {
   final bool onlyVisible;
   final TonightSort sort;
   final String? selectedTargetId;
+  final WeatherFetchResult? weatherResult;
+  final bool weatherLoading;
 
   /// Filtered and sorted targets for the current controls.
   List<PlannedTarget> get filteredTargets => plan == null
@@ -98,6 +103,8 @@ class TonightState {
     bool? onlyVisible,
     TonightSort? sort,
     Object? selectedTargetId = _keep,
+    Object? weatherResult = _keep,
+    bool? weatherLoading,
   }) => TonightState(
     plan: identical(plan, _keep) ? this.plan : plan as TonightPlan?,
     loading: loading ?? this.loading,
@@ -113,6 +120,10 @@ class TonightState {
     selectedTargetId: identical(selectedTargetId, _keep)
         ? this.selectedTargetId
         : selectedTargetId as String?,
+    weatherResult: identical(weatherResult, _keep)
+        ? this.weatherResult
+        : weatherResult as WeatherFetchResult?,
+    weatherLoading: weatherLoading ?? this.weatherLoading,
   );
 }
 
@@ -121,6 +132,7 @@ class TonightState {
 class TonightController extends ValueNotifier<TonightState> {
   TonightController({
     TonightDataSource? dataSource,
+    this.weatherService,
     DateTime Function()? clock,
     this.useIsolate = true,
     TonightPlan? initialPlan,
@@ -133,13 +145,19 @@ class TonightController extends ValueNotifier<TonightState> {
 
   final TonightDataSource _dataSource;
   final bool _ownsDataSource;
+  final OpenMeteoService? weatherService;
   final DateTime Function() _clock;
   final bool useIsolate;
 
   ObservingSite? _lastSite;
   Instrument? _lastInstrument;
   int _generation = 0;
+  int _weatherGeneration = 0;
+  String? _weatherSiteKey;
   bool _disposed = false;
+
+  /// Whether this controller is wired to a weather service.
+  bool get hasWeatherService => weatherService != null;
 
   static DateTime _defaultClock() => DateTime.now().toUtc();
 
@@ -157,10 +175,32 @@ class TonightController extends ValueNotifier<TonightState> {
     }
     if (site == null) {
       _generation++;
+      _weatherGeneration++;
       _lastSite = null;
       _lastInstrument = instrument;
-      value = value.copyWith(plan: null, loading: false, error: null);
+      _weatherSiteKey = null;
+      value = value.copyWith(
+        plan: null,
+        loading: false,
+        error: null,
+        weatherResult: null,
+        weatherLoading: false,
+      );
       return;
+    }
+    final String nextWeatherKey = OpenMeteoService.siteKey(
+      site.latitudeDeg,
+      site.longitudeDeg,
+    );
+    final bool weatherKeyChanged = _weatherSiteKey != nextWeatherKey;
+    if (weatherKeyChanged) {
+      _weatherSiteKey = nextWeatherKey;
+      value = value.copyWith(weatherResult: null, weatherLoading: false);
+    }
+    if (weatherService != null &&
+        (weatherKeyChanged ||
+            (value.weatherResult == null && !value.weatherLoading))) {
+      unawaited(_fetchWeather(site, forceRefresh: false));
     }
     final LocalDate targetDate =
         value.eveningDate ??
@@ -191,6 +231,9 @@ class TonightController extends ValueNotifier<TonightState> {
       if (_disposed || gen != _generation) {
         return;
       }
+      final WeatherForecast? activeForecast = _weatherSiteKey == nextWeatherKey
+          ? value.weatherResult?.forecast
+          : null;
       final TonightPlan plan = useIsolate
           ? await Isolate.run<TonightPlan>(
               () => TonightPlanner.build(
@@ -200,6 +243,7 @@ class TonightController extends ValueNotifier<TonightState> {
                 darkSky: sky.brightness,
                 skyGlowCovered: sky.covered,
                 candidates: candidates,
+                weatherForecast: activeForecast,
               ),
             )
           : TonightPlanner.build(
@@ -209,6 +253,7 @@ class TonightController extends ValueNotifier<TonightState> {
               darkSky: sky.brightness,
               skyGlowCovered: sky.covered,
               candidates: candidates,
+              weatherForecast: activeForecast,
             );
       if (_disposed || gen != _generation) {
         return;
@@ -219,6 +264,49 @@ class TonightController extends ValueNotifier<TonightState> {
         return;
       }
       value = value.copyWith(loading: false, error: e);
+    }
+  }
+
+  /// Forces a fresh weather fetch for the active site and updates the plan.
+  Future<void> refreshWeather() async {
+    final ObservingSite? site = _lastSite;
+    if (_disposed || weatherService == null || site == null) {
+      return;
+    }
+    await _fetchWeather(site, forceRefresh: true);
+  }
+
+  Future<void> _fetchWeather(
+    ObservingSite site, {
+    required bool forceRefresh,
+  }) async {
+    final OpenMeteoService? service = weatherService;
+    if (_disposed || service == null) {
+      return;
+    }
+    final String key = OpenMeteoService.siteKey(
+      site.latitudeDeg,
+      site.longitudeDeg,
+    );
+    final int wGen = ++_weatherGeneration;
+    value = value.copyWith(weatherLoading: true);
+    final WeatherFetchResult result = await service.fetch(
+      latitudeDeg: site.latitudeDeg,
+      longitudeDeg: site.longitudeDeg,
+      forceRefresh: forceRefresh,
+    );
+    if (_disposed || wGen != _weatherGeneration || _weatherSiteKey != key) {
+      return;
+    }
+    value = value.copyWith(weatherResult: result, weatherLoading: false);
+    final ObservingSite? currentSite = _lastSite;
+    final Instrument? currentInstrument = _lastInstrument;
+    if (result.hasData && currentSite != null && currentInstrument != null) {
+      await syncInputs(
+        site: currentSite,
+        instrument: currentInstrument,
+        force: true,
+      );
     }
   }
 
@@ -304,6 +392,7 @@ class TonightController extends ValueNotifier<TonightState> {
   void dispose() {
     _disposed = true;
     _generation++;
+    _weatherGeneration++;
     if (_ownsDataSource) {
       unawaited(_dataSource.dispose());
     }

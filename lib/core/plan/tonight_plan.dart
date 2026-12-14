@@ -16,6 +16,7 @@ import '../geo/time_zone_rules.dart';
 import '../sky/observability.dart';
 import '../sky/sky_brightness.dart';
 import '../sky/sky_model.dart';
+import '../weather/weather.dart';
 import 'night_schedule.dart';
 
 /// Broad target category used for filtering the nightly list.
@@ -356,6 +357,7 @@ class TonightPlan {
     required this.targets,
     required this.topRecommendations,
     required this.visibleCount,
+    this.weather,
   });
 
   final ObservingSite site;
@@ -373,6 +375,9 @@ class TonightPlan {
   final List<PlannedTarget> targets;
   final List<PlannedTarget> topRecommendations;
   final int visibleCount;
+
+  /// Night weather summary when a forecast covers this evening, or `null`.
+  final NightWeatherSummary? weather;
 
   /// Filters and sorts [targets] without mutating the plan.
   List<PlannedTarget> query({
@@ -469,6 +474,7 @@ abstract final class TonightPlanner {
     required List<CatalogCandidate> candidates,
     bool skyGlowCovered = true,
     double minAltitudeDeg = 10,
+    WeatherForecast? weatherForecast,
   }) {
     final Observer observer = Observer(
       latitudeDeg: site.latitudeDeg,
@@ -551,6 +557,28 @@ abstract final class TonightPlanner {
       set: moonSet,
     );
 
+    // 1b. Sample optional hourly weather across the grid & summarize the night.
+    final List<WeatherCondition?> weatherByStep =
+        List<WeatherCondition?>.filled(sampleCount, null);
+    NightWeatherSummary? weatherSummary;
+    if (weatherForecast != null) {
+      for (int i = 0; i < sampleCount; i++) {
+        final HourlyWeather? hw = weatherForecast.sampleAt(times[i]);
+        if (hw != null) {
+          weatherByStep[i] = WeatherConditions.toObservabilityCondition(
+            WeatherConditions.evaluateHour(hw),
+          );
+        }
+      }
+      final DateTime summaryFrom = darkest?.from ?? viewport.start;
+      final DateTime summaryTo = darkest?.to ?? viewport.end;
+      weatherSummary = WeatherConditions.summarizeNight(
+        weatherForecast,
+        fromUtc: summaryFrom,
+        toUtc: summaryTo,
+      );
+    }
+
     // 2. Partition solar-system vs fixed candidates.
     final List<CatalogCandidate> solarCandidates = <CatalogCandidate>[];
     final List<CatalogCandidate> fixedCandidates = <CatalogCandidate>[];
@@ -610,6 +638,8 @@ abstract final class TonightPlanner {
           instrument: instrument,
           moon: moonGeom,
           minAltitudeDeg: minAltitudeDeg,
+          weather: weatherByStep[i],
+          weatherSensitivity: WeatherSensitivity.planetary,
         );
         scores[i] = obs.score;
         obsList.add(obs);
@@ -701,6 +731,9 @@ abstract final class TonightPlanner {
         double bestScore = -1;
         Observability? bestObs;
 
+        final WeatherSensitivity sensitivity = c.category == TargetCategory.star
+            ? WeatherSensitivity.star
+            : WeatherSensitivity.deepSky;
         for (int i = 0; i < sampleCount; i++) {
           final double alt = altByStep[i][k];
           final double az = azByStep[i][k];
@@ -713,6 +746,8 @@ abstract final class TonightPlanner {
             instrument: instrument,
             moon: _moonGeometry(moonStates[i], eq),
             minAltitudeDeg: minAltitudeDeg,
+            weather: weatherByStep[i],
+            weatherSensitivity: sensitivity,
           );
           scores[i] = obs.score;
           if (obs.score > bestScore ||
@@ -845,6 +880,7 @@ abstract final class TonightPlanner {
       targets: List<PlannedTarget>.unmodifiable(finalTargets),
       topRecommendations: List<PlannedTarget>.unmodifiable(topRecommendations),
       visibleCount: visiblePool.length,
+      weather: weatherSummary,
     );
   }
 

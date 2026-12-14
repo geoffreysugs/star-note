@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/plan/tonight_plan.dart';
+import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
@@ -18,6 +19,9 @@ class TonightSummaryCard extends StatelessWidget {
     this.onSelectTarget,
     this.now,
     this.liveNow = true,
+    this.weatherResult,
+    this.weatherLoading = false,
+    this.onRefreshWeather,
   });
 
   final TonightPlan plan;
@@ -25,6 +29,9 @@ class TonightSummaryCard extends StatelessWidget {
   final ValueChanged<String>? onSelectTarget;
   final DateTime? now;
   final bool liveNow;
+  final WeatherFetchResult? weatherResult;
+  final bool weatherLoading;
+  final VoidCallback? onRefreshWeather;
 
   @override
   Widget build(BuildContext context) {
@@ -187,6 +194,18 @@ class TonightSummaryCard extends StatelessWidget {
             },
           ),
           Divider(height: AppTheme.hairline, color: p.rule),
+          if (plan.weather != null ||
+              weatherLoading ||
+              weatherResult != null) ...<Widget>[
+            _WeatherStrip(
+              summary: plan.weather,
+              result: weatherResult,
+              loading: weatherLoading,
+              timeZoneId: tz,
+              onRefresh: onRefreshWeather,
+            ),
+            Divider(height: AppTheme.hairline, color: p.rule),
+          ],
           // Observatory timeline.
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
@@ -381,6 +400,230 @@ class _TopPickChip extends StatelessWidget {
             Text('${target.bestScore.round()}', style: sn.figures(size: 12)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _WeatherStrip extends StatelessWidget {
+  const _WeatherStrip({
+    required this.timeZoneId,
+    this.summary,
+    this.result,
+    this.loading = false,
+    this.onRefresh,
+  });
+
+  final NightWeatherSummary? summary;
+  final WeatherFetchResult? result;
+  final bool loading;
+  final String timeZoneId;
+  final VoidCallback? onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    final NightWeatherSummary? s = summary;
+    final Color? verdictColor = s == null
+        ? null
+        : switch (s.verdict) {
+            ObservingVerdict.go => p.good,
+            ObservingVerdict.marginal => p.accent,
+            ObservingVerdict.stayHome => p.signal,
+          };
+
+    final String statusText = _statusText(l10n);
+
+    return Padding(
+      key: const ValueKey<String>('tonight-weather-strip'),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 4,
+            children: <Widget>[
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  Text(
+                    l10n.weatherSummaryLabel,
+                    style: text.labelSmall?.copyWith(color: p.muted),
+                  ),
+                  if (s != null && verdictColor != null) ...<Widget>[
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: verdictColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    Text(
+                      TonightFormat.weatherVerdictLabel(s.verdict, l10n),
+                      style: text.labelMedium?.copyWith(color: p.text),
+                    ),
+                    Text(
+                      '${s.verdictScore}/100',
+                      style: sn.figures(size: 12).copyWith(color: verdictColor),
+                    ),
+                  ],
+                ],
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  if (statusText.isNotEmpty)
+                    Text(statusText, style: sn.figures(size: 12, muted: true)),
+                  if (onRefresh != null && !loading)
+                    InkWell(
+                      key: const ValueKey<String>('tonight-weather-refresh'),
+                      onTap: onRefresh,
+                      borderRadius: BorderRadius.circular(AppTheme.radius),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          l10n.weatherRefresh,
+                          style: text.labelSmall?.copyWith(color: p.accent),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (s != null)
+            Wrap(
+              spacing: 14,
+              runSpacing: 4,
+              children: <Widget>[
+                _WeatherFigure(
+                  label: l10n.weatherCloudLabel,
+                  value: l10n.weatherCloudDetail(
+                    s.meanCloudPct.round(),
+                    s.meanCloudLowPct.round(),
+                    s.meanCloudMidPct.round(),
+                    s.meanCloudHighPct.round(),
+                  ),
+                ),
+                _WeatherFigure(
+                  label: l10n.weatherTransparencyLabel,
+                  value: TonightFormat.transparencyLabel(s.transparency, l10n),
+                ),
+                _WeatherFigure(
+                  label: l10n.weatherSeeingLabel,
+                  value: TonightFormat.seeingLabel(s.seeing, l10n),
+                ),
+                _WeatherFigure(
+                  label: l10n.weatherHumidityLabel,
+                  value: '${s.meanHumidityPct.round()}%',
+                ),
+                _WeatherFigure(
+                  label: l10n.weatherDewPointLabel,
+                  value: s.dewRisk
+                      ? l10n.weatherDewPointRisk(
+                          s.meanDewPointC.toStringAsFixed(1),
+                        )
+                      : '${s.meanDewPointC.toStringAsFixed(1)}°C',
+                  highlightSignal: s.dewRisk,
+                ),
+                _WeatherFigure(
+                  label: l10n.weatherWindLabel,
+                  value: l10n.weatherWindSpeed(s.meanWindKmh.round()),
+                ),
+              ],
+            )
+          else if (loading)
+            Text(
+              l10n.weatherLoading,
+              style: text.bodySmall?.copyWith(color: p.muted),
+            )
+          else if (result != null && result!.hasData)
+            Text(
+              l10n.weatherOutOfRange,
+              style: text.bodySmall?.copyWith(color: p.muted),
+            )
+          else
+            Text(
+              l10n.weatherUnavailable,
+              style: text.bodySmall?.copyWith(color: p.muted),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _statusText(AppLocalizations l10n) {
+    if (loading) {
+      return l10n.weatherUpdating;
+    }
+    final WeatherFetchResult? r = result;
+    if (r == null) {
+      return '';
+    }
+    final DateTime? fetched = r.forecast?.fetchedAtUtc;
+    final String? clock = fetched == null
+        ? null
+        : TonightFormat.localClock(fetched, timeZoneId);
+    return switch (r.source) {
+      WeatherDataSource.live =>
+        clock == null ? '' : l10n.weatherStatusUpdated(clock),
+      WeatherDataSource.cache =>
+        clock == null ? '' : l10n.weatherStatusCached(clock),
+      WeatherDataSource.staleCache =>
+        clock == null
+            ? l10n.weatherStatusOffline
+            : l10n.weatherStatusStale(clock),
+      WeatherDataSource.unavailable => l10n.weatherStatusOffline,
+    };
+  }
+}
+
+class _WeatherFigure extends StatelessWidget {
+  const _WeatherFigure({
+    required this.label,
+    required this.value,
+    this.highlightSignal = false,
+  });
+
+  final String label;
+  final String value;
+  final bool highlightSignal;
+
+  @override
+  Widget build(BuildContext context) {
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    return Text.rich(
+      TextSpan(
+        children: <InlineSpan>[
+          TextSpan(
+            text: '$label ',
+            style: text.labelSmall?.copyWith(color: p.muted),
+          ),
+          TextSpan(
+            text: value,
+            style: sn
+                .figures(size: 12)
+                .copyWith(color: highlightSignal ? p.signal : p.text),
+          ),
+        ],
       ),
     );
   }

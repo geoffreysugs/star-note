@@ -2,6 +2,30 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.7〔支線:weather〕 天氣預報與觀測條件
+- 天氣核心與 Open-Meteo 服務（`lib/core/weather/`）：
+  - `weather_models.dart`：定義 `HourlyWeather`（UTC 時間、總／低／中／高雲量、濕度、露點、氣溫、10 m 風速與陣風、250 hPa 高空急流風速）、`WeatherForecast`（線性內插 `sampleAt`、區間擷取 `slice`、JSON 序列還原）、`HourlyAstronomyConditions`、`NightWeatherSummary`、`TransparencyLevel`、`SeeingLevel`、`ObservingVerdict` 與 `WeatherFetchResult`。
+  - `weather_conditions.dart`：以低／中／高雲不同光學厚度加權計算有效雲量，結合濕度與露點差估算透明度與鏡片起霧風險，結合地表風速、陣風差與 250 hPa 急流估算視寧度，並彙整整晚暗空時段產出 0–100 分與「值得出門／勉強可看／建議在家」綜合評估。
+  - `open_meteo_service.dart`：實作 `OpenMeteoParser`（`https://api.open-meteo.com/v1/forecast`，`timezone=GMT`，7 天逐時預報，免金鑰）、`FileWeatherCacheStore`（依座標四捨五入分鍵原子寫入 `weather_<lat>_<lon>.json`，損毀檔視為快取未命中）、`MemoryWeatherCacheStore` 與 `OpenMeteoService`（1 小時新鮮期、併發去重、HTTPS 與 512 KiB 上限、離線／非 200／解析失敗時自動降級回過期快取或平靜回報不可用）。
+- 評分模型與今晚計畫整合（`lib/core/sky/observability.dart`、`lib/core/plan/tonight_plan.dart`）：
+  - `ObservabilityModel.score` 新增可選 `WeatherCondition` 與 `WeatherSensitivity`（`planetary` 側重視寧度、`deepSky` 側重透明度與雲量、`star` 兼顧兩者）與 `LimitingFactor.weather`；未提供天氣時 `weatherFactor = 1.0`，既有評分與測試完全相容。
+  - `TonightPlanner.build` 接受可選 `WeatherForecast`，逐時對齊時間格套用至目標評分並於 `TonightPlan.weather` 產出當晚摘要（超出 7 天預報範圍時回傳 `null`）。
+- 今晚總結卡整合與多語系（`lib/features/tonight/`、`lib/app.dart`、`lib/main.dart`、`lib/l10n/`）：
+  - `TonightController` 非同步載入並快取天氣，取得預報後即時重算評分並支援手動更新；`main.dart` 於快取目錄建立 `weather_cache` 持久化。
+  - `TonightSummaryCard` 新增細線分隔之天氣摘要列（出門評估、低／中／高雲量、透明度、視寧度、濕度、露點與起霧提示、風速、更新／快取／離線狀態與更新按鈕），`TonightFormat` 補齊天氣限制與等級在地化文案，中英三份 ARB 補齊 29 組鍵。
+- DESIGN.md 審美檢查清單：
+  - [x] 去色灰階下層次清楚（細線分隔＋標籤／數據字級與明度區分）
+  - [x] 無第 2 強調色（操作鈕僅用黃銅色，狀態點沿用既有語意色 `good`/`accent`/`signal`）
+  - [x] 無純裝飾元素（每項數字皆對應 Open-Meteo 真實預報）
+  - [x] 數字皆採等寬表格數字（`sn.figures`）對齊
+  - [x] 維持觀測帳本細線風格、無 emoji／漸層／陰影
+  - [x] 紅光模式逐像素驗證零綠藍像素（`tonight_weather_test.dart`）
+  - [x] 360dp（145% 特大字級）與 1440px 雙尺寸皆通過無溢位測試
+- 測試與驗證：
+  - 新增 `test/core/weather/weather_test.dart`（14 項：URI／JSON 解析與錯誤拒絕、內插與序列化、高低雲／濕度／急流評估、整晚結論、mock HTTP 快取／去重／離線降級、檔案原子快取、行星 vs 深空天氣敏感度與 `TonightPlanner` 整合）與 `test/features/tonight/tonight_weather_test.dart`（4 項：摘要列與手動更新、離線無快取降級、360dp 145% 無溢位、紅光零綠藍逐像素）。
+  - `dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 無問題、`flutter test` 710 項全過、`flutter build windows --debug` 成功。
+- 待注意：Open-Meteo 免費端點僅供非商業用途，未來若有商業授權需求需於設定切換端點或商業方案。
+
 ## 2026-12-14 — 處理審查 1ae5347（T2.12 `C:\star` 切換步驟、秘密檔追蹤測試與隱私摘要修正）
 - `docs/RELEASE_ANDROID.md` §1 與 §7 修正：
   - §1 改為先停止 autopilot、執行 `git -C C:\star checkout --detach main` 並比對 `git -C C:\star log -1 --oneline` 與 `git log -1 --oneline main` 兩行 commit hash 一致再建置，避免在 detached worktree 誤用自身 `HEAD` 建出舊版本或於建置途中遭健康檢查切換；並補充 `C:\star\android\key.properties` 錯誤或金鑰檔移動會導致 debug APK 健康檢查失敗，暫時不用可改名為 `key.properties.off`。

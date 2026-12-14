@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/plan/tonight_plan.dart';
+import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
@@ -33,12 +34,16 @@ class TonightPage extends StatefulWidget {
   const TonightPage({
     super.key,
     this.controller,
+    this.weatherService,
     this.now,
     this.liveNow = true,
   });
 
   /// Injected for tests; created internally otherwise.
   final TonightController? controller;
+
+  /// Optional Open-Meteo weather service used when [controller] is not injected.
+  final OpenMeteoService? weatherService;
 
   /// Pinned "now" instant for deterministic widget tests.
   final DateTime? now;
@@ -52,7 +57,8 @@ class TonightPage extends StatefulWidget {
 
 class _TonightPageState extends State<TonightPage> {
   late final TonightController _controller =
-      widget.controller ?? TonightController();
+      widget.controller ??
+      TonightController(weatherService: widget.weatherService);
   late final bool _ownsController = widget.controller == null;
 
   SiteController? _sites;
@@ -528,6 +534,11 @@ class _TonightBody extends StatelessWidget {
                     onSelectTarget: controller.selectTarget,
                     now: now,
                     liveNow: liveNow,
+                    weatherResult: state.weatherResult,
+                    weatherLoading: state.weatherLoading,
+                    onRefreshWeather: controller.hasWeatherService
+                        ? controller.refreshWeather
+                        : null,
                   ),
                 ),
               ),

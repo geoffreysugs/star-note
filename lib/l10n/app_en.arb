@@ -3147,5 +3147,160 @@
   "updateSettingsSaveFailed": "Could not save update settings to disk.",
   "@updateSettingsSaveFailed": {
     "description": "Notice when writing update.json failed."
+  },
+  "tonightLimitingWeather": "Weather",
+  "@tonightLimitingWeather": {
+    "description": "Short tag when clouds, haze, or poor seeing limit a target's observability."
+  },
+  "targetLimitExplainWeather": "Clouds, atmospheric haze, or unsteady seeing reduce visibility under the current forecast.",
+  "@targetLimitExplainWeather": {
+    "description": "Calm explanation on the target detail page when weather is the dominant limiting factor."
+  },
+  "weatherSummaryLabel": "Weather",
+  "@weatherSummaryLabel": {
+    "description": "Heading for the weather conditions strip inside the Tonight summary card."
+  },
+  "weatherVerdictGo": "Worth heading out",
+  "@weatherVerdictGo": {
+    "description": "Verdict when forecast cloud cover, transparency, and seeing support a worthwhile observing session."
+  },
+  "weatherVerdictMarginal": "Marginal sky",
+  "@weatherVerdictMarginal": {
+    "description": "Verdict when partial clouds, haze, or wind limit observing to brighter targets."
+  },
+  "weatherVerdictStayHome": "Better to stay in",
+  "@weatherVerdictStayHome": {
+    "description": "Verdict when overcast skies or poor conditions make going out impractical."
+  },
+  "weatherLevelExcellent": "Excellent",
+  "@weatherLevelExcellent": {
+    "description": "Top tier for estimated transparency or seeing."
+  },
+  "weatherLevelGood": "Good",
+  "@weatherLevelGood": {
+    "description": "Above-average tier for estimated transparency or seeing."
+  },
+  "weatherLevelAverage": "Fair",
+  "@weatherLevelAverage": {
+    "description": "Middle tier for estimated transparency or seeing."
+  },
+  "weatherLevelPoor": "Poor",
+  "@weatherLevelPoor": {
+    "description": "Below-average tier for estimated transparency or seeing."
+  },
+  "weatherLevelBad": "Very poor",
+  "@weatherLevelBad": {
+    "description": "Lowest tier for estimated transparency or seeing."
+  },
+  "weatherCloudLabel": "Cloud",
+  "@weatherCloudLabel": {
+    "description": "Label for total and layered cloud cover."
+  },
+  "weatherCloudDetail": "{total}% (L/M/H {low}/{mid}/{high}%)",
+  "@weatherCloudDetail": {
+    "description": "Mean total cloud percentage with low/mid/high layer percentages.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "mid": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "weatherTransparencyLabel": "Transparency",
+  "@weatherTransparencyLabel": {
+    "description": "Label for estimated atmospheric transparency."
+  },
+  "weatherSeeingLabel": "Seeing",
+  "@weatherSeeingLabel": {
+    "description": "Label for estimated atmospheric seeing."
+  },
+  "weatherHumidityLabel": "RH",
+  "@weatherHumidityLabel": {
+    "description": "Short label for relative humidity."
+  },
+  "weatherDewPointLabel": "Dew pt",
+  "@weatherDewPointLabel": {
+    "description": "Short label for dew point temperature."
+  },
+  "weatherDewPointRisk": "{dewPointC}°C (dew risk)",
+  "@weatherDewPointRisk": {
+    "description": "Dew point reading with a warning when optics are likely to fog.",
+    "placeholders": {
+      "dewPointC": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherWindLabel": "Wind",
+  "@weatherWindLabel": {
+    "description": "Label for surface wind speed."
+  },
+  "weatherWindSpeed": "{kmh} km/h",
+  "@weatherWindSpeed": {
+    "description": "Wind speed formatted in kilometres per hour.",
+    "placeholders": {
+      "kmh": {
+        "type": "int"
+      }
+    }
+  },
+  "weatherRefresh": "Refresh",
+  "@weatherRefresh": {
+    "description": "Action to force-refresh the weather forecast."
+  },
+  "weatherLoading": "Fetching Open-Meteo forecast…",
+  "@weatherLoading": {
+    "description": "Status line while the initial weather forecast is loading."
+  },
+  "weatherUpdating": "Updating…",
+  "@weatherUpdating": {
+    "description": "Compact status shown in the weather header while refreshing."
+  },
+  "weatherOutOfRange": "Selected date is outside the 7-day forecast range.",
+  "@weatherOutOfRange": {
+    "description": "Shown when a forecast is cached but does not cover the chosen observing date."
+  },
+  "weatherUnavailable": "Weather unavailable (offline; scores reflect sky and moon only).",
+  "@weatherUnavailable": {
+    "description": "Shown when weather could not be fetched and no local cache is available."
+  },
+  "weatherStatusUpdated": "Updated {time}",
+  "@weatherStatusUpdated": {
+    "description": "Timestamp of a freshly fetched forecast.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherStatusCached": "Cached {time}",
+  "@weatherStatusCached": {
+    "description": "Timestamp of a forecast served from fresh local cache.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherStatusStale": "Offline · cached {time}",
+  "@weatherStatusStale": {
+    "description": "Status when network fetch failed and an older cached forecast is shown.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherStatusOffline": "Offline",
+  "@weatherStatusOffline": {
+    "description": "Compact status when weather service could not be reached."
   }
 }
