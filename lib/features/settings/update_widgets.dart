@@ -400,7 +400,6 @@ class AboutUpdateSection extends StatelessWidget {
                       vertical: 10,
                     ),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: <Widget>[
                         Expanded(
                           child: Column(

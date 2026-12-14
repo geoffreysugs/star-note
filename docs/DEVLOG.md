@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 修正 flutter analyze 警告〔除錯:Claude〕
+- 原因：be47a19（T2.10）在 `lib/features/settings/update_widgets.dart` 的 `Row` 寫了與預設值相同的 `crossAxisAlignment: CrossAxisAlignment.center`，觸發 `avoid_redundant_argument_values`。
+- 修正：移除該多餘參數，版面行為不變。
+- 驗證：`flutter analyze` 無問題；`flutter test` 674 項全過。
+- 待注意：寫 Flutter 元件時不要明寫預設值（嚴格 lint 會擋）。
+
 ## 2026-12-14 — T2.10 App 內版本檢查
 - 核心版本檢查模組（`lib/core/update/`）：
   - `app_version.dart`：`AppVersion` 實作 SemVer 2.0.0 語意版號與前置版（pre-release）／建置號（build）比對，`currentRaw` 與 `pubspec.yaml` 版本由單元測試鎖定同步；遠端未帶 `+build` 時不誤判同核心版本為新版。
