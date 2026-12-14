@@ -133,57 +133,65 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final Palette p = StarNoteTheme.of(context).palette;
 
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final bool showRail = constraints.maxWidth >= kShellRailBreakpoint;
-        final Widget content = IndexedStack(
-          index: _active.index,
-          children: <Widget>[
-            for (final AppSection section in AppSection.values)
-              _buildSection(section),
-          ],
-        );
-
-        return AppShellScope(
-          activeSection: _active,
-          showRail: showRail,
-          onSelectSection: _selectSection,
-          child: ColoredBox(
-            color: p.background,
-            child: showRail
-                ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      _ObservatoryRail(
-                        active: _active,
-                        onSelect: _selectSection,
-                        onOpenLocations: () =>
-                            _pushUtilityPage(const LocationsPage()),
-                        onOpenEquipment: () =>
-                            _pushUtilityPage(const EquipmentPage()),
-                        onOpenDisplay: () =>
-                            _pushUtilityPage(const DisplayPage()),
-                        onOpenWizard: () =>
-                            _pushUtilityPage(const SetupWizardPage()),
-                        onOpenEphemeris: () =>
-                            _pushUtilityPage(const EphemerisPage()),
-                      ),
-                      Expanded(child: content),
-                    ],
-                  )
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Expanded(child: content),
-                      _BottomLedgerBar(
-                        active: _active,
-                        onSelect: _selectSection,
-                      ),
-                    ],
-                  ),
-          ),
-        );
+    return PopScope<void>(
+      canPop: _active == AppSection.tonight,
+      onPopInvokedWithResult: (bool didPop, void _) {
+        if (!didPop) {
+          _selectSection(AppSection.tonight);
+        }
       },
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final bool showRail = constraints.maxWidth >= kShellRailBreakpoint;
+          final Widget content = IndexedStack(
+            index: _active.index,
+            children: <Widget>[
+              for (final AppSection section in AppSection.values)
+                _buildSection(section),
+            ],
+          );
+
+          return AppShellScope(
+            activeSection: _active,
+            showRail: showRail,
+            onSelectSection: _selectSection,
+            child: ColoredBox(
+              color: p.background,
+              child: showRail
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        _ObservatoryRail(
+                          active: _active,
+                          onSelect: _selectSection,
+                          onOpenLocations: () =>
+                              _pushUtilityPage(const LocationsPage()),
+                          onOpenEquipment: () =>
+                              _pushUtilityPage(const EquipmentPage()),
+                          onOpenDisplay: () =>
+                              _pushUtilityPage(const DisplayPage()),
+                          onOpenWizard: () =>
+                              _pushUtilityPage(const SetupWizardPage()),
+                          onOpenEphemeris: () =>
+                              _pushUtilityPage(const EphemerisPage()),
+                        ),
+                        Expanded(child: content),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Expanded(child: content),
+                        _BottomLedgerBar(
+                          active: _active,
+                          onSelect: _selectSection,
+                        ),
+                      ],
+                    ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

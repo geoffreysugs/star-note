@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空）
+- 問題 1（Android 在太陽／光譜／教學分頁按返回鍵直接關閉 App）：
+  - `lib/features/shell/app_shell.dart`：在 `_AppShellState.build` 最外層加上 `PopScope<void>(canPop: _active == AppSection.tonight, onPopInvokedWithResult: ...)`，於非夜空分頁時攔截系統返回並切換回 `AppSection.tonight`；於夜空分頁時維持 `canPop: true` 正常離開 App，且不影響疊加於上層的子路由（如地點／設備／詳情頁）正常 pop。
+  - `test/features/shell/app_shell_test.dart`：新增系統返回鍵元件測試，驗證 360dp 手機版從太陽分頁呼叫 `tester.binding.handlePopRoute()` 後回到夜空（`shell-nav-tonight` 為選取狀態、`TonightPage` 可見且 `AppShell` 未被 pop），並驗證於教學分頁推入 `LocationsPage` 時第一次返回先關閉 `LocationsPage`、第二次返回才回到夜空。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 762 項全過、`flutter build windows --debug` 建置成功（Android APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- 待注意：剩餘 1 份 `status: open` 審查（`55c0d8d`）留待下一輪處理。
+
 ## 2026-12-14 — 處理審查 d6f51f9（Android SAF `"wt"` 模式安全退回 `"w"` 與 `PlatformException` 固定在地化文案）
 - 問題 1（Android 寫檔失敗顯示原生英文例外與 `"wt"` 模式不支援未退回）：
   - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`：`onActivityResult` 開啟 SAF 輸出串流時，將 `contentResolver.openOutputStream(uri, "wt")` 包在 `try { ... } catch (_: Exception) { null }` 中，不支援 `"wt"` 的雲端文件提供者拋出例外時可安全退回 `contentResolver.openOutputStream(uri, "w")`。

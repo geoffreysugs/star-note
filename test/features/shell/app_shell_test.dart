@@ -400,4 +400,113 @@ void main() {
       await _assertPureRed(tester, key);
     }
   });
+
+  testWidgets(
+    'system back on non-tonight tab returns to tonight without popping app',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final f = await _buildFixture();
+      addTearDown(() {
+        f.sites.dispose();
+        f.equipment.dispose();
+        f.tonight.dispose();
+        f.solar.dispose();
+        f.spectrum.dispose();
+        f.display.dispose();
+        f.locale.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: f.locale,
+          displayController: f.display,
+          siteController: f.sites,
+          equipmentController: f.equipment,
+          tonightController: f.tonight,
+          solarController: f.solar,
+          spectrumController: f.spectrum,
+          home: AppShell(
+            tonightController: f.tonight,
+            contentReader: _diskReader,
+            now: _fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      bool isTabSelected(AppSection section) {
+        final Finder semantics = find.ancestor(
+          of: find.byKey(ValueKey<String>('shell-nav-${section.name}')),
+          matching: find.byType(Semantics),
+        );
+        return tester.widget<Semantics>(semantics.first).properties.selected ==
+            true;
+      }
+
+      // Initially on Tonight: PopScope allows popping the root route.
+      expect(isTabSelected(AppSection.tonight), isTrue);
+      expect(
+        tester.widget<PopScope<void>>(find.byType(PopScope<void>)).canPop,
+        isTrue,
+      );
+
+      // Switch to Solar -> PopScope intercepts back and returns to Tonight.
+      await tester.tap(find.byKey(const ValueKey<String>('shell-nav-solar')));
+      await tester.pumpAndSettle();
+      expect(isTabSelected(AppSection.solar), isTrue);
+      expect(find.byType(SolarPage), findsOneWidget);
+      expect(find.byType(TonightPage), findsNothing);
+      expect(
+        tester.widget<PopScope<void>>(find.byType(PopScope<void>)).canPop,
+        isFalse,
+      );
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AppShell), findsOneWidget);
+      expect(isTabSelected(AppSection.tonight), isTrue);
+      expect(isTabSelected(AppSection.solar), isFalse);
+      expect(find.byType(TonightPage), findsOneWidget);
+      expect(find.byType(SolarPage), findsNothing);
+      expect(
+        tester.widget<PopScope<void>>(find.byType(PopScope<void>)).canPop,
+        isTrue,
+      );
+
+      // Pushed utility route on top of a non-tonight tab still pops normally
+      // before the next back returns to Tonight.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('shell-nav-tutorials')),
+      );
+      await tester.pumpAndSettle();
+      expect(isTabSelected(AppSection.tutorials), isTrue);
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('shell-utility-menu')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('地點'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LocationsPage), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(LocationsPage), findsNothing);
+      expect(isTabSelected(AppSection.tutorials), isTrue);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(AppShell), findsOneWidget);
+      expect(isTabSelected(AppSection.tonight), isTrue);
+      expect(find.byType(TonightPage), findsOneWidget);
+    },
+  );
 }
