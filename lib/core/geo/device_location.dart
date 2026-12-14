@@ -23,6 +23,7 @@ class DevicePosition {
     required this.latitudeDeg,
     required this.longitudeDeg,
     this.elevationM,
+    this.altitudeIsEllipsoidal = false,
     this.accuracyM,
     this.approximate = false,
   });
@@ -30,9 +31,19 @@ class DevicePosition {
   final double latitudeDeg;
   final double longitudeDeg;
 
-  /// Elevation above sea level / ellipsoid in metres, when reported and within
+  /// Elevation in metres, when reported and within
   /// [ObservingSite.minElevationM]..[ObservingSite.maxElevationM].
+  ///
+  /// On Android 14+ (API 34+) this is mean sea level (MSL) altitude when
+  /// available ([altitudeIsEllipsoidal] is false). On older Android versions or
+  /// when MSL altitude is unavailable, Android reports WGS84 ellipsoidal height
+  /// ([altitudeIsEllipsoidal] is true), which can differ from MSL by tens of
+  /// metres depending on local geoid undulation.
   final double? elevationM;
+
+  /// True when [elevationM] is a WGS84 ellipsoidal height rather than mean sea
+  /// level (MSL) altitude.
+  final bool altitudeIsEllipsoidal;
 
   /// Horizontal accuracy radius in metres, when reported.
   final double? accuracyM;
@@ -244,6 +255,8 @@ class AndroidDeviceLocationService implements DeviceLocationService {
             rawAlt <= ObservingSite.maxElevationM
         ? rawAlt
         : null;
+    final bool altitudeIsEllipsoidal =
+        elevationM != null && raw['altitudeIsEllipsoidal'] == true;
     final double? rawAcc = _asFiniteDouble(raw['accuracy']);
     final double? accuracyM = rawAcc != null && rawAcc >= 0 ? rawAcc : null;
     final bool approximate = raw['approximate'] == true;
@@ -251,6 +264,7 @@ class AndroidDeviceLocationService implements DeviceLocationService {
       latitudeDeg: lat,
       longitudeDeg: lon,
       elevationM: elevationM,
+      altitudeIsEllipsoidal: altitudeIsEllipsoidal,
       accuracyM: accuracyM,
       approximate: approximate,
     );

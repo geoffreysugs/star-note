@@ -2,6 +2,22 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 a81d3e1（T1.3e Android GPS 海拔欄位、MSL／橢球高與權限中斷處理）
+- 清除舊海拔避免誤導（`lib/features/location/site_editor_page.dart`）：
+  - GPS 回傳結果不含海拔（`pos.elevationM == null`）時，將 `_elev.text` 清空而非保留編輯地點原本的海拔，與「沒有回傳海拔」的 SnackBar 提示一致。
+- 區分平均海平面高度與 WGS84 橢球高（`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`、`lib/core/geo/device_location.dart`）：
+  - Kotlin `locationToMap()` 於 Android 14+（API 34+）優先使用 `location.hasMslAltitude()` / `location.mslAltitudeMeters`（標記 `altitudeIsEllipsoidal: false`）；舊版或無 MSL 資料時回傳 `location.altitude` 並標記 `altitudeIsEllipsoidal: true`。
+  - `DevicePosition` 新增 `altitudeIsEllipsoidal` 欄位（當 `elevationM` 被過濾或缺失時為 `false`），並更新 `elevationM` 文件註解說明 MSL 與 WGS84 橢球高的大地起伏差異。
+- 修正權限對話框被中斷／取消誤判為永久拒絕（`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：
+  - `onRequestPermissionsResult` 在 `grantResults.isEmpty()` 時直接回傳 `"denied"` 且不寫入已詢問紀錄。
+  - 於呼叫 `requestPermissions` 前記錄 `requestedWithRationale`，並以 `SharedPreferences("starnote_location")` 保存 `asked_before`；僅當 `!rationaleAfter && (rationaleBefore || askedBefore)` 時才判定為 `"permanentlyDenied"`，避免首次在對話框外點掉就被誤導去系統設定頁。
+- 測試（`test/core/geo/device_location_test.dart`、`test/features/location/site_editor_gps_test.dart`）：
+  - 新增 2 項測試：驗證 `altitudeIsEllipsoidal` 在 MSL、WGS84 橢球高與無效海拔被丟棄時的解析，以及編輯既有 3000 m 地點時 GPS 無海拔會清空海拔欄。
+- 待實機確認（Android）：
+  - 首次跳出定位權限對話框時中斷／點框外取消 → 應顯示一般拒絕（`denied`）而非永久拒絕；拒絕一次後再拒絕或於系統設定關閉後再按 → 應顯示永久拒絕（`permanentlyDenied`）並提供設定頁捷徑。
+  - Android 14+ 實機確認 MSL 海拔與舊版 WGS84 橢球高之回傳與標記。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 573 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.1 太陽觀測核心與濾鏡安全閘門
 - 天文引擎原生擴充（`native/astronomy/sn_astro.c`、`lib/core/astro/sn_astro_bindings.dart`、`types.dart`、`astro_engine.dart`）：
   - 新增 `sn_search_local_solar_eclipse`、`sn_search_global_solar_eclipse` 與 `sn_search_transit`（水星／金星）C 介面與 Dart FFI 綁定，將 `sn_version()` 與 `AstroEngine.expectedNativeVersion` 同步升為 `2`。

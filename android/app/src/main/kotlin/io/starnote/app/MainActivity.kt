@@ -22,6 +22,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 class MainActivity : FlutterActivity() {
     companion object {
         private const val REQ_CODE_LOCATION = 1042
+        private const val PREFS_LOCATION = "starnote_location"
+        private const val KEY_ASKED_BEFORE = "asked_before"
         private const val DEFAULT_TIMEOUT_MS = 15_000L
         private const val MIN_TIMEOUT_MS = 3_000L
         private const val MAX_TIMEOUT_MS = 30_000L
@@ -30,6 +32,7 @@ class MainActivity : FlutterActivity() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingPermissionResult: MethodChannel.Result? = null
+    private var requestedWithRationale = false
     private var activeLocationCancel: (() -> Unit)? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -71,6 +74,7 @@ class MainActivity : FlutterActivity() {
         activeLocationCancel?.invoke()
         activeLocationCancel = null
         pendingPermissionResult = null
+        requestedWithRationale = false
         super.onDestroy()
     }
 
@@ -106,6 +110,9 @@ class MainActivity : FlutterActivity() {
             return
         }
         pendingPermissionResult = result
+        requestedWithRationale =
+            shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) ||
+            shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)
         requestPermissions(
             arrayOf(
                 Manifest.permission.ACCESS_FINE_LOCATION,
@@ -126,18 +133,26 @@ class MainActivity : FlutterActivity() {
         }
         val callback = pendingPermissionResult ?: return
         pendingPermissionResult = null
+        val rationaleBefore = requestedWithRationale
+        requestedWithRationale = false
+        if (grantResults.isEmpty()) {
+            // Dialog was interrupted or cancelled before the user answered.
+            callback.success("denied")
+            return
+        }
+        val prefs = getSharedPreferences(PREFS_LOCATION, Context.MODE_PRIVATE)
+        val askedBefore = prefs.getBoolean(KEY_ASKED_BEFORE, false)
+        prefs.edit().putBoolean(KEY_ASKED_BEFORE, true).apply()
         if (hasLocationPermission()) {
             callback.success("granted")
             return
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
-            !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) &&
-            !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)
-        ) {
-            callback.success("permanentlyDenied")
-        } else {
-            callback.success("denied")
-        }
+        val rationaleAfter = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && (
+            shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) ||
+            shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)
+        )
+        val permanentlyDenied = !rationaleAfter && (rationaleBefore || askedBefore)
+        callback.success(if (permanentlyDenied) "permanentlyDenied" else "denied")
     }
 
     @SuppressLint("MissingPermission")
@@ -317,8 +332,15 @@ class MainActivity : FlutterActivity() {
         val map = HashMap<String, Any?>()
         map["latitude"] = location.latitude
         map["longitude"] = location.longitude
-        if (location.hasAltitude() && location.altitude.isFinite()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            location.hasMslAltitude() &&
+            location.mslAltitudeMeters.isFinite()
+        ) {
+            map["altitude"] = location.mslAltitudeMeters
+            map["altitudeIsEllipsoidal"] = false
+        } else if (location.hasAltitude() && location.altitude.isFinite()) {
             map["altitude"] = location.altitude
+            map["altitudeIsEllipsoidal"] = true
         }
         if (location.hasAccuracy() && location.accuracy.isFinite() && location.accuracy >= 0f) {
             map["accuracy"] = location.accuracy.toDouble()

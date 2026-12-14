@@ -127,8 +127,26 @@ void main() {
       expect(pos.latitudeDeg, closeTo(24.1372, 1e-6));
       expect(pos.longitudeDeg, closeTo(121.2756, 1e-6));
       expect(pos.elevationM, closeTo(3275.4, 1e-6));
+      expect(pos.altitudeIsEllipsoidal, isFalse);
       expect(pos.accuracyM, closeTo(4.5, 1e-6));
       expect(pos.approximate, isFalse);
+    });
+
+    test('preserves altitudeIsEllipsoidal flag for WGS84 height', () async {
+      setHandler((MethodCall _) async {
+        return <String, Object?>{
+          'latitude': 24.1372,
+          'longitude': 121.2756,
+          'altitude': 3295.0,
+          'altitudeIsEllipsoidal': true,
+          'approximate': false,
+        };
+      });
+
+      final DeviceLocationResult res = await service.currentPosition();
+      expect(res.isSuccess, isTrue);
+      expect(res.position!.elevationM, closeTo(3295.0, 1e-6));
+      expect(res.position!.altitudeIsEllipsoidal, isTrue);
     });
 
     test(
@@ -139,6 +157,7 @@ void main() {
             'latitude': 25.033,
             'longitude': 121.565,
             'altitude': 99999.0,
+            'altitudeIsEllipsoidal': true,
             'accuracy': -1.0,
             'approximate': true,
           };
@@ -147,6 +166,7 @@ void main() {
         final DeviceLocationResult res = await service.currentPosition();
         expect(res.isSuccess, isTrue);
         expect(res.position!.elevationM, isNull);
+        expect(res.position!.altitudeIsEllipsoidal, isFalse);
         expect(res.position!.accuracyM, isNull);
         expect(res.position!.approximate, isTrue);
       },

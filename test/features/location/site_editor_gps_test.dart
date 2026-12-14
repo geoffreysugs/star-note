@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
 import 'package:star_note/core/geo/device_location.dart';
+import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/geo/time_zone_grid.dart';
 import 'package:star_note/core/settings/display_settings.dart';
@@ -101,6 +102,7 @@ void main() {
   Future<void> pumpEditor(
     WidgetTester tester, {
     required DeviceLocationService gps,
+    ObservingSite? site,
     Locale? locale,
     DisplaySettings settings = const DisplaySettings(),
     Key? repaintKey,
@@ -117,7 +119,10 @@ void main() {
     }
     addTearDown(display.dispose);
 
-    Widget editor = SiteEditorPage(now: DateTime.utc(2026, 12, 14, 12));
+    Widget editor = SiteEditorPage(
+      site: site,
+      now: DateTime.utc(2026, 12, 14, 12),
+    );
     if (repaintKey != null) {
       editor = RepaintBoundary(key: repaintKey, child: editor);
     }
@@ -304,6 +309,40 @@ void main() {
         find.textContaining('Approximate coordinates filled'),
         findsOneWidget,
       );
+    },
+  );
+
+  testWidgets(
+    'clears previous elevation when editing an existing site and GPS omits elevation',
+    (WidgetTester tester) async {
+      final ObservingSite existing = ObservingSite(
+        id: 'hehuan',
+        name: 'Hehuanshan',
+        latitudeDeg: 24.1372,
+        longitudeDeg: 121.2756,
+        elevationM: 3000,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final _FakeDeviceLocationService gps = _FakeDeviceLocationService(
+        permission: LocationPermissionState.granted,
+        positionResult: const DeviceLocationResult.ok(
+          DevicePosition(latitudeDeg: 25.033, longitudeDeg: 121.565),
+        ),
+      );
+      await pumpEditor(tester, gps: gps, site: existing);
+
+      expect(textField(tester, SiteField.elevation).controller!.text, '3000');
+
+      await tester.tap(find.byKey(const ValueKey<String>('useGps')));
+      await tester.pumpAndSettle();
+
+      expect(textField(tester, SiteField.latitude).controller!.text, '25.033');
+      expect(
+        textField(tester, SiteField.longitude).controller!.text,
+        '121.565',
+      );
+      expect(textField(tester, SiteField.elevation).controller!.text, isEmpty);
+      expect(find.textContaining('Elevation was not reported'), findsOneWidget);
     },
   );
 

@@ -282,9 +282,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       _gpsFailure = null;
       _lat.text = CoordinateInput.plain(pos.latitudeDeg);
       _lon.text = CoordinateInput.plain(pos.longitudeDeg);
-      if (pos.elevationM != null) {
-        _elev.text = pos.elevationM!.round().toString();
-      }
+      _elev.text = pos.elevationM != null
+          ? pos.elevationM!.round().toString()
+          : '';
     });
     final String message = switch ((pos.approximate, pos.elevationM != null)) {
       (true, true) => l10n.gpsFilledApproximate,
