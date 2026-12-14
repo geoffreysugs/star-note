@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.12 Android release 簽章設定與 APK 建置說明
+- Android Release 簽章設定（`android/app/build.gradle.kts`、`android/key.properties.example`）：
+  - 改為讀取 `rootProject.file("key.properties")`（`android/key.properties`，已在 `.gitignore` 與 `android/.gitignore` 排除）：若存在則嚴格檢查必須為一般檔案、包含非空白之 `storeFile`/`storePassword`/`keyAlias`/`keyPassword` 且 `storeFile`（絕對路徑或相對於 `android/`）確實存在，任何一項不符即丟出 `GradleException`（絕不印出密碼）防止誤出錯誤簽章的正式版；檢查通過後建立 `signingConfigs.create("release")` 供 `buildTypes.release` 使用。
+  - 若 `android/key.properties` 不存在，則 `buildTypes.release` 退回 `signingConfigs.getByName("debug")`，並透過 `gradle.taskGraph.whenReady` 在執行任何 `:app:*Release*` 任務時以 `logger.warn` 印出明確警告，提醒不可散布 debug 簽章的 APK/AAB。
+  - 新增範本檔 `android/key.properties.example`（僅含佔位字樣與說明，不含任何真實金鑰或密碼），並移除 `build.gradle.kts` 過時的 TODO 註解。
+- 發布文件與阻擋項更新（`docs/RELEASE_ANDROID.md`、`docs/BLOCKERS.md`）：
+  - 撰寫 `docs/RELEASE_ANDROID.md`，涵蓋純英文 worktree `C:\star` 建置說明、由使用者以 `keytool -genkeypair` 產生並離線備份正式金鑰（B6）、`android/key.properties` 設定與退回行為、版本號同步、`flutter build apk --release`（含 `--split-per-abi`、`appbundle`、`--dart-define=STAR_NOTE_UPDATE_URL`）、`apksigner verify --verbose --print-certs` 驗證、原生 `.so` 與資產清單、權限隱私摘要及發布前檢查清單。
+  - 更新 `docs/BLOCKERS.md` B6，移除過時的「手機版暫緩」註記並補上使用者發布前產生與備份正式金鑰之明確步驟。
+- 測試與驗證（`test/packaging/android_packaging_test.dart`）：
+  - 新增 6 項自動化測試檢查 `build.gradle.kts` 簽章讀取／驗證／debug 退回警告／無硬編碼金鑰密碼、`.gitignore` 與 `android/.gitignore` 排除規則、`key.properties.example` 佔位範本及 `docs/RELEASE_ANDROID.md` 關鍵章節。
+  - 驗證：`dart format --output=none --set-exit-if-changed test/packaging/android_packaging_test.dart` 無差異、`flutter analyze` 無問題、`flutter test` 692 項全過（APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證）。
+- 待注意：本機目前不建立 `android/key.properties`，正式金鑰產生、離線備份與 `apksigner` 實簽驗證由使用者於 v1.0 發布前依 B6 與 `docs/RELEASE_ANDROID.md` 執行。
+
 ## 2026-12-14 — 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、最上層產物檢查、發行者名稱與 Inno Setup 實測阻擋項）
 - 額外插件 DLL 打包與產物結構檢查（`packaging/windows/star_note.iss`、`tool/packaging/verify_windows_release.py`、`tool/packaging/test_verify_windows_release.py`、`test/packaging/windows_packaging_test.dart`）：
   - `star_note.iss` `[Files]` 保留 4 筆明確必要二進位（缺檔即中止編譯），於其後補上 `Source: "{#ReleaseDir}\*.dll"; Excludes: "flutter_windows.dll,sn_astro.dll,sqlite3.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist`，避免未來新增 Windows 原生外掛 DLL 時安裝程式漏包。
