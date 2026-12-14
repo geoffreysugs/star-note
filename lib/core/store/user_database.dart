@@ -159,12 +159,81 @@ class UserPreferences extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+/// Logged astronomical observations (`user_journal_entries`).
+@DataClassName('UserJournalEntryRow')
+class UserJournalEntries extends Table {
+  TextColumn get id => text()();
+
+  /// Exact observation timestamp in UTC epoch milliseconds.
+  IntColumn get observedAtMs => integer()();
+
+  /// Local observing evening date (`YYYY-MM-DD`, using the 06:00 local cutoff).
+  TextColumn get observingDate => text()();
+
+  /// Target identity & metadata.
+  TextColumn get targetId => text()();
+  TextColumn get targetDesignation => text()();
+  TextColumn get targetSecondaryDesignation => text().nullable()();
+  TextColumn get targetEnglishName => text().nullable()();
+  TextColumn get targetChineseName => text().nullable()();
+  TextColumn get targetCategory => text().nullable()();
+  TextColumn get targetDsoType => text().nullable()();
+  IntColumn get targetMessierNumber => integer().nullable()();
+  IntColumn get targetCaldwellNumber => integer().nullable()();
+  TextColumn get targetSpectralType => text().nullable()();
+  TextColumn get observationKind =>
+      text().withDefault(const Constant<String>('night'))();
+
+  /// Site reference & snapshot.
+  TextColumn get siteId => text().nullable()();
+  TextColumn get siteName => text()();
+  RealColumn get siteLatitudeDeg => real()();
+  RealColumn get siteLongitudeDeg => real()();
+  RealColumn get siteElevationM => real()();
+  TextColumn get siteTimeZoneId => text()();
+
+  /// Equipment reference & snapshot.
+  TextColumn get equipmentId => text().nullable()();
+  TextColumn get equipmentName => text()();
+  TextColumn get equipmentJson => text().nullable()();
+
+  /// Moon snapshot.
+  RealColumn get moonPhaseAngleDeg => real()();
+  RealColumn get moonIlluminatedFraction => real()();
+  BoolColumn get moonIsWaxing => boolean()();
+  BoolColumn get moonIsUp => boolean().nullable()();
+  RealColumn get moonAltitudeDeg => real().nullable()();
+
+  /// Optional weather snapshot JSON.
+  TextColumn get weatherJson => text().nullable()();
+
+  /// Observer ratings, sky brightness, and notes.
+  IntColumn get seeingRating => integer().nullable()();
+  IntColumn get transparencyRating => integer().nullable()();
+  RealColumn get skyMpsas => real().nullable()();
+  TextColumn get notes => text().withDefault(const Constant<String>(''))();
+
+  /// JSON array of [JournalAttachment] (local paths only).
+  TextColumn get attachmentsJson =>
+      text().withDefault(const Constant<String>('[]'))();
+
+  /// Last modification timestamp in UTC epoch milliseconds.
+  IntColumn get updatedAt => integer()();
+
+  /// Soft-delete tombstone in UTC epoch milliseconds; null while active.
+  IntColumn get deletedAt => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 @DriftDatabase(
   tables: <Type>[
     UserSites,
     UserEquipment,
     UserDisplaySettings,
     UserPreferences,
+    UserJournalEntries,
   ],
 )
 class UserDatabase extends _$UserDatabase {
@@ -198,7 +267,7 @@ class UserDatabase extends _$UserDatabase {
   static const String fileName = 'user.sqlite';
 
   /// Current schema version stored in `PRAGMA user_version`.
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   /// Primary key of the singleton display settings record.
   static const String defaultDisplayId = 'default';
@@ -223,6 +292,7 @@ class UserDatabase extends _$UserDatabase {
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
+      await _createJournalIndexes();
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from > to) {
@@ -230,12 +300,36 @@ class UserDatabase extends _$UserDatabase {
       }
       if (from < 1) {
         await m.createAll();
+      } else if (from < 2) {
+        await m.createTable(userJournalEntries);
+      }
+      if (from < 2) {
+        await _createJournalIndexes();
       }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON;');
     },
   );
+
+  Future<void> _createJournalIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_journal_observed_at '
+      'ON user_journal_entries (observed_at_ms DESC)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_journal_target_id '
+      'ON user_journal_entries (target_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_journal_site_id '
+      'ON user_journal_entries (site_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_journal_observing_date '
+      'ON user_journal_entries (observing_date)',
+    );
+  }
 
   // ---------------------------------------------------------------------------
   // Sites
@@ -352,5 +446,30 @@ class UserDatabase extends _$UserDatabase {
       (select(userPreferences)..orderBy(<OrderClauseGenerator<UserPreferences>>[
             (UserPreferences t) => OrderingTerm.asc(t.id),
           ]))
+          .get();
+
+  // ---------------------------------------------------------------------------
+  // Journal entries
+  // ---------------------------------------------------------------------------
+
+  Future<UserJournalEntryRow?> journalEntryRow(String id) => (select(
+    userJournalEntries,
+  )..where((UserJournalEntries t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<List<UserJournalEntryRow>> activeJournalEntries() =>
+      (select(userJournalEntries)
+            ..where((UserJournalEntries t) => t.deletedAt.isNull())
+            ..orderBy(<OrderClauseGenerator<UserJournalEntries>>[
+              (UserJournalEntries t) => OrderingTerm.desc(t.observedAtMs),
+              (UserJournalEntries t) => OrderingTerm.desc(t.id),
+            ]))
+          .get();
+
+  Future<List<UserJournalEntryRow>> allJournalEntriesIncludingDeleted() =>
+      (select(userJournalEntries)
+            ..orderBy(<OrderClauseGenerator<UserJournalEntries>>[
+              (UserJournalEntries t) => OrderingTerm.desc(t.observedAtMs),
+              (UserJournalEntries t) => OrderingTerm.desc(t.id),
+            ]))
           .get();
 }

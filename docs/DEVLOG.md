@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-15 — T3.2 觀測日誌核心（`lib/core/journal/` 與 `user.sqlite` v1→v2 遷移）
+- 新增 `lib/core/journal/` 模組：
+  - `journal_entry.dart`：定義不可變且具嚴格驗證／JSON 往返之 `JournalEntry`、`JournalTarget`（含 `messierNumber`、`caldwellNumber`、`spectralType` 與 `JournalObservationKind` 夜空／太陽／光譜分類，供後續 T3.4 成就與統計直接推算）、`JournalSiteSnapshot`、`JournalEquipmentSnapshot`、`JournalMoonSnapshot`、`JournalWeatherSnapshot`、`JournalAttachment`（本機照片與草圖路徑，不預先上傳）。`observedAtUtc` 一律正規化為 UTC，並依地點 IANA 時區與凌晨 06:00 跨夜界線推算 `observingDate`（未知時區平滑回退至 UTC 觀測日）。
+  - `journal_builder.dart`：實作 `JournalEntryBuilder.fromTonightTarget`，可從 `TonightPlan` 的 `PlannedTarget` 一鍵建立日誌紀錄，自動帶入目標、地點、設備（優先使用 `EquipmentProfile`，否則由 `plan.instrument` 推導）、月相與照度（優先 `moonState`／`moonProvider`，否則 `plan.moon`）、天氣快照（優先以 `WeatherForecast.sampleAt` 計算當下逐時條件，否則回退 `plan.weather`，皆無則為 `null`）與天光亮度。
+  - `journal_query.dart` 與 `journal_store.dart`：定義 `JournalQuery`（支援依 `targetId`／`targetIds`、`category`、`observationKind`、`siteId`、`observingDate`／日期區間、`fromUtc`..`toUtc`、`hasAttachments`、`searchText` 篩選，以及新到舊／舊到新排序與 `limit`／`offset` 分頁）、`JournalStore` 介面（含 `count` 與 `observedTargetIds`）與測試用 `MemoryJournalStore`。
+- 擴充 `lib/core/store/`：
+  - `user_database.dart`（含重跑 `build_runner` 產生之 `user_database.g.dart`）：將 `currentSchemaVersion` 升至 `2`，新增 `user_journal_entries` 資料表（同樣具 `id`、`updated_at`、`deleted_at` 同步墓碑）與四個索引（`observed_at_ms`、`target_id`、`site_id`、`observing_date`），並實作 v1→v2 `onUpgrade` 遷移。
+  - `database_journal_store.dart` 與 `store.dart`：實作 `DatabaseJournalStore`，儲存未變更紀錄時不改動 `updated_at`，刪除以 `deleted_at` 軟刪除保留墓碑，與 `MemoryJournalStore` 通過同一份契約測試。
+- 測試：新增 `test/core/journal/journal_test.dart`（12 項測試，涵蓋模型與序列化驗證、跨夜 IANA 時區觀測日、`TonightPlan` 一鍵建立與各項降級回退、`MemoryJournalStore` 與 `DatabaseJournalStore` 共同契約測試、SQLite 同步墓碑與實檔 v1→v2 遷移），並更新 `test/core/store/user_database_test.dart` 驗證五張資料表。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 792 項全過、`flutter build windows --debug` 建置成功（Android APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- 待注意：本任務含資料庫結構升級（`user.sqlite` v1→v2），已在 `docs/reviews/QUEUE.md` 標記 `[important]`；下一個任務為 `T3.3`（日誌介面 `lib/features/journal/`）。
+
 ## 2026-12-15 — T3.1 使用者資料庫（drift `user.sqlite` 與舊 JSON 首次匯入）
 - 新增 `lib/core/store/` 模組：
   - `user_database.dart`（含 `build_runner` 產生之 `user_database.g.dart`）：定義 `UserDatabase`（`schemaVersion = 1`，SQLite 開啟 `WAL`、`busy_timeout = 5000`、`foreign_keys = ON`）與四類資料表 `user_sites`、`user_equipment`、`user_display_settings`、`user_preferences`。每筆紀錄皆具備 `id`、`updated_at`（UTC epoch ms）與可為空之 `deleted_at` 刪除墓碑欄位供 T3.5 同步引擎使用；開啟比 App 支援更新的 `PRAGMA user_version` 時拋出 `UserDatabaseVersionException` 避免誤讀或毀損資料。定義 `PreferenceKeys` 並以 `local.` 前綴區分本機作業標記與可同步偏好。

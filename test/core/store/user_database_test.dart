@@ -86,7 +86,7 @@ void main() {
 
   group('UserDatabase schema and migrations', () {
     test(
-      'creates all four tables with sync columns at schemaVersion 1',
+      'creates all five tables with sync columns at current schemaVersion',
       () async {
         final UserDatabase db = UserDatabase.inMemory();
         addTearDown(db.close);
@@ -102,6 +102,7 @@ void main() {
           <String>[
             'user_display_settings',
             'user_equipment',
+            'user_journal_entries',
             'user_preferences',
             'user_sites',
           ],
@@ -117,6 +118,7 @@ void main() {
           'user_equipment',
           'user_display_settings',
           'user_preferences',
+          'user_journal_entries',
         ]) {
           final List<QueryRow> cols = await db
               .customSelect('PRAGMA table_info($table)')

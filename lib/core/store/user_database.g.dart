@@ -2508,6 +2508,2092 @@ class UserPreferencesCompanion extends UpdateCompanion<UserPreferenceRow> {
   }
 }
 
+class $UserJournalEntriesTable extends UserJournalEntries
+    with TableInfo<$UserJournalEntriesTable, UserJournalEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserJournalEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _observedAtMsMeta = const VerificationMeta(
+    'observedAtMs',
+  );
+  @override
+  late final GeneratedColumn<int> observedAtMs = GeneratedColumn<int>(
+    'observed_at_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _observingDateMeta = const VerificationMeta(
+    'observingDate',
+  );
+  @override
+  late final GeneratedColumn<String> observingDate = GeneratedColumn<String>(
+    'observing_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetIdMeta = const VerificationMeta(
+    'targetId',
+  );
+  @override
+  late final GeneratedColumn<String> targetId = GeneratedColumn<String>(
+    'target_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetDesignationMeta = const VerificationMeta(
+    'targetDesignation',
+  );
+  @override
+  late final GeneratedColumn<String> targetDesignation =
+      GeneratedColumn<String>(
+        'target_designation',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _targetSecondaryDesignationMeta =
+      const VerificationMeta('targetSecondaryDesignation');
+  @override
+  late final GeneratedColumn<String> targetSecondaryDesignation =
+      GeneratedColumn<String>(
+        'target_secondary_designation',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _targetEnglishNameMeta = const VerificationMeta(
+    'targetEnglishName',
+  );
+  @override
+  late final GeneratedColumn<String> targetEnglishName =
+      GeneratedColumn<String>(
+        'target_english_name',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _targetChineseNameMeta = const VerificationMeta(
+    'targetChineseName',
+  );
+  @override
+  late final GeneratedColumn<String> targetChineseName =
+      GeneratedColumn<String>(
+        'target_chinese_name',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _targetCategoryMeta = const VerificationMeta(
+    'targetCategory',
+  );
+  @override
+  late final GeneratedColumn<String> targetCategory = GeneratedColumn<String>(
+    'target_category',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetDsoTypeMeta = const VerificationMeta(
+    'targetDsoType',
+  );
+  @override
+  late final GeneratedColumn<String> targetDsoType = GeneratedColumn<String>(
+    'target_dso_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetMessierNumberMeta =
+      const VerificationMeta('targetMessierNumber');
+  @override
+  late final GeneratedColumn<int> targetMessierNumber = GeneratedColumn<int>(
+    'target_messier_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetCaldwellNumberMeta =
+      const VerificationMeta('targetCaldwellNumber');
+  @override
+  late final GeneratedColumn<int> targetCaldwellNumber = GeneratedColumn<int>(
+    'target_caldwell_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetSpectralTypeMeta =
+      const VerificationMeta('targetSpectralType');
+  @override
+  late final GeneratedColumn<String> targetSpectralType =
+      GeneratedColumn<String>(
+        'target_spectral_type',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _observationKindMeta = const VerificationMeta(
+    'observationKind',
+  );
+  @override
+  late final GeneratedColumn<String> observationKind = GeneratedColumn<String>(
+    'observation_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>('night'),
+  );
+  static const VerificationMeta _siteIdMeta = const VerificationMeta('siteId');
+  @override
+  late final GeneratedColumn<String> siteId = GeneratedColumn<String>(
+    'site_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _siteNameMeta = const VerificationMeta(
+    'siteName',
+  );
+  @override
+  late final GeneratedColumn<String> siteName = GeneratedColumn<String>(
+    'site_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteLatitudeDegMeta = const VerificationMeta(
+    'siteLatitudeDeg',
+  );
+  @override
+  late final GeneratedColumn<double> siteLatitudeDeg = GeneratedColumn<double>(
+    'site_latitude_deg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteLongitudeDegMeta = const VerificationMeta(
+    'siteLongitudeDeg',
+  );
+  @override
+  late final GeneratedColumn<double> siteLongitudeDeg = GeneratedColumn<double>(
+    'site_longitude_deg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteElevationMMeta = const VerificationMeta(
+    'siteElevationM',
+  );
+  @override
+  late final GeneratedColumn<double> siteElevationM = GeneratedColumn<double>(
+    'site_elevation_m',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteTimeZoneIdMeta = const VerificationMeta(
+    'siteTimeZoneId',
+  );
+  @override
+  late final GeneratedColumn<String> siteTimeZoneId = GeneratedColumn<String>(
+    'site_time_zone_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _equipmentIdMeta = const VerificationMeta(
+    'equipmentId',
+  );
+  @override
+  late final GeneratedColumn<String> equipmentId = GeneratedColumn<String>(
+    'equipment_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _equipmentNameMeta = const VerificationMeta(
+    'equipmentName',
+  );
+  @override
+  late final GeneratedColumn<String> equipmentName = GeneratedColumn<String>(
+    'equipment_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _equipmentJsonMeta = const VerificationMeta(
+    'equipmentJson',
+  );
+  @override
+  late final GeneratedColumn<String> equipmentJson = GeneratedColumn<String>(
+    'equipment_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _moonPhaseAngleDegMeta = const VerificationMeta(
+    'moonPhaseAngleDeg',
+  );
+  @override
+  late final GeneratedColumn<double> moonPhaseAngleDeg =
+      GeneratedColumn<double>(
+        'moon_phase_angle_deg',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _moonIlluminatedFractionMeta =
+      const VerificationMeta('moonIlluminatedFraction');
+  @override
+  late final GeneratedColumn<double> moonIlluminatedFraction =
+      GeneratedColumn<double>(
+        'moon_illuminated_fraction',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _moonIsWaxingMeta = const VerificationMeta(
+    'moonIsWaxing',
+  );
+  @override
+  late final GeneratedColumn<bool> moonIsWaxing = GeneratedColumn<bool>(
+    'moon_is_waxing',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("moon_is_waxing" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _moonIsUpMeta = const VerificationMeta(
+    'moonIsUp',
+  );
+  @override
+  late final GeneratedColumn<bool> moonIsUp = GeneratedColumn<bool>(
+    'moon_is_up',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("moon_is_up" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _moonAltitudeDegMeta = const VerificationMeta(
+    'moonAltitudeDeg',
+  );
+  @override
+  late final GeneratedColumn<double> moonAltitudeDeg = GeneratedColumn<double>(
+    'moon_altitude_deg',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weatherJsonMeta = const VerificationMeta(
+    'weatherJson',
+  );
+  @override
+  late final GeneratedColumn<String> weatherJson = GeneratedColumn<String>(
+    'weather_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seeingRatingMeta = const VerificationMeta(
+    'seeingRating',
+  );
+  @override
+  late final GeneratedColumn<int> seeingRating = GeneratedColumn<int>(
+    'seeing_rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _transparencyRatingMeta =
+      const VerificationMeta('transparencyRating');
+  @override
+  late final GeneratedColumn<int> transparencyRating = GeneratedColumn<int>(
+    'transparency_rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _skyMpsasMeta = const VerificationMeta(
+    'skyMpsas',
+  );
+  @override
+  late final GeneratedColumn<double> skyMpsas = GeneratedColumn<double>(
+    'sky_mpsas',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>(''),
+  );
+  static const VerificationMeta _attachmentsJsonMeta = const VerificationMeta(
+    'attachmentsJson',
+  );
+  @override
+  late final GeneratedColumn<String> attachmentsJson = GeneratedColumn<String>(
+    'attachments_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant<String>('[]'),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    observedAtMs,
+    observingDate,
+    targetId,
+    targetDesignation,
+    targetSecondaryDesignation,
+    targetEnglishName,
+    targetChineseName,
+    targetCategory,
+    targetDsoType,
+    targetMessierNumber,
+    targetCaldwellNumber,
+    targetSpectralType,
+    observationKind,
+    siteId,
+    siteName,
+    siteLatitudeDeg,
+    siteLongitudeDeg,
+    siteElevationM,
+    siteTimeZoneId,
+    equipmentId,
+    equipmentName,
+    equipmentJson,
+    moonPhaseAngleDeg,
+    moonIlluminatedFraction,
+    moonIsWaxing,
+    moonIsUp,
+    moonAltitudeDeg,
+    weatherJson,
+    seeingRating,
+    transparencyRating,
+    skyMpsas,
+    notes,
+    attachmentsJson,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_journal_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserJournalEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('observed_at_ms')) {
+      context.handle(
+        _observedAtMsMeta,
+        observedAtMs.isAcceptableOrUnknown(
+          data['observed_at_ms']!,
+          _observedAtMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_observedAtMsMeta);
+    }
+    if (data.containsKey('observing_date')) {
+      context.handle(
+        _observingDateMeta,
+        observingDate.isAcceptableOrUnknown(
+          data['observing_date']!,
+          _observingDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_observingDateMeta);
+    }
+    if (data.containsKey('target_id')) {
+      context.handle(
+        _targetIdMeta,
+        targetId.isAcceptableOrUnknown(data['target_id']!, _targetIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetIdMeta);
+    }
+    if (data.containsKey('target_designation')) {
+      context.handle(
+        _targetDesignationMeta,
+        targetDesignation.isAcceptableOrUnknown(
+          data['target_designation']!,
+          _targetDesignationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_targetDesignationMeta);
+    }
+    if (data.containsKey('target_secondary_designation')) {
+      context.handle(
+        _targetSecondaryDesignationMeta,
+        targetSecondaryDesignation.isAcceptableOrUnknown(
+          data['target_secondary_designation']!,
+          _targetSecondaryDesignationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_english_name')) {
+      context.handle(
+        _targetEnglishNameMeta,
+        targetEnglishName.isAcceptableOrUnknown(
+          data['target_english_name']!,
+          _targetEnglishNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_chinese_name')) {
+      context.handle(
+        _targetChineseNameMeta,
+        targetChineseName.isAcceptableOrUnknown(
+          data['target_chinese_name']!,
+          _targetChineseNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_category')) {
+      context.handle(
+        _targetCategoryMeta,
+        targetCategory.isAcceptableOrUnknown(
+          data['target_category']!,
+          _targetCategoryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_dso_type')) {
+      context.handle(
+        _targetDsoTypeMeta,
+        targetDsoType.isAcceptableOrUnknown(
+          data['target_dso_type']!,
+          _targetDsoTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_messier_number')) {
+      context.handle(
+        _targetMessierNumberMeta,
+        targetMessierNumber.isAcceptableOrUnknown(
+          data['target_messier_number']!,
+          _targetMessierNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_caldwell_number')) {
+      context.handle(
+        _targetCaldwellNumberMeta,
+        targetCaldwellNumber.isAcceptableOrUnknown(
+          data['target_caldwell_number']!,
+          _targetCaldwellNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('target_spectral_type')) {
+      context.handle(
+        _targetSpectralTypeMeta,
+        targetSpectralType.isAcceptableOrUnknown(
+          data['target_spectral_type']!,
+          _targetSpectralTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('observation_kind')) {
+      context.handle(
+        _observationKindMeta,
+        observationKind.isAcceptableOrUnknown(
+          data['observation_kind']!,
+          _observationKindMeta,
+        ),
+      );
+    }
+    if (data.containsKey('site_id')) {
+      context.handle(
+        _siteIdMeta,
+        siteId.isAcceptableOrUnknown(data['site_id']!, _siteIdMeta),
+      );
+    }
+    if (data.containsKey('site_name')) {
+      context.handle(
+        _siteNameMeta,
+        siteName.isAcceptableOrUnknown(data['site_name']!, _siteNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_siteNameMeta);
+    }
+    if (data.containsKey('site_latitude_deg')) {
+      context.handle(
+        _siteLatitudeDegMeta,
+        siteLatitudeDeg.isAcceptableOrUnknown(
+          data['site_latitude_deg']!,
+          _siteLatitudeDegMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_siteLatitudeDegMeta);
+    }
+    if (data.containsKey('site_longitude_deg')) {
+      context.handle(
+        _siteLongitudeDegMeta,
+        siteLongitudeDeg.isAcceptableOrUnknown(
+          data['site_longitude_deg']!,
+          _siteLongitudeDegMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_siteLongitudeDegMeta);
+    }
+    if (data.containsKey('site_elevation_m')) {
+      context.handle(
+        _siteElevationMMeta,
+        siteElevationM.isAcceptableOrUnknown(
+          data['site_elevation_m']!,
+          _siteElevationMMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_siteElevationMMeta);
+    }
+    if (data.containsKey('site_time_zone_id')) {
+      context.handle(
+        _siteTimeZoneIdMeta,
+        siteTimeZoneId.isAcceptableOrUnknown(
+          data['site_time_zone_id']!,
+          _siteTimeZoneIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_siteTimeZoneIdMeta);
+    }
+    if (data.containsKey('equipment_id')) {
+      context.handle(
+        _equipmentIdMeta,
+        equipmentId.isAcceptableOrUnknown(
+          data['equipment_id']!,
+          _equipmentIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('equipment_name')) {
+      context.handle(
+        _equipmentNameMeta,
+        equipmentName.isAcceptableOrUnknown(
+          data['equipment_name']!,
+          _equipmentNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_equipmentNameMeta);
+    }
+    if (data.containsKey('equipment_json')) {
+      context.handle(
+        _equipmentJsonMeta,
+        equipmentJson.isAcceptableOrUnknown(
+          data['equipment_json']!,
+          _equipmentJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('moon_phase_angle_deg')) {
+      context.handle(
+        _moonPhaseAngleDegMeta,
+        moonPhaseAngleDeg.isAcceptableOrUnknown(
+          data['moon_phase_angle_deg']!,
+          _moonPhaseAngleDegMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_moonPhaseAngleDegMeta);
+    }
+    if (data.containsKey('moon_illuminated_fraction')) {
+      context.handle(
+        _moonIlluminatedFractionMeta,
+        moonIlluminatedFraction.isAcceptableOrUnknown(
+          data['moon_illuminated_fraction']!,
+          _moonIlluminatedFractionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_moonIlluminatedFractionMeta);
+    }
+    if (data.containsKey('moon_is_waxing')) {
+      context.handle(
+        _moonIsWaxingMeta,
+        moonIsWaxing.isAcceptableOrUnknown(
+          data['moon_is_waxing']!,
+          _moonIsWaxingMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_moonIsWaxingMeta);
+    }
+    if (data.containsKey('moon_is_up')) {
+      context.handle(
+        _moonIsUpMeta,
+        moonIsUp.isAcceptableOrUnknown(data['moon_is_up']!, _moonIsUpMeta),
+      );
+    }
+    if (data.containsKey('moon_altitude_deg')) {
+      context.handle(
+        _moonAltitudeDegMeta,
+        moonAltitudeDeg.isAcceptableOrUnknown(
+          data['moon_altitude_deg']!,
+          _moonAltitudeDegMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weather_json')) {
+      context.handle(
+        _weatherJsonMeta,
+        weatherJson.isAcceptableOrUnknown(
+          data['weather_json']!,
+          _weatherJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('seeing_rating')) {
+      context.handle(
+        _seeingRatingMeta,
+        seeingRating.isAcceptableOrUnknown(
+          data['seeing_rating']!,
+          _seeingRatingMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transparency_rating')) {
+      context.handle(
+        _transparencyRatingMeta,
+        transparencyRating.isAcceptableOrUnknown(
+          data['transparency_rating']!,
+          _transparencyRatingMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sky_mpsas')) {
+      context.handle(
+        _skyMpsasMeta,
+        skyMpsas.isAcceptableOrUnknown(data['sky_mpsas']!, _skyMpsasMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('attachments_json')) {
+      context.handle(
+        _attachmentsJsonMeta,
+        attachmentsJson.isAcceptableOrUnknown(
+          data['attachments_json']!,
+          _attachmentsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UserJournalEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserJournalEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      observedAtMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}observed_at_ms'],
+      )!,
+      observingDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observing_date'],
+      )!,
+      targetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_id'],
+      )!,
+      targetDesignation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_designation'],
+      )!,
+      targetSecondaryDesignation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_secondary_designation'],
+      ),
+      targetEnglishName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_english_name'],
+      ),
+      targetChineseName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_chinese_name'],
+      ),
+      targetCategory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_category'],
+      ),
+      targetDsoType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_dso_type'],
+      ),
+      targetMessierNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_messier_number'],
+      ),
+      targetCaldwellNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_caldwell_number'],
+      ),
+      targetSpectralType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_spectral_type'],
+      ),
+      observationKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observation_kind'],
+      )!,
+      siteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}site_id'],
+      ),
+      siteName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}site_name'],
+      )!,
+      siteLatitudeDeg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}site_latitude_deg'],
+      )!,
+      siteLongitudeDeg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}site_longitude_deg'],
+      )!,
+      siteElevationM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}site_elevation_m'],
+      )!,
+      siteTimeZoneId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}site_time_zone_id'],
+      )!,
+      equipmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipment_id'],
+      ),
+      equipmentName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipment_name'],
+      )!,
+      equipmentJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipment_json'],
+      ),
+      moonPhaseAngleDeg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}moon_phase_angle_deg'],
+      )!,
+      moonIlluminatedFraction: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}moon_illuminated_fraction'],
+      )!,
+      moonIsWaxing: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}moon_is_waxing'],
+      )!,
+      moonIsUp: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}moon_is_up'],
+      ),
+      moonAltitudeDeg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}moon_altitude_deg'],
+      ),
+      weatherJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}weather_json'],
+      ),
+      seeingRating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seeing_rating'],
+      ),
+      transparencyRating: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}transparency_rating'],
+      ),
+      skyMpsas: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}sky_mpsas'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      attachmentsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attachments_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $UserJournalEntriesTable createAlias(String alias) {
+    return $UserJournalEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class UserJournalEntryRow extends DataClass
+    implements Insertable<UserJournalEntryRow> {
+  final String id;
+
+  /// Exact observation timestamp in UTC epoch milliseconds.
+  final int observedAtMs;
+
+  /// Local observing evening date (`YYYY-MM-DD`, using the 06:00 local cutoff).
+  final String observingDate;
+
+  /// Target identity & metadata.
+  final String targetId;
+  final String targetDesignation;
+  final String? targetSecondaryDesignation;
+  final String? targetEnglishName;
+  final String? targetChineseName;
+  final String? targetCategory;
+  final String? targetDsoType;
+  final int? targetMessierNumber;
+  final int? targetCaldwellNumber;
+  final String? targetSpectralType;
+  final String observationKind;
+
+  /// Site reference & snapshot.
+  final String? siteId;
+  final String siteName;
+  final double siteLatitudeDeg;
+  final double siteLongitudeDeg;
+  final double siteElevationM;
+  final String siteTimeZoneId;
+
+  /// Equipment reference & snapshot.
+  final String? equipmentId;
+  final String equipmentName;
+  final String? equipmentJson;
+
+  /// Moon snapshot.
+  final double moonPhaseAngleDeg;
+  final double moonIlluminatedFraction;
+  final bool moonIsWaxing;
+  final bool? moonIsUp;
+  final double? moonAltitudeDeg;
+
+  /// Optional weather snapshot JSON.
+  final String? weatherJson;
+
+  /// Observer ratings, sky brightness, and notes.
+  final int? seeingRating;
+  final int? transparencyRating;
+  final double? skyMpsas;
+  final String notes;
+
+  /// JSON array of [JournalAttachment] (local paths only).
+  final String attachmentsJson;
+
+  /// Last modification timestamp in UTC epoch milliseconds.
+  final int updatedAt;
+
+  /// Soft-delete tombstone in UTC epoch milliseconds; null while active.
+  final int? deletedAt;
+  const UserJournalEntryRow({
+    required this.id,
+    required this.observedAtMs,
+    required this.observingDate,
+    required this.targetId,
+    required this.targetDesignation,
+    this.targetSecondaryDesignation,
+    this.targetEnglishName,
+    this.targetChineseName,
+    this.targetCategory,
+    this.targetDsoType,
+    this.targetMessierNumber,
+    this.targetCaldwellNumber,
+    this.targetSpectralType,
+    required this.observationKind,
+    this.siteId,
+    required this.siteName,
+    required this.siteLatitudeDeg,
+    required this.siteLongitudeDeg,
+    required this.siteElevationM,
+    required this.siteTimeZoneId,
+    this.equipmentId,
+    required this.equipmentName,
+    this.equipmentJson,
+    required this.moonPhaseAngleDeg,
+    required this.moonIlluminatedFraction,
+    required this.moonIsWaxing,
+    this.moonIsUp,
+    this.moonAltitudeDeg,
+    this.weatherJson,
+    this.seeingRating,
+    this.transparencyRating,
+    this.skyMpsas,
+    required this.notes,
+    required this.attachmentsJson,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['observed_at_ms'] = Variable<int>(observedAtMs);
+    map['observing_date'] = Variable<String>(observingDate);
+    map['target_id'] = Variable<String>(targetId);
+    map['target_designation'] = Variable<String>(targetDesignation);
+    if (!nullToAbsent || targetSecondaryDesignation != null) {
+      map['target_secondary_designation'] = Variable<String>(
+        targetSecondaryDesignation,
+      );
+    }
+    if (!nullToAbsent || targetEnglishName != null) {
+      map['target_english_name'] = Variable<String>(targetEnglishName);
+    }
+    if (!nullToAbsent || targetChineseName != null) {
+      map['target_chinese_name'] = Variable<String>(targetChineseName);
+    }
+    if (!nullToAbsent || targetCategory != null) {
+      map['target_category'] = Variable<String>(targetCategory);
+    }
+    if (!nullToAbsent || targetDsoType != null) {
+      map['target_dso_type'] = Variable<String>(targetDsoType);
+    }
+    if (!nullToAbsent || targetMessierNumber != null) {
+      map['target_messier_number'] = Variable<int>(targetMessierNumber);
+    }
+    if (!nullToAbsent || targetCaldwellNumber != null) {
+      map['target_caldwell_number'] = Variable<int>(targetCaldwellNumber);
+    }
+    if (!nullToAbsent || targetSpectralType != null) {
+      map['target_spectral_type'] = Variable<String>(targetSpectralType);
+    }
+    map['observation_kind'] = Variable<String>(observationKind);
+    if (!nullToAbsent || siteId != null) {
+      map['site_id'] = Variable<String>(siteId);
+    }
+    map['site_name'] = Variable<String>(siteName);
+    map['site_latitude_deg'] = Variable<double>(siteLatitudeDeg);
+    map['site_longitude_deg'] = Variable<double>(siteLongitudeDeg);
+    map['site_elevation_m'] = Variable<double>(siteElevationM);
+    map['site_time_zone_id'] = Variable<String>(siteTimeZoneId);
+    if (!nullToAbsent || equipmentId != null) {
+      map['equipment_id'] = Variable<String>(equipmentId);
+    }
+    map['equipment_name'] = Variable<String>(equipmentName);
+    if (!nullToAbsent || equipmentJson != null) {
+      map['equipment_json'] = Variable<String>(equipmentJson);
+    }
+    map['moon_phase_angle_deg'] = Variable<double>(moonPhaseAngleDeg);
+    map['moon_illuminated_fraction'] = Variable<double>(
+      moonIlluminatedFraction,
+    );
+    map['moon_is_waxing'] = Variable<bool>(moonIsWaxing);
+    if (!nullToAbsent || moonIsUp != null) {
+      map['moon_is_up'] = Variable<bool>(moonIsUp);
+    }
+    if (!nullToAbsent || moonAltitudeDeg != null) {
+      map['moon_altitude_deg'] = Variable<double>(moonAltitudeDeg);
+    }
+    if (!nullToAbsent || weatherJson != null) {
+      map['weather_json'] = Variable<String>(weatherJson);
+    }
+    if (!nullToAbsent || seeingRating != null) {
+      map['seeing_rating'] = Variable<int>(seeingRating);
+    }
+    if (!nullToAbsent || transparencyRating != null) {
+      map['transparency_rating'] = Variable<int>(transparencyRating);
+    }
+    if (!nullToAbsent || skyMpsas != null) {
+      map['sky_mpsas'] = Variable<double>(skyMpsas);
+    }
+    map['notes'] = Variable<String>(notes);
+    map['attachments_json'] = Variable<String>(attachmentsJson);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    return map;
+  }
+
+  UserJournalEntriesCompanion toCompanion(bool nullToAbsent) {
+    return UserJournalEntriesCompanion(
+      id: Value(id),
+      observedAtMs: Value(observedAtMs),
+      observingDate: Value(observingDate),
+      targetId: Value(targetId),
+      targetDesignation: Value(targetDesignation),
+      targetSecondaryDesignation:
+          targetSecondaryDesignation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetSecondaryDesignation),
+      targetEnglishName: targetEnglishName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetEnglishName),
+      targetChineseName: targetChineseName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetChineseName),
+      targetCategory: targetCategory == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetCategory),
+      targetDsoType: targetDsoType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDsoType),
+      targetMessierNumber: targetMessierNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetMessierNumber),
+      targetCaldwellNumber: targetCaldwellNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetCaldwellNumber),
+      targetSpectralType: targetSpectralType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetSpectralType),
+      observationKind: Value(observationKind),
+      siteId: siteId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(siteId),
+      siteName: Value(siteName),
+      siteLatitudeDeg: Value(siteLatitudeDeg),
+      siteLongitudeDeg: Value(siteLongitudeDeg),
+      siteElevationM: Value(siteElevationM),
+      siteTimeZoneId: Value(siteTimeZoneId),
+      equipmentId: equipmentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(equipmentId),
+      equipmentName: Value(equipmentName),
+      equipmentJson: equipmentJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(equipmentJson),
+      moonPhaseAngleDeg: Value(moonPhaseAngleDeg),
+      moonIlluminatedFraction: Value(moonIlluminatedFraction),
+      moonIsWaxing: Value(moonIsWaxing),
+      moonIsUp: moonIsUp == null && nullToAbsent
+          ? const Value.absent()
+          : Value(moonIsUp),
+      moonAltitudeDeg: moonAltitudeDeg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(moonAltitudeDeg),
+      weatherJson: weatherJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weatherJson),
+      seeingRating: seeingRating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seeingRating),
+      transparencyRating: transparencyRating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transparencyRating),
+      skyMpsas: skyMpsas == null && nullToAbsent
+          ? const Value.absent()
+          : Value(skyMpsas),
+      notes: Value(notes),
+      attachmentsJson: Value(attachmentsJson),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+    );
+  }
+
+  factory UserJournalEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserJournalEntryRow(
+      id: serializer.fromJson<String>(json['id']),
+      observedAtMs: serializer.fromJson<int>(json['observedAtMs']),
+      observingDate: serializer.fromJson<String>(json['observingDate']),
+      targetId: serializer.fromJson<String>(json['targetId']),
+      targetDesignation: serializer.fromJson<String>(json['targetDesignation']),
+      targetSecondaryDesignation: serializer.fromJson<String?>(
+        json['targetSecondaryDesignation'],
+      ),
+      targetEnglishName: serializer.fromJson<String?>(
+        json['targetEnglishName'],
+      ),
+      targetChineseName: serializer.fromJson<String?>(
+        json['targetChineseName'],
+      ),
+      targetCategory: serializer.fromJson<String?>(json['targetCategory']),
+      targetDsoType: serializer.fromJson<String?>(json['targetDsoType']),
+      targetMessierNumber: serializer.fromJson<int?>(
+        json['targetMessierNumber'],
+      ),
+      targetCaldwellNumber: serializer.fromJson<int?>(
+        json['targetCaldwellNumber'],
+      ),
+      targetSpectralType: serializer.fromJson<String?>(
+        json['targetSpectralType'],
+      ),
+      observationKind: serializer.fromJson<String>(json['observationKind']),
+      siteId: serializer.fromJson<String?>(json['siteId']),
+      siteName: serializer.fromJson<String>(json['siteName']),
+      siteLatitudeDeg: serializer.fromJson<double>(json['siteLatitudeDeg']),
+      siteLongitudeDeg: serializer.fromJson<double>(json['siteLongitudeDeg']),
+      siteElevationM: serializer.fromJson<double>(json['siteElevationM']),
+      siteTimeZoneId: serializer.fromJson<String>(json['siteTimeZoneId']),
+      equipmentId: serializer.fromJson<String?>(json['equipmentId']),
+      equipmentName: serializer.fromJson<String>(json['equipmentName']),
+      equipmentJson: serializer.fromJson<String?>(json['equipmentJson']),
+      moonPhaseAngleDeg: serializer.fromJson<double>(json['moonPhaseAngleDeg']),
+      moonIlluminatedFraction: serializer.fromJson<double>(
+        json['moonIlluminatedFraction'],
+      ),
+      moonIsWaxing: serializer.fromJson<bool>(json['moonIsWaxing']),
+      moonIsUp: serializer.fromJson<bool?>(json['moonIsUp']),
+      moonAltitudeDeg: serializer.fromJson<double?>(json['moonAltitudeDeg']),
+      weatherJson: serializer.fromJson<String?>(json['weatherJson']),
+      seeingRating: serializer.fromJson<int?>(json['seeingRating']),
+      transparencyRating: serializer.fromJson<int?>(json['transparencyRating']),
+      skyMpsas: serializer.fromJson<double?>(json['skyMpsas']),
+      notes: serializer.fromJson<String>(json['notes']),
+      attachmentsJson: serializer.fromJson<String>(json['attachmentsJson']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'observedAtMs': serializer.toJson<int>(observedAtMs),
+      'observingDate': serializer.toJson<String>(observingDate),
+      'targetId': serializer.toJson<String>(targetId),
+      'targetDesignation': serializer.toJson<String>(targetDesignation),
+      'targetSecondaryDesignation': serializer.toJson<String?>(
+        targetSecondaryDesignation,
+      ),
+      'targetEnglishName': serializer.toJson<String?>(targetEnglishName),
+      'targetChineseName': serializer.toJson<String?>(targetChineseName),
+      'targetCategory': serializer.toJson<String?>(targetCategory),
+      'targetDsoType': serializer.toJson<String?>(targetDsoType),
+      'targetMessierNumber': serializer.toJson<int?>(targetMessierNumber),
+      'targetCaldwellNumber': serializer.toJson<int?>(targetCaldwellNumber),
+      'targetSpectralType': serializer.toJson<String?>(targetSpectralType),
+      'observationKind': serializer.toJson<String>(observationKind),
+      'siteId': serializer.toJson<String?>(siteId),
+      'siteName': serializer.toJson<String>(siteName),
+      'siteLatitudeDeg': serializer.toJson<double>(siteLatitudeDeg),
+      'siteLongitudeDeg': serializer.toJson<double>(siteLongitudeDeg),
+      'siteElevationM': serializer.toJson<double>(siteElevationM),
+      'siteTimeZoneId': serializer.toJson<String>(siteTimeZoneId),
+      'equipmentId': serializer.toJson<String?>(equipmentId),
+      'equipmentName': serializer.toJson<String>(equipmentName),
+      'equipmentJson': serializer.toJson<String?>(equipmentJson),
+      'moonPhaseAngleDeg': serializer.toJson<double>(moonPhaseAngleDeg),
+      'moonIlluminatedFraction': serializer.toJson<double>(
+        moonIlluminatedFraction,
+      ),
+      'moonIsWaxing': serializer.toJson<bool>(moonIsWaxing),
+      'moonIsUp': serializer.toJson<bool?>(moonIsUp),
+      'moonAltitudeDeg': serializer.toJson<double?>(moonAltitudeDeg),
+      'weatherJson': serializer.toJson<String?>(weatherJson),
+      'seeingRating': serializer.toJson<int?>(seeingRating),
+      'transparencyRating': serializer.toJson<int?>(transparencyRating),
+      'skyMpsas': serializer.toJson<double?>(skyMpsas),
+      'notes': serializer.toJson<String>(notes),
+      'attachmentsJson': serializer.toJson<String>(attachmentsJson),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+    };
+  }
+
+  UserJournalEntryRow copyWith({
+    String? id,
+    int? observedAtMs,
+    String? observingDate,
+    String? targetId,
+    String? targetDesignation,
+    Value<String?> targetSecondaryDesignation = const Value.absent(),
+    Value<String?> targetEnglishName = const Value.absent(),
+    Value<String?> targetChineseName = const Value.absent(),
+    Value<String?> targetCategory = const Value.absent(),
+    Value<String?> targetDsoType = const Value.absent(),
+    Value<int?> targetMessierNumber = const Value.absent(),
+    Value<int?> targetCaldwellNumber = const Value.absent(),
+    Value<String?> targetSpectralType = const Value.absent(),
+    String? observationKind,
+    Value<String?> siteId = const Value.absent(),
+    String? siteName,
+    double? siteLatitudeDeg,
+    double? siteLongitudeDeg,
+    double? siteElevationM,
+    String? siteTimeZoneId,
+    Value<String?> equipmentId = const Value.absent(),
+    String? equipmentName,
+    Value<String?> equipmentJson = const Value.absent(),
+    double? moonPhaseAngleDeg,
+    double? moonIlluminatedFraction,
+    bool? moonIsWaxing,
+    Value<bool?> moonIsUp = const Value.absent(),
+    Value<double?> moonAltitudeDeg = const Value.absent(),
+    Value<String?> weatherJson = const Value.absent(),
+    Value<int?> seeingRating = const Value.absent(),
+    Value<int?> transparencyRating = const Value.absent(),
+    Value<double?> skyMpsas = const Value.absent(),
+    String? notes,
+    String? attachmentsJson,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+  }) => UserJournalEntryRow(
+    id: id ?? this.id,
+    observedAtMs: observedAtMs ?? this.observedAtMs,
+    observingDate: observingDate ?? this.observingDate,
+    targetId: targetId ?? this.targetId,
+    targetDesignation: targetDesignation ?? this.targetDesignation,
+    targetSecondaryDesignation: targetSecondaryDesignation.present
+        ? targetSecondaryDesignation.value
+        : this.targetSecondaryDesignation,
+    targetEnglishName: targetEnglishName.present
+        ? targetEnglishName.value
+        : this.targetEnglishName,
+    targetChineseName: targetChineseName.present
+        ? targetChineseName.value
+        : this.targetChineseName,
+    targetCategory: targetCategory.present
+        ? targetCategory.value
+        : this.targetCategory,
+    targetDsoType: targetDsoType.present
+        ? targetDsoType.value
+        : this.targetDsoType,
+    targetMessierNumber: targetMessierNumber.present
+        ? targetMessierNumber.value
+        : this.targetMessierNumber,
+    targetCaldwellNumber: targetCaldwellNumber.present
+        ? targetCaldwellNumber.value
+        : this.targetCaldwellNumber,
+    targetSpectralType: targetSpectralType.present
+        ? targetSpectralType.value
+        : this.targetSpectralType,
+    observationKind: observationKind ?? this.observationKind,
+    siteId: siteId.present ? siteId.value : this.siteId,
+    siteName: siteName ?? this.siteName,
+    siteLatitudeDeg: siteLatitudeDeg ?? this.siteLatitudeDeg,
+    siteLongitudeDeg: siteLongitudeDeg ?? this.siteLongitudeDeg,
+    siteElevationM: siteElevationM ?? this.siteElevationM,
+    siteTimeZoneId: siteTimeZoneId ?? this.siteTimeZoneId,
+    equipmentId: equipmentId.present ? equipmentId.value : this.equipmentId,
+    equipmentName: equipmentName ?? this.equipmentName,
+    equipmentJson: equipmentJson.present
+        ? equipmentJson.value
+        : this.equipmentJson,
+    moonPhaseAngleDeg: moonPhaseAngleDeg ?? this.moonPhaseAngleDeg,
+    moonIlluminatedFraction:
+        moonIlluminatedFraction ?? this.moonIlluminatedFraction,
+    moonIsWaxing: moonIsWaxing ?? this.moonIsWaxing,
+    moonIsUp: moonIsUp.present ? moonIsUp.value : this.moonIsUp,
+    moonAltitudeDeg: moonAltitudeDeg.present
+        ? moonAltitudeDeg.value
+        : this.moonAltitudeDeg,
+    weatherJson: weatherJson.present ? weatherJson.value : this.weatherJson,
+    seeingRating: seeingRating.present ? seeingRating.value : this.seeingRating,
+    transparencyRating: transparencyRating.present
+        ? transparencyRating.value
+        : this.transparencyRating,
+    skyMpsas: skyMpsas.present ? skyMpsas.value : this.skyMpsas,
+    notes: notes ?? this.notes,
+    attachmentsJson: attachmentsJson ?? this.attachmentsJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  UserJournalEntryRow copyWithCompanion(UserJournalEntriesCompanion data) {
+    return UserJournalEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      observedAtMs: data.observedAtMs.present
+          ? data.observedAtMs.value
+          : this.observedAtMs,
+      observingDate: data.observingDate.present
+          ? data.observingDate.value
+          : this.observingDate,
+      targetId: data.targetId.present ? data.targetId.value : this.targetId,
+      targetDesignation: data.targetDesignation.present
+          ? data.targetDesignation.value
+          : this.targetDesignation,
+      targetSecondaryDesignation: data.targetSecondaryDesignation.present
+          ? data.targetSecondaryDesignation.value
+          : this.targetSecondaryDesignation,
+      targetEnglishName: data.targetEnglishName.present
+          ? data.targetEnglishName.value
+          : this.targetEnglishName,
+      targetChineseName: data.targetChineseName.present
+          ? data.targetChineseName.value
+          : this.targetChineseName,
+      targetCategory: data.targetCategory.present
+          ? data.targetCategory.value
+          : this.targetCategory,
+      targetDsoType: data.targetDsoType.present
+          ? data.targetDsoType.value
+          : this.targetDsoType,
+      targetMessierNumber: data.targetMessierNumber.present
+          ? data.targetMessierNumber.value
+          : this.targetMessierNumber,
+      targetCaldwellNumber: data.targetCaldwellNumber.present
+          ? data.targetCaldwellNumber.value
+          : this.targetCaldwellNumber,
+      targetSpectralType: data.targetSpectralType.present
+          ? data.targetSpectralType.value
+          : this.targetSpectralType,
+      observationKind: data.observationKind.present
+          ? data.observationKind.value
+          : this.observationKind,
+      siteId: data.siteId.present ? data.siteId.value : this.siteId,
+      siteName: data.siteName.present ? data.siteName.value : this.siteName,
+      siteLatitudeDeg: data.siteLatitudeDeg.present
+          ? data.siteLatitudeDeg.value
+          : this.siteLatitudeDeg,
+      siteLongitudeDeg: data.siteLongitudeDeg.present
+          ? data.siteLongitudeDeg.value
+          : this.siteLongitudeDeg,
+      siteElevationM: data.siteElevationM.present
+          ? data.siteElevationM.value
+          : this.siteElevationM,
+      siteTimeZoneId: data.siteTimeZoneId.present
+          ? data.siteTimeZoneId.value
+          : this.siteTimeZoneId,
+      equipmentId: data.equipmentId.present
+          ? data.equipmentId.value
+          : this.equipmentId,
+      equipmentName: data.equipmentName.present
+          ? data.equipmentName.value
+          : this.equipmentName,
+      equipmentJson: data.equipmentJson.present
+          ? data.equipmentJson.value
+          : this.equipmentJson,
+      moonPhaseAngleDeg: data.moonPhaseAngleDeg.present
+          ? data.moonPhaseAngleDeg.value
+          : this.moonPhaseAngleDeg,
+      moonIlluminatedFraction: data.moonIlluminatedFraction.present
+          ? data.moonIlluminatedFraction.value
+          : this.moonIlluminatedFraction,
+      moonIsWaxing: data.moonIsWaxing.present
+          ? data.moonIsWaxing.value
+          : this.moonIsWaxing,
+      moonIsUp: data.moonIsUp.present ? data.moonIsUp.value : this.moonIsUp,
+      moonAltitudeDeg: data.moonAltitudeDeg.present
+          ? data.moonAltitudeDeg.value
+          : this.moonAltitudeDeg,
+      weatherJson: data.weatherJson.present
+          ? data.weatherJson.value
+          : this.weatherJson,
+      seeingRating: data.seeingRating.present
+          ? data.seeingRating.value
+          : this.seeingRating,
+      transparencyRating: data.transparencyRating.present
+          ? data.transparencyRating.value
+          : this.transparencyRating,
+      skyMpsas: data.skyMpsas.present ? data.skyMpsas.value : this.skyMpsas,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      attachmentsJson: data.attachmentsJson.present
+          ? data.attachmentsJson.value
+          : this.attachmentsJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserJournalEntryRow(')
+          ..write('id: $id, ')
+          ..write('observedAtMs: $observedAtMs, ')
+          ..write('observingDate: $observingDate, ')
+          ..write('targetId: $targetId, ')
+          ..write('targetDesignation: $targetDesignation, ')
+          ..write('targetSecondaryDesignation: $targetSecondaryDesignation, ')
+          ..write('targetEnglishName: $targetEnglishName, ')
+          ..write('targetChineseName: $targetChineseName, ')
+          ..write('targetCategory: $targetCategory, ')
+          ..write('targetDsoType: $targetDsoType, ')
+          ..write('targetMessierNumber: $targetMessierNumber, ')
+          ..write('targetCaldwellNumber: $targetCaldwellNumber, ')
+          ..write('targetSpectralType: $targetSpectralType, ')
+          ..write('observationKind: $observationKind, ')
+          ..write('siteId: $siteId, ')
+          ..write('siteName: $siteName, ')
+          ..write('siteLatitudeDeg: $siteLatitudeDeg, ')
+          ..write('siteLongitudeDeg: $siteLongitudeDeg, ')
+          ..write('siteElevationM: $siteElevationM, ')
+          ..write('siteTimeZoneId: $siteTimeZoneId, ')
+          ..write('equipmentId: $equipmentId, ')
+          ..write('equipmentName: $equipmentName, ')
+          ..write('equipmentJson: $equipmentJson, ')
+          ..write('moonPhaseAngleDeg: $moonPhaseAngleDeg, ')
+          ..write('moonIlluminatedFraction: $moonIlluminatedFraction, ')
+          ..write('moonIsWaxing: $moonIsWaxing, ')
+          ..write('moonIsUp: $moonIsUp, ')
+          ..write('moonAltitudeDeg: $moonAltitudeDeg, ')
+          ..write('weatherJson: $weatherJson, ')
+          ..write('seeingRating: $seeingRating, ')
+          ..write('transparencyRating: $transparencyRating, ')
+          ..write('skyMpsas: $skyMpsas, ')
+          ..write('notes: $notes, ')
+          ..write('attachmentsJson: $attachmentsJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    observedAtMs,
+    observingDate,
+    targetId,
+    targetDesignation,
+    targetSecondaryDesignation,
+    targetEnglishName,
+    targetChineseName,
+    targetCategory,
+    targetDsoType,
+    targetMessierNumber,
+    targetCaldwellNumber,
+    targetSpectralType,
+    observationKind,
+    siteId,
+    siteName,
+    siteLatitudeDeg,
+    siteLongitudeDeg,
+    siteElevationM,
+    siteTimeZoneId,
+    equipmentId,
+    equipmentName,
+    equipmentJson,
+    moonPhaseAngleDeg,
+    moonIlluminatedFraction,
+    moonIsWaxing,
+    moonIsUp,
+    moonAltitudeDeg,
+    weatherJson,
+    seeingRating,
+    transparencyRating,
+    skyMpsas,
+    notes,
+    attachmentsJson,
+    updatedAt,
+    deletedAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserJournalEntryRow &&
+          other.id == this.id &&
+          other.observedAtMs == this.observedAtMs &&
+          other.observingDate == this.observingDate &&
+          other.targetId == this.targetId &&
+          other.targetDesignation == this.targetDesignation &&
+          other.targetSecondaryDesignation == this.targetSecondaryDesignation &&
+          other.targetEnglishName == this.targetEnglishName &&
+          other.targetChineseName == this.targetChineseName &&
+          other.targetCategory == this.targetCategory &&
+          other.targetDsoType == this.targetDsoType &&
+          other.targetMessierNumber == this.targetMessierNumber &&
+          other.targetCaldwellNumber == this.targetCaldwellNumber &&
+          other.targetSpectralType == this.targetSpectralType &&
+          other.observationKind == this.observationKind &&
+          other.siteId == this.siteId &&
+          other.siteName == this.siteName &&
+          other.siteLatitudeDeg == this.siteLatitudeDeg &&
+          other.siteLongitudeDeg == this.siteLongitudeDeg &&
+          other.siteElevationM == this.siteElevationM &&
+          other.siteTimeZoneId == this.siteTimeZoneId &&
+          other.equipmentId == this.equipmentId &&
+          other.equipmentName == this.equipmentName &&
+          other.equipmentJson == this.equipmentJson &&
+          other.moonPhaseAngleDeg == this.moonPhaseAngleDeg &&
+          other.moonIlluminatedFraction == this.moonIlluminatedFraction &&
+          other.moonIsWaxing == this.moonIsWaxing &&
+          other.moonIsUp == this.moonIsUp &&
+          other.moonAltitudeDeg == this.moonAltitudeDeg &&
+          other.weatherJson == this.weatherJson &&
+          other.seeingRating == this.seeingRating &&
+          other.transparencyRating == this.transparencyRating &&
+          other.skyMpsas == this.skyMpsas &&
+          other.notes == this.notes &&
+          other.attachmentsJson == this.attachmentsJson &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class UserJournalEntriesCompanion extends UpdateCompanion<UserJournalEntryRow> {
+  final Value<String> id;
+  final Value<int> observedAtMs;
+  final Value<String> observingDate;
+  final Value<String> targetId;
+  final Value<String> targetDesignation;
+  final Value<String?> targetSecondaryDesignation;
+  final Value<String?> targetEnglishName;
+  final Value<String?> targetChineseName;
+  final Value<String?> targetCategory;
+  final Value<String?> targetDsoType;
+  final Value<int?> targetMessierNumber;
+  final Value<int?> targetCaldwellNumber;
+  final Value<String?> targetSpectralType;
+  final Value<String> observationKind;
+  final Value<String?> siteId;
+  final Value<String> siteName;
+  final Value<double> siteLatitudeDeg;
+  final Value<double> siteLongitudeDeg;
+  final Value<double> siteElevationM;
+  final Value<String> siteTimeZoneId;
+  final Value<String?> equipmentId;
+  final Value<String> equipmentName;
+  final Value<String?> equipmentJson;
+  final Value<double> moonPhaseAngleDeg;
+  final Value<double> moonIlluminatedFraction;
+  final Value<bool> moonIsWaxing;
+  final Value<bool?> moonIsUp;
+  final Value<double?> moonAltitudeDeg;
+  final Value<String?> weatherJson;
+  final Value<int?> seeingRating;
+  final Value<int?> transparencyRating;
+  final Value<double?> skyMpsas;
+  final Value<String> notes;
+  final Value<String> attachmentsJson;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rowid;
+  const UserJournalEntriesCompanion({
+    this.id = const Value.absent(),
+    this.observedAtMs = const Value.absent(),
+    this.observingDate = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.targetDesignation = const Value.absent(),
+    this.targetSecondaryDesignation = const Value.absent(),
+    this.targetEnglishName = const Value.absent(),
+    this.targetChineseName = const Value.absent(),
+    this.targetCategory = const Value.absent(),
+    this.targetDsoType = const Value.absent(),
+    this.targetMessierNumber = const Value.absent(),
+    this.targetCaldwellNumber = const Value.absent(),
+    this.targetSpectralType = const Value.absent(),
+    this.observationKind = const Value.absent(),
+    this.siteId = const Value.absent(),
+    this.siteName = const Value.absent(),
+    this.siteLatitudeDeg = const Value.absent(),
+    this.siteLongitudeDeg = const Value.absent(),
+    this.siteElevationM = const Value.absent(),
+    this.siteTimeZoneId = const Value.absent(),
+    this.equipmentId = const Value.absent(),
+    this.equipmentName = const Value.absent(),
+    this.equipmentJson = const Value.absent(),
+    this.moonPhaseAngleDeg = const Value.absent(),
+    this.moonIlluminatedFraction = const Value.absent(),
+    this.moonIsWaxing = const Value.absent(),
+    this.moonIsUp = const Value.absent(),
+    this.moonAltitudeDeg = const Value.absent(),
+    this.weatherJson = const Value.absent(),
+    this.seeingRating = const Value.absent(),
+    this.transparencyRating = const Value.absent(),
+    this.skyMpsas = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.attachmentsJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserJournalEntriesCompanion.insert({
+    required String id,
+    required int observedAtMs,
+    required String observingDate,
+    required String targetId,
+    required String targetDesignation,
+    this.targetSecondaryDesignation = const Value.absent(),
+    this.targetEnglishName = const Value.absent(),
+    this.targetChineseName = const Value.absent(),
+    this.targetCategory = const Value.absent(),
+    this.targetDsoType = const Value.absent(),
+    this.targetMessierNumber = const Value.absent(),
+    this.targetCaldwellNumber = const Value.absent(),
+    this.targetSpectralType = const Value.absent(),
+    this.observationKind = const Value.absent(),
+    this.siteId = const Value.absent(),
+    required String siteName,
+    required double siteLatitudeDeg,
+    required double siteLongitudeDeg,
+    required double siteElevationM,
+    required String siteTimeZoneId,
+    this.equipmentId = const Value.absent(),
+    required String equipmentName,
+    this.equipmentJson = const Value.absent(),
+    required double moonPhaseAngleDeg,
+    required double moonIlluminatedFraction,
+    required bool moonIsWaxing,
+    this.moonIsUp = const Value.absent(),
+    this.moonAltitudeDeg = const Value.absent(),
+    this.weatherJson = const Value.absent(),
+    this.seeingRating = const Value.absent(),
+    this.transparencyRating = const Value.absent(),
+    this.skyMpsas = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.attachmentsJson = const Value.absent(),
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       observedAtMs = Value(observedAtMs),
+       observingDate = Value(observingDate),
+       targetId = Value(targetId),
+       targetDesignation = Value(targetDesignation),
+       siteName = Value(siteName),
+       siteLatitudeDeg = Value(siteLatitudeDeg),
+       siteLongitudeDeg = Value(siteLongitudeDeg),
+       siteElevationM = Value(siteElevationM),
+       siteTimeZoneId = Value(siteTimeZoneId),
+       equipmentName = Value(equipmentName),
+       moonPhaseAngleDeg = Value(moonPhaseAngleDeg),
+       moonIlluminatedFraction = Value(moonIlluminatedFraction),
+       moonIsWaxing = Value(moonIsWaxing),
+       updatedAt = Value(updatedAt);
+  static Insertable<UserJournalEntryRow> custom({
+    Expression<String>? id,
+    Expression<int>? observedAtMs,
+    Expression<String>? observingDate,
+    Expression<String>? targetId,
+    Expression<String>? targetDesignation,
+    Expression<String>? targetSecondaryDesignation,
+    Expression<String>? targetEnglishName,
+    Expression<String>? targetChineseName,
+    Expression<String>? targetCategory,
+    Expression<String>? targetDsoType,
+    Expression<int>? targetMessierNumber,
+    Expression<int>? targetCaldwellNumber,
+    Expression<String>? targetSpectralType,
+    Expression<String>? observationKind,
+    Expression<String>? siteId,
+    Expression<String>? siteName,
+    Expression<double>? siteLatitudeDeg,
+    Expression<double>? siteLongitudeDeg,
+    Expression<double>? siteElevationM,
+    Expression<String>? siteTimeZoneId,
+    Expression<String>? equipmentId,
+    Expression<String>? equipmentName,
+    Expression<String>? equipmentJson,
+    Expression<double>? moonPhaseAngleDeg,
+    Expression<double>? moonIlluminatedFraction,
+    Expression<bool>? moonIsWaxing,
+    Expression<bool>? moonIsUp,
+    Expression<double>? moonAltitudeDeg,
+    Expression<String>? weatherJson,
+    Expression<int>? seeingRating,
+    Expression<int>? transparencyRating,
+    Expression<double>? skyMpsas,
+    Expression<String>? notes,
+    Expression<String>? attachmentsJson,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (observedAtMs != null) 'observed_at_ms': observedAtMs,
+      if (observingDate != null) 'observing_date': observingDate,
+      if (targetId != null) 'target_id': targetId,
+      if (targetDesignation != null) 'target_designation': targetDesignation,
+      if (targetSecondaryDesignation != null)
+        'target_secondary_designation': targetSecondaryDesignation,
+      if (targetEnglishName != null) 'target_english_name': targetEnglishName,
+      if (targetChineseName != null) 'target_chinese_name': targetChineseName,
+      if (targetCategory != null) 'target_category': targetCategory,
+      if (targetDsoType != null) 'target_dso_type': targetDsoType,
+      if (targetMessierNumber != null)
+        'target_messier_number': targetMessierNumber,
+      if (targetCaldwellNumber != null)
+        'target_caldwell_number': targetCaldwellNumber,
+      if (targetSpectralType != null)
+        'target_spectral_type': targetSpectralType,
+      if (observationKind != null) 'observation_kind': observationKind,
+      if (siteId != null) 'site_id': siteId,
+      if (siteName != null) 'site_name': siteName,
+      if (siteLatitudeDeg != null) 'site_latitude_deg': siteLatitudeDeg,
+      if (siteLongitudeDeg != null) 'site_longitude_deg': siteLongitudeDeg,
+      if (siteElevationM != null) 'site_elevation_m': siteElevationM,
+      if (siteTimeZoneId != null) 'site_time_zone_id': siteTimeZoneId,
+      if (equipmentId != null) 'equipment_id': equipmentId,
+      if (equipmentName != null) 'equipment_name': equipmentName,
+      if (equipmentJson != null) 'equipment_json': equipmentJson,
+      if (moonPhaseAngleDeg != null) 'moon_phase_angle_deg': moonPhaseAngleDeg,
+      if (moonIlluminatedFraction != null)
+        'moon_illuminated_fraction': moonIlluminatedFraction,
+      if (moonIsWaxing != null) 'moon_is_waxing': moonIsWaxing,
+      if (moonIsUp != null) 'moon_is_up': moonIsUp,
+      if (moonAltitudeDeg != null) 'moon_altitude_deg': moonAltitudeDeg,
+      if (weatherJson != null) 'weather_json': weatherJson,
+      if (seeingRating != null) 'seeing_rating': seeingRating,
+      if (transparencyRating != null) 'transparency_rating': transparencyRating,
+      if (skyMpsas != null) 'sky_mpsas': skyMpsas,
+      if (notes != null) 'notes': notes,
+      if (attachmentsJson != null) 'attachments_json': attachmentsJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserJournalEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<int>? observedAtMs,
+    Value<String>? observingDate,
+    Value<String>? targetId,
+    Value<String>? targetDesignation,
+    Value<String?>? targetSecondaryDesignation,
+    Value<String?>? targetEnglishName,
+    Value<String?>? targetChineseName,
+    Value<String?>? targetCategory,
+    Value<String?>? targetDsoType,
+    Value<int?>? targetMessierNumber,
+    Value<int?>? targetCaldwellNumber,
+    Value<String?>? targetSpectralType,
+    Value<String>? observationKind,
+    Value<String?>? siteId,
+    Value<String>? siteName,
+    Value<double>? siteLatitudeDeg,
+    Value<double>? siteLongitudeDeg,
+    Value<double>? siteElevationM,
+    Value<String>? siteTimeZoneId,
+    Value<String?>? equipmentId,
+    Value<String>? equipmentName,
+    Value<String?>? equipmentJson,
+    Value<double>? moonPhaseAngleDeg,
+    Value<double>? moonIlluminatedFraction,
+    Value<bool>? moonIsWaxing,
+    Value<bool?>? moonIsUp,
+    Value<double?>? moonAltitudeDeg,
+    Value<String?>? weatherJson,
+    Value<int?>? seeingRating,
+    Value<int?>? transparencyRating,
+    Value<double?>? skyMpsas,
+    Value<String>? notes,
+    Value<String>? attachmentsJson,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return UserJournalEntriesCompanion(
+      id: id ?? this.id,
+      observedAtMs: observedAtMs ?? this.observedAtMs,
+      observingDate: observingDate ?? this.observingDate,
+      targetId: targetId ?? this.targetId,
+      targetDesignation: targetDesignation ?? this.targetDesignation,
+      targetSecondaryDesignation:
+          targetSecondaryDesignation ?? this.targetSecondaryDesignation,
+      targetEnglishName: targetEnglishName ?? this.targetEnglishName,
+      targetChineseName: targetChineseName ?? this.targetChineseName,
+      targetCategory: targetCategory ?? this.targetCategory,
+      targetDsoType: targetDsoType ?? this.targetDsoType,
+      targetMessierNumber: targetMessierNumber ?? this.targetMessierNumber,
+      targetCaldwellNumber: targetCaldwellNumber ?? this.targetCaldwellNumber,
+      targetSpectralType: targetSpectralType ?? this.targetSpectralType,
+      observationKind: observationKind ?? this.observationKind,
+      siteId: siteId ?? this.siteId,
+      siteName: siteName ?? this.siteName,
+      siteLatitudeDeg: siteLatitudeDeg ?? this.siteLatitudeDeg,
+      siteLongitudeDeg: siteLongitudeDeg ?? this.siteLongitudeDeg,
+      siteElevationM: siteElevationM ?? this.siteElevationM,
+      siteTimeZoneId: siteTimeZoneId ?? this.siteTimeZoneId,
+      equipmentId: equipmentId ?? this.equipmentId,
+      equipmentName: equipmentName ?? this.equipmentName,
+      equipmentJson: equipmentJson ?? this.equipmentJson,
+      moonPhaseAngleDeg: moonPhaseAngleDeg ?? this.moonPhaseAngleDeg,
+      moonIlluminatedFraction:
+          moonIlluminatedFraction ?? this.moonIlluminatedFraction,
+      moonIsWaxing: moonIsWaxing ?? this.moonIsWaxing,
+      moonIsUp: moonIsUp ?? this.moonIsUp,
+      moonAltitudeDeg: moonAltitudeDeg ?? this.moonAltitudeDeg,
+      weatherJson: weatherJson ?? this.weatherJson,
+      seeingRating: seeingRating ?? this.seeingRating,
+      transparencyRating: transparencyRating ?? this.transparencyRating,
+      skyMpsas: skyMpsas ?? this.skyMpsas,
+      notes: notes ?? this.notes,
+      attachmentsJson: attachmentsJson ?? this.attachmentsJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (observedAtMs.present) {
+      map['observed_at_ms'] = Variable<int>(observedAtMs.value);
+    }
+    if (observingDate.present) {
+      map['observing_date'] = Variable<String>(observingDate.value);
+    }
+    if (targetId.present) {
+      map['target_id'] = Variable<String>(targetId.value);
+    }
+    if (targetDesignation.present) {
+      map['target_designation'] = Variable<String>(targetDesignation.value);
+    }
+    if (targetSecondaryDesignation.present) {
+      map['target_secondary_designation'] = Variable<String>(
+        targetSecondaryDesignation.value,
+      );
+    }
+    if (targetEnglishName.present) {
+      map['target_english_name'] = Variable<String>(targetEnglishName.value);
+    }
+    if (targetChineseName.present) {
+      map['target_chinese_name'] = Variable<String>(targetChineseName.value);
+    }
+    if (targetCategory.present) {
+      map['target_category'] = Variable<String>(targetCategory.value);
+    }
+    if (targetDsoType.present) {
+      map['target_dso_type'] = Variable<String>(targetDsoType.value);
+    }
+    if (targetMessierNumber.present) {
+      map['target_messier_number'] = Variable<int>(targetMessierNumber.value);
+    }
+    if (targetCaldwellNumber.present) {
+      map['target_caldwell_number'] = Variable<int>(targetCaldwellNumber.value);
+    }
+    if (targetSpectralType.present) {
+      map['target_spectral_type'] = Variable<String>(targetSpectralType.value);
+    }
+    if (observationKind.present) {
+      map['observation_kind'] = Variable<String>(observationKind.value);
+    }
+    if (siteId.present) {
+      map['site_id'] = Variable<String>(siteId.value);
+    }
+    if (siteName.present) {
+      map['site_name'] = Variable<String>(siteName.value);
+    }
+    if (siteLatitudeDeg.present) {
+      map['site_latitude_deg'] = Variable<double>(siteLatitudeDeg.value);
+    }
+    if (siteLongitudeDeg.present) {
+      map['site_longitude_deg'] = Variable<double>(siteLongitudeDeg.value);
+    }
+    if (siteElevationM.present) {
+      map['site_elevation_m'] = Variable<double>(siteElevationM.value);
+    }
+    if (siteTimeZoneId.present) {
+      map['site_time_zone_id'] = Variable<String>(siteTimeZoneId.value);
+    }
+    if (equipmentId.present) {
+      map['equipment_id'] = Variable<String>(equipmentId.value);
+    }
+    if (equipmentName.present) {
+      map['equipment_name'] = Variable<String>(equipmentName.value);
+    }
+    if (equipmentJson.present) {
+      map['equipment_json'] = Variable<String>(equipmentJson.value);
+    }
+    if (moonPhaseAngleDeg.present) {
+      map['moon_phase_angle_deg'] = Variable<double>(moonPhaseAngleDeg.value);
+    }
+    if (moonIlluminatedFraction.present) {
+      map['moon_illuminated_fraction'] = Variable<double>(
+        moonIlluminatedFraction.value,
+      );
+    }
+    if (moonIsWaxing.present) {
+      map['moon_is_waxing'] = Variable<bool>(moonIsWaxing.value);
+    }
+    if (moonIsUp.present) {
+      map['moon_is_up'] = Variable<bool>(moonIsUp.value);
+    }
+    if (moonAltitudeDeg.present) {
+      map['moon_altitude_deg'] = Variable<double>(moonAltitudeDeg.value);
+    }
+    if (weatherJson.present) {
+      map['weather_json'] = Variable<String>(weatherJson.value);
+    }
+    if (seeingRating.present) {
+      map['seeing_rating'] = Variable<int>(seeingRating.value);
+    }
+    if (transparencyRating.present) {
+      map['transparency_rating'] = Variable<int>(transparencyRating.value);
+    }
+    if (skyMpsas.present) {
+      map['sky_mpsas'] = Variable<double>(skyMpsas.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (attachmentsJson.present) {
+      map['attachments_json'] = Variable<String>(attachmentsJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserJournalEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('observedAtMs: $observedAtMs, ')
+          ..write('observingDate: $observingDate, ')
+          ..write('targetId: $targetId, ')
+          ..write('targetDesignation: $targetDesignation, ')
+          ..write('targetSecondaryDesignation: $targetSecondaryDesignation, ')
+          ..write('targetEnglishName: $targetEnglishName, ')
+          ..write('targetChineseName: $targetChineseName, ')
+          ..write('targetCategory: $targetCategory, ')
+          ..write('targetDsoType: $targetDsoType, ')
+          ..write('targetMessierNumber: $targetMessierNumber, ')
+          ..write('targetCaldwellNumber: $targetCaldwellNumber, ')
+          ..write('targetSpectralType: $targetSpectralType, ')
+          ..write('observationKind: $observationKind, ')
+          ..write('siteId: $siteId, ')
+          ..write('siteName: $siteName, ')
+          ..write('siteLatitudeDeg: $siteLatitudeDeg, ')
+          ..write('siteLongitudeDeg: $siteLongitudeDeg, ')
+          ..write('siteElevationM: $siteElevationM, ')
+          ..write('siteTimeZoneId: $siteTimeZoneId, ')
+          ..write('equipmentId: $equipmentId, ')
+          ..write('equipmentName: $equipmentName, ')
+          ..write('equipmentJson: $equipmentJson, ')
+          ..write('moonPhaseAngleDeg: $moonPhaseAngleDeg, ')
+          ..write('moonIlluminatedFraction: $moonIlluminatedFraction, ')
+          ..write('moonIsWaxing: $moonIsWaxing, ')
+          ..write('moonIsUp: $moonIsUp, ')
+          ..write('moonAltitudeDeg: $moonAltitudeDeg, ')
+          ..write('weatherJson: $weatherJson, ')
+          ..write('seeingRating: $seeingRating, ')
+          ..write('transparencyRating: $transparencyRating, ')
+          ..write('skyMpsas: $skyMpsas, ')
+          ..write('notes: $notes, ')
+          ..write('attachmentsJson: $attachmentsJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$UserDatabase extends GeneratedDatabase {
   _$UserDatabase(QueryExecutor e) : super(e);
   $UserDatabaseManager get managers => $UserDatabaseManager(this);
@@ -2518,6 +4604,8 @@ abstract class _$UserDatabase extends GeneratedDatabase {
   late final $UserPreferencesTable userPreferences = $UserPreferencesTable(
     this,
   );
+  late final $UserJournalEntriesTable userJournalEntries =
+      $UserJournalEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2527,6 +4615,7 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     userEquipment,
     userDisplaySettings,
     userPreferences,
+    userJournalEntries,
   ];
 }
 
@@ -3798,6 +5887,875 @@ typedef $$UserPreferencesTableProcessedTableManager =
       UserPreferenceRow,
       PrefetchHooks Function()
     >;
+typedef $$UserJournalEntriesTableCreateCompanionBuilder =
+    UserJournalEntriesCompanion Function({
+      required String id,
+      required int observedAtMs,
+      required String observingDate,
+      required String targetId,
+      required String targetDesignation,
+      Value<String?> targetSecondaryDesignation,
+      Value<String?> targetEnglishName,
+      Value<String?> targetChineseName,
+      Value<String?> targetCategory,
+      Value<String?> targetDsoType,
+      Value<int?> targetMessierNumber,
+      Value<int?> targetCaldwellNumber,
+      Value<String?> targetSpectralType,
+      Value<String> observationKind,
+      Value<String?> siteId,
+      required String siteName,
+      required double siteLatitudeDeg,
+      required double siteLongitudeDeg,
+      required double siteElevationM,
+      required String siteTimeZoneId,
+      Value<String?> equipmentId,
+      required String equipmentName,
+      Value<String?> equipmentJson,
+      required double moonPhaseAngleDeg,
+      required double moonIlluminatedFraction,
+      required bool moonIsWaxing,
+      Value<bool?> moonIsUp,
+      Value<double?> moonAltitudeDeg,
+      Value<String?> weatherJson,
+      Value<int?> seeingRating,
+      Value<int?> transparencyRating,
+      Value<double?> skyMpsas,
+      Value<String> notes,
+      Value<String> attachmentsJson,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+typedef $$UserJournalEntriesTableUpdateCompanionBuilder =
+    UserJournalEntriesCompanion Function({
+      Value<String> id,
+      Value<int> observedAtMs,
+      Value<String> observingDate,
+      Value<String> targetId,
+      Value<String> targetDesignation,
+      Value<String?> targetSecondaryDesignation,
+      Value<String?> targetEnglishName,
+      Value<String?> targetChineseName,
+      Value<String?> targetCategory,
+      Value<String?> targetDsoType,
+      Value<int?> targetMessierNumber,
+      Value<int?> targetCaldwellNumber,
+      Value<String?> targetSpectralType,
+      Value<String> observationKind,
+      Value<String?> siteId,
+      Value<String> siteName,
+      Value<double> siteLatitudeDeg,
+      Value<double> siteLongitudeDeg,
+      Value<double> siteElevationM,
+      Value<String> siteTimeZoneId,
+      Value<String?> equipmentId,
+      Value<String> equipmentName,
+      Value<String?> equipmentJson,
+      Value<double> moonPhaseAngleDeg,
+      Value<double> moonIlluminatedFraction,
+      Value<bool> moonIsWaxing,
+      Value<bool?> moonIsUp,
+      Value<double?> moonAltitudeDeg,
+      Value<String?> weatherJson,
+      Value<int?> seeingRating,
+      Value<int?> transparencyRating,
+      Value<double?> skyMpsas,
+      Value<String> notes,
+      Value<String> attachmentsJson,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rowid,
+    });
+
+class $$UserJournalEntriesTableFilterComposer
+    extends Composer<_$UserDatabase, $UserJournalEntriesTable> {
+  $$UserJournalEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get observedAtMs => $composableBuilder(
+    column: $table.observedAtMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observingDate => $composableBuilder(
+    column: $table.observingDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDesignation => $composableBuilder(
+    column: $table.targetDesignation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetSecondaryDesignation => $composableBuilder(
+    column: $table.targetSecondaryDesignation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetEnglishName => $composableBuilder(
+    column: $table.targetEnglishName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetChineseName => $composableBuilder(
+    column: $table.targetChineseName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetCategory => $composableBuilder(
+    column: $table.targetCategory,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDsoType => $composableBuilder(
+    column: $table.targetDsoType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetMessierNumber => $composableBuilder(
+    column: $table.targetMessierNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetCaldwellNumber => $composableBuilder(
+    column: $table.targetCaldwellNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetSpectralType => $composableBuilder(
+    column: $table.targetSpectralType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get observationKind => $composableBuilder(
+    column: $table.observationKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get siteId => $composableBuilder(
+    column: $table.siteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get siteName => $composableBuilder(
+    column: $table.siteName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get siteLatitudeDeg => $composableBuilder(
+    column: $table.siteLatitudeDeg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get siteLongitudeDeg => $composableBuilder(
+    column: $table.siteLongitudeDeg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get siteElevationM => $composableBuilder(
+    column: $table.siteElevationM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get siteTimeZoneId => $composableBuilder(
+    column: $table.siteTimeZoneId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get equipmentId => $composableBuilder(
+    column: $table.equipmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get equipmentName => $composableBuilder(
+    column: $table.equipmentName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get equipmentJson => $composableBuilder(
+    column: $table.equipmentJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get moonPhaseAngleDeg => $composableBuilder(
+    column: $table.moonPhaseAngleDeg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get moonIlluminatedFraction => $composableBuilder(
+    column: $table.moonIlluminatedFraction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get moonIsWaxing => $composableBuilder(
+    column: $table.moonIsWaxing,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get moonIsUp => $composableBuilder(
+    column: $table.moonIsUp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get moonAltitudeDeg => $composableBuilder(
+    column: $table.moonAltitudeDeg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get weatherJson => $composableBuilder(
+    column: $table.weatherJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seeingRating => $composableBuilder(
+    column: $table.seeingRating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get transparencyRating => $composableBuilder(
+    column: $table.transparencyRating,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get skyMpsas => $composableBuilder(
+    column: $table.skyMpsas,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attachmentsJson => $composableBuilder(
+    column: $table.attachmentsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserJournalEntriesTableOrderingComposer
+    extends Composer<_$UserDatabase, $UserJournalEntriesTable> {
+  $$UserJournalEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get observedAtMs => $composableBuilder(
+    column: $table.observedAtMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observingDate => $composableBuilder(
+    column: $table.observingDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDesignation => $composableBuilder(
+    column: $table.targetDesignation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetSecondaryDesignation => $composableBuilder(
+    column: $table.targetSecondaryDesignation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetEnglishName => $composableBuilder(
+    column: $table.targetEnglishName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetChineseName => $composableBuilder(
+    column: $table.targetChineseName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetCategory => $composableBuilder(
+    column: $table.targetCategory,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDsoType => $composableBuilder(
+    column: $table.targetDsoType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetMessierNumber => $composableBuilder(
+    column: $table.targetMessierNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetCaldwellNumber => $composableBuilder(
+    column: $table.targetCaldwellNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetSpectralType => $composableBuilder(
+    column: $table.targetSpectralType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get observationKind => $composableBuilder(
+    column: $table.observationKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get siteId => $composableBuilder(
+    column: $table.siteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get siteName => $composableBuilder(
+    column: $table.siteName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get siteLatitudeDeg => $composableBuilder(
+    column: $table.siteLatitudeDeg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get siteLongitudeDeg => $composableBuilder(
+    column: $table.siteLongitudeDeg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get siteElevationM => $composableBuilder(
+    column: $table.siteElevationM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get siteTimeZoneId => $composableBuilder(
+    column: $table.siteTimeZoneId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get equipmentId => $composableBuilder(
+    column: $table.equipmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get equipmentName => $composableBuilder(
+    column: $table.equipmentName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get equipmentJson => $composableBuilder(
+    column: $table.equipmentJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get moonPhaseAngleDeg => $composableBuilder(
+    column: $table.moonPhaseAngleDeg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get moonIlluminatedFraction => $composableBuilder(
+    column: $table.moonIlluminatedFraction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get moonIsWaxing => $composableBuilder(
+    column: $table.moonIsWaxing,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get moonIsUp => $composableBuilder(
+    column: $table.moonIsUp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get moonAltitudeDeg => $composableBuilder(
+    column: $table.moonAltitudeDeg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get weatherJson => $composableBuilder(
+    column: $table.weatherJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seeingRating => $composableBuilder(
+    column: $table.seeingRating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get transparencyRating => $composableBuilder(
+    column: $table.transparencyRating,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get skyMpsas => $composableBuilder(
+    column: $table.skyMpsas,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attachmentsJson => $composableBuilder(
+    column: $table.attachmentsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserJournalEntriesTableAnnotationComposer
+    extends Composer<_$UserDatabase, $UserJournalEntriesTable> {
+  $$UserJournalEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get observedAtMs => $composableBuilder(
+    column: $table.observedAtMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observingDate => $composableBuilder(
+    column: $table.observingDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetId =>
+      $composableBuilder(column: $table.targetId, builder: (column) => column);
+
+  GeneratedColumn<String> get targetDesignation => $composableBuilder(
+    column: $table.targetDesignation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetSecondaryDesignation => $composableBuilder(
+    column: $table.targetSecondaryDesignation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetEnglishName => $composableBuilder(
+    column: $table.targetEnglishName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetChineseName => $composableBuilder(
+    column: $table.targetChineseName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetCategory => $composableBuilder(
+    column: $table.targetCategory,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetDsoType => $composableBuilder(
+    column: $table.targetDsoType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get targetMessierNumber => $composableBuilder(
+    column: $table.targetMessierNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get targetCaldwellNumber => $composableBuilder(
+    column: $table.targetCaldwellNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetSpectralType => $composableBuilder(
+    column: $table.targetSpectralType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get observationKind => $composableBuilder(
+    column: $table.observationKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get siteId =>
+      $composableBuilder(column: $table.siteId, builder: (column) => column);
+
+  GeneratedColumn<String> get siteName =>
+      $composableBuilder(column: $table.siteName, builder: (column) => column);
+
+  GeneratedColumn<double> get siteLatitudeDeg => $composableBuilder(
+    column: $table.siteLatitudeDeg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get siteLongitudeDeg => $composableBuilder(
+    column: $table.siteLongitudeDeg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get siteElevationM => $composableBuilder(
+    column: $table.siteElevationM,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get siteTimeZoneId => $composableBuilder(
+    column: $table.siteTimeZoneId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get equipmentId => $composableBuilder(
+    column: $table.equipmentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get equipmentName => $composableBuilder(
+    column: $table.equipmentName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get equipmentJson => $composableBuilder(
+    column: $table.equipmentJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get moonPhaseAngleDeg => $composableBuilder(
+    column: $table.moonPhaseAngleDeg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get moonIlluminatedFraction => $composableBuilder(
+    column: $table.moonIlluminatedFraction,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get moonIsWaxing => $composableBuilder(
+    column: $table.moonIsWaxing,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get moonIsUp =>
+      $composableBuilder(column: $table.moonIsUp, builder: (column) => column);
+
+  GeneratedColumn<double> get moonAltitudeDeg => $composableBuilder(
+    column: $table.moonAltitudeDeg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get weatherJson => $composableBuilder(
+    column: $table.weatherJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seeingRating => $composableBuilder(
+    column: $table.seeingRating,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get transparencyRating => $composableBuilder(
+    column: $table.transparencyRating,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get skyMpsas =>
+      $composableBuilder(column: $table.skyMpsas, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get attachmentsJson => $composableBuilder(
+    column: $table.attachmentsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$UserJournalEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$UserDatabase,
+          $UserJournalEntriesTable,
+          UserJournalEntryRow,
+          $$UserJournalEntriesTableFilterComposer,
+          $$UserJournalEntriesTableOrderingComposer,
+          $$UserJournalEntriesTableAnnotationComposer,
+          $$UserJournalEntriesTableCreateCompanionBuilder,
+          $$UserJournalEntriesTableUpdateCompanionBuilder,
+          (
+            UserJournalEntryRow,
+            BaseReferences<
+              _$UserDatabase,
+              $UserJournalEntriesTable,
+              UserJournalEntryRow
+            >,
+          ),
+          UserJournalEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$UserJournalEntriesTableTableManager(
+    _$UserDatabase db,
+    $UserJournalEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserJournalEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserJournalEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserJournalEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> observedAtMs = const Value.absent(),
+                Value<String> observingDate = const Value.absent(),
+                Value<String> targetId = const Value.absent(),
+                Value<String> targetDesignation = const Value.absent(),
+                Value<String?> targetSecondaryDesignation =
+                    const Value.absent(),
+                Value<String?> targetEnglishName = const Value.absent(),
+                Value<String?> targetChineseName = const Value.absent(),
+                Value<String?> targetCategory = const Value.absent(),
+                Value<String?> targetDsoType = const Value.absent(),
+                Value<int?> targetMessierNumber = const Value.absent(),
+                Value<int?> targetCaldwellNumber = const Value.absent(),
+                Value<String?> targetSpectralType = const Value.absent(),
+                Value<String> observationKind = const Value.absent(),
+                Value<String?> siteId = const Value.absent(),
+                Value<String> siteName = const Value.absent(),
+                Value<double> siteLatitudeDeg = const Value.absent(),
+                Value<double> siteLongitudeDeg = const Value.absent(),
+                Value<double> siteElevationM = const Value.absent(),
+                Value<String> siteTimeZoneId = const Value.absent(),
+                Value<String?> equipmentId = const Value.absent(),
+                Value<String> equipmentName = const Value.absent(),
+                Value<String?> equipmentJson = const Value.absent(),
+                Value<double> moonPhaseAngleDeg = const Value.absent(),
+                Value<double> moonIlluminatedFraction = const Value.absent(),
+                Value<bool> moonIsWaxing = const Value.absent(),
+                Value<bool?> moonIsUp = const Value.absent(),
+                Value<double?> moonAltitudeDeg = const Value.absent(),
+                Value<String?> weatherJson = const Value.absent(),
+                Value<int?> seeingRating = const Value.absent(),
+                Value<int?> transparencyRating = const Value.absent(),
+                Value<double?> skyMpsas = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<String> attachmentsJson = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserJournalEntriesCompanion(
+                id: id,
+                observedAtMs: observedAtMs,
+                observingDate: observingDate,
+                targetId: targetId,
+                targetDesignation: targetDesignation,
+                targetSecondaryDesignation: targetSecondaryDesignation,
+                targetEnglishName: targetEnglishName,
+                targetChineseName: targetChineseName,
+                targetCategory: targetCategory,
+                targetDsoType: targetDsoType,
+                targetMessierNumber: targetMessierNumber,
+                targetCaldwellNumber: targetCaldwellNumber,
+                targetSpectralType: targetSpectralType,
+                observationKind: observationKind,
+                siteId: siteId,
+                siteName: siteName,
+                siteLatitudeDeg: siteLatitudeDeg,
+                siteLongitudeDeg: siteLongitudeDeg,
+                siteElevationM: siteElevationM,
+                siteTimeZoneId: siteTimeZoneId,
+                equipmentId: equipmentId,
+                equipmentName: equipmentName,
+                equipmentJson: equipmentJson,
+                moonPhaseAngleDeg: moonPhaseAngleDeg,
+                moonIlluminatedFraction: moonIlluminatedFraction,
+                moonIsWaxing: moonIsWaxing,
+                moonIsUp: moonIsUp,
+                moonAltitudeDeg: moonAltitudeDeg,
+                weatherJson: weatherJson,
+                seeingRating: seeingRating,
+                transparencyRating: transparencyRating,
+                skyMpsas: skyMpsas,
+                notes: notes,
+                attachmentsJson: attachmentsJson,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int observedAtMs,
+                required String observingDate,
+                required String targetId,
+                required String targetDesignation,
+                Value<String?> targetSecondaryDesignation =
+                    const Value.absent(),
+                Value<String?> targetEnglishName = const Value.absent(),
+                Value<String?> targetChineseName = const Value.absent(),
+                Value<String?> targetCategory = const Value.absent(),
+                Value<String?> targetDsoType = const Value.absent(),
+                Value<int?> targetMessierNumber = const Value.absent(),
+                Value<int?> targetCaldwellNumber = const Value.absent(),
+                Value<String?> targetSpectralType = const Value.absent(),
+                Value<String> observationKind = const Value.absent(),
+                Value<String?> siteId = const Value.absent(),
+                required String siteName,
+                required double siteLatitudeDeg,
+                required double siteLongitudeDeg,
+                required double siteElevationM,
+                required String siteTimeZoneId,
+                Value<String?> equipmentId = const Value.absent(),
+                required String equipmentName,
+                Value<String?> equipmentJson = const Value.absent(),
+                required double moonPhaseAngleDeg,
+                required double moonIlluminatedFraction,
+                required bool moonIsWaxing,
+                Value<bool?> moonIsUp = const Value.absent(),
+                Value<double?> moonAltitudeDeg = const Value.absent(),
+                Value<String?> weatherJson = const Value.absent(),
+                Value<int?> seeingRating = const Value.absent(),
+                Value<int?> transparencyRating = const Value.absent(),
+                Value<double?> skyMpsas = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<String> attachmentsJson = const Value.absent(),
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserJournalEntriesCompanion.insert(
+                id: id,
+                observedAtMs: observedAtMs,
+                observingDate: observingDate,
+                targetId: targetId,
+                targetDesignation: targetDesignation,
+                targetSecondaryDesignation: targetSecondaryDesignation,
+                targetEnglishName: targetEnglishName,
+                targetChineseName: targetChineseName,
+                targetCategory: targetCategory,
+                targetDsoType: targetDsoType,
+                targetMessierNumber: targetMessierNumber,
+                targetCaldwellNumber: targetCaldwellNumber,
+                targetSpectralType: targetSpectralType,
+                observationKind: observationKind,
+                siteId: siteId,
+                siteName: siteName,
+                siteLatitudeDeg: siteLatitudeDeg,
+                siteLongitudeDeg: siteLongitudeDeg,
+                siteElevationM: siteElevationM,
+                siteTimeZoneId: siteTimeZoneId,
+                equipmentId: equipmentId,
+                equipmentName: equipmentName,
+                equipmentJson: equipmentJson,
+                moonPhaseAngleDeg: moonPhaseAngleDeg,
+                moonIlluminatedFraction: moonIlluminatedFraction,
+                moonIsWaxing: moonIsWaxing,
+                moonIsUp: moonIsUp,
+                moonAltitudeDeg: moonAltitudeDeg,
+                weatherJson: weatherJson,
+                seeingRating: seeingRating,
+                transparencyRating: transparencyRating,
+                skyMpsas: skyMpsas,
+                notes: notes,
+                attachmentsJson: attachmentsJson,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserJournalEntriesTable, UserJournalEntryRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$UserDatabase,
+                    $UserJournalEntriesTable,
+                    UserJournalEntryRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserJournalEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UserDatabase,
+      $UserJournalEntriesTable,
+      UserJournalEntryRow,
+      $$UserJournalEntriesTableFilterComposer,
+      $$UserJournalEntriesTableOrderingComposer,
+      $$UserJournalEntriesTableAnnotationComposer,
+      $$UserJournalEntriesTableCreateCompanionBuilder,
+      $$UserJournalEntriesTableUpdateCompanionBuilder,
+      (
+        UserJournalEntryRow,
+        BaseReferences<
+          _$UserDatabase,
+          $UserJournalEntriesTable,
+          UserJournalEntryRow
+        >,
+      ),
+      UserJournalEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $UserDatabaseManager {
   final _$UserDatabase _db;
@@ -3810,4 +6768,6 @@ class $UserDatabaseManager {
       $$UserDisplaySettingsTableTableManager(_db, _db.userDisplaySettings);
   $$UserPreferencesTableTableManager get userPreferences =>
       $$UserPreferencesTableTableManager(_db, _db.userPreferences);
+  $$UserJournalEntriesTableTableManager get userJournalEntries =>
+      $$UserJournalEntriesTableTableManager(_db, _db.userJournalEntries);
 }
