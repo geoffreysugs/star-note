@@ -75,3 +75,4 @@
 - [x] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important] → 2026-12-14-a9bb937.md
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
 - [x] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important] → 2026-12-14-3eb0c18.md
+- [ ] db8cbd1 T2.7〔支線:weather〕 天氣預報與觀測條件（lib/core/weather/ Open-Meteo 預報解析／透明度與視寧度估算／出門結論／磁碟快取與離線降級、ObservabilityModel 行星 vs 深空天氣修正因子與 LimitingFactor.weather、TonightPlanner／TonightController／TonightSummaryCard 整合、中英 l10n 與 18 項單元／mock HTTP／評分／元件／紅光逐像素測試） [important]
