@@ -13,6 +13,7 @@ import '../../ui/theme/palette.dart';
 import '../../ui/timeline/timeline.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
+import '../tutorials/target_how_to_image_panel.dart';
 import 'tonight_format.dart';
 
 /// Observatory-ledger detail sheet for a single [PlannedTarget].
@@ -204,6 +205,8 @@ class _TargetDetailBody extends StatelessWidget {
                   plan: plan,
                   equipmentBook: equipmentBook,
                 ),
+              const SizedBox(height: 20),
+              TargetHowToImagePanel(candidate: target.candidate),
               if (samples.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 20),
                 _HourlyEphemerisTable(

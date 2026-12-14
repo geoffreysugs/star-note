@@ -2,6 +2,27 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.9〔支線:tutorials〕教學中心介面（瀏覽、離線閱讀、工作流程與疑難排解）
+- 教學中心核心與解析層（`lib/features/tutorials/`）：
+  - `tutorial_markdown.dart`：實作 `CONTENT_GUIDE.md` §3 Markdown 子集合解析（標題、`h2`/`h3`、段落、巢狀項目清單、編號步驟、引言、程式碼區塊、圖片路徑與 `<!-- screenshot: ... -->` 佔位），以及行內粗體／斜體／行內程式碼／`tutorial:<id>` 互連／`https://` 外部連結解析；並提供 `parseWorkflowDocument`（拆分步驟編號、對應教學連結與可勾選檢查清單）與 `parseTroubleshootingDocument`（解析中英文「症狀 → 原因 → 解法 → 詳見」階段與即時搜尋）。
+  - `tutorial_matcher.dart`：`TargetTutorialMatcher` 依 `CatalogCandidate` 將 M42 與深空目標對應至 `m42-tonight` 流程、行星對應至 `sharpcap-basics`＋`lucky-imaging-stacking`、恆星對應至 `bass-spectroscopy`＋`sharpcap-basics`。
+  - `tutorials_controller.dart` 與 `tutorials_format.dart`：串接既有 `TutorialLibrary` 與 `assets/content/tutorials/` 全部 10 篇雙語內容，提供文件快取、關鍵字搜尋（涵蓋中英標題／摘要／軟體版本）與分類／軟體／程度篩選。
+- 教學中心與離線閱讀介面（`lib/features/tutorials/`、`lib/features/tonight/`、`lib/l10n/`）：
+  - `tutorials_page.dart`：提供現場快速入口（M42 工作流程、疑難排解索引、太陽觀測安全指南）、搜尋與分類／軟體／程度篩選列、細線分隔之星表帳本列表與等寬預估時間。
+  - `tutorial_markdown_view.dart` 與 `tutorial_detail_page.dart`：離線閱讀頁顯示分類、程度、閱讀時間、核對日期、核對軟體版本、`solar: true` 太陽安全訊號色橫幅與「建議先讀」連結；工作流程預設提供步驟編號卡片＋可勾選檢查清單，疑難排解預設提供即時症狀搜尋＋階段篩選，皆可切換完整全文；圖片包入 `RedLightFilter` 並具離線佔位降級；官方連結經 `ExternalLinkOpener` 安全開啟並提供複製網址。
+  - `target_how_to_image_panel.dart`：於 `TargetDetailPage` 嵌入「怎麼拍這個」區塊，一鍵開啟對應工作流程或教學中心；於 `TonightPage` 寬螢幕 AppBar（`>= 1080px`）與窄螢幕選單補上教學中心入口。
+  - 補齊 `app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 共 59 組教學中心與「怎麼拍這個」多語系鍵並重新產生 l10n。
+- DESIGN.md §8 審美檢查清單：
+  - [x] 去色後仍以襯線標題、細線分隔、等寬數字與縮排維持清楚層次。
+  - [x] 全介面維持單一黃銅強調色（僅太陽安全警語使用訊號色），零漸層、零陰影、零 emoji。
+  - [x] 無純裝飾元素，所有欄位皆對應真實教學中繼資料、軟體版本或步驟。
+  - [x] 時間、日期、步驟編號與網址皆使用 `sn.figures` 等寬表格數字。
+  - [x] 維持觀測手帖與星表帳本語彙，文案通過 `design_audit_test.dart` 零驚嘆號與零 emoji 檢查。
+  - [x] 紅光模式經 `tutorials_page_test.dart` 逐像素檢查（含彩色圖片通過 `RedLightFilter`），綠／藍通道非零像素為 0。
+  - [x] 360dp 手機寬度（含 145% 特大字體）與 1440px Windows 桌機寬度皆測試無溢位。
+- 驗證：`dart format` 無差異、`flutter analyze` 無警告、`flutter test test/features/tutorials` 12 項全過、`flutter test test/ui/design_audit_test.dart` 18 項全過（全套件 704 項全過）、`flutter build windows --debug` 建置成功。
+- 待注意：目前 10 篇教學文章尚未附實體截圖（`images/`），待後續補入截圖後將自動經 `RedLightFilter` 顯示；未來主線 `T2.13` 整合頂層導覽時可直接銜接 `TutorialsPage`。
+
 ## 2026-12-14 — 處理審查 1ae5347（T2.12 `C:\star` 切換步驟、秘密檔追蹤測試與隱私摘要修正）
 - `docs/RELEASE_ANDROID.md` §1 與 §7 修正：
   - §1 改為先停止 autopilot、執行 `git -C C:\star checkout --detach main` 並比對 `git -C C:\star log -1 --oneline` 與 `git log -1 --oneline main` 兩行 commit hash 一致再建置，避免在 detached worktree 誤用自身 `HEAD` 建出舊版本或於建置途中遭健康檢查切換；並補充 `C:\star\android\key.properties` 錯誤或金鑰檔移動會導致 debug APK 健康檢查失敗，暫時不用可改名為 `key.properties.off`。

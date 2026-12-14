@@ -21,6 +21,7 @@ import '../settings/display_page.dart';
 import '../settings/update_widgets.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
+import '../tutorials/tutorials_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -122,6 +123,7 @@ class _TonightPageState extends State<TonightPage> {
           builder: (BuildContext context, BoxConstraints constraints) {
             final bool wideBar = constraints.maxWidth >= 720;
             final bool showSpectrumInBar = constraints.maxWidth >= 960;
+            final bool showTutorialsInBar = constraints.maxWidth >= 1080;
             return Scaffold(
               appBar: AppBar(
                 title: Text(l10n.appTitle),
@@ -166,6 +168,16 @@ class _TonightPageState extends State<TonightPage> {
                         ),
                         child: Text(l10n.spectrumNavLabel),
                       ),
+                    if (showTutorialsInBar)
+                      TextButton(
+                        key: const ValueKey<String>('tonight-tutorials-button'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const TutorialsPage(),
+                          ),
+                        ),
+                        child: Text(l10n.tutorialsNavLabel),
+                      ),
                     TextButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -205,6 +217,13 @@ class _TonightPageState extends State<TonightPage> {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (BuildContext _) => const SpectrumPage(),
+                            ),
+                          );
+                        case _HeaderAction.tutorials:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const TutorialsPage(),
                             ),
                           );
                         case _HeaderAction.locations:
@@ -255,6 +274,10 @@ class _TonightPageState extends State<TonightPage> {
                               child: Text(l10n.spectrumPageTitle),
                             ),
                             PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.tutorials,
+                              child: Text(l10n.tutorialsPageTitle),
+                            ),
+                            PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.locations,
                               child: Text(l10n.locationsTitle),
                             ),
@@ -267,13 +290,20 @@ class _TonightPageState extends State<TonightPage> {
                               child: Text(l10n.displayTitle),
                             ),
                             const PopupMenuDivider(),
-                          ] else if (!showSpectrumInBar) ...<
+                          ] else if (!showSpectrumInBar ||
+                              !showTutorialsInBar) ...<
                             PopupMenuEntry<_HeaderAction>
                           >[
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.spectrum,
-                              child: Text(l10n.spectrumPageTitle),
-                            ),
+                            if (!showSpectrumInBar)
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.spectrum,
+                                child: Text(l10n.spectrumPageTitle),
+                              ),
+                            if (!showTutorialsInBar)
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.tutorials,
+                                child: Text(l10n.tutorialsPageTitle),
+                              ),
                             const PopupMenuDivider(),
                           ],
                           PopupMenuItem<_HeaderAction>(
@@ -318,6 +348,7 @@ class _TonightPageState extends State<TonightPage> {
 enum _HeaderAction {
   solar,
   spectrum,
+  tutorials,
   locations,
   equipment,
   display,

@@ -2205,6 +2205,197 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get tutorialsNavLabel => '教學';
+
+  @override
+  String get tutorialsPageTitle => '教學中心';
+
+  @override
+  String get tutorialsSearchHint => '搜尋教學、軟體或主題';
+
+  @override
+  String get tutorialsFilterAllCategories => '全部分類';
+
+  @override
+  String get tutorialsFilterAllSoftware => '全部軟體';
+
+  @override
+  String get tutorialsFilterAllLevels => '全部程度';
+
+  @override
+  String get tutorialsLevelBeginner => '新手';
+
+  @override
+  String get tutorialsLevelAdvanced => '進階';
+
+  @override
+  String get tutorialsClearFilters => '清除篩選';
+
+  @override
+  String tutorialsCount(int count) {
+    return '$count 篇教學';
+  }
+
+  @override
+  String get tutorialsEmptyMatch => '沒有符合目前搜尋或篩選條件的教學。';
+
+  @override
+  String get tutorialsLoadFailed => '無法載入離線教學目錄。';
+
+  @override
+  String get tutorialsDocLoadFailed => '無法載入這篇離線教學內容。';
+
+  @override
+  String get tutorialsQuickAccessHeading => '現場快速入口';
+
+  @override
+  String get tutorialsCatalogueHeading => '全部教學';
+
+  @override
+  String tutorialsEstimatedMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String tutorialsUpdatedDate(String date) {
+    return '核對日期 $date';
+  }
+
+  @override
+  String get tutorialsSoftwareHeading => '核對軟體版本';
+
+  @override
+  String get tutorialsPrerequisitesHeading => '建議先讀';
+
+  @override
+  String get tutorialsOfficialLinksHeading => '官方連結';
+
+  @override
+  String get tutorialsOfficialLinksNote => '外部連結會以系統瀏覽器開啟；本程式不含第三方軟體安裝檔。';
+
+  @override
+  String get tutorialsCopyLink => '複製網址';
+
+  @override
+  String get tutorialsLinkCopied => '已複製連結。';
+
+  @override
+  String get tutorialsOpenLinkFailed => '無法自動開啟瀏覽器，請複製連結手動前往。';
+
+  @override
+  String get tutorialsSolarWarningTitle => '涉及太陽安全';
+
+  @override
+  String get tutorialsSolarWarningBody => '將任何望遠鏡、鏡頭或相機對準太陽前，請先完整閱讀太陽觀測安全指南。';
+
+  @override
+  String get tutorialsOpenSolarSafety => '閱讀安全指南';
+
+  @override
+  String get tutorialsSolarTag => '太陽安全';
+
+  @override
+  String get tutorialsScreenshotPending => '截圖待補';
+
+  @override
+  String get tutorialsViewStructured => '步驟與檢索視圖';
+
+  @override
+  String get tutorialsViewFullText => '完整全文';
+
+  @override
+  String get tutorialsWorkflowStepsHeading => '整晚步驟流程';
+
+  @override
+  String tutorialsWorkflowStepLabel(int index) {
+    return '步驟 $index';
+  }
+
+  @override
+  String get tutorialsWorkflowChecklistHeading => '今晚檢查清單';
+
+  @override
+  String tutorialsWorkflowChecklistProgress(int done, int total) {
+    return '已勾選 $done / $total';
+  }
+
+  @override
+  String get tutorialsWorkflowRelatedGuides => '對應教學';
+
+  @override
+  String get tutorialsTroubleshootSearchHint => '依症狀、原因或解法搜尋';
+
+  @override
+  String get tutorialsTroubleshootAllStages => '全部階段';
+
+  @override
+  String get tutorialsTroubleshootCause => '原因';
+
+  @override
+  String get tutorialsTroubleshootFix => '解法';
+
+  @override
+  String get tutorialsTroubleshootSeeAlso => '詳見';
+
+  @override
+  String get tutorialsTroubleshootNoMatch => '找不到符合的症狀，請換個關鍵字或切回「全部階段」。';
+
+  @override
+  String get tutorialsCategorySafety => '安全';
+
+  @override
+  String get tutorialsCategoryCapture => '擷取';
+
+  @override
+  String get tutorialsCategoryGuiding => '導星';
+
+  @override
+  String get tutorialsCategoryAutomation => '排程自動化';
+
+  @override
+  String get tutorialsCategoryPlateSolving => '星場解析';
+
+  @override
+  String get tutorialsCategoryPlanetaryProcessing => '行星與月面後製';
+
+  @override
+  String get tutorialsCategoryDeepSkyProcessing => '深空處理';
+
+  @override
+  String get tutorialsCategorySpectroscopy => '光譜';
+
+  @override
+  String get tutorialsCategoryWorkflow => '工作流程';
+
+  @override
+  String get tutorialsCategoryTroubleshooting => '疑難排解';
+
+  @override
+  String get targetDetailHowToImageHeading => '怎麼拍這個';
+
+  @override
+  String get targetDetailHowToImageM42 =>
+      '依照完整 M42 整晚流程：極軸校正、導星、長短雙曝光序列與 Siril 疊圖。';
+
+  @override
+  String get targetDetailHowToImageDeepSky =>
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。';
+
+  @override
+  String get targetDetailHowToImagePlanetary =>
+      '幸運成像流程：用 SharpCap 錄製高影格率 SER 影片，再交由 AutoStakkert 疊圖與銳化。';
+
+  @override
+  String get targetDetailHowToImageStar =>
+      '可用 SharpCap 拍攝恆星或光譜影像，並在 BASS Project 中完成波長校正與譜線辨識。';
+
+  @override
+  String get targetDetailOpenWorkflow => '查看對應流程';
+
+  @override
+  String get targetDetailOpenTutorials => '教學中心';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4407,4 +4598,195 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get tutorialsNavLabel => '教學';
+
+  @override
+  String get tutorialsPageTitle => '教學中心';
+
+  @override
+  String get tutorialsSearchHint => '搜尋教學、軟體或主題';
+
+  @override
+  String get tutorialsFilterAllCategories => '全部分類';
+
+  @override
+  String get tutorialsFilterAllSoftware => '全部軟體';
+
+  @override
+  String get tutorialsFilterAllLevels => '全部程度';
+
+  @override
+  String get tutorialsLevelBeginner => '新手';
+
+  @override
+  String get tutorialsLevelAdvanced => '進階';
+
+  @override
+  String get tutorialsClearFilters => '清除篩選';
+
+  @override
+  String tutorialsCount(int count) {
+    return '$count 篇教學';
+  }
+
+  @override
+  String get tutorialsEmptyMatch => '沒有符合目前搜尋或篩選條件的教學。';
+
+  @override
+  String get tutorialsLoadFailed => '無法載入離線教學目錄。';
+
+  @override
+  String get tutorialsDocLoadFailed => '無法載入這篇離線教學內容。';
+
+  @override
+  String get tutorialsQuickAccessHeading => '現場快速入口';
+
+  @override
+  String get tutorialsCatalogueHeading => '全部教學';
+
+  @override
+  String tutorialsEstimatedMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String tutorialsUpdatedDate(String date) {
+    return '核對日期 $date';
+  }
+
+  @override
+  String get tutorialsSoftwareHeading => '核對軟體版本';
+
+  @override
+  String get tutorialsPrerequisitesHeading => '建議先讀';
+
+  @override
+  String get tutorialsOfficialLinksHeading => '官方連結';
+
+  @override
+  String get tutorialsOfficialLinksNote => '外部連結會以系統瀏覽器開啟；本程式不含第三方軟體安裝檔。';
+
+  @override
+  String get tutorialsCopyLink => '複製網址';
+
+  @override
+  String get tutorialsLinkCopied => '已複製連結。';
+
+  @override
+  String get tutorialsOpenLinkFailed => '無法自動開啟瀏覽器，請複製連結手動前往。';
+
+  @override
+  String get tutorialsSolarWarningTitle => '涉及太陽安全';
+
+  @override
+  String get tutorialsSolarWarningBody => '將任何望遠鏡、鏡頭或相機對準太陽前，請先完整閱讀太陽觀測安全指南。';
+
+  @override
+  String get tutorialsOpenSolarSafety => '閱讀安全指南';
+
+  @override
+  String get tutorialsSolarTag => '太陽安全';
+
+  @override
+  String get tutorialsScreenshotPending => '截圖待補';
+
+  @override
+  String get tutorialsViewStructured => '步驟與檢索視圖';
+
+  @override
+  String get tutorialsViewFullText => '完整全文';
+
+  @override
+  String get tutorialsWorkflowStepsHeading => '整晚步驟流程';
+
+  @override
+  String tutorialsWorkflowStepLabel(int index) {
+    return '步驟 $index';
+  }
+
+  @override
+  String get tutorialsWorkflowChecklistHeading => '今晚檢查清單';
+
+  @override
+  String tutorialsWorkflowChecklistProgress(int done, int total) {
+    return '已勾選 $done / $total';
+  }
+
+  @override
+  String get tutorialsWorkflowRelatedGuides => '對應教學';
+
+  @override
+  String get tutorialsTroubleshootSearchHint => '依症狀、原因或解法搜尋';
+
+  @override
+  String get tutorialsTroubleshootAllStages => '全部階段';
+
+  @override
+  String get tutorialsTroubleshootCause => '原因';
+
+  @override
+  String get tutorialsTroubleshootFix => '解法';
+
+  @override
+  String get tutorialsTroubleshootSeeAlso => '詳見';
+
+  @override
+  String get tutorialsTroubleshootNoMatch => '找不到符合的症狀，請換個關鍵字或切回「全部階段」。';
+
+  @override
+  String get tutorialsCategorySafety => '安全';
+
+  @override
+  String get tutorialsCategoryCapture => '擷取';
+
+  @override
+  String get tutorialsCategoryGuiding => '導星';
+
+  @override
+  String get tutorialsCategoryAutomation => '排程自動化';
+
+  @override
+  String get tutorialsCategoryPlateSolving => '星場解析';
+
+  @override
+  String get tutorialsCategoryPlanetaryProcessing => '行星與月面後製';
+
+  @override
+  String get tutorialsCategoryDeepSkyProcessing => '深空處理';
+
+  @override
+  String get tutorialsCategorySpectroscopy => '光譜';
+
+  @override
+  String get tutorialsCategoryWorkflow => '工作流程';
+
+  @override
+  String get tutorialsCategoryTroubleshooting => '疑難排解';
+
+  @override
+  String get targetDetailHowToImageHeading => '怎麼拍這個';
+
+  @override
+  String get targetDetailHowToImageM42 =>
+      '依照完整 M42 整晚流程：極軸校正、導星、長短雙曝光序列與 Siril 疊圖。';
+
+  @override
+  String get targetDetailHowToImageDeepSky =>
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。';
+
+  @override
+  String get targetDetailHowToImagePlanetary =>
+      '幸運成像流程：用 SharpCap 錄製高影格率 SER 影片，再交由 AutoStakkert 疊圖與銳化。';
+
+  @override
+  String get targetDetailHowToImageStar =>
+      '可用 SharpCap 拍攝恆星或光譜影像，並在 BASS Project 中完成波長校正與譜線辨識。';
+
+  @override
+  String get targetDetailOpenWorkflow => '查看對應流程';
+
+  @override
+  String get targetDetailOpenTutorials => '教學中心';
 }

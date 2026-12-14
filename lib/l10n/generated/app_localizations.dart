@@ -4115,6 +4115,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save update settings to disk.'**
   String get updateSettingsSaveFailed;
+
+  /// Short navigation label for the tutorial centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorials'**
+  String get tutorialsNavLabel;
+
+  /// AppBar title for the tutorial centre screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorial centre'**
+  String get tutorialsPageTitle;
+
+  /// Placeholder text for the tutorial centre search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tutorials, software, or topics'**
+  String get tutorialsSearchHint;
+
+  /// Category filter option showing all tutorial categories.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get tutorialsFilterAllCategories;
+
+  /// Software filter option showing all software.
+  ///
+  /// In en, this message translates to:
+  /// **'All software'**
+  String get tutorialsFilterAllSoftware;
+
+  /// Level filter option showing both beginner and advanced tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get tutorialsFilterAllLevels;
+
+  /// Label for beginner-level tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get tutorialsLevelBeginner;
+
+  /// Label for advanced-level tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get tutorialsLevelAdvanced;
+
+  /// Action clearing active search and filter selections in the tutorial centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get tutorialsClearFilters;
+
+  /// Count of tutorials matching the current filters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} guides'**
+  String tutorialsCount(int count);
+
+  /// Empty state message when filters match no tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'No tutorials match the current search or filters.'**
+  String get tutorialsEmptyMatch;
+
+  /// Error message when loading index.json fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the offline tutorial catalogue.'**
+  String get tutorialsLoadFailed;
+
+  /// Error message when loading a tutorial Markdown file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this offline tutorial document.'**
+  String get tutorialsDocLoadFailed;
+
+  /// Section heading for quick links to workflow, troubleshooting, and solar safety.
+  ///
+  /// In en, this message translates to:
+  /// **'Field shortcuts'**
+  String get tutorialsQuickAccessHeading;
+
+  /// Section heading above the filtered tutorial list.
+  ///
+  /// In en, this message translates to:
+  /// **'All guides'**
+  String get tutorialsCatalogueHeading;
+
+  /// Estimated reading and hands-on time in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String tutorialsEstimatedMinutes(int minutes);
+
+  /// Date the tutorial steps were last verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {date}'**
+  String tutorialsUpdatedDate(String date);
+
+  /// Label above the list of software and version numbers a tutorial covers.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked software versions'**
+  String get tutorialsSoftwareHeading;
+
+  /// Heading for prerequisite tutorials in the reader header.
+  ///
+  /// In en, this message translates to:
+  /// **'Read first'**
+  String get tutorialsPrerequisitesHeading;
+
+  /// Heading for official external links at the end of a tutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official links'**
+  String get tutorialsOfficialLinksHeading;
+
+  /// Short note explaining external official links in the tutorial reader.
+  ///
+  /// In en, this message translates to:
+  /// **'External links open in your browser. Software is not bundled with Star Note.'**
+  String get tutorialsOfficialLinksNote;
+
+  /// Tooltip for copying an official link URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy URL'**
+  String get tutorialsCopyLink;
+
+  /// Confirmation message after copying a tutorial external link.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied to clipboard.'**
+  String get tutorialsLinkCopied;
+
+  /// Fallback message when opening an external tutorial link fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the browser automatically. Copy the link to open it manually.'**
+  String get tutorialsOpenLinkFailed;
+
+  /// Banner title on tutorials that involve pointing equipment at the Sun.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar safety required'**
+  String get tutorialsSolarWarningTitle;
+
+  /// Banner text reminding the reader to check solar safety first.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the solar observing safety guide before pointing any telescope, lens, or camera toward the Sun.'**
+  String get tutorialsSolarWarningBody;
+
+  /// Button opening the solar-safety tutorial from the warning banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Open safety guide'**
+  String get tutorialsOpenSolarSafety;
+
+  /// Short badge on tutorial rows that involve solar equipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar safety'**
+  String get tutorialsSolarTag;
+
+  /// Caption shown inside an offline image or screenshot placeholder box.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot pending'**
+  String get tutorialsScreenshotPending;
+
+  /// Toggle label for workflow step view or troubleshooting lookup view.
+  ///
+  /// In en, this message translates to:
+  /// **'Structured view'**
+  String get tutorialsViewStructured;
+
+  /// Toggle label for reading the full Markdown document.
+  ///
+  /// In en, this message translates to:
+  /// **'Full article'**
+  String get tutorialsViewFullText;
+
+  /// Heading for the structured workflow steps view.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step workflow'**
+  String get tutorialsWorkflowStepsHeading;
+
+  /// Label for a numbered workflow step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {index}'**
+  String tutorialsWorkflowStepLabel(int index);
+
+  /// Heading for the interactive session checklist in a workflow tutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight’s checklist'**
+  String get tutorialsWorkflowChecklistHeading;
+
+  /// Progress indicator for the workflow session checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} checked'**
+  String tutorialsWorkflowChecklistProgress(int done, int total);
+
+  /// Label before linked tutorial chips inside a workflow step.
+  ///
+  /// In en, this message translates to:
+  /// **'Related guides'**
+  String get tutorialsWorkflowRelatedGuides;
+
+  /// Search field hint inside the troubleshooting lookup view.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by symptom, cause, or fix'**
+  String get tutorialsTroubleshootSearchHint;
+
+  /// Stage filter chip showing all troubleshooting stages.
+  ///
+  /// In en, this message translates to:
+  /// **'All stages'**
+  String get tutorialsTroubleshootAllStages;
+
+  /// Label for the cause row in a troubleshooting entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Cause'**
+  String get tutorialsTroubleshootCause;
+
+  /// Label for the fix row in a troubleshooting entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get tutorialsTroubleshootFix;
+
+  /// Label for linked tutorials in a troubleshooting entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tutorialsTroubleshootSeeAlso;
+
+  /// Empty state when troubleshooting search matches nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching symptoms found. Try a broader term or switch to All stages.'**
+  String get tutorialsTroubleshootNoMatch;
+
+  /// Category label for safety tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get tutorialsCategorySafety;
+
+  /// Category label for camera capture tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get tutorialsCategoryCapture;
+
+  /// Category label for autoguiding tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Guiding'**
+  String get tutorialsCategoryGuiding;
+
+  /// Category label for imaging automation tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation'**
+  String get tutorialsCategoryAutomation;
+
+  /// Category label for plate-solving tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate solving'**
+  String get tutorialsCategoryPlateSolving;
+
+  /// Category label for planetary and lunar stacking/sharpening tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Planetary & lunar'**
+  String get tutorialsCategoryPlanetaryProcessing;
+
+  /// Category label for deep-sky calibration and stacking tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep-sky processing'**
+  String get tutorialsCategoryDeepSkyProcessing;
+
+  /// Category label for spectroscopy tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectroscopy'**
+  String get tutorialsCategorySpectroscopy;
+
+  /// Category label for end-to-end imaging workflow tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow'**
+  String get tutorialsCategoryWorkflow;
+
+  /// Category label for troubleshooting index tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'Troubleshooting'**
+  String get tutorialsCategoryTroubleshooting;
+
+  /// Section heading on TargetDetailPage linking to the matching imaging workflow and tutorials.
+  ///
+  /// In en, this message translates to:
+  /// **'How to photograph this'**
+  String get targetDetailHowToImageHeading;
+
+  /// Description for M42 in the How to photograph this panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the complete M42 night workflow: polar alignment, guiding, dual-exposure sequence, and Siril stacking.'**
+  String get targetDetailHowToImageM42;
+
+  /// Description for deep-sky objects in the How to photograph this panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.'**
+  String get targetDetailHowToImageDeepSky;
+
+  /// Description for planets and the Moon in the How to photograph this panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky imaging workflow: record high-frame-rate SER video in SharpCap, then stack and sharpen in AutoStakkert.'**
+  String get targetDetailHowToImagePlanetary;
+
+  /// Description for stars in the How to photograph this panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture stellar spectra or short exposures in SharpCap and reduce wavelength-calibrated profiles in BASS Project.'**
+  String get targetDetailHowToImageStar;
+
+  /// Primary button on TargetDetailPage opening the matched tutorial or workflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workflow'**
+  String get targetDetailOpenWorkflow;
+
+  /// Secondary button on TargetDetailPage opening the full tutorial centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorial centre'**
+  String get targetDetailOpenTutorials;
 }
 
 class _AppLocalizationsDelegate

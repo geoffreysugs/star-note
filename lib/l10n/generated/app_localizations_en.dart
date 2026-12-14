@@ -2303,4 +2303,203 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateSettingsSaveFailed =>
       'Could not save update settings to disk.';
+
+  @override
+  String get tutorialsNavLabel => 'Tutorials';
+
+  @override
+  String get tutorialsPageTitle => 'Tutorial centre';
+
+  @override
+  String get tutorialsSearchHint => 'Search tutorials, software, or topics';
+
+  @override
+  String get tutorialsFilterAllCategories => 'All topics';
+
+  @override
+  String get tutorialsFilterAllSoftware => 'All software';
+
+  @override
+  String get tutorialsFilterAllLevels => 'All levels';
+
+  @override
+  String get tutorialsLevelBeginner => 'Beginner';
+
+  @override
+  String get tutorialsLevelAdvanced => 'Advanced';
+
+  @override
+  String get tutorialsClearFilters => 'Clear filters';
+
+  @override
+  String tutorialsCount(int count) {
+    return '$count guides';
+  }
+
+  @override
+  String get tutorialsEmptyMatch =>
+      'No tutorials match the current search or filters.';
+
+  @override
+  String get tutorialsLoadFailed =>
+      'Could not load the offline tutorial catalogue.';
+
+  @override
+  String get tutorialsDocLoadFailed =>
+      'Could not load this offline tutorial document.';
+
+  @override
+  String get tutorialsQuickAccessHeading => 'Field shortcuts';
+
+  @override
+  String get tutorialsCatalogueHeading => 'All guides';
+
+  @override
+  String tutorialsEstimatedMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String tutorialsUpdatedDate(String date) {
+    return 'Checked $date';
+  }
+
+  @override
+  String get tutorialsSoftwareHeading => 'Checked software versions';
+
+  @override
+  String get tutorialsPrerequisitesHeading => 'Read first';
+
+  @override
+  String get tutorialsOfficialLinksHeading => 'Official links';
+
+  @override
+  String get tutorialsOfficialLinksNote =>
+      'External links open in your browser. Software is not bundled with Star Note.';
+
+  @override
+  String get tutorialsCopyLink => 'Copy URL';
+
+  @override
+  String get tutorialsLinkCopied => 'Link copied to clipboard.';
+
+  @override
+  String get tutorialsOpenLinkFailed =>
+      'Could not open the browser automatically. Copy the link to open it manually.';
+
+  @override
+  String get tutorialsSolarWarningTitle => 'Solar safety required';
+
+  @override
+  String get tutorialsSolarWarningBody =>
+      'Read the solar observing safety guide before pointing any telescope, lens, or camera toward the Sun.';
+
+  @override
+  String get tutorialsOpenSolarSafety => 'Open safety guide';
+
+  @override
+  String get tutorialsSolarTag => 'Solar safety';
+
+  @override
+  String get tutorialsScreenshotPending => 'Screenshot pending';
+
+  @override
+  String get tutorialsViewStructured => 'Structured view';
+
+  @override
+  String get tutorialsViewFullText => 'Full article';
+
+  @override
+  String get tutorialsWorkflowStepsHeading => 'Step-by-step workflow';
+
+  @override
+  String tutorialsWorkflowStepLabel(int index) {
+    return 'Step $index';
+  }
+
+  @override
+  String get tutorialsWorkflowChecklistHeading => 'Tonight’s checklist';
+
+  @override
+  String tutorialsWorkflowChecklistProgress(int done, int total) {
+    return '$done / $total checked';
+  }
+
+  @override
+  String get tutorialsWorkflowRelatedGuides => 'Related guides';
+
+  @override
+  String get tutorialsTroubleshootSearchHint =>
+      'Filter by symptom, cause, or fix';
+
+  @override
+  String get tutorialsTroubleshootAllStages => 'All stages';
+
+  @override
+  String get tutorialsTroubleshootCause => 'Cause';
+
+  @override
+  String get tutorialsTroubleshootFix => 'Fix';
+
+  @override
+  String get tutorialsTroubleshootSeeAlso => 'Details';
+
+  @override
+  String get tutorialsTroubleshootNoMatch =>
+      'No matching symptoms found. Try a broader term or switch to All stages.';
+
+  @override
+  String get tutorialsCategorySafety => 'Safety';
+
+  @override
+  String get tutorialsCategoryCapture => 'Capture';
+
+  @override
+  String get tutorialsCategoryGuiding => 'Guiding';
+
+  @override
+  String get tutorialsCategoryAutomation => 'Automation';
+
+  @override
+  String get tutorialsCategoryPlateSolving => 'Plate solving';
+
+  @override
+  String get tutorialsCategoryPlanetaryProcessing => 'Planetary & lunar';
+
+  @override
+  String get tutorialsCategoryDeepSkyProcessing => 'Deep-sky processing';
+
+  @override
+  String get tutorialsCategorySpectroscopy => 'Spectroscopy';
+
+  @override
+  String get tutorialsCategoryWorkflow => 'Workflow';
+
+  @override
+  String get tutorialsCategoryTroubleshooting => 'Troubleshooting';
+
+  @override
+  String get targetDetailHowToImageHeading => 'How to photograph this';
+
+  @override
+  String get targetDetailHowToImageM42 =>
+      'Follow the complete M42 night workflow: polar alignment, guiding, dual-exposure sequence, and Siril stacking.';
+
+  @override
+  String get targetDetailHowToImageDeepSky =>
+      'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.';
+
+  @override
+  String get targetDetailHowToImagePlanetary =>
+      'Lucky imaging workflow: record high-frame-rate SER video in SharpCap, then stack and sharpen in AutoStakkert.';
+
+  @override
+  String get targetDetailHowToImageStar =>
+      'Capture stellar spectra or short exposures in SharpCap and reduce wavelength-calibrated profiles in BASS Project.';
+
+  @override
+  String get targetDetailOpenWorkflow => 'Open workflow';
+
+  @override
+  String get targetDetailOpenTutorials => 'Tutorial centre';
 }

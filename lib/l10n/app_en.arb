@@ -3147,5 +3147,269 @@
   "updateSettingsSaveFailed": "Could not save update settings to disk.",
   "@updateSettingsSaveFailed": {
     "description": "Notice when writing update.json failed."
+  },
+  "tutorialsNavLabel": "Tutorials",
+  "@tutorialsNavLabel": {
+    "description": "Short navigation label for the tutorial centre."
+  },
+  "tutorialsPageTitle": "Tutorial centre",
+  "@tutorialsPageTitle": {
+    "description": "AppBar title for the tutorial centre screen."
+  },
+  "tutorialsSearchHint": "Search tutorials, software, or topics",
+  "@tutorialsSearchHint": {
+    "description": "Placeholder text for the tutorial centre search field."
+  },
+  "tutorialsFilterAllCategories": "All topics",
+  "@tutorialsFilterAllCategories": {
+    "description": "Category filter option showing all tutorial categories."
+  },
+  "tutorialsFilterAllSoftware": "All software",
+  "@tutorialsFilterAllSoftware": {
+    "description": "Software filter option showing all software."
+  },
+  "tutorialsFilterAllLevels": "All levels",
+  "@tutorialsFilterAllLevels": {
+    "description": "Level filter option showing both beginner and advanced tutorials."
+  },
+  "tutorialsLevelBeginner": "Beginner",
+  "@tutorialsLevelBeginner": {
+    "description": "Label for beginner-level tutorials."
+  },
+  "tutorialsLevelAdvanced": "Advanced",
+  "@tutorialsLevelAdvanced": {
+    "description": "Label for advanced-level tutorials."
+  },
+  "tutorialsClearFilters": "Clear filters",
+  "@tutorialsClearFilters": {
+    "description": "Action clearing active search and filter selections in the tutorial centre."
+  },
+  "tutorialsCount": "{count} guides",
+  "@tutorialsCount": {
+    "description": "Count of tutorials matching the current filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialsEmptyMatch": "No tutorials match the current search or filters.",
+  "@tutorialsEmptyMatch": {
+    "description": "Empty state message when filters match no tutorials."
+  },
+  "tutorialsLoadFailed": "Could not load the offline tutorial catalogue.",
+  "@tutorialsLoadFailed": {
+    "description": "Error message when loading index.json fails."
+  },
+  "tutorialsDocLoadFailed": "Could not load this offline tutorial document.",
+  "@tutorialsDocLoadFailed": {
+    "description": "Error message when loading a tutorial Markdown file fails."
+  },
+  "tutorialsQuickAccessHeading": "Field shortcuts",
+  "@tutorialsQuickAccessHeading": {
+    "description": "Section heading for quick links to workflow, troubleshooting, and solar safety."
+  },
+  "tutorialsCatalogueHeading": "All guides",
+  "@tutorialsCatalogueHeading": {
+    "description": "Section heading above the filtered tutorial list."
+  },
+  "tutorialsEstimatedMinutes": "{minutes} min",
+  "@tutorialsEstimatedMinutes": {
+    "description": "Estimated reading and hands-on time in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialsUpdatedDate": "Checked {date}",
+  "@tutorialsUpdatedDate": {
+    "description": "Date the tutorial steps were last verified.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tutorialsSoftwareHeading": "Checked software versions",
+  "@tutorialsSoftwareHeading": {
+    "description": "Label above the list of software and version numbers a tutorial covers."
+  },
+  "tutorialsPrerequisitesHeading": "Read first",
+  "@tutorialsPrerequisitesHeading": {
+    "description": "Heading for prerequisite tutorials in the reader header."
+  },
+  "tutorialsOfficialLinksHeading": "Official links",
+  "@tutorialsOfficialLinksHeading": {
+    "description": "Heading for official external links at the end of a tutorial."
+  },
+  "tutorialsOfficialLinksNote": "External links open in your browser. Software is not bundled with Star Note.",
+  "@tutorialsOfficialLinksNote": {
+    "description": "Short note explaining external official links in the tutorial reader."
+  },
+  "tutorialsCopyLink": "Copy URL",
+  "@tutorialsCopyLink": {
+    "description": "Tooltip for copying an official link URL."
+  },
+  "tutorialsLinkCopied": "Link copied to clipboard.",
+  "@tutorialsLinkCopied": {
+    "description": "Confirmation message after copying a tutorial external link."
+  },
+  "tutorialsOpenLinkFailed": "Could not open the browser automatically. Copy the link to open it manually.",
+  "@tutorialsOpenLinkFailed": {
+    "description": "Fallback message when opening an external tutorial link fails."
+  },
+  "tutorialsSolarWarningTitle": "Solar safety required",
+  "@tutorialsSolarWarningTitle": {
+    "description": "Banner title on tutorials that involve pointing equipment at the Sun."
+  },
+  "tutorialsSolarWarningBody": "Read the solar observing safety guide before pointing any telescope, lens, or camera toward the Sun.",
+  "@tutorialsSolarWarningBody": {
+    "description": "Banner text reminding the reader to check solar safety first."
+  },
+  "tutorialsOpenSolarSafety": "Open safety guide",
+  "@tutorialsOpenSolarSafety": {
+    "description": "Button opening the solar-safety tutorial from the warning banner."
+  },
+  "tutorialsSolarTag": "Solar safety",
+  "@tutorialsSolarTag": {
+    "description": "Short badge on tutorial rows that involve solar equipment."
+  },
+  "tutorialsScreenshotPending": "Screenshot pending",
+  "@tutorialsScreenshotPending": {
+    "description": "Caption shown inside an offline image or screenshot placeholder box."
+  },
+  "tutorialsViewStructured": "Structured view",
+  "@tutorialsViewStructured": {
+    "description": "Toggle label for workflow step view or troubleshooting lookup view."
+  },
+  "tutorialsViewFullText": "Full article",
+  "@tutorialsViewFullText": {
+    "description": "Toggle label for reading the full Markdown document."
+  },
+  "tutorialsWorkflowStepsHeading": "Step-by-step workflow",
+  "@tutorialsWorkflowStepsHeading": {
+    "description": "Heading for the structured workflow steps view."
+  },
+  "tutorialsWorkflowStepLabel": "Step {index}",
+  "@tutorialsWorkflowStepLabel": {
+    "description": "Label for a numbered workflow step.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialsWorkflowChecklistHeading": "Tonight’s checklist",
+  "@tutorialsWorkflowChecklistHeading": {
+    "description": "Heading for the interactive session checklist in a workflow tutorial."
+  },
+  "tutorialsWorkflowChecklistProgress": "{done} / {total} checked",
+  "@tutorialsWorkflowChecklistProgress": {
+    "description": "Progress indicator for the workflow session checklist.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialsWorkflowRelatedGuides": "Related guides",
+  "@tutorialsWorkflowRelatedGuides": {
+    "description": "Label before linked tutorial chips inside a workflow step."
+  },
+  "tutorialsTroubleshootSearchHint": "Filter by symptom, cause, or fix",
+  "@tutorialsTroubleshootSearchHint": {
+    "description": "Search field hint inside the troubleshooting lookup view."
+  },
+  "tutorialsTroubleshootAllStages": "All stages",
+  "@tutorialsTroubleshootAllStages": {
+    "description": "Stage filter chip showing all troubleshooting stages."
+  },
+  "tutorialsTroubleshootCause": "Cause",
+  "@tutorialsTroubleshootCause": {
+    "description": "Label for the cause row in a troubleshooting entry."
+  },
+  "tutorialsTroubleshootFix": "Fix",
+  "@tutorialsTroubleshootFix": {
+    "description": "Label for the fix row in a troubleshooting entry."
+  },
+  "tutorialsTroubleshootSeeAlso": "Details",
+  "@tutorialsTroubleshootSeeAlso": {
+    "description": "Label for linked tutorials in a troubleshooting entry."
+  },
+  "tutorialsTroubleshootNoMatch": "No matching symptoms found. Try a broader term or switch to All stages.",
+  "@tutorialsTroubleshootNoMatch": {
+    "description": "Empty state when troubleshooting search matches nothing."
+  },
+  "tutorialsCategorySafety": "Safety",
+  "@tutorialsCategorySafety": {
+    "description": "Category label for safety tutorials."
+  },
+  "tutorialsCategoryCapture": "Capture",
+  "@tutorialsCategoryCapture": {
+    "description": "Category label for camera capture tutorials."
+  },
+  "tutorialsCategoryGuiding": "Guiding",
+  "@tutorialsCategoryGuiding": {
+    "description": "Category label for autoguiding tutorials."
+  },
+  "tutorialsCategoryAutomation": "Automation",
+  "@tutorialsCategoryAutomation": {
+    "description": "Category label for imaging automation tutorials."
+  },
+  "tutorialsCategoryPlateSolving": "Plate solving",
+  "@tutorialsCategoryPlateSolving": {
+    "description": "Category label for plate-solving tutorials."
+  },
+  "tutorialsCategoryPlanetaryProcessing": "Planetary & lunar",
+  "@tutorialsCategoryPlanetaryProcessing": {
+    "description": "Category label for planetary and lunar stacking/sharpening tutorials."
+  },
+  "tutorialsCategoryDeepSkyProcessing": "Deep-sky processing",
+  "@tutorialsCategoryDeepSkyProcessing": {
+    "description": "Category label for deep-sky calibration and stacking tutorials."
+  },
+  "tutorialsCategorySpectroscopy": "Spectroscopy",
+  "@tutorialsCategorySpectroscopy": {
+    "description": "Category label for spectroscopy tutorials."
+  },
+  "tutorialsCategoryWorkflow": "Workflow",
+  "@tutorialsCategoryWorkflow": {
+    "description": "Category label for end-to-end imaging workflow tutorials."
+  },
+  "tutorialsCategoryTroubleshooting": "Troubleshooting",
+  "@tutorialsCategoryTroubleshooting": {
+    "description": "Category label for troubleshooting index tutorials."
+  },
+  "targetDetailHowToImageHeading": "How to photograph this",
+  "@targetDetailHowToImageHeading": {
+    "description": "Section heading on TargetDetailPage linking to the matching imaging workflow and tutorials."
+  },
+  "targetDetailHowToImageM42": "Follow the complete M42 night workflow: polar alignment, guiding, dual-exposure sequence, and Siril stacking.",
+  "@targetDetailHowToImageM42": {
+    "description": "Description for M42 in the How to photograph this panel."
+  },
+  "targetDetailHowToImageDeepSky": "Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.",
+  "@targetDetailHowToImageDeepSky": {
+    "description": "Description for deep-sky objects in the How to photograph this panel."
+  },
+  "targetDetailHowToImagePlanetary": "Lucky imaging workflow: record high-frame-rate SER video in SharpCap, then stack and sharpen in AutoStakkert.",
+  "@targetDetailHowToImagePlanetary": {
+    "description": "Description for planets and the Moon in the How to photograph this panel."
+  },
+  "targetDetailHowToImageStar": "Capture stellar spectra or short exposures in SharpCap and reduce wavelength-calibrated profiles in BASS Project.",
+  "@targetDetailHowToImageStar": {
+    "description": "Description for stars in the How to photograph this panel."
+  },
+  "targetDetailOpenWorkflow": "Open workflow",
+  "@targetDetailOpenWorkflow": {
+    "description": "Primary button on TargetDetailPage opening the matched tutorial or workflow."
+  },
+  "targetDetailOpenTutorials": "Tutorial centre",
+  "@targetDetailOpenTutorials": {
+    "description": "Secondary button on TargetDetailPage opening the full tutorial centre."
   }
 }
