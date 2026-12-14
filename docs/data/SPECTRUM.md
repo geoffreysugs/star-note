@@ -1,0 +1,61 @@
+# 光譜觀測核心（`lib/core/spectrum/`）
+
+程式：
+- `lib/core/spectrum/spectral_lines.dart`：MK 光譜分類解析、關鍵吸收／發射／分子譜線波長、參考光譜輪廓
+- `lib/core/spectrum/spectral_limits.dart`：依設備口徑、光譜儀解析度與天空亮度估算光譜極限星等
+- `lib/core/spectrum/spectral_catalog.dart`：內建特殊光譜恆星（Be、碳星、Wolf-Rayet、M 型）與發射線星雲（行星狀星雲、H II 區）清單
+- `lib/core/spectrum/standard_star.dart`：A0V 校正標準星配對
+- `lib/core/spectrum/spectrum_plan.dart`：`SpectrumPlanner` 整晚光譜規劃（isolate 安全）
+
+測試：`test/core/spectrum/`。
+
+## 1. OBAFGKM 光譜型巡禮
+
+從 `CatalogDatabase` 載入 V ≤ 5.5 的 HYG 亮星，透過 `SpectralTypeParser.primaryClass` 依主光譜型分組為 O、B、A、F、G、K、M 七類（自動排除 `WC`/`WN`、`C`、`DA`、`sdB` 等非 OBAFGKM 符號）。
+
+對每一類候選星，於當晚可用暗夜時段（天文／航海夜採太陽高度 ≤ −12°；民用暮光夜 ≤ −6°；白夜 ≤ −0.833°；極晝則回傳空清單）以 10 分鐘步距批次呼叫 `AstroEngine.fixedHorizon` 計算高度：
+- 高度門檻預設 `15°`（低於 15° 大氣色散與消光會嚴重扭曲光譜斜率）。
+- 每點評分結合高度因子（15° → 50° smoothstep）與光譜星等餘裕 logistic（斜率 1.8），對非特殊／非複合光譜型給予小幅加權（×1.04），優先選出各型當晚高仰角、明亮且典型的代表星。
+- 若某型當晚無符合高度與設備極限之恆星，記錄於 `missingTourClasses`，不強行塞入不可觀測目標。
+
+## 2. 特殊光譜天體與發射線天體
+
+內建清單涵蓋南北半球四季代表目標，座標與星等對照 `assets/data/stars.json`、`assets/data/dso.json`（北天 V > 6.5 之 Wolf-Rayet 星採 SIMBAD / VIIth Catalogue of Galactic Wolf-Rayet Stars J2000 數值）：
+
+| 分類 | 代表目標 | 關鍵譜線（空氣波長，nm） |
+|---|---|---|
+| Be 星 | γ Cas、φ Per、ζ Tau、δ Sco、P Cyg 等 | Hα 656.3 發射、Hβ 486.1、He I 587.6（P Cyg 採 P Cygni 風輪廓） |
+| 碳星 | Y CVn (La Superba)、U Hya、TX Psc、UU Aur 等 | C₂ Swan 帶（473.7、516.5、563.6）、Na D 589.3、CN 692.5 |
+| Wolf-Rayet 星 | γ² Vel、θ Mus、WR 140、WR 137、WR 134、WR 6 等 | WC：C III/C IV 465.0、C III 569.6、C IV 580.8；WN：N III 464.0、He II 468.6 / 541.2 |
+| M 型星 | α Ori、α Sco、β And、α¹ Her、γ Cru、μ Cep 等 | TiO 分子帶（495.5、544.8、615.9、705.4）、Na D 589.3、Ca I 422.7 |
+| 行星狀星雲 | M57、M27、NGC 6543、NGC 6572、NGC 7009、NGC 7662、NGC 3242 等 | [O III] 500.7 / 495.9、Hβ 486.1、Hα 656.3、[N II] 658.4 |
+| H II 區 | M42、M8、M17、NGC 3372、NGC 2070 | Hα 656.3、[O III] 500.7 / 495.9、Hβ 486.1、[N II] 658.4、[S II] 672.4 |
+
+每條譜線皆標記 `requiresHighRes`（區分 R ≈ 100 透射光柵即可見與需 R ≈ 1000+ 才能解析之近距雙線／微弱線），並提供 `SpectralReferenceProfile` 供 T2.4 繪製 380–720 nm 參考光譜圖。
+
+## 3. A0V 校正標準星配對
+
+業餘光譜觀測需拍攝與目標**高度（大氣質量）接近**的 A0V 標準星，以求取儀器響應曲線並扣除大氣消光。
+
+`SpectralTypeParser.isA0VStandard` 從 HYG 亮星（V ≤ 5.5）篩選乾淨的主序 A0V 星（接受 `A0V`、`A0Vn`、`A0Vvar`、`A0V SB` 等；排除次巨星／巨星 `A0IV`/`A0III`、化學特殊星 `p`/`m`、發射星 `e` 及複合光譜 `+`）。
+
+`StandardStarMatcher.match` 於目標的 `bestTime` 計算所有候選 A0V 星地平座標：
+1. 排除目標本身（避免 Vega 配對自己）、低於 `minAltitudeDeg`（預設 15°）者，以及暗於當下連續譜極限星等者。
+2. 優先取 `|alt_standard − alt_target|` 最小者，同高度差時依亮度、與目標角距、ID 排序。
+
+## 4. 光譜極限星等與設備過濾
+
+光譜觀測將星光色散到數百至數千像素，極限星等遠亮於直接目視或成像。模型以 200 mm 口徑、暗空（SQM ≥ 21.0）、天頂為基準：
+
+    LM_zenith = base_200 + 5·log10(D / 200 mm) − (lightLoss − 0.4) − skyPenalty
+    LM(alt)   = LM_zenith − k·(X(alt) − 1)
+
+| 參數 | 透射光柵（R ≈ 100，如 Star Analyser 100） | 中高解析光譜儀（R ≈ 1000+） |
+|---|---|---|
+| `base_200`（連續譜恆星） | 9.5 mag | 7.5 mag |
+| 發射線星雲加成（能量集中於窄發射線） | +1.5 mag（11.0 mag） | +1.5 mag（9.0 mag） |
+| 天空亮度懲罰斜率（SQM < 21.0 時） | 0.35 mag / mpsas | 0.20 mag / mpsas |
+
+- 消光係數 `k` 沿用 `defaultExtinctionK = 0.20` mag/airmass，大氣質量 `X(alt)` 採 Kasten–Young 公式。
+- 若使用者尚未設定光譜設備（`SpectrographKind.none` 或無設備檔），自動以入門透射光柵（R ≈ 100）預估並標記 `isEstimatedWithDefaultGrating = true`；若為肉眼檔則以 80 mm 口徑預估並標記 `isEstimatedAperture = true`，供介面提示使用者前往設備設定。
+- 預設過濾掉無法達 `minAltitudeDeg` 或 `target.magnitude > LM(bestAlt)` 的目標，並於 `filteredOutCount` 記錄被濾除筆數。

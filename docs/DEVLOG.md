@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.3 光譜觀測核心（OBAFGKM 巡禮、特殊光譜天體、A0V 標準星配對與光譜極限過濾）
+- 光譜分類解析與譜線資料（`lib/core/spectrum/spectral_lines.dart`）：
+  - `SpectralTypeParser` 解析 HYG `sp` 字串為 `SpectralClass`（O/B/A/F/G/K/M），排除 `WC`/`WN`、`C`、`DA`、`sdB` 等非 OBAFGKM 符號；`isA0VStandard` 嚴格篩選主序 A0V 校正星（排除次巨星 `A0IV`、巨星、化學特殊 `p`/`m`、發射 `e` 與複合星）。
+  - `SpectralLines` 提供 OBAFGKM 各型、Be 星（Hα 發射與 P Cygni 風輪廓）、碳星（C₂ Swan 帶與 CN）、Wolf-Rayet 星（WC C III/C IV 與 WN He II/N III）、M 型星（TiO 分子帶）、行星狀星雲（[O III] 500.7/495.9 nm）與 H II 區（Hα/[O III]/Hβ/[N II]/[S II]）之空氣波長關鍵譜線（標記 `requiresHighRes`）與 380–720 nm `SpectralReferenceProfile`。
+- 光譜極限星等模型（`lib/core/spectrum/spectral_limits.dart`）：
+  - `SpectralLimitModel.forEquipment` 依設備口徑（對 200 mm 基準做 `5·log10(D/200)` 縮放）、`SpectrographKind`（透射光柵 R≈100 基準 9.5 mag；中高解析 R≈1000+ 基準 7.5 mag）、光學損失、天空亮度懲罰、大氣消光與發射線星雲 +1.5 mag 集中加成估算連續譜與發射線極限星等。
+  - 未設定光譜設備（`none` 或無設備檔）時自動以入門 R≈100 光柵預估（`isEstimatedWithDefaultGrating = true`），無望遠鏡口徑時以 80 mm 預估（`isEstimatedAperture = true`）。
+- 內建特殊光譜目錄與 A0V 標準星配對（`lib/core/spectrum/spectral_catalog.dart`、`standard_star.dart`）：
+  - 整理涵蓋南北半球四季的 14 顆 Be 星、10 顆碳星、8 顆 Wolf-Rayet 星（含北天 Cygnus WR 140/137/134 與南天 γ² Vel/θ Mus）、8 顆 M 型星、13 個行星狀星雲與 5 個 H II 區。
+  - `StandardStarMatcher.match` 於目標最佳觀測時刻批次計算 HYG 乾淨 A0V 標準星高度，排除目標本身、低於最小高度與暗於設備極限者，取 `|alt_std − alt_target|` 最小者配對。
+- 整晚光譜規劃器（`lib/core/spectrum/spectrum_plan.dart`、`spectrum.dart`）：
+  - `SpectrumPlanner.loadCatalogData` 由 `CatalogDatabase` 載入 V ≤ 5.5 亮星作為 OBAFGKM 候選與 A0V 標準星；`SpectrumPlanner.build`（純 Dart + FFI、isolate 安全）產出 O→M 巡禮（含 `missingTourClasses`）、特殊光譜與發射線清單，過濾不可行目標並記錄 `filteredOutCount`，亦完整處理極晝（`Darkness.polarDay`）。
+- 文件與測試（`docs/data/SPECTRUM.md`、`test/core/spectrum/`）：
+  - 撰寫 `docs/data/SPECTRUM.md` 記錄巡禮演算法、內建目錄、A0V 配對與光譜極限星等公式。
+  - 新增 18 項單元測試涵蓋光譜型解析與 A0V 過濾、關鍵譜線、極限星等錨點與單調性、台北冬夏夜與雪梨南半球實景規劃、設備極限過濾、未設光譜設備回退、特羅姆瑟極晝處理與 A0V 最小高度差暴力驗證。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 604 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.2 太陽觀測頁與強制安全須知流程
 - 太陽觀測狀態與接線（`lib/features/solar/solar_controller.dart`、`solar_format.dart`、`lib/app.dart`、`lib/main.dart`、`lib/features/tonight/tonight_page.dart`）：
   - 新增 `SolarController` 與 `SolarScope`，整合 `FileSolarSafetyStore`（`<appDir>/solar_safety.json`）、`SolarDayWindow`、`SolarEventsService`、`SolarActivityService` 與 `SolarImageryService`（快取存放於 `solar_cache`，無儲存目錄時自動退回記憶體模式）。
