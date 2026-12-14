@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import pathlib
+import sqlite3
 import urllib.request
 
 from fontTools import subset
@@ -69,13 +70,24 @@ def big5_common_text() -> str:
                 chars.append(bytes([lead, trail]).decode("big5"))
             except UnicodeDecodeError:
                 pass
-    punct = "，。、；：？！「」『』（）《》〈〉—…·～　°′″"
+    punct = "，。、；：？！「」『』（）《》〈〉—–−…·×±≤≥≈→～　°′″"
     ascii_ = "".join(chr(c) for c in range(0x20, 0x7F))
-    # Every character the app itself can show: UI strings and catalogue names
-    # (star names such as 昴宿 include characters outside the common set).
+    # Every character the app itself can show: UI strings, JSON data assets,
+    # and all Chinese catalogue names stored in catalog.sqlite (star names such
+    # as 昴宿 include characters outside Big5 level-1).
     extra = []
     for path in list((ROOT / "lib" / "l10n").glob("*.arb")) + list((ROOT / "assets" / "data").glob("*.json")):
         extra.append(path.read_text(encoding="utf-8"))
+    catalog_db = ROOT / "assets" / "data" / "catalog.sqlite"
+    if catalog_db.exists():
+        conn = sqlite3.connect(f"file:{catalog_db}?mode=ro", uri=True)
+        try:
+            for table in ("dso", "star"):
+                for col in ("zh", "zh_alt"):
+                    for (val,) in conn.execute(f"SELECT {col} FROM {table} WHERE {col} IS NOT NULL"):
+                        extra.append(str(val))
+        finally:
+            conn.close()
     return "".join(chars) + punct + ascii_ + "".join(extra)
 
 

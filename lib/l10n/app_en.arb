@@ -3374,6 +3374,14 @@
   "@exportAction": {
     "description": "Primary button that writes the CSV or PDF file."
   },
+  "exportChooseLocationAction": "Choose save location…",
+  "@exportChooseLocationAction": {
+    "description": "Primary button on Android that opens the system save-file picker."
+  },
+  "exportCancelled": "Export cancelled.",
+  "@exportCancelled": {
+    "description": "Calm status note shown when the user dismisses the system save-file picker."
+  },
   "exportWorking": "Exporting…",
   "@exportWorking": {
     "description": "Button label while generating and writing the export file."
@@ -3418,6 +3426,14 @@
         "type": "String"
       }
     }
+  },
+  "exportErrorFileInUse": "The file is open in another program. Close it and try again.",
+  "@exportErrorFileInUse": {
+    "description": "Localized error shown when the target file is locked by another application."
+  },
+  "exportErrorAccessDenied": "Permission denied for this folder. Choose another folder.",
+  "@exportErrorAccessDenied": {
+    "description": "Localized error shown when the user lacks write permission for the target folder."
   },
   "exportSheetTitle": "Observing Sheet",
   "@exportSheetTitle": {
@@ -3557,6 +3573,14 @@
   "exportColDecJ2000": "Dec (J2000)",
   "@exportColDecJ2000": {
     "description": "CSV/PDF column header for J2000 declination."
+  },
+  "exportColRaDeg": "RA (deg)",
+  "@exportColRaDeg": {
+    "description": "CSV numeric column header for J2000 right ascension in decimal degrees."
+  },
+  "exportColDecDeg": "Dec (deg)",
+  "@exportColDecDeg": {
+    "description": "CSV numeric column header for J2000 declination in decimal degrees."
   },
   "exportColScheduledWindow": "Scheduled Window",
   "@exportColScheduledWindow": {

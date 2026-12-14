@@ -23,65 +23,97 @@ abstract final class ObservingCsvExporter {
 
   /// Encodes [data] as an RFC 4180 CSV string (without BOM) using CRLF line
   /// endings.
+  ///
+  /// Text cells pass through [neutralizeFormula] so spreadsheet applications
+  /// (such as Excel) do not interpret strings starting with `+`, `-`, `=`, `@`,
+  /// `\t`, or `\r` (for example `+22° 00′ 52″` declination) as formulas, while
+  /// dedicated numeric columns (`RA (deg)`, `Dec (deg)`, `Magnitude`, etc.)
+  /// stay plain numbers for sorting.
   static String encodeString(ObservingSheetData data) {
     final ExportLabels l = data.labels;
     final StringBuffer buf = StringBuffer();
 
-    _writeRow(buf, <String>[
-      l.colOrder,
-      l.colDesignation,
-      l.colSecondaryDesignation,
-      l.colName,
-      l.colType,
-      l.colConstellation,
-      l.colMagnitude,
-      l.colSurfaceBrightness,
-      l.colAngularSize,
-      l.colRaJ2000,
-      l.colDecJ2000,
-      l.colScheduledWindow,
-      l.colBestTime,
-      l.colAltitudeDeg,
-      l.colAzimuthDeg,
-      l.colDirection,
-      l.colPeakAltitudeDeg,
-      l.colPeakTime,
-      l.colAirmass,
-      l.colScore,
-      l.colVisibleWindows,
-      l.colLimitingFactor,
-      l.colNotes,
-    ]);
+    _writeRow(
+      buf,
+      <String>[
+        l.colOrder,
+        l.colDesignation,
+        l.colSecondaryDesignation,
+        l.colName,
+        l.colType,
+        l.colConstellation,
+        l.colMagnitude,
+        l.colSurfaceBrightness,
+        l.colAngularSize,
+        l.colRaJ2000,
+        l.colDecJ2000,
+        l.colRaDeg,
+        l.colDecDeg,
+        l.colScheduledWindow,
+        l.colBestTime,
+        l.colAltitudeDeg,
+        l.colAzimuthDeg,
+        l.colDirection,
+        l.colPeakAltitudeDeg,
+        l.colPeakTime,
+        l.colAirmass,
+        l.colScore,
+        l.colVisibleWindows,
+        l.colLimitingFactor,
+        l.colNotes,
+      ].map(neutralizeFormula).toList(growable: false),
+    );
 
     for (final ExportTargetRow r in data.rows) {
       _writeRow(buf, <String>[
         r.scheduleOrder?.toString() ?? '',
-        r.designation,
-        r.secondaryDesignation ?? '',
-        r.name,
-        r.objectType,
-        r.constellation ?? '',
+        neutralizeFormula(r.designation),
+        neutralizeFormula(r.secondaryDesignation ?? ''),
+        neutralizeFormula(r.name),
+        neutralizeFormula(r.objectType),
+        neutralizeFormula(r.constellation ?? ''),
         _decimal(r.magnitude, 1),
         r.surfaceBrightness == null ? '' : _decimal(r.surfaceBrightness!, 1),
-        r.angularSize ?? '',
-        r.raJ2000,
-        r.decJ2000,
-        r.scheduledWindow ?? '',
-        r.bestTime,
+        neutralizeFormula(r.angularSize ?? ''),
+        neutralizeFormula(r.raJ2000),
+        neutralizeFormula(r.decJ2000),
+        r.raDeg == null ? '' : _decimal(r.raDeg!, 4),
+        r.decDeg == null ? '' : _decimal(r.decDeg!, 4),
+        neutralizeFormula(r.scheduledWindow ?? ''),
+        neutralizeFormula(r.bestTime),
         _decimal(r.altitudeDeg, 1),
         _decimal(r.azimuthDeg, 1),
-        r.compass,
+        neutralizeFormula(r.compass),
         _decimal(r.peakAltitudeDeg, 1),
-        r.peakTime ?? '',
+        neutralizeFormula(r.peakTime ?? ''),
         r.airmass == null ? '' : _decimal(r.airmass!, 2),
         r.score.toString(),
-        r.visibleWindows ?? '',
-        r.limitingFactor ?? '',
-        r.note ?? '',
+        neutralizeFormula(r.visibleWindows ?? ''),
+        neutralizeFormula(r.limitingFactor ?? ''),
+        neutralizeFormula(r.note ?? ''),
       ]);
     }
 
     return buf.toString();
+  }
+
+  /// Neutralizes leading characters (`=`, `+`, `-`, `@`, `\t`, `\r`) that
+  /// spreadsheet applications treat as formula prefixes (OWASP CSV injection
+  /// guidance).
+  static String neutralizeFormula(String value) {
+    if (value.isEmpty) {
+      return value;
+    }
+    final int first = value.codeUnitAt(0);
+    if (first == 0x3D /* = */ ||
+        first == 0x2B /* + */ ||
+        first == 0x2D /* - */ ||
+        first == 0x40 /* @ */ ||
+        first == 0x09 /* \t */ ||
+        first == 0x0D /* \r */ ) {
+      return "'$value";
+    }
+    return value;
   }
 
   /// Escapes a single cell according to RFC 4180.

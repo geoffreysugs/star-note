@@ -1,6 +1,8 @@
 #include "flutter_window.h"
 
+#include <knownfolders.h>
 #include <shellapi.h>
+#include <shlobj.h>
 
 #include <algorithm>
 #include <cctype>
@@ -41,6 +43,21 @@ std::wstring Utf8ToWide(const std::string& input) {
   std::wstring out(static_cast<size_t>(len), L'\0');
   MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, input.data(),
                       static_cast<int>(input.size()), out.data(), len);
+  return out;
+}
+
+std::string WideToUtf8(const wchar_t* input) {
+  if (input == nullptr || *input == L'\0') {
+    return std::string();
+  }
+  int len = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, input, -1,
+                                nullptr, 0, nullptr, nullptr);
+  if (len <= 1) {
+    return std::string();
+  }
+  std::string out(static_cast<size_t>(len - 1), '\0');
+  WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, input, -1, out.data(),
+                      len - 1, nullptr, nullptr);
   return out;
 }
 
@@ -147,6 +164,35 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
+  export_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "io.starnote/export",
+          &flutter::StandardMethodCodec::GetInstance());
+  export_channel_->SetMethodCallHandler(
+      [](const flutter::MethodCall<flutter::EncodableValue>& call,
+         std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+             result) {
+        if (call.method_name() == "getDocumentsDirectory") {
+          PWSTR wide_path = nullptr;
+          HRESULT hr = SHGetKnownFolderPath(
+              FOLDERID_Documents, KF_FLAG_DEFAULT, nullptr, &wide_path);
+          std::string utf8_path;
+          if (SUCCEEDED(hr) && wide_path != nullptr) {
+            utf8_path = WideToUtf8(wide_path);
+          }
+          if (wide_path != nullptr) {
+            CoTaskMemFree(wide_path);
+          }
+          if (!utf8_path.empty()) {
+            result->Success(flutter::EncodableValue(utf8_path));
+          } else {
+            result->Success();
+          }
+          return;
+        }
+        result->NotImplemented();
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -162,6 +208,10 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (export_channel_) {
+    export_channel_->SetMethodCallHandler(nullptr);
+    export_channel_ = nullptr;
+  }
   if (links_channel_) {
     links_channel_->SetMethodCallHandler(nullptr);
     links_channel_ = nullptr;

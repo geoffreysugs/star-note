@@ -2457,6 +2457,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportAction => 'Export file';
 
   @override
+  String get exportChooseLocationAction => 'Choose save location…';
+
+  @override
+  String get exportCancelled => 'Export cancelled.';
+
+  @override
   String get exportWorking => 'Exporting…';
 
   @override
@@ -2483,6 +2489,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportErrorWriteFailed(String reason) {
     return 'Could not write the file: $reason';
   }
+
+  @override
+  String get exportErrorFileInUse =>
+      'The file is open in another program. Close it and try again.';
+
+  @override
+  String get exportErrorAccessDenied =>
+      'Permission denied for this folder. Choose another folder.';
 
   @override
   String get exportSheetTitle => 'Observing Sheet';
@@ -2582,6 +2596,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportColDecJ2000 => 'Dec (J2000)';
+
+  @override
+  String get exportColRaDeg => 'RA (deg)';
+
+  @override
+  String get exportColDecDeg => 'Dec (deg)';
 
   @override
   String get exportColScheduledWindow => 'Scheduled Window';

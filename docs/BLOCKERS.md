@@ -33,3 +33,7 @@
   2. 執行 `flutter build windows --release` 與 `iscc packaging\windows\star_note.iss`，確認安裝程式編譯無錯誤。
   3. 執行產出的 `build\windows\installer\StarNote-1.0.0-windows-x64-setup.exe`，確認可以安裝與正常啟動，且解除安裝後 `%APPDATA%\io.starnote\Star Note` 仍然保留。
   4. 回報結果。
+- [ ] B17 Android 實機驗證 SAF 匯出（對應審查 2c4e3c2／T2.8，v1.0 發布前）：
+  1. 以 `C:\star` 建置 APK 裝至 Android 實機或模擬器，於今晚頁開啟「匯出」對話框。
+  2. 確認不顯示手動資料夾欄位、主按鈕顯示「選擇儲存位置…」，分別測試匯出 PDF／CSV 至下載資料夾並以系統檔案管理員開啟確認內容無缺字。
+  3. 測試在系統儲存選擇器按返回取消時，畫面平靜顯示「已取消匯出。」而非錯誤訊息。

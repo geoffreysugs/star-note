@@ -1,11 +1,10 @@
 // Data models, localized label bundle, and filename helpers for exporting
 // Tonight's observing list and schedule to CSV and printable PDF.
 
+import 'dart:io';
+
 import '../astro/night.dart';
-import '../astro/types.dart';
-import '../geo/time_zone_rules.dart';
 import '../plan/tonight_plan.dart';
-import '../sky/observability.dart';
 
 /// Supported observing-list export file formats.
 enum ExportFormat {
@@ -72,6 +71,8 @@ class ExportLabels {
     required this.colAngularSize,
     required this.colRaJ2000,
     required this.colDecJ2000,
+    required this.colRaDeg,
+    required this.colDecDeg,
     required this.colScheduledWindow,
     required this.colBestTime,
     required this.colAltitudeDeg,
@@ -136,6 +137,8 @@ class ExportLabels {
   final String colAngularSize;
   final String colRaJ2000;
   final String colDecJ2000;
+  final String colRaDeg;
+  final String colDecDeg;
   final String colScheduledWindow;
   final String colBestTime;
   final String colAltitudeDeg;
@@ -161,163 +164,6 @@ class ExportLabels {
   final String Function(Darkness darkness) darknessLabel;
   final String Function(bool isWaxing, int percent) moonSummary;
   final String Function(int bortle) bortleLabel;
-
-  /// English fallback labels (also convenient for pure-Dart unit tests).
-  static final ExportLabels en = ExportLabels(
-    appTitle: 'Star Note',
-    documentTitle: 'Observing Sheet',
-    scheduleHeading: 'Scheduled Observing Order',
-    listHeading: 'Observing List',
-    metaSite: 'Site',
-    metaDate: 'Date',
-    metaSky: 'Sky & Conditions',
-    metaMoon: 'Moon',
-    metaEquipment: 'Equipment',
-    metaDarkWindow: 'Dark window',
-    metaNoDarkWindow: 'No dark window',
-    metaMoonBelowDark: 'Below horizon during dark hours',
-    metaMoonRise: (String t) => 'Rise $t',
-    metaMoonSet: (String t) => 'Set $t',
-    metaMoonMaxAlt: (int alt) => 'Max alt $alt°',
-    metaScope: 'List',
-    twilightSunset: 'Sunset',
-    twilightCivilDusk: 'Civil dusk',
-    twilightNauticalDusk: 'Nautical dusk',
-    twilightAstroDusk: 'Astro dusk',
-    twilightAstroDawn: 'Astro dawn',
-    twilightNauticalDawn: 'Nautical dawn',
-    twilightCivilDawn: 'Civil dawn',
-    twilightSunrise: 'Sunrise',
-    colOrder: 'Order',
-    colDesignation: 'Designation',
-    colSecondaryDesignation: 'Secondary ID',
-    colName: 'Name',
-    colType: 'Type',
-    colConstellation: 'Constellation',
-    colMagnitude: 'Magnitude',
-    colSurfaceBrightness: 'Surface Brightness',
-    colAngularSize: 'Angular Size',
-    colRaJ2000: 'RA (J2000)',
-    colDecJ2000: 'Dec (J2000)',
-    colScheduledWindow: 'Scheduled Window',
-    colBestTime: 'Best Time',
-    colAltitudeDeg: 'Altitude (deg)',
-    colAzimuthDeg: 'Azimuth (deg)',
-    colDirection: 'Direction',
-    colPeakAltitudeDeg: 'Peak Alt (deg)',
-    colPeakTime: 'Peak Time',
-    colAirmass: 'Airmass',
-    colScore: 'Score',
-    colVisibleWindows: 'Visible Windows',
-    colLimitingFactor: 'Limiting Factor',
-    colNotes: 'Notes',
-    pdfColTime: 'Time',
-    pdfColTarget: 'Target',
-    pdfColAltAz: 'Alt / Dir',
-    pdfColLog: 'Log',
-    pdfColWindow: 'Best / Window',
-    pdfColAltAir: 'Alt / Air',
-    pdfEmptyList: 'No targets match this export selection.',
-    pdfPageOf: (int page, int total) => 'Page $page / $total',
-    suitabilitySummary: (NightSuitability rating, int score) {
-      final String label = switch (rating) {
-        NightSuitability.excellent => 'Excellent',
-        NightSuitability.good => 'Good',
-        NightSuitability.fair => 'Fair',
-        NightSuitability.poor => 'Poor',
-        NightSuitability.daylight => 'Polar day',
-      };
-      return '$label ($score/100)';
-    },
-    darknessLabel: (Darkness d) => switch (d) {
-      Darkness.astronomical => 'Astronomical dark',
-      Darkness.nautical => 'Nautical twilight',
-      Darkness.civil => 'Civil twilight',
-      Darkness.bright => 'Bright night',
-      Darkness.polarDay => 'Polar day',
-    },
-    moonSummary: (bool waxing, int pct) =>
-        waxing ? 'Waxing $pct%' : 'Waning $pct%',
-    bortleLabel: (int b) => 'Bortle $b',
-  );
-
-  /// Traditional Chinese fallback labels for pure-Dart unit tests.
-  static final ExportLabels zhTw = ExportLabels(
-    appTitle: '觀星手帖',
-    documentTitle: '觀測清單與行程表',
-    scheduleHeading: '整晚行程表',
-    listHeading: '觀測清單',
-    metaSite: '地點',
-    metaDate: '日期',
-    metaSky: '夜空與條件',
-    metaMoon: '月相',
-    metaEquipment: '設備',
-    metaDarkWindow: '暗夜時段',
-    metaNoDarkWindow: '無暗夜時段',
-    metaMoonBelowDark: '暗夜時段月亮在地平線下',
-    metaMoonRise: (String t) => '月出 $t',
-    metaMoonSet: (String t) => '月落 $t',
-    metaMoonMaxAlt: (int alt) => '最高仰角 $alt°',
-    metaScope: '匯出範圍',
-    twilightSunset: '日落',
-    twilightCivilDusk: '民用暮',
-    twilightNauticalDusk: '航海暮',
-    twilightAstroDusk: '天文暮',
-    twilightAstroDawn: '天文曙',
-    twilightNauticalDawn: '航海曙',
-    twilightCivilDawn: '民用曙',
-    twilightSunrise: '日出',
-    colOrder: '順序',
-    colDesignation: '編號',
-    colSecondaryDesignation: '副編號',
-    colName: '名稱',
-    colType: '類型',
-    colConstellation: '星座',
-    colMagnitude: '星等',
-    colSurfaceBrightness: '表面亮度',
-    colAngularSize: '視大小',
-    colRaJ2000: '赤經 (J2000)',
-    colDecJ2000: '赤緯 (J2000)',
-    colScheduledWindow: '排程時段',
-    colBestTime: '最佳時間',
-    colAltitudeDeg: '仰角 (°)',
-    colAzimuthDeg: '方位角 (°)',
-    colDirection: '方位',
-    colPeakAltitudeDeg: '最高仰角 (°)',
-    colPeakTime: '最高時間',
-    colAirmass: '大氣質量',
-    colScore: '評分',
-    colVisibleWindows: '可見時段',
-    colLimitingFactor: '主要限制',
-    colNotes: '觀測備註',
-    pdfColTime: '時段',
-    pdfColTarget: '目標',
-    pdfColAltAz: '仰角 / 方位',
-    pdfColLog: '紀錄',
-    pdfColWindow: '最佳 / 可見時段',
-    pdfColAltAir: '仰角 / 氣團',
-    pdfEmptyList: '目前範圍沒有可匯出的目標。',
-    pdfPageOf: (int page, int total) => '第 $page / $total 頁',
-    suitabilitySummary: (NightSuitability rating, int score) {
-      final String label = switch (rating) {
-        NightSuitability.excellent => '極佳',
-        NightSuitability.good => '良好',
-        NightSuitability.fair => '普通',
-        NightSuitability.poor => '偏弱',
-        NightSuitability.daylight => '極晝',
-      };
-      return '$label ($score/100)';
-    },
-    darknessLabel: (Darkness d) => switch (d) {
-      Darkness.astronomical => '天文黑夜',
-      Darkness.nautical => '航海暮光',
-      Darkness.civil => '民用暮光',
-      Darkness.bright => '白夜',
-      Darkness.polarDay => '極晝',
-    },
-    moonSummary: (bool waxing, int pct) => waxing ? '漸盈 $pct%' : '漸虧 $pct%',
-    bortleLabel: (int b) => 'Bortle $b 級',
-  );
 }
 
 /// One target row ready for CSV and PDF output.
@@ -335,6 +181,8 @@ class ExportTargetRow {
     required this.compass,
     required this.peakAltitudeDeg,
     required this.score,
+    this.raDeg,
+    this.decDeg,
     this.scheduleOrder,
     this.secondaryDesignation,
     this.alternateName,
@@ -362,6 +210,8 @@ class ExportTargetRow {
   final String? angularSize;
   final String raJ2000;
   final String decJ2000;
+  final double? raDeg;
+  final double? decDeg;
   final String? scheduledWindow;
   final String bestTime;
   final double altitudeDeg;
@@ -389,33 +239,6 @@ class ObservingSheetData {
     required this.generatedAtUtc,
   });
 
-  /// Helper for pure-Dart callers and tests to build [ObservingSheetData]
-  /// directly from a [TonightPlan] without Flutter localization objects.
-  factory ObservingSheetData.fromPlan({
-    required TonightPlan plan,
-    required String equipmentLabel,
-    required String scopeLabel,
-    required ExportLabels labels,
-    List<PlannedTarget>? targets,
-    bool preferChinese = false,
-    DateTime? generatedAtUtc,
-  }) {
-    final List<PlannedTarget> source = targets ?? plan.query();
-    final String tz = plan.site.timeZoneId;
-    final List<ExportTargetRow> rows = <ExportTargetRow>[
-      for (final PlannedTarget t in source)
-        _buildRow(t, tz, preferChinese: preferChinese),
-    ];
-    return ObservingSheetData(
-      plan: plan,
-      equipmentLabel: equipmentLabel,
-      scopeLabel: scopeLabel,
-      labels: labels,
-      rows: rows,
-      generatedAtUtc: (generatedAtUtc ?? DateTime.now()).toUtc(),
-    );
-  }
-
   final TonightPlan plan;
   final String equipmentLabel;
   final String scopeLabel;
@@ -435,250 +258,6 @@ class ObservingSheetData {
         );
     return scheduled;
   }
-
-  static ExportTargetRow _buildRow(
-    PlannedTarget t,
-    String timeZoneId, {
-    required bool preferChinese,
-  }) {
-    final CatalogCandidate c = t.candidate;
-    final String name = _plainDisplayName(c, preferChinese: preferChinese);
-    final String? altName = _plainAlternateName(
-      c,
-      preferChinese: preferChinese,
-    );
-    final String? scheduledWindow = t.scheduled == null
-        ? null
-        : '${_localClock(t.scheduled!.start, timeZoneId)}–'
-              '${_localClock(t.scheduled!.end, timeZoneId)}';
-    final String? visibleWindows = t.visibleSpans.isEmpty
-        ? null
-        : t.visibleSpans
-              .map(
-                (s) =>
-                    '${_localClock(s.start, timeZoneId)}–'
-                    '${_localClock(s.end, timeZoneId)}',
-              )
-              .join('; ');
-    return ExportTargetRow(
-      scheduleOrder: t.scheduleIndex == null ? null : t.scheduleIndex! + 1,
-      designation: c.designation,
-      secondaryDesignation: c.secondaryDesignation,
-      name: name,
-      alternateName: altName,
-      objectType: _plainObjectType(c, preferChinese: preferChinese),
-      constellation: c.constellation,
-      magnitude: t.magnitude,
-      surfaceBrightness: t.surfaceBrightness,
-      angularSize: _plainAngularSize(c.photometry),
-      raJ2000: formatRaAscii(t.raHours),
-      decJ2000: formatDec(t.decDeg),
-      scheduledWindow: scheduledWindow,
-      bestTime: _localClock(t.bestTime, timeZoneId),
-      altitudeDeg: t.effectivePosition.altitudeDeg,
-      azimuthDeg: t.effectivePosition.azimuthDeg,
-      compass: _plainCompass(t.compassDirection, preferChinese: preferChinese),
-      peakAltitudeDeg: t.peakAltitudeDeg,
-      peakTime: t.peakTime == null
-          ? null
-          : _localClock(t.peakTime!, timeZoneId),
-      airmass: t.bestAirmass,
-      score: t.bestScore.round(),
-      visibleWindows: visibleWindows,
-      limitingFactor: _plainLimitingFactor(
-        t.bestLimitingFactor,
-        preferChinese: preferChinese,
-      ),
-    );
-  }
-
-  static String _localClock(DateTime utc, String timeZoneId) {
-    final DateTime t = utc.toUtc();
-    final DateTime local = t.add(TimeZoneRules.offsetAt(timeZoneId, t));
-    final String hh = local.hour.toString().padLeft(2, '0');
-    final String mm = local.minute.toString().padLeft(2, '0');
-    return '$hh:$mm';
-  }
-
-  static String formatRaAscii(double hours) {
-    double wrapped = hours % 24;
-    if (wrapped < 0) {
-      wrapped += 24;
-    }
-    int tenths = (wrapped * 36000).round();
-    tenths %= 24 * 36000;
-    final int h = tenths ~/ 36000;
-    final int m = (tenths % 36000) ~/ 600;
-    final int s = tenths % 600;
-    return '${h.toString().padLeft(2, '0')}h '
-        '${m.toString().padLeft(2, '0')}m '
-        '${(s ~/ 10).toString().padLeft(2, '0')}.${s % 10}s';
-  }
-
-  static String formatDec(double degrees) {
-    final String sign = degrees < 0 ? '-' : '+';
-    final int arcsec = (degrees.abs() * 3600).round();
-    final int d = arcsec ~/ 3600;
-    final int m = (arcsec % 3600) ~/ 60;
-    final int s = arcsec % 60;
-    return '$sign${d.toString().padLeft(2, '0')}° '
-        '${m.toString().padLeft(2, '0')}′ '
-        '${s.toString().padLeft(2, '0')}″';
-  }
-
-  static String _plainDisplayName(
-    CatalogCandidate c, {
-    required bool preferChinese,
-  }) {
-    if (c.solarSystemBody != null) {
-      return _plainBodyName(c.solarSystemBody!, preferChinese: preferChinese);
-    }
-    if (preferChinese && c.chineseName != null && c.chineseName!.isNotEmpty) {
-      return c.chineseName!;
-    }
-    if (c.englishName != null && c.englishName!.isNotEmpty) {
-      return c.englishName!;
-    }
-    if (c.chineseName != null && c.chineseName!.isNotEmpty) {
-      return c.chineseName!;
-    }
-    return c.designation;
-  }
-
-  static String? _plainAlternateName(
-    CatalogCandidate c, {
-    required bool preferChinese,
-  }) {
-    if (c.solarSystemBody != null) {
-      return null;
-    }
-    final String? en = c.englishName?.trim();
-    final String? zh = c.chineseName?.trim();
-    if (en == null || en.isEmpty || zh == null || zh.isEmpty || en == zh) {
-      return null;
-    }
-    return preferChinese ? en : zh;
-  }
-
-  static String _plainBodyName(Body body, {required bool preferChinese}) {
-    if (preferChinese) {
-      return switch (body) {
-        Body.sun => '太陽',
-        Body.moon => '月球',
-        Body.mercury => '水星',
-        Body.venus => '金星',
-        Body.mars => '火星',
-        Body.jupiter => '木星',
-        Body.saturn => '土星',
-        Body.uranus => '天王星',
-        Body.neptune => '海王星',
-        Body.pluto => '冥王星',
-      };
-    }
-    return switch (body) {
-      Body.sun => 'Sun',
-      Body.moon => 'Moon',
-      Body.mercury => 'Mercury',
-      Body.venus => 'Venus',
-      Body.mars => 'Mars',
-      Body.jupiter => 'Jupiter',
-      Body.saturn => 'Saturn',
-      Body.uranus => 'Uranus',
-      Body.neptune => 'Neptune',
-      Body.pluto => 'Pluto',
-    };
-  }
-
-  static String _plainObjectType(
-    CatalogCandidate c, {
-    required bool preferChinese,
-  }) {
-    if (c.solarSystemBody == Body.moon) {
-      return preferChinese ? '月球' : 'Moon';
-    }
-    if (c.solarSystemBody != null) {
-      return preferChinese ? '行星' : 'Planet';
-    }
-    if (preferChinese) {
-      return switch (c.category) {
-        TargetCategory.planet => '行星',
-        TargetCategory.galaxy => '星系',
-        TargetCategory.nebula => '星雲',
-        TargetCategory.cluster => '星團',
-        TargetCategory.star => '恆星',
-      };
-    }
-    return switch (c.category) {
-      TargetCategory.planet => 'Planet',
-      TargetCategory.galaxy => 'Galaxy',
-      TargetCategory.nebula => 'Nebula',
-      TargetCategory.cluster => 'Cluster',
-      TargetCategory.star => 'Star',
-    };
-  }
-
-  static String? _plainAngularSize(TargetPhotometry? p) {
-    if (p == null || !p.isExtended || p.majorArcmin == null) {
-      return null;
-    }
-    String fmt(double arcmin) {
-      if (arcmin >= 60) {
-        return '${(arcmin / 60).toStringAsFixed(1)}°';
-      }
-      if (arcmin >= 10) {
-        return '${arcmin.round()}′';
-      }
-      return '${arcmin.toStringAsFixed(1)}′';
-    }
-
-    final double maj = p.majorArcmin!;
-    final double? min = p.minorArcmin;
-    if (min != null && (maj - min).abs() >= 0.1) {
-      return '${fmt(maj)} × ${fmt(min)}';
-    }
-    return fmt(maj);
-  }
-
-  static String _plainCompass(
-    CompassDirection d, {
-    required bool preferChinese,
-  }) {
-    if (preferChinese) {
-      return switch (d) {
-        CompassDirection.n => '北',
-        CompassDirection.ne => '東北',
-        CompassDirection.e => '東',
-        CompassDirection.se => '東南',
-        CompassDirection.s => '南',
-        CompassDirection.sw => '西南',
-        CompassDirection.w => '西',
-        CompassDirection.nw => '西北',
-      };
-    }
-    return switch (d) {
-      CompassDirection.n => 'N',
-      CompassDirection.ne => 'NE',
-      CompassDirection.e => 'E',
-      CompassDirection.se => 'SE',
-      CompassDirection.s => 'S',
-      CompassDirection.sw => 'SW',
-      CompassDirection.w => 'W',
-      CompassDirection.nw => 'NW',
-    };
-  }
-
-  static String? _plainLimitingFactor(
-    LimitingFactor f, {
-    required bool preferChinese,
-  }) => switch (f) {
-    LimitingFactor.none => null,
-    LimitingFactor.altitude => preferChinese ? '仰角偏低' : 'Low altitude',
-    LimitingFactor.twilight => preferChinese ? '暮光影響' : 'Twilight',
-    LimitingFactor.moonlight => preferChinese ? '月光干擾' : 'Moonlight',
-    LimitingFactor.skyBrightness => preferChinese ? '光害較重' : 'Light pollution',
-    LimitingFactor.aperture => preferChinese ? '口徑限制' : 'Aperture limit',
-    LimitingFactor.weather => preferChinese ? '天氣受限' : 'Weather',
-  };
 }
 
 /// Safe filename generation and sanitization for exported observing sheets.
@@ -738,5 +317,43 @@ abstract final class ExportFileNamer {
       return null;
     }
     return '$safeStem$ext';
+  }
+
+  /// Returns a non-colliding filename using [exists] (pure helper for tests).
+  ///
+  /// If [fileName] does not exist, returns [fileName] unchanged. Otherwise
+  /// appends `_2`, `_3`, ... before the file extension until an unused name is
+  /// found.
+  static String uniqueFileName(
+    String fileName,
+    bool Function(String candidate) exists,
+  ) {
+    if (!exists(fileName)) {
+      return fileName;
+    }
+    final int dot = fileName.lastIndexOf('.');
+    final String stem = dot > 0 ? fileName.substring(0, dot) : fileName;
+    final String ext = dot > 0 ? fileName.substring(dot) : '';
+    int suffix = 2;
+    while (true) {
+      final String candidate = '${stem}_$suffix$ext';
+      if (!exists(candidate)) {
+        return candidate;
+      }
+      suffix++;
+    }
+  }
+
+  /// Returns a filename inside [dir] that does not collide with an existing
+  /// file on disk.
+  static String uniqueName(Directory dir, String fileName) {
+    final String sep = Platform.pathSeparator;
+    final String base = dir.path.endsWith(sep)
+        ? dir.path.substring(0, dir.path.length - 1)
+        : dir.path;
+    return uniqueFileName(
+      fileName,
+      (String candidate) => File('$base$sep$candidate').existsSync(),
+    );
   }
 }

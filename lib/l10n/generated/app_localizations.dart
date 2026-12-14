@@ -4374,6 +4374,18 @@ abstract class AppLocalizations {
   /// **'Export file'**
   String get exportAction;
 
+  /// Primary button on Android that opens the system save-file picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose save location…'**
+  String get exportChooseLocationAction;
+
+  /// Calm status note shown when the user dismisses the system save-file picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Export cancelled.'**
+  String get exportCancelled;
+
   /// Button label while generating and writing the export file.
   ///
   /// In en, this message translates to:
@@ -4421,6 +4433,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not write the file: {reason}'**
   String exportErrorWriteFailed(String reason);
+
+  /// Localized error shown when the target file is locked by another application.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is open in another program. Close it and try again.'**
+  String get exportErrorFileInUse;
+
+  /// Localized error shown when the user lacks write permission for the target folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied for this folder. Choose another folder.'**
+  String get exportErrorAccessDenied;
 
   /// Main document title on the exported PDF sheet.
   ///
@@ -4607,6 +4631,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dec (J2000)'**
   String get exportColDecJ2000;
+
+  /// CSV numeric column header for J2000 right ascension in decimal degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'RA (deg)'**
+  String get exportColRaDeg;
+
+  /// CSV numeric column header for J2000 declination in decimal degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec (deg)'**
+  String get exportColDecDeg;
 
   /// CSV column header for scheduled observing interval.
   ///

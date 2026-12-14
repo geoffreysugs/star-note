@@ -1,9 +1,10 @@
 import 'dart:async' show unawaited;
 import 'dart:convert' show latin1, utf8;
-import 'dart:typed_data';
+import 'dart:io' show FileSystemException, OSError;
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
@@ -22,7 +23,9 @@ import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/tonight/export_dialog.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
+import 'package:star_note/features/tonight/tonight_format.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 class _FakeDataSource implements TonightDataSource {
@@ -392,6 +395,213 @@ void main() {
         }
       }
       expect(nonRedPixels, 0, reason: 'Red-light mode must have G=0 and B=0');
+    },
+  );
+
+  test('buildLocalizedSheetData uses zh_TW ARB labels for CSV header and first row', () {
+    const Locale zhTw = Locale('zh', 'TW');
+    final AppLocalizations l10n = lookupAppLocalizations(zhTw);
+    final TonightPlan plan = TonightPlanner.build(
+      site: _site,
+      eveningDate: const LocalDate(2026, 12, 14),
+      instrument: Instrument.telescope(apertureMm: 150),
+      darkSky: SkyBrightness.fromBortle(3),
+      candidates: _candidates(),
+    );
+    final EquipmentBook eqBook = EquipmentBook(
+      profiles: <EquipmentProfile>[
+        EquipmentProfile(
+          id: 'newton150',
+          name: '150 mm f/5',
+          opticsKind: OpticsKind.telescope,
+          apertureMm: 150,
+          focalLengthMm: 750,
+        ),
+      ],
+      selectedId: 'newton150',
+    );
+    final List<PlannedTarget> targets = plan.query();
+    expect(targets, isNotEmpty);
+
+    final ObservingSheetData sheet = buildLocalizedSheetData(
+      plan: plan,
+      targets: targets,
+      equipmentBook: eqBook,
+      scopeLabel: l10n.exportScopeAllVisible(targets.length),
+      l10n: l10n,
+      locale: zhTw,
+    );
+
+    final String csv = ObservingCsvExporter.encodeString(sheet);
+    final List<String> lines = csv.trimRight().split('\r\n');
+    expect(lines.length, targets.length + 1);
+
+    final List<String> headers = lines.first.split(',');
+    expect(headers.length, 25);
+    expect(headers[0], l10n.exportColOrder);
+    expect(headers[1], l10n.exportColDesignation);
+    expect(headers[3], l10n.exportColName);
+    expect(headers[4], l10n.exportColType);
+    expect(headers[11], l10n.exportColRaDeg);
+    expect(headers[12], l10n.exportColDecDeg);
+    expect(headers[17], l10n.exportColDirection);
+    expect(headers[23], l10n.exportColLimitingFactor);
+
+    // Verify first row matches ARB Traditional Chinese type, compass, and
+    // limiting factor (when present), and that they appear in the CSV row.
+    final PlannedTarget firstTarget = targets.first;
+    final ExportTargetRow first = sheet.rows.first;
+    expect(
+      first.objectType,
+      TonightFormat.objectTypeLabel(firstTarget.candidate, l10n),
+    );
+    expect(
+      first.compass,
+      TonightFormat.compassLabel(firstTarget.compassDirection, l10n),
+    );
+    expect(
+      first.limitingFactor,
+      TonightFormat.limitingFactorLabel(firstTarget.bestLimitingFactor, l10n),
+    );
+    expect(<String>[
+      l10n.compassN,
+      l10n.compassNE,
+      l10n.compassE,
+      l10n.compassSE,
+      l10n.compassS,
+      l10n.compassSW,
+      l10n.compassW,
+      l10n.compassNW,
+    ], contains(first.compass));
+    if (first.limitingFactor != null) {
+      expect(<String>[
+        l10n.tonightLimitingAltitude,
+        l10n.tonightLimitingTwilight,
+        l10n.tonightLimitingMoonlight,
+        l10n.tonightLimitingSky,
+        l10n.tonightLimitingAperture,
+        l10n.tonightLimitingWeather,
+      ], contains(first.limitingFactor));
+    }
+    expect(lines[1], contains(first.objectType));
+    expect(lines[1], contains(first.compass));
+    if (first.limitingFactor != null) {
+      expect(lines[1], contains(first.limitingFactor!));
+    }
+  });
+
+  testWidgets(
+    'SAF mode hides folder field, shows choose-location action, and handles user cancel calmly',
+    (WidgetTester tester) async {
+      final MemoryExportWriter writer = MemoryExportWriter(
+        picksDestinationAtSave: true,
+        simulateCancel: true,
+      );
+      await _pumpTonightWithExport(
+        tester,
+        writer: writer,
+        locale: const Locale('zh', 'TW'),
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-export-button')),
+      );
+      await tester.pumpAndSettle();
+
+      // Folder input must be hidden in SAF mode.
+      expect(
+        find.byKey(const ValueKey<String>('export-folder-field')),
+        findsNothing,
+      );
+      expect(find.text('選擇儲存位置…'), findsOneWidget);
+
+      // Cancel returns null: show calm cancelled text, no error banner.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('export-cancelled-banner')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('export-error-banner')),
+        findsNothing,
+      );
+
+      // Now allow save to succeed: success banner appears without Copy Path.
+      writer.simulateCancel = false;
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('export-success-banner')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('export-copy-path')),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'maps FileSystemException OS error codes to localized zh_TW error messages',
+    (WidgetTester tester) async {
+      final MemoryExportWriter writer = MemoryExportWriter(
+        errorToThrow: const FileSystemException(
+          'Cannot rename file',
+          'tonight.csv',
+          OSError('Sharing violation', 32),
+        ),
+      );
+      await _pumpTonightWithExport(
+        tester,
+        writer: writer,
+        locale: const Locale('zh', 'TW'),
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-export-button')),
+      );
+      await tester.pumpAndSettle();
+
+      // Error code 32 -> file in use.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('export-error-banner')),
+        findsOneWidget,
+      );
+      expect(find.text('檔案正由其他程式開啟中，請先關閉該檔案後再試。'), findsOneWidget);
+      expect(find.textContaining('FileSystemException'), findsNothing);
+
+      // Error code 5 -> access denied.
+      writer.errorToThrow = const FileSystemException(
+        'Access denied',
+        'tonight.csv',
+        OSError('Access is denied', 5),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('沒有這個資料夾的寫入權限，請改選其他資料夾。'), findsOneWidget);
+      expect(find.textContaining('FileSystemException'), findsNothing);
+
+      // Generic PlatformException -> write failed with message.
+      writer.errorToThrow = PlatformException(
+        code: 'write_failed',
+        message: '磁碟空間不足',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('無法寫入檔案：磁碟空間不足'), findsOneWidget);
     },
   );
 }

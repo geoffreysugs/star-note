@@ -1,7 +1,7 @@
 import 'dart:convert' show latin1, utf8;
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/export/export.dart';
@@ -9,6 +9,8 @@ import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+
+import 'export_fixtures.dart';
 
 ObservingSite _hehuanshan() => ObservingSite(
   id: 'hehuan',
@@ -175,6 +177,8 @@ PdfFontBundle _loadDiskFonts() => PdfFontBundle.fromBytes(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('ExportFileNamer', () {
     test('suggests clean filenames for CJK and English site names', () {
       final TonightPlan plan = _buildPlan();
@@ -209,16 +213,36 @@ void main() {
         isNull,
       );
     });
+
+    test('uniqueFileName appends _2, _3 suffixes without overwriting', () {
+      final Set<String> existing = <String>{
+        'tonight.csv',
+        'tonight_2.csv',
+        'notes',
+      };
+      expect(
+        ExportFileNamer.uniqueFileName('fresh.csv', existing.contains),
+        'fresh.csv',
+      );
+      expect(
+        ExportFileNamer.uniqueFileName('tonight.csv', existing.contains),
+        'tonight_3.csv',
+      );
+      expect(
+        ExportFileNamer.uniqueFileName('notes', existing.contains),
+        'notes_2',
+      );
+    });
   });
 
   group('ObservingCsvExporter', () {
-    test('encodes UTF-8 with BOM, CRLF endings, and 23 structured columns', () {
+    test('encodes UTF-8 with BOM, CRLF endings, and 25 structured columns', () {
       final TonightPlan plan = _buildPlan();
-      final ObservingSheetData data = ObservingSheetData.fromPlan(
+      final ObservingSheetData data = buildTestSheetData(
         plan: plan,
         equipmentLabel: '150 mm f/5 Newtonian',
         scopeLabel: 'All visible',
-        labels: ExportLabels.zhTw,
+        labels: testExportLabelsZhTw,
         preferChinese: true,
       );
 
@@ -233,22 +257,121 @@ void main() {
 
       final List<List<String>> parsed = _parseCsv(decoded);
       expect(parsed.length, data.rows.length + 1);
-      expect(parsed.first.length, 23);
+      expect(parsed.first.length, 25);
       expect(parsed.first[0], '順序');
       expect(parsed.first[1], '編號');
       expect(parsed.first[3], '名稱');
       expect(parsed.first[6], '星等');
-      expect(parsed.first[19], '評分');
+      expect(parsed.first[11], '赤經 (°)');
+      expect(parsed.first[12], '赤緯 (°)');
+      expect(parsed.first[21], '評分');
 
       for (int i = 1; i < parsed.length; i++) {
         final List<String> row = parsed[i];
-        expect(row.length, 23);
-        // Magnitude, Altitude, Azimuth, Peak Alt, Score must parse as numbers.
+        expect(row.length, 25);
+        // Magnitude, RA deg, Dec deg, Altitude, Azimuth, Peak Alt, Score parse as numbers.
         expect(double.tryParse(row[6]), isNotNull);
-        expect(double.tryParse(row[13]), isNotNull);
-        expect(double.tryParse(row[14]), isNotNull);
+        expect(double.tryParse(row[11]), isNotNull);
+        expect(double.tryParse(row[12]), isNotNull);
+        expect(double.tryParse(row[15]), isNotNull);
         expect(double.tryParse(row[16]), isNotNull);
-        expect(int.tryParse(row[19]), inInclusiveRange(0, 100));
+        expect(double.tryParse(row[18]), isNotNull);
+        expect(int.tryParse(row[21]), inInclusiveRange(0, 100));
+      }
+    });
+
+    test('neutralizes spreadsheet formula prefixes in text cells while keeping numeric columns sortable', () {
+      final TonightPlan plan = _buildPlan();
+      final ObservingSheetData data = ObservingSheetData(
+        plan: plan,
+        equipmentLabel: '150 mm Newtonian',
+        scopeLabel: 'All',
+        labels: testExportLabelsEn,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+        rows: const <ExportTargetRow>[
+          ExportTargetRow(
+            scheduleOrder: 1,
+            designation: 'M1',
+            name: '=CMD|calc',
+            objectType: '@Nebula',
+            magnitude: -1.5,
+            raJ2000: '05h 34m 31.9s',
+            decJ2000: '+22° 00′ 52″',
+            raDeg: 83.6331,
+            decDeg: 22.0145,
+            bestTime: '22:00',
+            altitudeDeg: 70.0,
+            azimuthDeg: 180.0,
+            compass: 'S',
+            peakAltitudeDeg: 75.0,
+            score: 90,
+            note: '-SUM(A1:A2)',
+          ),
+          ExportTargetRow(
+            scheduleOrder: 2,
+            designation: 'M42',
+            name: '\tTabLeading',
+            objectType: 'Nebula',
+            magnitude: 4.0,
+            raJ2000: '05h 35m 17.3s',
+            decJ2000: '-05° 23′ 28″',
+            raDeg: 83.8221,
+            decDeg: -5.3911,
+            bestTime: '23:00',
+            altitudeDeg: 60.0,
+            azimuthDeg: 185.0,
+            compass: 'S',
+            peakAltitudeDeg: 60.5,
+            score: 92,
+            note: '\rCRLeading',
+          ),
+        ],
+      );
+
+      final String csv = ObservingCsvExporter.encodeString(data);
+      final List<List<String>> parsed = _parseCsv(csv);
+      expect(parsed.length, 3);
+
+      // Text columns must have leading =/+/-/@/\t/\r neutralized with '.
+      expect(parsed[1][3], "'=CMD|calc");
+      expect(parsed[1][4], "'@Nebula");
+      expect(parsed[1][10], "'+22° 00′ 52″");
+      expect(parsed[1][24], "'-SUM(A1:A2)");
+      expect(parsed[2][3], "'\tTabLeading");
+      expect(parsed[2][10], "'-05° 23′ 28″");
+      expect(parsed[2][24], "'\rCRLeading");
+
+      // Dedicated numeric columns stay pure numbers.
+      expect(parsed[1][6], '-1.5');
+      expect(parsed[1][11], '83.6331');
+      expect(parsed[1][12], '22.0145');
+      expect(parsed[2][12], '-5.3911');
+
+      // Verify no non-numeric text cell starts with =, +, -, @, \t, or \r.
+      const Set<int> numericIndices = <int>{
+        0,
+        6,
+        7,
+        11,
+        12,
+        15,
+        16,
+        18,
+        20,
+        21,
+      };
+      const String dangerous = '=+-@\t\r';
+      for (final List<String> row in parsed) {
+        for (int col = 0; col < row.length; col++) {
+          if (numericIndices.contains(col) || row[col].isEmpty) {
+            continue;
+          }
+          expect(
+            dangerous.contains(row[col][0]),
+            isFalse,
+            reason: 'Text column $col started with formula prefix: ${row[col]}',
+          );
+        }
       }
     });
 
@@ -258,7 +381,7 @@ void main() {
         plan: plan,
         equipmentLabel: '80 mm refractor',
         scopeLabel: 'Current',
-        labels: ExportLabels.en,
+        labels: testExportLabelsEn,
         generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
         rows: const <ExportTargetRow>[
           ExportTargetRow(
@@ -268,7 +391,9 @@ void main() {
             objectType: 'Emission nebula',
             magnitude: 4.0,
             raJ2000: '05h 35m 17.3s',
-            decJ2000: '-05° 23′ 28″',
+            decJ2000: '−05° 23′ 28″',
+            raDeg: 83.8221,
+            decDeg: -5.3911,
             bestTime: '23:10',
             altitudeDeg: 60.4,
             azimuthDeg: 180.0,
@@ -284,7 +409,7 @@ void main() {
       final List<List<String>> parsed = _parseCsv(csv);
       expect(parsed.length, 2);
       expect(parsed[1][3], 'Orion, "Great" Nebula');
-      expect(parsed[1][22], 'Line 1\nLine 2, with "quotes"');
+      expect(parsed[1][24], 'Line 1\nLine 2, with "quotes"');
     });
 
     test('handles empty target list cleanly with header row only', () {
@@ -293,7 +418,7 @@ void main() {
         plan: plan,
         equipmentLabel: '80 mm refractor',
         scopeLabel: 'Empty',
-        labels: ExportLabels.en,
+        labels: testExportLabelsEn,
         generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
         rows: const <ExportTargetRow>[],
       );
@@ -302,7 +427,7 @@ void main() {
         ObservingCsvExporter.encodeString(data),
       );
       expect(parsed.length, 1);
-      expect(parsed.first.length, 23);
+      expect(parsed.first.length, 25);
     });
   });
 
@@ -320,11 +445,11 @@ void main() {
             timeZoneId: 'Asia/Taipei',
           ),
         );
-        final ObservingSheetData data = ObservingSheetData.fromPlan(
+        final ObservingSheetData data = buildTestSheetData(
           plan: plan,
           equipmentLabel: '150 mm f/5 Newtonian',
           scopeLabel: 'All visible',
-          labels: ExportLabels.en,
+          labels: testExportLabelsEn,
         );
 
         final Uint8List pdfBytes = await ObservingPdfExporter.encodeBytes(data);
@@ -342,11 +467,11 @@ void main() {
       'embeds bundled TTF and NotoSerifTC fonts for Traditional Chinese PDF',
       () async {
         final TonightPlan plan = _buildPlan();
-        final ObservingSheetData data = ObservingSheetData.fromPlan(
+        final ObservingSheetData data = buildTestSheetData(
           plan: plan,
           equipmentLabel: '150 mm f/5 牛頓反射鏡 · 150 mm · 750 mm',
           scopeLabel: '全部可見目標',
-          labels: ExportLabels.zhTw,
+          labels: testExportLabelsZhTw,
           preferChinese: true,
         );
 
@@ -378,6 +503,8 @@ void main() {
             magnitude: 3.0 + (i % 7) * 0.5,
             raJ2000: '05h 35m 17.3s',
             decJ2000: '+22° 00′ 52″',
+            raDeg: 83.8221,
+            decDeg: 22.0144,
             scheduledWindow: i <= 10 ? '21:00–21:15' : null,
             bestTime: '22:30',
             altitudeDeg: 55.0,
@@ -393,7 +520,7 @@ void main() {
         plan: plan,
         equipmentLabel: '150 mm Newtonian',
         scopeLabel: 'All visible (48)',
-        labels: ExportLabels.en,
+        labels: testExportLabelsEn,
         rows: manyRows,
         generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
       );
@@ -415,7 +542,7 @@ void main() {
         plan: polarPlan,
         equipmentLabel: 'Default 80 mm refractor',
         scopeLabel: 'Current list (0)',
-        labels: ExportLabels.en,
+        labels: testExportLabelsEn,
         rows: const <ExportTargetRow>[],
         generatedAtUtc: DateTime.utc(2026, 6, 21, 12),
       );
@@ -428,7 +555,7 @@ void main() {
   });
 
   group('FileExportWriter', () {
-    test('writes CSV and PDF atomically and creates nested directories', () async {
+    test('writes atomically, creates nested directories, and never overwrites existing files', () async {
       final Directory tempRoot = await Directory.systemTemp.createTemp(
         'star_note_export_test_',
       );
@@ -442,28 +569,55 @@ void main() {
           '${tempRoot.path}${Platform.pathSeparator}sub${Platform.pathSeparator}exports';
       final FileExportWriter writer = FileExportWriter();
       final TonightPlan plan = _buildPlan();
-      final ObservingSheetData data = ObservingSheetData.fromPlan(
+      final ObservingSheetData data = buildTestSheetData(
         plan: plan,
         equipmentLabel: '150 mm Newtonian',
         scopeLabel: 'All visible',
-        labels: ExportLabels.en,
+        labels: testExportLabelsEn,
       );
 
       final Uint8List csvBytes = ObservingCsvExporter.encodeBytes(data);
-      final ExportWriteResult csvResult = await writer.write(
+      final ExportWriteResult? first = await writer.write(
         directoryPath: nestedDir,
         fileName: 'tonight_plan.csv',
         bytes: csvBytes,
         format: ExportFormat.csv,
         targetCount: data.rows.length,
       );
-
-      final File written = File(csvResult.path);
+      expect(first, isNotNull);
+      final File written = File(first!.path);
       expect(written.existsSync(), isTrue);
-      expect(File('${csvResult.path}.tmp').existsSync(), isFalse);
+      expect(File('${first.path}.tmp').existsSync(), isFalse);
       expect(written.readAsBytesSync(), equals(csvBytes));
-      expect(csvResult.byteCount, csvBytes.length);
-      expect(csvResult.targetCount, data.rows.length);
+      expect(first.byteCount, csvBytes.length);
+      expect(first.targetCount, data.rows.length);
+
+      // Writing with the same name must produce _2 instead of overwriting.
+      final Uint8List secondBytes = Uint8List.fromList(<int>[1, 2, 3, 4]);
+      final ExportWriteResult? second = await writer.write(
+        directoryPath: nestedDir,
+        fileName: 'tonight_plan.csv',
+        bytes: secondBytes,
+        format: ExportFormat.csv,
+        targetCount: 1,
+      );
+      expect(second, isNotNull);
+      expect(second!.path, endsWith('tonight_plan_2.csv'));
+      expect(File(first.path).readAsBytesSync(), equals(csvBytes));
+      expect(File(second.path).readAsBytesSync(), equals(secondBytes));
+    });
+
+    test('uses redirected Windows Documents folder from documentsDirectoryProvider', () async {
+      if (!Platform.isWindows) {
+        return;
+      }
+      final FileExportWriter writer = FileExportWriter(
+        documentsDirectoryProvider: () async => r'D:\OneDrive\Documents',
+      );
+      expect(
+        await writer.defaultDirectoryPath(),
+        r'D:\OneDrive\Documents\Star Note',
+      );
     });
 
     test('rejects empty directory or invalid filename', () async {
@@ -487,6 +641,103 @@ void main() {
           targetCount: 0,
         ),
         throwsA(isA<FormatException>()),
+      );
+    });
+  });
+
+  group('AndroidSafExportWriter', () {
+    const MethodChannel testChannel = MethodChannel('io.starnote/export_test');
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(testChannel, null);
+    });
+
+    test('saves document via SAF channel and returns display name', () async {
+      MethodCall? receivedCall;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(testChannel, (MethodCall call) async {
+            receivedCall = call;
+            return <String, String>{
+              'uri': 'content://com.android.externalstorage.documents/doc/1',
+              'displayName': 'star-note_2026-12-14.pdf',
+            };
+          });
+
+      final AndroidSafExportWriter writer = AndroidSafExportWriter(
+        channel: testChannel,
+      );
+      expect(writer.picksDestinationAtSave, isTrue);
+      expect(await writer.defaultDirectoryPath(), isNull);
+
+      final Uint8List payload = Uint8List.fromList(<int>[
+        0x25,
+        0x50,
+        0x44,
+        0x46,
+      ]);
+      final ExportWriteResult? result = await writer.write(
+        directoryPath: '',
+        fileName: 'star-note_2026-12-14.pdf',
+        bytes: payload,
+        format: ExportFormat.pdf,
+        targetCount: 5,
+      );
+
+      expect(receivedCall?.method, 'saveDocument');
+      final Map<Object?, Object?> args =
+          receivedCall!.arguments as Map<Object?, Object?>;
+      expect(args['fileName'], 'star-note_2026-12-14.pdf');
+      expect(args['mimeType'], 'application/pdf');
+      expect(args['bytes'], equals(payload));
+
+      expect(result, isNotNull);
+      expect(result!.path, 'star-note_2026-12-14.pdf');
+      expect(result.byteCount, 4);
+      expect(result.format, ExportFormat.pdf);
+      expect(result.targetCount, 5);
+    });
+
+    test('returns null without error when user cancels SAF picker', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(testChannel, (MethodCall call) async {
+            return null;
+          });
+
+      final AndroidSafExportWriter writer = AndroidSafExportWriter(
+        channel: testChannel,
+      );
+      final ExportWriteResult? result = await writer.write(
+        directoryPath: '',
+        fileName: 'tonight.csv',
+        bytes: Uint8List.fromList(<int>[1, 2, 3]),
+        format: ExportFormat.csv,
+        targetCount: 2,
+      );
+      expect(result, isNull);
+    });
+
+    test('propagates PlatformException when SAF write fails', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(testChannel, (MethodCall call) async {
+            throw PlatformException(
+              code: 'write_failed',
+              message: 'Storage full',
+            );
+          });
+
+      final AndroidSafExportWriter writer = AndroidSafExportWriter(
+        channel: testChannel,
+      );
+      await expectLater(
+        writer.write(
+          directoryPath: '',
+          fileName: 'tonight.csv',
+          bytes: Uint8List.fromList(<int>[1, 2, 3]),
+          format: ExportFormat.csv,
+          targetCount: 2,
+        ),
+        throwsA(isA<PlatformException>()),
       );
     });
   });

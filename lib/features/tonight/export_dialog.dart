@@ -1,8 +1,9 @@
 import 'dart:async' show unawaited;
+import 'dart:io' show FileSystemException, Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart'
-    show Clipboard, ClipboardData, rootBundle;
+    show Clipboard, ClipboardData, PlatformException, rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/astro/night.dart';
@@ -54,6 +55,8 @@ ExportLabels exportLabelsFromL10n(AppLocalizations l10n) => ExportLabels(
   colAngularSize: l10n.exportColAngularSize,
   colRaJ2000: l10n.exportColRaJ2000,
   colDecJ2000: l10n.exportColDecJ2000,
+  colRaDeg: l10n.exportColRaDeg,
+  colDecDeg: l10n.exportColDecDeg,
   colScheduledWindow: l10n.exportColScheduledWindow,
   colBestTime: l10n.exportColBestTime,
   colAltitudeDeg: l10n.exportColAltitudeDeg,
@@ -113,6 +116,8 @@ ObservingSheetData buildLocalizedSheetData({
         angularSize: TonightFormat.angularSize(t.candidate.photometry),
         raJ2000: SkyFormat.ra(t.raHours),
         decJ2000: SkyFormat.dec(t.decDeg),
+        raDeg: t.raHours * 15.0,
+        decDeg: t.decDeg,
         scheduledWindow: t.scheduled == null
             ? null
             : TonightFormat.localSpan(t.scheduled!.start, t.scheduled!.end, tz),
@@ -202,7 +207,11 @@ Future<ExportWriteResult?> showExportObservingListDialog(
     equipmentBook: equipmentBook,
     writer:
         writer ??
-        FileExportWriter(fallbackDirectoryProvider: AppStorage.directory),
+        (Platform.isAndroid
+            ? AndroidSafExportWriter()
+            : FileExportWriter(
+                fallbackDirectoryProvider: AppStorage.directory,
+              )),
     pdfFontsLoader: pdfFontsLoader ?? loadBundledPdfFonts,
   ),
 );
@@ -234,9 +243,12 @@ class _ExportObservingListDialogState
   late final TextEditingController _folderController;
   late final TextEditingController _fileNameController;
   bool _exporting = false;
+  bool _cancelled = false;
   String? _errorText;
   ExportWriteResult? _savedResult;
   bool _pathCopied = false;
+
+  bool get _picksAtSave => widget.writer.picksDestinationAtSave;
 
   late final List<PlannedTarget> _scheduledTargets;
   late final List<PlannedTarget> _allVisibleTargets;
@@ -256,7 +268,9 @@ class _ExportObservingListDialogState
     _fileNameController = TextEditingController(
       text: ExportFileNamer.suggest(widget.plan, _format),
     );
-    unawaited(_loadDefaultFolder());
+    if (!_picksAtSave) {
+      unawaited(_loadDefaultFolder());
+    }
   }
 
   @override
@@ -308,6 +322,7 @@ class _ExportObservingListDialogState
     setState(() {
       _format = next;
       _fileNameController.text = updatedName;
+      _cancelled = false;
       _errorText = null;
       _savedResult = null;
       _pathCopied = false;
@@ -320,7 +335,7 @@ class _ExportObservingListDialogState
     final String folder = _folderController.text.trim();
     final String rawName = _fileNameController.text.trim();
 
-    if (folder.isEmpty) {
+    if (!_picksAtSave && folder.isEmpty) {
       setState(() => _errorText = l10n.exportErrorEmptyFolder);
       return;
     }
@@ -335,6 +350,7 @@ class _ExportObservingListDialogState
 
     setState(() {
       _exporting = true;
+      _cancelled = false;
       _errorText = null;
       _savedResult = null;
       _pathCopied = false;
@@ -360,7 +376,7 @@ class _ExportObservingListDialogState
           bytes = await ObservingPdfExporter.encodeBytes(sheet, fonts: fonts);
       }
 
-      final ExportWriteResult result = await widget.writer.write(
+      final ExportWriteResult? result = await widget.writer.write(
         directoryPath: folder,
         fileName: normalizedName,
         bytes: bytes,
@@ -369,6 +385,13 @@ class _ExportObservingListDialogState
       );
 
       if (!mounted) {
+        return;
+      }
+      if (result == null) {
+        setState(() {
+          _exporting = false;
+          _cancelled = true;
+        });
         return;
       }
       setState(() {
@@ -381,9 +404,29 @@ class _ExportObservingListDialogState
       }
       setState(() {
         _exporting = false;
-        _errorText = l10n.exportErrorWriteFailed(e.toString());
+        _errorText = _friendlyWriteError(e, l10n);
       });
     }
+  }
+
+  static String _friendlyWriteError(Object error, AppLocalizations l10n) {
+    if (error is FileSystemException) {
+      final int? code = error.osError?.errorCode;
+      if (code == 32 || code == 33) {
+        return l10n.exportErrorFileInUse;
+      }
+      if (code == 5 || code == 13 || code == 1) {
+        return l10n.exportErrorAccessDenied;
+      }
+      return l10n.exportErrorWriteFailed(error.message);
+    }
+    if (error is PlatformException) {
+      if (error.code == 'access_denied') {
+        return l10n.exportErrorAccessDenied;
+      }
+      return l10n.exportErrorWriteFailed(error.message ?? error.code);
+    }
+    return l10n.exportErrorWriteFailed(error.toString());
   }
 
   Future<void> _copyPath(String path) async {
@@ -475,6 +518,7 @@ class _ExportObservingListDialogState
                           ? null
                           : (_) => setState(() {
                               _scope = scope;
+                              _cancelled = false;
                               _savedResult = null;
                               _errorText = null;
                             }),
@@ -483,18 +527,21 @@ class _ExportObservingListDialogState
               ),
               const SizedBox(height: 16),
 
-              // Destination folder.
-              TextField(
-                key: const ValueKey<String>('export-folder-field'),
-                controller: _folderController,
-                enabled: !_exporting,
-                style: sn.figures(size: 13),
-                decoration: InputDecoration(
-                  labelText: l10n.exportFolderLabel,
-                  isDense: true,
+              // Destination folder (hidden on Android SAF where the OS picker
+              // chooses the destination when saving).
+              if (!_picksAtSave) ...<Widget>[
+                TextField(
+                  key: const ValueKey<String>('export-folder-field'),
+                  controller: _folderController,
+                  enabled: !_exporting,
+                  style: sn.figures(size: 13),
+                  decoration: InputDecoration(
+                    labelText: l10n.exportFolderLabel,
+                    isDense: true,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
+              ],
 
               // File name.
               TextField(
@@ -521,6 +568,15 @@ class _ExportObservingListDialogState
                     _errorText!,
                     style: text.bodySmall?.copyWith(color: p.signal),
                   ),
+                ),
+              ],
+
+              if (_cancelled) ...<Widget>[
+                const SizedBox(height: 12),
+                Text(
+                  l10n.exportCancelled,
+                  key: const ValueKey<String>('export-cancelled-banner'),
+                  style: text.bodySmall?.copyWith(color: p.muted),
                 ),
               ],
 
@@ -564,24 +620,26 @@ class _ExportObservingListDialogState
                         _savedResult!.path,
                         style: sn.figures(size: 12, muted: true),
                       ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: <Widget>[
-                          OutlinedButton(
-                            key: const ValueKey<String>('export-copy-path'),
-                            onPressed: () =>
-                                unawaited(_copyPath(_savedResult!.path)),
-                            child: Text(l10n.exportCopyPath),
-                          ),
-                          if (_pathCopied)
-                            Text(
-                              l10n.exportPathCopied,
-                              style: text.bodySmall?.copyWith(color: p.good),
+                      if (!_picksAtSave) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: <Widget>[
+                            OutlinedButton(
+                              key: const ValueKey<String>('export-copy-path'),
+                              onPressed: () =>
+                                  unawaited(_copyPath(_savedResult!.path)),
+                              child: Text(l10n.exportCopyPath),
                             ),
-                        ],
-                      ),
+                            if (_pathCopied)
+                              Text(
+                                l10n.exportPathCopied,
+                                style: text.bodySmall?.copyWith(color: p.good),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -606,7 +664,11 @@ class _ExportObservingListDialogState
                         ? null
                         : () => unawaited(_runExport()),
                     child: Text(
-                      _exporting ? l10n.exportWorking : l10n.exportAction,
+                      _exporting
+                          ? l10n.exportWorking
+                          : (_picksAtSave
+                                ? l10n.exportChooseLocationAction
+                                : l10n.exportAction),
                     ),
                   ),
                 ],

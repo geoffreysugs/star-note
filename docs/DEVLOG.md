@@ -2,6 +2,25 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 2c4e3c2（T2.8 匯出 analyze、Android SAF、PDF 中文字集、CSV 公式中和、測試夾具抽離、防覆蓋與 Windows 文件夾）
+- 問題 1（`flutter analyze` 失敗）：確認 `test/features/tonight/export_dialog_test.dart` 已修正多餘預設參數與 `unawaited`，並於本次所有變更後實測 `flutter analyze` 回報 `No issues found!`。
+- 問題 2（Android SAF 匯出）與問題 7（Windows 重新導向文件夾）：
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt` 新增 `io.starnote/export` channel 的 `saveDocument`（`Intent.ACTION_CREATE_DOCUMENT`，免儲存權限，背景執行緒寫入 `OutputStream` 並回傳 `displayName`/`uri`，使用者取消回傳 `null`）。
+  - `windows/runner/flutter_window.h` 與 `flutter_window.cpp` 新增 `io.starnote/export` channel 的 `getDocumentsDirectory`，以 `SHGetKnownFolderPath(FOLDERID_Documents)` 取得真正「文件」路徑（含 OneDrive／搬移目錄），失敗再回退 `%USERPROFILE%\Documents`。
+  - `lib/core/export/export_writer.dart` 新增 `AndroidSafExportWriter` 與 `ExportWriter.picksDestinationAtSave`、`FileExportWriter` 改接 `getDocumentsDirectory`；`lib/features/tonight/export_dialog.dart` 於 Android 隱藏手動資料夾輸入欄、按鈕改為「選擇儲存位置…」、取消時平靜顯示「已取消匯出。」而非錯誤橫幅；Android SAF 實機驗證步驟已記進 `docs/BLOCKERS.md` B17。
+- 問題 3（PDF `NotoSerifTC` 缺字）：
+  - `tool/fonts/build_fonts.py` 新增掃描 `assets/data/catalog.sqlite`（`dso`/`star` 之 `zh`/`zh_alt`）與常用天文符號，重跑產生 `assets/fonts/NotoSerifTC-Medium.ttf` 與 `NotoSerifTC-SemiBold.ttf`（各 2,668 KB）。
+  - 新增 `test/core/export/pdf_font_coverage_test.dart` 以 `TtfParser` 逐字檢查全部目錄中文名（含 M45「昴宿星團」）與 `app_zh_TW.arb`/`app_zh.arb` 的 `export*`/`tonight*` CJK 字元皆存在非零字形；移除原 T2.8 DEVLOG 之缺字待注意。
+- 問題 4（CSV Excel 公式防護與數值座標欄）：
+  - `lib/core/export/csv_exporter.dart` 擴充至 25 欄，新增純數字「赤經 (°)」與「赤緯 (°)」（小數 4 位）供 Excel 排序，並新增 `neutralizeFormula` 對所有文字欄（含 `+22° 00′ 52″` 赤緯與使用者文字）以 `=`/`+`/`-`/`@`/`\t`/`\r` 開頭者加前導 `'`；中英三份 ARB 補齊 `exportColRaDeg`/`exportColDecDeg`。
+- 問題 5（移除 `lib/` 內測試用硬編碼翻譯）：
+  - 移除 `lib/core/export/export_models.dart` 中僅供測試用的 `ExportLabels.en`/`zhTw` 與 `ObservingSheetData.fromPlan`/`_plain*`，移至 `test/core/export/export_fixtures.dart`；於 `test/features/tonight/export_dialog_test.dart` 新增以 `lookupAppLocalizations(Locale('zh', 'TW'))` 呼叫 `buildLocalizedSheetData` 的整合測試，驗證 CSV 標題與第一列類型／方位／限制因素皆為 ARB 繁體中文。
+- 問題 6（不覆蓋同名檔與在地化寫入錯誤）：
+  - `ExportFileNamer` 新增 `uniqueFileName` 與 `uniqueName`，`FileExportWriter` 與 `MemoryExportWriter` 遇同名檔案自動加上 `_2`、`_3`… 尾碼不覆蓋原檔。
+  - `export_dialog.dart` 依 `FileSystemException.osError?.errorCode`（32/33 檔案使用中、5/13/1 權限不足）與 `PlatformException` 對應至新 ARB 文案 `exportErrorFileInUse`/`exportErrorAccessDenied`/`exportErrorWriteFailed`，中英三份 ARB 補齊 6 組新鍵並重跑 `flutter gen-l10n`。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 747 項全過、`flutter build windows --debug` 建置成功。
+- 待注意：Android SAF 實機互動需依 `docs/BLOCKERS.md` B17 於實機／模擬器驗證。
+
 ## 2026-12-14 — T2.9〔支線:tutorials〕教學中心介面（瀏覽、離線閱讀、工作流程與疑難排解）
 - 教學中心核心與解析層（`lib/features/tutorials/`）：
   - `tutorial_markdown.dart`：實作 `CONTENT_GUIDE.md` §3 Markdown 子集合解析（標題、`h2`/`h3`、段落、巢狀項目清單、編號步驟、引言、程式碼區塊、圖片路徑與 `<!-- screenshot: ... -->` 佔位），以及行內粗體／斜體／行內程式碼／`tutorial:<id>` 互連／`https://` 外部連結解析；並提供 `parseWorkflowDocument`（拆分步驟編號、對應教學連結與可勾選檢查清單）與 `parseTroubleshootingDocument`（解析中英文「症狀 → 原因 → 解法 → 詳見」階段與即時搜尋）。
@@ -65,7 +84,7 @@
 - 測試與驗證：
   - 新增 `test/core/export/export_test.dart`（11 項：檔名淨化、CSV UTF-8 BOM／23 欄／RFC 4180 跳脫／空清單、英文與繁中實字型 PDF 產出、48 目標跨頁、極晝空清單、原子寫檔）與 `test/features/tonight/export_dialog_test.dart`（4 項：CSV／PDF 互動匯出、欄位驗證、360dp 145% 字級、紅光零綠藍逐像素檢查）。
   - `dart format` 無差異、`flutter analyze` 0 問題、`flutter test` 707 項全過、`flutter build windows --debug` 成功。
-- 待注意：專案內嵌的 `NotoSerifTC` 為精簡字集，極少數冷僻中文字（如「昴」）在 PDF 中會由系統略過或以空白呈現，之後若擴充字集（`tool/fonts/build_fonts.py`）會自動涵蓋。
+- 待注意：無（原字集缺字已於 2026-12-14 審查 2c4e3c2 修正中補齊並加入 `pdf_font_coverage_test.dart` 鎖定）。
 
 ## 2026-12-14 — 處理審查 1ae5347（T2.12 `C:\star` 切換步驟、秘密檔追蹤測試與隱私摘要修正）
 - `docs/RELEASE_ANDROID.md` §1 與 §7 修正：

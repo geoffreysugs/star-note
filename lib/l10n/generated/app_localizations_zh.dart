@@ -2354,6 +2354,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportAction => '匯出檔案';
 
   @override
+  String get exportChooseLocationAction => '選擇儲存位置…';
+
+  @override
+  String get exportCancelled => '已取消匯出。';
+
+  @override
   String get exportWorking => '正在產生檔案…';
 
   @override
@@ -2380,6 +2386,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String exportErrorWriteFailed(String reason) {
     return '無法寫入檔案：$reason';
   }
+
+  @override
+  String get exportErrorFileInUse => '檔案正由其他程式開啟中，請先關閉該檔案後再試。';
+
+  @override
+  String get exportErrorAccessDenied => '沒有這個資料夾的寫入權限，請改選其他資料夾。';
 
   @override
   String get exportSheetTitle => '觀測清單與行程表';
@@ -2479,6 +2491,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get exportColDecJ2000 => '赤緯 (J2000)';
+
+  @override
+  String get exportColRaDeg => '赤經 (°)';
+
+  @override
+  String get exportColDecDeg => '赤緯 (°)';
 
   @override
   String get exportColScheduledWindow => '排程時段';
@@ -5083,6 +5101,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get exportAction => '匯出檔案';
 
   @override
+  String get exportChooseLocationAction => '選擇儲存位置…';
+
+  @override
+  String get exportCancelled => '已取消匯出。';
+
+  @override
   String get exportWorking => '正在產生檔案…';
 
   @override
@@ -5109,6 +5133,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String exportErrorWriteFailed(String reason) {
     return '無法寫入檔案：$reason';
   }
+
+  @override
+  String get exportErrorFileInUse => '檔案正由其他程式開啟中，請先關閉該檔案後再試。';
+
+  @override
+  String get exportErrorAccessDenied => '沒有這個資料夾的寫入權限，請改選其他資料夾。';
 
   @override
   String get exportSheetTitle => '觀測清單與行程表';
@@ -5208,6 +5238,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exportColDecJ2000 => '赤緯 (J2000)';
+
+  @override
+  String get exportColRaDeg => '赤經 (°)';
+
+  @override
+  String get exportColDecDeg => '赤緯 (°)';
 
   @override
   String get exportColScheduledWindow => '排程時段';

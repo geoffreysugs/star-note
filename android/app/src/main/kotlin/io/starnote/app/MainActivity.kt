@@ -2,6 +2,7 @@ package io.starnote.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -13,6 +14,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.OpenableColumns
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -22,6 +24,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class MainActivity : FlutterActivity() {
     companion object {
         private const val REQ_CODE_LOCATION = 1042
+        private const val REQ_CODE_EXPORT_DOCUMENT = 1043
         private const val PREFS_LOCATION = "starnote_location"
         private const val KEY_ASKED_BEFORE = "asked_before"
         private const val DEFAULT_TIMEOUT_MS = 15_000L
@@ -34,6 +37,9 @@ class MainActivity : FlutterActivity() {
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var requestedWithRationale = false
     private var activeLocationCancel: (() -> Unit)? = null
+    private var pendingExportResult: MethodChannel.Result? = null
+    private var pendingExportBytes: ByteArray? = null
+    private var pendingExportFileName: String? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -80,6 +86,26 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        // Storage Access Framework (ACTION_CREATE_DOCUMENT) exporter so Android
+        // users can save CSV/PDF files to any accessible folder without storage
+        // permissions (lib/core/export/export_writer.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/export")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "saveDocument" -> {
+                        val fileName = call.argument<String>("fileName")?.trim()
+                        val mimeType = call.argument<String>("mimeType")?.trim()
+                        val bytes = call.argument<ByteArray>("bytes")
+                        if (fileName.isNullOrEmpty() || mimeType.isNullOrEmpty() || bytes == null) {
+                            result.error("invalid_args", "Missing fileName, mimeType, or bytes", null)
+                        } else {
+                            handleSaveDocument(fileName, mimeType, bytes, result)
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
     }
 
     override fun onDestroy() {
@@ -87,6 +113,9 @@ class MainActivity : FlutterActivity() {
         activeLocationCancel = null
         pendingPermissionResult = null
         requestedWithRationale = false
+        pendingExportResult = null
+        pendingExportBytes = null
+        pendingExportFileName = null
         super.onDestroy()
     }
 
@@ -400,5 +429,99 @@ class MainActivity : FlutterActivity() {
         true
     } catch (_: Exception) {
         false
+    }
+
+    private fun handleSaveDocument(
+        fileName: String,
+        mimeType: String,
+        bytes: ByteArray,
+        result: MethodChannel.Result,
+    ) {
+        if (pendingExportResult != null) {
+            result.error("busy", "An export operation is already in progress", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = mimeType
+            putExtra(Intent.EXTRA_TITLE, fileName)
+        }
+        pendingExportResult = result
+        pendingExportBytes = bytes
+        pendingExportFileName = fileName
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_CODE_EXPORT_DOCUMENT)
+        } catch (e: Exception) {
+            pendingExportResult = null
+            pendingExportBytes = null
+            pendingExportFileName = null
+            result.error("unavailable", e.message ?: "Could not open document picker", null)
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_CODE_EXPORT_DOCUMENT) {
+            return
+        }
+        val callback = pendingExportResult ?: return
+        val bytes = pendingExportBytes
+        val fallbackName = pendingExportFileName ?: ""
+        pendingExportResult = null
+        pendingExportBytes = null
+        pendingExportFileName = null
+
+        val uri = if (resultCode == Activity.RESULT_OK) data?.data else null
+        if (uri == null || bytes == null) {
+            callback.success(null)
+            return
+        }
+
+        Thread {
+            try {
+                val stream = contentResolver.openOutputStream(uri, "wt")
+                    ?: contentResolver.openOutputStream(uri)
+                    ?: throw java.io.IOException("Unable to open destination stream")
+                stream.use { out ->
+                    out.write(bytes)
+                    out.flush()
+                }
+                val displayName = queryDisplayName(uri) ?: fallbackName
+                mainHandler.post {
+                    callback.success(
+                        mapOf(
+                            "uri" to uri.toString(),
+                            "displayName" to displayName,
+                        ),
+                    )
+                }
+            } catch (e: SecurityException) {
+                mainHandler.post {
+                    callback.error("access_denied", e.message ?: "Access denied", null)
+                }
+            } catch (e: Exception) {
+                mainHandler.post {
+                    callback.error("write_failed", e.message ?: "Could not write document", null)
+                }
+            }
+        }.start()
+    }
+
+    private fun queryDisplayName(uri: Uri): String? {
+        return try {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        if (idx >= 0) cursor.getString(idx) else null
+                    } else {
+                        null
+                    }
+                }
+        } catch (_: Exception) {
+            null
+        }
     }
 }
