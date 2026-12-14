@@ -74,3 +74,4 @@
 - [x] 0f4943f T2.11 Windows v1.0 發布打包與安裝程式腳本（Inno Setup 腳本、Release 產物驗證與隔離 APPDATA 冒煙測試、RELEASE_WINDOWS.md、版本同步與無憑證測試） [important] → 2026-12-14-0f4943f.md
 - [x] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important] → 2026-12-14-a9bb937.md
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
+- [ ] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important]
