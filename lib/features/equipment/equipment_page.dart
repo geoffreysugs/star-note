@@ -152,50 +152,53 @@ class _ExperienceBar extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Row(
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            Expanded(
-              child: Text(
-                l10n.experienceHeading,
-                style: text.labelLarge?.copyWith(color: p.muted),
-              ),
+            Text(
+              l10n.experienceHeading,
+              style: text.labelLarge?.copyWith(color: p.muted),
             ),
-            for (final ExperienceLevel option in ExperienceLevel.values)
-              Padding(
-                padding: EdgeInsets.only(
-                  left: option == ExperienceLevel.values.first ? 0 : 8,
-                ),
-                child: Semantics(
-                  selected: option == level,
-                  button: true,
-                  child: InkWell(
-                    onTap: () => onChanged(option),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: option == level ? p.surface : p.background,
-                        border: Border.all(
-                          color: option == level ? p.accent : p.rule,
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                for (final ExperienceLevel option in ExperienceLevel.values)
+                  Semantics(
+                    selected: option == level,
+                    button: true,
+                    child: InkWell(
+                      onTap: () => onChanged(option),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: option == level ? p.surface : p.background,
+                          border: Border.all(
+                            color: option == level ? p.accent : p.rule,
+                          ),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(AppTheme.radius),
+                          ),
                         ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(AppTheme.radius),
-                        ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        child: Text(
-                          EquipmentFormat.experience(option, l10n),
-                          style: text.labelMedium?.copyWith(
-                            color: option == level ? p.accent : p.text,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          child: Text(
+                            EquipmentFormat.experience(option, l10n),
+                            style: text.labelMedium?.copyWith(
+                              color: option == level ? p.accent : p.text,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
+              ],
+            ),
           ],
         ),
       ),

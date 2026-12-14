@@ -16,6 +16,8 @@ import '../equipment/equipment_presets_l10n.dart';
 import '../equipment/setup_wizard_page.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
+import '../settings/display_controller.dart';
+import '../settings/display_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -110,9 +112,12 @@ class _TonightPageState extends State<TonightPage> {
         final EquipmentBook eqBook = equipment.value;
         final TonightState state = _controller.value;
 
+        final DisplayController? display = DisplayScope.maybeOf(context);
+        final bool isRedLight = display?.value.isRedLight ?? false;
+
         return LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            final bool wideBar = constraints.maxWidth >= 520;
+            final bool wideBar = constraints.maxWidth >= 600;
             return Scaffold(
               appBar: AppBar(
                 title: Text(l10n.appTitle),
@@ -127,6 +132,15 @@ class _TonightPageState extends State<TonightPage> {
                             : ExperienceLevel.beginner;
                         unawaited(equipment.setExperienceLevel(next));
                       },
+                    ),
+                  if (display != null)
+                    IconButton(
+                      key: const ValueKey<String>('tonight-redlight-toggle'),
+                      tooltip: isRedLight
+                          ? l10n.displayRedLightToggleOff
+                          : l10n.displayRedLightToggleOn,
+                      onPressed: () => unawaited(display.toggleRedLight()),
+                      icon: RedLightToggleIcon(active: isRedLight),
                     ),
                   if (wideBar) ...<Widget>[
                     TextButton(
@@ -145,6 +159,14 @@ class _TonightPageState extends State<TonightPage> {
                       ),
                       child: Text(l10n.equipmentTitle),
                     ),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => const DisplayPage(),
+                        ),
+                      ),
+                      child: Text(l10n.displayTitle),
+                    ),
                   ],
                   PopupMenuButton<_HeaderAction>(
                     icon: const Icon(Icons.more_horiz),
@@ -162,6 +184,12 @@ class _TonightPageState extends State<TonightPage> {
                             MaterialPageRoute<void>(
                               builder: (BuildContext _) =>
                                   const EquipmentPage(),
+                            ),
+                          );
+                        case _HeaderAction.display:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => const DisplayPage(),
                             ),
                           );
                         case _HeaderAction.wizard:
@@ -190,6 +218,10 @@ class _TonightPageState extends State<TonightPage> {
                             PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.equipment,
                               child: Text(l10n.equipmentTitle),
+                            ),
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.display,
+                              child: Text(l10n.displayTitle),
                             ),
                             const PopupMenuDivider(),
                           ],
@@ -224,7 +256,7 @@ class _TonightPageState extends State<TonightPage> {
   }
 }
 
-enum _HeaderAction { locations, equipment, wizard, ephemeris }
+enum _HeaderAction { locations, equipment, display, wizard, ephemeris }
 
 class _ModeToggleButton extends StatelessWidget {
   const _ModeToggleButton({required this.level, required this.onToggle});
@@ -706,9 +738,12 @@ class _FilterSortBar extends StatelessWidget {
                           '${l10n.tonightSortLabel}: ',
                           style: text.labelSmall?.copyWith(color: p.muted),
                         ),
-                        Text(
-                          TonightFormat.sortLabel(sort, l10n),
-                          style: text.labelMedium?.copyWith(color: p.text),
+                        Flexible(
+                          child: Text(
+                            TonightFormat.sortLabel(sort, l10n),
+                            overflow: TextOverflow.ellipsis,
+                            style: text.labelMedium?.copyWith(color: p.text),
+                          ),
                         ),
                         const SizedBox(width: 4),
                         Icon(Icons.arrow_drop_down, size: 18, color: p.muted),

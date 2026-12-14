@@ -104,7 +104,10 @@ double _round5(double value) {
 ///   so bright OSM road maps do not spoil night vision.
 /// - [Appearance.red]: inverted luminance mapped strictly onto the red channel
 ///   with zero green and zero blue output, matching DESIGN.md's red-light rule.
-List<double>? mapTileColorMatrix(Appearance appearance) {
+List<double>? mapTileColorMatrix(
+  Appearance appearance, {
+  double redBrightness = Palette.maxRedBrightness,
+}) {
   switch (appearance) {
     case Appearance.day:
       return null;
@@ -134,14 +137,21 @@ List<double>? mapTileColorMatrix(Appearance appearance) {
         0,
       ];
     case Appearance.red:
-      // Compute inverted Rec.709 luminance into R only; G and B rows are all
-      // zero so no green or blue light can ever be emitted by a map tile.
-      return const <double>[
-        -0.1913,
-        -0.6437,
-        -0.0650,
+      // Compute inverted Rec.709 luminance into R only, scaled by
+      // redBrightness; G and B rows are all zero so no green or blue light can
+      // ever be emitted by a map tile.
+      final double b = redBrightness.isFinite
+          ? redBrightness.clamp(
+              Palette.minRedBrightness,
+              Palette.maxRedBrightness,
+            )
+          : Palette.maxRedBrightness;
+      return <double>[
+        -0.1913 * b,
+        -0.6437 * b,
+        -0.0650 * b,
         0,
-        230,
+        230 * b,
         0,
         0,
         0,
@@ -162,8 +172,14 @@ List<double>? mapTileColorMatrix(Appearance appearance) {
 }
 
 /// Builds a [ColorFilter] for raster tiles under [appearance], or null for day.
-ColorFilter? mapTileColorFilter(Appearance appearance) {
-  final List<double>? matrix = mapTileColorMatrix(appearance);
+ColorFilter? mapTileColorFilter(
+  Appearance appearance, {
+  double redBrightness = Palette.maxRedBrightness,
+}) {
+  final List<double>? matrix = mapTileColorMatrix(
+    appearance,
+    redBrightness: redBrightness,
+  );
   return matrix == null ? null : ColorFilter.matrix(matrix);
 }
 

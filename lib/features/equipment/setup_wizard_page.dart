@@ -129,13 +129,15 @@ class _SetupWizardPageState extends State<SetupWizardPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Row(
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: <Widget>[
                         Text(
                           '0${_step + 1} / 0$_totalSteps',
                           style: sn.figures(size: 12, muted: true),
                         ),
-                        const SizedBox(width: 12),
                         Text(
                           l10n.wizardStepCounter(_step + 1, _totalSteps),
                           style: text.labelMedium?.copyWith(color: p.muted),

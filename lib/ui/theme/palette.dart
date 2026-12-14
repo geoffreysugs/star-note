@@ -85,6 +85,14 @@ class Palette {
     brightness: Brightness.light,
   );
 
+  /// Minimum red-light brightness fraction (35%). Keeps hairlines and secondary
+  /// labels visible in total darkness while letting observers dim bright
+  /// displays at dark-sky sites.
+  static const double minRedBrightness = 0.35;
+
+  /// Maximum red-light brightness fraction (100%).
+  static const double maxRedBrightness = 1.0;
+
   /// Pure red ramp: every token has zero green and zero blue, so no
   /// non-red light ever leaves the screen. Hierarchy comes from brightness.
   static const Palette red = Palette(
@@ -100,10 +108,42 @@ class Palette {
     brightness: Brightness.dark,
   );
 
-  static Palette of(Appearance appearance) => switch (appearance) {
+  /// Returns the pure-red palette scaled to [brightness] (clamped to
+  /// `[minRedBrightness, maxRedBrightness]`). Green and blue remain strictly 0
+  /// for every token.
+  static Palette redScaled(double brightness) {
+    final double factor = brightness.isFinite
+        ? brightness.clamp(minRedBrightness, maxRedBrightness)
+        : maxRedBrightness;
+    if (factor >= maxRedBrightness) {
+      return red;
+    }
+    Color scale(Color c) {
+      final int r = (c.r * 255.0 * factor).round().clamp(0, 255);
+      return Color.fromARGB(255, r, 0, 0);
+    }
+
+    return Palette(
+      background: red.background,
+      surface: scale(red.surface),
+      rule: scale(red.rule),
+      text: scale(red.text),
+      muted: scale(red.muted),
+      accent: scale(red.accent),
+      onAccent: red.onAccent,
+      signal: scale(red.signal),
+      good: scale(red.good),
+      brightness: Brightness.dark,
+    );
+  }
+
+  static Palette of(
+    Appearance appearance, {
+    double redBrightness = maxRedBrightness,
+  }) => switch (appearance) {
     Appearance.night => night,
     Appearance.day => day,
-    Appearance.red => red,
+    Appearance.red => redScaled(redBrightness),
   };
 
   /// All tokens, for tests and audits.

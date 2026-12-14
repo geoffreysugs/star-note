@@ -8,9 +8,12 @@ import 'app.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
+import 'core/settings/display_settings.dart';
+import 'core/settings/display_store.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
+import 'features/settings/display_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +30,9 @@ Future<void> main() async {
   final EquipmentController equipment = storageDir == null
       ? EquipmentController(MemoryEquipmentStore(), sessionOnly: true)
       : EquipmentController(FileEquipmentStore(storageDir));
+  final DisplayController display = storageDir == null
+      ? DisplayController(MemoryDisplayStore(), const DisplaySettings(), true)
+      : DisplayController(FileDisplayStore(storageDir));
   // The files are a few kilobytes; reading them first avoids a flash of the
   // empty state. load() handles its own errors, but nothing here may keep
   // runApp from being reached.
@@ -40,8 +46,14 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved equipment not loaded: $e');
   }
+  try {
+    await display.load();
+  } on Object catch (e) {
+    debugPrint('Saved display settings not loaded: $e');
+  }
   runApp(
     StarNoteApp(
+      displayController: display,
       siteController: sites,
       equipmentController: equipment,
       timeZones: timeZones,

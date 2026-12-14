@@ -1,0 +1,553 @@
+import 'dart:async' show unawaited;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/settings/display_settings.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../ui/theme/app_theme.dart';
+import '../../ui/theme/palette.dart';
+import 'display_controller.dart';
+
+/// Display preferences screen: night / paper / red-light appearance,
+/// adjustable red-light brightness, and large-text observing mode.
+class DisplayPage extends StatelessWidget {
+  const DisplayPage({super.key});
+
+  static const double _maxColumnWidth = 680;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final DisplayController controller = DisplayScope.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (BuildContext context, Widget? _) {
+        final DisplaySettings settings = controller.value;
+        return Scaffold(
+          appBar: AppBar(title: Text(l10n.displayTitle)),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _maxColumnWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    if (controller.saveFailed) ...<Widget>[
+                      _NoticeBanner(
+                        message: l10n.displaySaveFailed,
+                        borderColor: p.signal,
+                      ),
+                      const SizedBox(height: 16),
+                    ] else if (controller.sessionOnly) ...<Widget>[
+                      _NoticeBanner(
+                        message: l10n.displaySessionOnly,
+                        borderColor: p.rule,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    _SectionHeading(label: l10n.displayAppearanceHeading),
+                    const SizedBox(height: 8),
+                    _OptionGroup(
+                      children: <Widget>[
+                        _OptionRow(
+                          key: const ValueKey<String>(
+                            'display-appearance-night',
+                          ),
+                          selected: settings.appearance == Appearance.night,
+                          title: l10n.displayAppearanceNight,
+                          description: l10n.displayAppearanceNightDesc,
+                          onTap: () => unawaited(
+                            controller.setAppearance(Appearance.night),
+                          ),
+                        ),
+                        _OptionRow(
+                          key: const ValueKey<String>('display-appearance-day'),
+                          selected: settings.appearance == Appearance.day,
+                          title: l10n.displayAppearanceDay,
+                          description: l10n.displayAppearanceDayDesc,
+                          onTap: () => unawaited(
+                            controller.setAppearance(Appearance.day),
+                          ),
+                        ),
+                        _OptionRow(
+                          key: const ValueKey<String>('display-appearance-red'),
+                          selected: settings.appearance == Appearance.red,
+                          title: l10n.displayAppearanceRed,
+                          description: l10n.displayAppearanceRedDesc,
+                          onTap: () => unawaited(
+                            controller.setAppearance(Appearance.red),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (settings.isRedLight) ...<Widget>[
+                      const SizedBox(height: 16),
+                      _RedBrightnessPanel(
+                        settings: settings,
+                        onChanged: (double value) =>
+                            unawaited(controller.setRedBrightness(value)),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    _SectionHeading(label: l10n.displayTextSizeHeading),
+                    const SizedBox(height: 8),
+                    _OptionGroup(
+                      children: <Widget>[
+                        _OptionRow(
+                          key: const ValueKey<String>(
+                            'display-textsize-standard',
+                          ),
+                          selected: settings.textSize == TextSizeMode.standard,
+                          title: l10n.displayTextSizeStandard,
+                          trailingFigure: '${TextSizeMode.standard.percent}%',
+                          description: l10n.displayTextSizeStandardDesc,
+                          onTap: () => unawaited(
+                            controller.setTextSize(TextSizeMode.standard),
+                          ),
+                        ),
+                        _OptionRow(
+                          key: const ValueKey<String>('display-textsize-large'),
+                          selected: settings.textSize == TextSizeMode.large,
+                          title: l10n.displayTextSizeLarge,
+                          trailingFigure: '${TextSizeMode.large.percent}%',
+                          description: l10n.displayTextSizeLargeDesc,
+                          onTap: () => unawaited(
+                            controller.setTextSize(TextSizeMode.large),
+                          ),
+                        ),
+                        _OptionRow(
+                          key: const ValueKey<String>(
+                            'display-textsize-extralarge',
+                          ),
+                          selected:
+                              settings.textSize == TextSizeMode.extraLarge,
+                          title: l10n.displayTextSizeExtraLarge,
+                          trailingFigure: '${TextSizeMode.extraLarge.percent}%',
+                          description: l10n.displayTextSizeExtraLargeDesc,
+                          onTap: () => unawaited(
+                            controller.setTextSize(TextSizeMode.extraLarge),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    _SectionHeading(label: l10n.displayPreviewHeading),
+                    const SizedBox(height: 8),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: p.surface,
+                        border: Border.all(color: p.rule),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(AppTheme.radius),
+                        ),
+                      ),
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                'M42',
+                                style: sn
+                                    .figures(size: 14)
+                                    .copyWith(
+                                      color: p.accent,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                              Text(
+                                l10n.displayPreviewName,
+                                style: tt.titleMedium,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '22:40 · 61° · 4.0 mag',
+                            style: sn.figures(size: 12, muted: true),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(l10n.displayPreviewNote, style: tt.bodyMedium),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SectionHeading extends StatelessWidget {
+  const _SectionHeading({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme tt = Theme.of(context).textTheme;
+    final Palette p = StarNoteTheme.of(context).palette;
+    return Text(
+      label,
+      style: tt.labelLarge?.copyWith(color: p.muted, letterSpacing: 0.4),
+    );
+  }
+}
+
+class _NoticeBanner extends StatelessWidget {
+  const _NoticeBanner({required this.message, required this.borderColor});
+
+  final String message;
+  final Color borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: borderColor),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.all(12),
+      child: Text(message, style: tt.bodySmall?.copyWith(color: p.text)),
+    );
+  }
+}
+
+class _OptionGroup extends StatelessWidget {
+  const _OptionGroup({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (int i = 0; i < children.length; i++) ...<Widget>[
+            if (i > 0) Divider(height: 1, thickness: 1, color: p.rule),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionRow extends StatelessWidget {
+  const _OptionRow({
+    super.key,
+    required this.selected,
+    required this.title,
+    required this.description,
+    required this.onTap,
+    this.trailingFigure,
+  });
+
+  final bool selected;
+  final String title;
+  final String description;
+  final String? trailingFigure;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      selected: selected,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: _RadioMark(selected: selected),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: tt.titleSmall?.copyWith(
+                              color: selected ? p.accent : p.text,
+                            ),
+                          ),
+                        ),
+                        if (trailingFigure != null) ...<Widget>[
+                          const SizedBox(width: 8),
+                          Text(
+                            trailingFigure!,
+                            style: sn
+                                .figures(size: 12, muted: !selected)
+                                .copyWith(color: selected ? p.accent : p.muted),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(description, style: tt.bodySmall),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RadioMark extends StatelessWidget {
+  const _RadioMark({required this.selected});
+
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    return SizedBox(
+      width: 16,
+      height: 16,
+      child: CustomPaint(
+        painter: _RadioMarkPainter(
+          selected: selected,
+          ringColor: selected ? p.accent : p.muted,
+          dotColor: p.accent,
+        ),
+      ),
+    );
+  }
+}
+
+class _RadioMarkPainter extends CustomPainter {
+  const _RadioMarkPainter({
+    required this.selected,
+    required this.ringColor,
+    required this.dotColor,
+  });
+
+  final bool selected;
+  final Color ringColor;
+  final Color dotColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset center = size.center(Offset.zero);
+    final Paint ring = Paint()
+      ..color = ringColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas.drawCircle(center, size.width / 2 - 1, ring);
+    if (selected) {
+      final Paint dot = Paint()
+        ..color = dotColor
+        ..style = PaintingStyle.fill;
+      canvas.drawCircle(center, size.width / 4, dot);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RadioMarkPainter old) =>
+      old.selected != selected ||
+      old.ringColor != ringColor ||
+      old.dotColor != dotColor;
+}
+
+class _RedBrightnessPanel extends StatelessWidget {
+  const _RedBrightnessPanel({required this.settings, required this.onChanged});
+
+  final DisplaySettings settings;
+  final ValueChanged<double> onChanged;
+
+  static const List<({double value, String key})> _presets =
+      <({double value, String key})>[
+        (value: 0.40, key: 'dark'),
+        (value: 0.70, key: 'medium'),
+        (value: 1.00, key: 'full'),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+
+    String presetLabel(String key) => switch (key) {
+      'dark' => l10n.displayRedBrightnessDarkSite,
+      'medium' => l10n.displayRedBrightnessMedium,
+      _ => l10n.displayRedBrightnessFull,
+    };
+
+    return Container(
+      key: const ValueKey<String>('display-red-brightness-panel'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  l10n.displayRedBrightnessHeading,
+                  style: tt.titleSmall,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                l10n.displayRedBrightnessValue(settings.redBrightnessPercent),
+                key: const ValueKey<String>('display-red-brightness-value'),
+                style: sn.figures(size: 14).copyWith(color: p.accent),
+              ),
+            ],
+          ),
+          Slider(
+            key: const ValueKey<String>('display-red-brightness-slider'),
+            value: settings.redBrightness,
+            min: Palette.minRedBrightness,
+            divisions: 13,
+            onChanged: onChanged,
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              for (final ({double value, String key}) preset in _presets)
+                _PresetButton(
+                  key: ValueKey<String>('display-red-preset-${preset.key}'),
+                  label:
+                      '${presetLabel(preset.key)} ${(preset.value * 100).round()}%',
+                  selected:
+                      (settings.redBrightness - preset.value).abs() < 0.03,
+                  onTap: () => onChanged(preset.value),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(l10n.displayRedLightNote, style: tt.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+
+class _PresetButton extends StatelessWidget {
+  const _PresetButton({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    return OutlinedButton(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: selected ? p.accent : p.rule),
+        foregroundColor: selected ? p.accent : p.text,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        minimumSize: const Size(0, 32),
+      ),
+      child: Text(label),
+    );
+  }
+}
+
+/// 1.5px stroke astronomical red-light toggle mark used in the AppBar.
+///
+/// Drawn as a clean circle with an inner aperture ring when off, and filled
+/// inner disc when red-light mode is active; uses only theme palette colors.
+class RedLightToggleIcon extends StatelessWidget {
+  const RedLightToggleIcon({super.key, required this.active});
+
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    return SizedBox(
+      width: 18,
+      height: 18,
+      child: CustomPaint(
+        painter: _RedLightToggleIconPainter(
+          active: active,
+          color: active ? p.accent : p.muted,
+        ),
+      ),
+    );
+  }
+}
+
+class _RedLightToggleIconPainter extends CustomPainter {
+  const _RedLightToggleIconPainter({required this.active, required this.color});
+
+  final bool active;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset center = size.center(Offset.zero);
+    final double outer = size.width / 2 - 1.25;
+    final Paint stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas.drawCircle(center, outer, stroke);
+    if (active) {
+      final Paint fill = Paint()..color = color;
+      canvas.drawCircle(center, outer * 0.52, fill);
+    } else {
+      canvas.drawCircle(center, outer * 0.45, stroke);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RedLightToggleIconPainter old) =>
+      old.active != active || old.color != color;
+}

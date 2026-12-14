@@ -8,15 +8,18 @@ import 'package:material_ui/material_ui.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
+import 'core/settings/display_settings.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
+import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'features/tonight/tonight_controller.dart';
 import 'features/tonight/tonight_page.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
 import 'ui/theme/app_theme.dart';
+import 'ui/theme/palette.dart';
 
 /// Root widget of Star Note.
 class StarNoteApp extends StatefulWidget {
@@ -24,6 +27,7 @@ class StarNoteApp extends StatefulWidget {
     super.key,
     this.localeController,
     this.appearanceController,
+    this.displayController,
     this.siteController,
     this.equipmentController,
     this.tonightController,
@@ -36,8 +40,12 @@ class StarNoteApp extends StatefulWidget {
   /// Injected for tests; the app creates its own otherwise.
   final LocaleController? localeController;
 
-  /// Injected for tests; the app creates its own otherwise.
+  /// Injected for tests; kept in sync with [displayController].
   final AppearanceController? appearanceController;
+
+  /// Display preferences (appearance, red-light brightness, text size).
+  /// Kept in memory when omitted; main.dart passes one backed by a file.
+  final DisplayController? displayController;
 
   /// Saved locations. Without one the app keeps locations in memory only
   /// (tests); main.dart passes one backed by a file.
@@ -68,8 +76,14 @@ class StarNoteApp extends StatefulWidget {
 class _StarNoteAppState extends State<StarNoteApp> {
   late final LocaleController _locale =
       widget.localeController ?? LocaleController();
-  late final AppearanceController _appearance =
-      widget.appearanceController ?? AppearanceController();
+  late final DisplayController _display =
+      widget.displayController ??
+      DisplayController(
+        null,
+        DisplaySettings(
+          appearance: widget.appearanceController?.value ?? Appearance.night,
+        ),
+      );
   late final TimeZoneGridSource _timeZones =
       widget.timeZones ?? TimeZoneGridSource();
   late final SiteController _sites =
@@ -82,12 +96,26 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.placeSearch ?? NominatimPlaceSearch();
 
   @override
+  void initState() {
+    super.initState();
+    widget.appearanceController?.addListener(_onExternalAppearanceChanged);
+  }
+
+  void _onExternalAppearanceChanged() {
+    final Appearance? next = widget.appearanceController?.value;
+    if (next != null) {
+      _display.syncExternalAppearance(next);
+    }
+  }
+
+  @override
   void dispose() {
+    widget.appearanceController?.removeListener(_onExternalAppearanceChanged);
     if (widget.localeController == null) {
       _locale.dispose();
     }
-    if (widget.appearanceController == null) {
-      _appearance.dispose();
+    if (widget.displayController == null) {
+      _display.dispose();
     }
     if (widget.siteController == null) {
       _sites.dispose();
@@ -101,13 +129,18 @@ class _StarNoteAppState extends State<StarNoteApp> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[_locale, _appearance]),
+      listenable: Listenable.merge(<Listenable>[_locale, _display]),
       builder: (BuildContext context, Widget? _) {
+        final DisplaySettings display = _display.value;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context).appTitle,
-          theme: AppTheme.build(_appearance.value),
+          theme: AppTheme.build(
+            display.appearance,
+            redBrightness: display.redBrightness,
+            textSize: display.textSize,
+          ),
           themeAnimationDuration: Duration.zero,
           locale: _locale.value,
           supportedLocales: appLocales,
@@ -121,16 +154,27 @@ class _StarNoteAppState extends State<StarNoteApp> {
             List<Locale>? preferred,
             Iterable<Locale> _,
           ) => resolveAppLocale(preferred),
-          builder: (BuildContext context, Widget? child) => LocationScope(
-            sites: _sites,
-            timeZones: _timeZones,
-            places: _places,
-            mapTileProviderBuilder: widget.mapTileProviderBuilder,
-            child: EquipmentScope(
-              equipment: _equipment,
-              child: child ?? const SizedBox.shrink(),
-            ),
-          ),
+          builder: (BuildContext context, Widget? child) {
+            final MediaQueryData media = MediaQuery.of(context);
+            final TextScaler effectiveScaler = display.textSize
+                .resolveTextScaler(media.textScaler);
+            return MediaQuery(
+              data: media.copyWith(textScaler: effectiveScaler),
+              child: DisplayScope(
+                controller: _display,
+                child: LocationScope(
+                  sites: _sites,
+                  timeZones: _timeZones,
+                  places: _places,
+                  mapTileProviderBuilder: widget.mapTileProviderBuilder,
+                  child: EquipmentScope(
+                    equipment: _equipment,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            );
+          },
           home:
               widget.home ?? TonightPage(controller: widget.tonightController),
         );
