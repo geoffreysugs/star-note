@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器）
+- 問題 1（離線／過期天氣自動重試未接上定期觸發）：
+  - `lib/features/tonight/tonight_controller.dart`：新增可注入間隔參數 `weatherAutoRefreshInterval`（預設 `weatherRetryInterval` = 10 分鐘）與 `_weatherTimer`（`Timer.periodic`），於建構時（若有 `weatherService`）啟動並於每次 `_fetchWeather` 記錄 `_lastWeatherAttemptUtc` 時重新對齊、`dispose` 時取消；每次觸發檢查 `_lastSite`／`_lastInstrument` 非空、`value.weatherEnabled` 為真、非載入中且 `_shouldAutoRefreshWeather(service)` 為真時自動呼叫 `_fetchWeather(site, forceRefresh: false)`。`_shouldAutoRefreshWeather` 同步改用 `weatherAutoRefreshInterval` 作為冷卻門檻。
+  - `test/features/tonight/tonight_weather_test.dart`：新增兩項元件測試（搭配 `tester.binding.clock` 與 `tester.pump`），驗證離線失敗後不手動呼叫 `syncInputs`、5 分鐘內不重試、時間推進至 11 分鐘自動重試並更新為 `WeatherDataSource.live`、快取仍新鮮時下一個週期不重抓、超過 `cacheTtl` 後自動刷新；並驗證關閉天氣開關時（含開啟失敗後再關閉）時間推進不會增加任何 `HttpGet` 呼叫。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 764 項全過、`flutter build windows --debug` 建置成功（Android APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- 待注意：所有 `status: open` 審查皆已處理完畢，下一輪可開始主線 `T3.1`（P3 v1.1 使用者資料庫 `user.sqlite`）。
+
 ## 2026-12-14 — 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空）
 - 問題 1（Android 在太陽／光譜／教學分頁按返回鍵直接關閉 App）：
   - `lib/features/shell/app_shell.dart`：在 `_AppShellState.build` 最外層加上 `PopScope<void>(canPop: _active == AppSection.tonight, onPopInvokedWithResult: ...)`，於非夜空分頁時攔截系統返回並切換回 `AppSection.tonight`；於夜空分頁時維持 `canPop: true` 正常離開 App，且不影響疊加於上層的子路由（如地點／設備／詳情頁）正常 pop。

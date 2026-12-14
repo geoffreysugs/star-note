@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show Timer, unawaited;
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
@@ -140,18 +140,24 @@ class TonightController extends ValueNotifier<TonightState> {
     DateTime Function()? clock,
     this.useIsolate = true,
     TonightPlan? initialPlan,
+    this.weatherAutoRefreshInterval = weatherRetryInterval,
   }) : _dataSource = dataSource ?? AssetTonightDataSource(),
        _ownsDataSource = dataSource == null,
        _clock = clock ?? _defaultClock,
        super(
          TonightState(plan: initialPlan, eveningDate: initialPlan?.eveningDate),
-       );
+       ) {
+    _startWeatherTimer();
+  }
 
   final TonightDataSource _dataSource;
   final bool _ownsDataSource;
   final OpenMeteoService? weatherService;
   final DateTime Function() _clock;
   final bool useIsolate;
+
+  /// Interval for periodic background weather auto-retry/refresh checks.
+  final Duration weatherAutoRefreshInterval;
 
   /// Minimum cooldown between automatic weather retry/refresh attempts.
   static const Duration weatherRetryInterval = Duration(minutes: 10);
@@ -162,6 +168,7 @@ class TonightController extends ValueNotifier<TonightState> {
   int _weatherGeneration = 0;
   String? _weatherSiteKey;
   DateTime? _lastWeatherAttemptUtc;
+  Timer? _weatherTimer;
   bool _disposed = false;
 
   /// Whether this controller is wired to a weather service.
@@ -307,6 +314,36 @@ class TonightController extends ValueNotifier<TonightState> {
     }
   }
 
+  void _startWeatherTimer() {
+    _weatherTimer?.cancel();
+    _weatherTimer = null;
+    if (_disposed ||
+        weatherService == null ||
+        weatherAutoRefreshInterval <= Duration.zero) {
+      return;
+    }
+    _weatherTimer = Timer.periodic(
+      weatherAutoRefreshInterval,
+      (_) => _onWeatherAutoRefreshTick(),
+    );
+  }
+
+  void _onWeatherAutoRefreshTick() {
+    final OpenMeteoService? service = weatherService;
+    final ObservingSite? site = _lastSite;
+    if (_disposed ||
+        service == null ||
+        site == null ||
+        _lastInstrument == null ||
+        !value.weatherEnabled ||
+        value.weatherLoading) {
+      return;
+    }
+    if (_shouldAutoRefreshWeather(service)) {
+      unawaited(_fetchWeather(site, forceRefresh: false));
+    }
+  }
+
   bool _shouldAutoRefreshWeather(OpenMeteoService service) {
     final WeatherFetchResult? r = value.weatherResult;
     if (r == null) {
@@ -323,7 +360,7 @@ class TonightController extends ValueNotifier<TonightState> {
     }
     final DateTime? lastAttempt = _lastWeatherAttemptUtc;
     if (lastAttempt != null &&
-        now.difference(lastAttempt) < weatherRetryInterval) {
+        now.difference(lastAttempt) < weatherAutoRefreshInterval) {
       return false;
     }
     return true;
@@ -355,6 +392,7 @@ class TonightController extends ValueNotifier<TonightState> {
     );
     final int wGen = ++_weatherGeneration;
     _lastWeatherAttemptUtc = nowUtc;
+    _startWeatherTimer();
     value = value.copyWith(weatherLoading: true);
     final WeatherFetchResult result = await service.fetch(
       latitudeDeg: site.latitudeDeg,
@@ -466,6 +504,8 @@ class TonightController extends ValueNotifier<TonightState> {
   @override
   void dispose() {
     _disposed = true;
+    _weatherTimer?.cancel();
+    _weatherTimer = null;
     _generation++;
     _weatherGeneration++;
     if (_ownsDataSource) {

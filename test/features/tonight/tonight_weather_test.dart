@@ -405,6 +405,203 @@ void main() {
     },
   );
 
+  testWidgets(
+    'periodic timer retries offline weather and refreshes expired cache '
+    'without manual syncInputs',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1440, 960);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final DateTime fakeStart = tester.binding.clock.now();
+      DateTime currentNow() =>
+          fixedNow.add(tester.binding.clock.now().difference(fakeStart));
+
+      bool offline = true;
+      int httpCalls = 0;
+      final OpenMeteoService weather = OpenMeteoService(
+        clock: currentNow,
+        get: (Uri uri, Map<String, String> headers) async {
+          httpCalls++;
+          if (offline) {
+            throw const SocketException('offline');
+          }
+          return (
+            status: 200,
+            body: _forecastPayload(
+              startUtc: DateTime.utc(2026, 12, 14, 6),
+              cloudTotal: 10,
+              cloudLow: 5,
+              cloudMid: 5,
+              cloudHigh: 0,
+              humidity: 50,
+              dewPointC: 4.0,
+              temperatureC: 14.0,
+              wind10m: 7,
+            ),
+          );
+        },
+      );
+
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(
+            sites: <ObservingSite>[hehuanshan],
+            selectedId: hehuanshan.id,
+          ),
+        ),
+      );
+      await sites.load();
+      final EquipmentController equipment = EquipmentController(
+        MemoryEquipmentStore(EquipmentBook()),
+      );
+      await equipment.load();
+      final TonightController tonight = TonightController(
+        dataSource: _FakeTonightSource(),
+        weatherService: weather,
+        clock: currentNow,
+        useIsolate: false,
+      );
+      addTearDown(() {
+        sites.dispose();
+        equipment.dispose();
+        tonight.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: sites,
+          equipmentController: equipment,
+          home: TonightPage(controller: tonight, now: fixedNow, liveNow: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(httpCalls, 1);
+      expect(
+        tonight.value.weatherResult?.source,
+        WeatherDataSource.unavailable,
+      );
+
+      // Network recovers; do NOT call syncInputs manually.
+      offline = false;
+
+      // Before 10 minutes: no retry yet.
+      await tester.pump(const Duration(minutes: 5));
+      expect(httpCalls, 1);
+      expect(
+        tonight.value.weatherResult?.source,
+        WeatherDataSource.unavailable,
+      );
+
+      // Total 11 minutes elapsed: periodic timer retries and updates to live.
+      await tester.pump(const Duration(minutes: 6));
+      await tester.pumpAndSettle();
+      expect(httpCalls, 2);
+      expect(tonight.value.weatherResult?.source, WeatherDataSource.live);
+      expect(find.text('Worth heading out'), findsOneWidget);
+
+      // Next periodic tick while cache is still fresh: no extra HTTP call.
+      await tester.pump(const Duration(minutes: 11));
+      await tester.pumpAndSettle();
+      expect(httpCalls, 2);
+
+      // Once cacheTtl (1 hour) has passed: periodic timer refreshes live data.
+      await tester.pump(const Duration(minutes: 50));
+      await tester.pumpAndSettle();
+      expect(httpCalls, 3);
+      expect(tonight.value.weatherResult?.source, WeatherDataSource.live);
+    },
+  );
+
+  testWidgets(
+    'periodic timer does not call Open-Meteo when weather toggle is off',
+    (WidgetTester tester) async {
+      final DateTime fakeStart = tester.binding.clock.now();
+      DateTime currentNow() =>
+          fixedNow.add(tester.binding.clock.now().difference(fakeStart));
+
+      int httpCalls = 0;
+      final OpenMeteoService weather = OpenMeteoService(
+        clock: currentNow,
+        get: (Uri uri, Map<String, String> headers) async {
+          httpCalls++;
+          throw const SocketException('offline');
+        },
+      );
+
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(
+            sites: <ObservingSite>[hehuanshan],
+            selectedId: hehuanshan.id,
+          ),
+        ),
+      );
+      await sites.load();
+      final EquipmentController equipment = EquipmentController(
+        MemoryEquipmentStore(EquipmentBook()),
+      );
+      await equipment.load();
+      final TonightController tonight = TonightController(
+        dataSource: _FakeTonightSource(),
+        weatherService: weather,
+        clock: currentNow,
+        useIsolate: false,
+      );
+      final DisplayController display = DisplayController(
+        null,
+        const DisplaySettings(weatherForecastEnabled: false),
+      );
+      addTearDown(() {
+        sites.dispose();
+        equipment.dispose();
+        tonight.dispose();
+        display.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          displayController: display,
+          siteController: sites,
+          equipmentController: equipment,
+          home: TonightPage(controller: tonight, now: fixedNow, liveNow: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(httpCalls, 0);
+
+      // Advance past multiple timer ticks while weather toggle is off.
+      await tester.pump(const Duration(minutes: 11));
+      await tester.pump(const Duration(minutes: 11));
+      expect(httpCalls, 0);
+
+      // Enable once (offline failure → 1 call), then disable again: subsequent
+      // timer ticks must not trigger any further HTTP requests.
+      await display.setWeatherForecastEnabled(true);
+      await tester.pumpAndSettle();
+      expect(httpCalls, 1);
+      expect(
+        tonight.value.weatherResult?.source,
+        WeatherDataSource.unavailable,
+      );
+
+      await display.setWeatherForecastEnabled(false);
+      await tester.pumpAndSettle();
+      expect(tonight.value.weatherResult, isNull);
+
+      await tester.pump(const Duration(minutes: 15));
+      await tester.pumpAndSettle();
+      expect(httpCalls, 1);
+    },
+  );
+
   testWidgets('fits 360dp mobile at 145% text scale without overflow', (
     WidgetTester tester,
   ) async {
