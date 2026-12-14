@@ -25,6 +25,27 @@
   - 新增 `test/core/weather/weather_test.dart`（14 項：URI／JSON 解析與錯誤拒絕、內插與序列化、高低雲／濕度／急流評估、整晚結論、mock HTTP 快取／去重／離線降級、檔案原子快取、行星 vs 深空天氣敏感度與 `TonightPlanner` 整合）與 `test/features/tonight/tonight_weather_test.dart`（4 項：摘要列與手動更新、離線無快取降級、360dp 145% 無溢位、紅光零綠藍逐像素）。
   - `dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 無問題、`flutter test` 710 項全過、`flutter build windows --debug` 成功。
 - 待注意：Open-Meteo 免費端點僅供非商業用途，未來若有商業授權需求需於設定切換端點或商業方案。
+## 2026-12-14 — T2.8〔支線:export〕觀測清單匯出（CSV 與可列印 PDF）
+- 核心匯出模組（`lib/core/export/`，純 Dart，引入純 Dart `pdf: ^3.13.1` 套件、不引入任何原生外掛）：
+  - `export_models.dart`：定義 `ExportFormat`（csv／pdf）、`ExportScope`（整晚行程表／目前篩選清單／全部可見目標）、`ExportLabels`、`ExportTargetRow`、`ObservingSheetData` 與跨平台安全檔名產生／淨化工具 `ExportFileNamer`（移除 Windows/Android 禁用字元與路徑跳脫）。
+  - `csv_exporter.dart`：`ObservingCsvExporter` 輸出 UTF-8 含 BOM（`0xEF 0xBB 0xBF`）與 CRLF 換行之 RFC 4180 CSV（23 欄，涵蓋順序、主副編號、名稱、類型、星座、星等、表面亮度、視大小、J2000 赤經赤緯、排程時段、最佳時間、仰角／方位角／方位、最高仰角與時間、大氣質量、評分、可見時段、主要限制與觀測備註），數值欄維持純數字供 Excel 排序篩選。
+  - `pdf_exporter.dart`：`ObservingPdfExporter` 與 `PdfFontBundle`（載入專案既有 `Fraunces`、`IBM Plex Sans/Mono`、`Noto Serif TC` TTF 並保留內建字型回退）產出 A4 白底省墨天文台帳本 PDF：頁首雙線黃銅細線＋日期時區、2×2 細線摘要格（地點座標、夜空條件與暗夜時段、月相與月出月落、設備與匯出範圍）、八階晨昏時刻表、整晚行程表（含現場紙本打勾方格與筆記底線）、跨頁自動重複表頭之完整觀測清單與每頁頁尾頁碼。
+  - `export_writer.dart`：`ExportWriter`、`FileExportWriter`（原子寫入 `.tmp` 後改名，預設 Windows `%USERPROFILE%\Documents\Star Note`、Android `filesDir/exports`）與 `MemoryExportWriter`。
+- 匯出介面與多語系（`lib/features/tonight/export_dialog.dart`、`lib/features/tonight/tonight_page.dart`、`lib/l10n/`）：
+  - 於 `TonightPage` 篩選列加入「匯出」按鈕開啟匯出對話框：選擇 PDF／CSV 格式（自動同步副檔名）、選擇匯出範圍、可編輯儲存資料夾與檔名、內嵌錯誤驗證與完成後顯示檔案大小／路徑與「複製路徑」按鈕。
+  - `app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 補齊完整匯出與 PDF/CSV 欄位字串並重跑 `flutter gen-l10n`。
+- DESIGN.md 審美檢查清單：
+  - [x] 拿掉所有顏色看灰階，對話框與 PDF 帳本的細線／字重／等寬數據層次清楚。
+  - [x] 僅使用單一強調色黃銅色（`Palette.accent`／PDF `#7D5C24`），無第二強調色。
+  - [x] 無純裝飾、無漸層、無陰影、無 emoji，每個元素對應真實觀測資料或現場手寫紀錄格。
+  - [x] 座標、時間、星等、仰角、氣團、檔案大小與頁碼皆採等寬數字對齊。
+  - [x] 紙本天文台帳本排版與觀星手帖風格一致。
+  - [x] 紅光模式逐像素驗證（`export_dialog_test.dart`）：0 個非紅（G>0 或 B>0）像素。
+  - [x] 360dp（145% 特大字體）與 1440px 寬度皆通過測試、無溢位。
+- 測試與驗證：
+  - 新增 `test/core/export/export_test.dart`（11 項：檔名淨化、CSV UTF-8 BOM／23 欄／RFC 4180 跳脫／空清單、英文與繁中實字型 PDF 產出、48 目標跨頁、極晝空清單、原子寫檔）與 `test/features/tonight/export_dialog_test.dart`（4 項：CSV／PDF 互動匯出、欄位驗證、360dp 145% 字級、紅光零綠藍逐像素檢查）。
+  - `dart format` 無差異、`flutter analyze` 0 問題、`flutter test` 707 項全過、`flutter build windows --debug` 成功。
+- 待注意：專案內嵌的 `NotoSerifTC` 為精簡字集，極少數冷僻中文字（如「昴」）在 PDF 中會由系統略過或以空白呈現，之後若擴充字集（`tool/fonts/build_fonts.py`）會自動涵蓋。
 
 ## 2026-12-14 — 處理審查 1ae5347（T2.12 `C:\star` 切換步驟、秘密檔追蹤測試與隱私摘要修正）
 - `docs/RELEASE_ANDROID.md` §1 與 §7 修正：

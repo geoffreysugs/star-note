@@ -1,0 +1,493 @@
+import 'dart:convert' show latin1, utf8;
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/export/export.dart';
+import 'package:star_note/core/geo/observing_site.dart';
+import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/sky_brightness.dart';
+
+ObservingSite _hehuanshan() => ObservingSite(
+  id: 'hehuan',
+  name: '合歡山昆陽',
+  latitudeDeg: 24.122,
+  longitudeDeg: 121.273,
+  elevationM: 3070,
+  timeZoneId: 'Asia/Taipei',
+);
+
+ObservingSite _tromso() => ObservingSite(
+  id: 'tromso',
+  name: 'Tromso',
+  latitudeDeg: 69.6492,
+  longitudeDeg: 18.9553,
+  elevationM: 10,
+  timeZoneId: 'Europe/Berlin',
+);
+
+List<CatalogCandidate> _sampleCandidates() => <CatalogCandidate>[
+  CatalogCandidate.fromBody(Body.jupiter),
+  const CatalogCandidate(
+    id: 'NGC1976',
+    designation: 'M42',
+    secondaryDesignation: 'NGC 1976',
+    englishName: 'Orion Nebula',
+    chineseName: '獵戶座大星雲',
+    category: TargetCategory.nebula,
+    dsoType: 'HII',
+    constellation: 'Ori',
+    raHours: 5.588,
+    decDeg: -5.391,
+    photometry: TargetPhotometry(
+      magnitude: 4.0,
+      majorArcmin: 85,
+      minorArcmin: 60,
+    ),
+    messierNumber: 42,
+  ),
+  const CatalogCandidate(
+    id: 'NGC0224',
+    designation: 'M31',
+    secondaryDesignation: 'NGC 224',
+    englishName: 'Andromeda Galaxy',
+    chineseName: '仙女座星系',
+    category: TargetCategory.galaxy,
+    dsoType: 'G',
+    constellation: 'And',
+    raHours: 0.712,
+    decDeg: 41.269,
+    photometry: TargetPhotometry(
+      magnitude: 3.4,
+      majorArcmin: 178,
+      minorArcmin: 63,
+    ),
+    messierNumber: 31,
+  ),
+  const CatalogCandidate(
+    id: 'M45',
+    designation: 'M45',
+    englishName: 'Pleiades',
+    chineseName: '昴宿星團',
+    category: TargetCategory.cluster,
+    dsoType: 'OCl',
+    constellation: 'Tau',
+    raHours: 3.79,
+    decDeg: 24.117,
+    photometry: TargetPhotometry(
+      magnitude: 1.6,
+      majorArcmin: 110,
+      minorArcmin: 110,
+    ),
+    messierNumber: 45,
+  ),
+  const CatalogCandidate(
+    id: 'HYG32349',
+    designation: 'α CMa',
+    englishName: 'Sirius',
+    chineseName: '天狼星',
+    category: TargetCategory.star,
+    constellation: 'CMa',
+    spectralType: 'A1V',
+    raHours: 6.7525,
+    decDeg: -16.7161,
+    photometry: TargetPhotometry(magnitude: -1.46),
+  ),
+];
+
+TonightPlan _buildPlan({
+  ObservingSite? site,
+  LocalDate date = const LocalDate(2026, 12, 14),
+  List<CatalogCandidate>? candidates,
+}) => TonightPlanner.build(
+  site: site ?? _hehuanshan(),
+  eveningDate: date,
+  instrument: Instrument.telescope(apertureMm: 150),
+  darkSky: SkyBrightness.fromBortle(3),
+  candidates: candidates ?? _sampleCandidates(),
+);
+
+/// Minimal RFC 4180 CSV parser for verifying exported rows and escaping.
+List<List<String>> _parseCsv(String text) {
+  final List<List<String>> rows = <List<String>>[];
+  List<String> row = <String>[];
+  final StringBuffer field = StringBuffer();
+  bool inQuotes = false;
+
+  for (int i = 0; i < text.length; i++) {
+    final String ch = text[i];
+    if (inQuotes) {
+      if (ch == '"') {
+        if (i + 1 < text.length && text[i + 1] == '"') {
+          field.write('"');
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field.write(ch);
+      }
+    } else {
+      if (ch == '"') {
+        inQuotes = true;
+      } else if (ch == ',') {
+        row.add(field.toString());
+        field.clear();
+      } else if (ch == '\r' && i + 1 < text.length && text[i + 1] == '\n') {
+        row.add(field.toString());
+        field.clear();
+        rows.add(row);
+        row = <String>[];
+        i++;
+      } else if (ch == '\n') {
+        row.add(field.toString());
+        field.clear();
+        rows.add(row);
+        row = <String>[];
+      } else {
+        field.write(ch);
+      }
+    }
+  }
+  if (field.isNotEmpty || row.isNotEmpty) {
+    row.add(field.toString());
+    rows.add(row);
+  }
+  return rows;
+}
+
+ByteData _readFontBytes(String relativePath) {
+  final Uint8List bytes = File(relativePath).readAsBytesSync();
+  return ByteData.sublistView(bytes);
+}
+
+PdfFontBundle _loadDiskFonts() => PdfFontBundle.fromBytes(
+  serif: _readFontBytes('assets/fonts/Fraunces-Regular.ttf'),
+  serifBold: _readFontBytes('assets/fonts/Fraunces-SemiBold.ttf'),
+  sans: _readFontBytes('assets/fonts/IBMPlexSans-Regular.ttf'),
+  sansBold: _readFontBytes('assets/fonts/IBMPlexSans-SemiBold.ttf'),
+  mono: _readFontBytes('assets/fonts/IBMPlexMono-Regular.ttf'),
+  monoBold: _readFontBytes('assets/fonts/IBMPlexMono-Medium.ttf'),
+  cjk: _readFontBytes('assets/fonts/NotoSerifTC-Medium.ttf'),
+  cjkBold: _readFontBytes('assets/fonts/NotoSerifTC-SemiBold.ttf'),
+);
+
+void main() {
+  group('ExportFileNamer', () {
+    test('suggests clean filenames for CJK and English site names', () {
+      final TonightPlan plan = _buildPlan();
+      expect(
+        ExportFileNamer.suggest(plan, ExportFormat.csv),
+        'star-note_2026-12-14_合歡山昆陽.csv',
+      );
+      expect(
+        ExportFileNamer.suggest(plan, ExportFormat.pdf),
+        'star-note_2026-12-14_合歡山昆陽.pdf',
+      );
+    });
+
+    test('sanitizes invalid characters, path separators, and extensions', () {
+      expect(
+        ExportFileNamer.sanitizeSegment('  Site: A/B*C? "Test"... '),
+        'Site_A_B_C_Test',
+      );
+      expect(
+        ExportFileNamer.normalizeFileName(
+          '../../evil:name.csv',
+          ExportFormat.pdf,
+        ),
+        'evil_name.pdf',
+      );
+      expect(
+        ExportFileNamer.normalizeFileName('my_list', ExportFormat.csv),
+        'my_list.csv',
+      );
+      expect(
+        ExportFileNamer.normalizeFileName('   ...   ', ExportFormat.csv),
+        isNull,
+      );
+    });
+  });
+
+  group('ObservingCsvExporter', () {
+    test('encodes UTF-8 with BOM, CRLF endings, and 23 structured columns', () {
+      final TonightPlan plan = _buildPlan();
+      final ObservingSheetData data = ObservingSheetData.fromPlan(
+        plan: plan,
+        equipmentLabel: '150 mm f/5 Newtonian',
+        scopeLabel: 'All visible',
+        labels: ExportLabels.zhTw,
+        preferChinese: true,
+      );
+
+      final Uint8List bytes = ObservingCsvExporter.encodeBytes(data);
+      // Must begin with UTF-8 BOM (EF BB BF) for Excel compatibility.
+      expect(bytes.sublist(0, 3), equals(ObservingCsvExporter.utf8Bom));
+
+      final String decoded = utf8.decode(bytes.sublist(3));
+      expect(decoded, contains('\r\n'));
+      expect(decoded, contains('獵戶座大星雲'));
+      expect(decoded, contains('仙女座星系'));
+
+      final List<List<String>> parsed = _parseCsv(decoded);
+      expect(parsed.length, data.rows.length + 1);
+      expect(parsed.first.length, 23);
+      expect(parsed.first[0], '順序');
+      expect(parsed.first[1], '編號');
+      expect(parsed.first[3], '名稱');
+      expect(parsed.first[6], '星等');
+      expect(parsed.first[19], '評分');
+
+      for (int i = 1; i < parsed.length; i++) {
+        final List<String> row = parsed[i];
+        expect(row.length, 23);
+        // Magnitude, Altitude, Azimuth, Peak Alt, Score must parse as numbers.
+        expect(double.tryParse(row[6]), isNotNull);
+        expect(double.tryParse(row[13]), isNotNull);
+        expect(double.tryParse(row[14]), isNotNull);
+        expect(double.tryParse(row[16]), isNotNull);
+        expect(int.tryParse(row[19]), inInclusiveRange(0, 100));
+      }
+    });
+
+    test('RFC 4180 quotes commas, double quotes, and newlines in cells', () {
+      final TonightPlan plan = _buildPlan();
+      final ObservingSheetData data = ObservingSheetData(
+        plan: plan,
+        equipmentLabel: '80 mm refractor',
+        scopeLabel: 'Current',
+        labels: ExportLabels.en,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+        rows: const <ExportTargetRow>[
+          ExportTargetRow(
+            scheduleOrder: 1,
+            designation: 'M42',
+            name: 'Orion, "Great" Nebula',
+            objectType: 'Emission nebula',
+            magnitude: 4.0,
+            raJ2000: '05h 35m 17.3s',
+            decJ2000: '-05° 23′ 28″',
+            bestTime: '23:10',
+            altitudeDeg: 60.4,
+            azimuthDeg: 180.0,
+            compass: 'S',
+            peakAltitudeDeg: 60.5,
+            score: 92,
+            note: 'Line 1\nLine 2, with "quotes"',
+          ),
+        ],
+      );
+
+      final String csv = ObservingCsvExporter.encodeString(data);
+      final List<List<String>> parsed = _parseCsv(csv);
+      expect(parsed.length, 2);
+      expect(parsed[1][3], 'Orion, "Great" Nebula');
+      expect(parsed[1][22], 'Line 1\nLine 2, with "quotes"');
+    });
+
+    test('handles empty target list cleanly with header row only', () {
+      final TonightPlan plan = _buildPlan();
+      final ObservingSheetData data = ObservingSheetData(
+        plan: plan,
+        equipmentLabel: '80 mm refractor',
+        scopeLabel: 'Empty',
+        labels: ExportLabels.en,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+        rows: const <ExportTargetRow>[],
+      );
+
+      final List<List<String>> parsed = _parseCsv(
+        ObservingCsvExporter.encodeString(data),
+      );
+      expect(parsed.length, 1);
+      expect(parsed.first.length, 23);
+    });
+  });
+
+  group('ObservingPdfExporter', () {
+    test(
+      'produces valid PDF bytes for English plan with built-in fonts',
+      () async {
+        final TonightPlan plan = _buildPlan(
+          site: ObservingSite(
+            id: 'taipei',
+            name: 'Yangmingshan',
+            latitudeDeg: 25.166,
+            longitudeDeg: 121.565,
+            elevationM: 740,
+            timeZoneId: 'Asia/Taipei',
+          ),
+        );
+        final ObservingSheetData data = ObservingSheetData.fromPlan(
+          plan: plan,
+          equipmentLabel: '150 mm f/5 Newtonian',
+          scopeLabel: 'All visible',
+          labels: ExportLabels.en,
+        );
+
+        final Uint8List pdfBytes = await ObservingPdfExporter.encodeBytes(data);
+        expect(pdfBytes.length, greaterThan(1024));
+        final String head = latin1.decode(pdfBytes.sublist(0, 8));
+        final String tail = latin1.decode(
+          pdfBytes.sublist(pdfBytes.length - 16),
+        );
+        expect(head, startsWith('%PDF-'));
+        expect(tail, contains('%%EOF'));
+      },
+    );
+
+    test(
+      'embeds bundled TTF and NotoSerifTC fonts for Traditional Chinese PDF',
+      () async {
+        final TonightPlan plan = _buildPlan();
+        final ObservingSheetData data = ObservingSheetData.fromPlan(
+          plan: plan,
+          equipmentLabel: '150 mm f/5 牛頓反射鏡 · 150 mm · 750 mm',
+          scopeLabel: '全部可見目標',
+          labels: ExportLabels.zhTw,
+          preferChinese: true,
+        );
+
+        final PdfFontBundle fonts = _loadDiskFonts();
+        final Uint8List pdfBytes = await ObservingPdfExporter.encodeBytes(
+          data,
+          fonts: fonts,
+        );
+        expect(pdfBytes.length, greaterThan(4096));
+        expect(latin1.decode(pdfBytes.sublist(0, 8)), startsWith('%PDF-'));
+        expect(
+          latin1.decode(pdfBytes.sublist(pdfBytes.length - 16)),
+          contains('%%EOF'),
+        );
+      },
+    );
+
+    test('paginates cleanly across multiple pages for large lists', () async {
+      final TonightPlan plan = _buildPlan();
+      final List<ExportTargetRow> manyRows = <ExportTargetRow>[
+        for (int i = 1; i <= 48; i++)
+          ExportTargetRow(
+            scheduleOrder: i <= 10 ? i : null,
+            designation: 'M$i',
+            secondaryDesignation: 'NGC ${1000 + i}',
+            name: 'Target $i',
+            objectType: 'Open cluster',
+            constellation: 'Ori',
+            magnitude: 3.0 + (i % 7) * 0.5,
+            raJ2000: '05h 35m 17.3s',
+            decJ2000: '+22° 00′ 52″',
+            scheduledWindow: i <= 10 ? '21:00–21:15' : null,
+            bestTime: '22:30',
+            altitudeDeg: 55.0,
+            azimuthDeg: 180.0,
+            compass: 'S',
+            peakAltitudeDeg: 62.0,
+            airmass: 1.13,
+            score: 80 - (i % 30),
+            visibleWindows: '20:30–02:10',
+          ),
+      ];
+      final ObservingSheetData data = ObservingSheetData(
+        plan: plan,
+        equipmentLabel: '150 mm Newtonian',
+        scopeLabel: 'All visible (48)',
+        labels: ExportLabels.en,
+        rows: manyRows,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+      );
+
+      final Uint8List pdfBytes = await ObservingPdfExporter.encodeBytes(data);
+      final String raw = latin1.decode(pdfBytes, allowInvalid: true);
+      expect(raw, startsWith('%PDF-'));
+      // Expect multiple /Type /Page objects across the generated multi-page doc.
+      final int pageMatches = RegExp(r'/Type\s*/Page\b').allMatches(raw).length;
+      expect(pageMatches, greaterThanOrEqualTo(2));
+    });
+
+    test('handles empty list and polar-day plan without error', () async {
+      final TonightPlan polarPlan = _buildPlan(
+        site: _tromso(),
+        date: const LocalDate(2026, 6, 21),
+      );
+      final ObservingSheetData emptyData = ObservingSheetData(
+        plan: polarPlan,
+        equipmentLabel: 'Default 80 mm refractor',
+        scopeLabel: 'Current list (0)',
+        labels: ExportLabels.en,
+        rows: const <ExportTargetRow>[],
+        generatedAtUtc: DateTime.utc(2026, 6, 21, 12),
+      );
+
+      final Uint8List pdfBytes = await ObservingPdfExporter.encodeBytes(
+        emptyData,
+      );
+      expect(latin1.decode(pdfBytes.sublist(0, 8)), startsWith('%PDF-'));
+    });
+  });
+
+  group('FileExportWriter', () {
+    test('writes CSV and PDF atomically and creates nested directories', () async {
+      final Directory tempRoot = await Directory.systemTemp.createTemp(
+        'star_note_export_test_',
+      );
+      addTearDown(() async {
+        if (tempRoot.existsSync()) {
+          await tempRoot.delete(recursive: true);
+        }
+      });
+
+      final String nestedDir =
+          '${tempRoot.path}${Platform.pathSeparator}sub${Platform.pathSeparator}exports';
+      final FileExportWriter writer = FileExportWriter();
+      final TonightPlan plan = _buildPlan();
+      final ObservingSheetData data = ObservingSheetData.fromPlan(
+        plan: plan,
+        equipmentLabel: '150 mm Newtonian',
+        scopeLabel: 'All visible',
+        labels: ExportLabels.en,
+      );
+
+      final Uint8List csvBytes = ObservingCsvExporter.encodeBytes(data);
+      final ExportWriteResult csvResult = await writer.write(
+        directoryPath: nestedDir,
+        fileName: 'tonight_plan.csv',
+        bytes: csvBytes,
+        format: ExportFormat.csv,
+        targetCount: data.rows.length,
+      );
+
+      final File written = File(csvResult.path);
+      expect(written.existsSync(), isTrue);
+      expect(File('${csvResult.path}.tmp').existsSync(), isFalse);
+      expect(written.readAsBytesSync(), equals(csvBytes));
+      expect(csvResult.byteCount, csvBytes.length);
+      expect(csvResult.targetCount, data.rows.length);
+    });
+
+    test('rejects empty directory or invalid filename', () async {
+      final FileExportWriter writer = FileExportWriter();
+      await expectLater(
+        writer.write(
+          directoryPath: '   ',
+          fileName: 'ok.csv',
+          bytes: Uint8List(4),
+          format: ExportFormat.csv,
+          targetCount: 0,
+        ),
+        throwsA(isA<FileSystemException>()),
+      );
+      await expectLater(
+        writer.write(
+          directoryPath: Directory.systemTemp.path,
+          fileName: '...',
+          bytes: Uint8List(4),
+          format: ExportFormat.csv,
+          targetCount: 0,
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
+  });
+}

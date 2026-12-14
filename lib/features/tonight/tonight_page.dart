@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/export/export.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/weather/weather.dart';
@@ -22,6 +23,7 @@ import '../settings/display_page.dart';
 import '../settings/update_widgets.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
+import 'export_dialog.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -37,6 +39,8 @@ class TonightPage extends StatefulWidget {
     this.weatherService,
     this.now,
     this.liveNow = true,
+    this.exportWriter,
+    this.pdfFontsLoader,
   });
 
   /// Injected for tests; created internally otherwise.
@@ -50,6 +54,12 @@ class TonightPage extends StatefulWidget {
 
   /// Whether the embedded [NightTimeline] animates its live clock pointer.
   final bool liveNow;
+
+  /// Optional export destination override for tests.
+  final ExportWriter? exportWriter;
+
+  /// Optional PDF font loader override for tests.
+  final Future<PdfFontBundle> Function()? pdfFontsLoader;
 
   @override
   State<TonightPage> createState() => _TonightPageState();
@@ -309,6 +319,8 @@ class _TonightPageState extends State<TonightPage> {
                             controller: _controller,
                             now: widget.now,
                             liveNow: widget.liveNow,
+                            exportWriter: widget.exportWriter,
+                            pdfFontsLoader: widget.pdfFontsLoader,
                           ),
                   ),
                 ],
@@ -439,6 +451,8 @@ class _TonightBody extends StatelessWidget {
     required this.controller,
     this.now,
     this.liveNow = true,
+    this.exportWriter,
+    this.pdfFontsLoader,
   });
 
   final ObservingSite site;
@@ -447,6 +461,8 @@ class _TonightBody extends StatelessWidget {
   final TonightController controller;
   final DateTime? now;
   final bool liveNow;
+  final ExportWriter? exportWriter;
+  final Future<PdfFontBundle> Function()? pdfFontsLoader;
 
   @override
   Widget build(BuildContext context) {
@@ -556,6 +572,16 @@ class _TonightBody extends StatelessWidget {
                     onOnlyVisibleChanged: (bool v) =>
                         controller.setOnlyVisible(onlyVisible: v),
                     onSortChanged: controller.setSort,
+                    onExport: () => unawaited(
+                      showExportObservingListDialog(
+                        context,
+                        plan: plan,
+                        currentTargets: filtered,
+                        equipmentBook: equipmentBook,
+                        writer: exportWriter,
+                        pdfFontsLoader: pdfFontsLoader,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -714,6 +740,7 @@ class _FilterSortBar extends StatelessWidget {
     required this.onCategoryChanged,
     required this.onOnlyVisibleChanged,
     required this.onSortChanged,
+    required this.onExport,
   });
 
   final TargetCategory? selectedCategory;
@@ -723,6 +750,7 @@ class _FilterSortBar extends StatelessWidget {
   final ValueChanged<TargetCategory?> onCategoryChanged;
   final ValueChanged<bool> onOnlyVisibleChanged;
   final ValueChanged<TonightSort> onSortChanged;
+  final VoidCallback onExport;
 
   static const List<TargetCategory?> _categories = <TargetCategory?>[
     null,
@@ -831,9 +859,29 @@ class _FilterSortBar extends StatelessWidget {
                 ),
               ],
             ),
-            Text(
-              l10n.tonightTargetCount(count),
-              style: sn.figures(size: 12, muted: true),
+            Wrap(
+              spacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                Text(
+                  l10n.tonightTargetCount(count),
+                  style: sn.figures(size: 12, muted: true),
+                ),
+                OutlinedButton(
+                  key: const ValueKey<String>('tonight-export-button'),
+                  onPressed: onExport,
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: p.rule),
+                    foregroundColor: p.text,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    minimumSize: const Size(0, 32),
+                  ),
+                  child: Text(l10n.exportButton),
+                ),
+              ],
             ),
           ],
         ),
