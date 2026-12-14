@@ -57,5 +57,5 @@
 - [x] 1f85167 處理審查 5651a06（T2.1 太陽觀測核心：NOAA 雙時間戳獨立快取與無快取耀斑回傳、SDO AIA 1600 對應 Ca-K、極晝多段白天 daylightSpans 與 -0.27° 折射門檻、雷克雅維克／巴黎 2026 日食接觸時刻對照測試、Ca-K imagingOnly 標記）（lib/core/solar/solar_activity.dart、solar_day.dart、solar_safety.dart、test/core/solar/、docs/TASKS.md） [important] → 2026-12-14-1f85167.md
 - [x] a18ba6d T2.2 太陽觀測頁與強制安全須知流程（`lib/features/solar/` 強制首次安全須知與離線 `solar-safety` 指南、24h 太陽仰角時間軸與 >20° 最佳時段、未設合格濾鏡訊號色阻擋與夜間 Hα 警語、Ca-K 僅供相機拍攝標註、NOAA SWPC 活動與 SDO/GONG 參考影像 `RedLightFilter` 紅光安全與離線快取降級、近期日食與凌日、中英 l10n 與 9 項元件／360dp／1440px／紅光逐像素測試）（lib/features/solar/、lib/app.dart、lib/main.dart、lib/features/tonight/tonight_page.dart、lib/l10n/、test/features/solar/） [important] → 2026-12-14-a18ba6d.md
 - [x] 97a1135 T2.3 光譜觀測核心（`lib/core/spectrum/` OBAFGKM 巡禮、Be／碳星／Wolf-Rayet／M 型星與 PN／H II 內建特殊光譜目錄、A0V 校正標準星最小高度差配對、依 `SpectrographKind` 與口徑估算光譜極限星等並過濾不可行目標、關鍵譜線波長與參考光譜輪廓、`docs/data/SPECTRUM.md` 與 18 項單元測試）（lib/core/spectrum/、test/core/spectrum/、docs/data/SPECTRUM.md） [important] → 2026-12-14-97a1135.md
-- [ ] d8551bc 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）（lib/l10n/、lib/features/solar/、test/features/solar/） [important]
-- [ ] 71d5268 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）（lib/core/spectrum/、docs/data/SPECTRUM.md、test/core/spectrum/） [important]
+- [x] d8551bc 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）（lib/l10n/、lib/features/solar/、test/features/solar/） [important] → 2026-12-14-d8551bc.md
+- [x] 71d5268 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）（lib/core/spectrum/、docs/data/SPECTRUM.md、test/core/spectrum/） [important] → 2026-12-14-71d5268.md
