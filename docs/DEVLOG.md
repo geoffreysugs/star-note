@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.6 預產光譜代表星解說與詳細頁整合
+- 擴充預產目標解說（`assets/data/target_notes.json`、`lib/core/content/target_notes.dart`）：
+  - 新增 75 筆 `kind: "spectral"` 代表星之中英雙語（`zh_TW`／`en`）與新手／進階雙深度解說（全檔共 185 筆：110 筆梅西耶 + 75 筆光譜代表星），涵蓋 `SpectralCatalog.specialStars` 全部 Be 星（含 P Cyg）、碳星、Wolf-Rayet 星與 M 型星，以及 OBAFGKM 七個光譜型各 ≥5 顆南北半球代表星，附帶 Bayer／HR／常見星名別稱索引與 R≈100／R≈1000+ 觀測重點。
+  - `validateTargetNotes` 新增 `knownSpectralIds` 與 `requiredIds` 檢查，確保光譜條目與星表及內建特殊目標清單一致並通過 DESIGN.md 語氣／無季節詞檢查。
+- 載入範圍與詳細頁整合（`lib/ui/content/target_notes_scope.dart`、`lib/app.dart`、`lib/features/tonight/target_detail_page.dart`、`lib/features/spectrum/spectrum_detail_page.dart`）：
+  - 新增 `TargetNotesController`（非同步單次載入快取、失敗靜默保留 `null` 不阻塞 UI）與 `TargetNotesScope`，於 `StarNoteApp` 全域注入並支援測試注入。
+  - `TargetDetailPage`（`_FieldNotePanel`）與 `SpectrumTargetDetailPage` 查詢對應預產解說並隨新手／進階模式與語系即時切換；無預產解說的目標（如行星或未收錄星雲）或資產載入失敗時平順回退至既有 `TonightFormat.visualExpectation`／`SpectrumFormat.observingNote`。
+- 測試（`test/core/content/target_notes_test.dart`、`test/features/tonight/target_detail_test.dart`、`test/features/spectrum/spectrum_page_test.dart`）：
+  - 補齊 75 筆光譜代表星完整度、OBAFGKM 七類涵蓋數與別稱解析測試，以及兩個詳細頁的雙深度切換、無解說回退與載入失敗回退元件測試（總計 646 項全過）。
+- DESIGN.md 審美檢查清單：
+  - 灰階層次清楚（`TargetDetailPage` 與 `SpectrumTargetDetailPage` 皆沿用 2.5px 左側黃銅色線 + 1px 細線框與清晰字級階層，無陰影大圓角卡片）。
+  - 僅使用單一黃銅色強調色、無純裝飾元素、文案平實具體無驚嘆號或 emoji、數字維持等寬對齊。
+  - 紅光模式像素級驗證零非紅像素通過；360dp 手機與 1440px Windows 佈局檢查通過。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 646 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 1418df3（修正 M106 新手中文摘要「北天極」誤植）
 - 事實與用詞修正（`assets/data/target_notes.json`）：
   - M106 新手中文 `summary` 將誤植的「北天極容易觀賞的星系之一」（「北天極」為天球北極赤緯 +90°）改為「北天最容易觀賞的星系之一」，避免與北天極混淆並與英文版 `in the northern sky` 一致。

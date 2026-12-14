@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -6,11 +7,14 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/content/target_notes.dart';
+import 'package:star_note/core/content/tutorial.dart';
 import 'package:star_note/core/data/sky_glow_atlas.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
+import 'package:star_note/core/plan/tonight_plan.dart' show LocalDate;
 import 'package:star_note/core/settings/display_settings.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/core/spectrum/spectral_catalog.dart';
@@ -25,6 +29,7 @@ import 'package:star_note/features/spectrum/reference_spectrum_chart.dart';
 import 'package:star_note/features/spectrum/spectrum_controller.dart';
 import 'package:star_note/features/spectrum/spectrum_detail_page.dart';
 import 'package:star_note/features/spectrum/spectrum_page.dart';
+import 'package:star_note/ui/content/target_notes_scope.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 final ObservingSite _taipeiSite = ObservingSite(
@@ -800,6 +805,139 @@ void main() {
       }
       expect(nonRed, 0);
       expect(redLit, greaterThan(0));
+    },
+  );
+
+  testWidgets(
+    'SpectrumTargetDetailPage displays curated spectral notes by depth and falls back smoothly for unannotated targets',
+    (WidgetTester tester) async {
+      final EquipmentProfile scope = EquipmentProfile(
+        id: 'sa200',
+        name: '200mm + SA100',
+        opticsKind: OpticsKind.telescope,
+        apertureMm: 200,
+        focalLengthMm: 1200,
+        spectrograph: SpectrographKind.transmissionGrating,
+      );
+
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(
+            sites: <ObservingSite>[_taipeiSite],
+            selectedId: _taipeiSite.id,
+          ),
+        ),
+      );
+      await sites.load();
+      addTearDown(sites.dispose);
+
+      final EquipmentController eqCtrl = EquipmentController(
+        MemoryEquipmentStore(
+          EquipmentBook(
+            profiles: <EquipmentProfile>[scope],
+            selectedId: scope.id,
+          ),
+        ),
+      );
+      await eqCtrl.load();
+      addTearDown(eqCtrl.dispose);
+
+      final TargetNotesController notesCtrl = TargetNotesController(
+        reader: (String path) =>
+            Future<String>.value(File(path).readAsStringSync()),
+      );
+      await notesCtrl.load();
+      addTearDown(notesCtrl.dispose);
+
+      final SpectrumPlan plan = SpectrumPlanner.build(
+        site: _taipeiSite,
+        eveningDate: const LocalDate(2026, 12, 14),
+        darkSky: SkyBrightness.fromSqm(20.6),
+        catalog: _sampleCatalog(),
+        equipment: scope,
+      );
+      // Betelgeuse (HYG27919) has a curated spectral note in target_notes.json.
+      final PlannedSpectrumTarget betelgeuse = plan.obafgkmTour.firstWhere(
+        (PlannedSpectrumTarget t) => t.target.id == 'HYG27919',
+      );
+      final TargetNote betNote = notesCtrl.value!.byId('HYG27919')!;
+      final TargetNoteCopy begZh = betNote.copyFor(
+        lang: ContentLang.zhTW,
+        depth: TargetNoteDepth.beginner,
+      );
+      final TargetNoteCopy advZh = betNote.copyFor(
+        lang: ContentLang.zhTW,
+        depth: TargetNoteDepth.advanced,
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('zh', 'TW')),
+          siteController: sites,
+          equipmentController: eqCtrl,
+          targetNotesController: notesCtrl,
+          home: SpectrumTargetDetailPage(
+            plan: plan,
+            item: betelgeuse,
+            now: winterNight,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Beginner curated spectral note is displayed.
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-detail-curated-summary')),
+        findsOneWidget,
+      );
+      expect(find.text(begZh.summary), findsOneWidget);
+      expect(find.text(begZh.observing), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-detail-fallback-note')),
+        findsNothing,
+      );
+
+      // Toggle to Advanced mode -> curated spectral note switches to advanced depth.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-detail-mode-toggle')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(advZh.summary), findsOneWidget);
+      expect(find.text(advZh.observing), findsOneWidget);
+      expect(find.text(begZh.summary), findsNothing);
+
+      // Unannotated target (IC0418 planetary nebula) smoothly falls back to
+      // SpectrumFormat.observingNote.
+      final PlannedSpectrumTarget unannotated = plan.emissionTargets.firstWhere(
+        (PlannedSpectrumTarget t) => t.target.id == 'IC0418',
+      );
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: sites,
+          equipmentController: eqCtrl,
+          targetNotesController: notesCtrl,
+          home: SpectrumTargetDetailPage(
+            plan: plan,
+            item: unannotated,
+            now: winterNight,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-detail-curated-summary')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-detail-fallback-note')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
     },
   );
 }

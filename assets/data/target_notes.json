@@ -2861,6 +2861,1881 @@
           "observing": "Low power (40x–70x) in 150–200 mm scopes under dark skies shows its broad, gently graded oval best, offering a textbook surface-brightness contrast with tiny, intense M32."
         }
       }
+    },
+    {
+      "id": "HYG4417",
+      "aliases": ["γ Cas", "HR 264", "Cih"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座中央的經典 Be 發射線星（策），高速自轉在赤道周圍甩出一層發光的氫氣盤。",
+          "observing": "亮度達 2.2 等，用入門透射光柵即可在紅端 656.3 nm 看到明亮突出的 Hα 發射線，與一般 B 型星的吸收線截然不同。"
+        },
+        "en": {
+          "summary": "The prototype Be emission-line star in Cassiopeia, spinning fast enough to surround its equator with a glowing disk of hydrogen gas.",
+          "observing": "Bright at magnitude 2.2, making its bright H-alpha emission peak at 656.3 nm easy to spot in a starter transmission grating alongside the blue stellar continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B0IV:evar 原型 Be 星兼硬 X 射線源，赤道減速盤產生強烈 Hα、Hβ 發射線，偶見 He I 587.6 nm 發射與 V/R 峰比長期緩變。",
+          "observing": "R≈100 光柵可清楚記錄 Hα 與 Hβ 發射峰；R≈1000+ 狹縫光譜儀可長期監測 Hα 雙峰輪廓的 V/R 變化與星盤密度波。"
+        },
+        "en": {
+          "summary": "A B0IV:evar prototype Be star and hard X-ray source whose equatorial decretion disk produces strong H-alpha and H-beta emission plus variable He I 587.6 nm features.",
+          "observing": "A grating at R~100 captures H-alpha and H-beta emission cleanly; slit spectroscopy at R~1000+ tracks long-term V/R double-peak ratios and disk density waves."
+        }
+      }
+    },
+    {
+      "id": "HYG8053",
+      "aliases": ["φ Per", "HR 496"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座的明亮 Be 星，主星與一顆熾熱的氦矮伴星互繞，周圍環繞著濃密的發光氣體盤。",
+          "observing": "約 4.0 等，透過入門透射光柵就能在藍白色連續譜的紅端辨識出清楚的 Hα 發射線，適合與同區普通 B 型星對比。"
+        },
+        "en": {
+          "summary": "A bright Be star in Perseus paired with a hot helium-star companion that heats the surrounding equatorial gas disk.",
+          "observing": "At magnitude 4.0, a starter transmission grating reveals a clear H-alpha emission peak at the red end of its blue-white continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "軌道週期 126.7 天的 B2Vpe + sdO 互動雙星，熱次星電離星盤外緣，使 Hα、Hβ 與 He I 587.6/667.8 nm 呈現隨相位漂移的發射線。",
+          "observing": "中高解析狹縫光譜儀可追蹤 127 天週期內 Hα 雙峰不對稱性及 He I 667.8 nm 的相位調變，是業餘長期監測的優良目標。"
+        },
+        "en": {
+          "summary": "A 126.7-day B2Vpe + sdO binary where the hot stripped companion ionizes the outer disk edge, driving phase-locked emission variations in H-alpha, H-beta, and He I 587.6/667.8 nm.",
+          "observing": "Higher-resolution slit spectra track the orbital modulation of the double-peaked H-alpha profile and He I 667.8 nm over the four-month cycle."
+        }
+      }
+    },
+    {
+      "id": "HYG17809",
+      "aliases": ["28 Tau", "HR 1180", "Pleione"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "昴宿星團（M45）中以反覆形成與消散氣體盤聞名的 Be 星（昴宿增十二），與周邊成員星相距很近。",
+          "observing": "約 5.0 等，用透射光柵拍攝時建議留意鄰近亮星七姊妹星（Atlas）的光譜重疊，旋轉光柵角度即可乾淨分離出它的 Hα 發射線。"
+        },
+        "en": {
+          "summary": "Pleione in the Pleiades (M45), a well-known Be star that cycles between active gaseous disk phases and quieter B-star phases.",
+          "observing": "At magnitude 5.0, rotate a transmission grating so its spectrum stays clear of nearby Atlas; during active disk phases H-alpha stands out cleanly in emission."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B8Vpe 殼層／Be 交替變星，受 218 天軌道伴星潮汐作用影響，每隔數十年在 Be 盤相與尖銳吸收的殼層相之間切換。",
+          "observing": "低解析光柵可確認 Hα 發射強度；R≈1000+ 狹縫光譜可解析 Hα 中心自吸收與窄金屬殼層線，並避免星團背景星光干擾。"
+        },
+        "en": {
+          "summary": "A B8Vpe star in a 218-day binary whose disk tilts and alternates on multi-decade timescales between Be emission and narrow-absorption shell phases.",
+          "observing": "Low-resolution gratings track H-alpha emission strength, while R~1000+ slit spectra isolate central self-absorption cores and narrow shell lines free of cluster crowding."
+        }
+      }
+    },
+    {
+      "id": "HYG26386",
+      "aliases": ["ζ Tau", "HR 1910", "Tianguan"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座牛角尖端附近的明亮 Be 星（天關），我們幾乎是從側面看穿它赤道上的扁平氣體盤。",
+          "observing": "亮度約 3.0 等且位置好認，用入門透射光柵能穩定拍到強烈的 Hα 發射線，是練習 Be 星光譜的理想目標。"
+        },
+        "en": {
+          "summary": "A bright Be star marking the southern horn of Taurus, viewed nearly edge-on through its equatorial disk of hydrogen gas.",
+          "observing": "Bright at magnitude 3.0 and easy to locate near M1, showing a reliable H-alpha emission peak even with a starter transmission grating."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B4IIIpe 側面觀測的 Be 殼層雙星（軌道週期約 133 天），因高傾角在寬 Hα 發射線中央常出現深銳的殼層吸收槽。",
+          "observing": "R≈100 光柵呈現明顯的 Hα 亮峰與偏弱的 Hβ；R≈1000+ 光譜儀可清楚量測 Hα 雙峰 V/R 週期性擺動與殼層吸收深度。"
+        },
+        "en": {
+          "summary": "A nearly edge-on B4IIIpe shell binary (133-day orbit) whose high inclination carves a deep central shell absorption core into the broad H-alpha emission.",
+          "observing": "R~100 gratings show strong H-alpha emission and weak or filled-in H-beta; slit spectrographs at R~1000+ resolve the cyclic V/R asymmetry and shell core depth."
+        }
+      }
+    },
+    {
+      "id": "HYG30794",
+      "aliases": ["β Mon", "HR 2356"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座著名的三合星系統，其中主星 β Mon A 是一顆帶著強烈氫氣盤的明亮 Be 星。",
+          "observing": "望遠鏡目視本身就能拆出三顆相近的藍白星，接上透射光柵時需調整色散方向避開兩顆伴星，即可看見明顯的 Hα 發射峰。"
+        },
+        "en": {
+          "summary": "A famous triple-star system in Monoceros whose brightest member, Beta Mon A, is a prominent Be emission-line star.",
+          "observing": "Orient a transmission grating perpendicular to the triple's line so companion spectra do not overlap the strong H-alpha emission of component A."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B3Ve 殼層型 Be 星，三合星成員間距僅 7 至 10 角秒，主星的 Hα 與 Hβ 具有鮮明雙峰發射與深中央吸收。",
+          "observing": "無狹縫光柵需旋轉角度避開 B、C 伴星（角距約 7.2″ 與 10″）；狹縫光譜儀可單獨對準 A 星，追蹤其長期 V/R 演變與 Fe II 發射線。"
+        },
+        "en": {
+          "summary": "A B3Ve shell star in a tight triple (7–10 arcsec separations) showing prominent double-peaked H-alpha and H-beta emission with deep central absorption.",
+          "observing": "Slitless gratings need careful rotation to avoid blending components B and C; a slit spectrograph isolates component A cleanly to monitor V/R shifts and Fe II emission."
+        }
+      }
+    },
+    {
+      "id": "HYG32672",
+      "aliases": ["κ CMa", "HR 2538"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座南部的亮藍白色 Be 星，高速自轉形成穩定發光的星周氫氣盤。",
+          "observing": "約 3.5 等，透過入門透射光柵就能在藍色傾斜連續譜的紅端見到鮮明的 Hα 發射線。"
+        },
+        "en": {
+          "summary": "A bright blue-white Be star in southern Canis Major surrounded by a steady glowing disk of circumstellar hydrogen.",
+          "observing": "At magnitude 3.5, a starter transmission grating cleanly shows its bright H-alpha emission peak at the red end of a blue-sloped continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B1.5IVne 低至中傾角 Be 星，光譜具有強烈單峰或窄雙峰 Hα 發射、明顯 Hβ 發射與可見的 He I 587.6 nm 特徵。",
+          "observing": "適合 R≈100 光柵快速觀測 Hα／Hβ 巴耳末遞減比，亦可於 R≈1000+ 監測其非徑向脈動引起的細微譜線輪廓變化。"
+        },
+        "en": {
+          "summary": "A low-to-moderate inclination B1.5IVne star with strong single- or narrowly double-peaked H-alpha emission, clear H-beta emission, and detectable He I 587.6 nm.",
+          "observing": "Well suited to R~100 gratings for checking the H-alpha/H-beta Balmer decrement, or R~1000+ slit work to track subtle line-profile variations."
+        }
+      }
+    },
+    {
+      "id": "HYG59016",
+      "aliases": ["δ Cen", "HR 4621"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座明亮的 Be 發射線星，是南天最容易用小型器材觀測到氫氣盤發射線的恆星之一。",
+          "observing": "亮度達 2.6 等，用入門透射光柵即可在紅端拍出極為清晰的 Hα 亮峰，並常連帶看到 Hβ 發射。"
+        },
+        "en": {
+          "summary": "A bright Be emission-line star in Centaurus and one of the easiest southern stars for capturing disk emission with small gear.",
+          "observing": "At magnitude 2.6, a starter transmission grating easily records a sharp H-alpha emission peak and often shows H-beta emission as well."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B2IVne 亮 Be 星，具強勁且相對穩定的 Hα 與 Hβ 發射線，並偶有微弱 Fe II 發射與伴星干擾效應。",
+          "observing": "高亮度讓短曝光即可獲得極高訊噪比；R≈1000+ 狹縫光譜儀可分辨其 Hα 窄雙峰結構與 He I 吸收線的旋轉展寬。"
+        },
+        "en": {
+          "summary": "A bright B2IVne star exhibiting strong, relatively steady H-alpha and H-beta emission along with weak Fe II features.",
+          "observing": "High flux delivers clean signal-to-noise in short exposures; R~1000+ slit spectra resolve its narrow H-alpha peak structure and rotationally broadened He I lines."
+        }
+      }
+    },
+    {
+      "id": "HYG78165",
+      "aliases": ["δ Sco", "HR 5953", "Dschubba"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座頭部的亮星（房宿三），在 2000 年伴星近距離掠過後發展出活躍的氣體盤，成為著名的 Be 星。",
+          "observing": "約 2.3 等，非常容易定位；用入門透射光柵即可在紅端觀察到強烈的 Hα 發射線，與一般藍白星截然不同。"
+        },
+        "en": {
+          "summary": "Dschubba in the head of Scorpius, a bright B star that developed an active circumstellar disk after its companion passed periastron in 2000.",
+          "observing": "Bright at magnitude 2.3 and easy to find; a starter transmission grating reveals strong H-alpha emission standing above its blue continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "高偏心率（e≈0.94）10.8 年軌道週期的 B0.2IVe 雙星系統，每次近星點交會都會擾動星周盤並改變 Hα 等效寬度與亮度。",
+          "observing": "無論 R≈100 或 R≈1000+ 都極具監測價值，可長期紀錄 Hα、Hβ 與 He I 587.6/667.8 nm 在軌道週期中的強度起伏。"
+        },
+        "en": {
+          "summary": "A highly eccentric (e~0.94), 10.8-year B0.2IVe binary whose close periastron passages perturb the circumstellar disk and alter H-alpha equivalent width.",
+          "observing": "Valuable at both R~100 and R~1000+ for tracking multi-year changes in H-alpha, H-beta, and He I 587.6/667.8 nm across the orbital cycle."
+        }
+      }
+    },
+    {
+      "id": "HYG80327",
+      "aliases": ["χ Oph", "HR 6118"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座中從接近正上方觀測的 Be 星，因視角正對星盤，發射線特別尖銳突出。",
+          "observing": "約 4.2 等，用入門透射光柵即可清楚拍到細尖的 Hα 發射峰，並常能同時見到 Hβ 發射線。"
+        },
+        "en": {
+          "summary": "A nearly pole-on Be star in Ophiuchus whose face-on viewing angle produces unusually sharp, prominent hydrogen emission lines.",
+          "observing": "At magnitude 4.2, a starter transmission grating clearly shows a tall, narrow H-alpha spike and often H-beta in emission as well."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "低傾角 B2Vne 恆星，因投影自轉速度小，Hα、Hβ 甚至 Hγ 與多條 Fe II 線皆呈現高對比的窄單峰發射。",
+          "observing": "R≈100 光柵即可明顯看到一連串巴耳末發射線；R≈1000+ 狹縫光譜適合研究其窄發射峰與星際消光造成的紅化連續譜。"
+        },
+        "en": {
+          "summary": "A low-inclination B2Vne star whose small projected rotation yields sharp, high-contrast single-peaked emission in H-alpha, H-beta, H-gamma, and Fe II.",
+          "observing": "Even R~100 gratings show multiple Balmer lines in emission; R~1000+ slit spectra highlight the narrow line cores and interstellar reddening of the continuum."
+        }
+      }
+    },
+    {
+      "id": "HYG85530",
+      "aliases": ["α Ara", "HR 6510"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天壇座最亮的恆星（杵二），是一顆高速自轉且擁有穩定發光氫氣盤的南天 Be 星。",
+          "observing": "約 2.8 等，在入門透射光柵下紅端 Hα 發射峰相當顯眼，與藍白連續譜形成鮮明對比。"
+        },
+        "en": {
+          "summary": "The brightest star in Ara, a rapidly spinning southern Be star surrounded by a persistent glowing hydrogen disk.",
+          "observing": "At magnitude 2.8, its H-alpha emission peak stands out crisply in a starter transmission grating against the blue-white continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "中傾角 B2Vne 恆星，自轉速度接近臨界值，產生強烈雙峰 Hα、Hβ 發射線與明顯的 He I 587.6 nm 特徵。",
+          "observing": "R≈100 光柵可迅速取得高訊噪比 Hα 發射譜；R≈1000+ 狹縫光譜儀可解析 Hα 雙峰間距並追蹤星盤長期穩定度。"
+        },
+        "en": {
+          "summary": "An intermediate-inclination B2Vne star rotating near critical velocity, driving strong double-peaked H-alpha and H-beta emission plus He I 587.6 nm.",
+          "observing": "R~100 gratings yield high-SNR H-alpha spectra rapidly; R~1000+ slit spectra resolve the H-alpha peak separation and long-term disk stability."
+        }
+      }
+    },
+    {
+      "id": "HYG99723",
+      "aliases": ["P Cyg", "HR 7763", "P Cygni"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座著名的藍高光度變星（天津增四），曾於公元 1600 年劇烈增亮，並以強烈恆星風聞名。",
+          "observing": "約 4.8 等，透過入門透射光柵即可看到極亮的 Hα、Hβ 與 He I 587.6 nm 發射峰，是最容易觀察到強恆星風發射線的恆星之一。"
+        },
+        "en": {
+          "summary": "The famous luminous blue variable in Cygnus that brightened dramatically around AD 1600 and drives a dense, expanding stellar wind.",
+          "observing": "At magnitude 4.8, a starter transmission grating reveals bright emission peaks at H-alpha, H-beta, and He I 587.6 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B2pe 藍高光度變星（LBV），為「P Cygni 譜線輪廓」的命名原型：高速膨脹殼層在發射峰藍側形成藍移吸收谷。",
+          "observing": "R≈100 光柵可見強烈的 Hα、Hβ 與 He I 587.6/667.8 nm 發射；R≈1000+ 狹縫光譜可清楚分辨藍移吸收配紅側發射的經典 P Cygni 輪廓並推算星風終端速度（約 200 km/s）。"
+        },
+        "en": {
+          "summary": "A B2pe luminous blue variable and prototype of the P Cygni wind profile, where an expanding shell carves a blue-shifted absorption trough next to each emission peak.",
+          "observing": "R~100 gratings show strong H-alpha, H-beta, and He I 587.6/667.8 nm emission; R~1000+ slit spectra cleanly resolve the blue absorption trough and ~200 km/s wind velocity."
+        }
+      }
+    },
+    {
+      "id": "HYG103300",
+      "aliases": ["59 Cyg", "HR 8047"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座天津四附近的 Be 發射線星，外圍環繞著受熱氣體盤，發射線強度會隨時間緩慢變化。",
+          "observing": "約 4.7 等，入門透射光柵可清楚看見紅端 Hα 發射峰，適合與鄰近明亮的 A 型超巨星天津四對照觀測。"
+        },
+        "en": {
+          "summary": "A Be emission-line star near Deneb in Cygnus whose circumstellar hydrogen disk varies gradually in emission strength.",
+          "observing": "At magnitude 4.7, a starter transmission grating captures its H-alpha emission cleanly, offering a direct contrast with nearby Deneb."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B1ne + sdO 雙星系統（軌道週期 28.2 天），熱氦次星照射星盤使 Hα 與 He I 667.8 nm 呈現與軌道同步的發射線變化。",
+          "observing": "低解析光柵可追蹤 Hα 等效寬度變化；R≈1000+ 狹縫光譜儀可觀測 28 天週期內 He I 667.8 nm 與 Hα 翼部的相位漂移。"
+        },
+        "en": {
+          "summary": "A 28.2-day B1ne + sdO binary in which the hot stripped companion irradiates the Be disk, modulating H-alpha and He I 667.8 nm over the orbit.",
+          "observing": "Low-resolution gratings track H-alpha equivalent width, while R~1000+ slit spectra follow orbital phase shifts in He I 667.8 nm and the H-alpha wings."
+        }
+      }
+    },
+    {
+      "id": "HYG104800",
+      "aliases": ["υ Cyg", "HR 8146"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座中亮度適中的 Be 星，長期維持穩定的氫氣發射盤，是業餘光譜觀測的常客。",
+          "observing": "約 4.4 等，使用入門透射光柵就能拍到清楚的 Hα 發射線與微弱的 Hβ 發射，周邊視場相對乾淨不易重疊。"
+        },
+        "en": {
+          "summary": "A steady Be emission-line star in Cygnus that maintains a persistent hydrogen disk in a relatively uncluttered star field.",
+          "observing": "At magnitude 4.4, a starter transmission grating cleanly shows its H-alpha emission peak and subtle H-beta emission without heavy field crowding."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "低至中傾角 B2Vne 恆星，具有穩定且對稱的 Hα 發射峰，並常伴隨 Hβ 填平或弱發射及 He I 447.1/587.6 nm 吸收特徵。",
+          "observing": "適合在 R≈100 作為入門 Be 星練習目標，或以 R≈1000+ 狹縫光譜建立長期 Hα 等效寬度基準紀錄。"
+        },
+        "en": {
+          "summary": "A low-to-moderate inclination B2Vne star with steady, nearly symmetric H-alpha emission, weak or filled-in H-beta, and broadened He I 447.1/587.6 nm absorption.",
+          "observing": "Works well at R~100 as a dependable Be target or at R~1000+ for building a baseline H-alpha equivalent-width log."
+        }
+      }
+    },
+    {
+      "id": "HYG108528",
+      "aliases": ["ο Aqr", "HR 8402"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座赤道附近的 Be 殼層星，高速自轉形成的扁平氣體盤幾乎側面對著我們。",
+          "observing": "約 4.7 等，透過入門透射光柵可觀察到明顯的 Hα 發射峰，同時藍端仍保有 B 型星典型的氫吸收線。"
+        },
+        "en": {
+          "summary": "An equatorial Be shell star in Aquarius whose flattened circumstellar disk is seen nearly edge-on.",
+          "observing": "At magnitude 4.7, a starter transmission grating shows clear H-alpha emission in the red while higher Balmer lines in the blue remain in absorption."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "高傾角 B7IVe 殼層星，星盤長期相當穩定，在寬 Hα 發射中具有明顯中央吸收，Hβ 與 Hγ 則呈現窄殼層吸收核。",
+          "observing": "R≈100 光柵可見 Hα 發射與藍端巴耳末吸收並存；R≈1000+ 狹縫光譜儀可清晰解析 Hα 雙峰對稱輪廓與殼層吸收深度。"
+        },
+        "en": {
+          "summary": "A high-inclination B7IVe shell star with a long-lived, stable disk producing a symmetrical double-peaked H-alpha emission profile and narrow shell cores in H-beta and H-gamma.",
+          "observing": "R~100 gratings show red H-alpha emission alongside blue Balmer absorption; R~1000+ slit spectra cleanly resolve the symmetric H-alpha peaks and central shell core."
+        }
+      }
+    },
+    {
+      "id": "HYG116878",
+      "aliases": ["TX Psc", "19 Psc"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙魚座最容易觀測的深紅碳星之一，大氣中富含碳分子，在望遠鏡目鏡裡呈現濃郁的橙紅色。",
+          "observing": "約 5.0 等，用入門透射光柵即可看到連續譜藍端幾乎消失，紅黃段被幾道寬大如鋸齒的 C₂ 分子吸收帶深深切開。"
+        },
+        "en": {
+          "summary": "One of the brightest carbon stars in Pisces, showing a rich orange-red hue in the eyepiece from its carbon-rich outer atmosphere.",
+          "observing": "At magnitude 5.0, a starter transmission grating shows almost no blue flux and a red-yellow continuum deeply notched by broad C2 Swan molecular bands."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N0）漸近巨星分支碳星，碳氧比大於 1，使 473.7、516.5 與 563.6 nm 的 C₂ Swan 帶頭向藍端緩降，紅端另有深寬的 CN 分子帶。",
+          "observing": "即使在 R≈100 透射光柵下，516.5 nm 與 563.6 nm 帶頭及 589.3 nm Na D 吸收都極為醒目；建議適度延長曝光以捕捉偏暗的 473.7 nm 藍綠帶頭。"
+        },
+        "en": {
+          "summary": "A C5II asymptotic giant branch carbon star (C/O > 1) whose C2 Swan bandheads at 473.7, 516.5, and 563.6 nm shade blueward, accompanied by deep red CN bands.",
+          "observing": "Even at R~100 the 516.5 and 563.6 nm bandheads and Na D at 589.3 nm are unmistakable; slightly longer exposures help capture the fainter 473.7 nm blue-green head."
+        }
+      }
+    },
+    {
+      "id": "HYG14894",
+      "aliases": ["TW Hor", "HR 977"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "時鐘座的南天亮碳星，表面溫度偏低且大氣富含雙原子碳分子，呈現深紅色彩。",
+          "observing": "約 5.7 等，入門透射光柵已足以在黃綠與紅端辨識出階梯狀的 C₂ Swan 吸收帶，與同溫度的 M 型星 TiO 帶方向恰好相反。"
+        },
+        "en": {
+          "summary": "A bright southern carbon star in Horologium whose cool, carbon-rich atmosphere gives it a deep crimson color.",
+          "observing": "At magnitude 5.7, a starter transmission grating captures its stair-step C2 Swan absorption bands in the yellow-green and red, sloping opposite to M-star TiO bands."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N0）半規則變星，大氣由 C₂ Swan 分子帶（473.7、516.5、563.6 nm）、強 Na D 雙線與紅端 CN 帶主導，紫藍端高度吸收。",
+          "observing": "低解析光柵可清楚對比 C₂ 帶頭陡峭紅緣與平緩藍翼的形狀；R≈1000+ 狹縫光譜可進一步分辨 Na D 589.3 nm 吸收與紅端 CN 結構。"
+        },
+        "en": {
+          "summary": "A C5II semiregular variable dominated by C2 Swan bands (473.7, 516.5, 563.6 nm), strong Na D absorption, and red CN bands with heavy violet blanketing.",
+          "observing": "Low-resolution gratings show the sharp red edges and blue-shaded wings of the C2 bands; R~1000+ slit spectra resolve Na D at 589.3 nm and red CN detail."
+        }
+      }
+    },
+    {
+      "id": "HYG31499",
+      "aliases": ["UU Aur", "HR 2405"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座中色澤深紅的明亮碳星，亮度在約 5.1 至 6.0 等之間緩慢起伏。",
+          "observing": "透過入門透射光柵可見能量幾乎集中在黃紅光區，516.5 nm 與 563.6 nm 兩處深吸收帶相當容易辨認。"
+        },
+        "en": {
+          "summary": "A deep-red carbon star in Auriga varying slowly around magnitude 5.1 to 6.0.",
+          "observing": "A starter transmission grating shows almost all flux concentrated in the yellow and red, with deep C2 Swan troughs at 516.5 and 563.6 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N3）半規則漸近巨星分支碳星，週期約 234 天，具有極深的 C₂ Swan 帶、強烈 Na D 吸收及 692 nm 附近的 CN 分子帶。",
+          "observing": "光譜在 450 nm 以下極微弱，拍攝時應以紅端不飽和為基準曝光；R≈100 即能完整展現碳星代表性的三階 Swan 帶頭。"
+        },
+        "en": {
+          "summary": "A C5II (N3) semiregular AGB carbon star (~234-day period) with deep C2 Swan bands, strong Na D absorption, and prominent CN bands near 692 nm.",
+          "observing": "Flux drops sharply below 450 nm, so expose to avoid saturating the red peak; R~100 already displays all three classic Swan bandheads cleanly."
+        }
+      }
+    },
+    {
+      "id": "HYG43687",
+      "aliases": ["X Cnc", "HR 3541"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座裡一顆色澤濃豔的冷紅碳星，位置離蜂巢星團（M44）不算太遠。",
+          "observing": "約 6.3 等，較適合 6 吋以上望遠鏡搭配入門透射光柵曝光，能看到深深的 C₂ 吸收帶與強烈紅端連續譜。"
+        },
+        "en": {
+          "summary": "A richly red, cool carbon star in Cancer located in the broader region of the Beehive Cluster (M44).",
+          "observing": "At magnitude 6.3, a 150 mm or larger scope with a transmission grating brings out its deep C2 absorption troughs and red-dominated continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C6II（N3）半規則變星，較低的有效溫度使 516.5 nm 與 563.6 nm C₂ Swan 帶與 692 nm CN 帶比早期碳星更深，且伴隨顯著 Na D 吸收。",
+          "observing": "因星等偏暗且藍光極少，建議配合導星進行較長單幀曝光；以同晚鄰近 A0V 標準星校正儀器響應後，能清楚呈現真實紅傾坡度。"
+        },
+        "en": {
+          "summary": "A cool C6II (N3) semiregular variable whose lower temperature deepens the 516.5 and 563.6 nm C2 Swan bands, red CN bands, and Na D absorption.",
+          "observing": "Being fainter with minimal blue flux, guided exposures work best; dividing by a nearby A0V response curve recovers its true steep red continuum."
+        }
+      }
+    },
+    {
+      "id": "HYG51860",
+      "aliases": ["U Hya", "HR 4163"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座最亮的碳星之一，外層大氣富含碳分子，在雙筒與望遠鏡中都呈現鮮明紅橙色。",
+          "observing": "約 4.9 等，是入門透射光柵觀測碳星的首選目標之一，黃綠到紅段的鋸齒狀 C₂ 吸收帶非常清楚。"
+        },
+        "en": {
+          "summary": "One of the brightest carbon stars in Hydra, standing out as a vivid red-orange point in binoculars and telescopes.",
+          "observing": "At magnitude 4.9, it is an accessible carbon star for a starter transmission grating, showing crisp sawtooth C2 absorption bands across the yellow-green and red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C6.5（N2）漸近巨星分支碳星，外圍具熱脈衝遺留的分離塵埃殼層，可見光譜由 C₂ Swan 帶（473.7、516.5、563.6 nm）、Na D 與 CN 帶主導。",
+          "observing": "高亮度在 R≈100 下即可輕鬆同時拍出三道主要 Swan 帶頭；R≈1000+ 狹縫光譜可清楚分離 Na D 589.3 nm 吸收與紅端 CN 振轉結構。"
+        },
+        "en": {
+          "summary": "A C6.5 (N2) AGB carbon star surrounded by a detached thermal-pulse dust shell, with visible spectra dominated by C2 Swan (473.7, 516.5, 563.6 nm), Na D, and CN bands.",
+          "observing": "High brightness reveals all three primary Swan bandheads at R~100; R~1000+ slit spectra resolve Na D at 589.3 nm and red CN rovibrational structure."
+        }
+      }
+    },
+    {
+      "id": "HYG51672",
+      "aliases": ["U Ant", "HR 4153"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "唧筒座的南天深紅碳星，在低溫大氣中累積了大量雙原子碳與氰分子。",
+          "observing": "約 5.5 等，透過入門透射光柵可在黃紅光區看見鮮明的 C₂ 吸收帶缺口，藍紫端則幾乎暗成一片。"
+        },
+        "en": {
+          "summary": "A deep-red southern carbon star in Antlia whose cool atmosphere is loaded with diatomic carbon and cyanogen molecules.",
+          "observing": "At magnitude 5.5, a starter transmission grating displays crisp C2 absorption notches in the yellow-red while the blue-violet drops away."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N）不規則變星，以同心分離氣塵殼層聞名，光譜展現典型 C₂ Swan 帶頭（516.5、563.6 nm）、Na D 吸收與紅端 CN 帶。",
+          "observing": "適合與鄰近的 U Hya 對照比較 C5 與 C6.5 的帶深差異；曝光時留意紅端 650–710 nm 的動態範圍以免過曝。"
+        },
+        "en": {
+          "summary": "A C5II irregular carbon variable noted for its concentric detached dust shells, showing classic C2 Swan bandheads (516.5, 563.6 nm), Na D, and red CN bands.",
+          "observing": "Pairs well with nearby U Hya to compare band depths between C5 and C6.5; watch exposure levels in the 650–710 nm red peak to avoid clipping."
+        }
+      }
+    },
+    {
+      "id": "HYG52426",
+      "aliases": ["VY UMa", "HR 4195"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座北部高緯度區的明亮碳星，在北半球中緯度幾乎整年都能在夜空中找到它。",
+          "observing": "約 6.0 等，透過小型望遠鏡加入門透射光柵即可記錄到明顯的 C₂ Swan 吸收帶，是練習分辨碳星與 M 型星的好目標。"
+        },
+        "en": {
+          "summary": "A bright northern carbon star in Ursa Major positioned far enough north to stay observable across much of the year from mid-northern latitudes.",
+          "observing": "At magnitude 6.0, a small telescope with a transmission grating clearly records its C2 Swan absorption bands for comparison against M-type giants."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N0）不規則碳星，赤緯 +67° 使其在北半球長時間維持低大氣質量，利於取得乾淨的 C₂ Swan（473.7、516.5、563.6 nm）與 CN 吸收帶。",
+          "observing": "在 R≈100 光柵下 516.5 與 563.6 nm 帶頭深銳清晰；高仰角搭配鄰近 A0V 標準星校正後，可精確呈現碳星的紅化能譜分布。"
+        },
+        "en": {
+          "summary": "A C5II irregular carbon star at +67° declination, giving northern observers low-airmass access to its C2 Swan (473.7, 516.5, 563.6 nm) and red CN absorption bands.",
+          "observing": "At R~100 the 516.5 and 563.6 nm bandheads are sharp and deep; high altitude paired with a nearby A0V standard yields a clean flux-calibrated red continuum."
+        }
+      }
+    },
+    {
+      "id": "HYG62030",
+      "aliases": ["Y CVn", "HR 4846", "La Superba"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座最著名的深紅碳星（La Superba），表面溫度極低，在目鏡中呈現如炭火般的深紅色。",
+          "observing": "約 5.4 等，透過入門透射光柵即可看到極為深邃的 C₂ Swan 吸收帶把光譜切分成幾段孤立的紅黃色光塊。"
+        },
+        "en": {
+          "summary": "La Superba in Canes Venatici, one of the reddest bright stars in the sky due to its cool, carbon-rich atmosphere.",
+          "observing": "At magnitude 5.4, a starter transmission grating shows extraordinarily deep C2 Swan troughs slicing the spectrum into distinct yellow and red segments."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C7Iab（J 型富 ¹³C 碳星），為 Secchi 早期定義碳星光譜的經典代表，516.5 與 563.6 nm C₂ Swan 帶及 692 nm CN 帶深度冠絕亮碳星。",
+          "observing": "R≈100 光柵即可見極端陡峭的 C₂ 帶頭與幾近歸零的藍紫端；R≈1000+ 狹縫光譜甚至可辨認 ¹²C¹³C 同位素帶頭（如 474.4 nm 附近）與深寬 Na D 吸收。"
+        },
+        "en": {
+          "summary": "A C7Iab J-type carbon star enriched in 13C, famous for extreme C2 Swan bands at 516.5 and 563.6 nm and deep CN absorption around 692 nm.",
+          "observing": "R~100 gratings show dramatic C2 bandheads and near-zero blue flux; R~1000+ slit spectra can even distinguish 12C13C isotopic bandheads alongside deep Na D absorption."
+        }
+      }
+    },
+    {
+      "id": "HYG106786",
+      "aliases": ["V460 Cyg", "HR 8297"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的深紅碳星，在銀河繁星背景中仍因鮮明紅橙色而相當搶眼。",
+          "observing": "約 6.0 等，用入門透射光柵拍攝時建議留意背景星點不要落入色散條上，即可清楚看見寬大的 C₂ 分子吸收帶。"
+        },
+        "en": {
+          "summary": "A deep-red carbon star in Cygnus that stands out by color even against the rich Milky Way star field.",
+          "observing": "At magnitude 6.0, rotate a transmission grating to keep Milky Way field stars off the dispersion axis; the broad C2 Swan troughs stand out clearly in the yellow and red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C6.3（N1）半規則碳星，週期約 180 天，在 473.7、516.5 與 563.6 nm 呈現深銳 C₂ Swan 帶頭，並具顯著 Na D 雙線與紅端 CN 帶。",
+          "observing": "處於銀河星場內，狹縫光譜儀特別有利於隔絕鄰星污染；以 R≈100 拍攝時亦可旋轉光柵尋求乾淨視場角度。"
+        },
+        "en": {
+          "summary": "A C6.3 (N1) semiregular carbon variable (~180-day period) with deep C2 Swan bandheads at 473.7, 516.5, and 563.6 nm plus strong Na D and red CN absorption.",
+          "observing": "Located in a rich Milky Way field where a slit spectrograph cleanly blocks background stars; slitless grating users can rotate the dispersion axis to find a clear track."
+        }
+      }
+    },
+    {
+      "id": "HYG104994",
+      "aliases": ["T Ind", "HR 8145"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "印第安座的南天碳星，低溫大氣中的碳分子大幅吸收藍綠光，使星光偏紅。",
+          "observing": "約 6.1 等，使用小型望遠鏡與入門透射光柵延長曝光後，可在黃紅段清楚分辨出階梯狀的 C₂ 分子吸收帶。"
+        },
+        "en": {
+          "summary": "A southern carbon star in Indus whose cool, carbon-rich atmosphere absorbs blue-green light strongly and leaves a deep-red tint.",
+          "observing": "At magnitude 6.1, moderate exposures with a small telescope and transmission grating reveal its stepped C2 Swan absorption bands in the yellow and red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "C5II（N）半規則變星（週期約 320 天），可見光譜呈現典型的 516.5 與 563.6 nm C₂ Swan 帶頭、Na D 589.3 nm 吸收及紅端 CN 分子帶。",
+          "observing": "南天視場相對稀疏，不易受鄰星干擾；於 R≈100 或 R≈1000+ 均能乾淨記錄其陡峭紅緣與紅移至 600–710 nm 的主能量區。"
+        },
+        "en": {
+          "summary": "A C5II semiregular variable (~320-day period) displaying classic C2 Swan bandheads at 516.5 and 563.6 nm, Na D 589.3 nm absorption, and red CN bands.",
+          "observing": "Its sparse southern field minimizes spectral overlap, making it clean to capture at R~100 or R~1000+ with peak flux concentrated between 600 and 710 nm."
+        }
+      }
+    },
+    {
+      "id": "WR6",
+      "aliases": ["WR 6", "HD 50896", "EZ CMa"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座的氮系列沃爾夫－拉葉星（EZ CMa），高溫大質量恆星正以每秒上千公里的強風剝離外層大氣。",
+          "observing": "約 6.9 等，用 6 吋以上望遠鏡加透射光柵曝光，就能在藍綠光區 468.6 nm 看到極寬且明亮的電離氦發射峰。"
+        },
+        "en": {
+          "summary": "A nitrogen-rich Wolf-Rayet star in Canis Major stripping away its outer layers in a fierce, fast stellar wind.",
+          "observing": "At magnitude 6.9, a 150 mm or larger scope with a transmission grating reveals a remarkably broad, bright He II emission hump at 468.6 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WN4 氮系列沃爾夫－拉葉星，極高速星風使 He II 468.6 nm、N III/N V 464 nm 與 He II 541.2/656.0 nm 呈現極寬的高強度發射帶。",
+          "observing": "即便在 R≈100 也能直接量測發射線半高寬以估算星風速度；R≈1000+ 狹縫光譜可追蹤其 3.77 天週期的譜線輪廓細微變化。"
+        },
+        "en": {
+          "summary": "A WN4 Wolf-Rayet star whose high-velocity wind produces broad, intense emission in He II 468.6 nm, N III/N V 464 nm, and He II 541.2/656.0 nm.",
+          "observing": "Even R~100 spectra allow estimating wind speeds from emission-line FWHM; R~1000+ slit spectra track subtle profile variations on its 3.77-day cycle."
+        }
+      }
+    },
+    {
+      "id": "HYG39840",
+      "aliases": ["γ² Vel", "HR 3207", "Regor", "WR 11"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船帆座全天最亮的沃爾夫－拉葉星（天社一），由一顆碳系列沃爾夫－拉葉星與一顆熾熱 O 型超巨星組成雙星。",
+          "observing": "亮度高達 1.8 等，用最入門的透射光柵甚至短曝光就能在藍端 465 nm 與黃綠段 569.6/580.8 nm 拍出醒目的寬發射峰。"
+        },
+        "en": {
+          "summary": "Gamma-2 Velorum, the brightest Wolf-Rayet star in the sky, pairing a carbon-sequence Wolf-Rayet star with a hot O-type supergiant.",
+          "observing": "At magnitude 1.8, even short exposures with a starter transmission grating reveal broad, bright carbon emission humps at 465, 569.6, and 580.8 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WC8 + O9I 碰撞星風雙星（軌道週期 78.5 天），C III/C IV 465.0 nm、C III 569.6 nm 與 C IV 580.8 nm 寬發射線疊加在 O9I 藍白連續譜之上。",
+          "observing": "R≈100 光柵即可清楚分辨 WC 序列的碳寬峰；R≈1000+ 狹縫光譜可追蹤 78.5 天週期內碰撞星風區產生的 C III 569.6 nm 頂部輪廓變化。"
+        },
+        "en": {
+          "summary": "A 78.5-day WC8 + O9I colliding-wind binary showing broad C III/C IV 465.0 nm, C III 569.6 nm, and C IV 580.8 nm emission superposed on the O-star continuum.",
+          "observing": "R~100 gratings display the classic WC carbon humps effortlessly; R~1000+ slit spectra track colliding-wind subpeaks on C III 569.6 nm across the 78.5-day orbit."
+        }
+      }
+    },
+    {
+      "id": "HYG52157",
+      "aliases": ["WR 22", "HD 92740"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座大星雲區內一顆質量極大的氮系列沃爾夫－拉葉雙星，處於大質量恆星演化的劇烈階段。",
+          "observing": "約 6.4 等，透過透射光柵延長曝光後可在 468.6 nm 附近看到寬闊的 He II 與氮發射峰，拍攝時需留意周邊船底座星雲的星場密度。"
+        },
+        "en": {
+          "summary": "An exceptionally massive nitrogen-sequence Wolf-Rayet binary embedded in the Carina Nebula region.",
+          "observing": "At magnitude 6.4, longer exposures through a transmission grating show broad He II 468.6 nm and nitrogen emission; align the grating to avoid nearby Carina field stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WN7h + O9III-V 軌道週期 80.3 天的大質量雙星，光譜除 He II 468.6 nm 與 N III 464 nm 寬發射外，亦帶有較強的氫／He II 656 nm 發射與 O 型伴星吸收。",
+          "observing": "位處船底座星雲背景下，狹縫光譜儀能有效扣除背景星雲 [O III] 與 Hα 發射，乾淨呈現 WN7 的內在寬發射輪廓。"
+        },
+        "en": {
+          "summary": "An 80.3-day WN7h + O9III-V binary combining broad He II 468.6 nm, N III 464 nm, and H/He II 656 nm emission with absorption from its O-type companion.",
+          "observing": "A slit spectrograph is especially helpful here to subtract surrounding Carina Nebula [O III] and H-alpha emission cleanly from the stellar wind lines."
+        }
+      }
+    },
+    {
+      "id": "HYG63891",
+      "aliases": ["θ Mus", "WR 48"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蒼蠅座的南天亮沃爾夫－拉葉系統，也是除船帆座 γ² 外少數肉眼隱約可見的沃爾夫－拉葉星。",
+          "observing": "約 5.4 等，透過入門透射光柵就能在 465 nm 與 580.8 nm 附近辨認出寬闊的電離碳發射峰，與一般藍白星截然不同。"
+        },
+        "en": {
+          "summary": "Theta Muscae, a bright southern Wolf-Rayet system and one of the few Wolf-Rayet stars bright enough for binoculars or dark-sky naked-eye sightings.",
+          "observing": "At magnitude 5.4, a starter transmission grating clearly shows broad ionized carbon emission humps around 465 and 580.8 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WC6 + O9.5I 三合系統，主導光度的 O 型超巨星稀釋了連續譜對比，但 C III/C IV 465.0 nm 與 C IV 580.8 nm 寬發射帶依然清晰可測。",
+          "observing": "與 γ² Vel 同為 WC 序列但屬更熱的 WC6 亞型，580.8 nm C IV 相對於 569.6 nm C III 更為突出，是比較 WC 溫度序列的良例。"
+        },
+        "en": {
+          "summary": "A WC6 + O9.5I triple system where the bright O supergiant dilutes line contrast, yet broad C III/C IV 465.0 nm and C IV 580.8 nm emission remain clear.",
+          "observing": "Comparing it with cooler WC8 Gamma-2 Velorum shows how C IV 580.8 nm strengthens relative to C III 569.6 nm in hotter WC subtypes."
+        }
+      }
+    },
+    {
+      "id": "HYG82292",
+      "aliases": ["WR 78", "HD 151932"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座尾部附近的明亮氮系列沃爾夫－拉葉星，強烈的電離氦與氮氣星風在光譜中留下寬厚亮線。",
+          "observing": "約 6.4 等，使用小型至中型望遠鏡加透射光柵延長曝光後，可在 468.6 nm 處看到最明顯的 He II 寬發射峰。"
+        },
+        "en": {
+          "summary": "A bright nitrogen-sequence Wolf-Rayet star in Scorpius whose fast wind produces broad ionized helium and nitrogen emission lines.",
+          "observing": "At magnitude 6.4, guided exposures through a transmission grating bring out its prominent broad He II 468.6 nm emission peak."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WN7h 氮系列沃爾夫－拉葉星，具有醒目的 He II 468.6 nm、N III 464 nm 與 He II/Hα 656.0 nm 寬發射線，並伴隨顯著星際消光紅化。",
+          "observing": "R≈100 光柵即可清楚區分其 468.6 nm 強峰與碳系列 WR 的 580.8 nm 差異；以 A0V 標準星做響應校正能呈現它因銀盤塵埃而偏平的連續譜。"
+        },
+        "en": {
+          "summary": "A reddened WN7h star featuring strong He II 468.6 nm, N III 464 nm, and He II/H-alpha 656.0 nm broad emission.",
+          "observing": "R~100 spectra immediately distinguish its 468.6 nm nitrogen/helium peak from carbon-rich WC stars; A0V flux calibration reveals the flattened continuum from Galactic dust."
+        }
+      }
+    },
+    {
+      "id": "WR134",
+      "aliases": ["WR 134", "HD 191765"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座著名的氮系列沃爾夫－拉葉星，也是吹出拱形發射星雲氣泡的幕後核心恆星。",
+          "observing": "約 8.1 等，建議使用 6 至 8 吋以上望遠鏡導星拍攝，在透射光柵或狹縫光譜中可於 468.6 nm 看到高聳的 He II 寬發射帶。"
+        },
+        "en": {
+          "summary": "A well-known nitrogen-sequence Wolf-Rayet star in Cygnus whose fast wind sculpts the faint ring nebula around it.",
+          "observing": "At magnitude 8.1, guided exposures with a 150–200 mm or larger scope reveal a towering, broad He II 468.6 nm emission peak."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WN6 氮系列沃爾夫－拉葉星，He II 468.6 nm 峰值強度可達連續譜數倍，並具 He II 541.2 nm、N III/N V 464 nm 與 He II 656.0 nm 寬帶。",
+          "observing": "位在天鵝座密集銀河中，使用狹縫光譜儀可徹底避開鄰星重疊；2.25 天自轉週期內 He II 468.6 nm 峰頂常呈現細微的共轉交互區變化。"
+        },
+        "en": {
+          "summary": "A WN6 Wolf-Rayet star whose He II 468.6 nm emission rises several times above the continuum alongside He II 541.2, N III/N V 464, and He II 656.0 nm.",
+          "observing": "In this crowded Cygnus field a slit spectrograph cleanly rejects neighbors; repeated R~1000+ spectra show subtle top-of-line variability on a 2.25-day rotational period."
+        }
+      }
+    },
+    {
+      "id": "WR137",
+      "aliases": ["WR 137", "HD 192641"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的碳系列沃爾夫－拉葉雙星，距離 WR 134 不遠，大氣外流富含電離碳元素。",
+          "observing": "約 7.9 等，較適合中型口徑配合導星曝光；在藍綠 465 nm 與黃光 569.6/580.8 nm 可看到明顯的碳寬發射峰。"
+        },
+        "en": {
+          "summary": "A carbon-sequence Wolf-Rayet binary in Cygnus near WR 134 whose dense stellar wind is rich in ionized carbon.",
+          "observing": "At magnitude 7.9, guided exposures with a medium-aperture scope show distinct broad carbon emission peaks at 465, 569.6, and 580.8 nm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "WC7pd + O9 週期 13.05 年的造塵碰撞星風雙星，465.0 nm C III/C IV 與 580.8 nm C IV 寬發射線疊加在 O9 伴星連續譜之上。",
+          "observing": "適合與鄰近的 WN6 星 WR 134 同晚拍攝對比，一覽氮系列（468.6 nm 主導）與碳系列（465 + 580.8 nm 雙峰）的鮮明分野。"
+        },
+        "en": {
+          "summary": "A 13.05-year dust-making WC7pd + O9 colliding-wind binary with broad C III/C IV 465.0 nm and C IV 580.8 nm emission over the O9 continuum.",
+          "observing": "Pairs naturally with nearby WN6 star WR 134 on the same session to contrast nitrogen-rich (468.6 nm) and carbon-rich (465 + 580.8 nm) Wolf-Rayet spectra."
+        }
+      }
+    },
+    {
+      "id": "WR140",
+      "aliases": ["WR 140", "HD 193793"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座最亮的北天碳系列沃爾夫－拉葉雙星，兩顆大質量恆星的星風相撞會週期性製造碳塵埃殼層。",
+          "observing": "約 6.9 等，是北半球業餘光譜最容易上手的碳系列沃爾夫－拉葉星，透射光柵曝光即可拍出 465 nm 與 569.6/580.8 nm 的寬發射峰。"
+        },
+        "en": {
+          "summary": "The brightest northern carbon-sequence Wolf-Rayet binary in Cygnus, famous for forging carbon dust shells where its two stellar winds collide.",
+          "observing": "At magnitude 6.9, it is the most accessible northern WC star for amateur spectroscopy, showing broad carbon peaks at 465 and 569.6/580.8 nm with a transmission grating."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "高偏心率（e≈0.896）7.93 年週期的 WC7pd + O5.5fc 碰撞星風原型雙星，C III/C IV 465.0 nm、C III 569.6 nm 與 C IV 580.8 nm 寬度對應約 2,800 km/s 星風速度。",
+          "observing": "R≈100 光柵即可清楚識別三組碳寬峰；近星點前後以 R≈1000+ 狹縫光譜追蹤 C III 569.6 nm 與 He I 587.6 nm，可觀測碰撞激波錐的過剩發射。"
+        },
+        "en": {
+          "summary": "The prototype highly eccentric (e~0.896, 7.93-year) WC7pd + O5.5fc colliding-wind binary, with C III/C IV 465.0, C III 569.6, and C IV 580.8 nm reflecting ~2,800 km/s winds.",
+          "observing": "R~100 gratings capture the carbon humps cleanly; R~1000+ slit spectroscopy near periastron reveals excess emission from the wind-collision shock cone on C III 569.6 nm."
+        }
+      }
+    },
+    {
+      "id": "HYG5436",
+      "aliases": ["β And", "HR 337", "Mirach"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座明亮的紅巨星（奎宿九），表面溫度約 3,800 K，大氣中已出現氧化鈦分子吸收帶。",
+          "observing": "約 2.1 等，非常適合當作 M 型星入門對照目標；透射光柵可見較淺但清晰的波浪狀 TiO 吸收帶與明顯的鈉 D 吸收線。"
+        },
+        "en": {
+          "summary": "Mirach in Andromeda, a bright early M-type red giant (~3,800 K) whose cool atmosphere begins forming titanium oxide molecular bands.",
+          "observing": "At magnitude 2.1, it is an easy entry-level M-type star: a transmission grating shows distinct but moderate TiO dips alongside Na D absorption."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M0IIIvar 早期 M 型紅巨星，處於 K 型金屬線主導與晚期 M 型深 TiO 帶之間的過渡點，495.5、544.8 與 615.9 nm TiO 帶已現但尚未完全吞沒連續譜。",
+          "observing": "適合與晚期 M 型星（如 α¹ Her 或 ο Cet）並排對比，直接看見隨有效溫度下降 TiO 帶頭急劇加深的趨勢，同時可檢視 422.7 nm Ca I 與 589.3 nm Na D。"
+        },
+        "en": {
+          "summary": "An early M0IIIvar giant sitting at the transition from K-star atomic lines to deep M-star TiO bands, with moderate TiO heads at 495.5, 544.8, and 615.9 nm.",
+          "observing": "Ideal for side-by-side comparison against cooler M4–M6 giants to watch TiO absorption deepen with falling temperature, while Ca I 422.7 nm and Na D 589.3 nm stay clear."
+        }
+      }
+    },
+    {
+      "id": "HYG10800",
+      "aliases": ["ο Cet", "HR 681", "Mira"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鯨魚座著名的長週期脈動紅巨星（蒭藁增二），約 332 天在 2 至 10 等之間大幅明暗變化。",
+          "observing": "在極大期前後亮度可達 3 等左右，透過入門透射光柵即可看到極深的階梯狀 TiO 分子吸收帶，外加因大氣震波產生的亮氫發射線。"
+        },
+        "en": {
+          "summary": "Mira in Cetus, the prototype long-period pulsating red giant cycling roughly every 332 days between bright naked-eye visibility and faint telescopic magnitudes.",
+          "observing": "Near maximum brightness, a starter transmission grating displays extraordinarily deep TiO molecular troughs plus occasional bright hydrogen emission lines from atmospheric shocks."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M5e–M9e 長週期脈動漸近巨星分支變星，有效溫度隨脈動降至 3,000 K 以下，TiO 分子帶深切整個可見光區，極大期前後常伴隨震波驅動的 Hγ、Hδ 甚至 Hβ 發射。",
+          "observing": "不同相位拍攝可記錄 TiO 帶深隨脈動冷卻加劇的過程；R≈1000+ 狹縫光譜可清楚分離重疊於強烈分子吸收之上的巴耳末震波發射線。"
+        },
+        "en": {
+          "summary": "An M5e–M9e Mira-type AGB pulsator cooling below 3,000 K across its cycle, with cavernous TiO bands and shock-driven Balmer emission (H-delta, H-gamma, H-beta) near maximum.",
+          "observing": "Multi-epoch spectra reveal TiO band deepening as the star fades; R~1000+ slit spectra isolate the narrow shock-excited Balmer emission lines rising out of the molecular troughs."
+        }
+      }
+    },
+    {
+      "id": "HYG27919",
+      "aliases": ["α Ori", "HR 2061", "Betelgeuse"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座肩部的明亮紅超巨星（參宿四），體積龐大而表面溫度約 3,600 K，肉眼即可看出明顯橘紅色。",
+          "observing": "亮度約 0.5 等，是最容易拍攝的 M 型光譜代表星；用入門透射光柵就能拍出一連串陡峭的 TiO 分子吸收帶，像被鋸齒切開的紅黃色光帶。"
+        },
+        "en": {
+          "summary": "Betelgeuse in Orion, a luminous red supergiant (~3,600 K) whose orange-red tint is unmistakable to the unaided eye.",
+          "observing": "At magnitude 0.5, it is one of the easiest M-type stars to record: a starter transmission grating clearly shows its fluted TiO molecular absorption bands across the green, yellow, and red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M2Ib 半規則紅超巨星，大氣由 495.5、544.8、615.9 與 705.4 nm 向紅端緩降的 TiO 帶頭主導，並具備強 Ca I 422.7 nm、Na D 589.3 nm 與紅端 Hα 吸收。",
+          "observing": "因亮度極高須以短曝光避免紅端飽和；R≈100 已完整呈現經典 M 型鋸齒波紋，R≈1000+ 狹縫光譜可進一步檢視 Na D 雙線、Hα 輪廓與對流胞引起的微弱譜線不對稱。"
+        },
+        "en": {
+          "summary": "An M2Ib semiregular red supergiant dominated by red-shaded TiO bandheads (495.5, 544.8, 615.9, 705.4 nm) alongside Ca I 422.7 nm, Na D 589.3 nm, and H-alpha absorption.",
+          "observing": "Use short exposures so the bright red continuum does not saturate; R~100 shows the textbook M-star TiO comb, while R~1000+ resolves Na D and H-alpha profile details."
+        }
+      }
+    },
+    {
+      "id": "HYG60893",
+      "aliases": ["γ Cru", "HR 4763", "Gacrux"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南十字座頂端的明亮紅巨星（十字架一），也是距離太陽最近的 M 型紅巨星之一。",
+          "observing": "約 1.6 等，是南天極佳的 M 型光譜目標；透過入門透射光柵即可見到比參宿四更深邃的 TiO 分子吸收帶。"
+        },
+        "en": {
+          "summary": "Gacrux at the top of the Southern Cross, one of the nearest bright M-type red giants to the Sun.",
+          "observing": "At magnitude 1.6, a starter transmission grating displays even deeper TiO molecular absorption troughs than Betelgeuse."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M4III 紅巨星，比 M2 型更低的有效溫度使 495.5、544.8、615.9 與 705.4 nm TiO 帶頭極度深銳，且紫藍端連續譜顯著壓低。",
+          "observing": "亮度高且結構典型，適合與同星座的 B 型星十字架二（α Cru）同晚對比，一次看盡高溫熱星藍傾連續譜與低溫分子帶星的極端反差。"
+        },
+        "en": {
+          "summary": "A cool M4III red giant whose lower temperature deepens the 495.5, 544.8, 615.9, and 705.4 nm TiO bandheads well beyond early M stars.",
+          "observing": "Pairs strikingly with B-type Acrux in the same constellation to contrast a hot blue continuum against deep cool-star molecular absorption."
+        }
+      }
+    },
+    {
+      "id": "HYG80519",
+      "aliases": ["α Sco", "HR 6134", "Antares"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座心臟位置的橘紅超巨星（心宿二），身旁還伴隨一顆僅相距約 2.5 角秒的藍白色熱伴星。",
+          "observing": "約 1.1 等，透過入門透射光柵即可輕鬆拍出鮮明的 TiO 分子吸收帶與鈉 D 吸收線，與天蠍座內多顆藍白 B 型星形成對比。"
+        },
+        "en": {
+          "summary": "Antares at the heart of Scorpius, a bright red supergiant paired with a close blue-white B-type companion about 2.5 arcseconds away.",
+          "observing": "At magnitude 1.1, a starter transmission grating cleanly shows its TiO molecular troughs and Na D absorption in vivid contrast with neighboring Scorpius B stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M1Ib + B2.5V 複合雙星，可見光譜紅黃段完全由 M1 超巨星的 TiO 帶與金屬吸收線主導，紫藍端 400 nm 以下則混入微弱的 B2.5V 伴星連續譜。",
+          "observing": "短曝光即可於 R≈100 完整記錄 495–710 nm TiO 帶頭與 589.3 nm Na D；高訊噪比曝光可嘗試觀察紫端受熱伴星輕微抬升的複合連續譜特徵。"
+        },
+        "en": {
+          "summary": "An M1Ib + B2.5V binary whose visible spectrum is governed by M1 supergiant TiO bands and metallic lines, with the hot companion subtly lifting the far-violet continuum.",
+          "observing": "Short exposures at R~100 cleanly record the 495–710 nm TiO heads and Na D 589.3 nm; high-SNR blue exposures hint at the faint composite UV/violet contribution from Antares B."
+        }
+      }
+    },
+    {
+      "id": "HYG84086",
+      "aliases": ["α¹ Her", "HR 6406", "Rasalgethi"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "武仙座著名的雙星主星（帝座），本身是一顆溫度更低、色彩濃郁的晚期 M 型亮巨星。",
+          "observing": "約 2.8 等，因屬於較冷的 M5 型，用入門透射光柵拍攝會看到比參宿四或心宿二更深、更戲劇化的鋸齒狀 TiO 吸收帶。"
+        },
+        "en": {
+          "summary": "Rasalgethi in Hercules, a bright, cool late-M giant paired visually with a contrasting yellowish-green companion.",
+          "observing": "At magnitude 2.8, its cooler M5 atmosphere produces noticeably deeper, sharper TiO sawtooth bands in a transmission grating than Betelgeuse or Antares."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M5IIvar 半規則亮巨星，距 4.7″ 處有 5.4 等 G5III+F2V 伴星；主星光譜為北天最易取得的高對比晚期 M 型 TiO 吸收範本（495.5 至 705.4 nm 全段極深）。",
+          "observing": "以無狹縫光柵拍攝時建議調整色散軸避開 4.7″ 伴星；與 M0 奎宿九、M2 參宿四並列可構成完整的 M0 → M2 → M5 溫度演化光譜序列。"
+        },
+        "en": {
+          "summary": "An M5IIvar semiregular bright giant with a mag 5.4 companion 4.7 arcsec away, offering one of the clearest northern examples of deep late-M TiO band absorption.",
+          "observing": "Align a slitless grating perpendicular to the 4.7-arcsec pair; comparing Mirach (M0), Betelgeuse (M2), and Rasalgethi (M5) traces the M-type temperature sequence cleanly."
+        }
+      }
+    },
+    {
+      "id": "HYG106916",
+      "aliases": ["μ Cep", "HR 8316", "Garnet Star"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座著名的石榴星（造父四），是一顆體積龐大且受星際塵埃染紅的 M 型紅超巨星。",
+          "observing": "約 4.2 等，在雙筒與望遠鏡中色澤極為深紅；透過入門透射光柵可見能量高度偏向紅端，TiO 分子吸收帶清晰而深邃。"
+        },
+        "en": {
+          "summary": "Herschel's Garnet Star in Cepheus, a vast M-type red supergiant whose rich red hue is further deepened by Galactic dust.",
+          "observing": "At magnitude 4.2, a starter transmission grating shows flux heavily weighted toward the red with deep, well-defined TiO molecular troughs."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M2Ia 高光度紅超巨星兼半規則變星，同時受低有效溫度與約 2 等星際消光紅化影響，495.5、544.8、615.9 與 705.4 nm TiO 帶極易辨認。",
+          "observing": "與同屬 M2 超巨星但消光較少的參宿四相比，在 A0V 響應校正後可清楚看出星際塵埃如何進一步壓低藍端連續譜坡度。"
+        },
+        "en": {
+          "summary": "A luminous M2Ia semiregular supergiant combining cool TiO molecular absorption (495.5, 544.8, 615.9, 705.4 nm) with strong interstellar reddening.",
+          "observing": "After A0V response correction, comparing it directly against less-reddened M2 supergiant Betelgeuse demonstrates how interstellar dust steepens the red continuum slope."
+        }
+      }
+    },
+    {
+      "id": "HYG113521",
+      "aliases": ["β Peg", "HR 8775", "Scheat"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "飛馬座大四邊形西北角的明亮紅巨星（室宿二），肉眼即可辨認出溫潤的橘紅色。",
+          "observing": "約 2.4 等，透過入門透射光柵可在綠黃到紅光區清楚拍出波浪狀的 TiO 分子吸收帶，與四邊形另外三顆藍白星形成鮮明對照。"
+        },
+        "en": {
+          "summary": "Scheat at the northwestern corner of the Great Square of Pegasus, a bright orange-red M-type giant.",
+          "observing": "At magnitude 2.4, a starter transmission grating cleanly reveals scalloped TiO absorption bands across the green-to-red spectrum, contrasting sharply with the other three corners of the Square."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M2II-IIIvar 不規則變星，具有標準 M2 巨星的 495.5、544.8、615.9 與 705.4 nm TiO 帶頭以及清晰的 422.7 nm Ca I 與 589.3 nm Na D 吸收線。",
+          "observing": "周圍鄰近 A/B 型亮星（如室宿一 α Peg），極易於同一天區完成 A0/B9 參考校正並比對典型 M2 巨星的分子帶結構。"
+        },
+        "en": {
+          "summary": "An M2II-IIIvar irregular giant showing textbook M2 TiO bandheads (495.5, 544.8, 615.9, 705.4 nm) plus Ca I 422.7 nm and Na D 589.3 nm absorption.",
+          "observing": "Nearby hot stars in Pegasus such as Markab make same-sky comparison straightforward, highlighting the clean M2 giant TiO profile at both R~100 and R~1000+."
+        }
+      }
+    },
+    {
+      "id": "HYG26662",
+      "aliases": ["ζ Ori", "HR 1948", "Alnitak"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座腰帶東側的熾熱 O 型超巨星（參宿一），也是全天最亮的 O 型恆星，表面溫度超過 29,000 K。",
+          "observing": "約 1.7 等，在透射光柵中呈現極為偏向藍紫端的連續譜，氫吸收線比 A 型星淺得多，並可見電離氦與中性氦吸收。"
+        },
+        "en": {
+          "summary": "Alnitak at the eastern end of Orion's Belt, the brightest O-type star in the sky with a surface temperature above 29,000 K.",
+          "observing": "At magnitude 1.7, a transmission grating shows a strongly blue-sloped continuum with much shallower hydrogen absorption than an A-type star plus helium lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "O9.5Ib SB 超巨星系統，光譜結合弱巴耳末吸收、He I 447.1/587.6 nm 與 He II 468.6 nm 吸收特徵，Hα 常因強恆星風呈現填平或微弱 P Cygni 傾向。",
+          "observing": "R≈100 可明顯對比 O 型超巨星與 A0V 星的藍端斜率與弱巴耳末線；R≈1000+ 狹縫光譜可解析 He II 468.6/454.2 nm、He I 587.6 nm 與星際 Na D 窄吸收。"
+        },
+        "en": {
+          "summary": "An O9.5Ib spectroscopic binary combining weak Balmer absorption with He I 447.1/587.6 nm and He II 468.6 nm, while a fast wind partially fills H-alpha.",
+          "observing": "R~100 highlights its steep blue continuum and shallow Balmer lines relative to an A0V star; R~1000+ slit spectra resolve He II 468.6/454.2 nm and narrow interstellar Na D."
+        }
+      }
+    },
+    {
+      "id": "HYG39318",
+      "aliases": ["ζ Pup", "HR 3165", "Naos"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船尾座極為熾熱的早期 O 型超巨星（弧矢增二十二），表面溫度高達約 40,000 K，是少數肉眼明亮的 O5 恆星。",
+          "observing": "約 2.2 等，透過入門透射光柵即可見到極端藍傾的連續譜，並可在 468.6 nm 觀察到因強烈星風產生的電離氦發射峰。"
+        },
+        "en": {
+          "summary": "Naos in Puppis, an exceptionally hot early O-type supergiant (~40,000 K) and one of the brightest early-O stars visible to the naked eye.",
+          "observing": "At magnitude 2.2, a starter transmission grating displays an intensely blue continuum and often hints at He II 468.6 nm emission from its powerful wind."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "O4–O5Iaf 早期 O 型超巨星，擁有極強輻射驅動星風，He II 468.6 nm 與 N III 463–464 nm 呈發射線，He II 454.2/541.2 nm 則呈吸收線，巴耳末吸收微弱。",
+          "observing": "對比 O9.5 的參宿一與參宿三，在 R≈1000+ 狹縫光譜下能清楚看出更早型 O 星中 He II 相對於 He I 的大幅增強以及 468.6 nm 發射特徵。"
+        },
+        "en": {
+          "summary": "An O4–O5Iaf supergiant with a dense radiation-driven wind, displaying He II 468.6 nm and N III 463–464 nm in emission alongside He II 454.2/541.2 nm absorption.",
+          "observing": "Contrasting it with O9.5 Alnitak or Mintaka at R~1000+ clearly illustrates the rise of He II over He I and wind-driven 468.6 nm emission at hotter O subtypes."
+        }
+      }
+    },
+    {
+      "id": "HYG25865",
+      "aliases": ["δ Ori", "HR 1852", "Mintaka"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座腰帶西側的明亮 O 型亮巨星（參宿三），幾乎正位於天球赤道上，南北半球都很容易觀測。",
+          "observing": "約 2.2 等，用入門透射光柵即可拍到能量集中在藍紫端的平滑連續譜，吸收線比 A 型或 B 型星更淺更少。"
+        },
+        "en": {
+          "summary": "Mintaka at the western end of Orion's Belt, a bright O-type giant sitting right on the celestial equator and accessible from both hemispheres.",
+          "observing": "At magnitude 2.2, a starter transmission grating reveals a blue-weighted continuum with noticeably shallower absorption lines than B- or A-type stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "O9.5II 食雙星系統（軌道週期 5.73 天），表面溫度約 30,000 K，具明顯 He I 447.1/587.6 nm 與 He II 468.6 nm 吸收，巴耳末線較弱且受星風影響。",
+          "observing": "在 R≈100 適合作為 OBAFGKM 巡禮的高溫起點；R≈1000+ 狹縫光譜可辨識 He II 468.6 nm、He I 447.1/587.6 nm 與銳利的星際 Ca II／Na D 吸收線。"
+        },
+        "en": {
+          "summary": "A 5.73-day O9.5II eclipsing binary (~30,000 K) showing He I 447.1/587.6 nm and He II 468.6 nm absorption with relatively shallow Balmer lines.",
+          "observing": "Serves as a reliable hot anchor for an OBAFGKM tour at R~100, while R~1000+ slit spectra resolve He II 468.6 nm, He I lines, and sharp interstellar Na D."
+        }
+      }
+    },
+    {
+      "id": "HYG81130",
+      "aliases": ["ζ Oph", "HR 6175"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座高速奔行的 O 型主序星，雖然本身極為熾熱，但因前方星際塵埃遮擋而看起來略偏淡白。",
+          "observing": "約 2.5 等，透過入門透射光柵可見較淺的氫與氦吸收線，適合在缺乏獵戶座 O 型星的時段擔任 O 型巡禮代表。"
+        },
+        "en": {
+          "summary": "A runaway O-type main-sequence star in Ophiuchus whose intrinsically blue light is noticeably reddened by foreground interstellar dust.",
+          "observing": "At magnitude 2.5, a starter transmission grating shows shallow hydrogen and helium absorption, serving as a practical O-class target when Orion is below the horizon."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "高速自轉的 O9.5V 主序星（v sin i 逾 300 km/s），受前景分子雲紅化（E(B−V)≈0.32），偶呈短暫 Be 盤發射，並以極強的星際 Na D 與彌散星際帶聞名。",
+          "observing": "R≈1000+ 狹縫光譜可清楚分離極寬的恆星 He I／巴耳末線與前景雲氣造成的極窄星際 Na D 589.3 nm 吸收及 578/628 nm 彌散星際帶。"
+        },
+        "en": {
+          "summary": "A rapidly rotating O9.5V star (v sin i > 300 km/s) reddened by foreground dust (E(B-V)~0.32), renowned for strong narrow interstellar Na D and diffuse interstellar bands.",
+          "observing": "R~1000+ slit spectra cleanly contrast its rotationally broadened stellar He I/Balmer lines against razor-sharp interstellar Na D and diffuse bands near 578 and 628 nm."
+        }
+      }
+    },
+    {
+      "id": "HYG26176",
+      "aliases": ["ι Ori", "HR 1899", "Hatysa"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座大星雲（M42）南側佩劍尖端的熾熱 O 型巨星，與星雲區內大質量恆星群密切相關。",
+          "observing": "約 2.8 等，透過入門透射光柵可見偏藍的平滑連續譜與淺弱的氫、氦吸收線，並可順道與北側 M42 的星雲發射譜對比。"
+        },
+        "en": {
+          "summary": "Hatysa at the tip of Orion's Sword just south of M42, a bright, hot O-type giant.",
+          "observing": "At magnitude 2.8, a starter transmission grating shows a blue-weighted continuum with shallow hydrogen and helium lines, contrasting nicely with M42's emission spectrum nearby."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "高偏心率（e≈0.76）29.1 天軌道週期的 O9III + B1III 雙線光譜雙星，具有乾淨的 He I 447.1/587.6 nm 與 He II 468.6/454.2 nm 吸收特徵。",
+          "observing": "適合 R≈1000+ 狹縫光譜檢視 O9III 典型 He II／He I 線強度比；在近星點前後兩星譜線分裂可達數 Å。"
+        },
+        "en": {
+          "summary": "An eccentric (e~0.76, 29.1-day) O9III + B1III spectroscopic binary displaying clean He I 447.1/587.6 nm and He II 468.6/454.2 nm absorption.",
+          "observing": "Well suited to R~1000+ slit spectroscopy for examining the O9III He II/He I ratio, with measurable double-line splitting near periastron."
+        }
+      }
+    },
+    {
+      "id": "HYG111489",
+      "aliases": ["10 Lac", "HR 8622"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蝎虎座著名的 O 型主序標準星，雖然只有約 4.9 等，卻是天文學界定義 O9V 光譜型的經典參考星。",
+          "observing": "用小型望遠鏡搭配透射光柵即可見到偏向藍紫端的連續譜與淺窄的氫、氦吸收線。"
+        },
+        "en": {
+          "summary": "10 Lacertae, a classic O9V main-sequence anchor star widely used in spectral classification despite its modest magnitude 4.9 brightness.",
+          "observing": "A small telescope with a transmission grating reveals a blue-sloped continuum with crisp, shallow hydrogen and helium absorption lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "MK 分類系統的 O9V 標準星，自轉速度低使譜線格外尖銳，He II 454.2/468.6 nm、He I 447.1/587.6 nm 與巴耳末線皆乾淨無風發射干擾。",
+          "observing": "R≈1000+ 狹縫光譜下幾乎是課本級的 O9V 範本，窄銳的 He II 468.6 nm 與 He I 線非常適合作為檢驗高溫星解析力與色散精度的基準。"
+        },
+        "en": {
+          "summary": "The MK primary standard for O9V, whose low projected rotation keeps He II 454.2/468.6 nm, He I 447.1/587.6 nm, and Balmer absorption unusually sharp and unblended.",
+          "observing": "A textbook O9V benchmark for R~1000+ slit spectrographs, ideal for verifying blue-end resolution and He II/He I line ratios without wind emission."
+        }
+      }
+    },
+    {
+      "id": "HYG24378",
+      "aliases": ["β Ori", "HR 1713", "Rigel"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座腳部極為明亮的藍白超巨星（參宿七），表面溫度約 12,000 K，是全天最亮的 B 型恆星。",
+          "observing": "約 0.2 等，用入門透射光柵極短曝光即可拍到藍端明亮的連續譜與清晰、比 A 型主序星更窄的氫巴耳末吸收線。"
+        },
+        "en": {
+          "summary": "Rigel in Orion, the brightest B-type star in the sky and a luminous blue-white supergiant (~12,000 K).",
+          "observing": "At magnitude 0.2, brief exposures with a starter transmission grating capture a bright blue continuum and clean hydrogen Balmer absorption lines noticeably narrower than in A0V dwarfs."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B8Ia 藍超巨星，因極低表面重力使巴耳末線（Hα 至 Hδ）幾乎無壓力展寬而格外細銳，並具可見的 He I 447.1/587.6 nm 與 Mg II 448.1 nm 吸收。",
+          "observing": "將參宿七（B8Ia）與主序星軒轅十四（B7V）或織女星（A0V）並排比較，在 R≈1000+ 甚至 R≈100 下即可直觀看出「壓力展寬」對氫線寬度的巨大影響。"
+        },
+        "en": {
+          "summary": "A B8Ia blue supergiant whose low surface gravity produces remarkably narrow Balmer lines alongside He I 447.1/587.6 nm and Mg II 448.1 nm absorption.",
+          "observing": "Comparing Rigel (B8Ia) side by side with main-sequence Regulus (B7V) or Vega (A0V) directly demonstrates Stark pressure broadening of the hydrogen lines."
+        }
+      }
+    },
+    {
+      "id": "HYG65269",
+      "aliases": ["α Vir", "HR 5056", "Spica"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座最亮的藍白主序星（角宿一），由兩顆極近且熾熱的 B 型星以約四天週期互相公轉。",
+          "observing": "約 1.0 等，透過入門透射光柵可見陡峭偏向藍紫端的連續譜，除氫吸收線外還能辨識出明顯的中性氦吸收特徵。"
+        },
+        "en": {
+          "summary": "Spica, the brightest star in Virgo and a close pair of hot blue-white B-type stars orbiting each other every four days.",
+          "observing": "At magnitude 1.0, a starter transmission grating shows a steep blue continuum with hydrogen Balmer absorption plus distinct neutral helium dips."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B1III-IV + B2V 密近橢球雙星（軌道週期 4.01 天），有效溫度約 25,000 K，He I 447.1、587.6 與 667.8 nm 吸收線鮮明，巴耳末線強度弱於晚期 B／A 型星。",
+          "observing": "R≈100 已清楚展現早期 B 型星的藍端高能量與氦線存在；R≈1000+ 狹縫光譜可在四天週期中追蹤雙星徑向速度引起的主次星氦線分裂。"
+        },
+        "en": {
+          "summary": "A 4.01-day B1III-IV + B2V close binary (~25,000 K) featuring strong He I 447.1, 587.6, and 667.8 nm absorption and moderate Balmer troughs.",
+          "observing": "R~100 clearly shows the hot B1 continuum and He I features; R~1000+ slit spectra can detect the radial-velocity doubling of He I lines across its four-day orbit."
+        }
+      }
+    },
+    {
+      "id": "HYG49528",
+      "aliases": ["α Leo", "HR 3982", "Regulus"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座心臟位置的藍白主序星（軒轅十四），因自轉極快而呈現略扁的橢球形狀。",
+          "observing": "約 1.4 等，透過入門透射光柵即可看到乾淨寬闊的氫巴耳末吸收線與微弱的氦線，是標準的晚期 B 型星樣本。"
+        },
+        "en": {
+          "summary": "Regulus in Leo, a rapidly spinning blue-white main-sequence star flattened noticeably at its poles.",
+          "observing": "At magnitude 1.4, a starter transmission grating displays broad, clean hydrogen Balmer absorption lines and subtle helium dips typical of a late B star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B7V–B8IVn 高速自轉主序星（v sin i 約 300 km/s），同時受高表面重力與高速自轉影響，巴耳末吸收線寬闊平緩，He I 447.1 nm 較早型 B 星明顯減弱。",
+          "observing": "非常適合與同溫區超巨星參宿七（B8Ia）對照光度級差異，亦可用於比較 B7V 與 A0V 之間氫線達極大前的過渡。"
+        },
+        "en": {
+          "summary": "A rapidly rotating B7V–B8IVn star (v sin i ~300 km/s) whose high gravity and fast spin yield broad Balmer profiles and modest He I 447.1 nm absorption.",
+          "observing": "An ideal main-sequence counterpart to B8Ia Rigel for comparing luminosity classes, and a clean bridge into the A0V Balmer maximum."
+        }
+      }
+    },
+    {
+      "id": "HYG7574",
+      "aliases": ["α Eri", "HR 472", "Achernar"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "波江座南端的亮藍白星（水委一），是全天自轉最扁的明亮恆星之一，赤道偶爾會拋出短暫的發光氣體盤。",
+          "observing": "約 0.5 等，是南天最明亮的 B 型光譜目標之一；入門透射光柵可清楚呈現偏藍的連續譜與氫、氦吸收線。"
+        },
+        "en": {
+          "summary": "Achernar at the southern end of Eridanus, one of the most oblate bright stars known and an episodic Be star.",
+          "observing": "At magnitude 0.5, a starter transmission grating shows a bright blue continuum with hydrogen and helium absorption lines, and occasional H-alpha emission during active disk phases."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B3Vp／B6Vep 臨界自轉星，赤道半徑逾極半徑 1.5 倍，處於普通 B 型吸收相與弱 Be 盤發射相之間的長期緩慢切換。",
+          "observing": "極高亮度讓短曝光即可取得高訊噪比光譜；長期監測 Hα 656.3 nm 的吸收填平或弱雙峰發射，能直接紀錄其間歇性赤道物質拋射事件。"
+        },
+        "en": {
+          "summary": "A near-critical rotator (B3Vp/B6Vep) whose equatorial radius exceeds its polar radius by over 50 percent, cycling gradually between normal B absorption and weak Be emission.",
+          "observing": "Bright enough for very high-SNR short exposures; monitoring H-alpha 656.3 nm for core filling or weak double-peaked emission tracks its episodic disk outbursts."
+        }
+      }
+    },
+    {
+      "id": "HYG68483",
+      "aliases": ["β Cen", "HR 5267", "Hadar"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座指向南十字座的兩顆亮星之一（馬腹一），由高溫藍白 B 型巨星組成。",
+          "observing": "約 0.6 等，用入門透射光柵即可看到強烈藍傾的連續譜以及清晰的氫、中性氦吸收線。"
+        },
+        "en": {
+          "summary": "Hadar (Beta Centauri), one of the bright southern pointers to Crux and a hot blue-white B-type giant system.",
+          "observing": "At magnitude 0.6, a starter transmission grating displays a strongly blue continuum with crisp hydrogen Balmer and neutral helium absorption lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B1III 雙星系統兼仙王座 β 型脈動變星，有效溫度約 25,000 K，He I 447.1/587.6 nm 吸收強烈，並具較弱的巴耳末線與 O II／Si III 藍端細線。",
+          "observing": "南天高仰角加上極高亮度，極適合作為早期 B 型星基準；R≈1000+ 狹縫光譜可清楚分辨藍端 He I 與輕微脈動展寬。"
+        },
+        "en": {
+          "summary": "A B1III binary and Beta Cephei pulsator (~25,000 K) showing prominent He I 447.1/587.6 nm absorption, moderate Balmer lines, and blue O II/Si III features.",
+          "observing": "Bright and high in southern skies, serving as a textbook early-B reference at R~100 and revealing crisp He I lines at R~1000+."
+        }
+      }
+    },
+    {
+      "id": "HYG60530",
+      "aliases": ["α Cru", "HR 4730", "Acrux"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南十字座最亮的藍白雙星（十字架二），望遠鏡低倍即可拆出兩顆極為熾熱的早期 B 型星。",
+          "observing": "約 0.8 等，透過入門透射光柵可見能量高度集中在藍紫端，同時呈現氫與中性氦吸收線。"
+        },
+        "en": {
+          "summary": "Acrux, the brightest star in the Southern Cross and a tight visual pair of intensely hot early B-type stars.",
+          "observing": "At magnitude 0.8, a starter transmission grating shows a steep blue continuum with hydrogen Balmer and neutral helium absorption."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "B0.5IV + B1V 視覺雙星（角距約 4″），接近 O/B 分界的高溫使 He I 447.1 與 587.6 nm 特別顯著而巴耳末線相對偏淺。",
+          "observing": "無狹縫光柵拍攝時建議使色散軸垂直兩星連線，或接受兩顆高溫 B 星的合成光譜；與同星座 M4III 十字架一同晚拍攝對比效果極為直觀。"
+        },
+        "en": {
+          "summary": "A 4-arcsec B0.5IV + B1V pair near the O/B boundary where He I 447.1 and 587.6 nm are strong and Balmer troughs are relatively shallow.",
+          "observing": "Orient a slitless grating perpendicular to the 4-arcsec pair or record their combined B0.5–B1 light; it pairs sharply with M4III Gacrux in the same constellation."
+        }
+      }
+    },
+    {
+      "id": "HYG90979",
+      "aliases": ["α Lyr", "HR 7001", "Vega"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天琴座最亮的藍白色主序星（織女星），也是業餘光譜觀測最常使用的 A0V 校正基準星。",
+          "observing": "約 0.0 等，用入門透射光柵即可看見一連串深而寬、排列規律的氫巴耳末吸收線（Hα、Hβ、Hγ、Hδ），非常適合第一次學習波長校正。"
+        },
+        "en": {
+          "summary": "Vega, the brightest star in Lyra and the classic A0V benchmark for learning amateur stellar spectroscopy.",
+          "observing": "At magnitude 0.0, a starter transmission grating reveals a crisp, deep ladder of hydrogen Balmer absorption lines (H-alpha through H-delta), making wavelength calibration straightforward."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "極向觀測的高速自轉 A0Va 主序星（有效溫度約 9,600 K），氫巴耳末線在此溫度達全光譜型最深且幾乎無金屬線混疊，是標準零點與儀器響應校正核心目標。",
+          "observing": "R≈100 光柵可用零階星點配 Hβ 486.1 nm、Hα 656.3 nm 快速定標；搭配標準參考譜除以實測譜即可建立整套相機與光柵的儀器響應曲線。"
+        },
+        "en": {
+          "summary": "A pole-on rapidly rotating A0Va star (~9,600 K) sitting at the Balmer absorption maximum with minimal metallic blending, serving as a primary photometric and response standard.",
+          "observing": "Ideal for calibrating dispersion from zero-order plus H-beta (486.1 nm) and H-alpha (656.3 nm), and for deriving your spectrograph's instrument response curve."
+        }
+      }
+    },
+    {
+      "id": "HYG32263",
+      "aliases": ["α CMa", "HR 2491", "Sirius"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座全天最亮的恆星（天狼星），表面溫度接近 10,000 K，呈現耀眼的藍白色。",
+          "observing": "亮度達 −1.4 等，極短曝光即可在透射光柵中拍出極為清晰的氫巴耳末吸收線（Hα、Hβ、Hγ、Hδ），但須注意大幅縮短曝光以免感測器過曝。"
+        },
+        "en": {
+          "summary": "Sirius in Canis Major, the brightest star in the night sky and a hot blue-white A-type star near 10,000 K.",
+          "observing": "At magnitude -1.4, very short exposures with a starter transmission grating produce high-contrast hydrogen Balmer lines; keep exposures brief to prevent sensor saturation."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A1Vm 化學特殊金屬線 A 型星（具白矮伴星天狼星 B），在低解析下呈現典型 A 型深寬巴耳末吸收，高解析則可見略微增強的鐵峰與重金屬吸收線。",
+          "observing": "因亮度極高且具輕微金屬線異常，適合作為快速波長定標星，但進行精密通量響應校正時優先改用乾淨的 A0V 標準星。"
+        },
+        "en": {
+          "summary": "An A1Vm metallic-line A star (with white dwarf companion Sirius B) showing deep, broad Balmer lines at low resolution and subtly enhanced metallic absorption at high resolution.",
+          "observing": "Convenient for quick dispersion checks with millisecond exposures, though a clean A0V standard is preferred for precise flux-response calibration."
+        }
+      }
+    },
+    {
+      "id": "HYG97338",
+      "aliases": ["α Aql", "HR 7557", "Altair"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鷹座最亮的白色主序星（牛郎星），溫度比織女星略低，已接近 A 型與 F 型星的交界。",
+          "observing": "約 0.8 等，在入門透射光柵中仍可見清楚的氫巴耳末吸收線，但深度略遜於織女星，藍端也開始出現鈣離子吸收。"
+        },
+        "en": {
+          "summary": "Altair in Aquila, a nearby fast-spinning white star cooler than Vega and sitting near the A-to-F spectral transition.",
+          "observing": "At magnitude 0.8, a starter transmission grating still shows clear hydrogen Balmer lines, slightly shallower than Vega's, with Ca II H and K emerging in the violet."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A7IV-V 高速自轉次巨／主序星（自轉週期約 9 小時），有效溫度約 7,550 K，巴耳末線較 A0V 減弱，而 Ca II H/K（396.8/393.4 nm）與弱金屬線開始顯現。",
+          "observing": "與織女星（A0V）及天津四（A2Ia）同晚並排拍攝，可清楚呈現 A 型內部從早型到晚型、以及主序星到超巨星的光譜變化。"
+        },
+        "en": {
+          "summary": "A rapidly rotating A7IV-V star (~7,550 K) where Balmer lines weaken relative to A0V while Ca II H and K (396.8/393.4 nm) and metallic blends begin to strengthen.",
+          "observing": "Comparing Vega (A0V), Deneb (A2Ia), and Altair (A7IV-V) demonstrates both temperature progression and surface-gravity effects within class A."
+        }
+      }
+    },
+    {
+      "id": "HYG101767",
+      "aliases": ["α Cyg", "HR 7924", "Deneb"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座尾部的藍白色超巨星（天津四），實際光度高達太陽的數萬至十多萬倍。",
+          "observing": "約 1.3 等，用入門透射光柵拍出的氫巴耳末吸收線明顯比織女星細窄許多，是體會超巨星低密度大氣的絕佳例子。"
+        },
+        "en": {
+          "summary": "Deneb in Cygnus, an extraordinarily luminous A-type supergiant shining tens of thousands of times brighter than the Sun.",
+          "observing": "At magnitude 1.3, its hydrogen Balmer absorption lines look visibly narrower in a transmission grating than those of main-sequence Vega."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A2Ia 超巨星（天鵝座 α 型脈動變星原型），極低的表面重力大幅減輕斯塔克壓力展寬，使 Hβ、Hγ、Hδ 細銳如針，Hα 更常因星風呈現微弱 P Cygni 輪廓。",
+          "observing": "R≈100 即可與織女星（A0V）直接對比氫線寬度；R≈1000+ 狹縫光譜可解析 Hα 656.3 nm 的弱星風不對稱與 Fe II／Si II 窄吸收線。"
+        },
+        "en": {
+          "summary": "The prototype A2Ia pulsating supergiant whose tenuous atmosphere minimizes Stark broadening, producing razor-narrow Balmer lines and an occasional weak P Cygni profile at H-alpha.",
+          "observing": "R~100 shows the striking Balmer width contrast against Vega (A0V); R~1000+ slit spectra resolve subtle H-alpha wind asymmetry and narrow Fe II/Si II lines."
+        }
+      }
+    },
+    {
+      "id": "HYG113008",
+      "aliases": ["α PsA", "HR 8728", "Fomalhaut"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南魚座孤懸天際的明亮白色主序星（北落師門），周圍環繞著著名的年輕塵埃碎屑盤。",
+          "observing": "約 1.2 等，視場乾淨無亮星干擾；透過入門透射光柵即可拍到整齊深邃的氫巴耳末吸收線。"
+        },
+        "en": {
+          "summary": "Fomalhaut in Piscis Austrinus, a bright, isolated white main-sequence star surrounded by a dusty debris ring.",
+          "observing": "At magnitude 1.2 in a sparse star field, a starter transmission grating cleanly captures its deep, evenly spaced hydrogen Balmer absorption lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A3V 主序星（有效溫度約 8,590 K），具備強勁寬闊的氫巴耳末吸收線與初現的 Ca II K（393.4 nm）吸收，周邊幾乎無鄰星污染。",
+          "observing": "在南天或中緯度偏低仰角區段極適合作為 A 型巡禮代表，高對比巴耳末線亦便於快速驗證透射光柵的波長線性度。"
+        },
+        "en": {
+          "summary": "An A3V main-sequence star (~8,590 K) with strong, broad Balmer absorption and emerging Ca II K (393.4 nm) in an unusually uncluttered field.",
+          "observing": "Serves as a clean A-class tour target in southern skies and provides high-contrast Balmer lines for quick grating dispersion checks."
+        }
+      }
+    },
+    {
+      "id": "HYG76035",
+      "aliases": ["α CrB", "HR 5793", "Alphecca"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "北冕座最亮的藍白星（貫索四），是一顆乾淨明亮的 A0V 主序星，也是常用的光譜校正參考星。",
+          "observing": "約 2.2 等，透過入門透射光柵即可看見清楚規律的氫巴耳末吸收線，適合用來做波長與儀器響應校正。"
+        },
+        "en": {
+          "summary": "Alphecca, the brightest star in Corona Borealis and a clean A0V main-sequence star well suited for calibration.",
+          "observing": "At magnitude 2.2, a starter transmission grating cleanly shows its deep hydrogen Balmer ladder for wavelength and response calibration."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A0V（含微弱 G5V 食伴星，光譜在可見光區幾乎純為 A0V），巴耳末線深而對稱且幾乎無金屬線干擾，是極佳的標準校正星。",
+          "observing": "在 2.2 等亮度下不易像 0 等星般瞬間過曝，便於使用與暗目標相近的增益設定拍攝乾淨的 A0V 儀器響應參考譜。"
+        },
+        "en": {
+          "summary": "An A0V eclipsing binary whose faint G5V companion leaves the visible spectrum effectively pure A0V, with clean symmetric Balmer absorption.",
+          "observing": "At magnitude 2.2 it avoids rapid saturation, allowing clean A0V response exposures at camera gain settings closer to fainter science targets."
+        }
+      }
+    },
+    {
+      "id": "HYG30365",
+      "aliases": ["α Car", "HR 2326", "Canopus"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座全天第二亮的恆星（老人星），是一顆光輝耀眼的黃白色 F 型亮超巨星。",
+          "observing": "約 −0.6 等，用入門透射光柵以極短曝光即可拍到氫巴耳末吸收線，並在紫端開始出現明顯的電離鈣 H、K 吸收線。"
+        },
+        "en": {
+          "summary": "Canopus in Carina, the second-brightest star in the night sky and a luminous yellow-white F-type supergiant.",
+          "observing": "At magnitude -0.6, brief exposures with a starter transmission grating show clear hydrogen Balmer absorption alongside strong Ca II H and K lines in the violet."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "A9II／F0Ib 超巨星（有效溫度約 7,400 K），因表面重力低，巴耳末線較主序 F 星狹窄，同時 Ca II H/K（396.8/393.4 nm）與眾多電離鐵峰金屬細線已清晰浮現。",
+          "observing": "與天狼星對照可看出從 A 型過渡至早期 F 型時 Ca II H/K 快速加深；R≈1000+ 狹縫光譜可解析大量尖銳的 Fe II／Ti II 金屬線。"
+        },
+        "en": {
+          "summary": "An A9II/F0Ib supergiant (~7,400 K) whose low gravity keeps Balmer lines narrow while Ca II H and K (396.8/393.4 nm) and fine ionized metallic lines grow prominent.",
+          "observing": "Comparing Canopus with Sirius shows the rapid strengthening of Ca II H and K across the A-to-F boundary; R~1000+ slit spectra resolve crisp Fe II and Ti II lines."
+        }
+      }
+    },
+    {
+      "id": "HYG37173",
+      "aliases": ["α CMi", "HR 2943", "Procyon"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "小犬座最亮的黃白色恆星（南河三），距離太陽僅約 11.5 光年，是 F 型星的絕佳明亮代表。",
+          "observing": "約 0.4 等，透過入門透射光柵可見氫吸收線明顯比天狼星或織女星淺，而紫端 Ca II H/K 與綠黃段的金屬吸收線開始增多。"
+        },
+        "en": {
+          "summary": "Procyon in Canis Minor, a nearby yellow-white F-type star only 11.5 light-years away and a classic mid-F benchmark.",
+          "observing": "At magnitude 0.4, a starter transmission grating shows noticeably shallower hydrogen lines than Sirius or Vega, while violet Ca II H/K and metallic lines become prominent."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "F5IV-V 次巨／主序星（有效溫度約 6,530 K），為氫巴耳末線與金屬線強度達到平衡的典型中 F 光譜：Ca II H/K、CH G 帶（430.4 nm）、Mg b（517.5 nm）與 Na D 同步可見。",
+          "observing": "在 OBAFGKM 巡禮中清楚承接 A 型與 G 型之間的過渡；R≈1000+ 狹縫光譜能乾淨分辨 CH G 帶、Mg b 三線與 Fe I 527.0 nm。"
+        },
+        "en": {
+          "summary": "An F5IV-V star (~6,530 K) where weakening Balmer lines balance emerging metals: Ca II H/K, the CH G-band (430.4 nm), Mg b (517.5 nm), and Na D are all clearly present.",
+          "observing": "Bridges class A and class G smoothly in an OBAFGKM tour; R~1000+ slit spectra cleanly resolve the G-band, Mg b triplet, and Fe I 527.0 nm."
+        }
+      }
+    },
+    {
+      "id": "HYG15824",
+      "aliases": ["α Per", "HR 1017", "Mirfak"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座最亮的黃白色超巨星（天船三），座落於疏散星團 Melotte 20 的核心位置。",
+          "observing": "約 1.8 等，透過入門透射光柵可見溫和的黃白連續譜、中等深度的氫線以及紫端深邃的鈣離子吸收線。"
+        },
+        "en": {
+          "summary": "Mirfak, the brightest star in Perseus and a yellow-white F-type supergiant anchoring the open cluster Melotte 20.",
+          "observing": "At magnitude 1.8, a starter transmission grating shows a warm white continuum with moderate hydrogen absorption and deep violet Ca II H and K lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "F5Ib 超巨星（有效溫度約 6,350 K），相較同為 F5 的南河三具有更低的表面重力，譜線更細且電離金屬線（Fe II、Ti II）相對增強，CH G 帶亦清楚可辨。",
+          "observing": "是北天高仰角區極穩定的 F 型代表星；與 F5IV-V 南河三對照可於 R≈1000+ 看出超巨星較窄的巴耳末翼部與更銳利的金屬吸收線。"
+        },
+        "en": {
+          "summary": "An F5Ib supergiant (~6,350 K) whose lower gravity relative to F5IV-V Procyon narrows its Balmer wings and strengthens ionized metal lines alongside the CH G-band.",
+          "observing": "A dependable high-declination F-class representative for northern observers; R~1000+ slit spectra highlight its narrower Balmer wings compared with Procyon."
+        }
+      }
+    },
+    {
+      "id": "HYG11734",
+      "aliases": ["α UMi", "HR 424", "Polaris"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "小熊座的北極星（勾陳一），是一顆距離地球最近、且位在北天極附近的 F 型造父變星超巨星。",
+          "observing": "約 2.0 等且在北半球幾乎固定不動，非常適合無赤道儀或初學透射光柵時反覆測試對焦、曝光與 F 型光譜特徵。"
+        },
+        "en": {
+          "summary": "Polaris in Ursa Minor, the nearest bright Cepheid variable and an F-type supergiant sitting close to the north celestial pole.",
+          "observing": "At magnitude 2.0 and nearly stationary for northern observers, it is a convenient practice star for focusing a transmission grating and recording late-F absorption features."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "F7Ib-II 經典造父變星（週期 3.97 天，小振幅脈動），有效溫度約 6,000 K，光譜已呈現明顯的 Ca II H/K、CH G 帶（430.4 nm）、Mg b（517.5 nm）與弱化的巴耳末線。",
+          "observing": "極低視運動便於長時間測試狹縫對準與光譜導星，同時展現接近 F/G 分界的金屬線豐富度。"
+        },
+        "en": {
+          "summary": "A low-amplitude F7Ib-II classical Cepheid (3.97-day period, ~6,000 K) showing strong Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), and weakened Balmer lines.",
+          "observing": "Minimal apparent motion makes it handy for testing slit alignment and guiding while sampling the metal-rich F/G transition."
+        }
+      }
+    },
+    {
+      "id": "HYG744",
+      "aliases": ["β Cas", "HR 21", "Caph"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座 W 字形西端最亮的黃白巨星（王良一），是一顆高速自轉的早期 F 型星。",
+          "observing": "約 2.3 等，在入門透射光柵中可見清楚但比 A 型淺的氫巴耳末線，以及紫端逐漸增強的鈣離子吸收。"
+        },
+        "en": {
+          "summary": "Caph at the western end of Cassiopeia's W, a bright, rapidly spinning early F-type giant.",
+          "observing": "At magnitude 2.3, a starter transmission grating displays clear hydrogen Balmer lines shallower than an A star alongside strengthening violet Ca II absorption."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "F2III-IV 盾牌座 δ 型脈動變星（有效溫度約 7,000 K），緊鄰同星座的 Be 星策（γ Cas）與 K 型巨星王良四（α Cas），便於同天區完成多光譜型對照。",
+          "observing": "R≈100 光柵可清楚記錄 F2 型由氫主導過渡到鈣／金屬線興起的特徵；高速自轉使金屬細線在高解析下略顯寬淺。"
+        },
+        "en": {
+          "summary": "An F2III-IV Delta Scuti pulsator (~7,000 K) sitting conveniently near Be star Gamma Cas and K-giant Schedar for same-field spectral comparisons.",
+          "observing": "R~100 cleanly shows the early-F transition from hydrogen dominance toward Ca II and metals; fast rotation slightly broadens its metallic lines at high resolution."
+        }
+      }
+    },
+    {
+      "id": "HYG71456",
+      "aliases": ["α¹ Cen", "HR 5459", "Rigil Kentaurus"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座的南門二主星，距離地球僅 4.37 光年，是與太陽幾乎同型的 G2V 黃矮星。",
+          "observing": "約 0.0 等，透過入門透射光柵即可拍到與太陽光譜如出一轍的 G 型吸收特徵，包括紫端鈣線、CH G 帶、鎂 b 與鈉 D 吸收線。"
+        },
+        "en": {
+          "summary": "Alpha Centauri A (Rigil Kentaurus), a nearby G2V yellow dwarf only 4.37 light-years away and a close spectral twin of the Sun.",
+          "observing": "At magnitude 0.0, a starter transmission grating reveals solar-like G-type absorption features including Ca II H/K, the CH G-band, Mg b, and Na D."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "G2V 主序星（有效溫度約 5,790 K），緊鄰 K1V 伴星 α Cen B（數角秒至十餘角秒變動）；主星光譜展現標準類太陽的 Ca II H/K、G 帶（430.4 nm）、Mg b（517.5 nm）、Fe I（527.0 nm）與 Na D（589.3 nm）。",
+          "observing": "以狹縫光譜儀可單獨分離 A、B 兩星，直接對比 G2V 類太陽星與 K1V 橘矮星的鈉與鎂吸收線深化；無狹縫光柵則可旋轉角度避免兩星色散重疊。"
+        },
+        "en": {
+          "summary": "A G2V solar analog (~5,790 K) paired with K1V Alpha Cen B; component A displays textbook solar Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm).",
+          "observing": "A slit spectrograph cleanly separates components A and B for a direct G2V vs K1V comparison; slitless grating users should rotate dispersion perpendicular to the pair."
+        }
+      }
+    },
+    {
+      "id": "HYG24549",
+      "aliases": ["α Aur", "HR 1708", "Capella", "HYG118360"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座最亮的黃色亮星（五車二），實際上由兩顆體積龐大的黃巨星緊密互繞而成。",
+          "observing": "約 0.1 等，是北天最容易觀測的類太陽 G 型光譜目標；用入門透射光柵就能清楚看到鎂 b 吸收帶、鈉 D 線與紫端鈣線。"
+        },
+        "en": {
+          "summary": "Capella, the brightest star in Auriga, actually a tight pair of luminous yellow giant stars orbiting each other every 104 days.",
+          "observing": "At magnitude 0.1, it is the easiest bright northern G-type target: a starter transmission grating clearly shows Mg b, Na D, and violet Ca II absorption."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "G8III + G0III 光譜雙星（軌道週期 104.0 天），合成光譜呈現豐富的 G 型金屬吸收：Ca II H/K（396.8/393.4 nm）、CH G 帶（430.4 nm）、Mg b（517.5 nm）、Fe I（527.0 nm）與 Na D（589.3 nm）。",
+          "observing": "R≈100 即可作為北天標準 G 型巡禮代表，氫線已明顯退居配角；極高解析光譜儀可在 104 天週期中偵測兩顆巨星的金屬線分裂。"
+        },
+        "en": {
+          "summary": "A 104.0-day G8III + G0III spectroscopic binary whose combined spectrum showcases rich G-type metals: Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm).",
+          "observing": "An effortless northern G-class anchor at R~100 where Balmer lines yield to metallic absorption; high-resolution spectrographs can track line doubling across its 104-day orbit."
+        }
+      }
+    },
+    {
+      "id": "HYG67711",
+      "aliases": ["η Boo", "HR 5235", "Muphrid"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "牧夫座大角星西南側不遠的黃白色次巨星，表面溫度約 6,100 K，略高於太陽。",
+          "observing": "約 2.7 等，透過入門透射光柵即可觀察到 CH G 帶、鎂 b 與鈉 D 等典型早期 G 型星吸收特徵，且正好可與鄰近的 K 型大角星對照。"
+        },
+        "en": {
+          "summary": "Muphrid in Bootes, a bright yellow-white early-G subgiant (~6,100 K) sitting just southwest of orange Arcturus.",
+          "observing": "At magnitude 2.7, a starter transmission grating shows early-G features including the CH G-band, Mg b, and Na D, pairing neatly with nearby K-giant Arcturus."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "富金屬 G0IV 次巨星，處於 F/G 分界處，既保有清晰的 Hβ 與 Hα 吸收，也展現顯著的 Ca II H/K、CH G 帶（430.4 nm）、Mg b（517.5 nm）與 Fe I 吸收。",
+          "observing": "亮度適中不易過曝，是中緯度觀測 G 型光譜與比對鄰近 K2IIIp 大角星溫度變化的理想目標。"
+        },
+        "en": {
+          "summary": "A metal-rich G0IV subgiant right on the F/G border, retaining clear H-beta and H-alpha absorption alongside strong Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), and Fe I.",
+          "observing": "Conveniently bright without saturating quickly, offering a clean G0 reference right beside K2IIIp Arcturus."
+        }
+      }
+    },
+    {
+      "id": "HYG61166",
+      "aliases": ["β Crv", "HR 4786", "Kraz"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "烏鴉座四邊形東南角的黃色亮巨星，表面溫度略低於太陽，肉眼看來帶有溫潤黃色調。",
+          "observing": "約 2.7 等，在入門透射光柵下可見清楚的 CH G 帶、鎂 b 與鈉 D 吸收，氫吸收線則比 F 型星更為微弱。"
+        },
+        "en": {
+          "summary": "Kraz in Corvus, a bright yellow G-type giant slightly cooler than the Sun.",
+          "observing": "At magnitude 2.7, a starter transmission grating reveals clear CH G-band, Mg b, and Na D absorption with much weaker hydrogen lines than F-type stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "G5II 黃亮巨星（有效溫度約 5,100 K），介於類太陽 G2 與 K0 巨星之間，CH G 帶（430.4 nm）、Mg b（517.5 nm）、Fe I 527.0 nm 與 Na D（589.3 nm）均深銳明顯。",
+          "observing": "在南赤緯與赤道帶皆具良好仰角，適合作為中晚期 G 型星的乾淨光譜樣本。"
+        },
+        "en": {
+          "summary": "A G5II bright giant (~5,100 K) bridging solar-type G2 and K0 giants, with pronounced CH G-band (430.4 nm), Mg b (517.5 nm), Fe I 527.0 nm, and Na D (589.3 nm) absorption.",
+          "observing": "Well placed across equatorial and southern latitudes as a clean mid-to-late G-class reference."
+        }
+      }
+    },
+    {
+      "id": "HYG80089",
+      "aliases": ["η Dra", "HR 6132", "Athebyne"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍座北部一顆明亮的黃色巨星，在北半球中緯度全年多數夜晚都位於地平線之上。",
+          "observing": "約 2.7 等，用入門透射光柵即可辨認出深明顯的鎂 b、鈉 D 與 CH G 帶吸收，是北天極穩定的 G 型巡禮目標。"
+        },
+        "en": {
+          "summary": "Athebyne in Draco, a bright yellow late-G giant that stays circumpolar or high for much of the year from mid-northern latitudes.",
+          "observing": "At magnitude 2.7, a starter transmission grating cleanly shows its Mg b, Na D, and CH G-band absorption lines."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "G8III 晚期 G 型巨星（有效溫度約 5,050 K），金屬線密度已相當可觀，Ca II H/K、G 帶（430.4 nm）、Mg b（517.5 nm）與 Na D（589.3 nm）主導可見光譜，Hβ 與 Hα 顯著偏弱。",
+          "observing": "與同星座的 K5III 天棓四（γ Dra）並列拍攝，可清楚觀察 G8 到 K5 之間 Na D、Ca I 422.7 nm 與連續譜紅傾的漸進變化。"
+        },
+        "en": {
+          "summary": "A G8III giant (~5,050 K) where dense metallic lines—Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), and Na D (589.3 nm)—dominate over weak Balmer lines.",
+          "observing": "Pairing it with K5III Eltanin in Draco traces the G8-to-K5 deepening of Na D, Ca I 422.7 nm, and continuum reddening."
+        }
+      }
+    },
+    {
+      "id": "HYG108728",
+      "aliases": ["α Aqr", "HR 8414", "Sadalmelik"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座赤道附近的黃色超巨星，表面溫度約 5,200 K，體積卻比太陽龐大數十倍。",
+          "observing": "約 3.0 等，南北半球都能輕鬆觀測；透過入門透射光柵可見典型 G 型星的金屬吸收帶與偏暖黃的連續譜。"
+        },
+        "en": {
+          "summary": "Sadalmelik in Aquarius, an equatorial yellow supergiant (~5,200 K) dozens of times wider than the Sun.",
+          "observing": "At magnitude 3.0 and sitting near the celestial equator, it provides both hemispheres with a clean G-type spectrum showing Mg b, Na D, and the CH G-band."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "G2Ib 黃超巨星，與鄰近的 G0Ib 虛宿一（β Aqr）同屬稀有高光度 G 型超巨星，具有深銳的 Ca II H/K、CH G 帶、Mg b（517.5 nm）與強烈電離金屬線。",
+          "observing": "R≈1000+ 狹縫光譜中其金屬線與 Sr II／Ba II 譜線顯著窄於主序 G2V 星，展現高光度超巨星的低表面重力特徵。"
+        },
+        "en": {
+          "summary": "A rare G2Ib yellow supergiant sharing the sky with G0Ib Sadalsuud, exhibiting sharp Ca II H/K, CH G-band, Mg b (517.5 nm), and enhanced ionized metal lines.",
+          "observing": "At R~1000+ its ionized metal lines and Sr II/Ba II features stand out stronger and narrower than in a solar-like G2V dwarf."
+        }
+      }
+    },
+    {
+      "id": "HYG69451",
+      "aliases": ["α Boo", "HR 5340", "Arcturus"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "牧夫座全天最亮的橘黃色巨星（大角星），表面溫度約 4,300 K，肉眼即可看出溫暖金橘色。",
+          "observing": "約 −0.1 等，透過入門透射光柵可見能量重心偏向黃紅段，鎂 b、鈉 D 與鐵族金屬吸收線清晰厚實，氫吸收線幾乎不再顯眼。"
+        },
+        "en": {
+          "summary": "Arcturus in Bootes, the brightest orange giant in the sky (~4,300 K) with a warm golden-orange color visible to the naked eye.",
+          "observing": "At magnitude -0.1, a starter transmission grating shows flux peaking in the yellow-red with prominent Mg b, Na D, and metallic absorption while hydrogen lines fade."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K1.5–K2IIIp 銀暈古老紅巨星，低金屬豐度但 α 元素（Mg、Ti、Ca）相對富集，呈現極為豐富的 Fe I、Mg b（517.5 nm）、Ca I（422.7 nm）、CH G 帶與 Na D（589.3 nm）吸收。",
+          "observing": "亮度極高須縮短曝光防過曝；R≈1000+ 狹縫光譜中密集排列的金屬吸收線使其成為檢驗高解析光譜儀波長精度與解像力的經典基準星。"
+        },
+        "en": {
+          "summary": "An ancient Galactic-halo K1.5–K2IIIp giant with enhanced alpha-elements (Mg, Ca, Ti) and dense absorption across Ca I 422.7, CH G-band, Mg b 517.5, Fe I 527.0, and Na D 589.3 nm.",
+          "observing": "Use brief exposures to avoid clipping; its forest of sharp metallic lines makes it a classic wavelength-resolution benchmark for R~1000+ slit spectrographs."
+        }
+      }
+    },
+    {
+      "id": "HYG21368",
+      "aliases": ["α Tau", "HR 1457", "Aldebaran"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座畢宿星團前景中耀眼的橘紅色巨星（畢宿五），是晚期 K 型巨星的代表星。",
+          "observing": "約 0.9 等，透過入門透射光柵可見明顯偏紅黃的連續譜、深邃的鈉 D 與鎂 b 吸收，並開始隱約出現微弱的氧化鈦分子帶。"
+        },
+        "en": {
+          "summary": "Aldebaran, the bright orange-red eye of Taurus sitting in front of the Hyades cluster and a classic late-K giant.",
+          "observing": "At magnitude 0.9, a starter transmission grating shows a warm orange-red continuum with deep Na D and Mg b absorption plus the first faint hints of TiO bands."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K5III 晚期 K 型巨星（有效溫度約 3,910 K），正處於 K/M 過渡邊緣：Ca I 422.7 nm、Mg b 517.5 nm 與 Na D 589.3 nm 極強，紅端亦已萌現淺層 TiO 帶頭。",
+          "observing": "與同天區的 M2Ib 參宿四並排比較，能直接看見冷卻僅約 300 K 如何讓微弱 TiO 帶瞬間加深成 M 型星的深鋸齒狀吸收。"
+        },
+        "en": {
+          "summary": "A late K5III giant (~3,910 K) right on the K/M threshold, combining strong Ca I 422.7, Mg b 517.5, and Na D 589.3 nm absorption with incipient red TiO bandheads.",
+          "observing": "Comparing Aldebaran directly with nearby M2Ib Betelgeuse shows how just a few hundred kelvin of cooling turns faint TiO dips into full M-star molecular troughs."
+        }
+      }
+    },
+    {
+      "id": "HYG37718",
+      "aliases": ["β Gem", "HR 2990", "Pollux"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙子座最亮的橘黃色巨星（北河三），與一旁藍白色的北河二形成鮮明色溫對比。",
+          "observing": "約 1.2 等，用入門透射光柵同時拍攝北河二（A 型）與北河三（K 型），就能一眼看懂藍白星氫線與橘黃星金屬線的差異。"
+        },
+        "en": {
+          "summary": "Pollux, the brightest star in Gemini and a bright early-K orange-yellow giant paired in the sky with hot white Castor.",
+          "observing": "At magnitude 1.2, capturing Pollux alongside nearby A-type Castor with a transmission grating gives an immediate visual contrast between Balmer-dominated and metal-dominated spectra."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K0III 標準早期 K 型巨星（有效溫度約 4,660 K），Ca II H/K、CH G 帶（430.4 nm）、Mg b（517.5 nm）、Fe I（527.0 nm）與 Na D（589.3 nm）皆乾淨均衡，尚無 TiO 帶干擾。",
+          "observing": "適合作為乾淨的 K0 基準星，與晚型的 K5III 畢宿五並列可展示早期 K 與晚期 K 在 Na D 深度與藍紫端衰減上的變化。"
+        },
+        "en": {
+          "summary": "A clean early K0III giant (~4,660 K) showing balanced Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm) without TiO blanketing.",
+          "observing": "Serves as a textbook K0 anchor; comparing it with K5III Aldebaran highlights how Na D deepens and blue flux declines across class K."
+        }
+      }
+    },
+    {
+      "id": "HYG3172",
+      "aliases": ["α Cas", "HR 168", "Schedar"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座 W 字形中最亮的橘黃色巨星（王良四），在北半球中緯度幾乎整年可見。",
+          "observing": "約 2.2 等，透過入門透射光柵即可拍到明顯的鎂 b、鈉 D 與 CH G 帶吸收，適合與同星座的 B 型與 F 型星組合成快速光譜對比。"
+        },
+        "en": {
+          "summary": "Schedar, the brightest orange-yellow giant in Cassiopeia's W and visible across most of the year from mid-northern latitudes.",
+          "observing": "At magnitude 2.2, a starter transmission grating cleanly shows its Mg b, Na D, and CH G-band absorption alongside a warm yellow-orange continuum."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K0II-IIIa 橘色巨星（有效溫度約 4,550 K），具有強勁的 Ca II H/K、CH G 帶（430.4 nm）、Mg b（517.5 nm）與 Na D（589.3 nm）金屬吸收線。",
+          "observing": "與仙后座內的王良一（F2）及策（γ Cas，Be）相距僅數度，可在單一夜晚快速收錄多類型光譜樣本。"
+        },
+        "en": {
+          "summary": "A K0II-IIIa orange giant (~4,550 K) exhibiting strong Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), and Na D (589.3 nm) metallic absorption.",
+          "observing": "Only a few degrees from F2 Caph and Be star Gamma Cas, allowing rapid multi-class sampling within a single small patch of sky."
+        }
+      }
+    },
+    {
+      "id": "HYG87561",
+      "aliases": ["γ Dra", "HR 6705", "Eltanin"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍座頭部最亮的橘紅巨星（天棓四），也曾是十八世紀天文學家發現光行差的觀測目標。",
+          "observing": "約 2.2 等，在入門透射光柵下呈現濃厚的橘黃色連續譜，鈉 D 與鎂 b 吸收線非常清晰，藍紫端則相對暗淡。"
+        },
+        "en": {
+          "summary": "Eltanin, the brightest star in Draco and a classic orange-red late-K giant famous in the history of stellar aberration.",
+          "observing": "At magnitude 2.2, a starter transmission grating reveals a rich orange-yellow continuum with deep Na D and Mg b absorption and subdued violet flux."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K5III 晚期 K 型巨星（有效溫度約 3,930 K），Na D（589.3 nm）、Mg b（517.5 nm）與 Ca I（422.7 nm）極深，並已帶有初現的 TiO 分子吸收特徵。",
+          "observing": "與北天高仰角的織女星（A0V）相距不遠，適合順手以織女星做儀器響應校正，清楚還原 K5III 陡峭偏紅的真實能譜曲線。"
+        },
+        "en": {
+          "summary": "A K5III giant (~3,930 K) with deep Na D (589.3 nm), Mg b (517.5 nm), and Ca I (422.7 nm) absorption plus nascent TiO molecular dips.",
+          "observing": "Located near Vega in the northern sky, making A0V response calibration straightforward to recover its genuine steep late-K continuum."
+        }
+      }
+    },
+    {
+      "id": "HYG46259",
+      "aliases": ["α Hya", "HR 3748", "Alphard"],
+      "kind": "spectral",
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座孤懸於暗星區中的橘色亮巨星（星宿一），因周圍缺乏亮星而得名「孤獨者」。",
+          "observing": "約 2.0 等，乾淨的周邊天區讓透射光柵幾乎不會遇到鄰星重疊，可清楚拍出鈉 D、鎂 b 與眾多金屬吸收線。"
+        },
+        "en": {
+          "summary": "Alphard in Hydra, a solitary bright orange giant standing out cleanly against a sparse surrounding star field.",
+          "observing": "At magnitude 2.0 in an uncluttered field, a starter transmission grating cleanly records its Na D, Mg b, and metallic absorption lines without neighbor overlap."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "K3II-III 橘巨星（有效溫度約 4,120 K），略富鋇等慢中子捕獲元素，Ca I 422.7 nm、G 帶（430.4 nm）、Mg b（517.5 nm）、Fe I（527.0 nm）與 Na D（589.3 nm）均深邃鮮明。",
+          "observing": "南北半球皆容易達良好仰角，是中晚期 K 型星極為乾淨、零鄰星干擾的代表目標。"
+        },
+        "en": {
+          "summary": "A K3II-III giant (~4,120 K) with mild barium-star enrichment and deep Ca I 422.7, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm) absorption.",
+          "observing": "Well placed for both hemispheres and free of bright field contaminants, providing a textbook mid-to-late K reference spectrum."
+        }
+      }
     }
   ]
 }

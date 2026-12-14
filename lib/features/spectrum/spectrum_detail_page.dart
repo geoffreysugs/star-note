@@ -2,12 +2,14 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/spectrum/spectral_catalog.dart';
 import '../../core/spectrum/spectral_lines.dart';
 import '../../core/spectrum/spectrum_plan.dart';
 import '../../core/spectrum/standard_star.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/content/target_notes_scope.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
@@ -28,12 +30,18 @@ class SpectrumTargetDetailPage extends StatelessWidget {
     required this.plan,
     required this.item,
     super.key,
+    this.targetNotes,
     this.now,
     this.liveNow = true,
   });
 
   final SpectrumPlan plan;
   final PlannedSpectrumTarget item;
+
+  /// Optional pre-generated target notes library override (primarily for tests);
+  /// falls back to [TargetNotesScope] when omitted.
+  final TargetNotesLibrary? targetNotes;
+
   final DateTime? now;
   final bool liveNow;
 
@@ -46,6 +54,9 @@ class SpectrumTargetDetailPage extends StatelessWidget {
     final TextTheme tt = Theme.of(context).textTheme;
     final EquipmentController equipment = EquipmentScope.of(context);
     final DisplayController? display = DisplayScope.maybeOf(context);
+    final TargetNotesController? notesController = TargetNotesScope.maybeOf(
+      context,
+    );
 
     final SpectralTargetSpec target = item.target;
     final String primaryName = SpectrumFormat.displayName(target, locale);
@@ -54,12 +65,26 @@ class SpectrumTargetDetailPage extends StatelessWidget {
         plan.limits.effectiveSpectrograph ==
         SpectrographKind.highResSpectrograph;
 
+    final Listenable listenable = notesController == null
+        ? equipment
+        : Listenable.merge(<Listenable>[equipment, notesController]);
+
     return ListenableBuilder(
-      listenable: equipment,
+      listenable: listenable,
       builder: (BuildContext context, Widget? _) {
         final ExperienceLevel level = equipment.value.experienceLevel;
         final bool isAdvanced = level == ExperienceLevel.advanced;
         final bool isRedLight = display?.value.isRedLight ?? false;
+        final TargetNotesLibrary? notesLib =
+            targetNotes ?? notesController?.value;
+        final TargetNote? curatedNote = notesLib?.lookup(
+          id: target.id,
+          designation: target.designation,
+        );
+        final TargetNoteCopy? curatedCopy = curatedNote?.copyFor(
+          lang: contentLangForLocale(locale),
+          depth: targetNoteDepthForLevel(level),
+        );
 
         return Scaffold(
           appBar: AppBar(
@@ -122,21 +147,64 @@ class SpectrumTargetDetailPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
 
-                    // 3. Observing note
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: p.surface,
-                        border: Border.all(color: p.rule),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(AppTheme.radius),
+                    // 3. Observing note (curated bilingual dual-depth note with
+                    //    smooth fallback to category/class dynamic note)
+                    if (curatedCopy != null)
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+                        decoration: BoxDecoration(
+                          color: p.background,
+                          border: Border(
+                            left: BorderSide(color: p.accent, width: 2.5),
+                            top: BorderSide(color: p.rule),
+                            right: BorderSide(color: p.rule),
+                            bottom: BorderSide(color: p.rule),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              l10n.targetDetailNoteHeading,
+                              style: tt.labelMedium?.copyWith(color: p.muted),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              curatedCopy.summary,
+                              key: const ValueKey<String>(
+                                'spectrum-detail-curated-summary',
+                              ),
+                              style: tt.bodyMedium?.copyWith(color: p.text),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              curatedCopy.observing,
+                              key: const ValueKey<String>(
+                                'spectrum-detail-curated-observing',
+                              ),
+                              style: tt.bodySmall?.copyWith(color: p.text),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: p.surface,
+                          border: Border.all(color: p.rule),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(AppTheme.radius),
+                          ),
+                        ),
+                        child: Text(
+                          SpectrumFormat.observingNote(target, l10n),
+                          key: const ValueKey<String>(
+                            'spectrum-detail-fallback-note',
+                          ),
+                          style: tt.bodyMedium?.copyWith(color: p.text),
                         ),
                       ),
-                      child: Text(
-                        SpectrumFormat.observingNote(target, l10n),
-                        style: tt.bodyMedium?.copyWith(color: p.text),
-                      ),
-                    ),
                     const SizedBox(height: 20),
 
                     // 4. Observing window + NightTimeline + AltitudeSparkline

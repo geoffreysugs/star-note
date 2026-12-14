@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/content/target_notes.dart';
 import 'package:star_note/core/content/tutorial.dart';
+import 'package:star_note/core/spectrum/spectral_catalog.dart';
+import 'package:star_note/core/spectrum/spectral_lines.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +17,8 @@ void main() {
     late TargetNotesLibrary library;
     late Map<int, String> dsoMessierToId;
     late Set<String> dsoIds;
+    late Set<String> starIds;
+    late Map<String, String> starSpectralTypes;
 
     setUpAll(() async {
       library = await TargetNotesLibrary.load(readFile);
@@ -34,21 +38,74 @@ void main() {
           dsoMessierToId[m] = id;
         }
       }
+
+      final Map<String, Object?> starsRoot = jsonDecode(
+        await File('assets/data/stars.json').readAsString(),
+      ) as Map<String, Object?>;
+      final List<Object?> stars = starsRoot['objects']! as List<Object?>;
+      starIds = <String>{
+        for (final SpectralTargetSpec s in SpectralCatalog.specialStars) s.id,
+      };
+      starSpectralTypes = <String, String>{};
+      for (final Object? item in stars) {
+        final Map<String, Object?> obj = item! as Map<String, Object?>;
+        final String id = 'HYG${obj['id']}';
+        starIds.add(id);
+        final Object? sp = obj['sp'];
+        if (sp is String && sp.isNotEmpty) {
+          starSpectralTypes[id] = sp;
+        }
+      }
     });
 
-    test(
-      'contains all 110 Messier entries and passes completeness & tone checks',
-      () {
-        expect(library.formatVersion, targetNotesFormatVersion);
-        expect(library.byKind(TargetNoteKind.messier), hasLength(110));
+    test('contains all 110 Messier entries, all curated special stars, and passes completeness & tone checks', () {
+      expect(library.formatVersion, targetNotesFormatVersion);
+      expect(library.byKind(TargetNoteKind.messier), hasLength(110));
+      expect(
+        library.byKind(TargetNoteKind.spectral).length,
+        greaterThanOrEqualTo(75),
+      );
 
-        final List<String> problems = validateTargetNotes(
-          library,
-          knownCatalogIds: dsoIds,
+      final List<String> problems = validateTargetNotes(
+        library,
+        knownCatalogIds: dsoIds,
+        knownSpectralIds: starIds,
+        requiredIds: <String>{
+          for (final SpectralTargetSpec s in SpectralCatalog.specialStars) s.id,
+        },
+      );
+      expect(problems, isEmpty);
+    });
+
+    test('covers all 7 OBAFGKM spectral classes with multiple representative stars and resolves aliases', () {
+      final Map<SpectralClass, int> classCounts = <SpectralClass, int>{
+        for (final SpectralClass c in SpectralClass.values) c: 0,
+      };
+      for (final TargetNote note in library.byKind(TargetNoteKind.spectral)) {
+        final String? sp = starSpectralTypes[note.id];
+        final SpectralClass? cls = SpectralTypeParser.primaryClass(sp);
+        if (cls != null) {
+          classCounts[cls] = classCounts[cls]! + 1;
+        }
+      }
+      for (final SpectralClass c in SpectralClass.values) {
+        expect(
+          classCounts[c],
+          greaterThanOrEqualTo(5),
+          reason: 'expected >= 5 representative notes for MK class ${c.letter}',
         );
-        expect(problems, isEmpty);
-      },
-    );
+      }
+
+      // Spot-check lookups by HYG id, Bayer designation, and proper name.
+      expect(library.byId('Vega')?.id, 'HYG90979');
+      expect(library.byId('α Lyr')?.id, 'HYG90979');
+      expect(library.byId('P Cyg')?.id, 'HYG99723');
+      expect(library.byId('γ Cas')?.id, 'HYG4417');
+      expect(library.byId('La Superba')?.id, 'HYG62030');
+      expect(library.byId('WR 140')?.id, 'WR140');
+      expect(library.byId('Betelgeuse')?.id, 'HYG27919');
+      expect(library.byId('HYG118360')?.id, 'HYG24549');
+    });
 
     test('every Messier catalogId matches assets/data/dso.json exactly', () {
       expect(dsoMessierToId, hasLength(110));

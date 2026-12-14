@@ -254,6 +254,8 @@ String normalizeTargetNoteKey(String raw) =>
 List<String> validateTargetNotes(
   TargetNotesLibrary library, {
   Set<String>? knownCatalogIds,
+  Set<String>? knownSpectralIds,
+  Set<String>? requiredIds,
   bool requireAllMessier = true,
 }) {
   final List<String> problems = <String>[];
@@ -278,6 +280,13 @@ List<String> validateTargetNotes(
 
   for (final TargetNote n in library.notes) {
     claimKey(n.id, n.id, 'id');
+    if (n.kind == TargetNoteKind.spectral &&
+        knownSpectralIds != null &&
+        !knownSpectralIds.contains(n.id)) {
+      problems.add(
+        '${n.id}: spectral id "${n.id}" not found in star catalogue',
+      );
+    }
     if (n.catalogId != null) {
       claimKey(n.catalogId!, n.id, 'catalogId');
       if (knownCatalogIds != null &&
@@ -345,6 +354,14 @@ List<String> validateTargetNotes(
     for (int m = 1; m <= 110; m++) {
       if (!seenMessier.contains(m)) {
         problems.add('missing Messier entry M$m');
+      }
+    }
+  }
+
+  if (requiredIds != null) {
+    for (final String req in requiredIds) {
+      if (library.byId(req) == null) {
+        problems.add('missing required entry $req');
       }
     }
   }

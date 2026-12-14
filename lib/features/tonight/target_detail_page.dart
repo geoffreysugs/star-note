@@ -2,9 +2,11 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../ui/content/target_notes_scope.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
@@ -22,12 +24,17 @@ class TargetDetailPage extends StatelessWidget {
     required this.target,
     required this.plan,
     super.key,
+    this.targetNotes,
     this.now,
     this.liveNow = true,
   });
 
   final PlannedTarget target;
   final TonightPlan plan;
+
+  /// Optional pre-generated target notes library override (primarily for tests);
+  /// falls back to [TargetNotesScope] when omitted.
+  final TargetNotesLibrary? targetNotes;
 
   /// Pinned "now" instant for deterministic widget tests.
   final DateTime? now;
@@ -40,17 +47,31 @@ class TargetDetailPage extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Locale locale = Localizations.localeOf(context);
     final EquipmentController equipment = EquipmentScope.of(context);
+    final TargetNotesController? notesController = TargetNotesScope.maybeOf(
+      context,
+    );
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
 
+    final Listenable listenable = notesController == null
+        ? equipment
+        : Listenable.merge(<Listenable>[equipment, notesController]);
+
     return ListenableBuilder(
-      listenable: equipment,
+      listenable: listenable,
       builder: (BuildContext context, Widget? _) {
         final EquipmentBook eqBook = equipment.value;
         final ExperienceLevel level = eqBook.experienceLevel;
         final bool isAdvanced = level == ExperienceLevel.advanced;
 
         final CatalogCandidate c = target.candidate;
+        final TargetNotesLibrary? notesLib =
+            targetNotes ?? notesController?.value;
+        final TargetNote? curatedNote = notesLib?.lookup(
+          id: c.id,
+          designation: c.designation,
+          messierNumber: c.messierNumber,
+        );
         final String primaryName = TonightFormat.displayName(c, l10n, locale);
         final String appBarTitle = primaryName == c.designation
             ? primaryName
@@ -97,6 +118,7 @@ class TargetDetailPage extends StatelessWidget {
             plan: plan,
             equipmentBook: eqBook,
             level: level,
+            curatedNote: curatedNote,
             now: now,
             liveNow: liveNow,
           ),
@@ -112,6 +134,7 @@ class _TargetDetailBody extends StatelessWidget {
     required this.plan,
     required this.equipmentBook,
     required this.level,
+    this.curatedNote,
     this.now,
     this.liveNow = true,
   });
@@ -120,6 +143,7 @@ class _TargetDetailBody extends StatelessWidget {
   final TonightPlan plan;
   final EquipmentBook equipmentBook;
   final ExperienceLevel level;
+  final TargetNote? curatedNote;
   final DateTime? now;
   final bool liveNow;
 
@@ -153,7 +177,12 @@ class _TargetDetailBody extends StatelessWidget {
                 locale: locale,
               ),
               const SizedBox(height: 16),
-              _FieldNotePanel(target: target, plan: plan),
+              _FieldNotePanel(
+                target: target,
+                plan: plan,
+                level: level,
+                curatedNote: curatedNote,
+              ),
               const SizedBox(height: 20),
               _VisibilityPanel(
                 target: target,
@@ -343,14 +372,22 @@ class _HeaderPanel extends StatelessWidget {
 }
 
 class _FieldNotePanel extends StatelessWidget {
-  const _FieldNotePanel({required this.target, required this.plan});
+  const _FieldNotePanel({
+    required this.target,
+    required this.plan,
+    required this.level,
+    this.curatedNote,
+  });
 
   final PlannedTarget target;
   final TonightPlan plan;
+  final ExperienceLevel level;
+  final TargetNote? curatedNote;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
@@ -362,7 +399,10 @@ class _FieldNotePanel extends StatelessWidget {
       plan.site.timeZoneId,
       l10n,
     );
-    final String expectation = TonightFormat.visualExpectation(target, l10n);
+    final TargetNoteCopy? curatedCopy = curatedNote?.copyFor(
+      lang: contentLangForLocale(locale),
+      depth: targetNoteDepthForLevel(level),
+    );
     final String? limitExplain = TonightFormat.limitingExplanation(
       target.bestLimitingFactor,
       l10n,
@@ -392,7 +432,24 @@ class _FieldNotePanel extends StatelessWidget {
           const SizedBox(height: 6),
           Text(timing, style: text.bodyMedium?.copyWith(color: p.text)),
           const SizedBox(height: 6),
-          Text(expectation, style: text.bodySmall?.copyWith(color: p.text)),
+          if (curatedCopy != null) ...<Widget>[
+            Text(
+              curatedCopy.summary,
+              key: const ValueKey<String>('target-detail-curated-summary'),
+              style: text.bodySmall?.copyWith(color: p.text),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              curatedCopy.observing,
+              key: const ValueKey<String>('target-detail-curated-observing'),
+              style: text.bodySmall?.copyWith(color: p.text),
+            ),
+          ] else
+            Text(
+              TonightFormat.visualExpectation(target, l10n),
+              key: const ValueKey<String>('target-detail-fallback-expectation'),
+              style: text.bodySmall?.copyWith(color: p.text),
+            ),
           if (limitExplain != null && target.bestScore < 80) ...<Widget>[
             const SizedBox(height: 6),
             Text(limitExplain, style: text.bodySmall?.copyWith(color: p.muted)),

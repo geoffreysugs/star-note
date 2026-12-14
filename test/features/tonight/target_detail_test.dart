@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -6,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
 import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/content/target_notes.dart';
+import 'package:star_note/core/content/tutorial.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
 import 'package:star_note/core/geo/observing_site.dart';
@@ -20,6 +23,7 @@ import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/ui/content/target_notes_scope.dart';
 import 'package:star_note/ui/theme/palette.dart';
 import 'package:star_note/ui/timeline/timeline.dart';
 
@@ -319,6 +323,189 @@ void main() {
       expect(find.text('Not tonight'), findsOneWidget);
       expect(find.text('Highest after dark'), findsOneWidget);
       expect(find.text('Airmass'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'TargetDetailPage shows curated M42 note switching with depth, and falls back smoothly for targets without curated notes',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: _candidates(),
+      );
+      final PlannedTarget m42 = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == 'NGC1976',
+      );
+      final PlannedTarget jupiter = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.category == TargetCategory.planet,
+      );
+
+      final TargetNotesController notesCtrl = TargetNotesController(
+        reader: (String path) =>
+            Future<String>.value(File(path).readAsStringSync()),
+      );
+      await notesCtrl.load();
+      addTearDown(notesCtrl.dispose);
+
+      final TargetNote m42Note = notesCtrl.value!.byMessier(42)!;
+      final TargetNoteCopy begEn = m42Note.copyFor(
+        lang: ContentLang.en,
+        depth: TargetNoteDepth.beginner,
+      );
+      final TargetNoteCopy advEn = m42Note.copyFor(
+        lang: ContentLang.en,
+        depth: TargetNoteDepth.advanced,
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          targetNotesController: notesCtrl,
+          home: TargetDetailPage(
+            target: m42,
+            plan: plan,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Beginner curated note is shown (not the generic fallback).
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-curated-summary')),
+        findsOneWidget,
+      );
+      expect(find.text(begEn.summary), findsOneWidget);
+      expect(find.text(begEn.observing), findsOneWidget);
+      expect(
+        find.byKey(
+          const ValueKey<String>('target-detail-fallback-expectation'),
+        ),
+        findsNothing,
+      );
+
+      // Toggle to Advanced mode -> curated note updates to advanced depth.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('target-detail-mode-toggle')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(advEn.summary), findsOneWidget);
+      expect(find.text(advEn.observing), findsOneWidget);
+      expect(find.text(begEn.summary), findsNothing);
+
+      // Target without a curated note (Jupiter) falls back cleanly.
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          targetNotesController: notesCtrl,
+          home: TargetDetailPage(
+            target: jupiter,
+            plan: plan,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-curated-summary')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>('target-detail-fallback-expectation'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'TargetDetailPage falls back gracefully when target notes fail to load',
+    (WidgetTester tester) async {
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: _candidates(),
+      );
+      final PlannedTarget m42 = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == 'NGC1976',
+      );
+
+      final TargetNotesController failingNotes = TargetNotesController(
+        reader: (String _) async => throw StateError('asset missing'),
+      );
+      await failingNotes.load();
+      addTearDown(failingNotes.dispose);
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          targetNotesController: failingNotes,
+          home: TargetDetailPage(
+            target: m42,
+            plan: plan,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(failingNotes.value, isNull);
+      expect(
+        find.byKey(
+          const ValueKey<String>('target-detail-fallback-expectation'),
+        ),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );
