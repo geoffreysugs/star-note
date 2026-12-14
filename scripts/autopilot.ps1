@@ -222,7 +222,10 @@ $ReviewAllowedTools = @(
     'Bash(git show*)', 'Bash(git log*)', 'Bash(git diff*)', 'Bash(git status*)',
     'Bash(flutter analyze*)', 'Bash(flutter test*)', 'Bash(dart analyze*)', 'Bash(tail *)', 'Bash(head *)',
     'PowerShell(flutter analyze*)', 'PowerShell(flutter test*)',
-    'Bash(git add docs/reviews*)', 'Bash(git commit *)'
+    'Bash(git add docs/reviews*)', 'Bash(git commit *)',
+    # Windows 上 Claude Code 常用 PowerShell 工具：沒列進來時 git add / commit 會被擋，審查檔就留在工作區沒 commit
+    'PowerShell(git add docs/reviews*)', 'PowerShell(git commit *)',
+    'PowerShell(git show*)', 'PowerShell(git log*)', 'PowerShell(git diff*)', 'PowerShell(git status*)'
 )
 $ReviewDisallowedTools = @('Bash(git push*)', 'Bash(git reset*)', 'Bash(git checkout*)', 'Bash(rm *)')
 
@@ -642,6 +645,47 @@ function Invoke-Review {
     Write-Log "審查者（Claude Code）檢查 $(Get-PendingReviewCount) 個 commit…"
     $r = Invoke-Claude $ReviewPrompt $ReviewAllowedTools $ReviewDisallowedTools 'default' 'review'
     [void](Complete-Run $r '審查')
+    Save-ReviewFiles
+}
+
+# 審查者寫好的審查檔若因權限沒 commit，由腳本補 commit（只 commit docs/reviews，不動其他檔案）。
+# 不補的話 QUEUE.md 一直是未提交的改動，主線合併支線會一直失敗。
+function Save-ReviewFiles {
+    $ErrorActionPreference = 'Continue'
+    $dirty = @(git status --porcelain -- docs/reviews 2>$null)
+    if (-not $dirty) { return }
+    git add -- docs/reviews 2>$null
+    git commit -q -m 'Record review results left uncommitted by the reviewer' -- docs/reviews 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) { Write-Log "審查檔有 $($dirty.Count) 個沒 commit，已由腳本補 commit。" }
+}
+
+# ---------- 拆任務：主線沒有任務時，請 agy 把下一個「待…細拆」的階段拆成小任務 ----------
+$PlanPrompt = @'
+【拆任務】docs/TASKS.md 已經沒有主線可做的任務（只剩支線任務或被阻擋的任務）。
+請依 docs/PROJECT_PLAN.md（§6 階段表、§4 各模組規格）與 docs/design/DESIGN.md，把 TASKS.md 中下一個標著「待…細拆」的階段
+（目前是「P2 v1.0」）拆成小任務，寫回 TASKS.md 該段落：取代「（待 P1 完成後細拆）」字樣，保留原本的範圍說明。規則：
+- 每個任務一次可做完（程式 + 測試 + 文件），編號 T2.1、T2.2…，依相依順序排；寫清楚範圍與完成條件。
+- 挑 2～3 個彼此不相依、也不依賴其他未完成任務的任務，在編號後標〔支線:名稱〕（小寫英文，例如 solar、spectrum、weather），讓支線能同時開發。
+- Android 專屬的任務（APK、簽章、Android 權限、上架）標 [!] 並註明「手機版暫緩」（AGENTS.md 規則 14）。
+- 太陽觀測、帳號／雲端／隱私／API 金鑰、發布、資料庫結構相關的任務，行尾加 [important]。
+- 需要使用者的帳號、金鑰或決定才能做的，標 [!] 並寫進 docs/BLOCKERS.md。不要猜。
+- 這次只改 docs/TASKS.md（必要時 docs/BLOCKERS.md），DEVLOG 最上方加一段說明拆了什麼；不要寫程式。
+完成後 git add 這幾個檔案並 git commit（英文訊息說明 why）。最後一行回報：PLANNED <新任務數> 或 NOTHING_TO_PLAN。
+'@
+$script:planTriedAt = [datetime]::MinValue
+function Invoke-Planner {
+    # 回傳 $true 表示拆出了新任務；同一段時間內失敗過就 3 小時內不再試，避免空轉耗額度
+    if ($Lane -or $Dev -ne 'agy') { return $false }
+    if (((Get-Date) - $script:planTriedAt).TotalHours -lt 3) { return $false }
+    $tasks = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
+    if ($tasks -notmatch '待[^\n]*細拆') { return $false }
+    if (Get-AgyQuotaWait) { return $false }
+    $script:planTriedAt = Get-Date
+    Write-Log '主線沒有任務了：請 agy 把下一個階段拆成小任務。'
+    $r = Invoke-Agy $PlanPrompt 'plan' $AgyDevModel
+    $n = Get-OpenTaskCount
+    Write-Log $(if ($n -gt 0) { "拆任務完成，主線有 $n 個可做的任務。" } else { '拆任務沒有產生主線任務。' })
+    return ($n -gt 0)
 }
 
 # ---------- Gemini 跨模型審查（只在 -Dev claude 時；agy 開發時開發與審查本來就是不同模型） ----------
@@ -847,6 +891,7 @@ while (-not (Test-Path $StopFile)) {
 
     if ((Get-OpenTaskCount) -eq 0) {
         Invoke-Review; Invoke-GeminiIfImportant
+        if (Invoke-Planner) { Push-Remote; continue }
         Push-Remote
         if ($Once) { break }
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
