@@ -1,0 +1,2866 @@
+{
+  "formatVersion": 1,
+  "updated": "2026-12-14",
+  "notes": [
+    {
+      "id": "M1",
+      "catalogId": "NGC1952",
+      "kind": "messier",
+      "messier": 1,
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座的超新星殘骸（蟹狀星雲），由公元 1054 年記錄到的超新星爆發遺留至今。",
+          "observing": "在雙筒或小口徑望遠鏡中像一團微弱的橢圓霧斑，暗空下用中倍搭配偏視較容易看出略帶不規則的輪廓。"
+        },
+        "en": {
+          "summary": "The Crab Nebula in Taurus, a supernova remnant left by the guest star recorded in AD 1054.",
+          "observing": "Shows as a pale oval smudge in binoculars or a small telescope; medium power and averted vision under dark skies bring out its slightly irregular shape."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 6,500 光年的脈衝星風雲，中央 33 毫秒脈衝星驅動內部同步輻射連續譜，外層絲狀結構以 [O III] 與 Hα 為主。",
+          "observing": "8 吋以上口徑在暗空下可察覺 S 形暗灣與邊緣凹凸；UHC 或 O III 濾鏡能突顯絲狀體，雙窄頻攝影可清楚分離內部與外殼。"
+        },
+        "en": {
+          "summary": "A pulsar wind nebula about 6,500 ly away powered by a 33 ms pulsar; synchrotron continuum fills the interior while outer filaments emit in [O III] and H-alpha.",
+          "observing": "Apertures of 200 mm and up under dark skies hint at the faint S-shaped dark bay and mottled edge; UHC or O III filters isolate the filaments, and narrowband imaging separates the web cleanly."
+        }
+      }
+    },
+    {
+      "id": "M2",
+      "catalogId": "NGC7089",
+      "kind": "messier",
+      "messier": 2,
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座中大而明亮的球狀星團，由十多萬顆古老恆星緊密聚集而成。",
+          "observing": "雙筒中呈圓形亮霧球，4 吋以上望遠鏡在中高倍下可開始解析外圍細碎星點，核心仍維持明亮集中。"
+        },
+        "en": {
+          "summary": "A large, bright globular cluster in Aquarius containing well over a hundred thousand ancient stars.",
+          "observing": "Appears as a round fuzzy ball in binoculars; a 100 mm or larger telescope at medium-high power begins to resolve fine stars around a bright, tight core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "Shapley-Sawyer II 級高集中度球狀星團，距離約 37,500 光年、直徑約 175 光年，略呈橢圓輪廓。",
+          "observing": "8 至 10 吋口徑在 150x 以上可解析至核心邊緣，並可留意東北側一條微弱暗帶與核心略扁的星分布。"
+        },
+        "en": {
+          "summary": "A dense Concentration Class II globular about 37,500 ly away and roughly 175 ly across, with a slightly elliptical outline.",
+          "observing": "A 200–250 mm scope above 150x resolves stars right into the bright inner core; look for the subtle ellipticity and a faint dark lane on the northeastern flank."
+        }
+      }
+    },
+    {
+      "id": "M3",
+      "catalogId": "NGC5272",
+      "kind": "messier",
+      "messier": 3,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座最亮的球狀星團之一，包含約五十萬顆恆星，是春季夜空的代表性目標。",
+          "observing": "雙筒中即可見到明顯的圓形霧斑；4 吋望遠鏡在中倍下就能在外圈看到密密麻麻的微弱星點。"
+        },
+        "en": {
+          "summary": "One of the brightest globular clusters in Canes Venatici, holding roughly half a million stars.",
+          "observing": "Easy as a round hazy glow in binoculars; a 100 mm scope at medium power already sprinkles fine stars across the outer halo."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 33,900 光年的 VI 級球狀星團，以極高數量的天琴座 RR 型變星（超過 270 顆）聞名。",
+          "observing": "6 至 8 吋以上口徑於 150x–200x 可大幅解析核心，外暈可見數條向外伸展的弧形星鏈；高動態範圍短曝光可避免星核過曝。"
+        },
+        "en": {
+          "summary": "A Class VI globular roughly 33,900 ly away, noted for hosting more than 270 RR Lyrae variable stars.",
+          "observing": "Apertures of 150–200 mm at 150x–200x resolve well into the core and show curving chains of stars radiating from the halo; short sub-exposures preserve core detail in imaging."
+        }
+      }
+    },
+    {
+      "id": "M4",
+      "catalogId": "NGC6121",
+      "kind": "messier",
+      "messier": 4,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座心宿二西側不遠的球狀星團，是距離地球最近的球狀星團之一。",
+          "observing": "位置極好找，就在心宿二旁約 1.3 度；因結構較鬆散，小口徑望遠鏡在暗空下就容易分辨出顆粒感與中央星列。"
+        },
+        "en": {
+          "summary": "A nearby globular cluster in Scorpius sitting just west of Antares.",
+          "observing": "Simple to locate roughly 1.3 degrees from Antares; its loose structure lets small telescopes pick out individual stars and a central line of brighter members."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離僅約 7,200 光年的 IX 級鬆散球狀星團，受蛇夫座暗星雲塵埃消光與紅化影響，表面亮度偏低。",
+          "observing": "中央一條由約 11 等星組成的南北向棒狀星列是顯著特徵；因赤緯偏南且怕低空霧霾，宜趁中天附近透明度佳時觀測，旁邊可順看小型球狀星團 NGC 6144。"
+        },
+        "en": {
+          "summary": "A loose Class IX globular about 7,200 ly away, reddened and dimmed by intervening Rho Ophiuchi dust.",
+          "observing": "A prominent north-south bar of roughly 11th-magnitude stars crosses the core; observe near transit in good transparency, and check the fainter companion globular NGC 6144 nearby."
+        }
+      }
+    },
+    {
+      "id": "M5",
+      "catalogId": "NGC5904",
+      "kind": "messier",
+      "messier": 5,
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蛇座頭部的大型球狀星團，亮度與規模可與武仙座 M13 媲美。",
+          "observing": "雙筒中呈飽滿的圓形霧球，4 吋望遠鏡在偏高倍率下即可解析出大量星點，旁邊有一顆 5 等亮星作定位參考。"
+        },
+        "en": {
+          "summary": "A large, rich globular cluster in Serpens Caput that rivals M13 in brightness and visual impact.",
+          "observing": "Shows as a plump fuzzy sphere in binoculars, with a 5th-magnitude star nearby to guide pointing; a 100 mm scope resolves plentiful outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 24,500 光年的 V 級球狀星團，年齡約 130 億年，擁有明顯的橢圓外暈與超過百顆變星。",
+          "observing": "6 至 10 吋口徑在 150x–220x 下解析度極佳，可見從核心向外彎曲的多條星臂與西南側的星點缺口，對比度高於許多北天球狀星團。"
+        },
+        "en": {
+          "summary": "A Class V globular roughly 24,500 ly away and about 13 billion years old, with an elliptical halo and over a hundred known variables.",
+          "observing": "Resolves cleanly across the face in 150–250 mm scopes at 150x–220x, revealing curved star chains radiating from the dense center and subtle dark lanes to the southwest."
+        }
+      }
+    },
+    {
+      "id": "M6",
+      "catalogId": "NGC6405",
+      "kind": "messier",
+      "messier": 6,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座尾端附近的疏散星團（蝴蝶星團），恆星排列呈現對稱展翅的輪廓。",
+          "observing": "雙筒與低倍廣角望遠鏡最適合觀賞，群星藍白分明，東緣一顆偏橘黃色的亮星特別醒目。"
+        },
+        "en": {
+          "summary": "The Butterfly Cluster in Scorpius, an open cluster whose brighter stars trace a pair of symmetrical wings.",
+          "observing": "Best viewed in binoculars or a low-power wide-field scope, where blue-white members contrast with a prominent orange star on the eastern edge."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,600 光年、年齡約 1 億年的疏散星團（Trumpler III2p），多為 B4–B5 主序星，東緣的 BM Scorpii 為 K 型橘色超巨星半規則變星。",
+          "observing": "以 30x–50x 維持至少 1 度視野最能呈現蝴蝶對稱構圖；與相鄰的 M7 同屬天蠍尾端低空星場，適合廣角雙星團構圖拍攝。"
+        },
+        "en": {
+          "summary": "An open cluster about 1,600 ly away and ~100 Myr old (Trumpler III2p), dominated by B-type stars alongside the K-type semiregular supergiant BM Scorpii.",
+          "observing": "Keep magnification around 30x–50x with at least a 1-degree field to preserve the butterfly symmetry; wide-field rigs can frame M6 together with neighboring M7."
+        }
+      }
+    },
+    {
+      "id": "M7",
+      "catalogId": "NGC6475",
+      "kind": "messier",
+      "messier": 7,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座尾端最明亮的疏散星團（托勒密星團），在暗空下用肉眼即可看到一片星霧。",
+          "observing": "7x50 或 10x50 雙筒就能裝下整個星團，數十顆 6 至 8 等亮星鋪滿銀河背景，倍率太高反而會失去整體感。"
+        },
+        "en": {
+          "summary": "Ptolemy's Cluster near the tail of Scorpius, a bright open cluster visible to the naked eye under dark skies.",
+          "observing": "Binoculars such as 7x50 or 10x50 frame dozens of bright stars against the Milky Way backdrop; high magnification spreads the cluster beyond the field."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 980 光年、年齡約 2 億年的 Trumpler I3m 疏散星團，視直徑超過 1 度，前景與背景疊加了密集的人馬座方向銀河星場。",
+          "observing": "低倍廣角目鏡（20x–40x）能同時觀察星團內的雙星與暗星雲剪影；望遠鏡高倍可在西北緣順帶尋找微弱球狀星團 NGC 6453。"
+        },
+        "en": {
+          "summary": "A Trumpler I3m open cluster roughly 980 ly away and ~200 Myr old, spanning over a degree against dense Sagittarius-direction Milky Way star clouds.",
+          "observing": "Use 20x–40x with a wide field to appreciate the rich star field and nearby dark lanes, or step up magnification to pick out the faint background globular NGC 6453 on the northwest rim."
+        }
+      }
+    },
+    {
+      "id": "M8",
+      "catalogId": "NGC6523",
+      "kind": "messier",
+      "messier": 8,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座的大型發射星雲（礁湖星雲），內部嵌有明亮的年輕疏散星團 NGC 6530。",
+          "observing": "雙筒中就能清楚看到一片發亮雲氣包裹著星群；在小口徑望遠鏡低倍下，中間還可辨識出一條把雲氣分開的暗溝。"
+        },
+        "en": {
+          "summary": "The Lagoon Nebula in Sagittarius, a large emission nebula wrapped around the young open cluster NGC 6530.",
+          "observing": "Clearly visible in binoculars as a glowing cloud around a knot of stars; a small telescope at low power reveals the dark lane bisecting the nebulosity."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,100 光年的巨型 H II 區，核心沙漏區由 O 型星 Herschel 36 電離，並包含大量包克球與暗塵埃帶。",
+          "observing": "UHC 或 O III 濾鏡可大幅擴展外圍雲氣範圍與暗礁湖對比；高倍無濾鏡則適合檢視沙漏核心與 NGC 6530 星團，中焦距攝影可將 M8 與 M20 一同入鏡。"
+        },
+        "en": {
+          "summary": "A giant H II region roughly 4,100 ly away, its bright Hourglass core ionized by the O-type star Herschel 36 and laced with Bok globules and dark dust lanes.",
+          "observing": "A UHC or O III filter expands the faint outer glow and sharpens the central dark rift; drop the filter at higher power to inspect the Hourglass and NGC 6530, or frame M8 and M20 together at medium focal length."
+        }
+      }
+    },
+    {
+      "id": "M9",
+      "catalogId": "NGC6333",
+      "kind": "messier",
+      "messier": 9,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座南部的緊密球狀星團，位置鄰近銀河系中心方向的暗星雲地帶。",
+          "observing": "雙筒中像一顆偏暗的小圓霧點；小口徑望遠鏡可見明亮核心與柔和外暈，需要 6 吋以上才較容易在邊緣看到零星微星。"
+        },
+        "en": {
+          "summary": "A compact globular cluster in southern Ophiuchus bordering the dark dust clouds toward the Galactic center.",
+          "observing": "Shows as a small, modest hazy spot in binoculars; small scopes show a bright core and soft halo, while 150 mm and larger apertures begin to resolve outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 25,800 光年、僅距銀心約 5,500 光年的 VIII 級球狀星團，因前景塵埃消光導致星等與色澤受紅化影響。",
+          "observing": "8 吋以上於 150x 可見略呈橢圓的核心與外緣細星；周邊暗星雲 B64 就在西側形成明顯無星區，附近另有較暗球狀星團 NGC 6356 與 NGC 6342。"
+        },
+        "en": {
+          "summary": "A Class VIII globular about 25,800 ly away and only ~5,500 ly from the Galactic center, visibly dimmed and reddened by foreground dust.",
+          "observing": "A 200 mm scope at 150x resolves outer stars around a slightly oval core; note the starless void of dark nebula Barnard 64 immediately west, plus nearby globulars NGC 6356 and NGC 6342."
+        }
+      }
+    },
+    {
+      "id": "M10",
+      "catalogId": "NGC6254",
+      "kind": "messier",
+      "messier": 10,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座中央的大型球狀星團，常與相距約 3.4 度的 M12 成對觀測。",
+          "observing": "雙筒中很容易辨識為明亮霧球；4 至 6 吋望遠鏡在中高倍下可解析出外圍均勻分布的細小星點。"
+        },
+        "en": {
+          "summary": "A large globular cluster in central Ophiuchus, frequently observed alongside its neighbor M12 just over 3 degrees away.",
+          "observing": "Easy to spot as a round hazy ball in binoculars; 100–150 mm telescopes at medium-high power resolve a fine sprinkle of stars across the outer halo."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 14,300 光年的 VII 級球狀星團，核心集中度中等，略帶柔和的紅化色溫。",
+          "observing": "6 至 8 吋口徑在 150x 可將星團大部分解析為均勻星點，核心不像 M2 那麼緊縮；與同晚的 M12 並排比較可明顯看出兩者在集中度與星等分布上的差異。"
+        },
+        "en": {
+          "summary": "A Class VII globular roughly 14,300 ly away with moderate central concentration and mild interstellar reddening.",
+          "observing": "A 150–200 mm scope at 150x resolves much of the face into evenly scattered stars; comparing M10 directly with M12 highlights their subtle difference in core concentration."
+        }
+      }
+    },
+    {
+      "id": "M11",
+      "catalogId": "NGC6705",
+      "kind": "messier",
+      "messier": 11,
+      "beginner": {
+        "zh_TW": {
+          "summary": "盾牌座極為緻密的疏散星團（野鴨星團），外觀呈略帶扇形的三角星群。",
+          "observing": "雙筒中像一塊明亮的小方霧斑；4 吋以上望遠鏡在中倍下立刻會化成一片密實的細星群，中央有一顆偏亮的 8 等星。"
+        },
+        "en": {
+          "summary": "The Wild Duck Cluster in Scutum, an unusually dense open cluster with a roughly fan-shaped or triangular outline.",
+          "observing": "Resembles a bright hazy patch in binoculars, then breaks into hundreds of tight, uniform stars in a 100 mm scope around a prominent 8th-magnitude member."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 6,200 光年、年齡約 2.2 億年的 Trumpler I2r 富星疏散星團，成員星估計近三千顆，密度接近球狀星團外緣。",
+          "observing": "80x–150x 之間視覺層次最佳，可見扇形星群內的暗縫與大量 11 至 13 等星；低倍視野下則可同時欣賞它嵌在盾牌座恆星雲邊緣的對比。"
+        },
+        "en": {
+          "summary": "A very rich Trumpler I2r open cluster ~6,200 ly away and ~220 Myr old, containing nearly three thousand stars packed tightly enough to mimic a globular at low power.",
+          "observing": "Magnifications of 80x–150x show dark internal rifts and dense carpets of 11th-to-13th-magnitude stars; a wide low-power field sets it nicely against the Scutum Star Cloud."
+        }
+      }
+    },
+    {
+      "id": "M12",
+      "catalogId": "NGC6218",
+      "kind": "messier",
+      "messier": 12,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座的球狀星團，與鄰近的 M10 亮度接近，但星點排列稍微鬆散一些。",
+          "observing": "雙筒中呈柔和圓形霧斑；小口徑望遠鏡在中倍下較容易在邊緣看出細碎顆粒感，適合與 M10 交替對照。"
+        },
+        "en": {
+          "summary": "A globular cluster in Ophiuchus paired visually with nearby M10, similar in size but slightly looser in structure.",
+          "observing": "Shows as a soft round haze in binoculars; small telescopes at medium power pick up granularity toward the rim, making a neat comparison with M10."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 15,700 光年的 IX 級球狀星團，因反覆穿越銀河盤面潮汐剝離，低質量暗星比例偏低，視覺上顯得開闊。",
+          "observing": "6 至 8 吋口徑在 120x–180x 可解析至中央區域，無強烈耀眼星核，可見數條向外延伸的微弱星鏈與雙星對。"
+        },
+        "en": {
+          "summary": "A loose Class IX globular about 15,700 ly away whose low-mass stars have been depleted by tidal passages through the Galactic disk.",
+          "observing": "Resolves across its center at 120x–180x in 150–200 mm apertures without an overwhelming core, displaying delicate star chains and faint pairs."
+        }
+      }
+    },
+    {
+      "id": "M13",
+      "catalogId": "NGC6205",
+      "kind": "messier",
+      "messier": 13,
+      "beginner": {
+        "zh_TW": {
+          "summary": "武仙座的大球狀星團，是北天最容易觀賞、解析度最高的球狀星團之一。",
+          "observing": "雙筒中是醒目的亮白霧球，兩側夾著兩顆 7 等星容易辨認；4 吋以上望遠鏡在中高倍下就能看到密密麻麻的星點向外散開。"
+        },
+        "en": {
+          "summary": "The Great Globular Cluster in Hercules, one of the most accessible and richly resolved globulars in the northern sky.",
+          "observing": "Easy in binoculars as a bright round glow flanked by two 7th-magnitude stars; a 100 mm or larger scope resolves dense sprays of stars across the halo."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 22,200 光年的 V 級球狀星團，包含約三十萬顆恆星，直徑約 145 光年。",
+          "observing": "8 吋以上口徑於 150x–220x 可辨認東南方由三條暗縫交會而成的「螺旋槳」暗紋；東北方約 28 角分處可順道尋找 11.6 等螺旋星系 NGC 6207。"
+        },
+        "en": {
+          "summary": "A Class V globular roughly 22,200 ly away and 145 ly across, holding around three hundred thousand stars.",
+          "observing": "Apertures of 200 mm and up at 150x–220x reveal the three-pronged dark 'Propeller' lane in the southeastern sector; look 28 arcminutes northeast for the 11.6-magnitude spiral galaxy NGC 6207."
+        }
+      }
+    },
+    {
+      "id": "M14",
+      "catalogId": "NGC6402",
+      "kind": "messier",
+      "messier": 14,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座東部的球狀星團，距離比同星座的 M10 與 M12 更遠，看起來也更柔和偏暗。",
+          "observing": "雙筒中像一團微弱的圓形光暈；小口徑望遠鏡下呈均勻霧斑，不易解析出單顆恆星，需要較暗的天空與中大口徑。"
+        },
+        "en": {
+          "summary": "A globular cluster in eastern Ophiuchus, more distant and subdued than its neighbors M10 and M12.",
+          "observing": "Appears as a faint, even glow in binoculars and small telescopes; resolving individual stars requires dark skies and a medium-to-large aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 30,300 光年的 VIII 級球狀星團，最亮成員星僅約 14 等，歷史上曾於 1938 年觀測到一顆經典新星。",
+          "observing": "8 吋口徑在暗空下呈微帶顆粒的略扁橢圓雲霧，10 至 12 吋口徑於 180x 以上才開始在外暈清楚解析出細密微星。"
+        },
+        "en": {
+          "summary": "A Class VIII globular roughly 30,300 ly away whose brightest members reach only ~14th magnitude; a classical nova was recorded here in 1938.",
+          "observing": "An 8-inch scope under dark skies shows a slightly elliptical mottled glow, while 250–300 mm apertures above 180x begin to resolve fine stars across the halo."
+        }
+      }
+    },
+    {
+      "id": "M15",
+      "catalogId": "NGC7078",
+      "kind": "messier",
+      "messier": 15,
+      "beginner": {
+        "zh_TW": {
+          "summary": "飛馬座鼻端附近的明亮球狀星團，中心極為緊密耀眼。",
+          "observing": "雙筒中像一顆稍微模糊的亮星；4 吋以上望遠鏡在中高倍下可看到一顆很亮的核心，周圍包覆著細碎星點。"
+        },
+        "en": {
+          "summary": "A bright globular cluster off the nose of Pegasus, notable for its intensely concentrated center.",
+          "observing": "Looks like a slightly fuzzy star in binoculars; a 100 mm or larger telescope at medium-high power shows a blazing core surrounded by a spray of fine stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 33,600 光年的 IV 級核心坍縮球狀星團，核心密度極高，且內部包含已知罕見的球狀星團行星狀星雲 Pease 1。",
+          "observing": "8 吋以上於高倍可強烈感受到核心的類星點尖銳度；10 至 12 吋以上口徑搭配 O III 濾鏡閃爍法，可在核心東北方約 30 角秒處挑戰辨識 14.9 等的 Pease 1。"
+        },
+        "en": {
+          "summary": "A core-collapsed Class IV globular roughly 33,600 ly away, hosting the rare planetary nebula Pease 1 within its dense star field.",
+          "observing": "High power in 200 mm scopes accentuates the almost stellar central spike; 250–300 mm apertures blinking an O III filter can hunt for 14.9-magnitude Pease 1 about 30 arcseconds northeast of the core."
+        }
+      }
+    },
+    {
+      "id": "M16",
+      "catalogId": "NGC6611",
+      "kind": "messier",
+      "messier": 16,
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蛇座尾部的年輕疏散星團與發射星雲（鷹星雲），是著名的恆星誕生區。",
+          "observing": "雙筒與小口徑望遠鏡最先看到的是星團本身；在暗空下可見星群周圍籠罩著一層淡薄的發亮雲氣。"
+        },
+        "en": {
+          "summary": "The Eagle Nebula in Serpens Cauda, a young open cluster embedded within an active star-forming emission nebula.",
+          "observing": "Binoculars and small telescopes pick up the open cluster first; under dark skies a delicate veil of nebulosity surrounds the stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,700 光年的 H II 區與約 200 萬年年輕星團 NGC 6611，中央暗塵埃柱即為著名「創生之柱」所在。",
+          "observing": "目視必須在暗空下搭配 UHC 或 O III 濾鏡才能拉出外圍發射雲氣，10 吋以上高對比暗空下隱約可見中央暗缺口；窄頻 Hα/O III/S II 攝影能清楚呈現塵柱細節。"
+        },
+        "en": {
+          "summary": "An H II region roughly 5,700 ly away illuminated by the ~2 Myr old cluster NGC 6611, housing the dense dust columns known as the Pillars of Creation.",
+          "observing": "A UHC or O III filter under dark skies is essential to bring out the emission glow visually, with 250 mm apertures hinting at the central dark bay; narrowband H-alpha/O III/S II imaging resolves the dust pillars cleanly."
+        }
+      }
+    },
+    {
+      "id": "M17",
+      "catalogId": "NGC6618",
+      "kind": "messier",
+      "messier": 17,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座北部的明亮發射星雲（天鵝星雲／奧米茄星雲），是北半球最容易看清形狀的發射星雲之一。",
+          "observing": "雙筒中呈明亮的小光條；小口徑望遠鏡下就能看出像天鵝浮在水面或勾號般的清楚輪廓。"
+        },
+        "en": {
+          "summary": "The Swan or Omega Nebula in northern Sagittarius, one of the brightest and most sharply defined emission nebulae in the sky.",
+          "observing": "Shows as a bright streak in binoculars; even a small telescope traces the swan-neck or checkmark outline clearly."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,500 光年的高表面亮度 H II 區，電離源為隱身塵埃後方數十顆 O/B 型大質量星，[O III] 與 Hα 發射皆強。",
+          "observing": "對 UHC 與 O III 濾鏡反應極佳，6 至 8 吋以上口徑可看出天鵝背部濃密的絲狀明暗起伏、前方的暗塵埃灣，以及向外延伸的微弱雲氣弧。"
+        },
+        "en": {
+          "summary": "A high-surface-brightness H II region ~5,500 ly away ionized by a heavily obscured cluster of O and B stars, strong in both [O III] and H-alpha.",
+          "observing": "Responds strongly to UHC and O III filters; 150–200 mm apertures reveal mottled brightness along the swan's body, the dark foreground dust bay, and faint outer loops."
+        }
+      }
+    },
+    {
+      "id": "M18",
+      "catalogId": "NGC6613",
+      "kind": "messier",
+      "messier": 18,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座中一個小巧鬆散的疏散星團，位於天鵝星雲 M17 與人馬座恆星雲 M24 之間。",
+          "observing": "由約十多顆偏藍白的亮星組成，適合在雙筒或低倍望遠鏡中順道造訪，與周圍密集的銀河背景形成柔和對比。"
+        },
+        "en": {
+          "summary": "A small, sparse open cluster in Sagittarius lying neatly between the Swan Nebula (M17) and the Small Sagittarius Star Cloud (M24).",
+          "observing": "Contains roughly a dozen brighter blue-white stars; best enjoyed at low power as a quick stop while sweeping the rich Milky Way field between M17 and M24."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,900 光年、年齡僅約 3,000 萬年的 Trumpler II3p 疏散星團，最亮成員為 B3 型星，視直徑約 9 角分。",
+          "observing": "低倍（40x–70x）較容易從銀河前景星中辨識出星團邊界，部分主星形成明顯弧線與雙星對；廣角攝影常與 M17 一併構圖。"
+        },
+        "en": {
+          "summary": "A young (~30 Myr) Trumpler II3p open cluster about 4,900 ly away with B3 brightest members, spanning roughly 9 arcminutes.",
+          "observing": "Moderate-low power (40x–70x) keeps the sparse group distinct from the dense Milky Way background; wide-field images often pair it with M17 just to the north."
+        }
+      }
+    },
+    {
+      "id": "M19",
+      "catalogId": "NGC6273",
+      "kind": "messier",
+      "messier": 19,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座南部的球狀星團，是梅西耶天體中輪廓最明顯呈橢圓形的一個球狀星團。",
+          "observing": "雙筒中為清晰的小霧斑；小口徑望遠鏡可見略為拉長的明亮核心，較暗環境下以中大口徑可開始解析外緣星點。"
+        },
+        "en": {
+          "summary": "A globular cluster in southern Ophiuchus, notable as the most noticeably oval globular in the Messier catalogue.",
+          "observing": "Visible as a neat hazy patch in binoculars; small telescopes show a slightly elongated bright center, while medium-to-large apertures under dark skies resolve outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 28,700 光年、距銀心僅約 6,500 光年的 VIII 級球狀星團，其南北向拉長外觀部分來自銀心潮汐力與星際塵埃遮蔽。",
+          "observing": "8 吋以上口徑於 150x 可明顯辨認南北向橢圓輪廓並解析外暈微星；留意西緣因塵埃吸收而較暗的細微不對稱，附近可順訪 M62。"
+        },
+        "en": {
+          "summary": "A Class VIII globular ~28,700 ly away and only ~6,500 ly from the Galactic center, its north-south elongation shaped by both tidal forces and uneven dust extinction.",
+          "observing": "A 200 mm scope at 150x clearly shows the north-south oval outline and begins resolving the halo; note the slightly dimmer western flank caused by foreground dust."
+        }
+      }
+    },
+    {
+      "id": "M20",
+      "catalogId": "NGC6514",
+      "kind": "messier",
+      "messier": 20,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座的三裂星雲，由暗塵埃帶將發亮雲氣分割成三瓣而得名，旁邊還伴隨藍色反射星雲。",
+          "observing": "雙筒中在礁湖星雲 M8 北側可見一團小雲霧；4 至 6 吋望遠鏡在暗空下就能看到中央亮星與隱約分瓣的雲氣。"
+        },
+        "en": {
+          "summary": "The Trifid Nebula in Sagittarius, divided into three lobes by dark dust lanes and paired with a bluish reflection nebula on its northern edge.",
+          "observing": "Spotted in binoculars just north of the Lagoon Nebula; a 100–150 mm scope under dark skies shows the central star knot and hints of the dark dividing lanes."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,100 光年的複合星雲：南側由多星系統 HN 40（O7.5 型）電離呈 H II 發射區，北側為反射星雲，三條暗帶將發射區切分。",
+          "observing": "6 至 8 吋以上口徑於暗空下可清楚拆解三條暗帶並解析中央多星系統；UHC 濾鏡突顯發射區暗帶，但會削弱北側反射雲氣，宜交替比對有無濾鏡的畫面。"
+        },
+        "en": {
+          "summary": "A composite nebula ~4,100 ly away combining a southern H II region ionized by the multiple star HN 40, dark bisecting dust lanes, and a northern reflection nebula.",
+          "observing": "Apertures of 150–200 mm under dark skies trace the three dark lanes and split the central multiple star; a UHC filter sharpens the emission lobes while dimming the reflection component, so compare filtered and unfiltered views."
+        }
+      }
+    },
+    {
+      "id": "M21",
+      "catalogId": "NGC6531",
+      "kind": "messier",
+      "messier": 21,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座緊鄰三裂星雲 M20 東北側的小型年輕疏散星團。",
+          "observing": "在低倍廣角望遠鏡中常與 M20 同時進入視野，中央集中了一群明亮的藍白星，適合一起觀賞。"
+        },
+        "en": {
+          "summary": "A compact young open cluster in Sagittarius lying just northeast of the Trifid Nebula (M20).",
+          "observing": "Often fits in the same low-power wide field as M20, showing a tight gathering of crisp blue-white stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,250 光年、年齡僅約 500 萬至 700 萬年的 Trumpler I3m 疏散星團，成員星集中於直徑約 13 角分內。",
+          "observing": "50x–80x 可解析出約四十至五十顆星點與中央明亮星組；低倍同時框入 M20 與 M21 能對比發射星雲與純年輕星團的視覺質地。"
+        },
+        "en": {
+          "summary": "A very young (~5–7 Myr) Trumpler I3m open cluster about 4,250 ly away, spanning roughly 13 arcminutes.",
+          "observing": "At 50x–80x about 40–50 stars stand out cleanly against the Milky Way; a wide low-power eyepiece pairs it directly with M20 less than a degree away."
+        }
+      }
+    },
+    {
+      "id": "M22",
+      "catalogId": "NGC6656",
+      "kind": "messier",
+      "messier": 22,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座茶壺頂端東北側的巨大球狀星團，是全天最亮、最容易解析的球狀星團之一。",
+          "observing": "暗空下肉眼隱約可見霧點，雙筒中極為飽滿；即使是 3 至 4 吋小望遠鏡，在中倍下就能輕鬆看到密密麻麻的星點。"
+        },
+        "en": {
+          "summary": "A huge, bright globular cluster northeast of the Sagittarius teapot lid, one of the easiest globulars in the sky to resolve.",
+          "observing": "Barely visible to the naked eye under dark skies and prominent in binoculars; even an 80–100 mm telescope resolves a rich dusting of stars at medium power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離僅約 10,600 光年的 VII 級球狀星團，視直徑超過半度，最亮巨星達 11 等，且為少數含行星狀星雲（IRAS 18333-2357）的球狀星團。",
+          "observing": "6 至 8 吋口徑在 100x–180x 下整面星團幾乎完全化成細碎星海，略呈橢圓輪廓與數條微弱星鏈分明；因位置偏南，建議於中天前後趁低空穩定度最佳時觀測。"
+        },
+        "en": {
+          "summary": "A nearby (~10,600 ly) Class VII globular spanning over half a degree, with brightest giants around 11th magnitude and a rare internal planetary nebula (IRAS 18333-2357).",
+          "observing": "A 150–200 mm scope at 100x–180x resolves stars right across the slightly oval face; observe near culmination to minimize low-altitude atmospheric dispersion."
+        }
+      }
+    },
+    {
+      "id": "M23",
+      "catalogId": "NGC6494",
+      "kind": "messier",
+      "messier": 23,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座西北部的大範圍疏散星團，超過一百顆亮度相近的恆星均勻鋪展。",
+          "observing": "雙筒中就能分辨出顆粒感，小口徑望遠鏡用低倍廣角可欣賞多條微彎的星列，是夏日銀河裡很耐看的星團。"
+        },
+        "en": {
+          "summary": "A wide, rich open cluster in northwestern Sagittarius containing more than a hundred stars of fairly uniform brightness.",
+          "observing": "Binoculars already hint at individual stars; a small telescope at low power shows graceful curving star chains filling the field."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,150 光年、年齡約 2.2 億年的 Trumpler III1m 疏散星團，視直徑約 27 角分，背景為人馬座銀河暗塵帶。",
+          "observing": "40x–70x 最能展現由西北向東南展開的扇形弧列，西北緣一顆 6.5 等前景星提供鮮明亮度對比；暗空下可留意周邊銀河暗星雲的邊界。"
+        },
+        "en": {
+          "summary": "A Trumpler III1m open cluster roughly 2,150 ly away and ~220 Myr old, spanning about 27 arcminutes against dusty Sagittarius star fields.",
+          "observing": "Magnifications of 40x–70x best frame the sweeping arcs of 9th-to-12th-magnitude stars, anchored by a 6.5-magnitude foreground star on the northwestern edge."
+        }
+      }
+    },
+    {
+      "id": "M24",
+      "catalogId": "IC4715",
+      "kind": "messier",
+      "messier": 24,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座的小人馬座恆星雲，並非單一星團，而是透過前景塵埃縫隙望向銀河系內部旋臂的明亮星窗。",
+          "observing": "暗空下肉眼就能看到一片長橢圓星雲狀亮斑；用雙筒或極低倍廣角鏡掃視，視野裡會鋪滿數不盡的細密星點。"
+        },
+        "en": {
+          "summary": "The Small Sagittarius Star Cloud, not a true cluster but a bright window through foreground dust looking deep into the inner Milky Way.",
+          "observing": "Visible to the naked eye as a detached bright patch under dark skies; binoculars or a wide-field low-power telescope reveal a dense carpet of countless faint stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "跨越約 1.5 度乘 1 度的銀河系星際消光低谷，視線穿透至 10,000 至 16,000 光年外的人馬座旋臂；範圍內嵌有疏散星團 NGC 6603 與暗星雲 B92、B93。",
+          "observing": "雙筒最能呈現整體星雲輪廓，再用 6 至 8 吋口徑細看北緣的墨黑暗星雲 Barnard 92/93 剪影以及嵌在雲中的緻密小星團 NGC 6603。"
+        },
+        "en": {
+          "summary": "A roughly 1.5 by 1 degree gap in interstellar dust opening a sightline 10,000–16,000 ly into the Sagittarius spiral arm, containing open cluster NGC 6603 and dark nebulae B92 and B93.",
+          "observing": "Survey the full cloud in binoculars, then switch to a 150–200 mm scope to pick out the ink-black silhouettes of Barnard 92 and 93 on the northern edge and the compact cluster NGC 6603 inside."
+        }
+      }
+    },
+    {
+      "id": "M25",
+      "catalogId": "IC4725",
+      "kind": "messier",
+      "messier": 25,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座中明亮開闊的疏散星團，也是少數未收錄在 NGC 目錄、而編入 IC 目錄的梅西耶天體。",
+          "observing": "雙筒即可輕易解析出十多顆亮星；小口徑低倍望遠鏡下，星點色澤有藍白與淡黃的變化，視場疏朗清晰。"
+        },
+        "en": {
+          "summary": "A bright, spread-out open cluster in Sagittarius, one of the few Messier objects listed in the IC rather than the NGC catalogue.",
+          "observing": "Binoculars easily resolve a dozen or more bright members; low power in a small telescope shows a pleasant mix of blue-white and warm yellow stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,000 光年、年齡約 9,000 萬年的 Trumpler I2p 疏散星團，包含著名經典造父變星 U Sagittarii（週期 6.74 天，視星等 6.3–7.1）。",
+          "observing": "40x–60x 可完整容納約 30 角分範圍，並留意中央穿過星群的細微暗塵帶，以及幾顆紅巨星與造父變星 U Sgr 的色澤對比。"
+        },
+        "en": {
+          "summary": "A Trumpler I2p open cluster about 2,000 ly away and ~90 Myr old, home to the classical Cepheid variable U Sagittarii (period 6.74 days, mag 6.3–7.1).",
+          "observing": "Keep power around 40x–60x to frame its 30-arcminute span, noting the subtle dark lane threading the center and the warm hues of U Sgr and a few red giants."
+        }
+      }
+    },
+    {
+      "id": "M26",
+      "catalogId": "NGC6694",
+      "kind": "messier",
+      "messier": 26,
+      "beginner": {
+        "zh_TW": {
+          "summary": "盾牌座的疏散星團，位於野鴨星團 M11 南方，規模與亮度都比 M11 低調許多。",
+          "observing": "雙筒中像一團偏暗的小光斑；4 吋以上望遠鏡在中倍下可看出中央四顆亮星排成菱形，周圍散布二十多顆較暗星點。"
+        },
+        "en": {
+          "summary": "A modest open cluster in Scutum lying south of the Wild Duck Cluster (M11), smaller and fainter than its famous neighbor.",
+          "observing": "Appears as a faint fuzzy knot in binoculars; a 100 mm scope at medium power picks out a central diamond of brighter stars surrounded by a couple dozen fainter members."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,000 光年、年齡約 9,000 萬年的 Trumpler I1m 疏散星團，中央一帶因前景暗塵遮擋呈現明顯低密度區。",
+          "observing": "80x–120x 可看清菱形主星組周圍向東南側缺空的星密度分佈；因表面亮度不高，在光害區容易被背景淹沒，宜用暗空觀測。"
+        },
+        "en": {
+          "summary": "A Trumpler I1m open cluster roughly 5,000 ly away and ~90 Myr old, showing an unusual low-density patch near its center attributed to foreground obscuring dust.",
+          "observing": "Use 80x–120x to examine the central diamond and the sparse pocket just southeast of the core; dark skies help separate its fainter members from the Milky Way backdrop."
+        }
+      }
+    },
+    {
+      "id": "M27",
+      "catalogId": "NGC6853",
+      "kind": "messier",
+      "messier": 27,
+      "beginner": {
+        "zh_TW": {
+          "summary": "狐狸座的大型行星狀星雲（啞鈴星雲），是全天最亮、最容易觀察的行星狀星雲之一。",
+          "observing": "雙筒中就是清晰的小長方形光斑；4 吋以上望遠鏡在中倍下就能看出像啞鈴或啃過蘋果般的雙瓣輪廓。"
+        },
+        "en": {
+          "summary": "The Dumbbell Nebula in Vulpecula, one of the largest and brightest planetary nebulae in the sky.",
+          "observing": "Clearly visible in binoculars as a small rectangular glow; a 100 mm scope at medium power reveals its characteristic hourglass or apple-core shape."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,360 光年的雙極行星狀星雲，膨脹年齡約 1 萬年，中央白矮星約 13.9 等，[O III] 500.7 nm 發射極強。",
+          "observing": "6 至 8 吋口徑在 UHC 或 O III 濾鏡下可見啞鈴兩側向外展開的微弱「耳朵」包層，使整體趨近橢圓；10 吋以上高倍無濾鏡可嘗試辨識 13.9 等中央星。"
+        },
+        "en": {
+          "summary": "A bipolar planetary nebula roughly 1,360 ly away and ~10,000 years old, shining strongly in [O III] 500.7 nm around a 13.9-magnitude white dwarf.",
+          "observing": "A UHC or O III filter in 150–200 mm scopes brings out the faint lateral 'ears' that round the hourglass into an oval; 250 mm apertures at high power without a filter can hunt for the 13.9-magnitude central star."
+        }
+      }
+    },
+    {
+      "id": "M28",
+      "catalogId": "NGC6626",
+      "kind": "messier",
+      "messier": 28,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座茶壺頂端星斗宿二西北側的球狀星團，常與附近的 M22 一同觀測。",
+          "observing": "體積比 M22 小得多但位置極好找；雙筒中呈小圓霧點，小口徑望遠鏡可見明亮核心，中大口徑才容易解析外圍星點。"
+        },
+        "en": {
+          "summary": "A compact globular cluster in Sagittarius sitting just northwest of Kaus Borealis, the top star of the teapot lid.",
+          "observing": "Much smaller than nearby M22 but simple to locate; looks like a tidy fuzzy spot in binoculars and requires a medium telescope to start resolving outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 18,300 光年的 IV 級高集中度球狀星團，核心緊密，也是首個發現毫秒脈衝星（PSR B1821-24）的球狀星團。",
+          "observing": "8 吋以上於 150x–200x 可解析出外暈細星與略帶橢圓的核心輪廓；適合與相距僅數度的鬆散大型球狀星團 M22 做集中度對照。"
+        },
+        "en": {
+          "summary": "A dense Class IV globular about 18,300 ly away, historically notable as the first globular cluster found to contain a millisecond pulsar (PSR B1821-24).",
+          "observing": "Apertures of 200 mm at 150x–200x resolve fine stars around a tightly packed, slightly oval core, offering a sharp structural contrast with nearby M22."
+        }
+      }
+    },
+    {
+      "id": "M29",
+      "catalogId": "NGC6913",
+      "kind": "messier",
+      "messier": 29,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座中央亮星天津一南方的小型疏散星團，由幾顆 8 至 9 等星排成小巧的冷卻塔或斗狀圖形。",
+          "observing": "容易與周圍密集的天鵝座銀河星點混淆，但用小口徑望遠鏡中倍觀察時，中央六七顆亮星構成的小方框形狀相當好認。"
+        },
+        "en": {
+          "summary": "A small, tidy open cluster in Cygnus just south of Sadr, its brightest stars forming a miniature dipper or cooling-tower shape.",
+          "observing": "Easy to overlook amid the dense Cygnus Milky Way in binoculars, but at medium power in a small telescope the box-like pattern of six or seven 8th-to-9th-magnitude stars stands out."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,000 至 6,000 光年的年輕 Trumpler III3p 星團，被厚重星際塵埃嚴重消光（超過 3 個星等），成員星多為 B0 附近的藍超巨星。",
+          "observing": "60x–100x 最能從天鵝座銀河背景中突顯主星群幾何輪廓；長曝光廣角攝影可呈現周圍微弱的 Hα 發射背景與暗塵帶。"
+        },
+        "en": {
+          "summary": "A young Trumpler III3p cluster roughly 4,000–6,000 ly away whose B0-type members suffer more than 3 magnitudes of interstellar extinction.",
+          "observing": "Use 60x–100x to isolate the compact core pattern from the crowded Cygnus star field; wide-field H-alpha imaging reveals surrounding faint nebulosity from the Sadr region."
+        }
+      }
+    },
+    {
+      "id": "M30",
+      "catalogId": "NGC7099",
+      "kind": "messier",
+      "messier": 30,
+      "beginner": {
+        "zh_TW": {
+          "summary": "摩羯座東南部明亮的球狀星團，是秋季南天少數容易辨識的深空目標之一。",
+          "observing": "雙筒中像一團緊密小霧球；4 至 6 吋望遠鏡在中高倍下可看到明亮中心與兩條往北方伸出的微弱星線。"
+        },
+        "en": {
+          "summary": "A bright globular cluster in southeastern Capricornus, one of the standout deep-sky targets of the southern autumn sky.",
+          "observing": "Appears as a tight fuzzy ball in binoculars; 100–150 mm telescopes at medium-high power show a bright core with two delicate chains of stars trailing northward."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 27,100 光年的 V 級核心坍縮球狀星團，核心星密度極高，且在銀河系中以逆行軌道運動。",
+          "observing": "8 吋以上於 150x–220x 下解析度鮮明，北側向外延伸的兩條星鏈（近似螃蟹螯狀）是極具辨識度的目視特徵，東側有一顆 7.5 等亮星作參照。"
+        },
+        "en": {
+          "summary": "A core-collapsed Class V globular roughly 27,100 ly away orbiting the Milky Way on a retrograde path.",
+          "observing": "At 150x–220x in 200 mm apertures the bright, pinched core and the pair of northward-extending star chains are unmistakable, framed by a 7.5-magnitude star to the east."
+        }
+      }
+    },
+    {
+      "id": "M31",
+      "catalogId": "NGC0224",
+      "kind": "messier",
+      "messier": 31,
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座大星系，本星系群中規模最大、距離銀河系最近的大型螺旋星系。",
+          "observing": "暗空下肉眼就能看到拉長的光斑；雙筒或低倍廣角鏡能同時容納整個亮核、修長星系盤，以及兩旁的伴星系 M32 與 M110。"
+        },
+        "en": {
+          "summary": "The Andromeda Galaxy, the largest spiral galaxy in the Local Group and the nearest major galaxy to the Milky Way.",
+          "observing": "Visible to the naked eye as a spindle of light under dark skies; binoculars or a wide-field low-power telescope capture the bright core, extended disk, and companions M32 and M110 together."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 254 萬光年的 SA(s)b 大型螺旋星系，長軸視跨度約 3 度，包含雙重核心結構與數百個可辨識球狀星團。",
+          "observing": "暗空下 6 至 8 吋口徑低倍掃視可清楚辨識西北側兩條平行暗塵埃帶與西南盤面星雲區 NGC 206；10 吋以上高倍可挑戰外圍最亮球狀星團 G1（Mayall II）。"
+        },
+        "en": {
+          "summary": "An SA(s)b spiral galaxy ~2.54 million ly away spanning roughly 3 degrees, featuring a double nucleus and hundreds of globular clusters.",
+          "observing": "Under dark skies, 150–200 mm apertures at low power trace two parallel dust lanes along the northwestern flank and the star cloud NGC 206; 250 mm scopes can hunt the bright outer globular G1 (Mayall II)."
+        }
+      }
+    },
+    {
+      "id": "M32",
+      "catalogId": "NGC0221",
+      "kind": "messier",
+      "messier": 32,
+      "beginner": {
+        "zh_TW": {
+          "summary": "緊貼在仙女座星系 M31 南緣的小型緻密橢圓星系，是 M31 的衛星星系之一。",
+          "observing": "表面亮度很高，在雙筒或小口徑望遠鏡低倍下容易被誤認為一顆略微模糊的亮星，換中倍就能看出柔和的星系外暈。"
+        },
+        "en": {
+          "summary": "A compact dwarf elliptical galaxy nestled against the southern flank of the Andromeda Galaxy (M31).",
+          "observing": "Its high surface brightness makes it look like a slightly soft star at low power; stepping up to medium magnification reveals a smooth, glowing halo."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 249 萬光年的 cE2 緻密橢圓星系，核心恆星密度極高並藏有超大質量黑洞，推測為遭 M31 潮汐剝離後殘留的星系核球。",
+          "observing": "因表面亮度高，即使在輕微光害下也與 M31 核球一同清晰可見；中大口徑高倍（150x 以上）可見尖銳類星狀核心與略呈橢圓的緊密包層。"
+        },
+        "en": {
+          "summary": "A compact cE2 elliptical ~2.49 million ly away with an intensely dense core and supermassive black hole, likely the tidally stripped bulge of a formerly larger galaxy.",
+          "observing": "Remains easy even under light pollution alongside M31's core; high magnification (150x+) in medium scopes accentuates its sharp, almost stellar nucleus and tight oval envelope."
+        }
+      }
+    },
+    {
+      "id": "M33",
+      "catalogId": "NGC0598",
+      "kind": "messier",
+      "messier": 33,
+      "beginner": {
+        "zh_TW": {
+          "summary": "三角座星系，本星系群第三大星系，也是罕見正面朝向地球的鄰近螺旋星系。",
+          "observing": "雖然總亮度高，但光線分散在超過滿月寬度的面積上，非常怕光害；建議在暗空下用雙筒或極低倍廣角鏡尋找大片淡淡的橢圓光暈。"
+        },
+        "en": {
+          "summary": "The Triangulum Galaxy, the third-largest member of the Local Group and a nearby face-on spiral.",
+          "observing": "Despite a bright integrated magnitude, its light is spread across more than a full moon's width; dark skies and binoculars or very low power are key to spotting its broad, soft glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 273 萬光年的 SA(s)cd 晚型螺旋星系，缺乏明顯中央核球但富含大量 H II 恆星形成區，以東北臂的 NGC 604 最具代表性。",
+          "observing": "暗空下 8 吋以上低倍可辨識寬鬆旋臂與多處亮結，其中 NGC 604 在中倍搭配 UHC 濾鏡極為清楚；攝影對比度低，需要充足總曝光與 Hα 疊加突顯電離區。"
+        },
+        "en": {
+          "summary": "An SA(s)cd spiral ~2.73 million ly away with a modest central nucleus and abundant H II regions, led by the giant star-forming complex NGC 604.",
+          "observing": "Under dark skies, 200 mm apertures at low power trace the broad spiral arms and bright knots, with NGC 604 standing out cleanly at medium power or with a UHC filter."
+        }
+      }
+    },
+    {
+      "id": "M34",
+      "catalogId": "NGC1039",
+      "kind": "messier",
+      "messier": 34,
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座西部明亮疏朗的疏散星團，位於大陵五與天大將軍一之間。",
+          "observing": "雙筒即可輕鬆解析出十多顆亮星；小口徑低倍望遠鏡下可見幾條優美的星弧與中央成對的雙星，整體開闊好認。"
+        },
+        "en": {
+          "summary": "A bright, open cluster in western Perseus lying roughly halfway between Algol and Almach.",
+          "observing": "Binoculars easily resolve a dozen or more bright stars; a small telescope at low power shows graceful arcs and a neat pair of stars near the center."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,500 光年、年齡約 2 至 2.5 億年的 Trumpler II3m 疏散星團，視直徑約 35 角分，含多組目視雙星與白矮星成員。",
+          "observing": "35x–60x 視野表現最均衡，中央 8 等雙星 h1123（分離角約 20 角秒）相當醒目；倍率過高會讓星團散出視場而失去輪廓感。"
+        },
+        "en": {
+          "summary": "A Trumpler II3m open cluster ~1,500 ly away and ~200–250 Myr old, spanning ~35 arcminutes and containing several notable visual doubles.",
+          "observing": "Magnifications of 35x–60x frame the full 35-arcminute cluster cleanly, highlighting the central 8th-magnitude double star h1123 (about 20 arcseconds separation)."
+        }
+      }
+    },
+    {
+      "id": "M35",
+      "catalogId": "NGC2168",
+      "kind": "messier",
+      "messier": 35,
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙子座足部的大型明亮疏散星團，是冬季夜空最容易觀賞的星團之一。",
+          "observing": "雙筒中是一片清楚的亮霧與微星；小口徑低倍望遠鏡就能看到上百顆排成弧線的星點，色澤以藍白與淡黃為主。"
+        },
+        "en": {
+          "summary": "A large, bright open cluster at the foot of Gemini, one of the richest winter open clusters.",
+          "observing": "Shows as a crisp hazy patch with faint stars in binoculars; a small telescope at low power opens up curving rows of over a hundred blue-white and warm yellow stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,800 光年、年齡約 1.5 億年的 Trumpler III3r 疏散星團；西南方僅半度外即為更遠更古老的緻密星團 NGC 2158。",
+          "observing": "6 至 8 吋口徑低倍可把 M35 與西南方約 24 角分的 NGC 2158 同框收錄，強烈對比前景疏朗星群與背景（約 16,000 光年外）暗密星團的景深層次。"
+        },
+        "en": {
+          "summary": "A Trumpler III3r open cluster ~2,800 ly away and ~150 Myr old, paired in the sky with the far older and more distant cluster NGC 2158 just half a degree southwest.",
+          "observing": "A low-power wide field in a 150–200 mm scope frames both M35 and NGC 2158 together, contrasting a bright foreground spray of stars against a compact, misty background cluster."
+        }
+      }
+    },
+    {
+      "id": "M36",
+      "catalogId": "NGC1960",
+      "kind": "messier",
+      "messier": 36,
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座三大疏散星團中體積最小、最年輕的一個，與 M37、M38 排成一線。",
+          "observing": "雙筒中呈精巧亮斑；小口徑望遠鏡中倍下可見約六十顆清脆的藍白色亮星，外觀帶點小蜘蛛或十字分支的感覺。"
+        },
+        "en": {
+          "summary": "The smallest and youngest of Auriga's trio of bright open clusters, aligned across the constellation with M37 and M38.",
+          "observing": "Appears as a compact bright patch in binoculars; a small telescope at medium power resolves roughly sixty crisp blue-white stars arranged in short radiating arms."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,300 光年、年齡僅約 2,500 萬年的 Trumpler I3m 疏散星團，成員多為快速自轉的 B 型星，幾乎不含紅巨星。",
+          "observing": "60x–100x 最能看清中央明亮雙星 Σ737 與向外伸出的數條短星臂；適合與年齡更老、星數更密的 M37 以及十字形的 M38 連續比較。"
+        },
+        "en": {
+          "summary": "A young (~25 Myr) Trumpler I3m open cluster about 4,300 ly away dominated by fast-rotating B-type stars and lacking red giants.",
+          "observing": "Magnifications of 60x–100x highlight the central double star Struve 737 and crisp star rays; compare directly with older, richer M37 and cross-shaped M38 in the same session."
+        }
+      }
+    },
+    {
+      "id": "M37",
+      "catalogId": "NGC2099",
+      "kind": "messier",
+      "messier": 37,
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座最豐富、星點最細密的疏散星團，由數百顆亮度均勻的微星鋪滿視野。",
+          "observing": "雙筒中是一片均勻飽滿的亮霧；4 吋以上望遠鏡在中倍下會呈現如細鹽灑落般的密集星海，中央有一顆偏紅橘色的亮星特別顯眼。"
+        },
+        "en": {
+          "summary": "The richest and finest-grained of Auriga's three Messier open clusters, packed with hundreds of evenly matched stars.",
+          "observing": "Shows as a smooth bright mist in binoculars; a 100 mm or larger scope at medium power turns it into a dense carpet of fine stars anchored by a distinct reddish-orange central star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,500 光年、年齡約 5 億年的 Trumpler II1r 富星疏散星團，包含十餘顆演化紅巨星與數百顆 11 至 13 等主序星。",
+          "observing": "80x–130x 視野層次極佳，中央 9 等紅巨星周圍可見細微的無星暗縫與對稱星鏈；中大口徑下星數遠超 M36 與 M38。"
+        },
+        "en": {
+          "summary": "A rich Trumpler II1r open cluster ~4,500 ly away and ~500 Myr old, containing over a dozen evolved red giants amid hundreds of 11th-to-13th-magnitude stars.",
+          "observing": "At 80x–130x the warm 9th-magnitude central giant sits amid subtle dark lanes and finely packed star streams, far denser than M36 or M38."
+        }
+      }
+    },
+    {
+      "id": "M38",
+      "catalogId": "NGC1912",
+      "kind": "messier",
+      "messier": 38,
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座西北部的開闊疏散星團，較亮的成員星隱約排成十字或希臘字母 π 的形狀。",
+          "observing": "雙筒中為大片柔和霧斑；小口徑望遠鏡低倍即可解析數十顆星點，結構比 M37 鬆散但幾何形狀很有辨識度。"
+        },
+        "en": {
+          "summary": "A broad open cluster in northwestern Auriga whose brighter stars trace a loose cross or Greek letter pi.",
+          "observing": "Visible as a soft wide glow in binoculars; a small telescope at low power resolves dozens of stars in a recognizable cross-like pattern."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,500 光年、年齡約 2.2 億年的 Trumpler II2r 疏散星團，最亮成員為一顆 G0 型黃超巨星。",
+          "observing": "低倍（40x–60x）可同時將南偏西僅約 30 角分的緊密小星團 NGC 1907 納入同視野，形成類似 M35 與 NGC 2158 的大小雙星團對照。"
+        },
+        "en": {
+          "summary": "A Trumpler II2r open cluster roughly 3,500 ly away and ~220 Myr old, led by a yellow G0 giant.",
+          "observing": "A low-power wide field (40x–60x) frames both M38 and the compact neighboring cluster NGC 1907 about 30 arcminutes south-southwest, creating an appealing size contrast."
+        }
+      }
+    },
+    {
+      "id": "M39",
+      "catalogId": "NGC7092",
+      "kind": "messier",
+      "messier": 39,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座東北部大型且疏朗的疏散星團，約三十顆亮星排成大致呈三角形的星群。",
+          "observing": "因為範圍寬達半度以上，雙筒與極低倍廣角望遠鏡的效果遠比高倍望遠鏡好，暗空下肉眼也能察覺微弱光斑。"
+        },
+        "en": {
+          "summary": "A large, loose open cluster in northeastern Cygnus made up of roughly thirty bright stars in a broad triangular outline.",
+          "observing": "Spanning more than half a degree, it looks far better in binoculars or a very low-power wide-field telescope than at high magnification."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離僅約 1,000 光年、年齡約 2.5 至 3 億年的 Trumpler III2p 疏散星團，成員星多為 7 至 10 等 A 型星，幾乎未受嚴重消光。",
+          "observing": "以 20x–40x 保留至少 1.5 度視野最能呈現三角形邊界與內部多組目視雙星；暗空下可順帶留意周邊天鵝座暗星雲（如 B168）背景。"
+        },
+        "en": {
+          "summary": "A nearby (~1,000 ly) Trumpler III2p open cluster ~250–300 Myr old, composed mainly of 7th-to-10th-magnitude A-type stars with little extinction.",
+          "observing": "Use 20x–40x with at least a 1.5-degree field to hold the triangular frame and its several visual doubles cleanly against the Cygnus Milky Way."
+        }
+      }
+    },
+    {
+      "id": "M40",
+      "catalogId": "M040",
+      "kind": "messier",
+      "messier": 40,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座的雙星（Winnecke 4），並非星雲或星團，而是梅西耶查核前人星雲紀錄時留下的兩顆 9 至 10 等恆星。",
+          "observing": "在雙筒中較難分開，用小口徑望遠鏡中倍即可清楚看到兩顆亮度接近、相距不到一角分的成對星點。"
+        },
+        "en": {
+          "summary": "Winnecke 4 in Ursa Major, an optical double star rather than a nebula or cluster, logged by Messier while checking an earlier report.",
+          "observing": "Hard to split in binoculars, but a small telescope at medium power cleanly separates the two nearly matched 9th-to-10th-magnitude stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "Gaia 天體測量確認為無重力束縛的光學雙星（HD 238107 約 9.6 等、HD 238108 約 10.1 等，分離角約 52 角秒），一顆偏黃白、一顆偏淡橘。",
+          "observing": "60x–100x 可輕鬆分離並對比兩星微弱色差；8 吋以上口徑在同視野西側約 11 角分處可順道尋找 12.6 等棒旋星系 NGC 4290。"
+        },
+        "en": {
+          "summary": "Confirmed by Gaia astrometry as an unrelated optical pair (HD 238107 at mag 9.6 and HD 238108 at mag 10.1, separated by ~52 arcseconds).",
+          "observing": "Easily split at 60x–100x with a subtle yellow-white versus pale-orange tint; a 200 mm scope can also pick up the 12.6-magnitude barred spiral NGC 4290 about 11 arcminutes west."
+        }
+      }
+    },
+    {
+      "id": "M41",
+      "catalogId": "NGC2287",
+      "kind": "messier",
+      "messier": 41,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座天狼星正南方約 4 度的明亮疏散星團，是冬季最好找的深空目標之一。",
+          "observing": "把雙筒對準天狼星再往下移動一小段就會看到它；小口徑低倍望遠鏡下可見幾十顆藍白星圍繞中央一顆偏橘黃色的亮星。"
+        },
+        "en": {
+          "summary": "A bright open cluster in Canis Major lying just 4 degrees due south of Sirius, making it one of the easiest winter targets to find.",
+          "observing": "Drop straight south from Sirius with binoculars to spot it; a small telescope at low power shows dozens of blue-white stars around a warm orange-yellow star near the center."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,300 光年、年齡約 1.9 至 2.4 億年的 Trumpler II3m 疏散星團，包含多顆 K 型紅巨星（最亮為 6.9 等 K3 巨星）與約百顆成員星。",
+          "observing": "40x–60x 視場最協調，可辨識多條弧形星列與冷暖星色對比；因赤緯約 -20.8 度，宜在中天附近觀測以減少低空大氣色散。"
+        },
+        "en": {
+          "summary": "A Trumpler II3m open cluster ~2,300 ly away and ~190–240 Myr old, hosting several K-type giants (led by a 6.9-magnitude K3 star) among roughly a hundred members.",
+          "observing": "Magnifications of 40x–60x preserve its 38-arcminute span and highlight the blue-orange star color contrasts; observe near transit to minimize low-altitude dispersion."
+        }
+      }
+    },
+    {
+      "id": "M42",
+      "catalogId": "NGC1976",
+      "kind": "messier",
+      "messier": 42,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座大星雲，位於獵戶腰帶下方的寶劍中央，是全天最亮、最容易觀賞的發射星雲。",
+          "observing": "肉眼就能看到模糊光點，雙筒中呈現展開的雲翼；小口徑望遠鏡即可同時看到大片灰綠雲氣與核心處排成梯形的四顆年輕亮星（四邊形星團）。"
+        },
+        "en": {
+          "summary": "The Great Orion Nebula in Orion's sword, the brightest and most easily observed diffuse emission nebula in the sky.",
+          "observing": "Visible as a fuzzy patch to the naked eye and winged nebulosity in binoculars; even a small telescope shows broad misty arcs around the four tight stars of the Trapezium."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,340 光年的巨型 H II 恆星形成區，主要由 O6 型星 θ¹ Orionis C 電離，[O III] 與 Hα 強度極高，核心動態範圍極大。",
+          "observing": "低倍配 UHC/O III 濾鏡可追蹤向外延伸超過一度的外環雲氣；高倍（150x 以上）無濾鏡於視寧度佳時可在四邊形星團中辨識較暗的 E、F 星。攝影需以長短曝光 HDR 合成避免核心過曝。"
+        },
+        "en": {
+          "summary": "A giant H II star-forming region ~1,340 ly away ionized primarily by the O6 star Theta-1 Orionis C, spanning an extreme brightness range from the Huygens core to outer loops.",
+          "observing": "Low power with a UHC or O III filter traces the outer loops beyond a degree, while unfiltered high power (150x+) in steady seeing reveals the fainter E and F components of the Trapezium; HDR sub-exposures prevent core clipping in imaging."
+        }
+      }
+    },
+    {
+      "id": "M43",
+      "catalogId": "NGC1982",
+      "kind": "messier",
+      "messier": 43,
+      "beginner": {
+        "zh_TW": {
+          "summary": "德梅朗星雲，緊貼在獵戶座大星雲 M42 北側的圓形發射星雲，兩者之間被一條暗塵埃帶隔開。",
+          "observing": "在低倍望遠鏡中與 M42 同框出現，像一顆包著逗號狀亮雲的 7 等星，暗空下很容易辨認它與 M42 之間的暗溝。"
+        },
+        "en": {
+          "summary": "De Mairan's Nebula, a compact emission nebula just north of the Orion Nebula (M42), separated from it by a prominent dark dust lane.",
+          "observing": "Shares the low-power field with M42 as a comma-shaped halo wrapping a 7th-magnitude star, with the dark dividing rift clearly visible."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於獵戶座分子雲複合體的一部份（距離約 1,340 光年），由年輕 B0.5 型變星 NU Orionis 電離，周圍環繞致密暗塵埃殼層。",
+          "observing": "中倍（80x–150x）可清楚觀察東側被塵埃帶截斷的銳利弧緣與西側漸弱的雲氣；因連續譜與反射成分比例較高，UHC 濾鏡效果通常比窄帶 O III 更自然。"
+        },
+        "en": {
+          "summary": "Part of the Orion Molecular Cloud complex (~1,340 ly away), ionized by the young B0.5 variable star NU Orionis and bounded by dense foreground dust.",
+          "observing": "Medium power (80x–150x) sharpens the dark eastern bay cutting into the rounded comma shell; a UHC filter usually preserves its structure better than a narrower O III filter."
+        }
+      }
+    },
+    {
+      "id": "M44",
+      "catalogId": "NGC2632",
+      "kind": "messier",
+      "messier": 44,
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座中央的蜂巢星團（鬼宿星團），距離很近且視直徑將近三個滿月寬。",
+          "observing": "暗空下肉眼像一團白色小雲，用雙筒望遠鏡觀賞效果最好，幾十顆 6 至 8 等星填滿視野，一般望遠鏡反而容易放大過頭。"
+        },
+        "en": {
+          "summary": "The Beehive Cluster (Praesepe) in the center of Cancer, a nearby open cluster nearly three full moons across.",
+          "observing": "Looks like a pale misty cloud to the naked eye under dark skies and shines best in binoculars, where dozens of 6th-to-8th-magnitude stars fill the field."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 610 光年、年齡約 6 至 7 億年的 Trumpler II2m 疏散星團，包含多顆橘黃色紅巨星與超過千顆確認成員星，與畢宿星團年齡及空間運動相近。",
+          "observing": "雙筒或極短焦廣角鏡（15x–30x、視野 2 度以上）最能完整呈現星團與中央三角形星群；可留意幾顆 K 型巨星（如 ε Cnc 鄰近星）的暖色調與多對廣角雙星。"
+        },
+        "en": {
+          "summary": "A nearby (~610 ly) Trumpler II2m open cluster ~600–700 Myr old sharing a similar age and space motion with the Hyades, containing several orange giants among over a thousand members.",
+          "observing": "Use binoculars or a wide-field refractor at 15x–30x (2+ degree field) to capture the full span, noting the warm K-type giants and numerous wide visual pairs."
+        }
+      }
+    },
+    {
+      "id": "M45",
+      "catalogId": "Mel022",
+      "kind": "messier",
+      "messier": 45,
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座的昴宿星團（七姊妹星團），是全天最著名、肉眼最容易認出的疏散星團。",
+          "observing": "肉眼通常能數出六到七顆排成小勺狀的藍白亮星；用雙筒一看會立刻多出數十顆細星，非常適合入門觀測。"
+        },
+        "en": {
+          "summary": "The Pleiades (Seven Sisters) in Taurus, the most famous and immediately recognizable naked-eye open cluster in the sky.",
+          "observing": "Six or seven blue-white stars form a tiny dipper to the naked eye; binoculars immediately multiply the count to dozens of crisp stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 444 光年、年齡約 1.15 億年的年輕 Trumpler I3rn 疏散星團，正穿越一片星際塵埃雲，產生包圍亮星（尤以 Merope 周圍最著稱）的藍色反射星雲。",
+          "observing": "在透明極佳的暗空下，4 至 8 吋口徑低倍用乾淨光學與偏視可察覺 Merope（23 Tau）南側的扇狀反射星雲 NGC 1435；切勿使用窄頻星雲濾鏡，否則會把連續譜反射光一併濾掉。"
+        },
+        "en": {
+          "summary": "A young (~115 Myr) Trumpler I3rn cluster ~444 ly away passing through an interstellar dust cloud that produces blue reflection nebulosity, strongest around Merope.",
+          "observing": "Under transparent dark skies with clean optics, 100–200 mm scopes at low power can detect the Merope Nebula (NGC 1435) using averted vision; avoid narrowband filters, which suppress reflection continuum."
+        }
+      }
+    },
+    {
+      "id": "M46",
+      "catalogId": "NGC2437",
+      "kind": "messier",
+      "messier": 46,
+      "beginner": {
+        "zh_TW": {
+          "summary": "船尾座非常豐富的疏散星團，與西側鄰近的 M47 構成冬季南天精彩的雙星團組合。",
+          "observing": "雙筒中像一團細密的圓霧；4 吋以上望遠鏡在中倍下可看到上百顆亮度接近的細星均勻分布，像灑了一層細砂。"
+        },
+        "en": {
+          "summary": "A rich, finely powdered open cluster in Puppis forming a classic winter pair with nearby M47 just to the west.",
+          "observing": "Appears as a smooth round glow in binoculars; a 100 mm or larger telescope at medium power resolves over a hundred uniform faint stars across the face."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,400 光年、年齡約 2.5 億年的 Trumpler II2r 疏散星團；北緣視線方向疊加了一顆前景行星狀星雲 NGC 2438（距離約 2,900 光年，並非物理成員）。",
+          "observing": "6 至 8 吋口徑在 100x–150x 可在星團北側清楚辨認環狀小光圈 NGC 2438，加上 O III 或 UHC 濾鏡後行星狀星雲會立刻從星點背景中跳出來。"
+        },
+        "en": {
+          "summary": "A Trumpler II2r open cluster ~5,400 ly away and ~250 Myr old, with the foreground planetary nebula NGC 2438 (~2,900 ly away) superposed on its northern edge.",
+          "observing": "A 150–200 mm scope at 100x–150x shows NGC 2438 as a tiny smoky ring among the cluster stars, and slipping in an O III or UHC filter makes the planetary pop immediately."
+        }
+      }
+    },
+    {
+      "id": "M47",
+      "catalogId": "NGC2422",
+      "kind": "messier",
+      "messier": 47,
+      "beginner": {
+        "zh_TW": {
+          "summary": "船尾座明亮而疏朗的疏散星團，就在 M46 西邊約 1.3 度處。",
+          "observing": "雙筒就能清楚分開十多顆明亮的藍白星；與隔壁星點細密偏暗的 M46 放在同一視野裡對比，兩者個性截然不同。"
+        },
+        "en": {
+          "summary": "A bright, coarse open cluster in Puppis sitting about 1.3 degrees west of M46.",
+          "observing": "Binoculars cleanly separate a dozen or more bright blue-white stars, making a vivid contrast with the finer, mistier M46 right next door."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,600 光年、年齡約 7,800 萬年的 Trumpler II3m 疏散星團，包含約五十顆成員星與顯眼的多星系統 Σ1121。",
+          "observing": "用雙筒或 30x 廣角鏡可同時將 M47、M46 及東北方的疏散星團 NGC 2423 一併收錄；中倍可拆解中央亮雙星 Σ1121（分離角約 7.4 角秒）。"
+        },
+        "en": {
+          "summary": "A Trumpler II3m open cluster ~1,600 ly away and ~78 Myr old, featuring roughly fifty members and the prominent double star Struve 1121.",
+          "observing": "Binoculars or 30x wide-field optics frame M47, M46, and nearby NGC 2423 together; medium power neatly splits central double Struve 1121 (7.4 arcseconds)."
+        }
+      }
+    },
+    {
+      "id": "M48",
+      "catalogId": "NGC2548",
+      "kind": "messier",
+      "messier": 48,
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座西端的大型疏散星團，暗空下肉眼隱約可見微弱星斑。",
+          "observing": "雙筒中就是一片明亮寬闊的星群；小口徑低倍望遠鏡下可見數十顆星點聚集成略帶三角形的輪廓，中央幾顆亮星排成明顯弧線。"
+        },
+        "en": {
+          "summary": "A large open cluster at the western end of Hydra, faintly visible to the naked eye under dark skies.",
+          "observing": "Shows as a generous, bright star group in binoculars; a small telescope at low power reveals dozens of stars forming a loose triangle with a bright central arc."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,500 光年、年齡約 3 至 4 億年的 Trumpler I2r 疏散星團，視直徑將近一度，因梅西耶原始紀錄赤緯抄錯 4 度而曾被誤認遺失。",
+          "observing": "35x–60x 廣角目鏡最能呈現其寬廣外暈與中央三顆 8 等星構成的亮鏈，以及多顆 9 至 11 等成員星的層次分布。"
+        },
+        "en": {
+          "summary": "A Trumpler I2r open cluster ~2,500 ly away and ~300–400 Myr old spanning nearly a degree, historically misplotted by 4 degrees in declination in Messier's original list.",
+          "observing": "Wide-field magnifications of 35x–60x capture its broad outer halo and the bright central chain of 8th-magnitude stars."
+        }
+      }
+    },
+    {
+      "id": "M49",
+      "catalogId": "NGC4472",
+      "kind": "messier",
+      "messier": 49,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團中最亮的巨型橢圓星系，也是人類歷史上第一個在室女座星系團中被發現的成員。",
+          "observing": "在雙筒中為小而清楚的霧點；小口徑望遠鏡中倍下呈均勻明亮的圓橢球，核心集中、外暈柔和漸淡。"
+        },
+        "en": {
+          "summary": "The brightest galaxy in the Virgo Cluster, a giant elliptical and the first Virgo Cluster member ever discovered.",
+          "observing": "Shows as a tidy hazy spot in binoculars; a small telescope at medium power reveals a smooth, bright oval fading gently from a concentrated core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,600 萬光年的 E2 巨型橢圓星系，主導室女座星系團南部次群，擁有約六千個球狀星團與豐富 X 射線熱氣暈。",
+          "observing": "8 吋以上口徑於中倍可在同區域順訪鄰近較暗星系 NGC 4470 與 NGC 4464，並在 M49 外緣留意前景 13 等星造成的視覺干擾。"
+        },
+        "en": {
+          "summary": "A giant E2 elliptical ~56 million ly away dominating the southern subcluster of Virgo, surrounded by roughly six thousand globular clusters and a hot X-ray halo.",
+          "observing": "In 200 mm and larger scopes, look for fainter neighboring galaxies NGC 4470 and NGC 4464 in the same field, plus a 13th-magnitude foreground star near M49's rim."
+        }
+      }
+    },
+    {
+      "id": "M50",
+      "catalogId": "NGC2323",
+      "kind": "messier",
+      "messier": 50,
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座的疏散星團，位於天狼星與南河三連線的偏南側，外觀略呈心形或箭頭狀。",
+          "observing": "雙筒中是一團明顯的霧斑；小口徑望遠鏡低中倍下可解析數十顆星點，南側有一顆偏紅色的 8 等星點綴。"
+        },
+        "en": {
+          "summary": "An open cluster in Monoceros roughly between Sirius and Procyon, often described as heart- or arrowhead-shaped.",
+          "observing": "Visible as a clear misty patch in binoculars; a small telescope at low-medium power resolves dozens of stars accented by a reddish 8th-magnitude star toward the south."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,900 光年、年齡約 1.4 億年的 Trumpler II3m 疏散星團，成員星約兩百顆，中央星密度顯著高於外圍。",
+          "observing": "50x–90x 可清楚勾勒出心形／箭頭狀星列與南緣的 M 型紅巨星色澤對比；附近銀河星場背景豐富，暗空下立體感佳。"
+        },
+        "en": {
+          "summary": "A Trumpler II3m open cluster ~2,900 ly away and ~140 Myr old containing roughly two hundred stars with a noticeably denser center.",
+          "observing": "At 50x–90x the heart-shaped outline and the color contrast of the southern M-type red giant stand out cleanly against the Monoceros Milky Way."
+        }
+      }
+    },
+    {
+      "id": "M51",
+      "catalogId": "NGC5194",
+      "kind": "messier",
+      "messier": 51,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座著名的渦狀星系，就在北斗七星斗柄末端搖光星旁，與北側較小的伴星系 NGC 5195 正在潮汐交互作用。",
+          "observing": "雙筒與小口徑望遠鏡中像一對相連的圓形霧球；在暗空下用 6 至 8 吋以上望遠鏡，就能開始看出環繞主核心的螺旋結構。"
+        },
+        "en": {
+          "summary": "The Whirlpool Galaxy in Canes Venatici near the end of the Big Dipper's handle, interacting tidally with its smaller companion NGC 5195.",
+          "observing": "Shows as a pair of touching fuzzy glows in binoculars and small scopes; under dark skies, 150–200 mm telescopes begin to trace the sweeping spiral arms around the main core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,800 萬光年的 SA(s)bc 正面宏偉設計螺旋星系，與透鏡／不規則伴星系 NGC 5195 以潮汐物質橋相連，是史上第一個被目視繪出旋臂的星系。",
+          "observing": "8 至 10 吋以上口徑於暗空下（100x–160x）可清楚追蹤兩條主旋臂、內側暗塵帶與連接 NGC 5195 的星橋；長曝光攝影可呈現外圍微弱潮汐尾與大量 H II 結。"
+        },
+        "en": {
+          "summary": "A classic grand-design SA(s)bc spiral ~28 million ly away linked by a tidal bridge to NGC 5195, and the first galaxy whose spiral structure was sketched visually.",
+          "observing": "Under dark skies, 200–250 mm scopes at 100x–160x trace both major spiral arms, inner dust lanes, and the bridge to NGC 5195; deep imaging reveals faint outer tidal plumes and abundant H II knots."
+        }
+      }
+    },
+    {
+      "id": "M52",
+      "catalogId": "NGC7654",
+      "kind": "messier",
+      "messier": 52,
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座西緣密集而整齊的疏散星團，像一小片鑲嵌在銀河中的細碎星盤。",
+          "observing": "雙筒中呈精巧小霧斑；小口徑望遠鏡在中倍下就能看到數十顆細星聚集，西南邊緣有一顆偏黃橘色的 8 等亮星非常醒目。"
+        },
+        "en": {
+          "summary": "A rich, tidy open cluster on the western edge of Cassiopeia, sitting like a finely powdered star patch in the Milky Way.",
+          "observing": "Shows as a neat fuzzy knot in binoculars; a small telescope at medium power resolves dozens of faint stars anchored by a bright yellow-orange 8th-magnitude star on the southwestern rim."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,600 光年、年齡約 1.5 億年的 Trumpler I2r 疏散星團，西南緣亮星為 F7 超巨星（前景或外圍成員），視場西南約 35 角分處即為氣泡星雲 NGC 7635。",
+          "observing": "80x–130x 可展現扇形星點密度與中央微弱空洞；中焦距廣角攝影極適合將 M52 與發射星雲 NGC 7635（氣泡星雲）一同構圖。"
+        },
+        "en": {
+          "summary": "A Trumpler I2r open cluster ~4,600 ly away and ~150 Myr old, flanked on its southwest edge by a bright F7 supergiant and lying just 35 arcminutes northeast of the Bubble Nebula (NGC 7635).",
+          "observing": "Magnifications of 80x–130x highlight its fan-like star density and subtle central gap; wide-field imaging pairs M52 cleanly with the emission nebula NGC 7635."
+        }
+      }
+    },
+    {
+      "id": "M53",
+      "catalogId": "NGC5024",
+      "kind": "messier",
+      "messier": 53,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部遙遠而明亮的球狀星團，鄰近 4 等星 α Comae Berenices（周鼎一）附近。",
+          "observing": "雙筒中是清晰的圓形霧點；小口徑望遠鏡呈現緊密亮核與平滑外暈，需要 6 至 8 吋口徑較容易在邊緣解析出細微星點。"
+        },
+        "en": {
+          "summary": "A distant yet bright globular cluster in southern Coma Berenices, located near the 4th-magnitude star Alpha Comae Berenices.",
+          "observing": "Visible as a crisp round haze in binoculars; small scopes show a bright core and smooth halo, while 150–200 mm apertures begin resolving fine stars around the rim."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 58,000 光年的 V 級低金屬豐度外銀暈球狀星團，是距離地球最遠的梅西耶球狀星團之一。",
+          "observing": "8 吋以上於 150x–200x 可解析外暈微星與略帶毛躁感的核心；東南方約 1 度處可順道尋找極為鬆散暗淡的球狀星團 NGC 5053 作強烈對比。"
+        },
+        "en": {
+          "summary": "A metal-poor Class V outer-halo globular roughly 58,000 ly away, one of the most distant globular clusters in the Messier list.",
+          "observing": "Apertures of 200 mm at 150x–200x resolve delicate outer stars around a granular core; hop a degree southeast to challenge the ultra-loose companion globular NGC 5053."
+        }
+      }
+    },
+    {
+      "id": "M54",
+      "catalogId": "NGC6715",
+      "kind": "messier",
+      "messier": 54,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座茶壺底部附近小而緊密的球狀星團，實際上是屬於人馬座矮橢球星系核心的河外球狀星團。",
+          "observing": "因距離非常遙遠，在雙筒和小口徑望遠鏡中只像一顆模糊的小圓星斑，幾乎無法解析出個別恆星。"
+        },
+        "en": {
+          "summary": "A small, dense globular cluster near the base of the Sagittarius teapot that actually belongs to the core of the Sagittarius Dwarf Spheroidal Galaxy.",
+          "observing": "Its great distance makes it appear as a tiny, tight fuzzy spot in binoculars and small telescopes, resisting resolution into individual stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 87,400 光年的 III 級極高集中度球狀星團，位於正被銀河系潮汐瓦解的人馬座矮星系核區，也是第一個被確認起源於銀河系外的梅西耶球狀星團。",
+          "observing": "8 至 10 吋口徑呈高表面亮度的緊密圓核與窄外暈，即使 12 吋以上也僅在極外緣隱約察覺極微弱顆粒；附近可與 M69、M70 一同串聯觀測。"
+        },
+        "en": {
+          "summary": "A dense Class III globular ~87,400 ly away sitting at the nucleus of the tidally disrupting Sagittarius Dwarf Spheroidal Galaxy, the first extragalactic globular recognized in the Messier catalogue.",
+          "observing": "Shows a bright, tight core and compact halo in 200–250 mm scopes, with only the barest hint of outer granularity even in 300 mm apertures; pair with nearby M69 and M70."
+        }
+      }
+    },
+    {
+      "id": "M55",
+      "catalogId": "NGC6809",
+      "kind": "messier",
+      "messier": 55,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座東部大而開闊的球狀星團，表面亮度柔和均勻，結構相當鬆散。",
+          "observing": "在雙筒中為頗大的圓形霧球；因赤緯偏南且外暈柔和，需要較透明的南方低空，4 至 6 吋望遠鏡在中倍下就能看到細碎星點。"
+        },
+        "en": {
+          "summary": "A large, open globular cluster in eastern Sagittarius with a broad, gentle glow and loose structure.",
+          "observing": "Appears as a generous round haze in binoculars; transparent southern skies help it stand out, and 100–150 mm scopes resolve fine stars across its wide face."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 17,600 光年的 XI 級極鬆散球狀星團，缺乏尖銳星核，視直徑約 19 角分，最亮成員約 11 等。",
+          "observing": "6 至 8 吋口徑在 80x–140x 即可將整個星團均勻解析成細星海，視野呈現近似緻密疏散星團的開闊質感；對低空煙霾敏感，宜選中天前後觀測。"
+        },
+        "en": {
+          "summary": "A very loose Class XI globular ~17,600 ly away lacking a sharp core, spanning ~19 arcminutes with brightest stars near 11th magnitude.",
+          "observing": "Resolves evenly across the entire face at 80x–140x in 150–200 mm scopes, almost resembling a rich open cluster; sensitive to southern haze, so catch it near transit."
+        }
+      }
+    },
+    {
+      "id": "M56",
+      "catalogId": "NGC6779",
+      "kind": "messier",
+      "messier": 56,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天琴座東南部的球狀星團，剛好位於天琴座 γ 星與天鵝座輦道增七（Albireo）的連線中點附近。",
+          "observing": "雙筒中為偏暗的小圓光點；小口徑望遠鏡可見均勻柔和的星霧嵌在密集銀河星點中，6 吋以上才較容易解析外圈星點。"
+        },
+        "en": {
+          "summary": "A globular cluster in southeastern Lyra positioned neatly halfway between Gamma Lyrae and Albireo.",
+          "observing": "Shows as a small, modest glow in binoculars; small telescopes reveal a soft misty ball set amid a rich Milky Way star field, with 150 mm scopes beginning to resolve its edge."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 32,900 光年的 X 級鬆散球狀星團，核心集中度低且呈逆行銀暈軌道，最亮巨星約 13 等。",
+          "observing": "8 吋以上口徑於 150x–200x 可解析數十顆細星散布於柔和霧暈中；背景豐富的天琴—天鵝銀河前景星讓它在目鏡中呈現立體層次。"
+        },
+        "en": {
+          "summary": "A loose Class X globular ~32,900 ly away on a retrograde halo orbit, with low central concentration and brightest giants around 13th magnitude.",
+          "observing": "Apertures of 200 mm at 150x–200x resolve dozens of fine stars across an even, uncondensed glow set richly against Milky Way field stars."
+        }
+      }
+    },
+    {
+      "id": "M57",
+      "catalogId": "NGC6720",
+      "kind": "messier",
+      "messier": 57,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天琴座的環狀星雲，像一枚懸在星空中的小煙圈，是北天最容易辨認的行星狀星雲之一。",
+          "observing": "就在天琴座底邊兩顆亮星的中間，定位極為直覺；小口徑望遠鏡低倍像顆略模糊的星點，換到中倍以上就能清楚看見中空的環狀外形。"
+        },
+        "en": {
+          "summary": "The Ring Nebula in Lyra, a classic smoke-ring planetary nebula positioned right between the bottom two stars of Lyra's parallelogram.",
+          "observing": "Easy to locate; looks like a slightly soft star at low power, then opens into a crisp, hollow oval ring at medium-to-high magnification even in a small telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,570 光年的桶狀雙極行星狀星雲（我們幾乎沿極軸俯視），表面亮度高，中央白矮星視星等約 15.3 等。",
+          "observing": "6 至 8 吋口徑於 150x–250x 可見橢圓環兩端略暗、兩側較亮的不均勻明暗與環內淡薄光霧；UHC/O III 濾鏡可壓暗背景，12 吋以上極佳視寧度下才適合挑戰 15.3 等中央星，東側鄰近 15 等星系 IC 1296。"
+        },
+        "en": {
+          "summary": "A barrel-shaped planetary nebula ~2,570 ly away viewed nearly pole-on, featuring high surface brightness and a ~15.3-magnitude central white dwarf.",
+          "observing": "At 150x–250x in 150–200 mm scopes the oval ring shows brighter flanks, slightly pinched ends, and faint interior haze; spotting the 15.3-magnitude central star typically takes 300 mm+ apertures in steady seeing."
+        }
+      }
+    },
+    {
+      "id": "M58",
+      "catalogId": "NGC4579",
+      "kind": "messier",
+      "messier": 58,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團中較亮的棒旋星系之一，位於馬克萊恩星系鏈東側區域。",
+          "observing": "在小口徑望遠鏡中呈現明亮圓核與微弱橢圓外暈，需要暗空與中倍偏視才能拉出外圍輪廓。"
+        },
+        "en": {
+          "summary": "One of the brighter barred spiral galaxies in the Virgo Cluster, lying east of Markarian's Chain.",
+          "observing": "Appears in small telescopes as a bright rounded core with a subtle oval halo; dark skies and averted vision at medium power extend the outer envelope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 6,200 萬光年的 SAB(rs)b 棒旋星系，屬低電離核發射線區（LINER）與塞佛特 1.9 型活躍星系核。",
+          "observing": "8 至 10 吋以上口徑於暗空下中倍可見星系核心沿東西向略微拉長的棒狀亮帶與柔和外盤；東南方約半度可順道尋找交互作用星系對 NGC 4567/4568（蝴蝶星系）。"
+        },
+        "en": {
+          "summary": "An SAB(rs)b barred spiral ~62 million ly away hosting an active LINER/Seyfert 1.9 nucleus.",
+          "observing": "In 200–250 mm scopes under dark skies, medium power hints at an east-west central bar inside a soft disk; drop half a degree south for the interacting galaxy pair NGC 4567/4568."
+        }
+      }
+    },
+    {
+      "id": "M59",
+      "catalogId": "NGC4621",
+      "kind": "messier",
+      "messier": 59,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團東部的橢圓星系，常與東側約 25 角分外更亮的 M60 同框觀測。",
+          "observing": "小口徑望遠鏡中像一顆柔和拉長的小光斑，比隔壁的 M60 體積小且略暗，兩者可放在同一低倍視野裡比較。"
+        },
+        "en": {
+          "summary": "An elliptical galaxy on the eastern side of the Virgo Cluster, commonly paired in the eyepiece with brighter M60 just 25 arcminutes east.",
+          "observing": "Shows as a modest, noticeably oval glow in small telescopes—smaller and slightly fainter than neighboring M60, which fits easily in the same low-power field."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,000 萬光年的 E5 橢圓星系，核心擁有反向自轉的內盤結構與約兩千個球狀星團。",
+          "observing": "8 吋以上口徑低中倍可同時框入 M59、M60 與伴星系 NGC 4647；M59 南北向約 3:2 的橢圓比例在 120x 下比偏圓的 M60 更為明顯。"
+        },
+        "en": {
+          "summary": "An E5 elliptical ~50 million ly away containing a counter-rotating inner disk and roughly two thousand globular clusters.",
+          "observing": "A low-medium power field in a 200 mm scope frames M59 alongside M60 and NGC 4647, highlighting M59's clear north-south elongation compared with rounder M60."
+        }
+      }
+    },
+    {
+      "id": "M60",
+      "catalogId": "NGC4649",
+      "kind": "messier",
+      "messier": 60,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團東部大型明亮的巨型橢圓星系，緊鄰一個較暗的螺旋星系 NGC 4647。",
+          "observing": "小口徑望遠鏡即可清楚看到明亮飽滿的圓橢光暈，與西側的 M59 同框觀測相當省力。"
+        },
+        "en": {
+          "summary": "A large, bright giant elliptical galaxy on the eastern flank of the Virgo Cluster, paired closely with the fainter spiral NGC 4647.",
+          "observing": "Clearly visible in small telescopes as a plump, bright oval glow, easily framed together with M59 to the west."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,500 萬光年的 E2 巨型橢圓星系，中心擁有約 45 億倍太陽質量的超大質量黑洞；與西北方僅 2.5 角分的 Sc 螺旋星系 NGC 4647 組成 Arp 116。",
+          "observing": "8 吋以上口徑在暗空下 100x–150x 可在 M60 西北緣清楚分離出低表面亮度的伴星系 NGC 4647，兩者圓亮與淡扁的外觀形成鮮明對照。"
+        },
+        "en": {
+          "summary": "A giant E2 elliptical ~55 million ly away harboring a ~4.5-billion-solar-mass black hole, paired with the Sc spiral NGC 4647 just 2.5 arcminutes northwest (Arp 116).",
+          "observing": "Under dark skies, 200 mm scopes at 100x–150x separate the faint, diffuse glow of NGC 4647 just off M60's northwestern rim."
+        }
+      }
+    },
+    {
+      "id": "M61",
+      "catalogId": "NGC4303",
+      "kind": "messier",
+      "messier": 61,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團南部的正面螺旋星系，外型接近圓形，以頻繁爆發超新星而聞名。",
+          "observing": "小口徑望遠鏡在暗空下可見一團柔和的圓形光斑與略亮中心；因整體表面亮度不算高，光害區會顯得較淡。"
+        },
+        "en": {
+          "summary": "A face-on spiral galaxy in the southern Virgo Cluster, nearly circular in outline and noted for its frequent supernovae.",
+          "observing": "Shows as a soft round haze with a slightly brighter center in small telescopes under dark skies; light pollution washes out its outer disk quickly."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,250 萬光年的 SAB(rs)bc 星暴螺旋星系，歷史上已記錄超過八顆超新星，核心具活躍星系核與內環結構。",
+          "observing": "8 至 10 吋口徑在暗空下 120x–160x 可察覺核心周圍略帶斑駁的圓盤與北側微弱旋臂弧，同視野附近另有多個 12 至 13 等伴星系（如 NGC 4301）。"
+        },
+        "en": {
+          "summary": "An SAB(rs)bc starburst spiral ~52.5 million ly away with an active nucleus and more than eight recorded supernovae.",
+          "observing": "Under dark skies, 200–250 mm scopes at 120x–160x reveal subtle mottling across the face-on disk and hints of its inner spiral structure, with faint companions like NGC 4301 nearby."
+        }
+      }
+    },
+    {
+      "id": "M62",
+      "catalogId": "NGC6266",
+      "kind": "messier",
+      "messier": 62,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座極南緣靠近天蠍座邊界的球狀星團，外觀明顯不對稱。",
+          "observing": "雙筒中像一顆清楚的小圓光斑；小口徑望遠鏡可見明亮緊縮的核心，因位置偏南，需要在南方地平線開闊的暗空下觀測。"
+        },
+        "en": {
+          "summary": "A globular cluster on the southernmost border of Ophiuchus next to Scorpius, notable for its slightly lopsided shape.",
+          "observing": "Appears as a neat round glow in binoculars; small telescopes show a bright, concentrated core, best viewed when the southern sky is clear and unobstructed."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 22,200 光年、距銀心僅約 6,100 光年的 IV 級核心坍縮球狀星團，受強大銀心潮汐力影響，東南側輪廓比西北側更緊縮。",
+          "observing": "8 吋以上於 150x–200x 可解析外暈細星並觀察核心略偏東南的不對稱結構；赤緯約 -30.1 度，宜趁中天前後大氣品質佳時觀測。"
+        },
+        "en": {
+          "summary": "A core-collapsed Class IV globular ~22,200 ly away and only ~6,100 ly from the Galactic center, its southeastern side visibly compressed by tidal forces.",
+          "observing": "Apertures of 200 mm at 150x–200x begin resolving outer stars and show the off-center asymmetry; observe near culmination given its -30 degree declination."
+        }
+      }
+    },
+    {
+      "id": "M63",
+      "catalogId": "NGC5055",
+      "kind": "messier",
+      "messier": 63,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座的向日葵星系，是一個外型飽滿、旋臂細密纏繞的螺旋星系。",
+          "observing": "雙筒在暗空下可見橢圓霧斑；小口徑望遠鏡即可看清明亮核心與向外延伸的柔和橢圓星系盤，北側緊鄰一顆 8 等前景星。"
+        },
+        "en": {
+          "summary": "The Sunflower Galaxy in Canes Venatici, a bright spiral galaxy wrapped in many short, tightly wound spiral segments.",
+          "observing": "Visible as a soft oval in binoculars under dark skies; small telescopes show a bright core and smooth oval halo framed by an 8th-magnitude foreground star to the north."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,900 萬光年的 SA(rs)bc 絮狀螺旋星系（flocculent spiral），屬於 M51 星系群，不具兩條主臂而是由大量短旋臂段組成。",
+          "observing": "8 至 10 吋以上口徑於暗空下 120x–180x 可察覺盤面微細的斑駁顆粒感與近核心暗帶；長曝光攝影可呈現其向日葵般的細碎旋臂紋理與極暗外星流。"
+        },
+        "en": {
+          "summary": "A flocculent SA(rs)bc spiral ~29 million ly away in the M51 Group, characterized by numerous short spiral segments rather than two dominant arms.",
+          "observing": "Under dark skies, 200–250 mm scopes at 120x–180x pick up subtle granular mottling across the disk; deep imaging brings out its classic sunflower texture and faint outer stellar streams."
+        }
+      }
+    },
+    {
+      "id": "M64",
+      "catalogId": "NGC4826",
+      "kind": "messier",
+      "messier": 64,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座的黑眼星系，因明亮核心旁橫亙著一條濃密彎月形暗塵埃帶而得名。",
+          "observing": "表面亮度相當高，雙筒中即可見到明顯橢圓光斑；4 至 6 吋望遠鏡在暗空下就能在核心一側察覺那道暗色缺口。"
+        },
+        "en": {
+          "summary": "The Black Eye Galaxy in Coma Berenices, named for the prominent dark crescent of dust hugging one side of its bright nucleus.",
+          "observing": "High surface brightness makes it an easy oval in binoculars; a 100–150 mm telescope under dark skies begins to show the dark dust notch beside the core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,730 萬光年的 (R)SA(rs)ab 螺旋星系，外盤氣體自轉方向與內盤恆星相反，顯示過去曾吞併一個小型伴星系。",
+          "observing": "6 至 8 吋口徑在 120x–180x 下即可清楚呈現緊貼星核東北側的弧形黑眼塵埃帶，周圍平滑外暈反差柔和，是極少數中小口徑就能直接目視塵埃帶的星系。"
+        },
+        "en": {
+          "summary": "An (R)SA(rs)ab spiral ~17.3 million ly away whose outer gas disk rotates opposite to its inner stars, pointing to a past merger with a satellite galaxy.",
+          "observing": "In 150–200 mm scopes at 120x–180x the curved dark dust lane stands out sharply against the bright core, making it one of the easiest extragalactic dust features to see visually."
+        }
+      }
+    },
+    {
+      "id": "M65",
+      "catalogId": "NGC3623",
+      "kind": "messier",
+      "messier": 65,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座三星系（Leo Triplet）成員之一，與相鄰的 M66 及 NGC 3628 構成春季著名的星系三人組。",
+          "observing": "小口徑望遠鏡在低中倍下可把 M65 和較亮的 M66 同時收進視野；M65 外型較細長整齊，呈南北向梭形光斑。"
+        },
+        "en": {
+          "summary": "A member of the Leo Triplet, forming a famous spring galaxy trio together with neighboring M66 and NGC 3628.",
+          "observing": "A small telescope at low-medium power frames both M65 and brighter M66 together; M65 appears as a neat, slender north-south spindle."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,500 萬光年的 SAB(rs)a 緊密螺旋星系，傾角大、塵埃與新星形成活動遠少於受潮汐擾動的鄰居 M66。",
+          "observing": "8 吋以上口徑在暗空下 100x–150x 可見平滑明亮的星核與東緣微弱塵埃帶；低倍廣角可同時將 M65、M66 與北方側視的 NGC 3628 三者完整構圖。"
+        },
+        "en": {
+          "summary": "A tightly wound SAB(rs)a spiral ~35 million ly away, tilted steeply and far less disturbed in dust and star formation than its neighbor M66.",
+          "observing": "Under dark skies, 200 mm scopes at 100x–150x show a smooth bright nucleus and subtle eastern dust lane; a wide low-power field unites M65, M66, and edge-on NGC 3628."
+        }
+      }
+    },
+    {
+      "id": "M66",
+      "catalogId": "NGC3627",
+      "kind": "messier",
+      "messier": 66,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座三星系中最明亮、體積最大的螺旋星系，就在 M65 東南方約 20 角分處。",
+          "observing": "雙筒在暗空下可與 M65 一同辨認；小口徑望遠鏡可見偏亮的長橢圓核心與較寬厚的外暈，比旁邊的 M65 更顯眼。"
+        },
+        "en": {
+          "summary": "The brightest and largest galaxy of the Leo Triplet, sitting about 20 arcminutes southeast of M65.",
+          "observing": "Visible alongside M65 in binoculars under dark skies; small telescopes reveal a brighter, broader oval glow with a prominent core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,100 萬光年的 SAB(s)b 棒旋星系，受鄰近 M65 與 NGC 3628 引力交互作用影響，旋臂呈現明顯不對稱並帶有大量塵埃與恆星形成區。",
+          "observing": "8 至 10 吋口徑於暗空下 120x–180x 可見拉長的中央棒狀亮核、斑駁盤面與朝北／南彎折的粗壯旋臂，視覺細節比 M65 豐富得多。"
+        },
+        "en": {
+          "summary": "An SAB(s)b barred spiral ~31 million ly away whose asymmetric arms and heavy dust lanes reflect tidal encounters with M65 and NGC 3628.",
+          "observing": "Apertures of 200–250 mm at 120x–180x under dark skies show an elongated central bar, mottled inner disk, and hints of its warped spiral arms."
+        }
+      }
+    },
+    {
+      "id": "M67",
+      "catalogId": "NGC2682",
+      "kind": "messier",
+      "messier": 67,
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座南部的古老疏散星團，與同星座著名的蜂巢星團 M44 相比更緊湊、星點也更柔和細密。",
+          "observing": "雙筒中呈均勻的小圓霧斑；小口徑望遠鏡在中倍下就能看到數十顆亮度相近的暖色星點聚集成一片柔和星群。"
+        },
+        "en": {
+          "summary": "An ancient open cluster in southern Cancer, far more compact and finely grained than the nearby Beehive Cluster (M44).",
+          "observing": "Appears as a tidy misty glow in binoculars; a small telescope at medium power resolves dozens of warm, evenly matched stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,800 光年、年齡高達約 35 至 40 億年的 Trumpler II2m 疏散星團，化學組成與年齡接近太陽，是研究類太陽恆星演化的重要基準。",
+          "observing": "60x–110x 視野下可解析超過百顆 10 至 13 等星，包含明顯偏黃橘色的紅巨星與若干藍離散星；位於星系銀緯偏高處，背景干擾少、對比清晰。"
+        },
+        "en": {
+          "summary": "A Trumpler II2m open cluster ~2,800 ly away and ~3.5–4 billion years old, closely matching the Sun's age and metallicity and serving as a benchmark for solar-type stellar evolution.",
+          "observing": "At 60x–110x well over a hundred 10th-to-13th-magnitude stars emerge cleanly against a quiet high-Galactic-latitude background, mixing yellow-orange giants with blue stragglers."
+        }
+      }
+    },
+    {
+      "id": "M68",
+      "catalogId": "NGC4590",
+      "kind": "messier",
+      "messier": 68,
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座南部的球狀星團，位於烏鴉座最南邊兩顆亮星下方不遠處。",
+          "observing": "因赤緯偏南，在北半球中緯度高度較低；雙筒中呈柔和圓霧點，4 至 6 吋望遠鏡在南方透明度佳時可開始解析外緣細星。"
+        },
+        "en": {
+          "summary": "A globular cluster in southern Hydra sitting just south of the lower stars of Corvus.",
+          "observing": "Stays fairly low from northern mid-latitudes; shows as a soft round haze in binoculars, while 100–150 mm telescopes begin resolving outer stars when the southern horizon is clear."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 33,600 光年的 X 級鬆散低金屬豐度球狀星團，核心集中度低，包含約四十顆變星與大量 12 至 14 等紅巨星。",
+          "observing": "6 至 8 吋口徑於中天前後以 120x–180x 可解析至接近核心，星點分布均勻柔和；東北側有一顆偏亮的 5 等前景星提供定位參考。"
+        },
+        "en": {
+          "summary": "A loose, metal-poor Class X globular ~33,600 ly away with low central concentration and about forty known variables.",
+          "observing": "Observed near culmination, 150–200 mm scopes at 120x–180x resolve evenly across much of its face without a harsh core; a 5th-magnitude star lies nearby to the northeast."
+        }
+      }
+    },
+    {
+      "id": "M69",
+      "catalogId": "NGC6637",
+      "kind": "messier",
+      "messier": 69,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座茶壺底部內側的小型球狀星團，常與東側的 M70 及 M54 一起串聯觀測。",
+          "observing": "體積小且位置偏南，雙筒中只是微弱小霧點；小口徑望遠鏡可見緊湊的圓形霧核，需要中大口徑才容易看到邊緣顆粒感。"
+        },
+        "en": {
+          "summary": "A compact globular cluster inside the base of the Sagittarius teapot, often swept in sequence with nearby M70 and M54.",
+          "observing": "Small and southerly, showing as a tiny faint smudge in binoculars; small telescopes reveal a tight round glow, while larger apertures bring out subtle granularity."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 29,700 光年、距銀心僅約 6,200 光年的 V 級富含金屬球狀星團，與鄰近的 M70 空間距離僅約 1,800 光年。",
+          "observing": "8 至 10 吋口徑於 160x–200x 可見緊密圓核周圍開始滲出微細星點；赤緯約 -32.3 度，觀測受南方低空透明度與大氣消光影響甚大。"
+        },
+        "en": {
+          "summary": "A relatively metal-rich Class V globular ~29,700 ly away and only ~6,200 ly from the Galactic center, lying within ~1,800 ly of neighboring M70 in space.",
+          "observing": "A 200–250 mm scope at 160x–200x starts resolving fine stars at the outer rim; at -32.3 degrees declination, catching it near transit in transparent air makes a big difference."
+        }
+      }
+    },
+    {
+      "id": "M70",
+      "catalogId": "NGC6681",
+      "kind": "messier",
+      "messier": 70,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座茶壺底部中央的小型球狀星團，外觀與西側僅約 2.5 度的 M69 幾乎如同雙胞胎。",
+          "observing": "雙筒中為偏暗的小光點；小口徑望遠鏡可見明亮緊縮的小圓核，因赤緯偏南，宜挑選南方無遮蔽且晴朗通透的夜晚。"
+        },
+        "en": {
+          "summary": "A small globular cluster along the bottom of the Sagittarius teapot, closely resembling its neighbor M69 just 2.5 degrees west.",
+          "observing": "Appears as a faint tiny spot in binoculars and a compact bright core in small telescopes; clear southern horizons help considerably."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 29,400 光年的 V 級核心坍縮球狀星團，因 1995 年海爾-波普彗星在其同視野旁被發現而廣為人知。",
+          "observing": "8 至 10 吋口徑在 160x–220x 可辨認比 M69 略小、核心更尖銳的坍縮特徵與極微弱外緣顆粒；適合與 M69、M54 連續比較三個南方銀心附近球狀星團。"
+        },
+        "en": {
+          "summary": "A core-collapsed Class V globular ~29,400 ly away, famously sharing the field where Comet Hale-Bopp was discovered in 1995.",
+          "observing": "At 160x–220x in 200–250 mm scopes, its core appears slightly sharper and tighter than M69's, with faint outer resolution under steady southern skies."
+        }
+      }
+    },
+    {
+      "id": "M71",
+      "catalogId": "NGC6838",
+      "kind": "messier",
+      "messier": 71,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天箭座中央鬆散而柔和的球狀星團，過去天文學家曾長期爭論它究竟是緻密疏散星團還是鬆散球狀星團。",
+          "observing": "雙筒中像一團淡淡的三角形星霧嵌在銀河裡；4 至 6 吋望遠鏡在中倍下就能看到許多細碎星點鋪在微弱光霧上。"
+        },
+        "en": {
+          "summary": "A loose globular cluster in the middle of Sagitta, long debated by astronomers as either a very dense open cluster or a very loose globular.",
+          "observing": "Shows as a soft, slightly triangular haze in binoculars amid the Milky Way; 100–150 mm telescopes at medium power sprinkle fine stars across the misty backdrop."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 13,000 光年的極鬆散球狀星團（傳統分類未見明顯核心集中），金屬豐度偏高且與銀河盤面距離近，星群呈現明顯箭頭／三角形輪廓。",
+          "observing": "6 至 8 吋口徑在 100x–160x 可將整個星團解析成細密星場，欠缺典型球狀星團的耀眼核心；周圍天箭座銀河背景星極多，低中倍立體感佳。"
+        },
+        "en": {
+          "summary": "A very loose, relatively metal-rich globular ~13,000 ly away near the Galactic plane, lacking a bright central core and showing a distinct arrowhead outline.",
+          "observing": "Resolves cleanly across its face at 100x–160x in 150–200 mm apertures, blending naturally into the rich Sagitta Milky Way background."
+        }
+      }
+    },
+    {
+      "id": "M72",
+      "catalogId": "NGC6981",
+      "kind": "messier",
+      "messier": 72,
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座西部遙遠而暗淡的球狀星團，屬於梅西耶目錄中較具挑戰性的球狀星團之一。",
+          "observing": "在光害區容易被忽略；暗空下小口徑望遠鏡可見一團微弱均勻的小圓光暈，需要中大口徑才較容易察覺細微星點。"
+        },
+        "en": {
+          "summary": "A distant, faint globular cluster in western Aquarius, one of the more understated globulars in the Messier list.",
+          "observing": "Easily lost to light pollution; under dark skies small scopes show a small, even round glow, while medium-to-large apertures are needed to glimpse faint outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 54,600 光年的 IX 級鬆散外銀暈球狀星團，表面亮度低、無明顯亮核，位於距離銀心遠側。",
+          "observing": "8 至 10 吋口徑於暗空下 150x–200x 可用偏視察覺柔霧盤面上的斑駁微星；附近向東約 1.5 度即可順道確認四星組 M73 與土星狀星雲 NGC 7009。"
+        },
+        "en": {
+          "summary": "A loose Class IX outer-halo globular ~54,600 ly away with low surface brightness and minimal central concentration.",
+          "observing": "Under dark skies, 200–250 mm scopes at 150x–200x reveal faint mottling and outer pinpoints with averted vision; hop 1.5 degrees east for M73 and the Saturn Nebula (NGC 7009)."
+        }
+      }
+    },
+    {
+      "id": "M73",
+      "catalogId": "NGC6994",
+      "kind": "messier",
+      "messier": 73,
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座由四顆 10 至 12 等恆星構成的小型 Y 字形星群，並非真正的物理星團，而是視線巧合排在一起的星組。",
+          "observing": "在雙筒中難以辨認；小口徑望遠鏡中倍下可清楚看到四顆緊靠的微星，常與西側不遠的 M72 一起造訪。"
+        },
+        "en": {
+          "summary": "A tiny Y-shaped asterism of four 10th-to-12th-magnitude stars in Aquarius, a chance line-of-sight alignment rather than a true cluster.",
+          "observing": "Too faint and tight for binoculars, but a small telescope at medium power cleanly splits the four stars; commonly visited alongside nearby M72."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "徑向速度與 Gaia 自行測量已確認四顆主星（10.5 至 11.9 等）處於不同距離與運動方向，梅西耶當年因小口徑低倍誤見星霧感而收錄。",
+          "observing": "80x–140x 即可乾脆分離出全部四顆成員呈小巧 Y 字構型；本身不具星雲或暗星背景，主要價值在於補齊梅西耶全集與體會歷史觀測紀錄。"
+        },
+        "en": {
+          "summary": "Radial velocities and Gaia proper motions confirm that the four stars (mag 10.5–11.9) lie at unrelated distances; Messier logged it after perceiving a faint nebulous impression at low power.",
+          "observing": "Cleanly resolved into its compact Y-shape at 80x–140x with no real nebulosity—primarily a historical curiosity and Messier-catalogue checkpoint."
+        }
+      }
+    },
+    {
+      "id": "M74",
+      "catalogId": "NGC0628",
+      "kind": "messier",
+      "messier": 74,
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙魚座正面朝向地球的大型螺旋星系（幻影星系），因光線分散且表面亮度極低而素有梅西耶目錄最難找目標之一的名聲。",
+          "observing": "對光害與薄雲極為敏感；務必在暗空下以低倍廣角配合偏視尋找一團非常淡的圓形光暈，位置靠近 4 等星右更二（η Psc）。"
+        },
+        "en": {
+          "summary": "The Phantom Galaxy in Pisces, a broad face-on spiral famous as one of the hardest Messier objects to spot due to its low surface brightness.",
+          "observing": "Extremely sensitive to light pollution and haze; search near Eta Piscium under dark skies using low power and averted vision for a very pale, broad round glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,200 萬光年的 SA(s)c 典型雙臂宏偉設計螺旋星系，總星等約 9.3 等但分散在約 10 角分直徑上，平均表面亮度極低。",
+          "observing": "暗空下 6 至 8 吋口徑低中倍可見柔和亮核與淡薄圓暈，10 至 12 吋以上在極佳透明度下可開始隱約追蹤寬鬆雙旋臂；長曝光攝影則能呈現對稱極佳的旋臂與 H II 區。"
+        },
+        "en": {
+          "summary": "A textbook grand-design SA(s)c face-on spiral ~32 million ly away whose ~9.3 integrated magnitude is spread thinly across a 10-arcminute disk.",
+          "observing": "In dark skies, 150–200 mm scopes show a soft core inside a ghostly round halo, while 250–300 mm apertures in high transparency begin to trace the broad spiral arms; deep imaging reveals crisp symmetrical arms."
+        }
+      }
+    },
+    {
+      "id": "M75",
+      "catalogId": "NGC6864",
+      "kind": "messier",
+      "messier": 75,
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座東北部極為遙遠且緊密的球狀星團，是梅西耶目錄中最難解析出單顆恆星的球狀星團之一。",
+          "observing": "雙筒與小口徑望遠鏡中像一顆明顯模糊的小亮星，核心高度集中、外暈很小，需要較高倍率才能看出它不是單一恆星。"
+        },
+        "en": {
+          "summary": "A very distant, intensely concentrated globular cluster in northeastern Sagittarius, among the hardest Messier globulars to resolve.",
+          "observing": "Looks like a noticeably fuzzy star in binoculars and small scopes; step up magnification to distinguish its tiny bright core and tight halo from field stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 67,500 光年的 I 級最高集中度球狀星團，位於銀河系中心遠側約 48,000 光年外，直徑約 130 光年。",
+          "observing": "8 至 10 吋口徑在 180x–250x 下仍以耀眼緻密的核心為主，僅在暗空與優良視寧度下於外緣察覺細微顆粒感，是檢驗 Shapley-Sawyer I 級集中度的典型樣本。"
+        },
+        "en": {
+          "summary": "A Concentration Class I globular ~67,500 ly away on the far side of the Galactic center, among the densest globulars in the catalogue.",
+          "observing": "Even at 180x–250x in 200–250 mm scopes it stays dominated by a blazing core with only faint outer granularity in steady dark air—a textbook Class I profile."
+        }
+      }
+    },
+    {
+      "id": "M76",
+      "catalogId": "NGC0650",
+      "kind": "messier",
+      "messier": 76,
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座北部的小啞鈴星雲，外型像迷你版的狐狸座啞鈴星雲 M27，是梅西耶目錄中最暗的成員之一。",
+          "observing": "小口徑望遠鏡在暗空下呈小巧的長方形灰白光斑，換中倍後能看出中間略為收腰的雙葉形狀，加上星雲濾鏡會更容易辨識。"
+        },
+        "en": {
+          "summary": "The Little Dumbbell Nebula in northern Perseus, a compact miniature twin of M27 and one of the faintest objects in the Messier list.",
+          "observing": "Shows as a small rectangular glow in small telescopes under dark skies; medium power reveals its pinched peanut or cork outline, and a nebula filter boosts contrast noticeably."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,500 光年的雙極行星狀星雲，早期因兩葉明顯分開而被編入兩個 NGC 編號（NGC 650/651），中央星微弱（約 16 等）。",
+          "observing": "6 至 8 吋口徑搭配 O III 或 UHC 濾鏡在 120x–200x 下可清楚分辨東北／西南兩片亮瓣（西南瓣略亮）；10 吋以上暗空下可進一步察覺兩端向外延伸的微弱弧狀外環。"
+        },
+        "en": {
+          "summary": "A bipolar planetary nebula ~2,500 ly away originally given two NGC numbers (650/651) for its twin lobes, with a faint ~16th-magnitude central star.",
+          "observing": "An O III or UHC filter at 120x–200x in 150–200 mm scopes sharpens the twin lobes (the southwestern slightly brighter); 250 mm apertures under dark skies pick up the faint outer loop wings."
+        }
+      }
+    },
+    {
+      "id": "M77",
+      "catalogId": "NGC1068",
+      "kind": "messier",
+      "messier": 77,
+      "beginner": {
+        "zh_TW": {
+          "summary": "鯨魚座的螺旋星系，擁有異常明亮的核心，位置靠近天赤道附近的 4 等星天囷八（δ Cet）。",
+          "observing": "小口徑望遠鏡中像一顆包著小光暈的模糊亮星，因為核心非常集中，在輕微光害下仍能找到核心，但外盤需要暗空。"
+        },
+        "en": {
+          "summary": "A spiral galaxy in Cetus near Delta Ceti, distinguished by an unusually bright, almost starlike center.",
+          "observing": "Appears in small telescopes as a hazy star wrapped in a small soft glow; the compact core survives mild light pollution, while dark skies reveal the surrounding disk."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,700 萬光年的 (R)SA(rs)b 螺旋星系，也是最著名且距離最近的塞佛特 2 型（Seyfert 2）活躍星系核原型，核心藏有被塵埃環遮蔽的超大質量黑洞。",
+          "observing": "8 吋以上於 150x–200x 可見極為銳利的活躍星核被高亮度內盤與微弱外環包圍；因核心發射線強，適合高倍率檢視核心與內盤亮度落差。"
+        },
+        "en": {
+          "summary": "An (R)SA(rs)b spiral ~47 million ly away and the archetype Seyfert 2 active galaxy, hosting a heavily obscured supermassive black hole.",
+          "observing": "At 150x–200x in 200 mm scopes, the intense stellar nucleus sits inside a bright inner disk and a much fainter outer halo, showing an unusually steep brightness gradient."
+        }
+      }
+    },
+    {
+      "id": "M78",
+      "catalogId": "NGC2068",
+      "kind": "messier",
+      "messier": 78,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座腰帶東側的反射星雲，是全天最明亮的純反射星雲，星雲光線來自塵埃反射內部年輕恆星的光芒。",
+          "observing": "雙筒在暗空下像一顆帶著小尾巴的彗星；小口徑望遠鏡可見一片柔白扇形雲氣包裹著兩顆 10 等星，一側邊緣特別銳利。"
+        },
+        "en": {
+          "summary": "The brightest diffuse reflection nebula in the sky, located east of Orion's belt and shining by dust-scattered light from embedded young stars.",
+          "observing": "Resembles a small tailless comet in binoculars under dark skies; a small telescope reveals a pale fan of haze wrapping two 10th-magnitude stars, sharply cut off along one edge."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於獵戶座 B 分子雲複合體（距離約 1,350 光年），由兩顆 B 型年輕星 HD 38563A/B 照亮，屬於連續譜反射光而非離子發射線。",
+          "observing": "切勿使用窄頻星雲濾鏡（會大幅削弱反射光）；8 吋以上於暗空下 80x–140x 可見北側銳利暗塵埃邊界，以及同區域伴隨的小反射雲 NGC 2071 與 NGC 2067。"
+        },
+        "en": {
+          "summary": "Part of the Orion B molecular cloud (~1,350 ly away), illuminated by the young B-type stars HD 38563A and B with a pure reflection continuum.",
+          "observing": "Skip narrowband filters, which dim reflection light; in dark skies 200 mm scopes at 80x–140x show the sharp dark dust boundary on the northern edge plus neighboring knots NGC 2071 and NGC 2067."
+        }
+      }
+    },
+    {
+      "id": "M79",
+      "catalogId": "NGC1904",
+      "kind": "messier",
+      "messier": 79,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天兔座的球狀星團，是冬季夜空極少見的球狀星團之一，位於獵戶座腳下南方。",
+          "observing": "雙筒中像一顆略模糊的小光斑；小口徑望遠鏡可見明亮圓核與柔和外暈，6 至 8 吋望遠鏡在中高倍下可開始解析外圍細微星點。"
+        },
+        "en": {
+          "summary": "A rare winter globular cluster in Lepus, positioned directly south of Orion's feet.",
+          "observing": "Appears as a small hazy spot in binoculars; small telescopes show a bright core with a soft halo, and 150–200 mm apertures begin resolving fine outer stars at medium-high power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 41,000 光年的 V 級球狀星團，罕見地位於銀河系反銀心方向（距銀心約 60,000 光年），被認為可能源自過去被銀河系併吞的矮星系。",
+          "observing": "8 吋以上於 150x–200x 可解析外暈十多顆細星，核心保持高密度集中；因赤緯約 -24.5 度，建議於冬季中天附近觀測以避開低空擾動。"
+        },
+        "en": {
+          "summary": "A Class V globular ~41,000 ly away lying unusually in the Galactic anticenter direction (~60,000 ly from the Galactic center), possibly accreted from a disrupted dwarf galaxy.",
+          "observing": "Apertures of 200 mm at 150x–200x resolve fine outer stars around a compact, bright center; observe near winter transit to counter its -24.5 degree declination."
+        }
+      }
+    },
+    {
+      "id": "M80",
+      "catalogId": "NGC6093",
+      "kind": "messier",
+      "messier": 80,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座北部緊密而明亮的球狀星團，恰好位於心宿二與房宿四連線的中點附近。",
+          "observing": "在雙筒中像一顆略帶霧氣的小星點，與附近開闊鬆散的 M4 形成強烈反差；小口徑望遠鏡可見非常集中的圓亮中心。"
+        },
+        "en": {
+          "summary": "A small, intensely dense globular cluster in northern Scorpius sitting roughly halfway between Antares and Graffias.",
+          "observing": "Looks like a tiny fuzzy star in binoculars, contrasting sharply with sprawling nearby M4; small telescopes show a bright, tight round core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 32,600 光年的 II 級極高集中度球狀星團，核心富含大量因恆星頻繁碰撞形成的藍離散星，1860 年曾爆發明亮經典新星 T Scorpii。",
+          "observing": "8 至 10 吋口徑於 180x–240x 僅在外暈開始解析出極細微星點，核心仍呈現高表面亮度的緊密圓核；極適合與相距約 4 度的 IX 級鬆散球狀星團 M4 同晚比較。"
+        },
+        "en": {
+          "summary": "A very dense Class II globular ~32,600 ly away rich in collision-formed blue stragglers and site of the bright 1860 nova T Scorpii.",
+          "observing": "Even at 180x–240x in 200–250 mm scopes only the outer halo resolves into fine dustings of stars around a blazing core—a stark contrast with loose Class IX M4 just 4 degrees away."
+        }
+      }
+    },
+    {
+      "id": "M81",
+      "catalogId": "NGC3031",
+      "kind": "messier",
+      "messier": 81,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座的波德星系，是北天最明亮、最容易找到的大型螺旋星系之一，常與鄰近的雪茄星系 M82 成對觀賞。",
+          "observing": "雙筒在暗空下即可同時看到橢圓形的 M81 與條狀的 M82；小口徑望遠鏡可見極為明亮平滑的核心與廣闊橢圓外盤。"
+        },
+        "en": {
+          "summary": "Bode's Galaxy in Ursa Major, one of the brightest spiral galaxies in the northern sky and a classic visual pair with nearby M82.",
+          "observing": "Binoculars under dark skies show oval M81 and streak-like M82 together; small telescopes reveal a bright, smooth nucleus surrounded by a broad oval disk."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,180 萬光年的 SA(s)ab 宏偉設計螺旋星系，為 M81 星系群主星系，與 M82、NGC 3077 之間存在龐大的中性氫潮汐橋。",
+          "observing": "低倍（40x–60x）可把 M81 與 M82 框在同一視野；8 至 10 吋以上口徑於暗空下中倍可隱約追蹤兩條細緻對稱的外旋臂，深空攝影亦可帶出區域內的整合通量星雲（IFN）。"
+        },
+        "en": {
+          "summary": "A grand-design SA(s)ab spiral ~11.8 million ly away anchoring the M81 Group, linked to M82 and NGC 3077 by vast neutral-hydrogen tidal streams.",
+          "observing": "Frame M81 and M82 together at 40x–60x; under dark skies 200–250 mm apertures at medium power begin to trace its delicate outer spiral arms, while deep wide-field imaging can capture surrounding integrated flux nebulosity."
+        }
+      }
+    },
+    {
+      "id": "M82",
+      "catalogId": "NGC3034",
+      "kind": "messier",
+      "messier": 82,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座的雪茄星系，是一個幾乎側向面對地球的不規則星暴星系，就在 M81 北方不到一度處。",
+          "observing": "表面亮度很高，雙筒中就像一根短小發亮的銀針；4 吋以上望遠鏡在中高倍下能看出修長身軀中央帶有些許明暗斑駁感。"
+        },
+        "en": {
+          "summary": "The Cigar Galaxy in Ursa Major, a nearly edge-on starburst galaxy sitting less than a degree north of M81.",
+          "observing": "High surface brightness makes it a crisp silver sliver in binoculars; a 100 mm or larger telescope at medium-high power reveals mottling along its slender length."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,200 萬光年的 I0 星暴星系，受 M81 引力交互作用觸發劇烈恆星形成，垂直銀盤向外噴發由超新星風驅動的雙極 Hα 超級氣流。",
+          "observing": "6 至 8 吋口徑在 120x–180x 可清楚看見橫切星系中央的暗塵埃缺口與不規則亮團，視覺細節極為豐富；攝影疊加 Hα 通道可清楚拍出垂直盤面的紅色噴流絲狀體。"
+        },
+        "en": {
+          "summary": "A prototype I0 starburst galaxy ~12 million ly away triggered by its encounter with M81, driving bipolar H-alpha superwind filaments perpendicular to its disk.",
+          "observing": "At 120x–180x in 150–200 mm scopes, the dark central dust cleft and knotty bar stand out clearly; adding H-alpha data in imaging brings out the perpendicular red outflow plumes."
+        }
+      }
+    },
+    {
+      "id": "M83",
+      "catalogId": "NGC5236",
+      "kind": "messier",
+      "messier": 83,
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座南端的南風車星系，是南天最明亮、結構最完整的正面棒旋星系之一。",
+          "observing": "在雙筒中為頗大的圓形亮霧；因赤緯偏南，需要南方地平線開闊清澈的暗空，6 吋以上望遠鏡就能開始看出柔和的旋臂與中央亮棒。"
+        },
+        "en": {
+          "summary": "The Southern Pinwheel Galaxy in southern Hydra, one of the brightest and best-defined face-on barred spirals in the sky.",
+          "observing": "Appears as a generous bright round glow in binoculars; given its southern declination, a clear low horizon and dark skies let 150 mm scopes start picking out the central bar and spiral structure."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,500 萬光年的 SAB(s)c 棒旋星系，位於半人馬座 A/M83 星系群，以極高超新星爆發率（已記錄六顆）與劇烈核心星暴活動著稱。",
+          "observing": "8 至 10 吋口徑於中天前後暗空下（100x–150x）可清楚勾勒中央亮棒、數條寬闊旋臂與盤面多處 H II 亮結；攝影以 RGB 疊加 Hα 可展現極豐富的粉紅恆星形成區。"
+        },
+        "en": {
+          "summary": "An SAB(s)c barred spiral ~15 million ly away in the Centaurus A/M83 Group, noted for active nuclear star formation and six recorded supernovae.",
+          "observing": "Observed near culmination in dark skies, 200–250 mm scopes at 100x–150x trace the bright bar, sweeping arms, and bright H II knots across the face."
+        }
+      }
+    },
+    {
+      "id": "M84",
+      "catalogId": "NGC4374",
+      "kind": "messier",
+      "messier": 84,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團核心區的透鏡／橢圓星系，與東側緊鄰的 M86 共同構成著名的馬克萊恩星系鏈起點。",
+          "observing": "小口徑望遠鏡在低倍下就能把 M84 和 M86 放在同一視野中，兩者像一對明亮圓潤的霧球，是探索室女座星系團最直覺的入口。"
+        },
+        "en": {
+          "summary": "An elliptical/lenticular galaxy in the heart of the Virgo Cluster that anchors the western end of Markarian's Chain alongside M86.",
+          "observing": "A small telescope at low power frames M84 and M86 together as a pair of crisp, round misty glows—the easiest landmark for exploring the Virgo Cluster core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 6,000 萬光年的 E1 巨型橢圓／透鏡星系，中心藏有約 8.5 億倍太陽質量黑洞並伴隨微弱電波噴流與核區塵埃帶。",
+          "observing": "在 8 吋以上低中倍視野中，從 M84 與 M86 向東北延伸即可一路串訪「雙眼星系」NGC 4435/4438 與整條馬克萊恩星系鏈，旁邊還有側視小星系 NGC 4388。"
+        },
+        "en": {
+          "summary": "An E1 elliptical/lenticular ~60 million ly away hosting an ~850-million-solar-mass black hole with weak radio jets.",
+          "observing": "Use the M84/M86 pair in a 200 mm scope as the jumping-off point along Markarian's Chain toward the Eyes (NGC 4435/4438), while also picking up edge-on NGC 4388 just south."
+        }
+      }
+    },
+    {
+      "id": "M85",
+      "catalogId": "NGC4382",
+      "kind": "messier",
+      "messier": 85,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部室女座星系團最北端的明亮透鏡星系。",
+          "observing": "小口徑望遠鏡中呈現柔和明亮的橢圓光斑與明顯中心；暗空下可在東側不遠處順帶尋找一顆較暗的伴星系 NGC 4394。"
+        },
+        "en": {
+          "summary": "A bright lenticular galaxy in southern Coma Berenices marking the northern edge of the Virgo Cluster.",
+          "observing": "Shows as a smooth, bright oval glow with a clear center in small telescopes; under dark skies look just east for its fainter companion NGC 4394."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 6,000 萬光年的 SA0+ 透鏡星系，深層結構顯示同心殼層與潮汐漣漪，顯示數十億年前曾經歷星系合併，並與棒旋星系 NGC 4394 交互作用。",
+          "observing": "8 吋以上口徑於 100x–150x 可輕鬆將 M85 與東方僅 7.5 角分的棒旋星系 NGC 4394 同框觀察，兩者形成鮮明大小與亮度對比。"
+        },
+        "en": {
+          "summary": "An SA0+ lenticular ~60 million ly away displaying faint merger shells and interacting with the barred spiral NGC 4394 just 7.5 arcminutes east.",
+          "observing": "A 200 mm scope at 100x–150x neatly pairs smooth, bright M85 with the fainter barred spiral NGC 4394 in the same field."
+        }
+      }
+    },
+    {
+      "id": "M86",
+      "catalogId": "NGC4406",
+      "kind": "messier",
+      "messier": 86,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團核心區的大型橢圓／透鏡星系，與西側僅 17 角分的 M84 是星系團裡最著名的雙星系地標。",
+          "observing": "外觀比 M84 略大、略長一些；在低倍望遠鏡中兩者並排出現非常醒目，暗空下周圍還會冒出好幾個微弱的小星系。"
+        },
+        "en": {
+          "summary": "A large elliptical/lenticular galaxy in the core of the Virgo Cluster, forming a famous landmark pair with M84 just 17 arcminutes west.",
+          "observing": "Slightly larger and more oval than M84; the pair stands out unmistakably at low power, with several fainter Virgo galaxies emerging around them under dark skies."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,200 萬光年的 E3/S0 巨型星系，在室女座星系團深重力井中高速朝我們移動（藍移約 244 km/s），也是梅西耶目錄中藍移速度最大的星系。",
+          "observing": "8 吋以上口徑於暗空低中倍可見 M86 略呈西北—東南向的廣闊外暈，並與 M84、NGC 4388、NGC 4402 等組成極高密度的星系視野。"
+        },
+        "en": {
+          "summary": "An E3/S0 galaxy ~52 million ly away plunging through the Virgo Cluster toward us at ~244 km/s—the highest blueshift of any Messier galaxy.",
+          "observing": "In 200 mm scopes under dark skies, M86's broad northwest-southeast halo anchors a densely packed galaxy field alongside M84, NGC 4388, and edge-on NGC 4402."
+        }
+      }
+    },
+    {
+      "id": "M87",
+      "catalogId": "NGC4486",
+      "kind": "messier",
+      "messier": 87,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座 A，位於室女座星系團中央的超大質量橢圓星系，也是事件視界望遠鏡拍下人類首張黑洞陰影影像的主角。",
+          "observing": "小口徑望遠鏡中呈非常圓潤明亮的光球，核心平順向外漸淡，是室女座星系團中最容易辨認的亮星系之一。"
+        },
+        "en": {
+          "summary": "Virgo A, the supergiant elliptical galaxy near the center of the Virgo Cluster and home to the first black hole shadow imaged by the Event Horizon Telescope.",
+          "observing": "Shows as a round, bright, evenly fading glow in small telescopes, one of the easiest galaxies to pick out in the Virgo Cluster."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,350 萬光年的 E0p 超巨型 cD 橢圓星系，中心黑洞約 65 億倍太陽質量，噴出長達約 5,000 光年的相對論性電漿噴流，並擁有逾一萬兩千個球狀星團。",
+          "observing": "中小口徑目視僅見圓亮光暈（周圍常伴有較暗星系 NGC 4478/4476）；長焦距高解析攝影可拍出核心向西北方伸出約 20 角秒的微弱藍色噴流，目視則需 16 吋以上大口徑與極佳視寧度挑戰。"
+        },
+        "en": {
+          "summary": "A supergiant E0p elliptical ~53.5 million ly away hosting a 6.5-billion-solar-mass black hole, a ~5,000-ly relativistic jet, and over twelve thousand globular clusters.",
+          "observing": "Small and medium scopes show a smooth round halo with nearby companions NGC 4478 and 4476; high-resolution long-focal-length imaging can capture the 20-arcsecond jet pointing northwest, while visual detection demands 400 mm+ apertures."
+        }
+      }
+    },
+    {
+      "id": "M88",
+      "catalogId": "NGC4501",
+      "kind": "messier",
+      "messier": 88,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部傾斜的螺旋星系，屬於室女座星系團中較為對稱典雅的螺旋成員之一。",
+          "observing": "小口徑望遠鏡在暗空下可見一根柔和的橢圓光紡錘，朝西北—東南方向延伸，中心略有聚光感。"
+        },
+        "en": {
+          "summary": "A tilted spiral galaxy in southern Coma Berenices, one of the more symmetrical spiral members of the Virgo Cluster.",
+          "observing": "Appears under dark skies in small telescopes as a neat, elongated northwest-southeast oval with a gentle central brightening."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,700 萬光年的 SA(rs)b 多臂塞佛特 2 型螺旋星系，正以高速穿越星系團熱氣體，導致東南側盤面受到沖壓剝離而邊界較銳利。",
+          "observing": "8 至 10 吋口徑在暗空下 120x–160x 可見拉長的核心與細長盤面的微弱明暗層次，東南約半度處即為棒旋星系 M91，適合連續觀測。"
+        },
+        "en": {
+          "summary": "A multi-armed SA(rs)b Seyfert 2 spiral ~47 million ly away experiencing ram-pressure stripping as it moves through the Virgo intracluster medium.",
+          "observing": "Under dark skies, 200–250 mm scopes at 120x–160x show an elongated core and subtle brightness structure across the tilted disk; hop half a degree east-southeast to M91."
+        }
+      }
+    },
+    {
+      "id": "M89",
+      "catalogId": "NGC4552",
+      "kind": "messier",
+      "messier": 89,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團中外觀幾乎呈正圓形的橢圓星系，位於 M87 東方不遠處。",
+          "observing": "小口徑望遠鏡下是一個小巧圓整、中心明顯偏亮的霧球，邊界均勻柔和，在星系團掃描中很容易確認。"
+        },
+        "en": {
+          "summary": "A nearly circular elliptical galaxy in the Virgo Cluster lying just east of M87.",
+          "observing": "Shows in small telescopes as a tidy, round hazy ball with a distinct bright center, easy to tick off while sweeping the Virgo core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,000 萬光年的 E0 橢圓星系（可能為沿長軸正面觀測的三軸橢球），深層影像顯示外圍存在微弱塵埃殼層與長潮汐氣羽。",
+          "observing": "8 吋以上口徑在 120x–180x 可見幾乎完全圓形的亮核與平滑外暈，與鄰近拉長傾斜的螺旋星系 M90 形成明顯幾何形狀對照。"
+        },
+        "en": {
+          "summary": "An E0 elliptical ~50 million ly away—possibly a prolate spheroid viewed nearly end-on—surrounded by faint merger shells and plumes in deep images.",
+          "observing": "At 120x–180x in 200 mm scopes its near-perfect circular outline contrasts neatly with the elongated spiral M90 less than a degree north-northeast."
+        }
+      }
+    },
+    {
+      "id": "M90",
+      "catalogId": "NGC4569",
+      "kind": "messier",
+      "messier": 90,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座星系團中體積最大的螺旋星系之一，外型呈修長的橢圓形。",
+          "observing": "雖然視面積很大，但外盤光線偏柔和；小口徑望遠鏡先看到明亮的類星狀核心，暗空下用低中倍偏視可把修長外盤拉出來。"
+        },
+        "en": {
+          "summary": "One of the largest spiral galaxies in the Virgo Cluster, stretched into a long oval profile.",
+          "observing": "Small telescopes pick up the bright, almost stellar core first; dark skies and averted vision at low-medium power extend its long, soft outer disk."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,900 萬光年的 SAB(rs)ab 貧氣螺旋星系，正高速朝我們移動（藍移約 235 km/s），因遭星系團介質沖壓剝離而幾乎失去外盤恆星形成活動。",
+          "observing": "8 至 10 吋口徑在暗空下 100x–150x 可見極銳利的核心、東北—西南向修長低表面亮度盤面，以及西側緊鄰的 13 等伴星系 IC 3583。"
+        },
+        "en": {
+          "summary": "An anemic SAB(rs)ab spiral ~59 million ly away moving toward us at ~235 km/s, stripped of much of its outer star-forming gas by the Virgo intracluster medium.",
+          "observing": "In dark skies, 200–250 mm scopes at 100x–150x reveal a sharp nucleus, long smooth northeast-southwest disk, and the faint companion IC 3583 just to the north-northwest."
+        }
+      }
+    },
+    {
+      "id": "M91",
+      "catalogId": "NGC4548",
+      "kind": "messier",
+      "messier": 91,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部室女座星系團裡的棒旋星系，是梅西耶目錄中偏暗、較需要耐心尋找的星系之一。",
+          "observing": "容易被城市光害淹沒；在暗空下從 M88 往東南方微調約半度，小口徑望遠鏡用偏視可見一團淡淡的圓橢光霧與微亮核心。"
+        },
+        "en": {
+          "summary": "A barred spiral galaxy in the Virgo Cluster within Coma Berenices, one of the fainter and more elusive Messier galaxies.",
+          "observing": "Easily lost in light pollution; under dark skies nudge half a degree east-southeast from M88 to catch its faint oval haze and modest core with averted vision."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,250 萬光年的 SBb(rs) 貧氣棒旋星系，因梅西耶原始座標筆誤而長期被列為「遺失天體」，直到 1969 年才確認對應 NGC 4548。",
+          "observing": "8 至 10 吋口徑在暗空下 120x–160x 可辨認東北—西南向的中央亮棒與極柔和的圓形外暈，對天空透明度要求明顯高於附近的 M88 與 M90。"
+        },
+        "en": {
+          "summary": "An anemic SBb(rs) barred spiral ~52.5 million ly away, long counted among the 'missing' Messier objects until its 1969 identification with NGC 4548.",
+          "observing": "Under transparent dark skies, 200–250 mm scopes at 120x–160x pick out the northeast-southwest central bar embedded in a very soft outer halo."
+        }
+      }
+    },
+    {
+      "id": "M92",
+      "catalogId": "NGC6341",
+      "kind": "messier",
+      "messier": 92,
+      "beginner": {
+        "zh_TW": {
+          "summary": "武仙座北部明亮而緊密的球狀星團，常因為同星座的 M13 太有名而被忽略，其實本身亮度與解析度都很出色。",
+          "observing": "雙筒中是清晰明亮的小圓霧球；4 吋以上望遠鏡在中高倍下可看到耀眼核心與密密麻麻向外散開的細碎星點。"
+        },
+        "en": {
+          "summary": "A bright, compact globular cluster in northern Hercules often overshadowed by M13, yet impressive in its own right.",
+          "observing": "Shows as a crisp, bright fuzzy ball in binoculars; a 100 mm or larger scope at medium-high power resolves fine stars spraying outward from an intense core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 26,700 光年的 IV 級極低金屬豐度球狀星團，年齡估計約 130 至 140 億年，是銀河系已知最古老的球狀星團之一。",
+          "observing": "6 至 8 吋口徑於 150x–220x 可大幅解析外暈並保留比 M13 更尖銳緊縮的核心；很適合與 M13 在同一次觀測中並排比較核心集中度。"
+        },
+        "en": {
+          "summary": "An ancient, very metal-poor Class IV globular ~26,700 ly away and roughly 13–14 billion years old—among the oldest globulars known in the Milky Way.",
+          "observing": "Resolves richly across the halo at 150x–220x in 150–200 mm scopes while holding a tighter, brighter core than M13."
+        }
+      }
+    },
+    {
+      "id": "M93",
+      "catalogId": "NGC2447",
+      "kind": "messier",
+      "messier": 93,
+      "beginner": {
+        "zh_TW": {
+          "summary": "船尾座精緻緊湊的疏散星團，外觀像一隻展翅的小蝴蝶或三角形光群，就在 3 等星弧矢增廿二（ξ Pup）附近。",
+          "observing": "雙筒中呈明亮的小扇形霧斑；小口徑望遠鏡中倍下可解析數十顆清脆亮星，構圖緊密而討喜。"
+        },
+        "en": {
+          "summary": "A crisp, compact open cluster in Puppis near Xi Puppis, shaped roughly like a small wedge or butterfly.",
+          "observing": "Appears as a bright wedge-shaped haze in binoculars; a small telescope at medium power resolves dozens of tidy stars packed into a well-defined triangle."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,600 光年、年齡約 3.8 億年的 Trumpler I3r 疏散星團，直徑約 22 角分，包含多顆藍白主序星與數顆暖色巨星。",
+          "observing": "60x–100x 最能呈現其三瓣或蝴蝶狀的星點結構與內部暗縫；星團邊界清晰，是船尾座冬季南天銀河裡對比度很高的疏散星團。"
+        },
+        "en": {
+          "summary": "A Trumpler I3r open cluster ~3,600 ly away and ~380 Myr old spanning ~22 arcminutes, mixing blue-white main-sequence stars with several warmer giants.",
+          "observing": "At 60x–100x its three-lobed butterfly outline and internal dark gaps stand out sharply against the Puppis Milky Way."
+        }
+      }
+    },
+    {
+      "id": "M94",
+      "catalogId": "NGC4736",
+      "kind": "messier",
+      "messier": 94,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座核心極度明亮的正面螺旋星系，常被稱為「貓眼星系」的同好別稱之一。",
+          "observing": "因為中心非常集中，在雙筒中像一顆略微模糊的亮星；小口徑望遠鏡即可輕鬆看到耀眼圓核包著一圈明亮內盤，在有輕微光害時仍表現不錯。"
+        },
+        "en": {
+          "summary": "A face-on spiral galaxy in Canes Venatici with an exceptionally bright, concentrated center.",
+          "observing": "Looks like a slightly fuzzy star in binoculars; even under modest light pollution, small telescopes show a blazing round core surrounded by a bright inner glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 1,600 萬光年的 (R)SA(r)ab 環狀螺旋星系，核心周圍有一道劇烈星暴內環，外圍還包覆著極低表面亮度的暗淡外環。",
+          "observing": "8 吋以上於 120x–180x 可見極高表面亮度的星核與緊密內環的陡峭亮度落差；極暗空下低倍偏視可嘗試察覺遠大於內盤的極微弱外環光暈。"
+        },
+        "en": {
+          "summary": "An (R)SA(r)ab spiral ~16 million ly away featuring an intense inner starburst ring encircled by a vast, very low-surface-brightness outer ring.",
+          "observing": "Medium-high power (120x–180x) in 200 mm scopes accentuates the sharp step-down from the brilliant core and inner ring; very dark skies and low power hint at the faint outer halo."
+        }
+      }
+    },
+    {
+      "id": "M95",
+      "catalogId": "NGC3351",
+      "kind": "messier",
+      "messier": 95,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座中部的棒旋星系，與鄰近的 M96 及 M105 組成獅子座 I 星系群（M96 星系群）。",
+          "observing": "小口徑望遠鏡在暗空下可見一顆圓形亮核包著柔和圓暈，常與相距約 40 角分的 M96 在低倍視野中一前一後造訪。"
+        },
+        "en": {
+          "summary": "A barred spiral galaxy in central Leo belonging to the Leo I (M96) Group alongside nearby M96 and M105.",
+          "observing": "Appears in small telescopes under dark skies as a round bright core within a soft circular haze, easily paired with M96 just 40 arcminutes away."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,300 萬光年的 SB(r)b 典型正視棒旋星系，核心周圍有一道直徑約兩千光年的環狀恆星形成區。",
+          "observing": "8 至 10 吋口徑於暗空下 120x–160x 可辨識穿過核心的短棒與外圍圓環狀光暈；對光害較敏感，需要乾淨暗空才能展現外盤結構。"
+        },
+        "en": {
+          "summary": "A textbook face-on SB(r)b barred spiral ~33 million ly away with a circumnuclear star-forming ring roughly 2,000 ly across.",
+          "observing": "Under dark skies, 200–250 mm scopes at 120x–160x hint at the central bar and soft surrounding ring; good sky transparency helps bring out the outer halo."
+        }
+      }
+    },
+    {
+      "id": "M96",
+      "catalogId": "NGC3368",
+      "kind": "messier",
+      "messier": 96,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座 M96 星系群中最明亮的主導螺旋星系，就在 M95 東方不遠處。",
+          "observing": "比鄰居 M95 稍微更亮、更好認；小口徑望遠鏡可見明顯的橢圓亮核與柔和外暈，在暗空下相當清晰。"
+        },
+        "en": {
+          "summary": "The brightest and dominant spiral galaxy of the Leo I (M96) Group, lying just east of M95.",
+          "observing": "Slightly brighter and easier than neighboring M95; small telescopes show a well-defined oval core wrapped in a smooth hazy envelope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,100 萬光年的 SAB(rs)ab 不對稱螺旋星系，其旋臂與塵埃分布略微偏心，反映與同群其他成員的潮汐交互作用。",
+          "observing": "8 至 10 吋口徑於暗空下 100x–160x 可見拉長的明亮內核與略顯不對稱的外盤，往北不足一度即可接續觀測 M105 及其伴星系群。"
+        },
+        "en": {
+          "summary": "An asymmetric SAB(rs)ab spiral ~31 million ly away whose off-center dust and spiral arms reflect tidal interactions within the Leo I Group.",
+          "observing": "Under dark skies, 200–250 mm scopes at 100x–160x show an elongated inner core and slightly lopsided outer disk; move less than a degree north to M105 and its companions."
+        }
+      }
+    },
+    {
+      "id": "M97",
+      "catalogId": "NGC3587",
+      "kind": "messier",
+      "messier": 97,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座北斗七星斗底天璇星附近的貓頭鷹星雲，是一個大而柔和的圓形行星狀星雲。",
+          "observing": "小口徑望遠鏡在暗空下會看到一顆均勻的淺灰圓盤，因為光線較柔和，使用星雲濾鏡能明顯提升背景對比。"
+        },
+        "en": {
+          "summary": "The Owl Nebula in Ursa Major near Merak, a large, soft circular planetary nebula.",
+          "observing": "Appears as a pale, even gray disk in small telescopes under dark skies; a nebula filter helps noticeably by darkening the sky background."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,030 光年的大型球殼狀行星狀星雲（視直徑約 3.4 角分），膨脹年齡約八千年，內部兩處較暗空洞構成「貓頭鷹雙眼」，中央星約 16 等。",
+          "observing": "8 至 10 吋以上口徑於暗空下搭配 O III 濾鏡（80x–130x，避免過高倍降低表面亮度）可開始辨認星雲盤面上那對微暗的「雙眼」；低倍廣角可與西北方約 48 角分的側視星系 M108 同框。"
+        },
+        "en": {
+          "summary": "A large (~3.4 arcminute) planetary nebula ~2,030 ly away and ~8,000 years old whose two darker interior cavities give the 'owl eyes' appearance around a ~16th-magnitude central star.",
+          "observing": "Use an O III filter at moderate power (80x–130x) in 200–250 mm scopes under dark skies to tease out the twin dark 'eyes'; a wide low-power field pairs it with edge-on galaxy M108 48 arcminutes northwest."
+        }
+      }
+    },
+    {
+      "id": "M98",
+      "catalogId": "NGC4192",
+      "kind": "messier",
+      "messier": 98,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部室女座星系團西緣的細長側傾螺旋星系，靠近 5 等星后髮座 6 號星。",
+          "observing": "因幾乎側向面對地球且外盤偏淡，光害下不容易看到；在暗空下小口徑望遠鏡用中倍偏視可辨認出一條細長柔和的光紡錘。"
+        },
+        "en": {
+          "summary": "A slender, nearly edge-on spiral galaxy on the western fringe of the Virgo Cluster in Coma Berenices, just west of 6 Comae Berenices.",
+          "observing": "Its narrow, low-surface-brightness disk fades quickly in light pollution; under dark skies a small scope with averted vision reveals a pale, elongated spindle."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,400 萬光年的 SAB(s)ab 富塵埃螺旋星系，為室女座星系團中少數呈藍移（約 142 km/s 朝向我們）的成員，約 7.5 億年前可能曾與鄰近星系擦身而過。",
+          "observing": "8 至 10 吋口徑於暗空下 100x–150x 可見長寬比近 4:1 的修長盤面、偏亮的核心與西北—東南向細微塵埃斑駁；5 等星 6 Com 在東方半度內可作精準星跳起點。"
+        },
+        "en": {
+          "summary": "A dusty SAB(s)ab spiral ~44 million ly away, one of the few blueshifted Virgo members (~142 km/s toward us) with signs of a past tidal encounter.",
+          "observing": "In dark skies, 200–250 mm scopes at 100x–150x show its 4:1 spindle, brighter core, and mottled dust along the major axis, conveniently guided by 5th-magnitude 6 Comae nearby."
+        }
+      }
+    },
+    {
+      "id": "M99",
+      "catalogId": "NGC4254",
+      "kind": "messier",
+      "messier": 99,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部室女座星系團的正面螺旋星系（后髮座風車星系），外型圓潤而旋臂不對稱。",
+          "observing": "小口徑望遠鏡在暗空下呈一團柔和的圓形光斑與略亮中心；位置就在后髮座 6 號星東南方約 1 度處，常與 M98 一起觀測。"
+        },
+        "en": {
+          "summary": "The Coma Pinwheel, a face-on spiral galaxy in the Virgo Cluster with noticeably asymmetric spiral arms.",
+          "observing": "Shows as a soft round glow with a modest bright core in small telescopes under dark skies, positioned roughly a degree southeast of 6 Comae Berenices."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,900 萬光年的 SA(s)c 螺旋星系，西側有一條明顯向外拉開的粗壯旋臂，被認為是過去高速掠過另一個星系團成員所致的潮汐變形。",
+          "observing": "8 至 12 吋口徑在暗空下 120x–160x 可開始察覺核心外圍的斑駁明暗與向西伸展的不對稱主旋臂；長曝光攝影能清楚呈現其獨特的單側張開風車輪廓。"
+        },
+        "en": {
+          "summary": "An SA(s)c spiral ~49 million ly away whose prominently unwound western arm points to a past high-speed gravitational encounter in the Virgo Cluster.",
+          "observing": "Under dark skies, 200–300 mm scopes at 120x–160x pick up disk mottling and a hint of the extended western arm; imaging clearly reveals its lopsided pinwheel form."
+        }
+      }
+    },
+    {
+      "id": "M100",
+      "catalogId": "NGC4321",
+      "kind": "messier",
+      "messier": 100,
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座南部大型正面宏偉設計螺旋星系，是室女座星系團中最明亮的螺旋星系之一。",
+          "observing": "小口徑望遠鏡在暗空下可見清晰圓核包覆在寬廣淡薄的圓暈之中；因面積大、外圍柔和，避開光害與月光非常重要。"
+        },
+        "en": {
+          "summary": "A large, grand-design face-on spiral in Coma Berenices, one of the brightest spiral galaxies in the Virgo Cluster.",
+          "observing": "Small telescopes under dark skies show a well-defined nucleus set inside a broad, pale circular halo; moonless dark air is key for its outer disk."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 5,500 萬光年的 SAB(s)bc 雙主臂螺旋星系，因哈伯太空望遠鏡修復球面像差後拍攝的對比影像及造父變星測距而聞名。",
+          "observing": "10 吋以上口徑於暗空下 100x–150x 可在柔和圓盤中辨識微弱旋臂弧與中央核球，並可在周邊幾角分內順訪 13 等矮伴星系 NGC 4323 與 NGC 4328。"
+        },
+        "en": {
+          "summary": "A grand-design SAB(s)bc spiral ~55 million ly away, famous for Hubble's Cepheid distance work and post-repair benchmark images.",
+          "observing": "In dark skies, 250 mm apertures at 100x–150x begin to trace faint arm arcs around the bright nucleus, with small companions NGC 4323 and NGC 4328 just arcminutes away."
+        }
+      }
+    },
+    {
+      "id": "M101",
+      "catalogId": "NGC5457",
+      "kind": "messier",
+      "messier": 101,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座的風車星系，位於北斗七星斗柄開陽與搖光構成的等邊三角形頂點附近，是一個極為龐大的正面螺旋星系。",
+          "observing": "視直徑接近滿月，但光線分散在整片星系盤上，非常怕光害；在暗空下請用雙筒或低倍廣角鏡尋找大片淡淡的圓形光暈。"
+        },
+        "en": {
+          "summary": "The Pinwheel Galaxy in Ursa Major, a vast face-on spiral forming a neat triangle with Mizar and Alkaid in the Big Dipper's handle.",
+          "observing": "Nearly as wide as the full Moon but spread very thin; under dark skies use binoculars or very low power to catch its large, subtle circular glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,100 萬光年的 SAB(rs)cd 巨型螺旋星系，實體直徑約 17 萬光年，因與伴星系交互作用而略微偏心，盤面散布大量明亮 H II 恆星形成區（多個各自擁有 NGC 編號）。",
+          "observing": "暗空下 8 至 10 吋口徑低中倍可先辨認多處獨立亮結（如東側的 NGC 5471 與南側的 NGC 5461），再逐步連出寬鬆不對稱的旋臂；攝影時 Hα 疊加能大幅突顯星雲結。"
+        },
+        "en": {
+          "summary": "A giant SAB(rs)cd spiral ~21 million ly away and ~170,000 ly across, slightly lopsided from tidal encounters and studded with bright H II regions carrying their own NGC numbers.",
+          "observing": "Under dark skies, 200–250 mm scopes at low-medium power pick out individual star-forming knots such as NGC 5471 and NGC 5461 before tracing the broad spiral arms."
+        }
+      }
+    },
+    {
+      "id": "M102",
+      "catalogId": "NGC5866",
+      "kind": "messier",
+      "messier": 102,
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍座的紡錘星系（NGC 5866），是一個幾乎完全側向面對地球的明亮透鏡星系。",
+          "observing": "表面亮度高且外型俐落，小口徑望遠鏡在暗空下就能看出像一根兩端尖細、中間隆起的明亮銀梭。"
+        },
+        "en": {
+          "summary": "The Spindle Galaxy (NGC 5866) in Draco, a crisp lenticular galaxy seen almost completely edge-on.",
+          "observing": "High surface brightness makes it a neat, pointed silver spindle in small telescopes under dark skies, bulging smoothly at the center."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,400 萬光年的 SA0+ 側視透鏡星系，沿長軸擁有一條極細直的塵埃盤；歷史上 M102 曾有是否為 M101 重複紀錄之爭，本目錄依 OpenNGC 採用 NGC 5866。",
+          "observing": "8 至 10 吋口徑於暗空下 150x–200x 可見銳利拉長的紡錘輪廓，10 至 12 吋以上在極佳視寧度下可嘗試辨識切過長軸中央的那條極細暗塵埃線。"
+        },
+        "en": {
+          "summary": "An edge-on SA0+ lenticular ~44 million ly away bisected by a razor-thin dust disk; while M102's historical identity is debated between a duplicate M101 and NGC 5866, this catalogue follows OpenNGC in using NGC 5866.",
+          "observing": "At 150x–200x in 200–250 mm scopes its sharp spindle stands out cleanly, and 250–300 mm apertures in steady dark skies can hunt for the hair-thin central dust lane."
+        }
+      }
+    },
+    {
+      "id": "M103",
+      "catalogId": "NGC0581",
+      "kind": "messier",
+      "messier": 103,
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座 W 字形閣道三（δ Cas）旁小巧而鮮明的扇形疏散星團。",
+          "observing": "位置很好找，就在亮星閣道三東北方約 1 度處；小口徑望遠鏡在中倍下就能看到一個俐落的三角形星群，中間嵌著一顆偏橘紅色的亮星。"
+        },
+        "en": {
+          "summary": "A small, crisp fan-shaped open cluster in Cassiopeia located just a degree northeast of Ruchbah (Delta Cassiopeiae).",
+          "observing": "Simple to locate off Ruchbah; a small telescope at medium power reveals a tidy triangular group of stars with a warm orange-red star sitting right in the middle."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 8,500 至 10,000 光年、年齡約 2,500 萬年的 Trumpler III2p 疏散星團，北端明亮雙星 Σ131 為前景星，而中央顯眼的 M 型紅巨星才是真正的星團演化成員。",
+          "observing": "60x–110x 視野下三角形幾何輪廓與藍白／橘紅星色對比最鮮明；周圍仙后座銀河還藏有 NGC 654、NGC 663 等更豐富的疏散星團可一併巡禮。"
+        },
+        "en": {
+          "summary": "A young (~25 Myr) Trumpler III2p open cluster ~8,500–10,000 ly away; the bright double Struve 131 at one vertex is a foreground star, whereas the central orange-red giant is a true cluster member.",
+          "observing": "At 60x–110x the sharp wedge shape and blue-versus-orange color contrast stand out cleanly; nearby Cassiopeia clusters like NGC 663 and NGC 654 make an easy continuation."
+        }
+      }
+    },
+    {
+      "id": "M104",
+      "catalogId": "NGC4594",
+      "kind": "messier",
+      "messier": 104,
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座與烏鴉座交界處的草帽星系，以明亮飽滿的核球和一道筆直暗塵埃帶聞名。",
+          "observing": "雙筒中像一根短小明亮的光針；4 吋以上望遠鏡在中倍下就能看出像墨西哥帽般的輪廓，6 吋以上在暗空下即可清楚看見腰部的暗帶。"
+        },
+        "en": {
+          "summary": "The Sombrero Galaxy on the Virgo–Corvus border, famous for its luminous bulge sliced cleanly by a dark dust ring.",
+          "observing": "Shows as a short bright streak in binoculars; a 100 mm scope reveals its broad-brimmed silhouette, and 150 mm or larger apertures under dark skies pick out the dark dust lane."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,100 萬光年的 SA(s)a 側傾螺旋星系（視傾角約 84 度），擁有異常龐大的核球、近兩千個球狀星團以及十億倍太陽質量等級的中央黑洞。",
+          "observing": "6 至 8 吋口徑在 120x–200x 可清楚見到南側筆直暗塵埃帶與上下不對稱的核球光暈（北半部更寬厚）；星跳時可從烏鴉座北緣的「星門（Stargate）」星群往東滑入。"
+        },
+        "en": {
+          "summary": "A nearly edge-on SA(s)a galaxy ~31 million ly away (tilted ~84 degrees) with an unusually large bulge, nearly two thousand globular clusters, and a billion-solar-mass black hole.",
+          "observing": "At 120x–200x in 150–200 mm scopes, the straight southern dust lane cleanly undercuts the taller northern bulge; star-hop east from the nearby 'Stargate' asterism in Corvus."
+        }
+      }
+    },
+    {
+      "id": "M105",
+      "catalogId": "NGC3379",
+      "kind": "messier",
+      "messier": 105,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座 M96 星系群中最亮的橢圓星系，與旁邊兩個鄰近星系組成一個緊密的小星系三角。",
+          "observing": "小口徑望遠鏡中是明亮圓潤的小霧球；在暗空下同一個低中倍視野裡，通常能順帶看到旁邊較暗的 NGC 3384，構成雙星系畫面。"
+        },
+        "en": {
+          "summary": "The brightest elliptical galaxy in the Leo I (M96) Group, forming a compact galaxy triangle with two close neighbors.",
+          "observing": "Appears as a bright, round misty ball in small telescopes; under dark skies the same medium-power field usually reveals neighboring NGC 3384 right beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 3,200 萬光年的 E1 典型橢圓星系，中心已確認存在約 1 至 2 億倍太陽質量的超大質量黑洞，外圍被一道龐大的星系群中性氫氣環環繞。",
+          "observing": "8 吋以上口徑在 80x–130x 可將 M105、透鏡星系 NGC 3384（東北 7 角分）與暗淡螺旋星系 NGC 3389（東南 10 角分）三個星系一次收入單一視野。"
+        },
+        "en": {
+          "summary": "A classic E1 elliptical ~32 million ly away hosting a ~100–200-million-solar-mass black hole and encircled by a vast group-scale H I ring.",
+          "observing": "A single 80x–130x field in a 200 mm scope frames M105 together with lenticular NGC 3384 (7 arcminutes northeast) and fainter spiral NGC 3389 (10 arcminutes southeast)."
+        }
+      }
+    },
+    {
+      "id": "M106",
+      "catalogId": "NGC4258",
+      "kind": "messier",
+      "messier": 106,
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座的大型明亮螺旋星系，外型優雅修長，是春季北方天空很容易觀賞的星系之一。",
+          "observing": "雙筒在暗空下即可看到明顯的長橢圓光斑；小口徑望遠鏡可見明亮核心與細長柔和的星系盤，朝西北—東南方向延伸。"
+        },
+        "en": {
+          "summary": "A large, bright spiral galaxy in Canes Venatici, one of the most rewarding spring galaxies in the northern sky.",
+          "observing": "Visible as a clear elongated smudge in binoculars under dark skies; small telescopes show a bright core and smooth oval disk stretching northwest to southeast."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 2,370 萬光年的 SAB(s)bc 塞佛特 2 型螺旋星系，因核區水邁射盤讓天文學家得以直接幾何測距而成為宇宙距離階梯的關鍵錨點，另具兩條異常的噴流電離旋臂。",
+          "observing": "8 至 10 吋口徑於暗空下 100x–160x 可見拉長亮核、內盤塵埃斑駁與柔和外臂，西側不遠還可順訪側視小伴星系 NGC 4217；窄頻 Hα 疊加攝影可呈現貫穿盤面的異常噴流臂。"
+        },
+        "en": {
+          "summary": "An SAB(s)bc Seyfert 2 spiral ~23.7 million ly away whose nuclear water-maser disk provides a direct geometric distance anchor, accompanied by two anomalous jet-heated spiral arms.",
+          "observing": "Under dark skies, 200–250 mm scopes at 100x–160x show an elongated bright nucleus, mottled inner disk, and faint outer extensions, with edge-on NGC 4217 nearby; H-alpha imaging brings out the anomalous arms."
+        }
+      }
+    },
+    {
+      "id": "M107",
+      "catalogId": "NGC6171",
+      "kind": "messier",
+      "messier": 107,
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座西南部的鬆散球狀星團，亮度比同星座著名的 M10 與 M12 低調許多。",
+          "observing": "雙筒中只是很微弱的小光斑；小口徑望遠鏡在暗空下可見一團均勻淡薄的圓霧，需要 6 至 8 吋口徑才較容易在邊緣看到零星微星。"
+        },
+        "en": {
+          "summary": "A loose, understated globular cluster in southwestern Ophiuchus, noticeably fainter than Ophiuchus's better-known M10 and M12.",
+          "observing": "Barely a faint smudge in binoculars; small telescopes under dark skies show a pale, even round haze, while 150–200 mm apertures begin resolving faint outer stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 20,900 光年的 X 級鬆散球狀星團，內部含有數條明顯暗區與前景塵埃紅化，也是梅西耶目錄中較晚補入的成員之一。",
+          "observing": "8 吋以上於 140x–180x 可解析外暈與部分中央星點，無尖銳核心、整體呈柔和顆粒感；對光害敏感，宜選暗空觀測。"
+        },
+        "en": {
+          "summary": "A loose Class X globular ~20,900 ly away showing mild foreground reddening and subtle internal dark patches.",
+          "observing": "Apertures of 200 mm at 140x–180x resolve outer and mid-halo stars across a soft, uncondensed face; dark skies keep its low-surface-brightness halo from fading."
+        }
+      }
+    },
+    {
+      "id": "M108",
+      "catalogId": "NGC3556",
+      "kind": "messier",
+      "messier": 108,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座北斗七星斗底天璇星旁的側視螺旋星系，距離貓頭鷹星雲 M97 僅不到一度。",
+          "observing": "小口徑望遠鏡在暗空下會看到一條細長柔和的灰白光帶，中間剛好重疊著一顆 12 等前景星，低倍廣角可和 M97 同時看。"
+        },
+        "en": {
+          "summary": "An edge-on spiral galaxy in Ursa Major near Merak, lying less than a degree northwest of the Owl Nebula (M97).",
+          "observing": "Appears under dark skies in small telescopes as a slender, softly mottled streak of light with a 12th-magnitude foreground star near its center; low power frames it with M97."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 4,500 萬光年的 SB(s)cd 側視棒旋星系，缺乏明顯中央核球，但沿整個盤面布滿不規則暗塵埃帶與恆星形成亮團。",
+          "observing": "8 至 10 吋口徑於暗空下 120x–180x 可清楚看見盤面斑駁起伏與中央那顆前景星的點狀反差，常被同好稱為「衝浪板星系」；與貓頭鷹星雲 M97 是經典的星系／行星狀星雲雙目標組合。"
+        },
+        "en": {
+          "summary": "An edge-on SB(s)cd spiral ~45 million ly away with almost no central bulge, instead showing knotty star-forming regions and irregular dust lanes along its entire length.",
+          "observing": "In dark skies, 200–250 mm scopes at 120x–180x bring out its mottled 'Surfboard' texture and the sharp 12th-magnitude foreground star near center, making a fine pair with M97."
+        }
+      }
+    },
+    {
+      "id": "M109",
+      "catalogId": "NGC3992",
+      "kind": "messier",
+      "messier": 109,
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座北斗七星天璣星（γ UMa）旁的大型棒旋星系，位置離亮星僅約 40 角分。",
+          "observing": "因為鄰近 2.4 等亮星天璣，觀測時建議稍微把天璣移出視野外以減少眩光；小口徑望遠鏡在暗空下可見拉長的橢圓霧斑與微亮中心。"
+        },
+        "en": {
+          "summary": "A large barred spiral galaxy in Ursa Major sitting only 40 arcminutes southeast of the bright star Phecda (Gamma Ursae Majoris).",
+          "observing": "Keep 2.4-magnitude Phecda just outside the eyepiece field to cut glare; under dark skies small telescopes show an elongated oval haze with a modest core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 8,350 萬光年的 SB(rs)bc 棒旋星系，是梅西耶目錄中距離最遠的成員之一，也是大熊座星系群中最明亮的星系。",
+          "observing": "8 至 10 吋口徑於暗空下 100x–160x 可辨識沿長軸延伸的中央亮棒與柔和橢圓外盤，並需避開天璣星散射光；長曝光攝影可清晰呈現標準 θ 字形棒旋結構。"
+        },
+        "en": {
+          "summary": "An SB(rs)bc barred spiral ~83.5 million ly away—one of the most distant Messier objects and the brightest member of the Ursa Major Group.",
+          "observing": "With Phecda tucked out of view under dark skies, 200–250 mm scopes at 100x–160x reveal the elongated central bar inside a soft oval halo; imaging shows its classic theta-shaped barred spiral form."
+        }
+      }
+    },
+    {
+      "id": "M110",
+      "catalogId": "NGC0205",
+      "kind": "messier",
+      "messier": 110,
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座大星系 M31 西北側的大型矮橢圓伴星系，比另一顆伴星系 M32 體積大得多，但光線更柔和分散。",
+          "observing": "雙筒與小口徑低倍望遠鏡在暗空下可與 M31、M32 同框收錄；因表面亮度比 M32 低，在光害區容易消失，暗空下則是一團清爽的橢圓光霧。"
+        },
+        "en": {
+          "summary": "The larger, softer dwarf elliptical satellite of the Andromeda Galaxy (M31), positioned on its northwestern flank opposite compact M32.",
+          "observing": "Fits in the same low-power wide field as M31 and M32; much lower in surface brightness than M32, so dark skies make its broad oval glow stand out cleanly."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 269 萬光年的 dE5 矮橢圓星系，與典型缺乏氣體的橢圓星系不同，其核區含有小型暗塵埃雲與近期形成的年輕藍星群，外圍亦具潮汐星流。",
+          "observing": "6 至 8 吋口徑於暗空下低倍（40x–70x）最能展現它較寬闊、亮度梯度平緩的橢圓輪廓；與緊密耀眼的 M32 同晚對比，能直接體會高表面亮度與低表面亮度星系在目鏡中的觀感差異。"
+        },
+        "en": {
+          "summary": "A dE5 dwarf elliptical ~2.69 million ly away that unusually retains small central dust clouds, young blue stars, and faint tidal streams from its interaction with M31.",
+          "observing": "Low power (40x–70x) in 150–200 mm scopes under dark skies shows its broad, gently graded oval best, offering a textbook surface-brightness contrast with tiny, intense M32."
+        }
+      }
+    }
+  ]
+}

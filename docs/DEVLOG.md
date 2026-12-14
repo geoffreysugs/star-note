@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.5 預產目標解說格式、載入器與 Messier 110 解說
+- 預產解說格式與純 Dart 載入／驗證器（`lib/core/content/target_notes.dart`）：
+  - 定義 `TargetNotesLibrary`、`TargetNote`、`LocalizedTargetNoteCopy`、`TargetNoteCopy`、`TargetNoteKind`（`messier`、`dso`、`spectral`，預留給 T2.6 光譜代表星與 T5.12 NGC 擴充）與 `TargetNoteDepth`（`beginner`、`advanced`），重用 `ContentLang` 與 `ContentReader` 保持 `core/` 不依賴 Flutter UI。
+  - `TargetNotesLibrary.parse` 採嚴格白名單檢查鍵名、型別、`formatVersion` 與 `YYYY-MM-DD` 日期；提供 `byMessier`、`byId`（不分大小寫與空白正規化，同時索引 `id`、`catalogId` 與 `aliases`）與 `lookup`。
+  - `validateTargetNotes` 檢查重複／碰撞鍵值、110 筆梅西耶齊全度、OpenNGC `catalogId` 目錄存在性、中英文字碼、雙深度文案不重複，以及 DESIGN.md 語氣規則（禁驚嘆號、emoji、行銷誇飾詞、編造即時時刻與「今晚／tonight」）。
+- 全部 110 個梅西耶天體解說（`assets/data/target_notes.json`、`pubspec.yaml`）：
+  - 撰寫並校對 M1–M110 共 110 筆中英雙語（`zh_TW`／`en`）與新手／進階雙深度之 `summary` 與 `observing` 解說，平實具體、不編造即時位置與時間；M102 依本目錄 OpenNGC 採用 `NGC5866` 並於進階說明歷史爭議，M40／M73 明確標示為雙星／星群。
+  - 於 `pubspec.yaml` 宣告 `assets/data/target_notes.json` 納入打包資產。
+- 測試（`test/core/content/target_notes_test.dart`）：新增 12 項測試，涵蓋 110 筆完整度與語氣驗證、逐筆比對 `assets/data/dso.json` 的 `catalogId`、正規化查詢、`rootBundle` 資產載入、嚴格解析錯誤案例與 `spectral`/別名碰撞驗證。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 641 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 563b688（T2.4 光譜頁文案修正、資料來源失敗快取清理與換日回饋）
 - 永晝與缺少代表星文案修正（`lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`、`lib/l10n/generated/`）：
   - 修正 `spectrumPolarDayNotice`，明確指出 `Darkness.polarDay` 是太陽整天在地平線上（永晝／midnight sun），避免與白夜混淆。
