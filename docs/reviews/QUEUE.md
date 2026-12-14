@@ -72,5 +72,5 @@
 - [x] 928e953 除錯：移除 `lib/features/settings/update_widgets.dart` 多餘的 `Row.crossAxisAlignment` 預設值，修正 analyze 警告（docs/DEVLOG.md） [debug] → 2026-12-14-928e953.md
 - [x] e219128 處理審查 be47a19：抽出 HTTPS 轉址與大小上限純函式並補測試、UpdateChecker／UpdateController 例外防護、更新版本檢查隱私與白話文案 [important] → 2026-12-14-e219128.md
 - [x] 0f4943f T2.11 Windows v1.0 發布打包與安裝程式腳本（Inno Setup 腳本、Release 產物驗證與隔離 APPDATA 冒煙測試、RELEASE_WINDOWS.md、版本同步與無憑證測試） [important] → 2026-12-14-0f4943f.md
-- [ ] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important]
-- [ ] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important]
+- [x] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important] → 2026-12-14-a9bb937.md
+- [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
