@@ -65,3 +65,4 @@
 - [x] 8940479 T2.5 預產目標解說格式、載入器與 Messier 110 解說（`lib/core/content/target_notes.dart`、`assets/data/target_notes.json` 全部 110 筆中英雙深度解說、`pubspec.yaml` 資產宣告與 `test/core/content/target_notes_test.dart` 12 項完整度／語氣／目錄比對測試） → 2026-12-14-8940479.md
 - [x] 6e54ed4 處理審查 332893a（光譜頁換日日期顯示、計算中文案 `spectrumCalculatingNight` 與元件測試） → 2026-12-14-6e54ed4.md
 - [x] 1418df3 處理審查 8940479（T2.5 梅西耶解說去季節化、M38/M94 修正與季節詞檢查） → 2026-12-14-1418df3.md
+- [ ] 82ab6d8 處理審查 1418df3（修正 M106 新手中文摘要「北天極」誤植為「北天最容易觀賞」）
