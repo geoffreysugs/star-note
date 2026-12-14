@@ -40,8 +40,9 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
 12. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。
 13. 太陽相關功能必須經過濾鏡安全檢查。
-14. **手機版（Android）暫緩**（使用者 2026-12-13 決定）：目前只開發與驗證 Windows 版。共用的 Dart 程式照常寫（不要寫死 Windows），
-    但不要做 Android 專屬的功能、權限、資源或建置；遇到這類任務標 `[!]` 並註明「手機版暫緩」，換下一個。
+14. **手機版（Android）恢復開發**（使用者 2026-12-14 決定，取代 12-13 的暫緩）：Windows 與 Android 都要做、都要驗證。
+    專案路徑含中文，**不能在這裡建 APK**；APK 由腳本在 `C:\star`（純英文路徑的 worktree）建置驗證：每次 commit 後的健康檢查會把它切到 HEAD 跑 `flutter build apk --debug`，
+    結果在 `logs/autopilot/health-apk-*.log`，失敗會改派除錯。Android 專屬程式照常寫並寫測試；需要實機或使用者操作的步驟記進 BLOCKERS。
 15. **任務與架構可以調整**：到 P5 的任務已列在 `docs/TASKS.md`，開發架構在 `docs/ARCHITECTURE.md`。實作中發現更好的做法時可以拆分、合併、重排、新增任務或改架構，
     但要在 DEVLOG 加一段標題含「〔調整〕」說明原因；產品決策、階段範圍、安全與隱私規則不能自己改（詳見 ARCHITECTURE.md §5）。
 

@@ -87,7 +87,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - **待審 commit**：`bbc3092`（處理審查 310a5a7）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
 - **最近一次驗證**：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 521 項全過、`flutter build windows --debug` 通過。
-- **手機版暫緩**（2026-12-13 使用者決定）：只做 Windows，Android 專屬工作標 `[!]`（AGENTS.md 規則 14）。
-- **使用者待辦**：BLOCKERS B13（專案搬到英文路徑才能建 APK；手機版暫緩，不急）。
+- **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
+- **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
 - **自動接力**：由外部腳本管理。

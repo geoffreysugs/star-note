@@ -36,7 +36,7 @@
   - [x] T1.3b 地點資料模型與常用地點（儲存、新增/改名/刪除、手動輸入座標與海拔、可手動改時區）+ 地點選擇頁（ObservingSite / SiteBook 存成 JSON 檔 sites.json，原子寫入、讀不出的檔改名保留；座標可填小數或度分秒；時區依座標自動判斷或手填 IANA；資料夾 Windows %APPDATA%\io.starnote\Star Note、Android filesDir 經 MainActivity channel，不用 plugin）
   - [x] T1.3c 地名搜尋（Nominatim：遵守使用政策——每秒 ≤ 1 次、識別用 User-Agent、不自動完成、結果快取；顯示 © OpenStreetMap 標示）（lib/core/geo/place_search.dart NominatimPlaceSearch：全 App 共用一個實例排隊限速、同查詢合併、LRU 50 筆記憶體快取（依語言分）、失敗不快取；dart:io 直連不加套件；編輯頁「用地名搜尋」→ 搜尋頁按 Enter/按鈕才送出，選結果填入座標，名稱空白時帶入；海拔需自填；Android 加 INTERNET 權限）
   - [x] T1.3d 地圖點選（flutter_map + OSM 圖磚，遵守圖磚使用政策並標示來源）（lib/core/geo/map_tiles.dart 封裝 OSM 圖磚政策與座標正規化、三套外觀圖磚濾鏡；lib/features/location/map_picker_page.dart 地圖點選頁：自繪黃銅十字準星、縮放與置中控制、自動解析時區、離線/圖磚錯誤提示、© OpenStreetMap 標示與隱私說明；編輯頁加入「在地圖上點選」入口；測試以記憶體假 TileProvider 注入不連網）
-  - [!] T1.3e〔手機版暫緩〕Android GPS 定位（權限說明與拒絕時的處理）[important]
+  - [ ] T1.3e Android GPS 定位（權限說明與拒絕時的處理）[important]
 - [x] T1.5 設備檔與設定精靈（常見器材預設清單）（lib/core/equipment/ EquipmentProfile/EquipmentBook/EquipmentPresets 12 種常見器材/FileEquipmentStore 存 equipment.json，轉接 ObservabilityModel 的 Instrument 與太陽濾鏡標記；lib/features/equipment/ EquipmentController/EquipmentPage/EquipmentEditorPage/三步驟 SetupWizardPage 地點→設備→經驗程度；含多語系與 23 項單元/元件測試）
 - [x] T1.7 清單頁：今晚總結卡、篩選、排序、新手/進階模式（lib/core/plan/tonight_plan.dart 整合 CatalogDatabase/SkyGlowAtlas/AstroEngine/ObservabilityModel/NightScheduler 產出完整夜空計畫與查詢；lib/features/tonight/ TonightController、TonightPage、TonightSummaryCard 含 NightTimeline 與前三推薦、TonightTargetRow 含 AltitudeSparkline 與新手白話/進階星表雙模式、分類與可見性篩選、五種排序與日期切換；取代 _PlaceholderHome 成為首頁；中英 l10n 與 12 項單元/元件測試）
 - [x] T1.8〔支線:timeline〕時間軸元件（晨昏色帶 + 目標可見時段）與高度 sparkline（lib/ui/timeline/：TwilightTimeline 從太陽下中天向兩側拆五階晨昏色帶、涵蓋白夜與極晝極夜、IANA 時區含半小時與 DST 整點刻度；NightTimeline 目標可見區間、黃銅排定時段、最高高度刻線、30 秒緩移「現在」指標；AltitudeSparkline 0°–90° 真實比例高度曲線、地平線交點內插與最高點標記；紅光模式零綠藍像素像素級驗證通過）
@@ -92,7 +92,7 @@
 ## P2 v1.0
 太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 發布準備（release 簽章改讀 `android/key.properties`，金鑰與密碼不進 git；App 內版本檢查）
 
-- [ ] T2.1 太陽觀測核心與濾鏡安全閘門（`lib/core/solar/`：以 `AstroEngine` 計算白天太陽高度曲線、日出日落與高度 > 20° 最佳時段，涵蓋極晝／極夜與南半球；依 `EquipmentProfile` 檢查合格太陽濾鏡 `solarWhiteLight`/`solarHAlpha`/`solarCaK`，未設定濾鏡時強制不輸出望遠鏡觀測建議；依濾鏡對應觀測目標（白光→黑子／光斑、Hα→日珥／暗條／譜斑、Ca-K→色球網絡）；實作首次進入安全須知確認紀錄本機存取；實作 NOAA SWPC 即時太陽活動（黑子數、活躍區、耀斑等級）與 SDO／GONG Hα 影像來源查詢、本機快取與離線降級；查詢近期日食與水星／金星凌日資訊；補齊單元測試涵蓋安全閘門、極區邊界、NOAA 解析與離線降級）[important]
+- [~] T2.1 太陽觀測核心與濾鏡安全閘門（`lib/core/solar/`：以 `AstroEngine` 計算白天太陽高度曲線、日出日落與高度 > 20° 最佳時段，涵蓋極晝／極夜與南半球；依 `EquipmentProfile` 檢查合格太陽濾鏡 `solarWhiteLight`/`solarHAlpha`/`solarCaK`，未設定濾鏡時強制不輸出望遠鏡觀測建議；依濾鏡對應觀測目標（白光→黑子／光斑、Hα→日珥／暗條／譜斑、Ca-K→色球網絡）；實作首次進入安全須知確認紀錄本機存取；實作 NOAA SWPC 即時太陽活動（黑子數、活躍區、耀斑等級）與 SDO／GONG Hα 影像來源查詢、本機快取與離線降級；查詢近期日食與水星／金星凌日資訊；補齊單元測試涵蓋安全閘門、極區邊界、NOAA 解析與離線降級）[important]
 - [ ] T2.2 太陽觀測頁與強制安全須知流程（`lib/features/solar/`：首次進入必須閱讀並確認太陽觀測安全須知，內附 `solar-safety` 教學入口；白天太陽高度時間軸與 > 20° 較佳時段總結；未設定合格太陽濾鏡時明確以訊號色提示並隱藏望遠鏡建議，引導至設備設定與安全指南；顯示即時太陽活動數據與 SDO／GONG 參考影像（紅光模式套用 `RedLightFilter`，離線時顯示快取時間或離線提示）；依濾鏡顯示對應觀測項目與近期特殊事件；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）[important]
 - [ ] T2.3 光譜觀測核心：OBAFGKM 巡禮、特殊光譜天體、標準星配對與設備極限過濾（`lib/core/spectrum/`：依時間地點與 `CatalogDatabase` 從 HYG 亮星選出 OBAFGKM 各型當晚最適合觀測的亮星組成「光譜型巡禮」；整理內建特殊光譜目標清單（Be 星 Hα 發射、碳星 C₂ 帶、Wolf-Rayet 星、M 型星 TiO 帶）與發射線天體（行星狀星雲 OIII 500.7nm、HII 區）；自動為目標配對當下高度最接近的 A0V 校正標準星；依 `EquipmentProfile` 的 `SpectrographKind`（透射光柵 R≈100／中高解析光譜儀 R≈1000+）與口徑估算光譜極限星等並過濾不可行目標；提供各光譜型與目標的關鍵譜線波長資料；補齊單元測試與說明文件 `docs/data/SPECTRUM.md`）
 - [ ] T2.4 光譜觀測頁與參考光譜線圖（`lib/features/spectrum/`：顯示當晚 OBAFGKM 光譜型巡禮、特殊光譜目標與發射線天體分組清單，附 A0V 標準星配對與最佳觀測時段；未設定光譜設備時提示目前以入門光柵預估並引導至設備設定；自繪參考光譜線圖元件（真實波長刻度、關鍵吸收／發射譜線標記，支援夜間／白天／紅光純紅零綠藍模式）；支援新手白話與進階星表雙模式切換；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）
@@ -103,7 +103,7 @@
 - [ ] T2.9〔支線:tutorials〕 教學中心介面（瀏覽、離線閱讀、工作流程與疑難排解）（`lib/features/tutorials/`：串接既有 `TutorialLibrary` 與 `assets/content/tutorials/` 10 篇內容（SharpCap、PHD2、N.I.N.A.、ASTAP、AutoStakkert!、Siril、BASS、太陽安全、M42 工作流程、疑難排解）；提供軟體／分類／新手進階篩選與搜尋、離線 Markdown 閱讀頁（標註適用版本與官方連結、圖片佔位與 `RedLightFilter` 紅光安全）、工作流程步驟視圖與疑難排解查詢；於 `TonightPage` 加入教學中心入口，於 `TargetDetailPage` 加入「怎麼拍這個」串接對應流程；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）
 - [ ] T2.10 App 內版本檢查（`lib/core/update/` 與顯示／關於設定入口：實作啟動時或手動觸發的 HTTPS 版本資訊查詢，比對目前 App 版本與遠端最新版號，有新版時以非侵入式橫幅或對話框顯示更新說明與外部下載連結；支援設定檢查網址（預設未配置公開發布網址時靜默略過，不報錯），具頻率節流與離線靜默降級；不自動下載執行未驗證二進位檔；補齊中英 l10n 與 mock HTTP 單元／元件測試）[important]
 - [ ] T2.11 Windows v1.0 發布打包與安裝程式腳本（驗證 `flutter build windows --release` 產物完整包含 `sn_astro.dll` 與全部 `assets/`；撰寫 Inno Setup 安裝程式腳本 `packaging/windows/star_note.iss` 與打包說明文件 `docs/RELEASE_WINDOWS.md`，清楚記錄未購買憑證時的 SmartScreen 提示指引與版本號同步方式；不將任何憑證或私密資料放入 git；驗證 Release 建置與執行正常）[important]
-- [!] T2.12〔手機版暫緩〕Android release 簽章（改讀 `android/key.properties`，金鑰與密碼不進 git）與 APK 建置（受 AGENTS.md 規則 14 手機版暫緩、BLOCKERS B13 中文路徑與 B6 金鑰備份阻擋）[important]
+- [ ] T2.12 Android release 簽章（改讀 `android/key.properties`，金鑰與密碼不進 git；沒有 key.properties 時 release 建置退回 debug 簽章並清楚提示）與 APK 建置說明 `docs/RELEASE_ANDROID.md`（APK 在 `C:\star` 建；產生正式金鑰與備份由使用者做，見 B6）[important]
 - [ ] T2.13 P2 v1.0 導覽整合、UI 審美全面檢查（DESIGN.md 清單）與截圖驗收（整合夜空／太陽／光譜／教學中心四主模組的頂層導覽，確保 360dp 手機與 1440px Windows 雙尺寸皆清晰克制；依 DESIGN.md §8 清單逐項檢查所有 P2 新增畫面與紅光零綠藍逐像素測試；於 Windows 實機擷取 P2 截圖存於 `docs/screenshots/p2/` 並附 `README.md`；驗證 `flutter analyze`、`flutter test` 與 `flutter build windows --debug` 全過）
 
 ## P3 v1.1 帳號與同步
@@ -123,7 +123,7 @@
 - [ ] T3.12 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`
 
 ## P4 v1.2 AI 與手機強化
-自帶金鑰 AI、自然語言輸入、教學中心第二批。手機指天與地平線掃描屬手機版，暫緩。
+自帶金鑰 AI、自然語言輸入、教學中心第二批、手機指天與地平線掃描。
 
 - [ ] T4.1 安全儲存（`lib/core/secure/`：Windows Credential Manager，經 `advapi32` FFI（CredWriteW／CredReadW／CredDeleteW），不用外掛；存 Claude API 金鑰與帳號權杖；金鑰不寫入任何檔案或紀錄；測試以假實作，另有 Windows 實機整合測試）[important]
 - [ ] T4.2 Claude API 客戶端（`lib/core/ai/`：使用者自帶金鑰、`dart:io` 呼叫 Messages API、串流、逾時與錯誤分類（金鑰無效、額度、離線）；提示組裝只放引擎算好的數據並要求不得自行產生位置與時間；太陽主題自動附安全提醒；設定頁輸入／測試／刪除金鑰；mock HTTP 測試）[important]
@@ -133,8 +133,8 @@
 - [ ] T4.6〔支線:content〕教學中心第二批（DeepSkyStacker、ImPPG 太陽影像處理、RSpec、Stellarium 與本 App 清單互通；格式照 docs/CONTENT_GUIDE.md，原創、附官方連結與適用版本、截圖待補標記）
 - [ ] T4.7〔支線:content〕新手學習區（天文名詞小辭典（點名詞就有解釋，中英）、「第一次觀測」教學：架設、對焦、暗適應、安全；辭典資料格式與驗證測試）
 - [ ] T4.8 Windows 地平線遮蔽編輯（手動畫出地平線輪廓（方位 → 遮蔽高度），存到地點；評分與排程排除被遮住的時段；測試）
-- [!] T4.9〔手機版暫緩〕手機指天（陀螺儀＋指南針顯示目標方向箭頭）
-- [!] T4.10〔手機版暫緩〕地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
+- [ ] T4.9 手機指天（陀螺儀＋指南針顯示目標方向箭頭）
+- [ ] T4.10 地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
 - [ ] T4.11 P4 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p4/`
 
 ## P5 v1.3+ 豐富化

@@ -13,7 +13,7 @@
 - [ ] **B8 啟動自動接力**：見 docs/COLLABORATION.md「開始 24 小時自動接力」（2026-12-13 起在桌機跑：agy 開發、Claude 審查與除錯）
 - [x] B11 桌機登入 Claude Code CLI — 使用者已登入（2026-12-13）
 - [x] B12 桌機 Android SDK — 已安裝（2026-12-13：platform-tools、android-36、build-tools 36.0.0、NDK 28.2.13676358，flutter doctor 全綠）
-- [ ] **B13 Android APK 建置被專案路徑擋下**：專案路徑含中文（`C:\Users\蘇靖飛\...`），Android Gradle 外掛拒絕建置（b.android.com/95744）。
+- [x] **B13 Android APK 建置被專案路徑擋下** — 已解決（2026-12-14）：使用者授權 `C:\star`，設成 detached worktree，APK 在那裡建置成功；autopilot 健康檢查會自動在那裡建 APK。原說明：：專案路徑含中文（`C:\Users\蘇靖飛\...`），Android Gradle 外掛拒絕建置（b.android.com/95744）。
   需要使用者決定：把專案搬到純英文路徑（建議 `C:\dev\star-note`，搬之前先停自動接力與狀態網頁），或試 `gradle.properties` 加 `android.overridePathCheck=true`（NDK/CMake 仍可能失敗）。
   在那之前，需要建 APK 的任務（T1.3e、Android 實機驗證）先標 `[!]`；Windows 建置與測試不受影響。
 
