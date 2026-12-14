@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show Timer, unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -240,7 +240,9 @@ class _SolarMainBody extends StatelessWidget {
                 _DaytimeWindowPanel(
                   window: state.dayWindow!,
                   timeZoneId: state.site!.timeZoneId,
-                  now: now ?? (controller.isToday ? controller.nowUtc() : null),
+                  now: now,
+                  liveNow: now == null && controller.isToday,
+                  clock: controller.nowUtc,
                 ),
               const SizedBox(height: 16),
               _FilterGateAndTargetsPanel(
@@ -399,12 +401,16 @@ class _DaytimeWindowPanel extends StatelessWidget {
   const _DaytimeWindowPanel({
     required this.window,
     required this.timeZoneId,
+    required this.liveNow,
+    required this.clock,
     this.now,
   });
 
   final SolarDayWindow window;
   final String timeZoneId;
   final DateTime? now;
+  final bool liveNow;
+  final DateTime Function() clock;
 
   @override
   Widget build(BuildContext context) {
@@ -553,10 +559,12 @@ class _DaytimeWindowPanel extends StatelessWidget {
           Divider(height: AppTheme.hairline, color: p.rule),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
-            child: SolarAltitudeChart(
+            child: _LiveSolarAltitudeChart(
               window: window,
               timeZoneId: timeZoneId,
               now: now,
+              liveNow: liveNow,
+              clock: clock,
             ),
           ),
           Padding(
@@ -568,6 +576,79 @@ class _DaytimeWindowPanel extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _LiveSolarAltitudeChart extends StatefulWidget {
+  const _LiveSolarAltitudeChart({
+    required this.window,
+    required this.timeZoneId,
+    required this.liveNow,
+    required this.clock,
+    this.now,
+  });
+
+  final SolarDayWindow window;
+  final String timeZoneId;
+  final DateTime? now;
+  final bool liveNow;
+  final DateTime Function() clock;
+
+  @override
+  State<_LiveSolarAltitudeChart> createState() =>
+      _LiveSolarAltitudeChartState();
+}
+
+class _LiveSolarAltitudeChartState extends State<_LiveSolarAltitudeChart> {
+  Timer? _clockTimer;
+  DateTime? _liveInstant;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncTimer();
+  }
+
+  @override
+  void didUpdateWidget(_LiveSolarAltitudeChart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.liveNow != widget.liveNow ||
+        oldWidget.now != widget.now ||
+        oldWidget.clock != widget.clock) {
+      _syncTimer();
+    }
+  }
+
+  @override
+  void dispose() {
+    _clockTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncTimer() {
+    _clockTimer?.cancel();
+    _clockTimer = null;
+    if (widget.now == null && widget.liveNow) {
+      _liveInstant = widget.clock().toUtc();
+      _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+        if (mounted) {
+          setState(() {
+            _liveInstant = widget.clock().toUtc();
+          });
+        }
+      });
+    } else {
+      _liveInstant = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SolarAltitudeChart(
+      window: widget.window,
+      timeZoneId: widget.timeZoneId,
+      now: widget.now ?? _liveInstant,
     );
   }
 }

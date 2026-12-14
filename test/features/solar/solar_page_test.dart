@@ -718,6 +718,69 @@ void main() {
     },
   );
 
+  testWidgets(
+    'live now indicator on SolarAltitudeChart advances every 30s on today and disposes timer cleanly',
+    (WidgetTester tester) async {
+      DateTime clockNow = summerNoonUtc;
+      final SolarController solar = SolarController(
+        initialSafetyRecord: SolarSafetyRecord.confirm(summerNoonUtc),
+        activityService: _offlineActivityService(now: summerNoonUtc),
+        imageryService: _offlineImageryService(now: summerNoonUtc),
+        clock: () => clockNow,
+      );
+
+      await _pumpSolarApp(
+        tester,
+        solarController: solar,
+        site: _taipeiSite,
+        profile: _profileWithFilters('wl', 'White-light', <ObservingFilter>{
+          ObservingFilter.solarWhiteLight,
+        }),
+      );
+
+      final SolarAltitudeChart initialChart = tester.widget<SolarAltitudeChart>(
+        find.byType(SolarAltitudeChart),
+      );
+      expect(initialChart.now, summerNoonUtc);
+
+      // Advance the injected clock by 10 minutes and tick the 30s live timer.
+      clockNow = summerNoonUtc.add(const Duration(minutes: 10));
+      await tester.pump(const Duration(seconds: 30));
+
+      final SolarAltitudeChart tickedChart = tester.widget<SolarAltitudeChart>(
+        find.byType(SolarAltitudeChart),
+      );
+      expect(tickedChart.now, clockNow);
+
+      // Stepping to tomorrow stops the live indicator and keeps it null.
+      await tester.tap(find.byKey(const ValueKey<String>('solar-date-next')));
+      await tester.pumpAndSettle();
+      clockNow = clockNow.add(const Duration(minutes: 10));
+      await tester.pump(const Duration(seconds: 30));
+      expect(
+        tester.widget<SolarAltitudeChart>(find.byType(SolarAltitudeChart)).now,
+        isNull,
+      );
+
+      // Stepping back to today resumes live ticking.
+      await tester.tap(find.byKey(const ValueKey<String>('solar-date-prev')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SolarAltitudeChart>(find.byType(SolarAltitudeChart)).now,
+        clockNow,
+      );
+      clockNow = clockNow.add(const Duration(minutes: 5));
+      await tester.pump(const Duration(seconds: 30));
+      expect(
+        tester.widget<SolarAltitudeChart>(find.byType(SolarAltitudeChart)).now,
+        clockNow,
+      );
+
+      // Disposing the page cancels the periodic timer with no pending timers.
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   test('SolarFormat.duration localizes zero, minutes, whole hours, and hours+minutes', () {
     final AppLocalizationsEn en = AppLocalizationsEn();
     final AppLocalizationsZhTw zh = AppLocalizationsZhTw();

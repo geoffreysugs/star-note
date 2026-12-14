@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 d8551bc（T2.2 太陽高度圖 30 秒即時更新現在指示線）
+- 太陽高度圖即時時間更新（`lib/features/solar/solar_page.dart`）：
+  - 新增私有 `StatefulWidget` `_LiveSolarAltitudeChart` 包裹 `SolarAltitudeChart`，參照 `NightTimeline._syncTimer` 實作 `liveNow` 模式：當外部 `now` 為 `null` 且檢視今日（`controller.isToday`）時，立即以注入的 `controller.nowUtc()` 取得目前時間並啟動 30 秒 `Timer.periodic` 定期更新「現在」指示線；切至他日或 `dispose` 時取消計時器，不殘留背景計時器，亦不直接呼叫 `DateTime.now()`。
+  - `_SolarMainBody` 與 `_DaytimeWindowPanel` 傳入 `now`、`liveNow: now == null && controller.isToday` 與 `clock: controller.nowUtc`，使更新僅重建圖表本身而不重建整頁。
+- 測試（`test/features/solar/solar_page_test.dart`）：
+  - 新增元件測試，注入可變 `clock` 並推進 10 分鐘後 `pump(30s)` 驗證 `SolarAltitudeChart.now` 跟著推進、切至隔日停止更新並保持 `null`、切回今日恢復即時更新，以及 `pumpWidget(const SizedBox())` 卸載後無殘留計時器（總計 612 項全過）。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 612 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）
 - 無狹縫光柵延伸星雲過濾（`lib/core/spectrum/spectral_catalog.dart`、`spectral_limits.dart`、`spectrum_plan.dart`、`docs/data/SPECTRUM.md`）：
   - `SpectralTargetSpec` 新增 `sizeArcmin`（恆星為 `null`），依 `assets/data/dso.json`（OpenNGC）補齊全部 18 筆發射線星雲（13 個行星狀星雲、5 個 H II 區）之主軸角徑。
