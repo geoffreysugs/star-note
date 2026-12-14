@@ -41,23 +41,31 @@ class SolarObservationTarget {
   const SolarObservationTarget({
     required this.feature,
     required this.requiredFilter,
+    this.imagingOnly = false,
   });
 
   final SolarFeatureKind feature;
   final ObservingFilter requiredFilter;
 
+  /// True when the feature's passband (e.g. Ca-K at 393.4 nm) is practically
+  /// invisible to the human eye and/or the filter is intended for camera
+  /// imaging rather than visual observing.
+  final bool imagingOnly;
+
   @override
   bool operator ==(Object other) =>
       other is SolarObservationTarget &&
       other.feature == feature &&
-      other.requiredFilter == requiredFilter;
+      other.requiredFilter == requiredFilter &&
+      other.imagingOnly == imagingOnly;
 
   @override
-  int get hashCode => Object.hash(feature, requiredFilter);
+  int get hashCode => Object.hash(feature, requiredFilter, imagingOnly);
 
   @override
   String toString() =>
-      'SolarObservationTarget(${feature.name}, ${requiredFilter.name})';
+      'SolarObservationTarget(${feature.name}, ${requiredFilter.name}, '
+      'imagingOnly: $imagingOnly)';
 }
 
 /// Why telescope solar recommendations are blocked by [SolarSafetyGate].
@@ -175,14 +183,17 @@ abstract final class SolarSafetyGate {
         SolarObservationTarget(
           feature: SolarFeatureKind.chromosphericNetwork,
           requiredFilter: ObservingFilter.solarCaK,
+          imagingOnly: true,
         ),
         SolarObservationTarget(
           feature: SolarFeatureKind.calciumPlages,
           requiredFilter: ObservingFilter.solarCaK,
+          imagingOnly: true,
         ),
         SolarObservationTarget(
           feature: SolarFeatureKind.activeRegionBrightening,
           requiredFilter: ObservingFilter.solarCaK,
+          imagingOnly: true,
         ),
       ],
       _ => const <SolarObservationTarget>[],

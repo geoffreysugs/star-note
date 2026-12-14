@@ -54,6 +54,7 @@ class SolarDayWindow {
     required this.daylight,
     required this.optimalAltitudeThresholdDeg,
     required List<SolarAltitudeSample> samples,
+    required List<TimeSpan> daylightSpans,
     required List<TimeSpan> optimalSpans,
     this.sunrise,
     this.sunset,
@@ -61,11 +62,16 @@ class SolarDayWindow {
   }) : start = start.toUtc(),
        end = end.toUtc(),
        samples = List<SolarAltitudeSample>.unmodifiable(samples),
+       daylightSpans = List<TimeSpan>.unmodifiable(daylightSpans),
        optimalSpans = List<TimeSpan>.unmodifiable(optimalSpans);
 
   /// Standard minimum altitude for good solar seeing and low atmospheric
   /// dispersion (PROJECT_PLAN §4.5).
   static const double defaultOptimalAltitudeDeg = 20.0;
+
+  /// Apparent (refracted) centre-of-Sun altitude at standard upper-limb
+  /// sunrise/sunset (geometric -0.833° + standard horizon refraction ≈ -0.27°).
+  static const double apparentHorizonThresholdDeg = -0.27;
 
   /// Default curve sampling step (10 minutes → 145 points per day).
   static const Duration defaultStep = Duration(minutes: 10);
@@ -93,9 +99,15 @@ class SolarDayWindow {
   /// Sunset after solar noon (if any in `[start, end]`).
   final DateTime? sunset;
 
-  /// Overall daylight interval inside `[start, end]`, or `null` during polar
-  /// night.
+  /// Primary daylight interval inside `[start, end]` containing [solarNoon]
+  /// (or the longest span if none contains noon), or `null` during polar night.
   final TimeSpan? daylightSpan;
+
+  /// All daylight intervals inside `[start, end]` where the Sun is above the
+  /// horizon. Near polar-day transitions (when solar midnight falls after local
+  /// midnight, e.g. Tromsø in mid-May under DST), a single local day can have
+  /// two daylight spans separated by a brief night around solar midnight.
+  final List<TimeSpan> daylightSpans;
 
   /// Uniformly sampled solar altitude/azimuth curve across `[start, end]`.
   final List<SolarAltitudeSample> samples;
@@ -120,7 +132,13 @@ class SolarDayWindow {
   }
 
   /// Total duration the Sun spends above the horizon during `[start, end]`.
-  Duration get daylightDuration => daylightSpan?.duration ?? Duration.zero;
+  Duration get daylightDuration {
+    Duration total = Duration.zero;
+    for (final TimeSpan span in daylightSpans) {
+      total += span.duration;
+    }
+    return total;
+  }
 
   /// Total duration the Sun spends at or above [optimalAltitudeThresholdDeg].
   Duration get optimalDuration {
@@ -209,34 +227,98 @@ class SolarDayWindow {
       maxAlt = noonAlt;
     }
 
-    // Determine daylight regime and overall daylight span.
-    // Standard upper-limb sunrise/sunset corresponds to geometric altitude
-    // ≈ -0.833°, where refracted centre altitude is ≈ -0.25°..-0.5°.
+    // Derive all daylight spans from the apparent (refracted) altitude curve
+    // using the standard upper-limb horizon threshold (~ -0.27° refracted
+    // centre altitude), then refine interior crossings to the second with
+    // AstroEngine.nextRise / nextSet.
+    final List<TimeSpan> coarseDaylight = TimeSpan.aboveThreshold(
+      start: s,
+      step: step,
+      values: altitudes,
+      threshold: apparentHorizonThresholdDeg,
+    );
+    final Duration refineMargin = step > const Duration(minutes: 30)
+        ? step
+        : const Duration(minutes: 30);
+    final List<TimeSpan> daylightSpans = <TimeSpan>[];
+    for (final TimeSpan coarse in coarseDaylight) {
+      DateTime spanStart = coarse.start;
+      DateTime spanEnd = coarse.end;
+
+      if (spanStart.isAfter(s)) {
+        final DateTime searchFrom = spanStart.subtract(refineMargin).isBefore(s)
+            ? s
+            : spanStart.subtract(refineMargin);
+        final DateTime searchTo = spanStart.add(refineMargin).isAfter(e)
+            ? e
+            : spanStart.add(refineMargin);
+        final DateTime? exactRise = AstroEngine.nextRise(
+          Body.sun,
+          observer,
+          searchFrom,
+          limitDays: _days(searchFrom, searchTo),
+        );
+        if (exactRise != null &&
+            !exactRise.isBefore(s) &&
+            !exactRise.isAfter(e)) {
+          spanStart = exactRise;
+        }
+      }
+
+      if (spanEnd.isBefore(e)) {
+        final DateTime searchFrom = spanEnd.subtract(refineMargin).isBefore(s)
+            ? s
+            : spanEnd.subtract(refineMargin);
+        final DateTime searchTo = spanEnd.add(refineMargin).isAfter(e)
+            ? e
+            : spanEnd.add(refineMargin);
+        final DateTime? exactSet = AstroEngine.nextSet(
+          Body.sun,
+          observer,
+          searchFrom,
+          limitDays: _days(searchFrom, searchTo),
+        );
+        if (exactSet != null && !exactSet.isBefore(s) && !exactSet.isAfter(e)) {
+          spanEnd = exactSet;
+        }
+      }
+
+      if (spanEnd.isAfter(spanStart)) {
+        daylightSpans.add(TimeSpan(spanStart, spanEnd));
+      }
+    }
+
     final SolarDaylight daylight;
     final TimeSpan? daylightSpan;
-    if (sunrise != null && sunset != null) {
-      daylightSpan = TimeSpan(sunrise, sunset);
-      daylight = maxAlt >= optimalAltitudeThresholdDeg
-          ? SolarDaylight.normal
-          : SolarDaylight.lowSun;
-    } else if (sunrise != null) {
-      // Polar-day transition: Sun rises and does not set before `e`.
-      daylightSpan = TimeSpan(sunrise, e);
-      daylight = maxAlt >= optimalAltitudeThresholdDeg
-          ? SolarDaylight.normal
-          : SolarDaylight.lowSun;
-    } else if (sunset != null) {
-      // Polar-day transition: Sun is already up at `s` and sets later.
-      daylightSpan = TimeSpan(s, sunset);
-      daylight = maxAlt >= optimalAltitudeThresholdDeg
-          ? SolarDaylight.normal
-          : SolarDaylight.lowSun;
-    } else if (minAlt > -0.8333) {
-      daylightSpan = TimeSpan(s, e);
-      daylight = SolarDaylight.polarDay;
-    } else {
+    if (daylightSpans.isEmpty) {
       daylightSpan = null;
       daylight = SolarDaylight.polarNight;
+    } else if (daylightSpans.length == 1 &&
+        daylightSpans.first.start.isAtSameMomentAs(s) &&
+        daylightSpans.first.end.isAtSameMomentAs(e)) {
+      daylightSpan = daylightSpans.first;
+      daylight = SolarDaylight.polarDay;
+    } else {
+      TimeSpan primary = daylightSpans.first;
+      bool foundNoonSpan = false;
+      for (final TimeSpan span in daylightSpans) {
+        if (span.contains(noon.time)) {
+          primary = span;
+          foundNoonSpan = true;
+          break;
+        }
+      }
+      if (!foundNoonSpan) {
+        for (int i = 1; i < daylightSpans.length; i++) {
+          if (daylightSpans[i].duration > primary.duration) {
+            primary = daylightSpans[i];
+          }
+        }
+      }
+      daylightSpan = primary;
+      daylight = maxAlt >= optimalAltitudeThresholdDeg
+          ? SolarDaylight.normal
+          : SolarDaylight.lowSun;
     }
 
     final List<TimeSpan> optimalSpans = TimeSpan.aboveThreshold(
@@ -257,6 +339,7 @@ class SolarDayWindow {
       sunrise: sunrise,
       sunset: sunset,
       daylightSpan: daylightSpan,
+      daylightSpans: daylightSpans,
       samples: samples,
       optimalSpans: optimalSpans,
     );

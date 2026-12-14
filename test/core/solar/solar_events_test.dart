@@ -23,25 +23,105 @@ void main() {
       expect(eclipse.longitudeDeg, closeTo(-25.2, 2.5));
     });
 
-    test(
-      '2026-08-12 local solar eclipse is visible from Reykjavik as deep/total',
-      () {
-        const Observer reykjavik = Observer(
-          latitudeDeg: 64.1466,
-          longitudeDeg: -21.9426,
-        );
-        final LocalSolarEclipse local = AstroEngine.searchLocalSolarEclipse(
-          reykjavik,
-          DateTime.utc(2026, 8),
-        );
+    test('2026-08-12 local total eclipse at Reykjavik matches published contact times and altitude', () {
+      // Reference: timeanddate.com / NASA Five Millennium Canon local
+      // circumstances for Reykjavik (64.1466°N, -21.9426°W) on 2026-08-12:
+      // https://www.timeanddate.com/eclipse/in/iceland/reykjavik?iso=20260812
+      // C1 = 16:47:11 UTC, C2 = 17:48:16 UTC, Max = 17:48:47 UTC (alt 24.5°),
+      // C3 = 17:49:17 UTC, C4 = 18:47:40 UTC.
+      const Observer reykjavik = Observer(
+        latitudeDeg: 64.1466,
+        longitudeDeg: -21.9426,
+      );
+      final LocalSolarEclipse local = AstroEngine.searchLocalSolarEclipse(
+        reykjavik,
+        DateTime.utc(2026, 8),
+      );
 
-        expect(local.isVisible, isTrue);
-        expect(local.peak.sunAltitudeDeg, greaterThan(20));
-        expect(local.obscuration, greaterThan(0.95));
-        expect(local.partialBegin.time.isBefore(local.peak.time), isTrue);
-        expect(local.peak.time.isBefore(local.partialEnd.time), isTrue);
-      },
-    );
+      expect(local.isVisible, isTrue);
+      expect(local.kind, SolarEclipseKind.total);
+      expect(local.obscuration, closeTo(1.0, 1e-6));
+      expect(local.centralBegin, isNotNull);
+      expect(local.centralEnd, isNotNull);
+
+      expect(
+        local.partialBegin.time
+            .difference(DateTime.utc(2026, 8, 12, 16, 47, 11))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(
+        local.centralBegin!.time
+            .difference(DateTime.utc(2026, 8, 12, 17, 48, 16))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(
+        local.peak.time
+            .difference(DateTime.utc(2026, 8, 12, 17, 48, 47))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(local.peak.sunAltitudeDeg, closeTo(24.5, 0.5));
+      expect(
+        local.centralEnd!.time
+            .difference(DateTime.utc(2026, 8, 12, 17, 49, 17))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(
+        local.partialEnd.time
+            .difference(DateTime.utc(2026, 8, 12, 18, 47, 40))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+    });
+
+    test('2026-08-12 local partial eclipse at Paris matches published circumstances', () {
+      // Reference: timeanddate.com / NASA local circumstances for Paris
+      // (48.857°N, 2.352°E) on 2026-08-12 (CEST = UTC+2):
+      // https://www.timeanddate.com/eclipse/in/france/paris?iso=20260812
+      // Partial only: C1 = 17:22:14 UTC, Max = 18:17:21 UTC (alt 7.7°,
+      // ~92% obscuration), C4 = 19:09:28 UTC.
+      const Observer paris = Observer(latitudeDeg: 48.857, longitudeDeg: 2.352);
+      final LocalSolarEclipse local = AstroEngine.searchLocalSolarEclipse(
+        paris,
+        DateTime.utc(2026, 8),
+      );
+
+      expect(local.isVisible, isTrue);
+      expect(local.kind, SolarEclipseKind.partial);
+      expect(local.centralBegin, isNull);
+      expect(local.centralEnd, isNull);
+      expect(local.obscuration, closeTo(0.92, 0.03));
+      expect(
+        local.partialBegin.time
+            .difference(DateTime.utc(2026, 8, 12, 17, 22, 14))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(
+        local.peak.time
+            .difference(DateTime.utc(2026, 8, 12, 18, 17, 21))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+      expect(local.peak.sunAltitudeDeg, closeTo(7.7, 0.5));
+      expect(
+        local.partialEnd.time
+            .difference(DateTime.utc(2026, 8, 12, 19, 9, 28))
+            .inSeconds
+            .abs(),
+        lessThan(60),
+      );
+    });
 
     test('2032-11-13 transit of Mercury and 2117-12-11 transit of Venus', () {
       // Reference: Mercury transit 2032 Nov 13, peak ~08:54 UTC.

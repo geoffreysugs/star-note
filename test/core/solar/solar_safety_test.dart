@@ -115,7 +115,8 @@ void main() {
       expect(
         assessment.recommendedTargets.every(
           (SolarObservationTarget t) =>
-              t.requiredFilter == ObservingFilter.solarWhiteLight,
+              t.requiredFilter == ObservingFilter.solarWhiteLight &&
+              !t.imagingOnly,
         ),
         isTrue,
       );
@@ -141,6 +142,12 @@ void main() {
           SolarFeatureKind.plages,
         ]),
       );
+      expect(
+        assessment.recommendedTargets.every(
+          (SolarObservationTarget t) => !t.imagingOnly,
+        ),
+        isTrue,
+      );
     });
 
     test('maps solar Ca-K filter to chromospheric network targets', () {
@@ -157,6 +164,12 @@ void main() {
             .map((SolarObservationTarget t) => t.feature)
             .toList(),
         contains(SolarFeatureKind.chromosphericNetwork),
+      );
+      expect(
+        assessment.recommendedTargets.every(
+          (SolarObservationTarget t) => t.imagingOnly,
+        ),
+        isTrue,
       );
     });
 
@@ -203,9 +216,7 @@ void main() {
       expect(parsed, confirmed);
       expect(parsed.isCurrentAcknowledged, isTrue);
 
-      const SolarSafetyRecord outdated = SolarSafetyRecord(
-        acknowledged: true,
-      );
+      const SolarSafetyRecord outdated = SolarSafetyRecord(acknowledged: true);
       expect(outdated.isCurrentAcknowledged, isFalse);
 
       expect(

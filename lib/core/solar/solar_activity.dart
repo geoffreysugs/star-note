@@ -230,15 +230,25 @@ class SolarFlareInfo {
 }
 
 /// Snapshot of real-time solar activity assembled from NOAA SWPC feeds.
+///
+/// Tracks independent fetch timestamps for the active-regions feed
+/// ([regionsFetchedAtUtc]) and the GOES X-ray flare feed ([flareFetchedAtUtc])
+/// so partial failures never disguise stale data from one feed as fresh.
 class SolarActivitySnapshot {
   SolarActivitySnapshot({
-    required DateTime fetchedAtUtc,
-    required this.sunspotNumber,
-    required this.totalSpotCount,
     required List<SolarActiveRegion> activeRegions,
+    DateTime? regionsFetchedAtUtc,
+    DateTime? flareFetchedAtUtc,
+    this.sunspotNumber,
+    this.totalSpotCount,
     this.observedDateUtc,
     this.latestFlare,
-  }) : fetchedAtUtc = fetchedAtUtc.toUtc(),
+  }) : regionsFetchedAtUtc = regionsFetchedAtUtc?.toUtc(),
+       flareFetchedAtUtc = flareFetchedAtUtc?.toUtc(),
+       fetchedAtUtc = _oldestTimestamp(
+         regionsFetchedAtUtc?.toUtc(),
+         flareFetchedAtUtc?.toUtc(),
+       ),
        activeRegions = List<SolarActiveRegion>.unmodifiable(activeRegions);
 
   factory SolarActivitySnapshot.parse(String source) {
@@ -252,66 +262,111 @@ class SolarActivitySnapshot {
         'unsupported solar activity cache version $version',
       );
     }
-    final Object? fetched = json['fetchedAtUtc'];
-    final Object? ssn = json['sunspotNumber'];
-    final Object? totalSpots = json['totalSpotCount'];
+
+    DateTime? optTime(String key) {
+      final Object? raw = json[key];
+      if (raw == null) {
+        return null;
+      }
+      if (raw is! String) {
+        throw FormatException('solar activity $key is mistyped');
+      }
+      final DateTime? parsed = DateTime.tryParse(raw)?.toUtc();
+      if (parsed == null) {
+        throw FormatException('solar activity $key is invalid');
+      }
+      return parsed;
+    }
+
     final Object? regionsRaw = json['activeRegions'];
-    if (fetched is! String ||
-        ssn is! int ||
-        totalSpots is! int ||
-        regionsRaw is! List<Object?>) {
-      throw const FormatException('solar activity cache fields are mistyped');
+    if (regionsRaw is! List<Object?>) {
+      throw const FormatException('solar activity activeRegions is mistyped');
     }
-    final DateTime? fetchedAt = DateTime.tryParse(fetched)?.toUtc();
-    if (fetchedAt == null) {
-      throw const FormatException('solar activity fetchedAtUtc is invalid');
-    }
-    DateTime? observedDate;
-    final Object? obsRaw = json['observedDateUtc'];
-    if (obsRaw != null) {
-      if (obsRaw is! String) {
-        throw const FormatException(
-          'solar activity observedDateUtc is mistyped',
-        );
-      }
-      observedDate = DateTime.tryParse(obsRaw)?.toUtc();
-      if (observedDate == null) {
-        throw const FormatException(
-          'solar activity observedDateUtc is invalid',
-        );
-      }
-    }
+
+    final DateTime? observedDate = optTime('observedDateUtc');
     final Object? flareRaw = json['latestFlare'];
     final SolarFlareInfo? flare = flareRaw == null
         ? null
         : SolarFlareInfo.fromJson(flareRaw);
+    final List<SolarActiveRegion> regions = <SolarActiveRegion>[
+      for (final Object? item in regionsRaw) SolarActiveRegion.fromJson(item),
+    ];
+
+    if (version == 1) {
+      final DateTime? fetchedAt = optTime('fetchedAtUtc');
+      final Object? ssn = json['sunspotNumber'];
+      final Object? totalSpots = json['totalSpotCount'];
+      if (fetchedAt == null || ssn is! int || totalSpots is! int) {
+        throw const FormatException('solar activity v1 fields are mistyped');
+      }
+      return SolarActivitySnapshot(
+        regionsFetchedAtUtc: fetchedAt,
+        flareFetchedAtUtc: fetchedAt,
+        observedDateUtc: observedDate,
+        sunspotNumber: ssn,
+        totalSpotCount: totalSpots,
+        activeRegions: regions,
+        latestFlare: flare,
+      );
+    }
+
+    final DateTime? regionsAt = optTime('regionsFetchedAtUtc');
+    final DateTime? flareAt = optTime('flareFetchedAtUtc');
+    if (regionsAt == null && flareAt == null) {
+      throw const FormatException(
+        'solar activity cache has neither regions nor flare timestamp',
+      );
+    }
+
+    final Object? ssn = json['sunspotNumber'];
+    final Object? totalSpots = json['totalSpotCount'];
+    if (regionsAt != null) {
+      if (ssn is! int || totalSpots is! int) {
+        throw const FormatException(
+          'solar activity sunspot fields are mistyped',
+        );
+      }
+    } else if ((ssn != null && ssn is! int) ||
+        (totalSpots != null && totalSpots is! int)) {
+      throw const FormatException('solar activity sunspot fields are mistyped');
+    }
 
     return SolarActivitySnapshot(
-      fetchedAtUtc: fetchedAt,
+      regionsFetchedAtUtc: regionsAt,
+      flareFetchedAtUtc: flareAt,
       observedDateUtc: observedDate,
-      sunspotNumber: ssn,
-      totalSpotCount: totalSpots,
-      activeRegions: <SolarActiveRegion>[
-        for (final Object? item in regionsRaw) SolarActiveRegion.fromJson(item),
-      ],
+      sunspotNumber: ssn as int?,
+      totalSpotCount: totalSpots as int?,
+      activeRegions: regions,
       latestFlare: flare,
     );
   }
 
-  static const int formatVersion = 1;
+  static const int formatVersion = 2;
 
-  /// When this snapshot was fetched from NOAA SWPC (UTC).
+  /// Older of [regionsFetchedAtUtc] and [flareFetchedAtUtc] (or the sole
+  /// available timestamp when only one feed has been fetched).
   final DateTime fetchedAtUtc;
+
+  /// When the NOAA SWPC active-regions feed was last fetched (UTC), or `null`
+  /// if it has never succeeded in this snapshot.
+  final DateTime? regionsFetchedAtUtc;
+
+  /// When the NOAA SWPC GOES X-ray flare feed was last fetched (UTC), or
+  /// `null` if it has never succeeded in this snapshot.
+  final DateTime? flareFetchedAtUtc;
 
   /// Observation date reported by NOAA SWPC (UTC midnight), if available.
   final DateTime? observedDateUtc;
 
   /// Wolf / Zurich relative sunspot number `R = 10 * groups + spots` computed
-  /// from the active regions on [observedDateUtc].
-  final int sunspotNumber;
+  /// from the active regions on [observedDateUtc], or `null` when active-region
+  /// data is unavailable.
+  final int? sunspotNumber;
 
-  /// Total individual sunspots counted across [activeRegions].
-  final int totalSpotCount;
+  /// Total individual sunspots counted across [activeRegions], or `null` when
+  /// active-region data is unavailable.
+  final int? totalSpotCount;
 
   /// Active regions sorted by area descending, then region number ascending.
   final List<SolarActiveRegion> activeRegions;
@@ -319,19 +374,44 @@ class SolarActivitySnapshot {
   /// Most recent GOES X-ray flare, if any.
   final SolarFlareInfo? latestFlare;
 
+  /// True when active-region / sunspot data is present in this snapshot.
+  bool get regionsAvailable => regionsFetchedAtUtc != null;
+
+  /// True when the GOES X-ray flare feed has been fetched in this snapshot.
+  bool get flareAvailable => flareFetchedAtUtc != null;
+
   String toJsonString() =>
       const JsonEncoder.withIndent('  ').convert(<String, Object?>{
         'formatVersion': formatVersion,
         'fetchedAtUtc': fetchedAtUtc.toUtc().toIso8601String(),
+        if (regionsFetchedAtUtc != null)
+          'regionsFetchedAtUtc': regionsFetchedAtUtc!.toUtc().toIso8601String(),
+        if (flareFetchedAtUtc != null)
+          'flareFetchedAtUtc': flareFetchedAtUtc!.toUtc().toIso8601String(),
         if (observedDateUtc != null)
           'observedDateUtc': observedDateUtc!.toUtc().toIso8601String(),
-        'sunspotNumber': sunspotNumber,
-        'totalSpotCount': totalSpotCount,
+        if (sunspotNumber != null) 'sunspotNumber': sunspotNumber,
+        if (totalSpotCount != null) 'totalSpotCount': totalSpotCount,
         'activeRegions': <Object>[
           for (final SolarActiveRegion r in activeRegions) r.toJson(),
         ],
         if (latestFlare != null) 'latestFlare': latestFlare!.toJson(),
       });
+
+  static DateTime _oldestTimestamp(DateTime? a, DateTime? b) {
+    if (a != null && b != null) {
+      return a.isBefore(b) ? a : b;
+    }
+    if (a != null) {
+      return a;
+    }
+    if (b != null) {
+      return b;
+    }
+    throw ArgumentError(
+      'At least one of regionsFetchedAtUtc or flareFetchedAtUtc is required',
+    );
+  }
 }
 
 /// Parsers for public NOAA SWPC JSON feeds.
@@ -660,13 +740,19 @@ class SolarActivityService {
 
   /// Returns solar activity from fresh cache, live NOAA SWPC feeds, or stale
   /// cache when offline.
+  ///
+  /// Each feed (active regions and GOES X-ray flares) is tracked with its own
+  /// timestamp so if one feed fails, only the succeeding feed's timestamp is
+  /// advanced and the failed/expired feed is retried on the next call.
   Future<SolarActivityResult> fetch({bool forceRefresh = false}) async {
     final DateTime now = _clock().toUtc();
     final SolarActivitySnapshot? cached = await _cacheStore.load();
-    if (!forceRefresh &&
-        cached != null &&
-        now.difference(cached.fetchedAtUtc) < cacheTtl &&
-        !now.isBefore(cached.fetchedAtUtc)) {
+    final bool regionsFresh =
+        !forceRefresh && _isFresh(cached?.regionsFetchedAtUtc, now);
+    final bool flareFresh =
+        !forceRefresh && _isFresh(cached?.flareFetchedAtUtc, now);
+
+    if (regionsFresh && flareFresh && cached != null) {
       return SolarActivityResult(
         source: SolarDataSource.cache,
         snapshot: cached,
@@ -678,7 +764,7 @@ class SolarActivityService {
       HttpHeaders.acceptHeader: 'application/json',
     };
 
-    final ({
+    ({
       ({
         DateTime? observedDateUtc,
         int sunspotNumber,
@@ -687,61 +773,66 @@ class SolarActivityService {
       })?
       data,
       SolarServiceError? error,
-    })
-    regionsRes = await _fetchRegions(headers);
-
-    final ({SolarFlareInfo? flare, bool ok, SolarServiceError? error})
-    flaresRes = await _fetchFlares(headers);
-
-    if (regionsRes.data != null) {
-      final snapshot = SolarActivitySnapshot(
-        fetchedAtUtc: now,
-        observedDateUtc: regionsRes.data!.observedDateUtc,
-        sunspotNumber: regionsRes.data!.sunspotNumber,
-        totalSpotCount: regionsRes.data!.totalSpotCount,
-        activeRegions: regionsRes.data!.regions,
-        latestFlare: flaresRes.ok ? flaresRes.flare : cached?.latestFlare,
-      );
-      await _cacheStore.save(snapshot);
-      return SolarActivityResult(
-        source: SolarDataSource.live,
-        snapshot: snapshot,
-        isPartial: !flaresRes.ok,
-        error: flaresRes.error,
-      );
+    })?
+    regionsRes;
+    if (!regionsFresh) {
+      regionsRes = await _fetchRegions(headers);
     }
 
-    // Regions endpoint failed, but if flares succeeded and we have no cache,
-    // still surface flare data; otherwise fall back to stale cache if present.
-    if (flaresRes.ok && flaresRes.flare != null && cached != null) {
-      final snapshot = SolarActivitySnapshot(
-        fetchedAtUtc: now,
-        observedDateUtc: cached.observedDateUtc,
-        sunspotNumber: cached.sunspotNumber,
-        totalSpotCount: cached.totalSpotCount,
-        activeRegions: cached.activeRegions,
-        latestFlare: flaresRes.flare,
+    ({SolarFlareInfo? flare, bool ok, SolarServiceError? error})? flaresRes;
+    if (!flareFresh) {
+      flaresRes = await _fetchFlares(headers);
+    }
+
+    final bool regionsSucceeded = regionsRes?.data != null;
+    final bool flaresSucceeded = flaresRes?.ok ?? false;
+    final bool regionsFailed = regionsRes != null && !regionsSucceeded;
+    final bool flaresFailed = flaresRes != null && !flaresSucceeded;
+
+    if (regionsSucceeded || flaresSucceeded) {
+      final SolarActivitySnapshot snapshot = SolarActivitySnapshot(
+        regionsFetchedAtUtc: regionsSucceeded
+            ? now
+            : cached?.regionsFetchedAtUtc,
+        flareFetchedAtUtc: flaresSucceeded ? now : cached?.flareFetchedAtUtc,
+        observedDateUtc: regionsSucceeded
+            ? regionsRes!.data!.observedDateUtc
+            : cached?.observedDateUtc,
+        sunspotNumber: regionsSucceeded
+            ? regionsRes!.data!.sunspotNumber
+            : cached?.sunspotNumber,
+        totalSpotCount: regionsSucceeded
+            ? regionsRes!.data!.totalSpotCount
+            : cached?.totalSpotCount,
+        activeRegions: regionsSucceeded
+            ? regionsRes!.data!.regions
+            : (cached?.activeRegions ?? const <SolarActiveRegion>[]),
+        latestFlare: flaresSucceeded ? flaresRes!.flare : cached?.latestFlare,
       );
       await _cacheStore.save(snapshot);
       return SolarActivityResult(
         source: SolarDataSource.live,
         snapshot: snapshot,
-        isPartial: true,
-        error: regionsRes.error,
+        isPartial: regionsFailed || flaresFailed,
+        error: regionsRes?.error ?? flaresRes?.error,
       );
     }
 
     final SolarServiceError err =
-        regionsRes.error ?? flaresRes.error ?? SolarServiceError.offline;
+        regionsRes?.error ?? flaresRes?.error ?? SolarServiceError.offline;
     if (cached != null) {
       return SolarActivityResult(
         source: SolarDataSource.staleCache,
         snapshot: cached,
+        isPartial: regionsFresh || flareFresh,
         error: err,
       );
     }
     return SolarActivityResult(source: SolarDataSource.unavailable, error: err);
   }
+
+  bool _isFresh(DateTime? stamp, DateTime now) =>
+      stamp != null && now.difference(stamp) < cacheTtl && !now.isBefore(stamp);
 
   Future<
     ({
@@ -816,7 +907,14 @@ class SolarActivityService {
 }
 
 /// Spectral channel of a real-time reference solar image (SDO / GONG).
-enum SolarImageryChannel { whiteLight, hAlpha, aia304, aia171, magnetogram }
+enum SolarImageryChannel {
+  whiteLight,
+  hAlpha,
+  aia304,
+  aia1600,
+  aia171,
+  magnetogram,
+}
 
 /// Descriptor for a public real-time solar reference image.
 class SolarImagerySource {
@@ -869,6 +967,16 @@ abstract final class SolarImageryCatalog {
     matchingFilter: ObservingFilter.solarHAlpha,
   );
 
+  static final SolarImagerySource sdoAia1600 = SolarImagerySource(
+    id: 'sdo_aia_1600',
+    channel: SolarImageryChannel.aia1600,
+    imageUri: Uri.parse(
+      'https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_1600.jpg',
+    ),
+    observatory: 'NASA/SDO AIA',
+    matchingFilter: ObservingFilter.solarCaK,
+  );
+
   static final SolarImagerySource sdoAia171 = SolarImagerySource(
     id: 'sdo_aia_171',
     channel: SolarImageryChannel.aia171,
@@ -876,7 +984,6 @@ abstract final class SolarImageryCatalog {
       'https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg',
     ),
     observatory: 'NASA/SDO AIA',
-    matchingFilter: ObservingFilter.solarCaK,
   );
 
   static final SolarImagerySource sdoHmiMagnetogram = SolarImagerySource(
@@ -893,6 +1000,7 @@ abstract final class SolarImageryCatalog {
         sdoHmiContinuum,
         gongHAlpha,
         sdoAia304,
+        sdoAia1600,
         sdoAia171,
         sdoHmiMagnetogram,
       ]);

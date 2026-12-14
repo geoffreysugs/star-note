@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 5651a06（T2.1 太陽活動雙時間戳快取、SDO AIA 1600、極晝多段白天、日食接觸時刻對照與 Ca-K 攝影標記）
+- 修正 NOAA 部分失敗時誤報新鮮快取（`lib/core/solar/solar_activity.dart`）：
+  - `SolarActivitySnapshot` 拆出獨立的 `regionsFetchedAtUtc` 與 `flareFetchedAtUtc` 時間戳（`fetchedAtUtc` 取兩者較舊者），`sunspotNumber` 與 `totalSpotCount` 改為可空並新增 `regionsAvailable` / `flareAvailable`，快取 JSON `formatVersion` 升為 `2` 並相容讀取舊版 `formatVersion: 1`。
+  - `SolarActivityService.fetch` 分別依兩路時間戳判斷 TTL，只重抓過期或失敗的那一路、只更新成功那一路的時間戳；活躍區失敗且無快取時仍回傳僅含耀斑的 `isPartial: true` 快照，不再丟棄剛抓到的耀斑。
+- 修正 Ca-K 參考影像對應（`lib/core/solar/solar_activity.dart`）：
+  - 新增 `SolarImageryChannel.aia1600` 與 `SolarImageryCatalog.sdoAia1600`（`latest_1024_1600.jpg`）對應 `ObservingFilter.solarCaK`；`sdoAia171`（日冕環）改為 `matchingFilter: null`。
+- 修正極晝邊緣多段白天區間（`lib/core/solar/solar_day.dart`）：
+  - `SolarDayWindow` 新增 `List<TimeSpan> daylightSpans`，以折射日心高度門檻 `apparentHorizonThresholdDeg = -0.27°`（修正原先誤用幾何 `-0.8333°`）自取樣曲線切出所有白天區段，並以 `AstroEngine.nextRise` / `nextSet` 將端點精修至秒；`daylightDuration` 改為加總各段長度，`daylightSpan` 保留包含 `solarNoon` 的主區段。
+- 標記 Ca-K 為僅供攝影（`lib/core/solar/solar_safety.dart`、`docs/TASKS.md`）：
+  - `SolarObservationTarget` 新增 `bool imagingOnly`（Ca-K 三項目標為 `true`，白光與 Hα 為 `false`），並於 `docs/TASKS.md` T2.2 註記畫面需依此顯示「以相機拍攝」而非目視。
+- 測試（`test/core/solar/`）：
+  - 新增 4 項測試並強化既有測試（總計 577 項）：NOAA 耀斑失敗 10 分鐘後重抓仍保留舊耀斑時間戳、活躍區失敗後下次重打活躍區端點、無快取時活躍區失敗仍回傳耀斑、v2/v1 快取相容與 Ca-K 優先回傳 `sdo_aia_1600`；特羅姆瑟 5/17 極晝前夕驗證兩段白天與總長；雷克雅維克 2026-08-12 日全食 C1/C2/Max/C3/C4（誤差 < 60 秒）與食甚高度 24.5°（誤差 < 0.5°）對照測試，新增巴黎 2026-08-12 日偏食對照測試（`kind == partial`、`centralBegin == null`）；Ca-K `imagingOnly` 驗證。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 577 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 a81d3e1（T1.3e Android GPS 海拔欄位、MSL／橢球高與權限中斷處理）
 - 清除舊海拔避免誤導（`lib/features/location/site_editor_page.dart`）：
   - GPS 回傳結果不含海拔（`pos.elevationM == null`）時，將 `_elev.text` 清空而非保留編輯地點原本的海拔，與「沒有回傳海拔」的 SnackBar 提示一致。

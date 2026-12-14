@@ -189,70 +189,211 @@ void main() {
       expect(res.error, SolarServiceError.offline);
     });
 
+    test('handles partial NOAA failure (regions ok, flares HTTP 503) without forging flare freshness', () async {
+      DateTime now = DateTime.utc(2026, 12, 14, 8);
+      bool flaresFail = false;
+      int regionCalls = 0;
+      int flareCalls = 0;
+
+      final MemorySolarActivityCacheStore cache =
+          MemorySolarActivityCacheStore();
+      final SolarActivityService service = SolarActivityService(
+        clock: () => now,
+        cacheStore: cache,
+        get: (Uri uri, Map<String, String> headers) async {
+          if (uri.path.contains('solar_regions')) {
+            regionCalls++;
+            return (status: 200, body: sampleRegionsJson);
+          }
+          flareCalls++;
+          if (flaresFail) {
+            return (status: 503, body: 'unavailable');
+          }
+          return (status: 200, body: sampleFlaresJson);
+        },
+      );
+
+      // Initial full fetch at 08:00 UTC.
+      final DateTime initialTime = now;
+      final SolarActivityResult initial = await service.fetch();
+      expect(initial.source, SolarDataSource.live);
+      expect(initial.snapshot!.regionsFetchedAtUtc, initialTime);
+      expect(initial.snapshot!.flareFetchedAtUtc, initialTime);
+      expect(regionCalls, 1);
+      expect(flareCalls, 1);
+
+      // 45 minutes later (past 30 min TTL): regions succeeds, flares fails.
+      now = now.add(const Duration(minutes: 45));
+      final DateTime partialTime = now;
+      flaresFail = true;
+      final SolarActivityResult partial = await service.fetch();
+      expect(partial.source, SolarDataSource.live);
+      expect(partial.isPartial, isTrue);
+      expect(partial.error, SolarServiceError.serviceError);
+      expect(partial.snapshot!.sunspotNumber, 42);
+      expect(partial.snapshot!.latestFlare?.flareClass, 'M1.7');
+      expect(partial.snapshot!.regionsFetchedAtUtc, partialTime);
+      expect(partial.snapshot!.flareFetchedAtUtc, initialTime);
+      expect(partial.snapshot!.fetchedAtUtc, initialTime);
+      expect(regionCalls, 2);
+      expect(flareCalls, 2);
+
+      // 10 minutes later: regions is still fresh (not re-fetched), flares is
+      // still stale so flares is retried; flare timestamp remains initialTime.
+      now = now.add(const Duration(minutes: 10));
+      final SolarActivityResult retry = await service.fetch();
+      expect(regionCalls, 2);
+      expect(flareCalls, 3);
+      expect(retry.source, SolarDataSource.staleCache);
+      expect(retry.isPartial, isTrue);
+      expect(retry.snapshot!.regionsFetchedAtUtc, partialTime);
+      expect(retry.snapshot!.flareFetchedAtUtc, initialTime);
+    });
+
     test(
-      'handles partial NOAA failure (regions ok, flares HTTP 503)',
+      'retries regions endpoint on next fetch when regions failed previously',
       () async {
+        DateTime now = DateTime.utc(2026, 12, 14, 8);
+        bool regionsFail = false;
+        int regionCalls = 0;
+        int flareCalls = 0;
+
+        final MemorySolarActivityCacheStore cache =
+            MemorySolarActivityCacheStore();
         final SolarActivityService service = SolarActivityService(
+          clock: () => now,
+          cacheStore: cache,
           get: (Uri uri, Map<String, String> headers) async {
             if (uri.path.contains('solar_regions')) {
+              regionCalls++;
+              if (regionsFail) {
+                return (status: 503, body: 'unavailable');
+              }
               return (status: 200, body: sampleRegionsJson);
             }
-            return (status: 503, body: 'unavailable');
+            flareCalls++;
+            return (status: 200, body: sampleFlaresJson);
+          },
+        );
+
+        // Initial full fetch at 08:00 UTC.
+        final DateTime initialTime = now;
+        await service.fetch();
+        expect(regionCalls, 1);
+        expect(flareCalls, 1);
+
+        // 45 minutes later: regions fails, flares succeeds.
+        now = now.add(const Duration(minutes: 45));
+        final DateTime flareTime = now;
+        regionsFail = true;
+        final SolarActivityResult partial = await service.fetch();
+        expect(partial.source, SolarDataSource.live);
+        expect(partial.isPartial, isTrue);
+        expect(partial.error, SolarServiceError.serviceError);
+        expect(partial.snapshot!.regionsFetchedAtUtc, initialTime);
+        expect(partial.snapshot!.flareFetchedAtUtc, flareTime);
+        expect(regionCalls, 2);
+        expect(flareCalls, 2);
+
+        // 10 minutes later: regions is still expired so it IS retried, while
+        // flares is still fresh so it is NOT re-fetched.
+        now = now.add(const Duration(minutes: 10));
+        regionsFail = false;
+        final SolarActivityResult recovered = await service.fetch();
+        expect(regionCalls, 3);
+        expect(flareCalls, 2);
+        expect(recovered.source, SolarDataSource.live);
+        expect(recovered.isPartial, isFalse);
+        expect(recovered.snapshot!.regionsFetchedAtUtc, now);
+        expect(recovered.snapshot!.flareFetchedAtUtc, flareTime);
+      },
+    );
+
+    test(
+      'surfaces flare data when regions fails with no prior cache',
+      () async {
+        final DateTime now = DateTime.utc(2026, 12, 14, 9);
+        final SolarActivityService service = SolarActivityService(
+          clock: () => now,
+          get: (Uri uri, Map<String, String> headers) async {
+            if (uri.path.contains('solar_regions')) {
+              return (status: 503, body: 'unavailable');
+            }
+            return (status: 200, body: sampleFlaresJson);
           },
         );
 
         final SolarActivityResult res = await service.fetch();
         expect(res.source, SolarDataSource.live);
+        expect(res.hasData, isTrue);
         expect(res.isPartial, isTrue);
         expect(res.error, SolarServiceError.serviceError);
-        expect(res.snapshot!.sunspotNumber, 42);
-        expect(res.snapshot!.latestFlare, isNull);
+        expect(res.snapshot!.regionsAvailable, isFalse);
+        expect(res.snapshot!.flareAvailable, isTrue);
+        expect(res.snapshot!.regionsFetchedAtUtc, isNull);
+        expect(res.snapshot!.flareFetchedAtUtc, now);
+        expect(res.snapshot!.sunspotNumber, isNull);
+        expect(res.snapshot!.totalSpotCount, isNull);
+        expect(res.snapshot!.activeRegions, isEmpty);
+        expect(res.snapshot!.latestFlare?.flareClass, 'M1.7');
       },
     );
 
-    test(
-      'FileSolarActivityCacheStore round-trips and ignores corrupt cache',
-      () async {
-        final Directory tmp = await Directory.systemTemp.createTemp(
-          'star_note_solar_cache_',
-        );
-        addTearDown(() => tmp.delete(recursive: true));
+    test('FileSolarActivityCacheStore round-trips v2, reads legacy v1, and ignores corrupt cache', () async {
+      final Directory tmp = await Directory.systemTemp.createTemp(
+        'star_note_solar_cache_',
+      );
+      addTearDown(() => tmp.delete(recursive: true));
 
-        final FileSolarActivityCacheStore store = FileSolarActivityCacheStore(
-          tmp,
-        );
-        expect(await store.load(), isNull);
+      final FileSolarActivityCacheStore store = FileSolarActivityCacheStore(
+        tmp,
+      );
+      expect(await store.load(), isNull);
 
-        final SolarActivitySnapshot snap = SolarActivitySnapshot(
-          fetchedAtUtc: DateTime.utc(2026, 12, 14, 8),
-          observedDateUtc: DateTime.utc(2026, 12, 14),
-          sunspotNumber: 42,
-          totalSpotCount: 22,
-          activeRegions: const <SolarActiveRegion>[
-            SolarActiveRegion(
-              regionNumber: 3912,
-              location: 'N12E24',
-              area: 450,
-              spotCount: 18,
-            ),
-          ],
-          latestFlare: SolarFlareInfo(
-            flareClass: 'M1.7',
-            level: SolarFlareLevel.m,
-            peakTimeUtc: DateTime.utc(2026, 12, 14, 6, 45),
+      final SolarActivitySnapshot snap = SolarActivitySnapshot(
+        regionsFetchedAtUtc: DateTime.utc(2026, 12, 14, 8),
+        flareFetchedAtUtc: DateTime.utc(2026, 12, 14, 7, 30),
+        observedDateUtc: DateTime.utc(2026, 12, 14),
+        sunspotNumber: 42,
+        totalSpotCount: 22,
+        activeRegions: const <SolarActiveRegion>[
+          SolarActiveRegion(
+            regionNumber: 3912,
+            location: 'N12E24',
+            area: 450,
+            spotCount: 18,
           ),
-        );
-        await store.save(snap);
-        final SolarActivitySnapshot? loaded = await store.load();
-        expect(loaded, isNotNull);
-        expect(loaded!.sunspotNumber, 42);
-        expect(loaded.activeRegions.single.regionNumber, 3912);
-        expect(loaded.latestFlare?.flareClass, 'M1.7');
+        ],
+        latestFlare: SolarFlareInfo(
+          flareClass: 'M1.7',
+          level: SolarFlareLevel.m,
+          peakTimeUtc: DateTime.utc(2026, 12, 14, 6, 45),
+        ),
+      );
+      await store.save(snap);
+      final SolarActivitySnapshot? loaded = await store.load();
+      expect(loaded, isNotNull);
+      expect(loaded!.sunspotNumber, 42);
+      expect(loaded.regionsFetchedAtUtc, DateTime.utc(2026, 12, 14, 8));
+      expect(loaded.flareFetchedAtUtc, DateTime.utc(2026, 12, 14, 7, 30));
+      expect(loaded.fetchedAtUtc, DateTime.utc(2026, 12, 14, 7, 30));
+      expect(loaded.activeRegions.single.regionNumber, 3912);
+      expect(loaded.latestFlare?.flareClass, 'M1.7');
 
-        await store.file.writeAsString('not valid json');
-        expect(await store.load(), isNull);
-      },
-    );
+      // Backward compatibility with formatVersion 1 cache files.
+      await store.file.writeAsString(
+        '{"formatVersion":1,"fetchedAtUtc":"2026-12-14T08:00:00Z",'
+        '"sunspotNumber":15,"totalSpotCount":5,"activeRegions":[]}',
+      );
+      final SolarActivitySnapshot? v1 = await store.load();
+      expect(v1, isNotNull);
+      expect(v1!.sunspotNumber, 15);
+      expect(v1.regionsFetchedAtUtc, DateTime.utc(2026, 12, 14, 8));
+      expect(v1.flareFetchedAtUtc, DateTime.utc(2026, 12, 14, 8));
+
+      await store.file.writeAsString('not valid json');
+      expect(await store.load(), isNull);
+    });
   });
 
   group('SolarImageryCatalog & SolarImageryService', () {
@@ -271,6 +412,18 @@ void main() {
             ObservingFilter.solarHAlpha,
           });
       expect(haFirst.first.matchingFilter, ObservingFilter.solarHAlpha);
+
+      // Ca-K prioritizes SDO AIA 1600 Å (chromospheric network/plage), not
+      // AIA 171 Å (coronal loops).
+      final List<SolarImagerySource> cakFirst =
+          SolarImageryCatalog.prioritizedForFilters(const <ObservingFilter>{
+            ObservingFilter.solarCaK,
+          });
+      expect(cakFirst.first.id, 'sdo_aia_1600');
+      expect(cakFirst.first.channel, SolarImageryChannel.aia1600);
+      expect(cakFirst.first.matchingFilter, ObservingFilter.solarCaK);
+      expect(SolarImageryCatalog.sdoAia171.matchingFilter, isNull);
+
       for (final SolarImagerySource s in SolarImageryCatalog.all) {
         expect(s.imageUri.scheme, 'https');
       }
