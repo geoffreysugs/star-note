@@ -85,6 +85,7 @@ class ParsedWorkflow {
     required this.introBlocks,
     required this.steps,
     this.checklistTitle,
+    this.checklistIntroBlocks = const <TutorialBlock>[],
     this.checklistItems = const <String>[],
     this.checklistOutroBlocks = const <TutorialBlock>[],
   });
@@ -93,6 +94,7 @@ class ParsedWorkflow {
   final List<TutorialBlock> introBlocks;
   final List<WorkflowStep> steps;
   final String? checklistTitle;
+  final List<TutorialBlock> checklistIntroBlocks;
   final List<String> checklistItems;
   final List<TutorialBlock> checklistOutroBlocks;
 }
@@ -464,6 +466,7 @@ ParsedWorkflow parseWorkflowDocument(String raw, {required String tutorialId}) {
   }
 
   String? checklistTitle;
+  List<TutorialBlock> checklistIntro = const <TutorialBlock>[];
   List<String> checklistItems = const <String>[];
   List<TutorialBlock> checklistOutro = const <TutorialBlock>[];
   final List<WorkflowStep> steps = <WorkflowStep>[];
@@ -479,6 +482,7 @@ ParsedWorkflow parseWorkflowDocument(String raw, {required String tutorialId}) {
 
     if (looksLikeChecklist) {
       checklistTitle = sec.title;
+      final List<TutorialBlock> introBlocks = <TutorialBlock>[];
       final List<String> items = <String>[];
       final List<TutorialBlock> outro = <TutorialBlock>[];
       bool seenBullets = false;
@@ -488,8 +492,11 @@ ParsedWorkflow parseWorkflowDocument(String raw, {required String tutorialId}) {
           items.add(b.text);
         } else if (seenBullets) {
           outro.add(b);
+        } else {
+          introBlocks.add(b);
         }
       }
+      checklistIntro = List<TutorialBlock>.unmodifiable(introBlocks);
       checklistItems = List<String>.unmodifiable(items);
       checklistOutro = List<TutorialBlock>.unmodifiable(outro);
     } else {
@@ -509,6 +516,7 @@ ParsedWorkflow parseWorkflowDocument(String raw, {required String tutorialId}) {
     introBlocks: List<TutorialBlock>.unmodifiable(intro),
     steps: List<WorkflowStep>.unmodifiable(steps),
     checklistTitle: checklistTitle,
+    checklistIntroBlocks: checklistIntro,
     checklistItems: checklistItems,
     checklistOutroBlocks: checklistOutro,
   );

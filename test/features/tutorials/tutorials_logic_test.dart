@@ -135,6 +135,20 @@ line B
           greaterThanOrEqualTo(5),
           reason: 'm42-tonight ($lang) checklist',
         );
+        expect(
+          workflow.checklistIntroBlocks,
+          isNotEmpty,
+          reason: 'm42-tonight ($lang) checklist intro',
+        );
+        expect(
+          workflow.checklistIntroBlocks.first.text,
+          contains(lang == 'zh_TW' ? '出門前' : 'before heading out'),
+        );
+        expect(
+          workflow.checklistOutroBlocks,
+          isNotEmpty,
+          reason: 'm42-tonight ($lang) checklist outro',
+        );
         final Set<String> allLinked = <String>{
           for (final WorkflowStep s in workflow.steps) ...s.linkedTutorialIds,
         };

@@ -5133,7 +5133,7 @@ abstract class AppLocalizations {
   /// Description for deep-sky objects in the How to photograph this panel.
   ///
   /// In en, this message translates to:
-  /// **'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.'**
+  /// **'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril. Uses M42 as a worked example; adjust exposure and framing for this target\'s brightness and size.'**
   String get targetDetailHowToImageDeepSky;
 
   /// Description for planets and the Moon in the How to photograph this panel.
@@ -5148,11 +5148,17 @@ abstract class AppLocalizations {
   /// **'Capture stellar spectra or short exposures in SharpCap and reduce wavelength-calibrated profiles in BASS Project.'**
   String get targetDetailHowToImageStar;
 
-  /// Primary button on TargetDetailPage opening the matched tutorial or workflow.
+  /// Fallback primary button on TargetDetailPage opening the matched tutorial or workflow before the catalogue title loads.
   ///
   /// In en, this message translates to:
   /// **'Open workflow'**
   String get targetDetailOpenWorkflow;
+
+  /// Primary button on TargetDetailPage opening a named imaging tutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: {title}'**
+  String targetDetailOpenTutorialNamed(String title);
 
   /// Secondary button on TargetDetailPage opening the full tutorial centre.
   ///

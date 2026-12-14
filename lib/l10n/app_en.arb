@@ -3942,7 +3942,7 @@
   "@targetDetailHowToImageM42": {
     "description": "Description for M42 in the How to photograph this panel."
   },
-  "targetDetailHowToImageDeepSky": "Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.",
+  "targetDetailHowToImageDeepSky": "Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril. Uses M42 as a worked example; adjust exposure and framing for this target's brightness and size.",
   "@targetDetailHowToImageDeepSky": {
     "description": "Description for deep-sky objects in the How to photograph this panel."
   },
@@ -3956,7 +3956,16 @@
   },
   "targetDetailOpenWorkflow": "Open workflow",
   "@targetDetailOpenWorkflow": {
-    "description": "Primary button on TargetDetailPage opening the matched tutorial or workflow."
+    "description": "Fallback primary button on TargetDetailPage opening the matched tutorial or workflow before the catalogue title loads."
+  },
+  "targetDetailOpenTutorialNamed": "Open: {title}",
+  "@targetDetailOpenTutorialNamed": {
+    "description": "Primary button on TargetDetailPage opening a named imaging tutorial.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   },
   "targetDetailOpenTutorials": "Tutorial centre",
   "@targetDetailOpenTutorials": {

@@ -213,8 +213,15 @@ void main() {
         find.byKey(const ValueKey<String>('workflow-step-1')),
         findsOneWidget,
       );
+      final Finder checklist = find.byKey(
+        const ValueKey<String>('tutorial-workflow-checklist'),
+      );
+      expect(checklist, findsOneWidget);
       expect(
-        find.byKey(const ValueKey<String>('tutorial-workflow-checklist')),
+        find.descendant(
+          of: checklist,
+          matching: find.textContaining('出門前和每一步完成時對照一次'),
+        ),
         findsOneWidget,
       );
       expect(find.text('已勾選 0 / 7'), findsOneWidget);
@@ -307,6 +314,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('怎麼拍這個'), findsOneWidget);
+      expect(find.text('查看：今晚拍 M42'), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey<String>('target-detail-open-workflow')),
       );
@@ -317,6 +325,112 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('今晚拍 M42'), findsWidgets);
+    },
+  );
+
+  testWidgets(
+    'TargetHowToImagePanel shows named primary and supporting tutorials for planetary targets and opens lucky-imaging-stacking',
+    (WidgetTester tester) async {
+      const CatalogCandidate jupiter = CatalogCandidate(
+        id: 'planet:jupiter',
+        designation: 'Jupiter',
+        englishName: 'Jupiter',
+        chineseName: '木星',
+        category: TargetCategory.planet,
+      );
+
+      await tester.pumpWidget(
+        _wrapApp(
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: TargetHowToImagePanel(
+                candidate: jupiter,
+                contentReader: _diskReader,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('查看：SharpCap 入門'), findsOneWidget);
+      final Finder stackingButton = find.text('行星與月面疊圖：AutoStakkert! 與銳化');
+      expect(stackingButton, findsOneWidget);
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'target-detail-supporting-lucky-imaging-stacking',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'target-detail-supporting-troubleshooting-index',
+          ),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(stackingButton);
+      await tester.pumpAndSettle();
+
+      expect(find.text('行星與月面疊圖：AutoStakkert! 與銳化'), findsWidgets);
+      expect(find.text('AutoStakkert! 4.0.11'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'TargetHowToImagePanel clarifies M42 worked example for other deep-sky targets and fits 360dp @ 145%',
+    (WidgetTester tester) async {
+      const CatalogCandidate m31 = CatalogCandidate(
+        id: 'dso:M31',
+        designation: 'M31',
+        englishName: 'Andromeda Galaxy',
+        chineseName: '仙女座大星系',
+        category: TargetCategory.galaxy,
+        dsoType: 'G',
+        messierNumber: 31,
+      );
+
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        _wrapApp(
+          textSize: TextSizeMode.extraLarge,
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: TargetHowToImagePanel(
+                candidate: m31,
+                contentReader: _diskReader,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('以 M42 為完整範例'), findsOneWidget);
+      expect(find.text('查看：今晚拍 M42'), findsOneWidget);
+      expect(
+        find.byKey(
+          const ValueKey<String>('target-detail-supporting-nina-basics'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>('target-detail-supporting-siril-deep-sky'),
+        ),
+        findsOneWidget,
+      );
     },
   );
 

@@ -28,6 +28,7 @@ class TutorialDetailPage extends StatefulWidget {
   const TutorialDetailPage({
     required this.tutorialId,
     this.controller,
+    this.contentReader,
     this.linkOpener,
     this.imageBuilder,
     super.key,
@@ -38,6 +39,9 @@ class TutorialDetailPage extends StatefulWidget {
   /// Shared controller; created internally when opened directly from another
   /// module (e.g. `TargetDetailPage`).
   final TutorialsController? controller;
+
+  /// Optional custom asset reader used when [controller] is omitted.
+  final ContentReader? contentReader;
 
   /// External browser opener for validated `https://` official links.
   final ExternalLinkOpener? linkOpener;
@@ -52,7 +56,8 @@ class TutorialDetailPage extends StatefulWidget {
 
 class _TutorialDetailPageState extends State<TutorialDetailPage> {
   late final TutorialsController _controller =
-      widget.controller ?? TutorialsController();
+      widget.controller ??
+      TutorialsController(contentReader: widget.contentReader);
   late final bool _ownsController = widget.controller == null;
   late final ExternalLinkOpener _linkOpener =
       widget.linkOpener ?? const ExternalLinkOpener();
@@ -643,6 +648,15 @@ class _WorkflowStructuredView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Divider(height: AppTheme.hairline, color: p.rule),
+                if (workflow.checklistIntroBlocks.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 8),
+                  TutorialMarkdownView(
+                    blocks: workflow.checklistIntroBlocks,
+                    onTutorialLinkTap: onOpenTutorial,
+                    onExternalUrlTap: onOpenExternalUrl,
+                    imageBuilder: imageBuilder,
+                  ),
+                ],
                 for (
                   int i = 0;
                   i < workflow.checklistItems.length;

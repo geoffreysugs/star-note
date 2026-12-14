@@ -836,10 +836,11 @@
   "tutorialsCategoryTroubleshooting": "疑難排解",
   "targetDetailHowToImageHeading": "怎麼拍這個",
   "targetDetailHowToImageM42": "依照完整 M42 整晚流程：極軸校正、導星、長短雙曝光序列與 Siril 疊圖。",
-  "targetDetailHowToImageDeepSky": "深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。",
+  "targetDetailHowToImageDeepSky": "深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。",
   "targetDetailHowToImagePlanetary": "幸運成像流程：用 SharpCap 錄製高影格率 SER 影片，再交由 AutoStakkert 疊圖與銳化。",
   "targetDetailHowToImageStar": "可用 SharpCap 拍攝恆星或光譜影像，並在 BASS Project 中完成波長校正與譜線辨識。",
   "targetDetailOpenWorkflow": "查看對應流程",
+  "targetDetailOpenTutorialNamed": "查看：{title}",
   "targetDetailOpenTutorials": "教學中心",
   "tonightNavLabel": "夜空",
   "navToolsHeading": "設定與工具"

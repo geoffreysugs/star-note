@@ -2,6 +2,27 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 eeb41e1（T2.9 教學中心「怎麼拍這個」配套教學與生命週期、工作流程檢查清單前言）
+- 問題 1（「怎麼拍這個」面板導向與配套教學、深空範例說明與控制器生命週期）：
+  - `lib/features/tutorials/target_how_to_image_panel.dart`：改為 `StatefulWidget` 持有單一 `TutorialsController`（`initState` 載入、`dispose` 釋放，不再每次點擊新建未釋放的 controller）；透過 `TutorialLibrary.index.byId` 解析教學名稱，主按鈕改顯示 `查看：{title}`／`Open: {title}`（載入前平順回退至原通用文字）；主按鈕下方以細線分隔並用細線 `TextButton` 列出每一篇 `supportingTutorialIds` 配套教學，點擊直接開啟該篇。
+  - `lib/features/tutorials/tutorial_detail_page.dart`、`lib/features/tutorials/tutorials_controller.dart`：`TutorialDetailPage` 補上可選 `contentReader` 參數供外部獨立呼叫時安全自管控制器生命週期；`TutorialsController` 補上 `_disposed` 保護避免載入中釋放拋出例外。
+  - `lib/l10n/app_{en,zh,zh_TW}.arb`（及重跑 `flutter gen-l10n`）：新增 `targetDetailOpenTutorialNamed`，並在 `targetDetailHowToImageDeepSky` 補上「以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。」／「Uses M42 as a worked example; adjust exposure and framing for this target's brightness and size.」，避免非 M42 深空目標與開啟內容脫節。
+  - `test/features/tutorials/tutorials_page_test.dart`：補齊行星目標（木星）顯示主按鈕 `查看：SharpCap 入門` 與配套教學 `行星與月面疊圖：AutoStakkert! 與銳化` 並點擊開啟該篇之測試，以及 M31 深空範例說明與 360dp @ 145% 字級零溢位測試。
+- 問題 2（工作流程結構化檢視檢查清單前言遺漏）：
+  - `lib/features/tutorials/tutorial_markdown.dart`：`ParsedWorkflow` 新增 `checklistIntroBlocks`，於 `parseWorkflowDocument` 將檢查清單第一個項目（bullet）之前的區塊收錄至 `checklistIntroBlocks` 而不再丟棄。
+  - `lib/features/tutorials/tutorial_detail_page.dart`：`_WorkflowStructuredView` 在檢查清單標題分隔線下方、項目列表上方以 `TutorialMarkdownView` 顯示 `checklistIntroBlocks`。
+  - `test/features/tutorials/tutorials_logic_test.dart`、`test/features/tutorials/tutorials_page_test.dart`：補齊 `m42-tonight` 中英 `checklistIntroBlocks` 單元測試（驗證包含「出門前」／「before heading out」）與結構化檢視畫面顯示驗證。
+- DESIGN.md §8 審美檢查清單結果：
+  - [x] 拿掉所有顏色只看灰階，層次仍清楚（主按鈕細線框與次要配套按鈕細線分隔層次分明）
+  - [x] 單一強調色（主按鈕僅用黃銅色 `Palette.accent`，配套按鈕用中性文字與 `p.rule` 細線）
+  - [x] 無純裝飾元素（每顆按鈕直接對應匹配教學）
+  - [x] 數字對齊且等寬（未改動既有數字欄樣式）
+  - [x] 辨識度明確（維持天文台帳本細線與小圓角風格）
+  - [x] 紅光模式零非紅像素（`tutorials_page_test.dart` 與 `design_audit_test.dart` 逐像素 G=0/B=0 全過）
+  - [x] 手機（360dp @ 145%）與桌機（1440px）雙尺寸檢查無溢位
+- 驗證：`dart format lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 761 項全過、`flutter build windows --debug` 建置成功。
+- 待注意：剩餘兩份 `status: open` 審查（`d6f51f9`、`1788b75`）留待後續輪次依序處理。
+
 ## 2026-12-14 — 處理審查 db8cbd1（T2.7 天氣隱私與 CC BY 4.0 標示、評分雲量去重複、SCORING.md 與自動重試）
 - 問題 1（隱私、座標精度、開關與 CC BY 4.0 標示）：
   - `lib/core/weather/open_meteo_service.dart`：`OpenMeteoParser.buildUri` 改用 `toStringAsFixed(2)`（約 1.1 km，與快取鍵 `siteKey` 及 Open-Meteo 格點解析度一致），不再傳送小數 4 位精確座標；`test/core/weather/weather_test.dart` 補齊 `24.12345 / 121.27345 → 24.12 / 121.27` 驗證。

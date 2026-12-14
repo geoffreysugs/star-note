@@ -2871,7 +2871,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetDetailHowToImageDeepSky =>
-      'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril.';
+      'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril. Uses M42 as a worked example; adjust exposure and framing for this target\'s brightness and size.';
 
   @override
   String get targetDetailHowToImagePlanetary =>
@@ -2883,6 +2883,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetDetailOpenWorkflow => 'Open workflow';
+
+  @override
+  String targetDetailOpenTutorialNamed(String title) {
+    return 'Open: $title';
+  }
 
   @override
   String get targetDetailOpenTutorials => 'Tutorial centre';

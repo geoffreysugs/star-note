@@ -2757,7 +2757,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetDetailHowToImageDeepSky =>
-      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。';
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。';
 
   @override
   String get targetDetailHowToImagePlanetary =>
@@ -2769,6 +2769,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetDetailOpenWorkflow => '查看對應流程';
+
+  @override
+  String targetDetailOpenTutorialNamed(String title) {
+    return '查看：$title';
+  }
 
   @override
   String get targetDetailOpenTutorials => '教學中心';
@@ -5532,7 +5537,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetDetailHowToImageDeepSky =>
-      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。';
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。';
 
   @override
   String get targetDetailHowToImagePlanetary =>
@@ -5544,6 +5549,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetDetailOpenWorkflow => '查看對應流程';
+
+  @override
+  String targetDetailOpenTutorialNamed(String title) {
+    return '查看：$title';
+  }
 
   @override
   String get targetDetailOpenTutorials => '教學中心';

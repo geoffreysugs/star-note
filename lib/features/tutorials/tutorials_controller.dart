@@ -137,8 +137,15 @@ class TutorialsController extends ValueNotifier<TutorialsState> {
   final ContentReader _contentReader;
   final Map<String, String> _documentCache = <String, String>{};
   Future<void>? _loadFuture;
+  bool _disposed = false;
 
   ContentReader get contentReader => _contentReader;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   Future<void> load() {
     if (value.library != null) {
@@ -148,12 +155,19 @@ class TutorialsController extends ValueNotifier<TutorialsState> {
   }
 
   Future<void> _doLoad() async {
+    if (_disposed) {
+      return;
+    }
     value = value.copyWith(loading: true, error: null);
     try {
       final TutorialLibrary lib = await TutorialLibrary.load(_contentReader);
-      value = value.copyWith(loading: false, library: lib, error: null);
+      if (!_disposed) {
+        value = value.copyWith(loading: false, library: lib, error: null);
+      }
     } catch (e) {
-      value = value.copyWith(loading: false, error: e);
+      if (!_disposed) {
+        value = value.copyWith(loading: false, error: e);
+      }
     } finally {
       _loadFuture = null;
     }
