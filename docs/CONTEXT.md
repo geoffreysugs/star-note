@@ -79,14 +79,14 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-14（agy，完成 T1.3e `a81d3e1`）
+更新時間：2026-12-14（agy，完成 T2.1 `5651a06`）
 
-- **進度**：P0 與 P1（含恢復後的 T1.3e Android GPS 定位及全部支線 data、content、timeline、icon、display、dashboard）皆已完成；P2 v1.0 任務（T2.1–T2.13）已細拆完成，準備展開 P2 開發。
-- **下一個任務**：主線 `T2.1`（太陽觀測核心與濾鏡安全閘門）；可並行支線 `T2.7〔支線:weather〕`、`T2.8〔支線:export〕`、`T2.9〔支線:tutorials〕`。
+- **進度**：P0 與 P1 皆已完成；P2 v1.0 已完成 T2.1（太陽觀測核心與濾鏡安全閘門）。
+- **下一個任務**：主線 `T2.2`（太陽觀測頁與強制安全須知流程）；可並行支線 `T2.7〔支線:weather〕`、`T2.8〔支線:export〕`、`T2.9〔支線:tutorials〕`。
 - **待處理審查（status: open）**：無。
-- **待審 commit**：`a81d3e1`（T1.3e Android GPS 定位，[important]）。
+- **待審 commit**：`a81d3e1`（T1.3e，[important]）、`5651a06`（T2.1 太陽觀測核心與濾鏡安全閘門，[important]）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：`flutter gen-l10n`、`dart format` 通過、`flutter analyze` 無問題、`flutter test` 538 項全過、`flutter build windows --debug` 通過（APK 由 autopilot 健康檢查在 `C:\star` 驗證）。
+- **最近一次驗證**：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 571 項全過、`flutter build windows --debug` 通過（APK 由 autopilot 健康檢查在 `C:\star` 驗證）。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
 - **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
