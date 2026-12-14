@@ -699,17 +699,27 @@ $PlanPrompt = @'
 - 這次只改 docs/TASKS.md（必要時 docs/BLOCKERS.md），DEVLOG 最上方加一段說明拆了什麼；不要寫程式。
 完成後 git add 這幾個檔案並 git commit（英文訊息說明 why）。最後一行回報：PLANNED <新任務數> 或 NOTHING_TO_PLAN。
 '@
+# 只剩被阻擋的任務時：把不需要使用者的部分拆出來先做（使用者 2026-12-14：需要我但我不在時，先做不衝突的其他部分直到沒有剩餘）
+$UnblockPrompt = @'
+【拆出可做的部分】docs/TASKS.md 主線已經沒有可直接做的任務，只剩標 [!] 的被阻擋任務（原因見 docs/BLOCKERS.md）。使用者不在，不要等。
+請逐一看每個 [!] 任務：把不需要使用者就能完成的部分（介面與抽象層、假實作與測試、離線可做的邏輯、文件、設定檔範本、說明使用者要怎麼做的步驟）
+拆成新的 [ ] 任務，放在原任務前面；原任務只留下真正需要使用者的那一步，維持 [!]。規則同 AGENTS.md 與 docs/ARCHITECTURE.md §5：
+不要猜帳號、金鑰或個人資料；不要改產品範圍；Android 專屬任務照常（APK 由腳本在 C:\star 建）。
+這次只改 docs/TASKS.md（必要時 docs/BLOCKERS.md），DEVLOG 最上方加一段標題含「〔調整〕」；不要寫程式。完成後 git commit（英文訊息）。
+最後一行回報：PLANNED <新任務數> 或 NOTHING_TO_PLAN（全部都只能等使用者）。
+'@
 $script:planTriedAt = [datetime]::MinValue
 function Invoke-Planner {
     # 回傳 $true 表示拆出了新任務；同一段時間內失敗過就 3 小時內不再試，避免空轉耗額度
     if ($Lane -or $Dev -ne 'agy') { return $false }
     if (((Get-Date) - $script:planTriedAt).TotalHours -lt 3) { return $false }
     $tasks = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
-    if ($tasks -notmatch '待[^\n]*細拆') { return $false }
+    $prompt = if ($tasks -match '待[^\n]*細拆') { $PlanPrompt } elseif ($tasks -match '(?m)^\s*- \[!\]') { $UnblockPrompt } else { $null }
+    if (-not $prompt) { return $false }
     if (Get-AgyQuotaWait) { return $false }
     $script:planTriedAt = Get-Date
-    Write-Log '主線沒有任務了：請 agy 把下一個階段拆成小任務。'
-    $r = Invoke-Agy $PlanPrompt 'plan' $AgyDevModel
+    Write-Log $(if ($prompt -eq $PlanPrompt) { '主線沒有任務了：請 agy 把下一個階段拆成小任務。' } else { '主線只剩被阻擋的任務：請 agy 把不需要使用者的部分拆出來先做。' })
+    $r = Invoke-Agy $prompt 'plan' $AgyDevModel
     $n = Get-OpenTaskCount
     Write-Log $(if ($n -gt 0) { "拆任務完成，主線有 $n 個可做的任務。" } else { '拆任務沒有產生主線任務。' })
     return ($n -gt 0)
