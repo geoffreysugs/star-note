@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）
+- 太陽安全文案（`lib/l10n/app_{en,zh,zh_TW}.arb`、`lib/l10n/generated/`）：
+  - 更新 `solarEventsSafetyNote` 明確納入日全食指引：偏食、環食與凌日全程必裝合格太陽濾鏡；日全食僅於全食階段（第二接觸至第三接觸）可取下，前後偏食階段皆須配戴並於太陽邊緣重現前裝回。
+- 多語系時長格式（`lib/l10n/app_{en,zh,zh_TW}.arb`、`lib/features/solar/solar_format.dart`、`solar_page.dart`）：
+  - 新增 `solarDurationHm`、`solarDurationH`、`solarDurationM` 三組中英文鍵並重新產生 l10n。
+  - `SolarFormat.duration` 改接收 `AppLocalizations l10n`，更新最佳時段與行星凌日全部三處呼叫，消除中文介面夾雜英文 `h`/`m` 單位。
+- 太陽高度圖「現在」指標（`lib/features/solar/solar_controller.dart`、`solar_page.dart`）：
+  - `SolarController` 公開 `nowUtc()` 並修正 `isToday` 註解；`_SolarMainBody` 於未指定 `now` 且檢視今天時自動傳入 `controller.nowUtc()`，使正式 App `const SolarPage()` 在當日太陽高度圖正確顯示「現在」指示線，切換至他日時自動隱藏。
+- 測試（`test/features/solar/solar_page_test.dart`）：
+  - 1440px 英文測試補上日全食 `totality` 安全文案斷言；新增 `zh_TW` 測試確認時長顯示「小時」且不含 `h ` 並包含「全食階段」安全提醒；新增省略 `SolarPage.now` 的當日／隔日高度圖指標線測試與 `SolarFormat.duration` 雙語單元測試（總計 607 項全過）。
+- DESIGN.md 審美檢查清單：
+  - [x] 僅調整文案、多語系單位與真實「現在」指標線傳遞，維持細線、等寬數字、單一黃銅強調色與訊號色安全階層；紅光模式 360dp 逐像素零綠藍測試與 1440px 桌機版面皆通過。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 607 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.3 光譜觀測核心（OBAFGKM 巡禮、特殊光譜天體、A0V 標準星配對與光譜極限過濾）
 - 光譜分類解析與譜線資料（`lib/core/spectrum/spectral_lines.dart`）：
   - `SpectralTypeParser` 解析 HYG `sp` 字串為 `SpectralClass`（O/B/A/F/G/K/M），排除 `WC`/`WN`、`C`、`DA`、`sdB` 等非 OBAFGKM 符號；`isA0VStandard` 嚴格篩選主序 A0V 校正星（排除次巨星 `A0IV`、巨星、化學特殊 `p`/`m`、發射 `e` 與複合星）。

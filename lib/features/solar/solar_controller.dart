@@ -302,8 +302,10 @@ class SolarController extends ValueNotifier<SolarState> {
     );
   }
 
-  /// True when the selected date differs from today in the active site's time
-  /// zone.
+  /// Current UTC instant from the controller's clock (pinned in tests).
+  DateTime nowUtc() => _clock().toUtc();
+
+  /// True when the selected date matches today in the active site's time zone.
   bool get isToday {
     final DateTime today = _todayDate(_clock().toUtc(), value.site);
     return value.localDate.year == today.year &&

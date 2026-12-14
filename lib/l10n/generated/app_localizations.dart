@@ -3339,7 +3339,7 @@ abstract class AppLocalizations {
   /// Brief safety reminder below upcoming solar events.
   ///
   /// In en, this message translates to:
-  /// **'A certified solar filter is required throughout partial and annular eclipses and all planetary transits.'**
+  /// **'Use a certified solar filter for the whole of every partial or annular eclipse and every planetary transit. During a total eclipse, remove the filter only during totality (second to third contact). The partial phases before and after still need the filter, so put it back on before the Sun\'s edge reappears.'**
   String get solarEventsSafetyNote;
 
   /// Solar eclipse kind: partial.
@@ -3401,6 +3401,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next day'**
   String get solarDateNext;
+
+  /// Localized duration with both hours and minutes on the solar page.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String solarDurationHm(int hours, int minutes);
+
+  /// Localized duration in whole hours on the solar page.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String solarDurationH(int hours);
+
+  /// Localized duration in minutes on the solar page.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String solarDurationM(int minutes);
 }
 
 class _AppLocalizationsDelegate

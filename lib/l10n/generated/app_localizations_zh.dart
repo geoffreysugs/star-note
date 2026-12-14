@@ -1761,7 +1761,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get solarEventsNoLocal => '未來 10 年內此地點沒有可見的日食。';
 
   @override
-  String get solarEventsSafetyNote => '日偏食、日環食全程以及行星凌日皆須使用合格太陽濾鏡。';
+  String get solarEventsSafetyNote =>
+      '日偏食、日環食與行星凌日全程都必須使用合格太陽濾鏡。日全食只有在全食階段（第二接觸到第三接觸之間）可以拿掉濾鏡，偏食階段一樣要加濾鏡；全食一結束、太陽露出第一道光之前就要裝回去。';
 
   @override
   String get solarEclipsePartial => '日偏食';
@@ -1798,6 +1799,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get solarDateNext => '後一天';
+
+  @override
+  String solarDurationHm(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String solarDurationH(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String solarDurationM(int minutes) {
+    return '$minutes 分';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -3556,7 +3572,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get solarEventsNoLocal => '未來 10 年內此地點沒有可見的日食。';
 
   @override
-  String get solarEventsSafetyNote => '日偏食、日環食全程以及行星凌日皆須使用合格太陽濾鏡。';
+  String get solarEventsSafetyNote =>
+      '日偏食、日環食與行星凌日全程都必須使用合格太陽濾鏡。日全食只有在全食階段（第二接觸到第三接觸之間）可以拿掉濾鏡，偏食階段一樣要加濾鏡；全食一結束、太陽露出第一道光之前就要裝回去。';
 
   @override
   String get solarEclipsePartial => '日偏食';
@@ -3593,4 +3610,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get solarDateNext => '後一天';
+
+  @override
+  String solarDurationHm(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String solarDurationH(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String solarDurationM(int minutes) {
+    return '$minutes 分';
+  }
 }

@@ -240,7 +240,7 @@ class _SolarMainBody extends StatelessWidget {
                 _DaytimeWindowPanel(
                   window: state.dayWindow!,
                   timeZoneId: state.site!.timeZoneId,
-                  now: now,
+                  now: now ?? (controller.isToday ? controller.nowUtc() : null),
                 ),
               const SizedBox(height: 16),
               _FilterGateAndTargetsPanel(
@@ -442,7 +442,7 @@ class _DaytimeWindowPanel extends StatelessWidget {
             timeZoneId,
           );
     final String? optimalSub = window.optimalDuration > Duration.zero
-        ? SolarFormat.duration(window.optimalDuration)
+        ? SolarFormat.duration(window.optimalDuration, l10n)
         : null;
 
     final String summaryLine = switch (window.daylight) {
@@ -453,7 +453,7 @@ class _DaytimeWindowPanel extends StatelessWidget {
       SolarDaylight.normal || SolarDaylight.polarDay =>
         window.optimalDuration > Duration.zero
             ? l10n.solarOptimalSummary(
-                SolarFormat.duration(window.optimalDuration),
+                SolarFormat.duration(window.optimalDuration, l10n),
               )
             : l10n.solarLowSunSummary(
                 SolarFormat.altitude(window.maxAltitudeDeg, decimals: 1),
@@ -1332,7 +1332,10 @@ class _SolarEventsPanel extends StatelessWidget {
                       ),
                       detail: l10n.solarTransitDetail(
                         SolarFormat.localClock(t.peak, timeZoneId),
-                        SolarFormat.duration(t.finish.difference(t.start)),
+                        SolarFormat.duration(
+                          t.finish.difference(t.start),
+                          l10n,
+                        ),
                         '${t.separationArcmin.toStringAsFixed(1)}′',
                       ),
                     ),

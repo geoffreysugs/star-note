@@ -21,8 +21,11 @@ import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/solar/solar_altitude_chart.dart';
 import 'package:star_note/features/solar/solar_controller.dart';
+import 'package:star_note/features/solar/solar_format.dart';
 import 'package:star_note/features/solar/solar_page.dart';
 import 'package:star_note/features/solar/solar_safety_gate_view.dart';
+import 'package:star_note/l10n/generated/app_localizations_en.dart';
+import 'package:star_note/l10n/generated/app_localizations_zh.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 /// Builds a valid 4×4 RGB PNG containing bright cyan, yellow, magenta, and
@@ -643,6 +646,97 @@ void main() {
       expect(find.text('Upcoming solar events'), findsOneWidget);
       expect(find.text('Planetary transits'), findsOneWidget);
       expect(find.textContaining('Transit of Mercury'), findsOneWidget);
+      expect(find.textContaining('totality'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'zh_TW locale renders localized Chinese durations without English units and includes total eclipse filter guidance',
+    (WidgetTester tester) async {
+      final SolarController solar = SolarController(
+        initialSafetyRecord: SolarSafetyRecord.confirm(summerNoonUtc),
+        activityService: _offlineActivityService(now: summerNoonUtc),
+        imageryService: _offlineImageryService(now: summerNoonUtc),
+        clock: () => summerNoonUtc,
+      );
+
+      await _pumpSolarApp(
+        tester,
+        solarController: solar,
+        site: _taipeiSite,
+        profile: _profileWithFilters('wl', '白光太陽鏡', <ObservingFilter>{
+          ObservingFilter.solarWhiteLight,
+        }),
+        locale: const Locale('zh', 'TW'),
+        now: summerNoonUtc,
+        surfaceSize: const Size(1440, 1000),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('小時'), findsWidgets);
+      expect(find.textContaining('h '), findsNothing);
+      expect(find.textContaining('全食階段'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'passes controller clock to SolarAltitudeChart on today when SolarPage.now is omitted, and clears it on other dates',
+    (WidgetTester tester) async {
+      final SolarController solar = SolarController(
+        initialSafetyRecord: SolarSafetyRecord.confirm(summerNoonUtc),
+        activityService: _offlineActivityService(now: summerNoonUtc),
+        imageryService: _offlineImageryService(now: summerNoonUtc),
+        clock: () => summerNoonUtc,
+      );
+
+      await _pumpSolarApp(
+        tester,
+        solarController: solar,
+        site: _taipeiSite,
+        profile: _profileWithFilters('wl', 'White-light', <ObservingFilter>{
+          ObservingFilter.solarWhiteLight,
+        }),
+        // Intentionally omit `now` (same as production `const SolarPage()`).
+      );
+
+      expect(solar.isToday, isTrue);
+      final SolarAltitudeChart todayChart = tester.widget<SolarAltitudeChart>(
+        find.byType(SolarAltitudeChart),
+      );
+      expect(todayChart.now, summerNoonUtc);
+      expect(todayChart.now!.isBefore(todayChart.window.start), isFalse);
+      expect(todayChart.now!.isAfter(todayChart.window.end), isFalse);
+
+      // Step to tomorrow: the "now" indicator must disappear.
+      await tester.tap(find.byKey(const ValueKey<String>('solar-date-next')));
+      await tester.pumpAndSettle();
+
+      expect(solar.isToday, isFalse);
+      final SolarAltitudeChart tomorrowChart = tester
+          .widget<SolarAltitudeChart>(find.byType(SolarAltitudeChart));
+      expect(tomorrowChart.now, isNull);
+    },
+  );
+
+  test('SolarFormat.duration localizes zero, minutes, whole hours, and hours+minutes', () {
+    final AppLocalizationsEn en = AppLocalizationsEn();
+    final AppLocalizationsZhTw zh = AppLocalizationsZhTw();
+
+    expect(SolarFormat.duration(Duration.zero, en), '0m');
+    expect(SolarFormat.duration(const Duration(minutes: -5), en), '0m');
+    expect(SolarFormat.duration(const Duration(minutes: 45), en), '45m');
+    expect(SolarFormat.duration(const Duration(hours: 2), en), '2h');
+    expect(
+      SolarFormat.duration(const Duration(hours: 5, minutes: 20), en),
+      '5h 20m',
+    );
+
+    expect(SolarFormat.duration(Duration.zero, zh), '0 分');
+    expect(SolarFormat.duration(const Duration(minutes: 45), zh), '45 分');
+    expect(SolarFormat.duration(const Duration(hours: 2), zh), '2 小時');
+    expect(
+      SolarFormat.duration(const Duration(hours: 5, minutes: 20), zh),
+      '5 小時 20 分',
+    );
+  });
 }

@@ -118,21 +118,21 @@ abstract final class SolarFormat {
   static String localSpan(DateTime from, DateTime to, String? timeZoneId) =>
       '${localClock(from, timeZoneId)}–${localClock(to, timeZoneId)}';
 
-  /// Formats a duration compactly (`5h 20m` or `45m`).
-  static String duration(Duration d) {
+  /// Formats a duration compactly using localized hour/minute units.
+  static String duration(Duration d, AppLocalizations l10n) {
     final int totalMinutes = d.inMinutes;
     if (totalMinutes <= 0) {
-      return '0m';
+      return l10n.solarDurationM(0);
     }
     final int h = totalMinutes ~/ 60;
     final int m = totalMinutes % 60;
     if (h == 0) {
-      return '${m}m';
+      return l10n.solarDurationM(m);
     }
     if (m == 0) {
-      return '${h}h';
+      return l10n.solarDurationH(h);
     }
-    return '${h}h ${_two(m)}m';
+    return l10n.solarDurationHm(h, m);
   }
 
   /// Formats an altitude angle in degrees (e.g. `64°` or `12.4°`).

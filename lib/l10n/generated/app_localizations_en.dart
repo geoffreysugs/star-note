@@ -1839,7 +1839,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get solarEventsSafetyNote =>
-      'A certified solar filter is required throughout partial and annular eclipses and all planetary transits.';
+      'Use a certified solar filter for the whole of every partial or annular eclipse and every planetary transit. During a total eclipse, remove the filter only during totality (second to third contact). The partial phases before and after still need the filter, so put it back on before the Sun\'s edge reappears.';
 
   @override
   String get solarEclipsePartial => 'Partial eclipse';
@@ -1877,4 +1877,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get solarDateNext => 'Next day';
+
+  @override
+  String solarDurationHm(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String solarDurationH(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String solarDurationM(int minutes) {
+    return '${minutes}m';
+  }
 }

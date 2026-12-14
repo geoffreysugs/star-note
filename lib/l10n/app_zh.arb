@@ -537,7 +537,7 @@
   "solarEventsGlobalEclipses": "全球日食",
   "solarEventsTransits": "水星與金星凌日",
   "solarEventsNoLocal": "未來 10 年內此地點沒有可見的日食。",
-  "solarEventsSafetyNote": "日偏食、日環食全程以及行星凌日皆須使用合格太陽濾鏡。",
+  "solarEventsSafetyNote": "日偏食、日環食與行星凌日全程都必須使用合格太陽濾鏡。日全食只有在全食階段（第二接觸到第三接觸之間）可以拿掉濾鏡，偏食階段一樣要加濾鏡；全食一結束、太陽露出第一道光之前就要裝回去。",
   "solarEclipsePartial": "日偏食",
   "solarEclipseAnnular": "日環食",
   "solarEclipseTotal": "日全食",
@@ -547,5 +547,8 @@
   "solarNoSitePrompt": "請先選擇或新增觀測地點，才能計算白天太陽仰角與當地日食。",
   "solarDateToday": "今天",
   "solarDatePrev": "前一天",
-  "solarDateNext": "後一天"
+  "solarDateNext": "後一天",
+  "solarDurationHm": "{hours} 小時 {minutes} 分",
+  "solarDurationH": "{hours} 小時",
+  "solarDurationM": "{minutes} 分"
 }

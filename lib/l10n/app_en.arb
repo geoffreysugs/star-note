@@ -2500,7 +2500,7 @@
   "@solarEventsNoLocal": {
     "description": "Shown when no local solar eclipse occurs within the search horizon."
   },
-  "solarEventsSafetyNote": "A certified solar filter is required throughout partial and annular eclipses and all planetary transits.",
+  "solarEventsSafetyNote": "Use a certified solar filter for the whole of every partial or annular eclipse and every planetary transit. During a total eclipse, remove the filter only during totality (second to third contact). The partial phases before and after still need the filter, so put it back on before the Sun's edge reappears.",
   "@solarEventsSafetyNote": {
     "description": "Brief safety reminder below upcoming solar events."
   },
@@ -2567,5 +2567,35 @@
   "solarDateNext": "Next day",
   "@solarDateNext": {
     "description": "Tooltip for shifting the solar page date forward one day."
+  },
+  "solarDurationHm": "{hours}h {minutes}m",
+  "@solarDurationHm": {
+    "description": "Localized duration with both hours and minutes on the solar page.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "solarDurationH": "{hours}h",
+  "@solarDurationH": {
+    "description": "Localized duration in whole hours on the solar page.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "solarDurationM": "{minutes}m",
+  "@solarDurationM": {
+    "description": "Localized duration in minutes on the solar page.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }
