@@ -89,8 +89,22 @@
 - [x] TC.9 BASS Project 光譜處理入門：波長校正、儀器響應、譜線辨識 〔支線:content〕
 - [x] TC.10 工作流程教學：「今晚拍 M42」（極軸 → 導星 → 構圖序列 → 疊圖）串接前面各篇；疑難排解索引（症狀 → 原因 → 解法） 〔支線:content〕
 
-## P2 v1.0（待 P1 完成後細拆）
+## P2 v1.0
 太陽模組 · 光譜模組 · 天氣 · 匯出 CSV/PDF · 教學中心第一批（SharpCap、PHD2、N.I.N.A. 入門）· 預產 AI 解說（Messier + 光譜代表星）· 發布準備（release 簽章改讀 `android/key.properties`，金鑰與密碼不進 git；App 內版本檢查）
+
+- [ ] T2.1 太陽觀測核心與濾鏡安全閘門（`lib/core/solar/`：以 `AstroEngine` 計算白天太陽高度曲線、日出日落與高度 > 20° 最佳時段，涵蓋極晝／極夜與南半球；依 `EquipmentProfile` 檢查合格太陽濾鏡 `solarWhiteLight`/`solarHAlpha`/`solarCaK`，未設定濾鏡時強制不輸出望遠鏡觀測建議；依濾鏡對應觀測目標（白光→黑子／光斑、Hα→日珥／暗條／譜斑、Ca-K→色球網絡）；實作首次進入安全須知確認紀錄本機存取；實作 NOAA SWPC 即時太陽活動（黑子數、活躍區、耀斑等級）與 SDO／GONG Hα 影像來源查詢、本機快取與離線降級；查詢近期日食與水星／金星凌日資訊；補齊單元測試涵蓋安全閘門、極區邊界、NOAA 解析與離線降級）[important]
+- [ ] T2.2 太陽觀測頁與強制安全須知流程（`lib/features/solar/`：首次進入必須閱讀並確認太陽觀測安全須知，內附 `solar-safety` 教學入口；白天太陽高度時間軸與 > 20° 較佳時段總結；未設定合格太陽濾鏡時明確以訊號色提示並隱藏望遠鏡建議，引導至設備設定與安全指南；顯示即時太陽活動數據與 SDO／GONG 參考影像（紅光模式套用 `RedLightFilter`，離線時顯示快取時間或離線提示）；依濾鏡顯示對應觀測項目與近期特殊事件；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）[important]
+- [ ] T2.3 光譜觀測核心：OBAFGKM 巡禮、特殊光譜天體、標準星配對與設備極限過濾（`lib/core/spectrum/`：依時間地點與 `CatalogDatabase` 從 HYG 亮星選出 OBAFGKM 各型當晚最適合觀測的亮星組成「光譜型巡禮」；整理內建特殊光譜目標清單（Be 星 Hα 發射、碳星 C₂ 帶、Wolf-Rayet 星、M 型星 TiO 帶）與發射線天體（行星狀星雲 OIII 500.7nm、HII 區）；自動為目標配對當下高度最接近的 A0V 校正標準星；依 `EquipmentProfile` 的 `SpectrographKind`（透射光柵 R≈100／中高解析光譜儀 R≈1000+）與口徑估算光譜極限星等並過濾不可行目標；提供各光譜型與目標的關鍵譜線波長資料；補齊單元測試與說明文件 `docs/data/SPECTRUM.md`）
+- [ ] T2.4 光譜觀測頁與參考光譜線圖（`lib/features/spectrum/`：顯示當晚 OBAFGKM 光譜型巡禮、特殊光譜目標與發射線天體分組清單，附 A0V 標準星配對與最佳觀測時段；未設定光譜設備時提示目前以入門光柵預估並引導至設備設定；自繪參考光譜線圖元件（真實波長刻度、關鍵吸收／發射譜線標記，支援夜間／白天／紅光純紅零綠藍模式）；支援新手白話與進階星表雙模式切換；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）
+- [ ] T2.5 預產目標解說格式、載入器與 Messier 110 解說（`assets/data/target_notes.json` 與 `lib/core/content/target_notes.dart`：定義結構化預產解說格式，包含中英雙語與新手／進階兩種深度；撰寫並校對全部 110 個 Messier 天體的解說（口吻依 DESIGN.md 平實具體、不編造即時位置或時間、無驚嘆號與 emoji）；提供 Dart 載入器與完整度驗證測試，確認 110 筆中英與雙深度皆齊全且通過語氣檢查）
+- [ ] T2.6 預產光譜代表星解說與詳細頁整合（擴充 `assets/data/target_notes.json` 加入 OBAFGKM 與特殊光譜代表星的中英雙深度解說，涵蓋關鍵譜線與預期觀測重點；將預產解說整合至 `TargetDetailPage` 與光譜詳細視圖，依新手／進階模式自動切換顯示；補齊資料驗證與元件測試，確認無解說的目標能平順回退至既有動態筆記）
+- [ ] T2.7〔支線:weather〕 天氣預報與觀測條件（`lib/core/weather/` 與 `TonightSummaryCard` 整合：串接 Open-Meteo 免費免金鑰 API 取得逐時低／中／高雲量、濕度、露點與風速，估算透明度與視寧度指標及「今晚值不值得出門」綜合評估，具本機快取與離線降級；在 `ObservabilityModel` 加入可選的天氣修正因子（行星側重視寧度、深空側重透明度與雲量）；於今晚總結卡顯示簡潔天氣摘要列與更新狀態；遵守 DESIGN.md、補齊中英 l10n 與 mock HTTP／評分／元件測試）
+- [ ] T2.8〔支線:export〕 觀測清單匯出（CSV 與可列印 PDF）（`lib/core/export/` 與匯出介面：將今晚觀測清單與整晚行程表匯出為 UTF-8 含 BOM 的 CSV（Excel 開啟不亂碼）與可列印 PDF（紙本天文台帳本排版、等寬對齊數據、含地點／日期／月相／設備摘要與行程表）；於 `TonightPage` 加入匯出入口並寫出至使用者指定或文件目錄；補齊中英 l10n 與 CSV 欄位／PDF 位元組產出測試）
+- [ ] T2.9〔支線:tutorials〕 教學中心介面（瀏覽、離線閱讀、工作流程與疑難排解）（`lib/features/tutorials/`：串接既有 `TutorialLibrary` 與 `assets/content/tutorials/` 10 篇內容（SharpCap、PHD2、N.I.N.A.、ASTAP、AutoStakkert!、Siril、BASS、太陽安全、M42 工作流程、疑難排解）；提供軟體／分類／新手進階篩選與搜尋、離線 Markdown 閱讀頁（標註適用版本與官方連結、圖片佔位與 `RedLightFilter` 紅光安全）、工作流程步驟視圖與疑難排解查詢；於 `TonightPage` 加入教學中心入口，於 `TargetDetailPage` 加入「怎麼拍這個」串接對應流程；遵守 DESIGN.md、補齊中英 l10n 與元件／紅光逐像素測試）
+- [ ] T2.10 App 內版本檢查（`lib/core/update/` 與顯示／關於設定入口：實作啟動時或手動觸發的 HTTPS 版本資訊查詢，比對目前 App 版本與遠端最新版號，有新版時以非侵入式橫幅或對話框顯示更新說明與外部下載連結；支援設定檢查網址（預設未配置公開發布網址時靜默略過，不報錯），具頻率節流與離線靜默降級；不自動下載執行未驗證二進位檔；補齊中英 l10n 與 mock HTTP 單元／元件測試）[important]
+- [ ] T2.11 Windows v1.0 發布打包與安裝程式腳本（驗證 `flutter build windows --release` 產物完整包含 `sn_astro.dll` 與全部 `assets/`；撰寫 Inno Setup 安裝程式腳本 `packaging/windows/star_note.iss` 與打包說明文件 `docs/RELEASE_WINDOWS.md`，清楚記錄未購買憑證時的 SmartScreen 提示指引與版本號同步方式；不將任何憑證或私密資料放入 git；驗證 Release 建置與執行正常）[important]
+- [!] T2.12〔手機版暫緩〕Android release 簽章（改讀 `android/key.properties`，金鑰與密碼不進 git）與 APK 建置（受 AGENTS.md 規則 14 手機版暫緩、BLOCKERS B13 中文路徑與 B6 金鑰備份阻擋）[important]
+- [ ] T2.13 P2 v1.0 導覽整合、UI 審美全面檢查（DESIGN.md 清單）與截圖驗收（整合夜空／太陽／光譜／教學中心四主模組的頂層導覽，確保 360dp 手機與 1440px Windows 雙尺寸皆清晰克制；依 DESIGN.md §8 清單逐項檢查所有 P2 新增畫面與紅光零綠藍逐像素測試；於 Windows 實機擷取 P2 截圖存於 `docs/screenshots/p2/` 並附 `README.md`；驗證 `flutter analyze`、`flutter test` 與 `flutter build windows --debug` 全過）
 
 ## P3 v1.1 · P4 v1.2 · P5 v1.3+
 見 `docs/PROJECT_PLAN.md` §6

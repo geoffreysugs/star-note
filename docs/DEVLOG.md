@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 細拆 P2 v1.0 任務清單
+- 依 `docs/PROJECT_PLAN.md`（§4.5、§4.6、§4.8、§4.10、§4.11、§4.15、§6、§6.5）與 `docs/design/DESIGN.md`，將 `docs/TASKS.md` 的「P2 v1.0」細拆為 13 個小任務（T2.1–T2.13），取代「（待 P1 完成後細拆）」並保留原範圍說明：
+  - 主線任務（9 項）：T2.1–T2.2 太陽觀測核心／安全閘門與 UI（標 `[important]`）、T2.3–T2.4 光譜觀測核心與 UI、T2.5–T2.6 預產解說（Messier 110 與光譜代表星）與詳細頁整合、T2.10 App 內版本檢查（標 `[important]`）、T2.11 Windows v1.0 發布打包與安裝程式（標 `[important]`）、T2.13 P2 導覽整合與 DESIGN.md 審美／截圖驗收。
+  - 獨立支線任務（3 項，彼此不相依且不依賴其他未完成 P2 任務）：`T2.7〔支線:weather〕`（Open-Meteo 天氣預報與觀測條件）、`T2.8〔支線:export〕`（CSV／PDF 匯出）、`T2.9〔支線:tutorials〕`（教學中心介面，銜接既有 TC.1–TC.10 內容）。
+  - 阻擋項目（1 項）：`T2.12〔手機版暫緩〕` Android release 簽章與 APK 建置標記 `[!]` 與 `[important]`（依 AGENTS.md 規則 14 與 BLOCKERS B6／B13）。
+- 更新 `docs/BLOCKERS.md`：補充 B6 對應 T2.12，並於「之後才需要」新增 B14（v1.0 公開發布與 App 內版本檢查網址決策，不阻擋 T2.10 開發與測試）。
+- 備註：本次僅規劃與更新文件，未改動程式碼。
+
 ## 2026-12-14 — T1.11〔支線:display〕紅光模式與大字體模式
 - 設定模型與持久化（`lib/core/settings/display_settings.dart`、`display_store.dart`）：
   - 新增 `DisplaySettings`（`appearance`、`redBrightness` 0.35–1.0、`textSize`、`lastNonRedAppearance`）與 `TextSizeMode`（標準 100%、觀測大字體 125%、特大字體 145%）；`resolveTextScaler` 與系統字級設定合成並設 2.0× 上限，標準模式完全不覆蓋系統設定。
