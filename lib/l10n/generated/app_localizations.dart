@@ -4116,6 +4116,180 @@ abstract class AppLocalizations {
   /// **'Could not save update settings to disk.'**
   String get updateSettingsSaveFailed;
 
+  /// Short tag when clouds, haze, or poor seeing limit a target's observability.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get tonightLimitingWeather;
+
+  /// Calm explanation on the target detail page when weather is the dominant limiting factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Clouds, atmospheric haze, or unsteady seeing reduce visibility under the current forecast.'**
+  String get targetLimitExplainWeather;
+
+  /// Heading for the weather conditions strip inside the Tonight summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get weatherSummaryLabel;
+
+  /// Verdict when forecast cloud cover, transparency, and seeing support a worthwhile observing session.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth heading out'**
+  String get weatherVerdictGo;
+
+  /// Verdict when partial clouds, haze, or wind limit observing to brighter targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Marginal sky'**
+  String get weatherVerdictMarginal;
+
+  /// Verdict when overcast skies or poor conditions make going out impractical.
+  ///
+  /// In en, this message translates to:
+  /// **'Better to stay in'**
+  String get weatherVerdictStayHome;
+
+  /// Top tier for estimated transparency or seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get weatherLevelExcellent;
+
+  /// Above-average tier for estimated transparency or seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get weatherLevelGood;
+
+  /// Middle tier for estimated transparency or seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get weatherLevelAverage;
+
+  /// Below-average tier for estimated transparency or seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get weatherLevelPoor;
+
+  /// Lowest tier for estimated transparency or seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Very poor'**
+  String get weatherLevelBad;
+
+  /// Label for total and layered cloud cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get weatherCloudLabel;
+
+  /// Mean total cloud percentage with low/mid/high layer percentages.
+  ///
+  /// In en, this message translates to:
+  /// **'{total}% (L/M/H {low}/{mid}/{high}%)'**
+  String weatherCloudDetail(int total, int low, int mid, int high);
+
+  /// Label for estimated atmospheric transparency.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency'**
+  String get weatherTransparencyLabel;
+
+  /// Label for estimated atmospheric seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing'**
+  String get weatherSeeingLabel;
+
+  /// Short label for relative humidity.
+  ///
+  /// In en, this message translates to:
+  /// **'RH'**
+  String get weatherHumidityLabel;
+
+  /// Short label for dew point temperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Dew pt'**
+  String get weatherDewPointLabel;
+
+  /// Dew point reading with a warning when optics are likely to fog.
+  ///
+  /// In en, this message translates to:
+  /// **'{dewPointC}°C (dew risk)'**
+  String weatherDewPointRisk(String dewPointC);
+
+  /// Label for surface wind speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get weatherWindLabel;
+
+  /// Wind speed formatted in kilometres per hour.
+  ///
+  /// In en, this message translates to:
+  /// **'{kmh} km/h'**
+  String weatherWindSpeed(int kmh);
+
+  /// Action to force-refresh the weather forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get weatherRefresh;
+
+  /// Status line while the initial weather forecast is loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching Open-Meteo forecast…'**
+  String get weatherLoading;
+
+  /// Compact status shown in the weather header while refreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating…'**
+  String get weatherUpdating;
+
+  /// Shown when a forecast is cached but does not cover the chosen observing date.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected date is outside the 7-day forecast range.'**
+  String get weatherOutOfRange;
+
+  /// Shown when weather could not be fetched and no local cache is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather unavailable (offline; scores reflect sky and moon only).'**
+  String get weatherUnavailable;
+
+  /// Timestamp of a freshly fetched forecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String weatherStatusUpdated(String time);
+
+  /// Timestamp of a forecast served from fresh local cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached {time}'**
+  String weatherStatusCached(String time);
+
+  /// Status when network fetch failed and an older cached forecast is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · cached {time}'**
+  String weatherStatusStale(String time);
+
+  /// Compact status when weather service could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get weatherStatusOffline;
+
   /// Button on the Tonight screen that opens the export dialog.
   ///
   /// In en, this message translates to:

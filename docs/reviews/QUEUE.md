@@ -76,4 +76,5 @@
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
 - [x] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important] → 2026-12-14-3eb0c18.md
 - [ ] eeb41e1 T2.9〔支線:tutorials〕教學中心介面（`lib/features/tutorials/` 離線瀏覽／篩選／搜尋、Markdown 閱讀頁與 `RedLightFilter` 圖片佔位、工作流程步驟＋檢查清單、疑難排解即時查詢、`TonightPage` 入口、`TargetDetailPage`「怎麼拍這個」、中英 l10n 與 12 項單元／元件／雙尺寸／紅光逐像素測試）
+- [ ] db8cbd1 T2.7〔支線:weather〕 天氣預報與觀測條件（lib/core/weather/ Open-Meteo 預報解析／透明度與視寧度估算／出門結論／磁碟快取與離線降級、ObservabilityModel 行星 vs 深空天氣修正因子與 LimitingFactor.weather、TonightPlanner／TonightController／TonightSummaryCard 整合、中英 l10n 與 18 項單元／mock HTTP／評分／元件／紅光逐像素測試） [important]
 - [x] 2c4e3c2 T2.8〔支線:export〕觀測清單匯出（CSV UTF-8 BOM 與可列印 A4 天文台帳本 PDF、原子寫檔、TonightPage 匯出對話框、中英 l10n 與 15 項單元／元件／360dp／紅光像素測試）（pubspec.yaml、lib/core/export/、lib/features/tonight/export_dialog.dart、tonight_page.dart、lib/l10n/、test/core/export/、test/features/tonight/export_dialog_test.dart） → 2026-12-14-2c4e3c2.md

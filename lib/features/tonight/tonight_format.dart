@@ -7,6 +7,7 @@ import '../../core/geo/time_zone_rules.dart';
 import '../../core/plan/night_schedule.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
+import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 
@@ -175,7 +176,37 @@ abstract final class TonightFormat {
     LimitingFactor.moonlight => l10n.tonightLimitingMoonlight,
     LimitingFactor.skyBrightness => l10n.tonightLimitingSky,
     LimitingFactor.aperture => l10n.tonightLimitingAperture,
+    LimitingFactor.weather => l10n.tonightLimitingWeather,
   };
+
+  static String weatherVerdictLabel(
+    ObservingVerdict verdict,
+    AppLocalizations l10n,
+  ) => switch (verdict) {
+    ObservingVerdict.go => l10n.weatherVerdictGo,
+    ObservingVerdict.marginal => l10n.weatherVerdictMarginal,
+    ObservingVerdict.stayHome => l10n.weatherVerdictStayHome,
+  };
+
+  static String transparencyLabel(
+    TransparencyLevel level,
+    AppLocalizations l10n,
+  ) => switch (level) {
+    TransparencyLevel.excellent => l10n.weatherLevelExcellent,
+    TransparencyLevel.aboveAverage => l10n.weatherLevelGood,
+    TransparencyLevel.average => l10n.weatherLevelAverage,
+    TransparencyLevel.belowAverage => l10n.weatherLevelPoor,
+    TransparencyLevel.poor => l10n.weatherLevelBad,
+  };
+
+  static String seeingLabel(SeeingLevel level, AppLocalizations l10n) =>
+      switch (level) {
+        SeeingLevel.excellent => l10n.weatherLevelExcellent,
+        SeeingLevel.good => l10n.weatherLevelGood,
+        SeeingLevel.average => l10n.weatherLevelAverage,
+        SeeingLevel.poor => l10n.weatherLevelPoor,
+        SeeingLevel.bad => l10n.weatherLevelBad,
+      };
 
   /// Local `HH:MM` clock string in [timeZoneId].
   static String localClock(DateTime utc, String timeZoneId) {
@@ -562,6 +593,7 @@ abstract final class TonightFormat {
     LimitingFactor.moonlight => l10n.targetLimitExplainMoonlight,
     LimitingFactor.skyBrightness => l10n.targetLimitExplainSky,
     LimitingFactor.aperture => l10n.targetLimitExplainAperture,
+    LimitingFactor.weather => l10n.targetLimitExplainWeather,
   };
 
   /// Computes horizon rise and set instants from [track] on [grid] using

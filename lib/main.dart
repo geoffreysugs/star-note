@@ -14,6 +14,7 @@ import 'core/settings/display_store.dart';
 import 'core/solar/solar_activity.dart';
 import 'core/solar/solar_safety.dart';
 import 'core/update/update_store.dart';
+import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
@@ -51,6 +52,20 @@ Future<void> main() async {
             : Directory(
                 '${storageDir.path}${Platform.pathSeparator}solar_cache',
               ));
+  final Directory? weatherCacheDir = tileCacheDir != null
+      ? Directory(
+          '${tileCacheDir.parent.path}${Platform.pathSeparator}weather_cache',
+        )
+      : (storageDir == null
+            ? null
+            : Directory(
+                '${storageDir.path}${Platform.pathSeparator}weather_cache',
+              ));
+  final OpenMeteoService weather = OpenMeteoService(
+    cacheStore: weatherCacheDir == null
+        ? MemoryWeatherCacheStore()
+        : FileWeatherCacheStore(weatherCacheDir),
+  );
   final SolarController solar = SolarController(
     safetyStore: storageDir == null
         ? MemorySolarSafetyStore()
@@ -102,6 +117,7 @@ Future<void> main() async {
       displayController: display,
       siteController: sites,
       equipmentController: equipment,
+      weatherService: weather,
       solarController: solar,
       updateController: update,
       timeZones: timeZones,

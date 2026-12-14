@@ -677,6 +677,7 @@ class ObservingSheetData {
     LimitingFactor.moonlight => preferChinese ? '月光干擾' : 'Moonlight',
     LimitingFactor.skyBrightness => preferChinese ? '光害較重' : 'Light pollution',
     LimitingFactor.aperture => preferChinese ? '口徑限制' : 'Aperture limit',
+    LimitingFactor.weather => preferChinese ? '天氣受限' : 'Weather',
   };
 }
 

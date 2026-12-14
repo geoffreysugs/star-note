@@ -2305,6 +2305,108 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save update settings to disk.';
 
   @override
+  String get tonightLimitingWeather => 'Weather';
+
+  @override
+  String get targetLimitExplainWeather =>
+      'Clouds, atmospheric haze, or unsteady seeing reduce visibility under the current forecast.';
+
+  @override
+  String get weatherSummaryLabel => 'Weather';
+
+  @override
+  String get weatherVerdictGo => 'Worth heading out';
+
+  @override
+  String get weatherVerdictMarginal => 'Marginal sky';
+
+  @override
+  String get weatherVerdictStayHome => 'Better to stay in';
+
+  @override
+  String get weatherLevelExcellent => 'Excellent';
+
+  @override
+  String get weatherLevelGood => 'Good';
+
+  @override
+  String get weatherLevelAverage => 'Fair';
+
+  @override
+  String get weatherLevelPoor => 'Poor';
+
+  @override
+  String get weatherLevelBad => 'Very poor';
+
+  @override
+  String get weatherCloudLabel => 'Cloud';
+
+  @override
+  String weatherCloudDetail(int total, int low, int mid, int high) {
+    return '$total% (L/M/H $low/$mid/$high%)';
+  }
+
+  @override
+  String get weatherTransparencyLabel => 'Transparency';
+
+  @override
+  String get weatherSeeingLabel => 'Seeing';
+
+  @override
+  String get weatherHumidityLabel => 'RH';
+
+  @override
+  String get weatherDewPointLabel => 'Dew pt';
+
+  @override
+  String weatherDewPointRisk(String dewPointC) {
+    return '$dewPointC°C (dew risk)';
+  }
+
+  @override
+  String get weatherWindLabel => 'Wind';
+
+  @override
+  String weatherWindSpeed(int kmh) {
+    return '$kmh km/h';
+  }
+
+  @override
+  String get weatherRefresh => 'Refresh';
+
+  @override
+  String get weatherLoading => 'Fetching Open-Meteo forecast…';
+
+  @override
+  String get weatherUpdating => 'Updating…';
+
+  @override
+  String get weatherOutOfRange =>
+      'Selected date is outside the 7-day forecast range.';
+
+  @override
+  String get weatherUnavailable =>
+      'Weather unavailable (offline; scores reflect sky and moon only).';
+
+  @override
+  String weatherStatusUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String weatherStatusCached(String time) {
+    return 'Cached $time';
+  }
+
+  @override
+  String weatherStatusStale(String time) {
+    return 'Offline · cached $time';
+  }
+
+  @override
+  String get weatherStatusOffline => 'Offline';
+
+  @override
   String get exportButton => 'Export';
 
   @override
