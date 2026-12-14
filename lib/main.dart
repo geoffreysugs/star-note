@@ -13,6 +13,7 @@ import 'core/settings/display_settings.dart';
 import 'core/settings/display_store.dart';
 import 'core/solar/solar_activity.dart';
 import 'core/solar/solar_safety.dart';
+import 'core/store/store.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
@@ -27,19 +28,29 @@ Future<void> main() async {
   final Directory? storageDir = await _storageDirectory();
   final Directory? tileCacheDir = await _tileCacheDirectory();
   final TimeZoneGridSource timeZones = TimeZoneGridSource();
-  final SiteController sites = storageDir == null
+  final UserDatabase? userDb = storageDir == null
+      ? null
+      : UserDatabase.openDirectory(storageDir);
+  final SiteController sites = userDb == null
       ? SiteController(
           MemorySiteStore(),
           timeZones: timeZones,
           sessionOnly: true,
         )
-      : SiteController(FileSiteStore(storageDir), timeZones: timeZones);
-  final EquipmentController equipment = storageDir == null
+      : SiteController(
+          DatabaseSiteStore(userDb, legacyDirectory: storageDir),
+          timeZones: timeZones,
+        );
+  final EquipmentController equipment = userDb == null
       ? EquipmentController(MemoryEquipmentStore(), sessionOnly: true)
-      : EquipmentController(FileEquipmentStore(storageDir));
-  final DisplayController display = storageDir == null
+      : EquipmentController(
+          DatabaseEquipmentStore(userDb, legacyDirectory: storageDir),
+        );
+  final DisplayController display = userDb == null
       ? DisplayController(MemoryDisplayStore(), const DisplaySettings(), true)
-      : DisplayController(FileDisplayStore(storageDir));
+      : DisplayController(
+          DatabaseDisplayStore(userDb, legacyDirectory: storageDir),
+        );
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));

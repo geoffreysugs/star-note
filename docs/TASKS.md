@@ -109,7 +109,7 @@
 ## P3 v1.1 帳號與同步
 帳號、雲端同步、觀測日誌、成就、通知。v1.0 發布前主線不做（PROJECT_PLAN §7 範圍膨脹）；做法見 `docs/ARCHITECTURE.md` §3。
 
-- [ ] T3.1 使用者資料庫（`lib/core/store/`：drift `user.sqlite`，地點、設備、顯示設定、偏好四類資料表，含 `schemaVersion` 與 migration 測試；第一次啟動把既有 `sites.json`／`equipment.json`／`display.json` 匯入並保留原檔，讀壞的檔照舊改名保留；既有 Controller 改讀新儲存層，畫面行為不變；每筆資料帶 `id`、`updatedAt`、刪除墓碑欄位，為同步預留）[important]
+- [x] T3.1 使用者資料庫（`lib/core/store/`：`UserDatabase` 以 drift 建立 `user.sqlite`（WAL + `busy_timeout` + `foreign_keys`），含 `user_sites`、`user_equipment`、`user_display_settings`、`user_preferences` 四類資料表、每筆皆具 `id`、`updated_at`（UTC ms）與 `deleted_at` 刪除墓碑欄位、`schemaVersion = 1` 與較新版本拒絕例外 `UserDatabaseVersionException`；`DatabaseSiteStore`／`DatabaseEquipmentStore`／`DatabaseDisplayStore`／`DatabasePreferenceStore` 實作既有 Store 介面與逐筆差異更新／軟刪除，首次啟動自動匯入既有 `sites.json`／`equipment.json`／`display.json` 並保留原檔、損壞檔照舊透過 `setAsideUnreadable` 改名保留；`lib/main.dart` 接線新儲存層，既有 Controller 與畫面行為不變；`test/core/store/user_database_test.dart` 16 項 schema／migration／墓碑／舊 JSON 匯入與損壞處理測試）[important]
 - [ ] T3.2 觀測日誌核心（`lib/core/journal/`：一筆紀錄含目標、UTC 時間、地點、設備、當下月相與月亮照度、天氣快照（有就帶）、視寧度／透明度評分、心得、照片與草圖的本機路徑；從 TonightPlan 的目標一鍵建立並自動帶入；查詢依目標／日期／地點；單元測試）
 - [ ] T3.3 日誌介面（`lib/features/journal/`：清單頁目標「打勾」記錄、日誌列表與日曆、編輯頁、附照片（只存本機，複製進 App 資料夾）；新手／進階雙模式；中英 l10n、元件與紅光逐像素測試）
 - [ ] T3.4 成就與統計（`lib/core/journal/achievements.dart` + 畫面：梅西耶 110、Caldwell 109、Herschel 400、光譜型全收集、太陽黑子連續觀測；以日誌推算、可重算；統計頁；測試涵蓋邊界與重複觀測）

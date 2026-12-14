@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-15 — T3.1 使用者資料庫（drift `user.sqlite` 與舊 JSON 首次匯入）
+- 新增 `lib/core/store/` 模組：
+  - `user_database.dart`（含 `build_runner` 產生之 `user_database.g.dart`）：定義 `UserDatabase`（`schemaVersion = 1`，SQLite 開啟 `WAL`、`busy_timeout = 5000`、`foreign_keys = ON`）與四類資料表 `user_sites`、`user_equipment`、`user_display_settings`、`user_preferences`。每筆紀錄皆具備 `id`、`updated_at`（UTC epoch ms）與可為空之 `deleted_at` 刪除墓碑欄位供 T3.5 同步引擎使用；開啟比 App 支援更新的 `PRAGMA user_version` 時拋出 `UserDatabaseVersionException` 避免誤讀或毀損資料。定義 `PreferenceKeys` 並以 `local.` 前綴區分本機作業標記與可同步偏好。
+  - `database_site_store.dart`、`database_equipment_store.dart`、`database_display_store.dart`：實作既有 `SiteStore`／`EquipmentStore`／`DisplayStore` 介面，儲存時在單一交易內比對現有紀錄——未變更的紀錄不重寫 `updated_at`，移除的紀錄以 `deleted_at` 軟刪除保留墓碑。首次 `load()` 檢查 `local.legacy_import.*` 標記，自動匯入既有 `sites.json`／`equipment.json`／`display.json` 且不改動原檔；若舊檔損壞則拋出 `FormatException` 並由 `setAsideUnreadable()` 改名保留為 `.unreadable-*` 並標記 `unreadable`，不重複重試，也不會誤動已匯入的舊 JSON 檔。
+  - `preference_store.dart` 與 `store.dart`：提供型別化 `PreferenceStore`（`DatabasePreferenceStore`／`MemoryPreferenceStore`）與統一匯出。
+- 接線：`lib/main.dart` 於取得 `storageDir` 時改開 `UserDatabase.openDirectory(storageDir)` 並將 `DatabaseSiteStore`、`DatabaseEquipmentStore`、`DatabaseDisplayStore`（附 `legacyDirectory: storageDir`）注入既有 `SiteController`、`EquipmentController`、`DisplayController`；無儲存目錄時維持 `Memory*Store` 與 `sessionOnly`。
+- 測試：`test/core/store/user_database_test.dart` 新增 16 項測試，涵蓋四表結構與同步欄位、磁碟重開持久化、未來 `user_version` 拒絕、`user_version = 0` 升級、每筆 `updatedAt` 與軟刪除墓碑／復原、未知時區處理、太陽濾鏡與相機欄位無損往返、偏好型別與墓碑、舊 JSON 首次匯入保留原檔且不重複匯入、損壞舊 JSON 改名保留與 `setAsidePath`、以及匯入後 DB 錯誤不誤動舊檔。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 780 項全過、`flutter build windows --debug` 建置成功（Android APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- 待注意：本任務屬於資料庫結構調整，已在 `docs/reviews/QUEUE.md` 標記 `[important]`；下一個任務為 `T3.2`（觀測日誌核心 `lib/core/journal/`）。
+
 ## 2026-12-14 — 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器）
 - 問題 1（離線／過期天氣自動重試未接上定期觸發）：
   - `lib/features/tonight/tonight_controller.dart`：新增可注入間隔參數 `weatherAutoRefreshInterval`（預設 `weatherRetryInterval` = 10 分鐘）與 `_weatherTimer`（`Timer.periodic`），於建構時（若有 `weatherService`）啟動並於每次 `_fetchWeather` 記錄 `_lastWeatherAttemptUtc` 時重新對齊、`dispose` 時取消；每次觸發檢查 `_lastSite`／`_lastInstrument` 非空、`value.weatherEnabled` 為真、非載入中且 `_shouldAutoRefreshWeather(service)` 為真時自動呼叫 `_fetchWeather(site, forceRefresh: false)`。`_shouldAutoRefreshWeather` 同步改用 `weatherAutoRefreshInterval` 作為冷卻門檻。
