@@ -17,6 +17,7 @@ import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'features/solar/solar_controller.dart';
+import 'features/spectrum/spectrum_controller.dart';
 import 'features/tonight/tonight_controller.dart';
 import 'features/tonight/tonight_page.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -35,6 +36,7 @@ class StarNoteApp extends StatefulWidget {
     this.equipmentController,
     this.tonightController,
     this.solarController,
+    this.spectrumController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -65,6 +67,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Solar observing controller (safety gate, daytime curve, activity, imagery).
   final SolarController? solarController;
+
+  /// Spectroscopy observing controller (OBAFGKM tour, special stars, A0V match).
+  final SpectrumController? spectrumController;
 
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
@@ -110,6 +115,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
       (EquipmentController(MemoryEquipmentStore())..load());
   late final SolarController _solar =
       widget.solarController ?? SolarController();
+  late final SpectrumController _spectrum =
+      widget.spectrumController ?? SpectrumController();
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -143,6 +150,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.solarController == null) {
       _solar.dispose();
+    }
+    if (widget.spectrumController == null) {
+      _spectrum.dispose();
     }
     super.dispose();
   }
@@ -196,7 +206,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                     child: SolarScope(
                       controller: _solar,
                       contentReader: widget.contentReader,
-                      child: child ?? const SizedBox.shrink(),
+                      child: SpectrumScope(
+                        controller: _spectrum,
+                        child: child ?? const SizedBox.shrink(),
+                      ),
                     ),
                   ),
                 ),

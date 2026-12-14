@@ -19,6 +19,7 @@ import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../solar/solar_page.dart';
+import '../spectrum/spectrum_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -118,7 +119,8 @@ class _TonightPageState extends State<TonightPage> {
 
         return LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            final bool wideBar = constraints.maxWidth >= 600;
+            final bool wideBar = constraints.maxWidth >= 720;
+            final bool showSpectrumInBar = constraints.maxWidth >= 960;
             return Scaffold(
               appBar: AppBar(
                 title: Text(l10n.appTitle),
@@ -153,6 +155,16 @@ class _TonightPageState extends State<TonightPage> {
                       ),
                       child: Text('☉ ${l10n.solarNavLabel}'),
                     ),
+                    if (showSpectrumInBar)
+                      TextButton(
+                        key: const ValueKey<String>('tonight-spectrum-button'),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const SpectrumPage(),
+                          ),
+                        ),
+                        child: Text(l10n.spectrumNavLabel),
+                      ),
                     TextButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -186,6 +198,12 @@ class _TonightPageState extends State<TonightPage> {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (BuildContext _) => const SolarPage(),
+                            ),
+                          );
+                        case _HeaderAction.spectrum:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => const SpectrumPage(),
                             ),
                           );
                         case _HeaderAction.locations:
@@ -232,6 +250,10 @@ class _TonightPageState extends State<TonightPage> {
                               child: Text('☉ ${l10n.solarPageTitle}'),
                             ),
                             PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.spectrum,
+                              child: Text(l10n.spectrumPageTitle),
+                            ),
+                            PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.locations,
                               child: Text(l10n.locationsTitle),
                             ),
@@ -242,6 +264,14 @@ class _TonightPageState extends State<TonightPage> {
                             PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.display,
                               child: Text(l10n.displayTitle),
+                            ),
+                            const PopupMenuDivider(),
+                          ] else if (!showSpectrumInBar) ...<
+                            PopupMenuEntry<_HeaderAction>
+                          >[
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.spectrum,
+                              child: Text(l10n.spectrumPageTitle),
                             ),
                             const PopupMenuDivider(),
                           ],
@@ -276,7 +306,15 @@ class _TonightPageState extends State<TonightPage> {
   }
 }
 
-enum _HeaderAction { solar, locations, equipment, display, wizard, ephemeris }
+enum _HeaderAction {
+  solar,
+  spectrum,
+  locations,
+  equipment,
+  display,
+  wizard,
+  ephemeris,
+}
 
 class _ModeToggleButton extends StatelessWidget {
   const _ModeToggleButton({required this.level, required this.onToggle});

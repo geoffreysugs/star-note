@@ -1814,6 +1814,280 @@ class AppLocalizationsZh extends AppLocalizations {
   String solarDurationM(int minutes) {
     return '$minutes 分';
   }
+
+  @override
+  String get spectrumNavLabel => '光譜';
+
+  @override
+  String get spectrumPageTitle => '光譜觀測';
+
+  @override
+  String get spectrumCalculating => '正在計算今晚的光譜清單…';
+
+  @override
+  String get spectrumLoadFailed => '無法產生光譜清單，請檢查地點設定後再試。';
+
+  @override
+  String get spectrumNoSitePrompt => '請先選擇或新增觀測地點，才能規劃今晚的光譜目標與 A0V 校正標準星。';
+
+  @override
+  String get spectrumPolarDayNotice => '這一天太陽不會降到暮光線以下，恆星光譜觀測需要足夠的黑夜。';
+
+  @override
+  String get spectrumDefaultGratingTitle => '目前以入門透射光柵（R ≈ 100）預估';
+
+  @override
+  String get spectrumDefaultGratingBody =>
+      '你目前的設備檔尚未設定光譜設備，系統暫以 Star Analyser 級透射光柵估算極限星等與星雲角徑門檻；前往設備設定指定光譜儀可取得準確清單。';
+
+  @override
+  String get spectrumDefaultGratingAndApertureBody =>
+      '目前的設備檔尚未設定望遠鏡口徑與光譜儀，暫以 80 mm 口徑搭配入門透射光柵（R ≈ 100）預估。前往設備設定填入器材即可更新清單。';
+
+  @override
+  String get spectrumOpenEquipment => '前往設備設定';
+
+  @override
+  String get spectrumSummaryHeading => '光譜觀測極限';
+
+  @override
+  String get spectrumSummaryBeginnerNote =>
+      '色散會把星光攤開到大量像素上，因此光譜極限星等會比目視或直接拍照亮上好幾個星等。';
+
+  @override
+  String get spectrumMetricSetup => '估算配置';
+
+  @override
+  String spectrumSetupValue(int aperture, String r) {
+    return '$aperture mm · R ≈ $r';
+  }
+
+  @override
+  String get spectrumMetricContinuumLimit => '連續譜極限';
+
+  @override
+  String get spectrumMetricEmissionLimit => '發射線極限';
+
+  @override
+  String get spectrumMetricTourCoverage => 'OBAFGKM';
+
+  @override
+  String spectrumTourCoverageValue(int count) {
+    return '$count / 7';
+  }
+
+  @override
+  String spectrumFilteredOutNote(int count) {
+    return '已略過 $count 個未達 15°、超出極限或大於無狹縫光柵角徑上限的目錄目標。';
+  }
+
+  @override
+  String get spectrumFilterAll => '全部';
+
+  @override
+  String get spectrumFilterTour => 'OBAFGKM';
+
+  @override
+  String get spectrumFilterSpecial => '特殊恆星';
+
+  @override
+  String get spectrumFilterEmission => '發射線星雲';
+
+  @override
+  String get spectrumSectionTourTitle => 'OBAFGKM 光譜型巡禮';
+
+  @override
+  String get spectrumSectionTourSubtitle => '從高溫 O 型到低溫 M 型，各挑一顆今晚仰角佳且明亮的代表星。';
+
+  @override
+  String spectrumMissingClasses(String classes) {
+    return '今晚無目標高於 15°：$classes';
+  }
+
+  @override
+  String get spectrumSectionSpecialTitle => '特殊光譜恆星';
+
+  @override
+  String get spectrumSectionSpecialSubtitle =>
+      'Be 發射星、碳星 Swan 帶、Wolf-Rayet 寬發射線與 M 型星 TiO 帶。';
+
+  @override
+  String get spectrumSectionEmissionTitle => '發射線天體';
+
+  @override
+  String get spectrumSectionEmissionSubtitle => '能量集中在 [O III] 與氫巴耳末發射線的氣體星雲。';
+
+  @override
+  String get spectrumSectionEmpty => '這個分組今晚沒有符合仰角與設備極限的目標。';
+
+  @override
+  String get spectrumEmissionSlitlessNote =>
+      '角徑大於 2′ 的延伸星雲在無狹縫光柵中會重疊成單色像；改用狹縫光譜儀（R ≈ 1000+）才會納入大型 H II 區。';
+
+  @override
+  String get spectrumCategoryTour => 'OBAFGKM 巡禮';
+
+  @override
+  String get spectrumCategoryBeStar => 'Be 星';
+
+  @override
+  String get spectrumCategoryCarbonStar => '碳星';
+
+  @override
+  String get spectrumCategoryWolfRayet => 'Wolf-Rayet 星';
+
+  @override
+  String get spectrumCategoryMType => 'M 型星';
+
+  @override
+  String get spectrumCategoryPlanetaryNebula => '行星狀星雲';
+
+  @override
+  String get spectrumCategoryHiiRegion => 'H II 區';
+
+  @override
+  String spectrumBestWindowLabel(String time, String alt) {
+    return '最佳 $time · $alt';
+  }
+
+  @override
+  String spectrumStandardShort(String name, String deltaAlt, String sep) {
+    return 'A0V 標準星：$name · Δ仰角 $deltaAlt · 角距 $sep';
+  }
+
+  @override
+  String spectrumStandardBeginnerShort(String name, String deltaAlt) {
+    return 'A0V 校正星：$name（仰角相近，差 $deltaAlt）';
+  }
+
+  @override
+  String get spectrumStandardNone => '此時段沒有高於 15° 的 A0V 標準星';
+
+  @override
+  String get spectrumDetailChartHeading => '參考光譜線圖（380–720 nm）';
+
+  @override
+  String get spectrumChartLegendAbsorption => '吸收線';
+
+  @override
+  String get spectrumChartLegendEmission => '發射線';
+
+  @override
+  String get spectrumChartLegendBand => '分子帶';
+
+  @override
+  String get spectrumChartLegendPCygni => 'P Cygni';
+
+  @override
+  String spectrumChartSemantics(int count) {
+    return '380 至 720 奈米參考光譜線圖，標示 $count 條關鍵譜線。';
+  }
+
+  @override
+  String get spectrumDetailStandardHeading => 'A0V 校正標準星';
+
+  @override
+  String get spectrumDetailStandardBeginnerTip =>
+      '在拍攝目標前後，於相近仰角拍攝這顆 A0V 標準星，用來求取儀器響應曲線並扣除大氣消光。';
+
+  @override
+  String get spectrumDetailLinesHeading => '關鍵譜線一覽';
+
+  @override
+  String get spectrumColWavelength => '波長 (nm)';
+
+  @override
+  String get spectrumColFeature => '譜線';
+
+  @override
+  String get spectrumColType => '類型';
+
+  @override
+  String get spectrumColResolution => '解析力';
+
+  @override
+  String get spectrumResGrating => 'R ≈ 100';
+
+  @override
+  String get spectrumResHigh => 'R ≈ 1000+';
+
+  @override
+  String get spectrumDetailWindowHeading => '觀測時段';
+
+  @override
+  String get spectrumDetailBestTime => '最佳時刻';
+
+  @override
+  String get spectrumDetailPeakAlt => '黑夜最高仰角';
+
+  @override
+  String get spectrumDetailAirmass => '大氣質量';
+
+  @override
+  String get spectrumDetailLimit => '設備光譜極限';
+
+  @override
+  String get spectrumDetailMargin => '星等餘裕';
+
+  @override
+  String get spectrumDetailObservableSpans => '可觀測時段';
+
+  @override
+  String get spectrumDetailAltDiff => '仰角差';
+
+  @override
+  String get spectrumDetailAirmassDiff => '大氣質量差';
+
+  @override
+  String get spectrumDetailSeparation => '天球角距';
+
+  @override
+  String get spectrumNoteClassO =>
+      '極高溫藍星，連續譜往紫端急升；可留意中性與電離氦線（He I、He II）搭配較弱的巴耳末線。';
+
+  @override
+  String get spectrumNoteClassB => '高溫藍白星，同時呈現氫巴耳末吸收線與 447、588 nm 的 He I 吸收線。';
+
+  @override
+  String get spectrumNoteClassA => '氫巴耳末吸收線（Hα 到 Hδ）最為深銳，非常適合用來幫光柵對焦與做波長校正。';
+
+  @override
+  String get spectrumNoteClassF =>
+      '巴耳末線開始變淺，紫端的電離鈣線（Ca II H、K）與 CH G-band 逐漸浮現。';
+
+  @override
+  String get spectrumNoteClassG =>
+      '類太陽型光譜，Ca II H、K、430 nm G-band、Mg b 三重線與 Na D 雙線都相當清楚。';
+
+  @override
+  String get spectrumNoteClassK =>
+      '偏低溫橘星，中性金屬線（Ca I 423 nm、Mg b、Na D）顯著，連續譜偏向紅端。';
+
+  @override
+  String get spectrumNoteClassM => '低溫紅巨星或超巨星，寬闊的 TiO 分子吸收帶讓光譜呈現明顯的鋸齒階梯狀。';
+
+  @override
+  String get spectrumNoteBeStar =>
+      '高速自轉並帶有氣體盤的 B 型星，重點觀察 656.3 nm 的 Hα 高出連續譜呈發射線。';
+
+  @override
+  String get spectrumNotePCygni =>
+      '具強烈星風的亮藍變星，Hα 與 Hβ 呈現經典的 P Cygni 輪廓：藍移吸收緊鄰紅移發射。';
+
+  @override
+  String get spectrumNoteCarbonStar =>
+      '低溫富碳巨星，474、517 與 564 nm 的 C₂ Swan 分子帶在偏紅連續譜上切出深凹槽。';
+
+  @override
+  String get spectrumNoteWolfRayet => '演化晚期大質量恆星，高速星風在氦、碳（WC）或氮（WN）波段形成極寬的發射帶。';
+
+  @override
+  String get spectrumNotePlanetaryNebula =>
+      '緻密電離氣殼，幾乎所有能量集中在 [O III] 500.7/495.9 nm 與巴耳末發射線上，連續譜極弱。';
+
+  @override
+  String get spectrumNoteHiiRegion =>
+      '延伸恆星形成區，以 Hα、[O III] 與 Hβ 發射線為主，需搭配狹縫光譜儀才能取得乾淨的一維光譜。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -3625,4 +3899,278 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String solarDurationM(int minutes) {
     return '$minutes 分';
   }
+
+  @override
+  String get spectrumNavLabel => '光譜';
+
+  @override
+  String get spectrumPageTitle => '光譜觀測';
+
+  @override
+  String get spectrumCalculating => '正在計算今晚的光譜清單…';
+
+  @override
+  String get spectrumLoadFailed => '無法產生光譜清單，請檢查地點設定後再試。';
+
+  @override
+  String get spectrumNoSitePrompt => '請先選擇或新增觀測地點，才能規劃今晚的光譜目標與 A0V 校正標準星。';
+
+  @override
+  String get spectrumPolarDayNotice => '這一天太陽不會降到暮光線以下，恆星光譜觀測需要足夠的黑夜。';
+
+  @override
+  String get spectrumDefaultGratingTitle => '目前以入門透射光柵（R ≈ 100）預估';
+
+  @override
+  String get spectrumDefaultGratingBody =>
+      '你目前的設備檔尚未設定光譜設備，系統暫以 Star Analyser 級透射光柵估算極限星等與星雲角徑門檻；前往設備設定指定光譜儀可取得準確清單。';
+
+  @override
+  String get spectrumDefaultGratingAndApertureBody =>
+      '目前的設備檔尚未設定望遠鏡口徑與光譜儀，暫以 80 mm 口徑搭配入門透射光柵（R ≈ 100）預估。前往設備設定填入器材即可更新清單。';
+
+  @override
+  String get spectrumOpenEquipment => '前往設備設定';
+
+  @override
+  String get spectrumSummaryHeading => '光譜觀測極限';
+
+  @override
+  String get spectrumSummaryBeginnerNote =>
+      '色散會把星光攤開到大量像素上，因此光譜極限星等會比目視或直接拍照亮上好幾個星等。';
+
+  @override
+  String get spectrumMetricSetup => '估算配置';
+
+  @override
+  String spectrumSetupValue(int aperture, String r) {
+    return '$aperture mm · R ≈ $r';
+  }
+
+  @override
+  String get spectrumMetricContinuumLimit => '連續譜極限';
+
+  @override
+  String get spectrumMetricEmissionLimit => '發射線極限';
+
+  @override
+  String get spectrumMetricTourCoverage => 'OBAFGKM';
+
+  @override
+  String spectrumTourCoverageValue(int count) {
+    return '$count / 7';
+  }
+
+  @override
+  String spectrumFilteredOutNote(int count) {
+    return '已略過 $count 個未達 15°、超出極限或大於無狹縫光柵角徑上限的目錄目標。';
+  }
+
+  @override
+  String get spectrumFilterAll => '全部';
+
+  @override
+  String get spectrumFilterTour => 'OBAFGKM';
+
+  @override
+  String get spectrumFilterSpecial => '特殊恆星';
+
+  @override
+  String get spectrumFilterEmission => '發射線星雲';
+
+  @override
+  String get spectrumSectionTourTitle => 'OBAFGKM 光譜型巡禮';
+
+  @override
+  String get spectrumSectionTourSubtitle => '從高溫 O 型到低溫 M 型，各挑一顆今晚仰角佳且明亮的代表星。';
+
+  @override
+  String spectrumMissingClasses(String classes) {
+    return '今晚無目標高於 15°：$classes';
+  }
+
+  @override
+  String get spectrumSectionSpecialTitle => '特殊光譜恆星';
+
+  @override
+  String get spectrumSectionSpecialSubtitle =>
+      'Be 發射星、碳星 Swan 帶、Wolf-Rayet 寬發射線與 M 型星 TiO 帶。';
+
+  @override
+  String get spectrumSectionEmissionTitle => '發射線天體';
+
+  @override
+  String get spectrumSectionEmissionSubtitle => '能量集中在 [O III] 與氫巴耳末發射線的氣體星雲。';
+
+  @override
+  String get spectrumSectionEmpty => '這個分組今晚沒有符合仰角與設備極限的目標。';
+
+  @override
+  String get spectrumEmissionSlitlessNote =>
+      '角徑大於 2′ 的延伸星雲在無狹縫光柵中會重疊成單色像；改用狹縫光譜儀（R ≈ 1000+）才會納入大型 H II 區。';
+
+  @override
+  String get spectrumCategoryTour => 'OBAFGKM 巡禮';
+
+  @override
+  String get spectrumCategoryBeStar => 'Be 星';
+
+  @override
+  String get spectrumCategoryCarbonStar => '碳星';
+
+  @override
+  String get spectrumCategoryWolfRayet => 'Wolf-Rayet 星';
+
+  @override
+  String get spectrumCategoryMType => 'M 型星';
+
+  @override
+  String get spectrumCategoryPlanetaryNebula => '行星狀星雲';
+
+  @override
+  String get spectrumCategoryHiiRegion => 'H II 區';
+
+  @override
+  String spectrumBestWindowLabel(String time, String alt) {
+    return '最佳 $time · $alt';
+  }
+
+  @override
+  String spectrumStandardShort(String name, String deltaAlt, String sep) {
+    return 'A0V 標準星：$name · Δ仰角 $deltaAlt · 角距 $sep';
+  }
+
+  @override
+  String spectrumStandardBeginnerShort(String name, String deltaAlt) {
+    return 'A0V 校正星：$name（仰角相近，差 $deltaAlt）';
+  }
+
+  @override
+  String get spectrumStandardNone => '此時段沒有高於 15° 的 A0V 標準星';
+
+  @override
+  String get spectrumDetailChartHeading => '參考光譜線圖（380–720 nm）';
+
+  @override
+  String get spectrumChartLegendAbsorption => '吸收線';
+
+  @override
+  String get spectrumChartLegendEmission => '發射線';
+
+  @override
+  String get spectrumChartLegendBand => '分子帶';
+
+  @override
+  String get spectrumChartLegendPCygni => 'P Cygni';
+
+  @override
+  String spectrumChartSemantics(int count) {
+    return '380 至 720 奈米參考光譜線圖，標示 $count 條關鍵譜線。';
+  }
+
+  @override
+  String get spectrumDetailStandardHeading => 'A0V 校正標準星';
+
+  @override
+  String get spectrumDetailStandardBeginnerTip =>
+      '在拍攝目標前後，於相近仰角拍攝這顆 A0V 標準星，用來求取儀器響應曲線並扣除大氣消光。';
+
+  @override
+  String get spectrumDetailLinesHeading => '關鍵譜線一覽';
+
+  @override
+  String get spectrumColWavelength => '波長 (nm)';
+
+  @override
+  String get spectrumColFeature => '譜線';
+
+  @override
+  String get spectrumColType => '類型';
+
+  @override
+  String get spectrumColResolution => '解析力';
+
+  @override
+  String get spectrumResGrating => 'R ≈ 100';
+
+  @override
+  String get spectrumResHigh => 'R ≈ 1000+';
+
+  @override
+  String get spectrumDetailWindowHeading => '觀測時段';
+
+  @override
+  String get spectrumDetailBestTime => '最佳時刻';
+
+  @override
+  String get spectrumDetailPeakAlt => '黑夜最高仰角';
+
+  @override
+  String get spectrumDetailAirmass => '大氣質量';
+
+  @override
+  String get spectrumDetailLimit => '設備光譜極限';
+
+  @override
+  String get spectrumDetailMargin => '星等餘裕';
+
+  @override
+  String get spectrumDetailObservableSpans => '可觀測時段';
+
+  @override
+  String get spectrumDetailAltDiff => '仰角差';
+
+  @override
+  String get spectrumDetailAirmassDiff => '大氣質量差';
+
+  @override
+  String get spectrumDetailSeparation => '天球角距';
+
+  @override
+  String get spectrumNoteClassO =>
+      '極高溫藍星，連續譜往紫端急升；可留意中性與電離氦線（He I、He II）搭配較弱的巴耳末線。';
+
+  @override
+  String get spectrumNoteClassB => '高溫藍白星，同時呈現氫巴耳末吸收線與 447、588 nm 的 He I 吸收線。';
+
+  @override
+  String get spectrumNoteClassA => '氫巴耳末吸收線（Hα 到 Hδ）最為深銳，非常適合用來幫光柵對焦與做波長校正。';
+
+  @override
+  String get spectrumNoteClassF =>
+      '巴耳末線開始變淺，紫端的電離鈣線（Ca II H、K）與 CH G-band 逐漸浮現。';
+
+  @override
+  String get spectrumNoteClassG =>
+      '類太陽型光譜，Ca II H、K、430 nm G-band、Mg b 三重線與 Na D 雙線都相當清楚。';
+
+  @override
+  String get spectrumNoteClassK =>
+      '偏低溫橘星，中性金屬線（Ca I 423 nm、Mg b、Na D）顯著，連續譜偏向紅端。';
+
+  @override
+  String get spectrumNoteClassM => '低溫紅巨星或超巨星，寬闊的 TiO 分子吸收帶讓光譜呈現明顯的鋸齒階梯狀。';
+
+  @override
+  String get spectrumNoteBeStar =>
+      '高速自轉並帶有氣體盤的 B 型星，重點觀察 656.3 nm 的 Hα 高出連續譜呈發射線。';
+
+  @override
+  String get spectrumNotePCygni =>
+      '具強烈星風的亮藍變星，Hα 與 Hβ 呈現經典的 P Cygni 輪廓：藍移吸收緊鄰紅移發射。';
+
+  @override
+  String get spectrumNoteCarbonStar =>
+      '低溫富碳巨星，474、517 與 564 nm 的 C₂ Swan 分子帶在偏紅連續譜上切出深凹槽。';
+
+  @override
+  String get spectrumNoteWolfRayet => '演化晚期大質量恆星，高速星風在氦、碳（WC）或氮（WN）波段形成極寬的發射帶。';
+
+  @override
+  String get spectrumNotePlanetaryNebula =>
+      '緻密電離氣殼，幾乎所有能量集中在 [O III] 500.7/495.9 nm 與巴耳末發射線上，連續譜極弱。';
+
+  @override
+  String get spectrumNoteHiiRegion =>
+      '延伸恆星形成區，以 Hα、[O III] 與 Hβ 發射線為主，需搭配狹縫光譜儀才能取得乾淨的一維光譜。';
 }

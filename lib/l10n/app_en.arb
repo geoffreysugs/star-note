@@ -2597,5 +2597,384 @@
         "type": "int"
       }
     }
+  },
+  "spectrumNavLabel": "Spectrum",
+  "@spectrumNavLabel": {
+    "description": "Short navigation label for the spectroscopy screen."
+  },
+  "spectrumPageTitle": "Spectroscopy",
+  "@spectrumPageTitle": {
+    "description": "AppBar title for the spectroscopy observing screen."
+  },
+  "spectrumCalculating": "Calculating tonight’s spectroscopy list…",
+  "@spectrumCalculating": {
+    "description": "Loading label while the nightly spectrum plan is computing."
+  },
+  "spectrumLoadFailed": "Could not build the spectroscopy list. Check your location and try again.",
+  "@spectrumLoadFailed": {
+    "description": "Error message when building the spectrum plan fails."
+  },
+  "spectrumNoSitePrompt": "Choose or add an observing site to plan tonight’s spectral targets and A0V calibration stars.",
+  "@spectrumNoSitePrompt": {
+    "description": "Prompt shown on the spectroscopy page when no site is selected."
+  },
+  "spectrumPolarDayNotice": "The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.",
+  "@spectrumPolarDayNotice": {
+    "description": "Shown on the spectroscopy page during polar day."
+  },
+  "spectrumDefaultGratingTitle": "Estimated with an entry-level transmission grating (R ≈ 100)",
+  "@spectrumDefaultGratingTitle": {
+    "description": "Banner title when the active equipment profile has no spectrograph configured."
+  },
+  "spectrumDefaultGratingBody": "Your active equipment profile has no spectrograph set. Limiting magnitudes and extended-nebula filters are estimated for a Star Analyser-class grating; add your spectrograph in Equipment for accurate reach.",
+  "@spectrumDefaultGratingBody": {
+    "description": "Banner explanation when no spectrograph is configured on a telescope or binocular profile."
+  },
+  "spectrumDefaultGratingAndApertureBody": "No telescope or spectrograph is set on your active profile. Reach is estimated for an 80 mm scope with an entry-level transmission grating (R ≈ 100). Configure your gear in Equipment to refine this list.",
+  "@spectrumDefaultGratingAndApertureBody": {
+    "description": "Banner explanation when neither telescope aperture nor spectrograph is configured."
+  },
+  "spectrumOpenEquipment": "Equipment settings",
+  "@spectrumOpenEquipment": {
+    "description": "Button in the default-grating notice banner to open Equipment settings."
+  },
+  "spectrumSummaryHeading": "Spectroscopic reach",
+  "@spectrumSummaryHeading": {
+    "description": "Heading for the spectroscopy summary ledger."
+  },
+  "spectrumSummaryBeginnerNote": "Dispersion spreads starlight across many pixels, so spectroscopic reach is several magnitudes brighter than visual or imaging limits.",
+  "@spectrumSummaryBeginnerNote": {
+    "description": "Plain-language explanation of spectroscopic limiting magnitude in beginner mode."
+  },
+  "spectrumMetricSetup": "Setup",
+  "@spectrumMetricSetup": {
+    "description": "Summary metric label for effective aperture and resolving power."
+  },
+  "spectrumSetupValue": "{aperture} mm · R ≈ {r}",
+  "@spectrumSetupValue": {
+    "description": "Effective aperture in mm and approximate resolving power R.",
+    "placeholders": {
+      "aperture": {
+        "type": "int"
+      },
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumMetricContinuumLimit": "Continuum limit",
+  "@spectrumMetricContinuumLimit": {
+    "description": "Summary metric label for zenith stellar continuum limiting magnitude."
+  },
+  "spectrumMetricEmissionLimit": "Emission limit",
+  "@spectrumMetricEmissionLimit": {
+    "description": "Summary metric label for zenith emission-line nebula limiting magnitude."
+  },
+  "spectrumMetricTourCoverage": "OBAFGKM",
+  "@spectrumMetricTourCoverage": {
+    "description": "Summary metric label for how many MK spectral classes are reachable tonight."
+  },
+  "spectrumTourCoverageValue": "{count} / 7",
+  "@spectrumTourCoverageValue": {
+    "description": "Number of observable MK classes out of 7.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spectrumFilteredOutNote": "{count} catalogue targets hidden (below 15°, too faint, or too extended for a slitless grating).",
+  "@spectrumFilteredOutNote": {
+    "description": "Footnote showing how many curated targets were filtered out for the current setup and night.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spectrumFilterAll": "All",
+  "@spectrumFilterAll": {
+    "description": "Filter chip showing all spectroscopy sections."
+  },
+  "spectrumFilterTour": "OBAFGKM",
+  "@spectrumFilterTour": {
+    "description": "Filter chip showing only the OBAFGKM spectral-type tour."
+  },
+  "spectrumFilterSpecial": "Special stars",
+  "@spectrumFilterSpecial": {
+    "description": "Filter chip showing only special spectral stars."
+  },
+  "spectrumFilterEmission": "Emission nebulae",
+  "@spectrumFilterEmission": {
+    "description": "Filter chip showing only emission-line nebulae."
+  },
+  "spectrumSectionTourTitle": "OBAFGKM spectral-type tour",
+  "@spectrumSectionTourTitle": {
+    "description": "Section heading for the O-through-M spectral sequence tour."
+  },
+  "spectrumSectionTourSubtitle": "One bright, high-altitude star for each temperature class from hot O to cool M.",
+  "@spectrumSectionTourSubtitle": {
+    "description": "Subtitle explaining the OBAFGKM tour in beginner mode."
+  },
+  "spectrumMissingClasses": "Unavailable tonight above 15°: {classes}",
+  "@spectrumMissingClasses": {
+    "description": "Note listing MK spectral classes with no feasible target tonight.",
+    "placeholders": {
+      "classes": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumSectionSpecialTitle": "Special spectral stars",
+  "@spectrumSectionSpecialTitle": {
+    "description": "Section heading for Be, Carbon, Wolf-Rayet, and M-type stars."
+  },
+  "spectrumSectionSpecialSubtitle": "Emission disks, carbon Swan bands, Wolf-Rayet winds, and deep TiO bands.",
+  "@spectrumSectionSpecialSubtitle": {
+    "description": "Subtitle explaining special spectral stars in beginner mode."
+  },
+  "spectrumSectionEmissionTitle": "Emission-line targets",
+  "@spectrumSectionEmissionTitle": {
+    "description": "Section heading for planetary nebulae and H II regions."
+  },
+  "spectrumSectionEmissionSubtitle": "Gaseous nebulae shining in discrete [O III] and hydrogen Balmer lines.",
+  "@spectrumSectionEmissionSubtitle": {
+    "description": "Subtitle explaining emission-line nebulae in beginner mode."
+  },
+  "spectrumSectionEmpty": "No targets in this group meet altitude and equipment limits tonight.",
+  "@spectrumSectionEmpty": {
+    "description": "Empty-state message for a spectroscopy section."
+  },
+  "spectrumEmissionSlitlessNote": "Extended nebulae larger than 2′ overlap in slitless gratings; switch to a slit spectrograph (R ≈ 1000+) to include diffuse H II regions.",
+  "@spectrumEmissionSlitlessNote": {
+    "description": "Note shown in the emission-line section when using a slitless transmission grating."
+  },
+  "spectrumCategoryTour": "OBAFGKM tour",
+  "@spectrumCategoryTour": {
+    "description": "Category label for OBAFGKM tour stars."
+  },
+  "spectrumCategoryBeStar": "Be star",
+  "@spectrumCategoryBeStar": {
+    "description": "Category label for Be emission-line stars."
+  },
+  "spectrumCategoryCarbonStar": "Carbon star",
+  "@spectrumCategoryCarbonStar": {
+    "description": "Category label for carbon stars."
+  },
+  "spectrumCategoryWolfRayet": "Wolf-Rayet",
+  "@spectrumCategoryWolfRayet": {
+    "description": "Category label for Wolf-Rayet stars."
+  },
+  "spectrumCategoryMType": "M-type star",
+  "@spectrumCategoryMType": {
+    "description": "Category label for M-type giants and supergiants."
+  },
+  "spectrumCategoryPlanetaryNebula": "Planetary nebula",
+  "@spectrumCategoryPlanetaryNebula": {
+    "description": "Category label for planetary nebulae."
+  },
+  "spectrumCategoryHiiRegion": "H II region",
+  "@spectrumCategoryHiiRegion": {
+    "description": "Category label for diffuse H II emission nebulae."
+  },
+  "spectrumBestWindowLabel": "Best {time} · {alt}",
+  "@spectrumBestWindowLabel": {
+    "description": "Compact best observing time and altitude on a spectrum row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumStandardShort": "A0V std: {name} · Δalt {deltaAlt} · sep {sep}",
+  "@spectrumStandardShort": {
+    "description": "Compact A0V calibration standard line on a spectrum row.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deltaAlt": {
+        "type": "String"
+      },
+      "sep": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumStandardBeginnerShort": "Calibration star (A0V): {name} (similar height, {deltaAlt} apart)",
+  "@spectrumStandardBeginnerShort": {
+    "description": "Plain-language A0V calibration standard line on a spectrum row in beginner mode.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deltaAlt": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumStandardNone": "No A0V standard above 15° at this time",
+  "@spectrumStandardNone": {
+    "description": "Shown when no A0V calibration standard could be paired."
+  },
+  "spectrumDetailChartHeading": "Reference spectrum (380–720 nm)",
+  "@spectrumDetailChartHeading": {
+    "description": "Section heading above the full reference spectrum chart."
+  },
+  "spectrumChartLegendAbsorption": "Absorption",
+  "@spectrumChartLegendAbsorption": {
+    "description": "Legend label for absorption lines on the reference spectrum chart."
+  },
+  "spectrumChartLegendEmission": "Emission",
+  "@spectrumChartLegendEmission": {
+    "description": "Legend label for emission lines on the reference spectrum chart."
+  },
+  "spectrumChartLegendBand": "Molecular band",
+  "@spectrumChartLegendBand": {
+    "description": "Legend label for molecular absorption bands on the reference spectrum chart."
+  },
+  "spectrumChartLegendPCygni": "P Cygni",
+  "@spectrumChartLegendPCygni": {
+    "description": "Legend label for P Cygni wind profiles on the reference spectrum chart."
+  },
+  "spectrumChartSemantics": "Reference spectrum chart from 380 to 720 nanometres with {count} marked features.",
+  "@spectrumChartSemantics": {
+    "description": "Accessibility label for the custom-painted reference spectrum chart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spectrumDetailStandardHeading": "A0V calibration standard",
+  "@spectrumDetailStandardHeading": {
+    "description": "Section heading for the paired A0V calibration star on the detail screen."
+  },
+  "spectrumDetailStandardBeginnerTip": "Record this A0V star at nearly the same altitude right before or after the target to measure instrument response and cancel atmospheric reddening.",
+  "@spectrumDetailStandardBeginnerTip": {
+    "description": "Plain-language explanation of A0V flux calibration in beginner mode."
+  },
+  "spectrumDetailLinesHeading": "Key spectral features",
+  "@spectrumDetailLinesHeading": {
+    "description": "Section heading for the spectral lines table on the detail screen."
+  },
+  "spectrumColWavelength": "λ (nm)",
+  "@spectrumColWavelength": {
+    "description": "Table column header for wavelength in nanometres."
+  },
+  "spectrumColFeature": "Feature",
+  "@spectrumColFeature": {
+    "description": "Table column header for spectral line name."
+  },
+  "spectrumColType": "Type",
+  "@spectrumColType": {
+    "description": "Table column header for line kind."
+  },
+  "spectrumColResolution": "Res.",
+  "@spectrumColResolution": {
+    "description": "Table column header for minimum resolving power."
+  },
+  "spectrumResGrating": "R ≈ 100",
+  "@spectrumResGrating": {
+    "description": "Resolution label for lines visible with an entry-level transmission grating."
+  },
+  "spectrumResHigh": "R ≈ 1000+",
+  "@spectrumResHigh": {
+    "description": "Resolution label for lines requiring a slit spectrograph."
+  },
+  "spectrumDetailWindowHeading": "Observing window",
+  "@spectrumDetailWindowHeading": {
+    "description": "Section heading for the target's night timeline and altitude curve."
+  },
+  "spectrumDetailBestTime": "Best time",
+  "@spectrumDetailBestTime": {
+    "description": "Ledger row label for best spectroscopic observing time."
+  },
+  "spectrumDetailPeakAlt": "Peak altitude",
+  "@spectrumDetailPeakAlt": {
+    "description": "Ledger row label for peak dark-night altitude."
+  },
+  "spectrumDetailAirmass": "Airmass",
+  "@spectrumDetailAirmass": {
+    "description": "Ledger row label for airmass at best time."
+  },
+  "spectrumDetailLimit": "Equipment limit",
+  "@spectrumDetailLimit": {
+    "description": "Ledger row label for spectroscopic limiting magnitude at best altitude."
+  },
+  "spectrumDetailMargin": "Magnitude margin",
+  "@spectrumDetailMargin": {
+    "description": "Ledger row label for limiting magnitude minus target magnitude."
+  },
+  "spectrumDetailObservableSpans": "Observable window",
+  "@spectrumDetailObservableSpans": {
+    "description": "Ledger row label for feasible dark-night observing spans."
+  },
+  "spectrumDetailAltDiff": "Altitude diff",
+  "@spectrumDetailAltDiff": {
+    "description": "Ledger row label for altitude difference between target and A0V standard."
+  },
+  "spectrumDetailAirmassDiff": "Airmass diff",
+  "@spectrumDetailAirmassDiff": {
+    "description": "Ledger row label for airmass difference between target and A0V standard."
+  },
+  "spectrumDetailSeparation": "Sky separation",
+  "@spectrumDetailSeparation": {
+    "description": "Ledger row label for angular separation between target and A0V standard."
+  },
+  "spectrumNoteClassO": "Very hot blue star. Continuum slopes steeply toward the violet; look for neutral and ionized helium (He I, He II) alongside weak Balmer lines.",
+  "@spectrumNoteClassO": {
+    "description": "Beginner observing note for an O-type star."
+  },
+  "spectrumNoteClassB": "Hot blue-white star showing both hydrogen Balmer lines and He I absorption at 447 and 588 nm.",
+  "@spectrumNoteClassB": {
+    "description": "Beginner observing note for a B-type star."
+  },
+  "spectrumNoteClassA": "Hydrogen Balmer absorption lines (Hα through Hδ) reach maximum strength here, making A stars ideal for focusing a grating and wavelength calibration.",
+  "@spectrumNoteClassA": {
+    "description": "Beginner observing note for an A-type star."
+  },
+  "spectrumNoteClassF": "Balmer lines begin to weaken while ionized calcium (Ca II H & K) and the CH G-band strengthen in the violet.",
+  "@spectrumNoteClassF": {
+    "description": "Beginner observing note for an F-type star."
+  },
+  "spectrumNoteClassG": "Solar-type spectrum. Ca II H & K, the 430 nm G-band, Mg b triplet, and Na D doublet stand out clearly.",
+  "@spectrumNoteClassG": {
+    "description": "Beginner observing note for a G-type star."
+  },
+  "spectrumNoteClassK": "Cooler orange star with strong neutral metal lines (Ca I 423 nm, Mg b, Na D) and a redward-rising continuum.",
+  "@spectrumNoteClassK": {
+    "description": "Beginner observing note for a K-type star."
+  },
+  "spectrumNoteClassM": "Cool red giant or supergiant carved by broad TiO molecular absorption bands, giving the spectrum a stepped profile.",
+  "@spectrumNoteClassM": {
+    "description": "Beginner observing note for an M-type star."
+  },
+  "spectrumNoteBeStar": "Rapidly rotating B star surrounded by a gaseous disk. Watch for Hα (656.3 nm) standing above the continuum in emission.",
+  "@spectrumNoteBeStar": {
+    "description": "Beginner observing note for a Be emission-line star."
+  },
+  "spectrumNotePCygni": "Luminous blue variable with a dense outflowing wind. Hα and Hβ show classic P Cygni profiles: blue-shifted absorption beside red-shifted emission.",
+  "@spectrumNotePCygni": {
+    "description": "Beginner observing note for P Cygni."
+  },
+  "spectrumNoteCarbonStar": "Cool carbon-rich giant. Deep C₂ Swan bands at 474, 517, and 564 nm cut sharp troughs into the red-heavy continuum.",
+  "@spectrumNoteCarbonStar": {
+    "description": "Beginner observing note for a carbon star."
+  },
+  "spectrumNoteWolfRayet": "Evolved massive star with a fast stellar wind, producing unusually broad emission blends of helium, carbon (WC), or nitrogen (WN).",
+  "@spectrumNoteWolfRayet": {
+    "description": "Beginner observing note for a Wolf-Rayet star."
+  },
+  "spectrumNotePlanetaryNebula": "Compact ionized gas shell. Almost all light is concentrated in sharp [O III] 500.7/495.9 nm and Balmer emission lines over a faint continuum.",
+  "@spectrumNotePlanetaryNebula": {
+    "description": "Beginner observing note for a planetary nebula."
+  },
+  "spectrumNoteHiiRegion": "Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.",
+  "@spectrumNoteHiiRegion": {
+    "description": "Beginner observing note for an H II region."
   }
 }

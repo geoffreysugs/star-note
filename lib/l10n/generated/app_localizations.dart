@@ -3419,6 +3419,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes}m'**
   String solarDurationM(int minutes);
+
+  /// Short navigation label for the spectroscopy screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectrum'**
+  String get spectrumNavLabel;
+
+  /// AppBar title for the spectroscopy observing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectroscopy'**
+  String get spectrumPageTitle;
+
+  /// Loading label while the nightly spectrum plan is computing.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating tonight’s spectroscopy list…'**
+  String get spectrumCalculating;
+
+  /// Error message when building the spectrum plan fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the spectroscopy list. Check your location and try again.'**
+  String get spectrumLoadFailed;
+
+  /// Prompt shown on the spectroscopy page when no site is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or add an observing site to plan tonight’s spectral targets and A0V calibration stars.'**
+  String get spectrumNoSitePrompt;
+
+  /// Shown on the spectroscopy page during polar day.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.'**
+  String get spectrumPolarDayNotice;
+
+  /// Banner title when the active equipment profile has no spectrograph configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated with an entry-level transmission grating (R ≈ 100)'**
+  String get spectrumDefaultGratingTitle;
+
+  /// Banner explanation when no spectrograph is configured on a telescope or binocular profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active equipment profile has no spectrograph set. Limiting magnitudes and extended-nebula filters are estimated for a Star Analyser-class grating; add your spectrograph in Equipment for accurate reach.'**
+  String get spectrumDefaultGratingBody;
+
+  /// Banner explanation when neither telescope aperture nor spectrograph is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'No telescope or spectrograph is set on your active profile. Reach is estimated for an 80 mm scope with an entry-level transmission grating (R ≈ 100). Configure your gear in Equipment to refine this list.'**
+  String get spectrumDefaultGratingAndApertureBody;
+
+  /// Button in the default-grating notice banner to open Equipment settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment settings'**
+  String get spectrumOpenEquipment;
+
+  /// Heading for the spectroscopy summary ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectroscopic reach'**
+  String get spectrumSummaryHeading;
+
+  /// Plain-language explanation of spectroscopic limiting magnitude in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispersion spreads starlight across many pixels, so spectroscopic reach is several magnitudes brighter than visual or imaging limits.'**
+  String get spectrumSummaryBeginnerNote;
+
+  /// Summary metric label for effective aperture and resolving power.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get spectrumMetricSetup;
+
+  /// Effective aperture in mm and approximate resolving power R.
+  ///
+  /// In en, this message translates to:
+  /// **'{aperture} mm · R ≈ {r}'**
+  String spectrumSetupValue(int aperture, String r);
+
+  /// Summary metric label for zenith stellar continuum limiting magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuum limit'**
+  String get spectrumMetricContinuumLimit;
+
+  /// Summary metric label for zenith emission-line nebula limiting magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission limit'**
+  String get spectrumMetricEmissionLimit;
+
+  /// Summary metric label for how many MK spectral classes are reachable tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'OBAFGKM'**
+  String get spectrumMetricTourCoverage;
+
+  /// Number of observable MK classes out of 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 7'**
+  String spectrumTourCoverageValue(int count);
+
+  /// Footnote showing how many curated targets were filtered out for the current setup and night.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} catalogue targets hidden (below 15°, too faint, or too extended for a slitless grating).'**
+  String spectrumFilteredOutNote(int count);
+
+  /// Filter chip showing all spectroscopy sections.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get spectrumFilterAll;
+
+  /// Filter chip showing only the OBAFGKM spectral-type tour.
+  ///
+  /// In en, this message translates to:
+  /// **'OBAFGKM'**
+  String get spectrumFilterTour;
+
+  /// Filter chip showing only special spectral stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Special stars'**
+  String get spectrumFilterSpecial;
+
+  /// Filter chip showing only emission-line nebulae.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission nebulae'**
+  String get spectrumFilterEmission;
+
+  /// Section heading for the O-through-M spectral sequence tour.
+  ///
+  /// In en, this message translates to:
+  /// **'OBAFGKM spectral-type tour'**
+  String get spectrumSectionTourTitle;
+
+  /// Subtitle explaining the OBAFGKM tour in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'One bright, high-altitude star for each temperature class from hot O to cool M.'**
+  String get spectrumSectionTourSubtitle;
+
+  /// Note listing MK spectral classes with no feasible target tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable tonight above 15°: {classes}'**
+  String spectrumMissingClasses(String classes);
+
+  /// Section heading for Be, Carbon, Wolf-Rayet, and M-type stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Special spectral stars'**
+  String get spectrumSectionSpecialTitle;
+
+  /// Subtitle explaining special spectral stars in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission disks, carbon Swan bands, Wolf-Rayet winds, and deep TiO bands.'**
+  String get spectrumSectionSpecialSubtitle;
+
+  /// Section heading for planetary nebulae and H II regions.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission-line targets'**
+  String get spectrumSectionEmissionTitle;
+
+  /// Subtitle explaining emission-line nebulae in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaseous nebulae shining in discrete [O III] and hydrogen Balmer lines.'**
+  String get spectrumSectionEmissionSubtitle;
+
+  /// Empty-state message for a spectroscopy section.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets in this group meet altitude and equipment limits tonight.'**
+  String get spectrumSectionEmpty;
+
+  /// Note shown in the emission-line section when using a slitless transmission grating.
+  ///
+  /// In en, this message translates to:
+  /// **'Extended nebulae larger than 2′ overlap in slitless gratings; switch to a slit spectrograph (R ≈ 1000+) to include diffuse H II regions.'**
+  String get spectrumEmissionSlitlessNote;
+
+  /// Category label for OBAFGKM tour stars.
+  ///
+  /// In en, this message translates to:
+  /// **'OBAFGKM tour'**
+  String get spectrumCategoryTour;
+
+  /// Category label for Be emission-line stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Be star'**
+  String get spectrumCategoryBeStar;
+
+  /// Category label for carbon stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon star'**
+  String get spectrumCategoryCarbonStar;
+
+  /// Category label for Wolf-Rayet stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Wolf-Rayet'**
+  String get spectrumCategoryWolfRayet;
+
+  /// Category label for M-type giants and supergiants.
+  ///
+  /// In en, this message translates to:
+  /// **'M-type star'**
+  String get spectrumCategoryMType;
+
+  /// Category label for planetary nebulae.
+  ///
+  /// In en, this message translates to:
+  /// **'Planetary nebula'**
+  String get spectrumCategoryPlanetaryNebula;
+
+  /// Category label for diffuse H II emission nebulae.
+  ///
+  /// In en, this message translates to:
+  /// **'H II region'**
+  String get spectrumCategoryHiiRegion;
+
+  /// Compact best observing time and altitude on a spectrum row.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {time} · {alt}'**
+  String spectrumBestWindowLabel(String time, String alt);
+
+  /// Compact A0V calibration standard line on a spectrum row.
+  ///
+  /// In en, this message translates to:
+  /// **'A0V std: {name} · Δalt {deltaAlt} · sep {sep}'**
+  String spectrumStandardShort(String name, String deltaAlt, String sep);
+
+  /// Plain-language A0V calibration standard line on a spectrum row in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration star (A0V): {name} (similar height, {deltaAlt} apart)'**
+  String spectrumStandardBeginnerShort(String name, String deltaAlt);
+
+  /// Shown when no A0V calibration standard could be paired.
+  ///
+  /// In en, this message translates to:
+  /// **'No A0V standard above 15° at this time'**
+  String get spectrumStandardNone;
+
+  /// Section heading above the full reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference spectrum (380–720 nm)'**
+  String get spectrumDetailChartHeading;
+
+  /// Legend label for absorption lines on the reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Absorption'**
+  String get spectrumChartLegendAbsorption;
+
+  /// Legend label for emission lines on the reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission'**
+  String get spectrumChartLegendEmission;
+
+  /// Legend label for molecular absorption bands on the reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Molecular band'**
+  String get spectrumChartLegendBand;
+
+  /// Legend label for P Cygni wind profiles on the reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'P Cygni'**
+  String get spectrumChartLegendPCygni;
+
+  /// Accessibility label for the custom-painted reference spectrum chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference spectrum chart from 380 to 720 nanometres with {count} marked features.'**
+  String spectrumChartSemantics(int count);
+
+  /// Section heading for the paired A0V calibration star on the detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A0V calibration standard'**
+  String get spectrumDetailStandardHeading;
+
+  /// Plain-language explanation of A0V flux calibration in beginner mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this A0V star at nearly the same altitude right before or after the target to measure instrument response and cancel atmospheric reddening.'**
+  String get spectrumDetailStandardBeginnerTip;
+
+  /// Section heading for the spectral lines table on the detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Key spectral features'**
+  String get spectrumDetailLinesHeading;
+
+  /// Table column header for wavelength in nanometres.
+  ///
+  /// In en, this message translates to:
+  /// **'λ (nm)'**
+  String get spectrumColWavelength;
+
+  /// Table column header for spectral line name.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get spectrumColFeature;
+
+  /// Table column header for line kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get spectrumColType;
+
+  /// Table column header for minimum resolving power.
+  ///
+  /// In en, this message translates to:
+  /// **'Res.'**
+  String get spectrumColResolution;
+
+  /// Resolution label for lines visible with an entry-level transmission grating.
+  ///
+  /// In en, this message translates to:
+  /// **'R ≈ 100'**
+  String get spectrumResGrating;
+
+  /// Resolution label for lines requiring a slit spectrograph.
+  ///
+  /// In en, this message translates to:
+  /// **'R ≈ 1000+'**
+  String get spectrumResHigh;
+
+  /// Section heading for the target's night timeline and altitude curve.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing window'**
+  String get spectrumDetailWindowHeading;
+
+  /// Ledger row label for best spectroscopic observing time.
+  ///
+  /// In en, this message translates to:
+  /// **'Best time'**
+  String get spectrumDetailBestTime;
+
+  /// Ledger row label for peak dark-night altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak altitude'**
+  String get spectrumDetailPeakAlt;
+
+  /// Ledger row label for airmass at best time.
+  ///
+  /// In en, this message translates to:
+  /// **'Airmass'**
+  String get spectrumDetailAirmass;
+
+  /// Ledger row label for spectroscopic limiting magnitude at best altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment limit'**
+  String get spectrumDetailLimit;
+
+  /// Ledger row label for limiting magnitude minus target magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnitude margin'**
+  String get spectrumDetailMargin;
+
+  /// Ledger row label for feasible dark-night observing spans.
+  ///
+  /// In en, this message translates to:
+  /// **'Observable window'**
+  String get spectrumDetailObservableSpans;
+
+  /// Ledger row label for altitude difference between target and A0V standard.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude diff'**
+  String get spectrumDetailAltDiff;
+
+  /// Ledger row label for airmass difference between target and A0V standard.
+  ///
+  /// In en, this message translates to:
+  /// **'Airmass diff'**
+  String get spectrumDetailAirmassDiff;
+
+  /// Ledger row label for angular separation between target and A0V standard.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky separation'**
+  String get spectrumDetailSeparation;
+
+  /// Beginner observing note for an O-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hot blue star. Continuum slopes steeply toward the violet; look for neutral and ionized helium (He I, He II) alongside weak Balmer lines.'**
+  String get spectrumNoteClassO;
+
+  /// Beginner observing note for a B-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot blue-white star showing both hydrogen Balmer lines and He I absorption at 447 and 588 nm.'**
+  String get spectrumNoteClassB;
+
+  /// Beginner observing note for an A-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydrogen Balmer absorption lines (Hα through Hδ) reach maximum strength here, making A stars ideal for focusing a grating and wavelength calibration.'**
+  String get spectrumNoteClassA;
+
+  /// Beginner observing note for an F-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Balmer lines begin to weaken while ionized calcium (Ca II H & K) and the CH G-band strengthen in the violet.'**
+  String get spectrumNoteClassF;
+
+  /// Beginner observing note for a G-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar-type spectrum. Ca II H & K, the 430 nm G-band, Mg b triplet, and Na D doublet stand out clearly.'**
+  String get spectrumNoteClassG;
+
+  /// Beginner observing note for a K-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooler orange star with strong neutral metal lines (Ca I 423 nm, Mg b, Na D) and a redward-rising continuum.'**
+  String get spectrumNoteClassK;
+
+  /// Beginner observing note for an M-type star.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool red giant or supergiant carved by broad TiO molecular absorption bands, giving the spectrum a stepped profile.'**
+  String get spectrumNoteClassM;
+
+  /// Beginner observing note for a Be emission-line star.
+  ///
+  /// In en, this message translates to:
+  /// **'Rapidly rotating B star surrounded by a gaseous disk. Watch for Hα (656.3 nm) standing above the continuum in emission.'**
+  String get spectrumNoteBeStar;
+
+  /// Beginner observing note for P Cygni.
+  ///
+  /// In en, this message translates to:
+  /// **'Luminous blue variable with a dense outflowing wind. Hα and Hβ show classic P Cygni profiles: blue-shifted absorption beside red-shifted emission.'**
+  String get spectrumNotePCygni;
+
+  /// Beginner observing note for a carbon star.
+  ///
+  /// In en, this message translates to:
+  /// **'Cool carbon-rich giant. Deep C₂ Swan bands at 474, 517, and 564 nm cut sharp troughs into the red-heavy continuum.'**
+  String get spectrumNoteCarbonStar;
+
+  /// Beginner observing note for a Wolf-Rayet star.
+  ///
+  /// In en, this message translates to:
+  /// **'Evolved massive star with a fast stellar wind, producing unusually broad emission blends of helium, carbon (WC), or nitrogen (WN).'**
+  String get spectrumNoteWolfRayet;
+
+  /// Beginner observing note for a planetary nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact ionized gas shell. Almost all light is concentrated in sharp [O III] 500.7/495.9 nm and Balmer emission lines over a faint continuum.'**
+  String get spectrumNotePlanetaryNebula;
+
+  /// Beginner observing note for an H II region.
+  ///
+  /// In en, this message translates to:
+  /// **'Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.'**
+  String get spectrumNoteHiiRegion;
 }
 
 class _AppLocalizationsDelegate

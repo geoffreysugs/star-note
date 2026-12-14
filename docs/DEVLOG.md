@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.4 光譜觀測頁與參考光譜線圖
+- 光譜觀測控制層與格式化（`lib/features/spectrum/spectrum_controller.dart`、`spectrum_format.dart`）：
+  - 實作 `SpectrumDataSource`／`AssetSpectrumDataSource`（快取 `catalog.sqlite` 與 `skyglow.bin`）、`SpectrumController`（以 `Isolate.run` 執行 `SpectrumPlanner.build`，管理日期切換與分組篩選）與 `SpectrumScope`。
+  - 實作 `SpectrumFormat`：中英文目標名稱、分類與譜線類型標籤、平實觀測筆記（依 MK 型與特殊目標分類，無驚嘆號與 emoji）及等寬數值格式。
+- 自繪參考光譜線圖（`lib/features/spectrum/reference_spectrum_chart.dart`）：
+  - `SpectrumCurveSampler` 以真實 Planck 黑體輻射公式計算 380–720 nm 連續譜斜率，並套用吸收線、發射線、分子帶（TiO 紅端衰減、C₂ Swan 藍端衰減）與 P Cygni 藍移吸收＋紅移發射輪廓；純發射線星雲採近零連續譜。
+  - `ReferenceSpectrumChart` 提供完整模式（上層非重疊雙列譜線標籤、強度曲線、一維單色合成光譜條、400–700 nm 真實等距刻度與圖例）與精簡列表模式；全部色彩嚴格取自 `Palette` token（夜間／白天紙本／紅光純紅零綠藍）。
+- 光譜觀測頁、詳細頁與 App 接線（`lib/features/spectrum/spectrum_page.dart`、`spectrum_detail_page.dart`、`lib/app.dart`、`lib/features/tonight/tonight_page.dart`、`lib/l10n/`）：
+  - `SpectrumPage` 顯示日期列、未設光譜儀時的入門光柵預估橫幅（含「前往設備設定」按鈕）、光譜極限總結帳本、分組篩選（全部／OBAFGKM／特殊恆星／發射線星雲）與三組清單（含精簡光譜圖、關鍵譜線、最佳時刻與 A0V 標準星配對），支援新手白話／進階星表雙模式、紅光一鍵切換與極晝狀態。
+  - `SpectrumTargetDetailPage` 顯示完整 380–720 nm 參考光譜圖、觀測筆記、複用 `NightTimeline`＋`AltitudeSparkline` 的觀測時段、A0V 校正標準星詳情與關鍵譜線表（預留供 T2.6 接入預產解說）。
+  - 於 `StarNoteApp` 加入 `SpectrumScope`，於 `TonightPage` 加入光譜入口（`>= 960px` 顯示於 AppBar，較窄寬度收入選單避免 800px 溢位），中英三份 ARB 補齊 82 組字串。
+- DESIGN.md §8 審美檢查清單：
+  - [x] 拿掉所有顏色看灰階，層次清楚（細線邊框＋等寬數字＋襯線標題＋單色光譜條）
+  - [x] 單一強調色：僅使用黃銅色（`palette.accent`），光譜圖不採彩虹霓虹配色
+  - [x] 無純裝飾元素：光譜曲線依有效溫度與真實譜線波長計算，時間軸與高度圖對應當晚真實星曆
+  - [x] 數字皆採等寬 tabular figures（波長、星等、時刻、仰角、大氣質量、Δ仰角）
+  - [x] 維持天文台觀測手帖視覺辨識度，無大圓角卡片、無陰影、無驚嘆號與 emoji（通過 `design_audit_test`）
+  - [x] 紅光模式經 `toImage()` 逐像素驗證：列表頁、詳細頁與 `ReferenceSpectrumChart` 皆零綠藍像素（`G == 0 && B == 0`）
+  - [x] 已驗證 360dp 手機寬度（含 145% 特大字體）與 1440px Windows 桌機皆無溢位
+- 測試（`test/features/spectrum/reference_spectrum_chart_test.dart`、`spectrum_page_test.dart`）：新增 13 項單元、元件、360dp／1440px 版面與紅光逐像素測試。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 625 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 d8551bc（T2.2 太陽高度圖 30 秒即時更新現在指示線）
 - 太陽高度圖即時時間更新（`lib/features/solar/solar_page.dart`）：
   - 新增私有 `StatefulWidget` `_LiveSolarAltitudeChart` 包裹 `SolarAltitudeChart`，參照 `NightTimeline._syncTimer` 實作 `liveNow` 模式：當外部 `now` 為 `null` 且檢視今日（`controller.isToday`）時，立即以注入的 `controller.nowUtc()` 取得目前時間並啟動 30 秒 `Timer.periodic` 定期更新「現在」指示線；切至他日或 `dispose` 時取消計時器，不殘留背景計時器，亦不直接呼叫 `DateTime.now()`。

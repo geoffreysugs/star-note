@@ -1892,4 +1892,289 @@ class AppLocalizationsEn extends AppLocalizations {
   String solarDurationM(int minutes) {
     return '${minutes}m';
   }
+
+  @override
+  String get spectrumNavLabel => 'Spectrum';
+
+  @override
+  String get spectrumPageTitle => 'Spectroscopy';
+
+  @override
+  String get spectrumCalculating => 'Calculating tonight’s spectroscopy list…';
+
+  @override
+  String get spectrumLoadFailed =>
+      'Could not build the spectroscopy list. Check your location and try again.';
+
+  @override
+  String get spectrumNoSitePrompt =>
+      'Choose or add an observing site to plan tonight’s spectral targets and A0V calibration stars.';
+
+  @override
+  String get spectrumPolarDayNotice =>
+      'The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.';
+
+  @override
+  String get spectrumDefaultGratingTitle =>
+      'Estimated with an entry-level transmission grating (R ≈ 100)';
+
+  @override
+  String get spectrumDefaultGratingBody =>
+      'Your active equipment profile has no spectrograph set. Limiting magnitudes and extended-nebula filters are estimated for a Star Analyser-class grating; add your spectrograph in Equipment for accurate reach.';
+
+  @override
+  String get spectrumDefaultGratingAndApertureBody =>
+      'No telescope or spectrograph is set on your active profile. Reach is estimated for an 80 mm scope with an entry-level transmission grating (R ≈ 100). Configure your gear in Equipment to refine this list.';
+
+  @override
+  String get spectrumOpenEquipment => 'Equipment settings';
+
+  @override
+  String get spectrumSummaryHeading => 'Spectroscopic reach';
+
+  @override
+  String get spectrumSummaryBeginnerNote =>
+      'Dispersion spreads starlight across many pixels, so spectroscopic reach is several magnitudes brighter than visual or imaging limits.';
+
+  @override
+  String get spectrumMetricSetup => 'Setup';
+
+  @override
+  String spectrumSetupValue(int aperture, String r) {
+    return '$aperture mm · R ≈ $r';
+  }
+
+  @override
+  String get spectrumMetricContinuumLimit => 'Continuum limit';
+
+  @override
+  String get spectrumMetricEmissionLimit => 'Emission limit';
+
+  @override
+  String get spectrumMetricTourCoverage => 'OBAFGKM';
+
+  @override
+  String spectrumTourCoverageValue(int count) {
+    return '$count / 7';
+  }
+
+  @override
+  String spectrumFilteredOutNote(int count) {
+    return '$count catalogue targets hidden (below 15°, too faint, or too extended for a slitless grating).';
+  }
+
+  @override
+  String get spectrumFilterAll => 'All';
+
+  @override
+  String get spectrumFilterTour => 'OBAFGKM';
+
+  @override
+  String get spectrumFilterSpecial => 'Special stars';
+
+  @override
+  String get spectrumFilterEmission => 'Emission nebulae';
+
+  @override
+  String get spectrumSectionTourTitle => 'OBAFGKM spectral-type tour';
+
+  @override
+  String get spectrumSectionTourSubtitle =>
+      'One bright, high-altitude star for each temperature class from hot O to cool M.';
+
+  @override
+  String spectrumMissingClasses(String classes) {
+    return 'Unavailable tonight above 15°: $classes';
+  }
+
+  @override
+  String get spectrumSectionSpecialTitle => 'Special spectral stars';
+
+  @override
+  String get spectrumSectionSpecialSubtitle =>
+      'Emission disks, carbon Swan bands, Wolf-Rayet winds, and deep TiO bands.';
+
+  @override
+  String get spectrumSectionEmissionTitle => 'Emission-line targets';
+
+  @override
+  String get spectrumSectionEmissionSubtitle =>
+      'Gaseous nebulae shining in discrete [O III] and hydrogen Balmer lines.';
+
+  @override
+  String get spectrumSectionEmpty =>
+      'No targets in this group meet altitude and equipment limits tonight.';
+
+  @override
+  String get spectrumEmissionSlitlessNote =>
+      'Extended nebulae larger than 2′ overlap in slitless gratings; switch to a slit spectrograph (R ≈ 1000+) to include diffuse H II regions.';
+
+  @override
+  String get spectrumCategoryTour => 'OBAFGKM tour';
+
+  @override
+  String get spectrumCategoryBeStar => 'Be star';
+
+  @override
+  String get spectrumCategoryCarbonStar => 'Carbon star';
+
+  @override
+  String get spectrumCategoryWolfRayet => 'Wolf-Rayet';
+
+  @override
+  String get spectrumCategoryMType => 'M-type star';
+
+  @override
+  String get spectrumCategoryPlanetaryNebula => 'Planetary nebula';
+
+  @override
+  String get spectrumCategoryHiiRegion => 'H II region';
+
+  @override
+  String spectrumBestWindowLabel(String time, String alt) {
+    return 'Best $time · $alt';
+  }
+
+  @override
+  String spectrumStandardShort(String name, String deltaAlt, String sep) {
+    return 'A0V std: $name · Δalt $deltaAlt · sep $sep';
+  }
+
+  @override
+  String spectrumStandardBeginnerShort(String name, String deltaAlt) {
+    return 'Calibration star (A0V): $name (similar height, $deltaAlt apart)';
+  }
+
+  @override
+  String get spectrumStandardNone => 'No A0V standard above 15° at this time';
+
+  @override
+  String get spectrumDetailChartHeading => 'Reference spectrum (380–720 nm)';
+
+  @override
+  String get spectrumChartLegendAbsorption => 'Absorption';
+
+  @override
+  String get spectrumChartLegendEmission => 'Emission';
+
+  @override
+  String get spectrumChartLegendBand => 'Molecular band';
+
+  @override
+  String get spectrumChartLegendPCygni => 'P Cygni';
+
+  @override
+  String spectrumChartSemantics(int count) {
+    return 'Reference spectrum chart from 380 to 720 nanometres with $count marked features.';
+  }
+
+  @override
+  String get spectrumDetailStandardHeading => 'A0V calibration standard';
+
+  @override
+  String get spectrumDetailStandardBeginnerTip =>
+      'Record this A0V star at nearly the same altitude right before or after the target to measure instrument response and cancel atmospheric reddening.';
+
+  @override
+  String get spectrumDetailLinesHeading => 'Key spectral features';
+
+  @override
+  String get spectrumColWavelength => 'λ (nm)';
+
+  @override
+  String get spectrumColFeature => 'Feature';
+
+  @override
+  String get spectrumColType => 'Type';
+
+  @override
+  String get spectrumColResolution => 'Res.';
+
+  @override
+  String get spectrumResGrating => 'R ≈ 100';
+
+  @override
+  String get spectrumResHigh => 'R ≈ 1000+';
+
+  @override
+  String get spectrumDetailWindowHeading => 'Observing window';
+
+  @override
+  String get spectrumDetailBestTime => 'Best time';
+
+  @override
+  String get spectrumDetailPeakAlt => 'Peak altitude';
+
+  @override
+  String get spectrumDetailAirmass => 'Airmass';
+
+  @override
+  String get spectrumDetailLimit => 'Equipment limit';
+
+  @override
+  String get spectrumDetailMargin => 'Magnitude margin';
+
+  @override
+  String get spectrumDetailObservableSpans => 'Observable window';
+
+  @override
+  String get spectrumDetailAltDiff => 'Altitude diff';
+
+  @override
+  String get spectrumDetailAirmassDiff => 'Airmass diff';
+
+  @override
+  String get spectrumDetailSeparation => 'Sky separation';
+
+  @override
+  String get spectrumNoteClassO =>
+      'Very hot blue star. Continuum slopes steeply toward the violet; look for neutral and ionized helium (He I, He II) alongside weak Balmer lines.';
+
+  @override
+  String get spectrumNoteClassB =>
+      'Hot blue-white star showing both hydrogen Balmer lines and He I absorption at 447 and 588 nm.';
+
+  @override
+  String get spectrumNoteClassA =>
+      'Hydrogen Balmer absorption lines (Hα through Hδ) reach maximum strength here, making A stars ideal for focusing a grating and wavelength calibration.';
+
+  @override
+  String get spectrumNoteClassF =>
+      'Balmer lines begin to weaken while ionized calcium (Ca II H & K) and the CH G-band strengthen in the violet.';
+
+  @override
+  String get spectrumNoteClassG =>
+      'Solar-type spectrum. Ca II H & K, the 430 nm G-band, Mg b triplet, and Na D doublet stand out clearly.';
+
+  @override
+  String get spectrumNoteClassK =>
+      'Cooler orange star with strong neutral metal lines (Ca I 423 nm, Mg b, Na D) and a redward-rising continuum.';
+
+  @override
+  String get spectrumNoteClassM =>
+      'Cool red giant or supergiant carved by broad TiO molecular absorption bands, giving the spectrum a stepped profile.';
+
+  @override
+  String get spectrumNoteBeStar =>
+      'Rapidly rotating B star surrounded by a gaseous disk. Watch for Hα (656.3 nm) standing above the continuum in emission.';
+
+  @override
+  String get spectrumNotePCygni =>
+      'Luminous blue variable with a dense outflowing wind. Hα and Hβ show classic P Cygni profiles: blue-shifted absorption beside red-shifted emission.';
+
+  @override
+  String get spectrumNoteCarbonStar =>
+      'Cool carbon-rich giant. Deep C₂ Swan bands at 474, 517, and 564 nm cut sharp troughs into the red-heavy continuum.';
+
+  @override
+  String get spectrumNoteWolfRayet =>
+      'Evolved massive star with a fast stellar wind, producing unusually broad emission blends of helium, carbon (WC), or nitrogen (WN).';
+
+  @override
+  String get spectrumNotePlanetaryNebula =>
+      'Compact ionized gas shell. Almost all light is concentrated in sharp [O III] 500.7/495.9 nm and Balmer emission lines over a faint continuum.';
+
+  @override
+  String get spectrumNoteHiiRegion =>
+      'Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.';
 }
