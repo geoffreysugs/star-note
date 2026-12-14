@@ -84,6 +84,6 @@
 - [x] 466138a 處理審查 eeb41e1（教學中心「怎麼拍這個」具名與配套教學按鈕、控制器生命週期、深空範例說明與工作流程檢查清單前言） → 2026-12-14-466138a.md
 - [x] 7dde77d 處理審查 d6f51f9（Android SAF "wt" 模式安全退回 "w" 與 PlatformException 固定在地化文案） → 2026-12-14-7dde77d.md
 - [x] 89df0b5 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空） → 2026-12-14-89df0b5.md
-- [ ] 9749abe 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器）
-- [ ] 64f2913 T3.1 使用者資料庫 user.sqlite（drift 四資料表、schemaVersion 與舊 JSON 匯入） [important]
-- [ ] adcc801 T3.2 觀測日誌核心（lib/core/journal/、TonightPlan 一鍵建立、查詢與 user.sqlite v1→v2 遷移） [important]
+- [x] 9749abe 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器） → 2026-12-15-9749abe.md
+- [x] 64f2913 T3.1 使用者資料庫 user.sqlite（drift 四資料表、schemaVersion 與舊 JSON 匯入） [important] → 2026-12-15-64f2913.md
+- [x] adcc801 T3.2 觀測日誌核心（lib/core/journal/、TonightPlan 一鍵建立、查詢與 user.sqlite v1→v2 遷移） [important] → 2026-12-15-adcc801.md
