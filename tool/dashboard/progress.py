@@ -23,6 +23,8 @@ ENTRY_RX = re.compile(r"^##\s+(\d{4}-\d\d-\d\d)\s*[—–-]+\s*(.*)$")
 GROUPS = [
     ("T0", "P0", "技術驗證"),
     ("T1", "P1", "核心清單 v0.5"),
+    ("T2", "P2", "v1.0"),
+    ("T3", "P3", "v1.1"),
     ("TC", "教學", "教學中心內容"),
     ("TD", "工具", "開發工具"),
 ]
@@ -121,6 +123,9 @@ def git_log(root: Path) -> list[tuple[str, str, str]]:
 
 def progress(root: Path, read_text) -> dict:
     items, future = parse_tasks(read_text(root / "docs" / "TASKS.md"))
+    # 已經拆出任務的階段（例如 P2 → T2.x）不再列在「之後的階段」
+    split = {it["code"][:2] for it in items}
+    future = [f for f in future if "T" + f["name"][1:2] not in split]
     entries = devlog_entries(read_text(root / "docs" / "DEVLOG.md"))
     by_code: dict[str, list[int]] = {}
     for e in entries:

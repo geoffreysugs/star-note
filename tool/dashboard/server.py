@@ -679,6 +679,7 @@ def process_alive(pid: int) -> bool:
 PHASES = [
     (re.compile(r"agy（dev[^）]*）開始"), "agy 開發中"),
     (re.compile(r"agy（review[^）]*）開始"), "agy 審查中"),
+    (re.compile(r"agy（plan[^）]*）開始"), "agy 拆任務中"),
     (re.compile(r"Claude（dev）開始"), "Claude 開發中"),
     (re.compile(r"Claude（review）開始"), "Claude 審查中"),
     (re.compile(r"Claude（debug）開始"), "Claude 除錯中"),
@@ -695,7 +696,7 @@ def _detect_phase(log_lines: list[str]) -> tuple[str, str, dt.datetime | None, s
     found_phase = False
     for line in reversed(log_lines):
         if not model:
-            mm = re.search(r"agy（(?:dev|review)，([^）]+)）開始", line)
+            mm = re.search(r"agy（(?:dev|review|plan)，([^）]+)）開始", line)
             if mm:
                 model = mm.group(1).strip()
         if not found_phase:
@@ -1037,7 +1038,8 @@ def watchdog_state(
     last_dt = parse_iso_local(str(latest.get("time", "")))
     next_dt = parse_iso_local(str(latest.get("next_check", "")))
     next_kind = str(latest.get("next_kind", ""))
-    next_kind_label = "下次額度重置後" if next_kind == "reset" else "兩次重置中間點" if next_kind == "mid" else ""
+    next_kind_label = {"reset": "下次額度重置後", "mid": "兩次重置中間點", "late": "5 小時重置前，判斷額度用不用得完"}.get(next_kind, "")
+    quota = latest.get("quota") if isinstance(latest.get("quota"), dict) else {}
 
     overdue = False
     overdue_min = 0
@@ -1134,6 +1136,12 @@ def watchdog_state(
         "next_check": next_dt.strftime("%m-%d %H:%M") if next_dt else str(latest.get("next_check", "")),
         "next_check_iso": str(latest.get("next_check", "")),
         "next_kind_label": next_kind_label,
+        "quota": {
+            "remaining": quota.get("remaining"),
+            "behind": bool(quota.get("behind")),
+            "started": list(quota.get("started") or []),
+            "note": str(quota.get("note") or ""),
+        },
         "lines": lines_out,
         "restart_count_24h": len(restarts),
         "restarts_24h": restarts,

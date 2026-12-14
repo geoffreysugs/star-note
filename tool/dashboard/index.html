@@ -495,6 +495,8 @@ function render(d) {
         : '<span class="good">正常運作</span>') + '</dd>'
       + '<dt>檢查時間</dt><dd><span class="mono">' + esc(wd.last_check) + '</span>'
       + (wd.next_check ? '<span class="ink3">（下次 ' + esc(wd.next_check) + (wd.next_kind_label ? '，' + esc(wd.next_kind_label) : '') + '）</span>' : '') + '</dd>'
+      + (wd.quota && wd.quota.remaining != null ? '<dt>額度判斷</dt><dd>Gemini 5 小時剩 <span class="mono">' + Math.round(wd.quota.remaining * 100) + '%</span>'
+        + '<span class="ink3">　' + esc(wd.quota.note || (wd.quota.behind ? '用得比預期慢' : '照目前速度用得完，不用加開支線')) + '</span></dd>' : '')
       + '<dt>各線狀態</dt><dd><div class="wd-lines">' + (wdLines || '<span class="ink3">—</span>') + '</div></dd>'
       + '<dt>24h 重啟</dt><dd>' + rsHtml + '</dd>';
   }
