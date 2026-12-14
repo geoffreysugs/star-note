@@ -60,3 +60,4 @@
 - [x] d8551bc 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）（lib/l10n/、lib/features/solar/、test/features/solar/） [important] → 2026-12-14-d8551bc.md
 - [x] 71d5268 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）（lib/core/spectrum/、docs/data/SPECTRUM.md、test/core/spectrum/） [important] → 2026-12-14-71d5268.md
 - [ ] d03eb75 處理審查 d8551bc（T2.2 太陽高度圖 30 秒即時現在指示線與元件測試）（lib/features/solar/solar_page.dart、test/features/solar/solar_page_test.dart）
+- [ ] 563b688 T2.4 光譜觀測頁與參考光譜線圖（`lib/features/spectrum/`：SpectrumController/SpectrumScope、SpectrumFormat、ReferenceSpectrumChart＋SpectrumCurveSampler（Planck 連續譜＋吸收／發射／分子帶／P Cygni 與單色光譜條，支援夜／日／純紅零綠藍）、SpectrumPage（OBAFGKM 巡禮、特殊恆星、發射線星雲、A0V 標準星配對、未設光譜儀預估橫幅與新手／進階雙模式）、SpectrumTargetDetailPage；`lib/app.dart`、`lib/features/tonight/tonight_page.dart`、`lib/l10n/` 與 `test/features/spectrum/` 13 項測試）
