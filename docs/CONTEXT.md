@@ -79,14 +79,14 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-14（agy，處理審查 `1788b75` → `89df0b5`）
+更新時間：2026-12-14（agy，處理審查 `55c0d8d` → `9749abe`）
 
-- **進度**：P0、P1、P2 v1.0（T2.1～T2.13）皆已完成；已解決審查 `1788b75`（`AppShell` 非夜空分頁加上 `PopScope<void>` 攔截系統返回鍵回到夜空）。
-- **下一個任務**：優先處理剩餘 1 份 `status: open` 審查（`55c0d8d`），之後接主線 `T3.1`（P3 v1.1 使用者資料庫 `user.sqlite`）。
-- **待處理審查（status: open）**：`docs/reviews/2026-12-14-55c0d8d.md`。
-- **待審 commit**：`7dde77d`（處理審查 `d6f51f9`）、`89df0b5`（處理審查 `1788b75`）。
+- **進度**：P0、P1、P2 v1.0（T2.1～T2.13）皆已完成；所有 `status: open` 審查皆已處理完畢（剛解決 `55c0d8d`：`TonightController` 加入定期天氣自動重試／刷新計時器）。
+- **下一個任務**：主線 `T3.1`（P3 v1.1 使用者資料庫 `user.sqlite`）。
+- **待處理審查（status: open）**：無。
+- **待審 commit**：`9749abe`（處理審查 `55c0d8d`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 無問題、`flutter test` 762 項全過、`flutter build windows --debug` 建置成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- **最近一次驗證**：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 無問題、`flutter test` 764 項全過、`flutter build windows --debug` 建置成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
 - **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）、B17 Android SAF 匯出實機驗證（發布前，對應審查 2c4e3c2）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
