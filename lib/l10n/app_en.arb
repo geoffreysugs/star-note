@@ -2610,6 +2610,10 @@
   "@spectrumCalculating": {
     "description": "Loading label while the nightly spectrum plan is computing."
   },
+  "spectrumCalculatingNight": "Calculating the spectroscopy list for this night…",
+  "@spectrumCalculatingNight": {
+    "description": "Inline loading label shown in the date bar while switching to another night."
+  },
   "spectrumLoadFailed": "Could not build the spectroscopy list. Check your location and try again.",
   "@spectrumLoadFailed": {
     "description": "Error message when building the spectrum plan fails."

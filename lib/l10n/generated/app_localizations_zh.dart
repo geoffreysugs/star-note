@@ -1825,6 +1825,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get spectrumCalculating => '正在計算今晚的光譜清單…';
 
   @override
+  String get spectrumCalculatingNight => '正在計算這一晚的光譜清單…';
+
+  @override
   String get spectrumLoadFailed => '無法產生光譜清單，請檢查地點設定後再試。';
 
   @override
@@ -3908,6 +3911,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get spectrumCalculating => '正在計算今晚的光譜清單…';
+
+  @override
+  String get spectrumCalculatingNight => '正在計算這一晚的光譜清單…';
 
   @override
   String get spectrumLoadFailed => '無法產生光譜清單，請檢查地點設定後再試。';

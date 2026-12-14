@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 332893a（光譜頁換日日期顯示與計算中文案）
+- 換日日期顯示修正（`lib/features/spectrum/spectrum_page.dart`）：
+  - `_DateNavigationBar` 新增 `eveningDate` 參數並以 `state.eveningDate ?? plan.eveningDate` 顯示使用者選擇的日期，避免換日計算中或失敗時仍顯示舊 `plan.eveningDate`，造成錯誤與日期對不起來、再按下一晚時跳過失敗那晚的錯覺；地點與 Bortle 列維持取自 `plan`。
+- 換日計算中文案（`lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`、`lib/l10n/generated/`）：
+  - 新增 `spectrumCalculatingNight`（「正在計算這一晚的光譜清單…」／`Calculating the spectroscopy list for this night…`），僅供 `_DateNavigationBar` 的 inline loading 使用；首次整頁載入仍維持 `spectrumCalculating`。
+- 測試（`test/features/spectrum/spectrum_page_test.dart`）：
+  - 更新換日 inline loading 測試驗證新日期與 `spectrumCalculatingNight` 文案；於換日失敗＋重試測試補齊失敗後顯示新日期（`2026-12-15`）、按 `spectrum-prev-night` 回到原日期（`2026-12-14`）以及再次失敗後按 `spectrum-inline-retry` 恢復的斷言。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 641 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.5 預產目標解說格式、載入器與 Messier 110 解說
 - 預產解說格式與純 Dart 載入／驗證器（`lib/core/content/target_notes.dart`）：
   - 定義 `TargetNotesLibrary`、`TargetNote`、`LocalizedTargetNoteCopy`、`TargetNoteCopy`、`TargetNoteKind`（`messier`、`dso`、`spectral`，預留給 T2.6 光譜代表星與 T5.12 NGC 擴充）與 `TargetNoteDepth`（`beginner`、`advanced`），重用 `ContentLang` 與 `ContentReader` 保持 `core/` 不依賴 Flutter UI。

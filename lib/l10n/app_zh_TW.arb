@@ -554,6 +554,7 @@
   "spectrumNavLabel": "光譜",
   "spectrumPageTitle": "光譜觀測",
   "spectrumCalculating": "正在計算今晚的光譜清單…",
+  "spectrumCalculatingNight": "正在計算這一晚的光譜清單…",
   "spectrumLoadFailed": "無法產生光譜清單，請檢查地點設定後再試。",
   "spectrumNoSitePrompt": "請先選擇或新增觀測地點，才能規劃今晚的光譜目標與 A0V 校正標準星。",
   "spectrumPolarDayNotice": "這一天太陽整天都在地平線上（永晝），沒有可以做恆星光譜的黑夜。",

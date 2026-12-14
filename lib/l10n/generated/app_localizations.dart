@@ -3438,6 +3438,12 @@ abstract class AppLocalizations {
   /// **'Calculating tonight’s spectroscopy list…'**
   String get spectrumCalculating;
 
+  /// Inline loading label shown in the date bar while switching to another night.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating the spectroscopy list for this night…'**
+  String get spectrumCalculatingNight;
+
   /// Error message when building the spectrum plan fails.
   ///
   /// In en, this message translates to:

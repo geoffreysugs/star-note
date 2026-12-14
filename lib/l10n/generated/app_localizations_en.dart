@@ -1903,6 +1903,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spectrumCalculating => 'Calculating tonight’s spectroscopy list…';
 
   @override
+  String get spectrumCalculatingNight =>
+      'Calculating the spectroscopy list for this night…';
+
+  @override
   String get spectrumLoadFailed =>
       'Could not build the spectroscopy list. Check your location and try again.';
 

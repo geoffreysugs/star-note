@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/astro/night.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/geo/observing_site.dart';
+import '../../core/plan/tonight_plan.dart' show LocalDate;
 import '../../core/spectrum/spectral_catalog.dart';
 import '../../core/spectrum/spectral_limits.dart';
 import '../../core/spectrum/spectral_lines.dart';
@@ -316,6 +317,7 @@ class _SpectrumMainBody extends StatelessWidget {
               _DateNavigationBar(
                 site: site,
                 plan: plan,
+                eveningDate: state.eveningDate,
                 loading: state.loading,
                 hasError: state.error != null,
                 controller: controller,
@@ -467,6 +469,7 @@ class _DateNavigationBar extends StatelessWidget {
   const _DateNavigationBar({
     required this.site,
     required this.plan,
+    required this.eveningDate,
     required this.loading,
     required this.hasError,
     required this.controller,
@@ -475,6 +478,7 @@ class _DateNavigationBar extends StatelessWidget {
 
   final ObservingSite site;
   final SpectrumPlan plan;
+  final LocalDate? eveningDate;
   final bool loading;
   final bool hasError;
   final SpectrumController controller;
@@ -487,8 +491,9 @@ class _DateNavigationBar extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme tt = Theme.of(context).textTheme;
 
+    final LocalDate shown = eveningDate ?? plan.eveningDate;
     final String dateText =
-        '${plan.eveningDate.year}-${plan.eveningDate.month.toString().padLeft(2, '0')}-${plan.eveningDate.day.toString().padLeft(2, '0')}';
+        '${shown.year}-${shown.month.toString().padLeft(2, '0')}-${shown.day.toString().padLeft(2, '0')}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -520,7 +525,7 @@ class _DateNavigationBar extends StatelessWidget {
                   if (loading) ...<Widget>[
                     const SizedBox(height: 2),
                     Text(
-                      l10n.spectrumCalculating,
+                      l10n.spectrumCalculatingNight,
                       key: const ValueKey<String>('spectrum-inline-loading'),
                       style: tt.bodySmall?.copyWith(color: p.muted),
                       maxLines: 1,

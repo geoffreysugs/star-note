@@ -574,17 +574,18 @@ void main() {
         findsNothing,
       );
 
-      // Tap next night: inline loading notice appears while plan stays visible.
+      // Tap next night: inline loading notice and target date appear while plan stays visible.
       await tester.tap(
         find.byKey(const ValueKey<String>('spectrum-next-night')),
       );
       await tester.pump();
+      expect(find.text('2026-12-15'), findsOneWidget);
       expect(
         find.byKey(const ValueKey<String>('spectrum-inline-loading')),
         findsOneWidget,
       );
       expect(
-        find.text('Calculating tonight’s spectroscopy list…'),
+        find.text('Calculating the spectroscopy list for this night…'),
         findsOneWidget,
       );
       expect(find.text('Mintaka'), findsOneWidget);
@@ -606,7 +607,7 @@ void main() {
       final _ScriptedSpectrumDataSource ds = _ScriptedSpectrumDataSource((
         int call,
       ) async {
-        if (call == 2) {
+        if (call == 2 || call == 4) {
           throw StateError('night switch failure');
         }
         return _sampleCatalog();
@@ -621,7 +622,7 @@ void main() {
       );
       expect(find.text('2026-12-14'), findsOneWidget);
 
-      // Tap next night -> fails on 2nd call -> inline error + retry button shown.
+      // Tap next night -> fails on 2nd call -> inline error + retry shown for the new date.
       await tester.tap(
         find.byKey(const ValueKey<String>('spectrum-next-night')),
       );
@@ -636,9 +637,31 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.text('2026-12-15'), findsOneWidget);
+      expect(find.text('2026-12-14'), findsNothing);
+
+      // Tap previous night -> returns to the original night (3rd call succeeds).
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-prev-night')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-error')),
+        findsNothing,
+      );
       expect(find.text('2026-12-14'), findsOneWidget);
 
-      // Tap inline retry -> succeeds on 3rd call -> error clears and date advances.
+      // Tap next night again -> fails on 4th call -> inline retry recovers on 5th call.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-next-night')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-error')),
+        findsOneWidget,
+      );
+      expect(find.text('2026-12-15'), findsOneWidget);
+
       await tester.tap(
         find.byKey(const ValueKey<String>('spectrum-inline-retry')),
       );
