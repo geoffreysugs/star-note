@@ -34,7 +34,7 @@ static int valid_body(int body) {
 }
 
 /* Library version marker so Dart can verify it loaded the expected build. */
-SN_API int sn_version(void) { return 1; }
+SN_API int sn_version(void) { return 2; }
 
 /*
  * Topocentric position of a solar-system body.
@@ -199,5 +199,110 @@ SN_API int sn_search_moon_quarter(double ut, double *out) {
   if (q.status != ASTRO_SUCCESS) return (int)q.status;
   out[0] = q.quarter;
   out[1] = q.time.ut;
+  return 0;
+}
+
+/*
+ * Next local solar eclipse at observer, starting from ut_start.
+ * When `next` != 0, calls Astronomy_NextLocalSolarEclipse (use previous peak
+ * ut).
+ * out[0]  kind (2 partial, 3 annular, 4 total)
+ * out[1]  obscuration (0..1)
+ * out[2]  partial_begin.time.ut
+ * out[3]  partial_begin.altitude (deg, refracted)
+ * out[4]  total_begin.time.ut (valid only for annular/total)
+ * out[5]  total_begin.altitude (deg, valid only for annular/total)
+ * out[6]  peak.time.ut
+ * out[7]  peak.altitude (deg)
+ * out[8]  total_end.time.ut (valid only for annular/total)
+ * out[9]  total_end.altitude (deg, valid only for annular/total)
+ * out[10] partial_end.time.ut
+ * out[11] partial_end.altitude (deg)
+ */
+SN_API int sn_search_local_solar_eclipse(double ut_start, double lat,
+                                         double lon, double elev, int next,
+                                         double *out) {
+  if (out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut_start);
+  astro_observer_t obs = make_observer(lat, lon, elev);
+  astro_local_solar_eclipse_t e = next
+      ? Astronomy_NextLocalSolarEclipse(t, obs)
+      : Astronomy_SearchLocalSolarEclipse(t, obs);
+  if (e.status != ASTRO_SUCCESS) return (int)e.status;
+  out[0] = (double)e.kind;
+  out[1] = e.obscuration;
+  out[2] = e.partial_begin.time.ut;
+  out[3] = e.partial_begin.altitude;
+  if (e.kind == ECLIPSE_ANNULAR || e.kind == ECLIPSE_TOTAL) {
+    out[4] = e.total_begin.time.ut;
+    out[5] = e.total_begin.altitude;
+    out[8] = e.total_end.time.ut;
+    out[9] = e.total_end.altitude;
+  } else {
+    out[4] = 0.0;
+    out[5] = 0.0;
+    out[8] = 0.0;
+    out[9] = 0.0;
+  }
+  out[6] = e.peak.time.ut;
+  out[7] = e.peak.altitude;
+  out[10] = e.partial_end.time.ut;
+  out[11] = e.partial_end.altitude;
+  return 0;
+}
+
+/*
+ * Next global solar eclipse, starting from ut_start.
+ * When `next` != 0, calls Astronomy_NextGlobalSolarEclipse.
+ * out[0] kind (2 partial, 3 annular, 4 total)
+ * out[1] obscuration (valid only for annular/total)
+ * out[2] peak.ut
+ * out[3] distance (km from Earth centre to shadow axis)
+ * out[4] latitude (deg, valid only for annular/total)
+ * out[5] longitude (deg, valid only for annular/total)
+ */
+SN_API int sn_search_global_solar_eclipse(double ut_start, int next,
+                                          double *out) {
+  if (out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut_start);
+  astro_global_solar_eclipse_t e = next
+      ? Astronomy_NextGlobalSolarEclipse(t)
+      : Astronomy_SearchGlobalSolarEclipse(t);
+  if (e.status != ASTRO_SUCCESS) return (int)e.status;
+  out[0] = (double)e.kind;
+  out[2] = e.peak.ut;
+  out[3] = e.distance;
+  if (e.kind == ECLIPSE_ANNULAR || e.kind == ECLIPSE_TOTAL) {
+    out[1] = e.obscuration;
+    out[4] = e.latitude;
+    out[5] = e.longitude;
+  } else {
+    out[1] = 0.0;
+    out[4] = 0.0;
+    out[5] = 0.0;
+  }
+  return 0;
+}
+
+/*
+ * Next transit of Mercury (0) or Venus (1) across the Sun's disc.
+ * When `next` != 0, calls Astronomy_NextTransit.
+ * out[0] start.ut
+ * out[1] peak.ut
+ * out[2] finish.ut
+ * out[3] separation (arcminutes at peak)
+ */
+SN_API int sn_search_transit(int body, double ut_start, int next, double *out) {
+  if ((body != BODY_MERCURY && body != BODY_VENUS) || out == 0)
+    return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut_start);
+  astro_transit_t tr = next
+      ? Astronomy_NextTransit((astro_body_t)body, t)
+      : Astronomy_SearchTransit((astro_body_t)body, t);
+  if (tr.status != ASTRO_SUCCESS) return (int)tr.status;
+  out[0] = tr.start.ut;
+  out[1] = tr.peak.ut;
+  out[2] = tr.finish.ut;
+  out[3] = tr.separation;
   return 0;
 }

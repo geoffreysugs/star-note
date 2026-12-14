@@ -138,3 +138,37 @@ external int snIllumination(int body, double ut, Pointer<Double> out);
   isLeaf: true,
 )
 external int snSearchMoonQuarter(double ut, Pointer<Double> out);
+
+@Native<Int32 Function(Double, Double, Double, Double, Int32, Pointer<Double>)>(
+  symbol: 'sn_search_local_solar_eclipse',
+  isLeaf: true,
+)
+external int snSearchLocalSolarEclipse(
+  double utStart,
+  double lat,
+  double lon,
+  double elev,
+  int next,
+  Pointer<Double> out,
+);
+
+@Native<Int32 Function(Double, Int32, Pointer<Double>)>(
+  symbol: 'sn_search_global_solar_eclipse',
+  isLeaf: true,
+)
+external int snSearchGlobalSolarEclipse(
+  double utStart,
+  int next,
+  Pointer<Double> out,
+);
+
+@Native<Int32 Function(Int32, Double, Int32, Pointer<Double>)>(
+  symbol: 'sn_search_transit',
+  isLeaf: true,
+)
+external int snSearchTransit(
+  int body,
+  double utStart,
+  int next,
+  Pointer<Double> out,
+);

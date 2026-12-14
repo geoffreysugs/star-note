@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.1 太陽觀測核心與濾鏡安全閘門
+- 天文引擎原生擴充（`native/astronomy/sn_astro.c`、`lib/core/astro/sn_astro_bindings.dart`、`types.dart`、`astro_engine.dart`）：
+  - 新增 `sn_search_local_solar_eclipse`、`sn_search_global_solar_eclipse` 與 `sn_search_transit`（水星／金星）C 介面與 Dart FFI 綁定，將 `sn_version()` 與 `AstroEngine.expectedNativeVersion` 同步升為 `2`。
+  - 新增 `SolarEclipseKind`、`SolarEclipseInstant`、`LocalSolarEclipse`、`GlobalSolarEclipse`、`PlanetaryTransit` 型別與對應 `AstroEngine` 方法，完全離線計算日食與凌日。
+- 白天太陽高度與最佳時段（`lib/core/solar/solar_day.dart`）：
+  - `SolarDayWindow.compute` 計算 24 小時太陽高度曲線（預設每 10 分鐘一點、含方位角與大氣質量）、日出／中天／日落、白天區間與高度 ≥ 20° 最佳觀測時段（`optimalSpans`、`primaryOptimalSpan`），完整處理一般中緯度、低冬陽（`lowSun`）、極晝（含全天 > 20°）、極夜與南半球。
+- 濾鏡安全閘門與首次安全須知紀錄（`lib/core/solar/solar_safety.dart`）：
+  - `SolarSafetyGate.evaluate` 強制檢查兩道門檻：已確認當前版本安全須知 **且** 設備檔明確宣告合格太陽濾鏡（`solarWhiteLight`、`solarHAlpha`、`solarCaK`）；任一不符時 `recommendedTargets` 強制為空（附 `assert` 不變式）。
+  - 明確拒絕所有夜間濾鏡（特別是深空 `ObservingFilter.hAlpha`），並以 `hasUnsafeNightHAlphaOnly` 標記供 T2.2 畫面提醒切勿混淆深空 Hα 與太陽 Hα 濾鏡。
+  - 依濾鏡對應觀測目標：白光→黑子／光斑／米粒組織／臨邊昏暗、Hα→日珥／暗條／譜斑／針狀體／耀斑、Ca-K→色球網絡／鈣線譜斑／活躍區增亮。
+  - 實作 `SolarSafetyRecord`（含 `noticeVersion` 版本機制）與 `FileSolarSafetyStore`（`<appDir>/solar_safety.json` 原子寫入、BOM 相容、`setAsideUnreadable()` 保留損毀檔）。
+- NOAA SWPC 即時太陽活動與 SDO／GONG 參考影像（`lib/core/solar/solar_activity.dart`）：
+  - `SolarActivityParser` 解析 NOAA `solar_regions.json`（自動鎖定最新 `observed_date` 避免多日重複計數、依面積排序並計算 Wolf 相對黑子數 `10g + s`）與 `goes/primary/xray-flares-latest.json`（最新耀斑等級 A/B/C/M/X 與時間）。
+  - `SolarActivityService` 與 `FileSolarActivityCacheStore` 提供 30 分鐘 TTL 快取、部分端點失敗降級與離線回退 `staleCache`／`unavailable`，不向 UI 拋出原始網路例外。
+  - `SolarImageryCatalog` 內建 NASA SDO（HMI Continuum、AIA 304/171、HMI Magnetogram）與 NSO GONG Hα 來源並依濾鏡優先排序；`SolarImageryService` 與 `FileSolarImageCacheStore` 提供二進位下載、JPEG/PNG 魔數與大小上限檢查、本機快取與離線降級。
+- 近期特殊太陽事件（`lib/core/solar/solar_events.dart`）：
+  - `SolarEventsService.upcoming` 離線彙整觀測地可見本地日食、全球日食與按時間排序的水星／金星凌日。
+- 測試（`test/core/solar/`）：
+  - 新增 33 項單元測試（`solar_day_test.dart`、`solar_safety_test.dart`、`solar_activity_test.dart`、`solar_events_test.dart`），涵蓋台北／雪梨／特羅姆瑟／奧斯陸／北極點極區邊界、濾鏡安全閘門與深空 Hα 拒絕、原子寫入與損毀檔隔離、NOAA 解析／快取／部分失敗／離線降級、SDO/GONG 影像快取與偽造 HTML 拒絕，以及 2026-08-12 日全食（NASA/Espenak 對照）與 2032 水星凌日／2117 金星凌日驗證。
+- 待注意：T2.2 太陽觀測頁需強制先顯示安全須知確認流程（串接 `SolarSafetyStore` 與 `solar-safety` 教學），並在紅光模式對 SDO/GONG 影像套用 `RedLightFilter`。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 571 項全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-14 — T1.3e Android GPS 定位（權限說明與拒絕時的處理）
 - Android 權限與原生實作（`android/app/src/main/AndroidManifest.xml`、`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：
   - Manifest 宣告 `ACCESS_COARSE_LOCATION`、`ACCESS_FINE_LOCATION`（相容 Android 12+ 約略／精確選擇）與 `<uses-feature android:name="android.hardware.location.gps" android:required="false"/>`；**不宣告**背景定位，且加上用途與隱私註解。

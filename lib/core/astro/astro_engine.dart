@@ -27,7 +27,7 @@ class AstroException implements Exception {
 /// an isolate for bulk work. Times go in and come out as UTC [DateTime]s.
 abstract final class AstroEngine {
   /// Version of the native shim; bump together with sn_astro.c.
-  static const int expectedNativeVersion = 1;
+  static const int expectedNativeVersion = 2;
 
   static int get nativeVersion => snVersion();
 
@@ -275,6 +275,153 @@ abstract final class AstroEngine {
       malloc.free(out);
     }
   }
+
+  /// First local solar eclipse visible from [observer] after [from].
+  static LocalSolarEclipse searchLocalSolarEclipse(
+    Observer observer,
+    DateTime from,
+  ) => _localSolarEclipse(observer, from, next: false);
+
+  /// Next local solar eclipse for [observer] following a previous eclipse's
+  /// peak time.
+  static LocalSolarEclipse nextLocalSolarEclipse(
+    Observer observer,
+    DateTime previousPeak,
+  ) => _localSolarEclipse(observer, previousPeak, next: true);
+
+  static LocalSolarEclipse _localSolarEclipse(
+    Observer o,
+    DateTime from, {
+    required bool next,
+  }) {
+    final Pointer<Double> out = malloc<Double>(12);
+    try {
+      _check(
+        next ? 'nextLocalSolarEclipse' : 'searchLocalSolarEclipse',
+        snSearchLocalSolarEclipse(
+          utFromDateTime(from),
+          o.latitudeDeg,
+          o.longitudeDeg,
+          o.elevationM,
+          next ? 1 : 0,
+          out,
+        ),
+      );
+      final SolarEclipseKind kind = _eclipseKind(out[0].round());
+      final bool hasCentral =
+          kind == SolarEclipseKind.annular || kind == SolarEclipseKind.total;
+      return LocalSolarEclipse(
+        kind: kind,
+        obscuration: out[1],
+        partialBegin: SolarEclipseInstant(
+          time: dateTimeFromUt(out[2]),
+          sunAltitudeDeg: out[3],
+        ),
+        centralBegin: hasCentral
+            ? SolarEclipseInstant(
+                time: dateTimeFromUt(out[4]),
+                sunAltitudeDeg: out[5],
+              )
+            : null,
+        peak: SolarEclipseInstant(
+          time: dateTimeFromUt(out[6]),
+          sunAltitudeDeg: out[7],
+        ),
+        centralEnd: hasCentral
+            ? SolarEclipseInstant(
+                time: dateTimeFromUt(out[8]),
+                sunAltitudeDeg: out[9],
+              )
+            : null,
+        partialEnd: SolarEclipseInstant(
+          time: dateTimeFromUt(out[10]),
+          sunAltitudeDeg: out[11],
+        ),
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// First global solar eclipse after [from].
+  static GlobalSolarEclipse searchGlobalSolarEclipse(DateTime from) =>
+      _globalSolarEclipse(from, next: false);
+
+  /// Next global solar eclipse following a previous eclipse's peak time.
+  static GlobalSolarEclipse nextGlobalSolarEclipse(DateTime previousPeak) =>
+      _globalSolarEclipse(previousPeak, next: true);
+
+  static GlobalSolarEclipse _globalSolarEclipse(
+    DateTime from, {
+    required bool next,
+  }) {
+    final Pointer<Double> out = malloc<Double>(6);
+    try {
+      _check(
+        next ? 'nextGlobalSolarEclipse' : 'searchGlobalSolarEclipse',
+        snSearchGlobalSolarEclipse(utFromDateTime(from), next ? 1 : 0, out),
+      );
+      final SolarEclipseKind kind = _eclipseKind(out[0].round());
+      final bool hasCentral =
+          kind == SolarEclipseKind.annular || kind == SolarEclipseKind.total;
+      return GlobalSolarEclipse(
+        kind: kind,
+        obscuration: hasCentral ? out[1] : null,
+        peak: dateTimeFromUt(out[2]),
+        distanceKm: out[3],
+        latitudeDeg: hasCentral ? out[4] : null,
+        longitudeDeg: hasCentral ? out[5] : null,
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// First transit of [body] (must be [Body.mercury] or [Body.venus]) after
+  /// [from].
+  static PlanetaryTransit searchTransit(Body body, DateTime from) =>
+      _transit(body, from, next: false);
+
+  /// Next transit of [body] following a previous transit's peak time.
+  static PlanetaryTransit nextTransit(Body body, DateTime previousPeak) =>
+      _transit(body, previousPeak, next: true);
+
+  static PlanetaryTransit _transit(
+    Body body,
+    DateTime from, {
+    required bool next,
+  }) {
+    if (body != Body.mercury && body != Body.venus) {
+      throw ArgumentError.value(
+        body,
+        'body',
+        'transits only exist for Mercury and Venus',
+      );
+    }
+    final Pointer<Double> out = malloc<Double>(4);
+    try {
+      _check(
+        next ? 'nextTransit' : 'searchTransit',
+        snSearchTransit(body.id, utFromDateTime(from), next ? 1 : 0, out),
+      );
+      return PlanetaryTransit(
+        body: body,
+        start: dateTimeFromUt(out[0]),
+        peak: dateTimeFromUt(out[1]),
+        finish: dateTimeFromUt(out[2]),
+        separationArcmin: out[3],
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  static SolarEclipseKind _eclipseKind(int raw) => switch (raw) {
+    2 => SolarEclipseKind.partial,
+    3 => SolarEclipseKind.annular,
+    4 => SolarEclipseKind.total,
+    _ => throw AstroException('solarEclipseKind', raw),
+  };
 
   static void _check(String op, int status) {
     if (status != 0) {

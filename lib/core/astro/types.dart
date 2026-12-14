@@ -173,3 +173,99 @@ double? airmass(double altitudeDeg) {
   return 1 /
       (math.cos(z * math.pi / 180) + 0.50572 * math.pow(96.07995 - z, -1.6364));
 }
+
+/// Classification of a solar eclipse.
+enum SolarEclipseKind { partial, annular, total }
+
+/// A contact instant of a local solar eclipse together with the Sun's refracted
+/// altitude at that moment.
+class SolarEclipseInstant {
+  const SolarEclipseInstant({required this.time, required this.sunAltitudeDeg});
+
+  final DateTime time;
+
+  /// Refracted solar centre altitude in degrees. Negative means below horizon.
+  final double sunAltitudeDeg;
+
+  /// True when the Sun is above the geometric horizon at this contact.
+  bool get isAboveHorizon => sunAltitudeDeg > 0;
+}
+
+/// A solar eclipse as seen from a specific [Observer].
+class LocalSolarEclipse {
+  const LocalSolarEclipse({
+    required this.kind,
+    required this.obscuration,
+    required this.partialBegin,
+    required this.peak,
+    required this.partialEnd,
+    this.centralBegin,
+    this.centralEnd,
+  });
+
+  final SolarEclipseKind kind;
+
+  /// Fraction (0..1) of the Sun's apparent disc area covered at peak.
+  final double obscuration;
+
+  final SolarEclipseInstant partialBegin;
+  final SolarEclipseInstant? centralBegin;
+  final SolarEclipseInstant peak;
+  final SolarEclipseInstant? centralEnd;
+  final SolarEclipseInstant partialEnd;
+
+  /// True if at least one eclipse contact occurs with the Sun above the
+  /// horizon at this location.
+  bool get isVisible =>
+      peak.isAboveHorizon ||
+      partialBegin.isAboveHorizon ||
+      partialEnd.isAboveHorizon;
+}
+
+/// A solar eclipse globally (time and peak shadow coordinates).
+class GlobalSolarEclipse {
+  const GlobalSolarEclipse({
+    required this.kind,
+    required this.peak,
+    required this.distanceKm,
+    this.obscuration,
+    this.latitudeDeg,
+    this.longitudeDeg,
+  });
+
+  final SolarEclipseKind kind;
+  final DateTime peak;
+
+  /// Distance in km between the Moon's shadow axis and the centre of the Earth.
+  final double distanceKm;
+
+  /// Peak obscuration (0..1) for annular and total eclipses; `null` for
+  /// partial eclipses.
+  final double? obscuration;
+
+  /// Geographic latitude of the peak shadow centre (annular/total only).
+  final double? latitudeDeg;
+
+  /// Geographic longitude of the peak shadow centre (annular/total only).
+  final double? longitudeDeg;
+}
+
+/// A geocentric transit of Mercury or Venus across the Sun's disc.
+class PlanetaryTransit {
+  const PlanetaryTransit({
+    required this.body,
+    required this.start,
+    required this.peak,
+    required this.finish,
+    required this.separationArcmin,
+  });
+
+  final Body body;
+  final DateTime start;
+  final DateTime peak;
+  final DateTime finish;
+
+  /// Minimum angular separation between planet and Sun centres at [peak], in
+  /// arcminutes.
+  final double separationArcmin;
+}
