@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、最上層產物檢查、發行者名稱與 Inno Setup 實測阻擋項）
+- 額外插件 DLL 打包與產物結構檢查（`packaging/windows/star_note.iss`、`tool/packaging/verify_windows_release.py`、`tool/packaging/test_verify_windows_release.py`、`test/packaging/windows_packaging_test.dart`）：
+  - `star_note.iss` `[Files]` 保留 4 筆明確必要二進位（缺檔即中止編譯），於其後補上 `Source: "{#ReleaseDir}\*.dll"; Excludes: "flutter_windows.dll,sn_astro.dll,sqlite3.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist`，避免未來新增 Windows 原生外掛 DLL 時安裝程式漏包。
+  - `verify_windows_release.py` 的 `verify_release_bundle` 新增 Release 最上層結構檢查：除 `.exe`、`.dll` 與 `data/` 外若出現任何檔案或資料夾即列為錯誤（保留 `FORBIDDEN_SUFFIXES` 的非發布檔檢查避免重複回報）。
+  - `test_verify_windows_release.py` 補齊 `test_extra_plugin_dll_passes`（`foo_plugin.dll` 通過）與 `test_unexpected_top_level_file_or_dir_fails`（`extra.bin`、`extra_dir/` 報錯），共 8 項；`windows_packaging_test.dart` 補上 `Source: "{#ReleaseDir}\*.dll"` 與 `#define MyAppPublisher "Star Note"` 檢查。
+- 發行者名稱與註解對齊（`packaging/windows/star_note.iss`）：
+  - `#define MyAppPublisher` 由 `"io.starnote"` 改為使用者可讀的 `"Star Note"`；程式碼簽章註解對齊 `docs/RELEASE_WINDOWS.md` §6 的外部 `signtool` 說明。
+- 登記 Inno Setup 實測項目（`docs/BLOCKERS.md`）：
+  - 新增 B16（對應 T2.11，v1.0 發布前），記錄使用者安裝 Inno Setup 6、執行 `flutter build windows --release` 與 `iscc packaging\windows\star_note.iss`、實測安裝／啟動與確認解除安裝保留 `%APPDATA%\io.starnote\Star Note` 的完整步驟。
+- 驗證：`tool\.venv\Scripts\python tool\packaging\test_verify_windows_release.py` 8 項全過、`verify_windows_release.py` 驗證現行 Release 產物（49 檔 47.51 MiB）通過、`dart format --output=none --set-exit-if-changed test/packaging/windows_packaging_test.dart` 無差異、`flutter analyze` 無問題、`flutter test` 686 項全過。
+
 ## 2026-12-14 — T2.11 Windows v1.0 發布打包與安裝程式腳本
 - Inno Setup 6 安裝程式腳本（`packaging/windows/star_note.iss`）：
   - 採固定 `AppId` GUID 支援覆蓋升級、預設目前使用者安裝（`PrivilegesRequired=lowest` + `PrivilegesRequiredOverridesAllowed=dialog`）、限定 Windows 10 1809+ x64（`MinVersion=10.0.17763`、`ArchitecturesAllowed=x64compatible`），使用專案自繪 `windows/runner/resources/app_icon.ico`，輸出至 `.gitignore` 內的 `build\windows\installer\StarNote-<version>-windows-x64-setup.exe`。

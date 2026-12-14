@@ -18,8 +18,8 @@
 ;
 ; Code signing:
 ;   Star Note v1.0 does not bundle or commit any signing certificate or key.
-;   See docs/RELEASE_WINDOWS.md for SmartScreen guidance and optional local
-;   signing via external environment variables.
+;   See docs/RELEASE_WINDOWS.md section 6 for SmartScreen guidance and optional
+;   signing with an external signtool step.
 
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -38,7 +38,7 @@
 #endif
 
 #define MyAppName "Star Note"
-#define MyAppPublisher "io.starnote"
+#define MyAppPublisher "Star Note"
 #define MyAppExeName "star_note.exe"
 
 [Setup]
@@ -90,6 +90,8 @@ Source: "{#ReleaseDir}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleaseDir}\flutter_windows.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleaseDir}\sn_astro.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#ReleaseDir}\sqlite3.dll"; DestDir: "{app}"; Flags: ignoreversion
+; Bundle any additional plugin or runtime DLLs produced in ReleaseDir.
+Source: "{#ReleaseDir}\*.dll"; Excludes: "flutter_windows.dll,sn_astro.dll,sqlite3.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#ReleaseDir}\data\app.so"; DestDir: "{app}\data"; Flags: ignoreversion
 Source: "{#ReleaseDir}\data\icudtl.dat"; DestDir: "{app}\data"; Flags: ignoreversion
 ; Full Flutter assets tree (catalog.sqlite, skyglow.bin, target_notes.json,

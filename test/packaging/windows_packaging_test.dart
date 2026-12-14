@@ -59,6 +59,7 @@ void main() {
         final File resolvedIcon = File('packaging/windows/$normalized');
         expect(resolvedIcon.existsSync(), isTrue);
 
+        expect(iss, contains('#define MyAppPublisher "Star Note"'));
         expect(
           iss,
           contains(
@@ -80,6 +81,7 @@ void main() {
           r'Source: "{#ReleaseDir}\flutter_windows.dll"',
           r'Source: "{#ReleaseDir}\sn_astro.dll"',
           r'Source: "{#ReleaseDir}\sqlite3.dll"',
+          r'Source: "{#ReleaseDir}\*.dll"',
           r'Source: "{#ReleaseDir}\data\app.so"',
           r'Source: "{#ReleaseDir}\data\icudtl.dat"',
           r'Source: "{#ReleaseDir}\data\flutter_assets\*"',

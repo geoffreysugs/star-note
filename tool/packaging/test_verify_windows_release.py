@@ -109,6 +109,28 @@ class VerifyWindowsReleaseTest(unittest.TestCase):
             self.assertTrue(any("star_note.pdb" in e for e in errors))
             self.assertTrue(any("cert.pfx" in e for e in errors))
 
+    def test_extra_plugin_dll_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, release = self._make_fake_repo_and_release(Path(tmp))
+            _write_non_empty(release / "foo_plugin.dll")
+            errors = verify_release_bundle(repo, release)
+            self.assertEqual(errors, [])
+
+    def test_unexpected_top_level_file_or_dir_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, release = self._make_fake_repo_and_release(Path(tmp))
+            _write_non_empty(release / "extra.bin")
+            _write_non_empty(release / "extra_dir" / "nested.txt")
+            errors = verify_release_bundle(repo, release)
+            self.assertTrue(
+                any("extra.bin" in e for e in errors),
+                f"Expected extra.bin error, got {errors}",
+            )
+            self.assertTrue(
+                any("extra_dir" in e for e in errors),
+                f"Expected extra_dir error, got {errors}",
+            )
+
     def test_parses_real_pubspec(self) -> None:
         repo_root = Path(__file__).resolve().parents[2]
         assets, fonts = parse_pubspec_assets(repo_root)

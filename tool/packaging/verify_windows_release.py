@@ -36,6 +36,10 @@ REQUIRED_DATA_FILES = (
     "data/flutter_assets/FontManifest.json",
 )
 
+FORBIDDEN_SUFFIXES = frozenset(
+    {".pdb", ".pfx", ".p12", ".key", ".jks", ".keystore"}
+)
+
 
 def parse_pubspec_assets(repo_root: Path) -> tuple[list[str], list[str]]:
     """Return (asset_entries, font_asset_paths) declared in pubspec.yaml."""
@@ -130,12 +134,28 @@ def verify_release_bundle(repo_root: Path, release_dir: Path) -> list[str]:
         elif target.stat().st_size == 0:
             errors.append(f"Bundled asset is empty: data/flutter_assets/{rel}")
 
+    # Guard against unexpected top-level files or directories that star_note.iss
+    # would not package (only .exe, .dll, and data/ are expected at top level).
+    for entry in sorted(release_dir.iterdir(), key=lambda p: p.name.lower()):
+        if entry.is_dir():
+            if entry.name.lower() != "data":
+                errors.append(
+                    f"Unexpected top-level directory in release bundle: "
+                    f"{entry.name}/"
+                )
+        elif entry.is_file():
+            suffix = entry.suffix.lower()
+            if suffix not in {".exe", ".dll"} and suffix not in FORBIDDEN_SUFFIXES:
+                errors.append(
+                    f"Unexpected top-level file in release bundle: {entry.name}"
+                )
+
     # Guard against accidentally shipping debug symbols or private keys.
     for path in release_dir.rglob("*"):
         if not path.is_file():
             continue
         suffix = path.suffix.lower()
-        if suffix in {".pdb", ".pfx", ".p12", ".key", ".jks", ".keystore"}:
+        if suffix in FORBIDDEN_SUFFIXES:
             rel = path.relative_to(release_dir).as_posix()
             errors.append(f"Unexpected non-release file in bundle: {rel}")
 
