@@ -75,3 +75,4 @@
 - [x] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important] → 2026-12-14-a9bb937.md
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
 - [x] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important] → 2026-12-14-3eb0c18.md
+- [ ] 2c4e3c2 T2.8〔支線:export〕觀測清單匯出（CSV UTF-8 BOM 與可列印 A4 天文台帳本 PDF、原子寫檔、TonightPage 匯出對話框、中英 l10n 與 15 項單元／元件／360dp／紅光像素測試）（pubspec.yaml、lib/core/export/、lib/features/tonight/export_dialog.dart、tonight_page.dart、lib/l10n/、test/core/export/、test/features/tonight/export_dialog_test.dart）
