@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -27,6 +28,7 @@ import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
 import 'package:star_note/ui/theme/app_theme.dart';
 import 'package:star_note/ui/theme/palette.dart';
 import 'package:star_note/ui/theme/red_light_filter.dart';
@@ -76,7 +78,7 @@ class _FailingDisplayStore implements DisplayStore {
     if (throwFormat) {
       throw const FormatException('corrupt');
     }
-    throw Exception('disk locked');
+    throw const FileSystemException('disk locked');
   }
 
   @override
@@ -337,6 +339,81 @@ void main() {
         expect(display.value.appearance, Appearance.day);
       },
     );
+
+    testWidgets(
+      'DisplayPage shows readFailed banner on FileSystemException and skips saving',
+      (WidgetTester tester) async {
+        final _FailingDisplayStore store = _FailingDisplayStore();
+        final DisplayController display = DisplayController(store);
+        final LocaleController locale = LocaleController(
+          const Locale('zh', 'TW'),
+        );
+        addTearDown(() {
+          display.dispose();
+          locale.dispose();
+        });
+
+        await display.load();
+        expect(display.readFailed, isTrue);
+
+        await tester.pumpWidget(
+          StarNoteApp(
+            displayController: display,
+            localeController: locale,
+            home: const DisplayPage(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final AppLocalizations l10n = AppLocalizations.of(
+          tester.element(find.byType(DisplayPage)),
+        );
+        expect(find.text(l10n.displayReadFailed), findsOneWidget);
+        expect(find.text(l10n.displaySaveFailed), findsNothing);
+        expect(find.text(l10n.displaySessionOnly), findsNothing);
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('display-appearance-red')),
+        );
+        await tester.pumpAndSettle();
+        await display.flush();
+
+        expect(display.value.appearance, Appearance.red);
+        expect(store.saves, 0);
+        expect(find.text(l10n.displayReadFailed), findsOneWidget);
+      },
+    );
+
+    testWidgets('DisplayPage localizes preview figures for zh_TW and en', (
+      WidgetTester tester,
+    ) async {
+      final DisplayController display = DisplayController(MemoryDisplayStore());
+      final LocaleController locale = LocaleController(
+        const Locale('zh', 'TW'),
+      );
+      addTearDown(() {
+        display.dispose();
+        locale.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          displayController: display,
+          localeController: locale,
+          home: const DisplayPage(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('22:40 · 61° · 4.0 等'), findsOneWidget);
+      expect(find.text('22:40 · 61° · mag 4.0'), findsNothing);
+
+      locale.select(const Locale('en'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('22:40 · 61° · mag 4.0'), findsOneWidget);
+      expect(find.text('22:40 · 61° · 4.0 等'), findsNothing);
+    });
   });
 
   group('Red-light pixel purity (dimmed palette & RedLightFilter)', () {

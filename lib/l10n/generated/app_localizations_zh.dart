@@ -1375,7 +1375,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get displayPreviewName => '獵戶座大星雲';
 
   @override
+  String get displayPreviewFigures => '22:40 · 61° · 4.0 等';
+
+  @override
   String get displayPreviewNote => '22:40 前後升至最高 61°，核心可辨認四合星。';
+
+  @override
+  String get displayReadFailed => '無法讀取已存的顯示設定，這次的調整不會存檔，以免覆蓋原本的檔案。';
 
   @override
   String get displaySaveFailed => '顯示設定沒有存成功，請再試一次。';
@@ -2754,7 +2760,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get displayPreviewName => '獵戶座大星雲';
 
   @override
+  String get displayPreviewFigures => '22:40 · 61° · 4.0 等';
+
+  @override
   String get displayPreviewNote => '22:40 前後升至最高 61°，核心可辨認四合星。';
+
+  @override
+  String get displayReadFailed => '無法讀取已存的顯示設定，這次的調整不會存檔，以免覆蓋原本的檔案。';
 
   @override
   String get displaySaveFailed => '顯示設定沒有存成功，請再試一次。';

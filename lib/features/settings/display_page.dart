@@ -37,7 +37,13 @@ class DisplayPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    if (controller.saveFailed) ...<Widget>[
+                    if (controller.readFailed) ...<Widget>[
+                      _NoticeBanner(
+                        message: l10n.displayReadFailed,
+                        borderColor: p.signal,
+                      ),
+                      const SizedBox(height: 16),
+                    ] else if (controller.saveFailed) ...<Widget>[
                       _NoticeBanner(
                         message: l10n.displaySaveFailed,
                         borderColor: p.signal,
@@ -172,7 +178,7 @@ class DisplayPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            '22:40 · 61° · 4.0 mag',
+                            l10n.displayPreviewFigures,
                             style: sn.figures(size: 12, muted: true),
                           ),
                           const SizedBox(height: 8),

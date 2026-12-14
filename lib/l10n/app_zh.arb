@@ -418,7 +418,9 @@
   "displayTextSizeExtraLargeDesc": "目鏡旁高辨識度（145%）。",
   "displayPreviewHeading": "預覽",
   "displayPreviewName": "獵戶座大星雲",
+  "displayPreviewFigures": "22:40 · 61° · 4.0 等",
   "displayPreviewNote": "22:40 前後升至最高 61°，核心可辨認四合星。",
+  "displayReadFailed": "無法讀取已存的顯示設定，這次的調整不會存檔，以免覆蓋原本的檔案。",
   "displaySaveFailed": "顯示設定沒有存成功，請再試一次。",
   "displaySessionOnly": "這台裝置沒有提供儲存資料夾，關閉 App 後顯示設定會回復預設。"
 }

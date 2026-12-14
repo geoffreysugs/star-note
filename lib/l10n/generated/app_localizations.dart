@@ -2622,11 +2622,23 @@ abstract class AppLocalizations {
   /// **'Orion Nebula'**
   String get displayPreviewName;
 
+  /// Sample time, altitude, and magnitude line shown in the display settings preview.
+  ///
+  /// In en, this message translates to:
+  /// **'22:40 · 61° · mag 4.0'**
+  String get displayPreviewFigures;
+
   /// Sample observing note shown in the display settings preview.
   ///
   /// In en, this message translates to:
   /// **'Best near 22:40 at 61° altitude. Look for the Trapezium at the core.'**
   String get displayPreviewNote;
+
+  /// Banner shown when reading display settings from disk failed due to an I/O error.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved display settings could not be read. Changes made now will not be saved, so the existing file is not overwritten.'**
+  String get displayReadFailed;
 
   /// Banner shown when writing display settings to disk failed.
   ///

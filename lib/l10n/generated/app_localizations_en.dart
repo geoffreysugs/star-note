@@ -1423,8 +1423,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displayPreviewName => 'Orion Nebula';
 
   @override
+  String get displayPreviewFigures => '22:40 · 61° · mag 4.0';
+
+  @override
   String get displayPreviewNote =>
       'Best near 22:40 at 61° altitude. Look for the Trapezium at the core.';
+
+  @override
+  String get displayReadFailed =>
+      'Saved display settings could not be read. Changes made now will not be saved, so the existing file is not overwritten.';
 
   @override
   String get displaySaveFailed => 'Could not save display settings. Try again.';

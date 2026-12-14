@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 310a5a7（T1.11 顯示設定頁讀取失敗提示與預覽數字列在地化）
+- 讀取失敗提示（`lib/features/settings/display_page.dart`、`lib/l10n/`）：
+  - 在 `app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 `displayReadFailed`，並重新產生 `lib/l10n/generated/`。
+  - `DisplayPage` 的提示橫幅優先順序改為 `readFailed` → `saveFailed` → `sessionOnly`；`display.json` 發生非格式 I/O 讀取錯誤時，以訊號色邊框明確告知「這次的調整不會存檔，以免覆蓋原本的檔案」，與地點頁／設備頁行為一致。
+- 預覽數字列在地化（`lib/features/settings/display_page.dart`、`lib/l10n/`）：
+  - 在三份 ARB 新增 `displayPreviewFigures`（en: `22:40 · 61° · mag 4.0`；zh_TW / zh: `22:40 · 61° · 4.0 等`），取代 `DisplayPage` 硬編碼字串 `'22:40 · 61° · 4.0 mag'`。
+- 測試（`test/features/settings/display_page_test.dart`）：
+  - 將 `_FailingDisplayStore` 的非格式錯誤改為 `FileSystemException`，新增兩項元件測試：驗證 `readFailed` 橫幅顯示且切換外觀後不寫入（`saves == 0`），以及繁中／英文預覽數字列在地化顯示。
+- 驗證：`dart format` 通過、`flutter analyze` 無問題、`flutter test` 521 項全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-14 — 細拆 P2 v1.0 任務清單
 - 依 `docs/PROJECT_PLAN.md`（§4.5、§4.6、§4.8、§4.10、§4.11、§4.15、§6、§6.5）與 `docs/design/DESIGN.md`，將 `docs/TASKS.md` 的「P2 v1.0」細拆為 13 個小任務（T2.1–T2.13），取代「（待 P1 完成後細拆）」並保留原範圍說明：
   - 主線任務（9 項）：T2.1–T2.2 太陽觀測核心／安全閘門與 UI（標 `[important]`）、T2.3–T2.4 光譜觀測核心與 UI、T2.5–T2.6 預產解說（Messier 110 與光譜代表星）與詳細頁整合、T2.10 App 內版本檢查（標 `[important]`）、T2.11 Windows v1.0 發布打包與安裝程式（標 `[important]`）、T2.13 P2 導覽整合與 DESIGN.md 審美／截圖驗收。
