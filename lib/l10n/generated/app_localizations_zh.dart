@@ -2205,6 +2205,243 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get exportButton => '匯出';
+
+  @override
+  String get exportDialogTitle => '匯出觀測清單';
+
+  @override
+  String get exportFormatHeading => '檔案格式';
+
+  @override
+  String get exportFormatCsvTitle => 'CSV 試算表 (.csv)';
+
+  @override
+  String get exportFormatCsvDesc => 'UTF-8 含 BOM，以 Excel 或試算表開啟不亂碼。';
+
+  @override
+  String get exportFormatPdfTitle => '可列印清單 (.pdf)';
+
+  @override
+  String get exportFormatPdfDesc => 'A4 紙本天文台帳本排版，含整晚行程表、座標與現場打勾欄。';
+
+  @override
+  String get exportScopeHeading => '匯出範圍';
+
+  @override
+  String exportScopeScheduled(int count) {
+    return '僅整晚行程表（$count 個目標）';
+  }
+
+  @override
+  String exportScopeCurrent(int count) {
+    return '目前篩選清單（$count 個目標）';
+  }
+
+  @override
+  String exportScopeAllVisible(int count) {
+    return '全部可見目標（$count 個目標）';
+  }
+
+  @override
+  String get exportFolderLabel => '儲存資料夾';
+
+  @override
+  String get exportFileNameLabel => '檔案名稱';
+
+  @override
+  String get exportAction => '匯出檔案';
+
+  @override
+  String get exportWorking => '正在產生檔案…';
+
+  @override
+  String get exportClose => '關閉';
+
+  @override
+  String get exportCopyPath => '複製路徑';
+
+  @override
+  String get exportPathCopied => '已複製檔案路徑。';
+
+  @override
+  String exportSavedSummary(int count, String size) {
+    return '已匯出 $count 個目標（$size）至：';
+  }
+
+  @override
+  String get exportErrorEmptyFolder => '請輸入儲存資料夾路徑。';
+
+  @override
+  String get exportErrorInvalidFileName => '請輸入有效的檔案名稱。';
+
+  @override
+  String exportErrorWriteFailed(String reason) {
+    return '無法寫入檔案：$reason';
+  }
+
+  @override
+  String get exportSheetTitle => '觀測清單與行程表';
+
+  @override
+  String get exportScheduleHeading => '整晚行程表';
+
+  @override
+  String get exportListHeading => '觀測清單';
+
+  @override
+  String get exportMetaSite => '地點';
+
+  @override
+  String get exportMetaDate => '日期';
+
+  @override
+  String get exportMetaSky => '夜空與條件';
+
+  @override
+  String get exportMetaMoon => '月相';
+
+  @override
+  String get exportMetaEquipment => '設備';
+
+  @override
+  String get exportMetaScope => '匯出範圍';
+
+  @override
+  String exportMoonRise(String time) {
+    return '月出 $time';
+  }
+
+  @override
+  String exportMoonSet(String time) {
+    return '月落 $time';
+  }
+
+  @override
+  String exportMoonMaxAlt(int deg) {
+    return '最高仰角 $deg°';
+  }
+
+  @override
+  String get exportTwilightSunset => '日落';
+
+  @override
+  String get exportTwilightCivilDusk => '民用暮';
+
+  @override
+  String get exportTwilightNauticalDusk => '航海暮';
+
+  @override
+  String get exportTwilightAstroDusk => '天文暮';
+
+  @override
+  String get exportTwilightAstroDawn => '天文曙';
+
+  @override
+  String get exportTwilightNauticalDawn => '航海曙';
+
+  @override
+  String get exportTwilightCivilDawn => '民用曙';
+
+  @override
+  String get exportTwilightSunrise => '日出';
+
+  @override
+  String get exportColOrder => '順序';
+
+  @override
+  String get exportColDesignation => '編號';
+
+  @override
+  String get exportColSecondaryDesignation => '副編號';
+
+  @override
+  String get exportColName => '名稱';
+
+  @override
+  String get exportColType => '類型';
+
+  @override
+  String get exportColConstellation => '星座';
+
+  @override
+  String get exportColMagnitude => '星等';
+
+  @override
+  String get exportColSurfaceBrightness => '表面亮度';
+
+  @override
+  String get exportColAngularSize => '視大小';
+
+  @override
+  String get exportColRaJ2000 => '赤經 (J2000)';
+
+  @override
+  String get exportColDecJ2000 => '赤緯 (J2000)';
+
+  @override
+  String get exportColScheduledWindow => '排程時段';
+
+  @override
+  String get exportColBestTime => '最佳時間';
+
+  @override
+  String get exportColAltitudeDeg => '仰角 (°)';
+
+  @override
+  String get exportColAzimuthDeg => '方位角 (°)';
+
+  @override
+  String get exportColDirection => '方位';
+
+  @override
+  String get exportColPeakAltitudeDeg => '最高仰角 (°)';
+
+  @override
+  String get exportColPeakTime => '最高時間';
+
+  @override
+  String get exportColAirmass => '大氣質量';
+
+  @override
+  String get exportColScore => '評分';
+
+  @override
+  String get exportColVisibleWindows => '可見時段';
+
+  @override
+  String get exportColLimitingFactor => '主要限制';
+
+  @override
+  String get exportColNotes => '觀測備註';
+
+  @override
+  String get exportPdfColTime => '時段';
+
+  @override
+  String get exportPdfColTarget => '目標';
+
+  @override
+  String get exportPdfColAltAz => '仰角 / 方位';
+
+  @override
+  String get exportPdfColLog => '紀錄';
+
+  @override
+  String get exportPdfColWindow => '最佳 / 可見時段';
+
+  @override
+  String get exportPdfColAltAir => '仰角 / 氣團';
+
+  @override
+  String get exportPdfEmptyList => '目前範圍沒有可匯出的目標。';
+
+  @override
+  String exportPdfPageOf(int page, int total) {
+    return '第 $page / $total 頁';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4407,4 +4644,241 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get exportButton => '匯出';
+
+  @override
+  String get exportDialogTitle => '匯出觀測清單';
+
+  @override
+  String get exportFormatHeading => '檔案格式';
+
+  @override
+  String get exportFormatCsvTitle => 'CSV 試算表 (.csv)';
+
+  @override
+  String get exportFormatCsvDesc => 'UTF-8 含 BOM，以 Excel 或試算表開啟不亂碼。';
+
+  @override
+  String get exportFormatPdfTitle => '可列印清單 (.pdf)';
+
+  @override
+  String get exportFormatPdfDesc => 'A4 紙本天文台帳本排版，含整晚行程表、座標與現場打勾欄。';
+
+  @override
+  String get exportScopeHeading => '匯出範圍';
+
+  @override
+  String exportScopeScheduled(int count) {
+    return '僅整晚行程表（$count 個目標）';
+  }
+
+  @override
+  String exportScopeCurrent(int count) {
+    return '目前篩選清單（$count 個目標）';
+  }
+
+  @override
+  String exportScopeAllVisible(int count) {
+    return '全部可見目標（$count 個目標）';
+  }
+
+  @override
+  String get exportFolderLabel => '儲存資料夾';
+
+  @override
+  String get exportFileNameLabel => '檔案名稱';
+
+  @override
+  String get exportAction => '匯出檔案';
+
+  @override
+  String get exportWorking => '正在產生檔案…';
+
+  @override
+  String get exportClose => '關閉';
+
+  @override
+  String get exportCopyPath => '複製路徑';
+
+  @override
+  String get exportPathCopied => '已複製檔案路徑。';
+
+  @override
+  String exportSavedSummary(int count, String size) {
+    return '已匯出 $count 個目標（$size）至：';
+  }
+
+  @override
+  String get exportErrorEmptyFolder => '請輸入儲存資料夾路徑。';
+
+  @override
+  String get exportErrorInvalidFileName => '請輸入有效的檔案名稱。';
+
+  @override
+  String exportErrorWriteFailed(String reason) {
+    return '無法寫入檔案：$reason';
+  }
+
+  @override
+  String get exportSheetTitle => '觀測清單與行程表';
+
+  @override
+  String get exportScheduleHeading => '整晚行程表';
+
+  @override
+  String get exportListHeading => '觀測清單';
+
+  @override
+  String get exportMetaSite => '地點';
+
+  @override
+  String get exportMetaDate => '日期';
+
+  @override
+  String get exportMetaSky => '夜空與條件';
+
+  @override
+  String get exportMetaMoon => '月相';
+
+  @override
+  String get exportMetaEquipment => '設備';
+
+  @override
+  String get exportMetaScope => '匯出範圍';
+
+  @override
+  String exportMoonRise(String time) {
+    return '月出 $time';
+  }
+
+  @override
+  String exportMoonSet(String time) {
+    return '月落 $time';
+  }
+
+  @override
+  String exportMoonMaxAlt(int deg) {
+    return '最高仰角 $deg°';
+  }
+
+  @override
+  String get exportTwilightSunset => '日落';
+
+  @override
+  String get exportTwilightCivilDusk => '民用暮';
+
+  @override
+  String get exportTwilightNauticalDusk => '航海暮';
+
+  @override
+  String get exportTwilightAstroDusk => '天文暮';
+
+  @override
+  String get exportTwilightAstroDawn => '天文曙';
+
+  @override
+  String get exportTwilightNauticalDawn => '航海曙';
+
+  @override
+  String get exportTwilightCivilDawn => '民用曙';
+
+  @override
+  String get exportTwilightSunrise => '日出';
+
+  @override
+  String get exportColOrder => '順序';
+
+  @override
+  String get exportColDesignation => '編號';
+
+  @override
+  String get exportColSecondaryDesignation => '副編號';
+
+  @override
+  String get exportColName => '名稱';
+
+  @override
+  String get exportColType => '類型';
+
+  @override
+  String get exportColConstellation => '星座';
+
+  @override
+  String get exportColMagnitude => '星等';
+
+  @override
+  String get exportColSurfaceBrightness => '表面亮度';
+
+  @override
+  String get exportColAngularSize => '視大小';
+
+  @override
+  String get exportColRaJ2000 => '赤經 (J2000)';
+
+  @override
+  String get exportColDecJ2000 => '赤緯 (J2000)';
+
+  @override
+  String get exportColScheduledWindow => '排程時段';
+
+  @override
+  String get exportColBestTime => '最佳時間';
+
+  @override
+  String get exportColAltitudeDeg => '仰角 (°)';
+
+  @override
+  String get exportColAzimuthDeg => '方位角 (°)';
+
+  @override
+  String get exportColDirection => '方位';
+
+  @override
+  String get exportColPeakAltitudeDeg => '最高仰角 (°)';
+
+  @override
+  String get exportColPeakTime => '最高時間';
+
+  @override
+  String get exportColAirmass => '大氣質量';
+
+  @override
+  String get exportColScore => '評分';
+
+  @override
+  String get exportColVisibleWindows => '可見時段';
+
+  @override
+  String get exportColLimitingFactor => '主要限制';
+
+  @override
+  String get exportColNotes => '觀測備註';
+
+  @override
+  String get exportPdfColTime => '時段';
+
+  @override
+  String get exportPdfColTarget => '目標';
+
+  @override
+  String get exportPdfColAltAz => '仰角 / 方位';
+
+  @override
+  String get exportPdfColLog => '紀錄';
+
+  @override
+  String get exportPdfColWindow => '最佳 / 可見時段';
+
+  @override
+  String get exportPdfColAltAir => '仰角 / 氣團';
+
+  @override
+  String get exportPdfEmptyList => '目前範圍沒有可匯出的目標。';
+
+  @override
+  String exportPdfPageOf(int page, int total) {
+    return '第 $page / $total 頁';
+  }
 }

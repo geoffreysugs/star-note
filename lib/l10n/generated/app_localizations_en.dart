@@ -2303,4 +2303,243 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateSettingsSaveFailed =>
       'Could not save update settings to disk.';
+
+  @override
+  String get exportButton => 'Export';
+
+  @override
+  String get exportDialogTitle => 'Export observing list';
+
+  @override
+  String get exportFormatHeading => 'Format';
+
+  @override
+  String get exportFormatCsvTitle => 'CSV spreadsheet (.csv)';
+
+  @override
+  String get exportFormatCsvDesc =>
+      'UTF-8 with BOM for Excel, Sheets, or further filtering.';
+
+  @override
+  String get exportFormatPdfTitle => 'Printable sheet (.pdf)';
+
+  @override
+  String get exportFormatPdfDesc =>
+      'A4 observatory logbook layout with schedule, coordinates, and check boxes.';
+
+  @override
+  String get exportScopeHeading => 'Targets to include';
+
+  @override
+  String exportScopeScheduled(int count) {
+    return 'Scheduled order ($count)';
+  }
+
+  @override
+  String exportScopeCurrent(int count) {
+    return 'Current list ($count)';
+  }
+
+  @override
+  String exportScopeAllVisible(int count) {
+    return 'All visible ($count)';
+  }
+
+  @override
+  String get exportFolderLabel => 'Destination folder';
+
+  @override
+  String get exportFileNameLabel => 'File name';
+
+  @override
+  String get exportAction => 'Export file';
+
+  @override
+  String get exportWorking => 'Exporting…';
+
+  @override
+  String get exportClose => 'Close';
+
+  @override
+  String get exportCopyPath => 'Copy path';
+
+  @override
+  String get exportPathCopied => 'File path copied to clipboard.';
+
+  @override
+  String exportSavedSummary(int count, String size) {
+    return 'Saved $count targets ($size) to:';
+  }
+
+  @override
+  String get exportErrorEmptyFolder => 'Enter a destination folder path.';
+
+  @override
+  String get exportErrorInvalidFileName => 'Enter a valid file name.';
+
+  @override
+  String exportErrorWriteFailed(String reason) {
+    return 'Could not write the file: $reason';
+  }
+
+  @override
+  String get exportSheetTitle => 'Observing Sheet';
+
+  @override
+  String get exportScheduleHeading => 'Scheduled Observing Order';
+
+  @override
+  String get exportListHeading => 'Observing List';
+
+  @override
+  String get exportMetaSite => 'Site';
+
+  @override
+  String get exportMetaDate => 'Date';
+
+  @override
+  String get exportMetaSky => 'Sky & Conditions';
+
+  @override
+  String get exportMetaMoon => 'Moon';
+
+  @override
+  String get exportMetaEquipment => 'Equipment';
+
+  @override
+  String get exportMetaScope => 'List';
+
+  @override
+  String exportMoonRise(String time) {
+    return 'Rise $time';
+  }
+
+  @override
+  String exportMoonSet(String time) {
+    return 'Set $time';
+  }
+
+  @override
+  String exportMoonMaxAlt(int deg) {
+    return 'Max alt $deg°';
+  }
+
+  @override
+  String get exportTwilightSunset => 'Sunset';
+
+  @override
+  String get exportTwilightCivilDusk => 'Civil dusk';
+
+  @override
+  String get exportTwilightNauticalDusk => 'Naut. dusk';
+
+  @override
+  String get exportTwilightAstroDusk => 'Astro dusk';
+
+  @override
+  String get exportTwilightAstroDawn => 'Astro dawn';
+
+  @override
+  String get exportTwilightNauticalDawn => 'Naut. dawn';
+
+  @override
+  String get exportTwilightCivilDawn => 'Civil dawn';
+
+  @override
+  String get exportTwilightSunrise => 'Sunrise';
+
+  @override
+  String get exportColOrder => 'Order';
+
+  @override
+  String get exportColDesignation => 'Designation';
+
+  @override
+  String get exportColSecondaryDesignation => 'Secondary ID';
+
+  @override
+  String get exportColName => 'Name';
+
+  @override
+  String get exportColType => 'Type';
+
+  @override
+  String get exportColConstellation => 'Constellation';
+
+  @override
+  String get exportColMagnitude => 'Magnitude';
+
+  @override
+  String get exportColSurfaceBrightness => 'Surface Brightness';
+
+  @override
+  String get exportColAngularSize => 'Angular Size';
+
+  @override
+  String get exportColRaJ2000 => 'RA (J2000)';
+
+  @override
+  String get exportColDecJ2000 => 'Dec (J2000)';
+
+  @override
+  String get exportColScheduledWindow => 'Scheduled Window';
+
+  @override
+  String get exportColBestTime => 'Best Time';
+
+  @override
+  String get exportColAltitudeDeg => 'Altitude (deg)';
+
+  @override
+  String get exportColAzimuthDeg => 'Azimuth (deg)';
+
+  @override
+  String get exportColDirection => 'Direction';
+
+  @override
+  String get exportColPeakAltitudeDeg => 'Peak Alt (deg)';
+
+  @override
+  String get exportColPeakTime => 'Peak Time';
+
+  @override
+  String get exportColAirmass => 'Airmass';
+
+  @override
+  String get exportColScore => 'Score';
+
+  @override
+  String get exportColVisibleWindows => 'Visible Windows';
+
+  @override
+  String get exportColLimitingFactor => 'Limiting Factor';
+
+  @override
+  String get exportColNotes => 'Notes';
+
+  @override
+  String get exportPdfColTime => 'Time';
+
+  @override
+  String get exportPdfColTarget => 'Target';
+
+  @override
+  String get exportPdfColAltAz => 'Alt / Dir';
+
+  @override
+  String get exportPdfColLog => 'Log';
+
+  @override
+  String get exportPdfColWindow => 'Best / Window';
+
+  @override
+  String get exportPdfColAltAir => 'Alt / Air';
+
+  @override
+  String get exportPdfEmptyList => 'No targets match this export selection.';
+
+  @override
+  String exportPdfPageOf(int page, int total) {
+    return 'Page $page / $total';
+  }
 }
