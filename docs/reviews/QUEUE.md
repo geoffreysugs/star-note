@@ -75,3 +75,4 @@
 - [x] a9bb937 處理審查 0f4943f（T2.11 補齊額外插件 DLL 打包、Release 最上層結構檢查、發行者名稱與 B16 Inno Setup 實測項目） [important] → 2026-12-14-a9bb937.md
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
 - [x] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important] → 2026-12-14-3eb0c18.md
+- [ ] eeb41e1 T2.9〔支線:tutorials〕教學中心介面（`lib/features/tutorials/` 離線瀏覽／篩選／搜尋、Markdown 閱讀頁與 `RedLightFilter` 圖片佔位、工作流程步驟＋檢查清單、疑難排解即時查詢、`TonightPage` 入口、`TargetDetailPage`「怎麼拍這個」、中英 l10n 與 12 項單元／元件／雙尺寸／紅光逐像素測試）
