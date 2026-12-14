@@ -22,4 +22,6 @@
 - [x] B4 GitHub 私人倉庫 — 已建立：https://github.com/geoffreysugs/star-note（自動接力每輪自動上傳）
 - [ ] B5 Firebase 專案（P3 帳號同步）：用你的 Google 帳號建立
 - [ ] B6 備份 release 簽章金鑰（v1.0 發布前，Claude 產生金鑰後會提醒你備份到安全的地方；對應 T2.12，目前手機版暫緩）
+- [ ] B15 Windows「開發人員模式」（之後才需要）：Flutter 在 Windows 建置外掛（plugin）要 symlink，沒開開發人員模式就不能用外掛（目前 flutter_map 因此鎖在 <8.2.0）。
+  架構上先用純 Dart / FFI 避開（見 docs/ARCHITECTURE.md §3）；T3.10 Windows 系統通知等少數任務可能需要你在「設定 → 隱私權與安全性 → 開發人員專用」打開。
 - [ ] B14 決定 v1.0 公開發布與版本檢查網址（目前 GitHub 倉庫為私人；正式發布 v1.0 前需決定公開發布位置，供 T2.10 App 內版本檢查讀取版本資訊與下載連結）

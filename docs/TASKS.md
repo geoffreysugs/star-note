@@ -1,7 +1,7 @@
 # 任務清單
 
 狀態：`[ ]` 未開始 · `[~]` 進行中 · `[x]` 完成 · `[!]` 被阻擋（見 BLOCKERS.md）
-規則：由上而下做；每完成一項就 commit。後面階段的任務在前一階段完成時再細拆。
+規則：由上而下做；每完成一項就 commit。到 P5 的任務已全部列出（2026-12-14），開發架構見 `docs/ARCHITECTURE.md`；agy 可依實際情況拆分、合併、調整順序或新增任務，規則見 ARCHITECTURE.md §5。
 
 ## P0 技術驗證
 
@@ -106,5 +106,49 @@
 - [!] T2.12〔手機版暫緩〕Android release 簽章（改讀 `android/key.properties`，金鑰與密碼不進 git）與 APK 建置（受 AGENTS.md 規則 14 手機版暫緩、BLOCKERS B13 中文路徑與 B6 金鑰備份阻擋）[important]
 - [ ] T2.13 P2 v1.0 導覽整合、UI 審美全面檢查（DESIGN.md 清單）與截圖驗收（整合夜空／太陽／光譜／教學中心四主模組的頂層導覽，確保 360dp 手機與 1440px Windows 雙尺寸皆清晰克制；依 DESIGN.md §8 清單逐項檢查所有 P2 新增畫面與紅光零綠藍逐像素測試；於 Windows 實機擷取 P2 截圖存於 `docs/screenshots/p2/` 並附 `README.md`；驗證 `flutter analyze`、`flutter test` 與 `flutter build windows --debug` 全過）
 
-## P3 v1.1 · P4 v1.2 · P5 v1.3+
-見 `docs/PROJECT_PLAN.md` §6
+## P3 v1.1 帳號與同步
+帳號、雲端同步、觀測日誌、成就、通知。v1.0 發布前主線不做（PROJECT_PLAN §7 範圍膨脹）；做法見 `docs/ARCHITECTURE.md` §3。
+
+- [ ] T3.1 使用者資料庫（`lib/core/store/`：drift `user.sqlite`，地點、設備、顯示設定、偏好四類資料表，含 `schemaVersion` 與 migration 測試；第一次啟動把既有 `sites.json`／`equipment.json`／`display.json` 匯入並保留原檔，讀壞的檔照舊改名保留；既有 Controller 改讀新儲存層，畫面行為不變；每筆資料帶 `id`、`updatedAt`、刪除墓碑欄位，為同步預留）[important]
+- [ ] T3.2 觀測日誌核心（`lib/core/journal/`：一筆紀錄含目標、UTC 時間、地點、設備、當下月相與月亮照度、天氣快照（有就帶）、視寧度／透明度評分、心得、照片與草圖的本機路徑；從 TonightPlan 的目標一鍵建立並自動帶入；查詢依目標／日期／地點；單元測試）
+- [ ] T3.3 日誌介面（`lib/features/journal/`：清單頁目標「打勾」記錄、日誌列表與日曆、編輯頁、附照片（只存本機，複製進 App 資料夾）；新手／進階雙模式；中英 l10n、元件與紅光逐像素測試）
+- [ ] T3.4 成就與統計（`lib/core/journal/achievements.dart` + 畫面：梅西耶 110、Caldwell 109、Herschel 400、光譜型全收集、太陽黑子連續觀測；以日誌推算、可重算；統計頁；測試涵蓋邊界與重複觀測）
+- [ ] T3.5 同步引擎（`lib/core/sync/`：遠端介面 + 變更追蹤（`updatedAt`、墓碑）、推拉與「每筆最後寫入者勝」衝突處理、離線排隊與重試、照片預設不同步（可選縮圖）；以記憶體假遠端做完整測試，含兩台裝置交錯離線修改後一致）[important]
+- [ ] T3.6 隱私與分享（觀測地點預設私密、同步與分享時可模糊化座標（可選精度）；「分享清單」產生檔案（JSON + 可讀 CSV）與匯入；隱私說明頁；測試）[important]
+- [!] T3.7 Firebase 帳號（`lib/core/account/`：Email 登入與 Google 登入，走 Identity Toolkit REST 與系統瀏覽器 OAuth loopback，不用 FlutterFire 外掛；權杖存安全儲存；登出清除本機權杖；設定讀不進 git 的設定檔）[important]（等 B5 Firebase 專案）
+- [!] T3.8 Firestore 同步實作（`lib/core/sync/` 的 Firestore REST 遠端：每使用者一個文件樹、安全規則草稿 `firebase/firestore.rules`、用量警示說明；整合 T3.5 引擎與帳號）[important]（等 B5，且需 T3.5、T3.7）
+- [ ] T3.9 提醒規則（`lib/core/notify/`：明晚晴朗＋新月、天象開始前、天氣好轉等規則與排程計算，純 Dart 可測；App 內提醒中心顯示）
+- [!] T3.10 Windows 系統通知（把 T3.9 的提醒送到 Windows 通知中心；需要外掛或 WinRT，等 B15 開發人員模式或找到純 FFI 做法）
+- [ ] T3.11 無障礙（鍵盤操作與焦點順序（Windows）、螢幕閱讀器語意標籤、色盲友善檢查（評分與狀態不只靠顏色）、字級在 145% 下所有畫面不溢位；自動化測試）
+- [ ] T3.12 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`
+
+## P4 v1.2 AI 與手機強化
+自帶金鑰 AI、自然語言輸入、教學中心第二批。手機指天與地平線掃描屬手機版，暫緩。
+
+- [ ] T4.1 安全儲存（`lib/core/secure/`：Windows Credential Manager，經 `advapi32` FFI（CredWriteW／CredReadW／CredDeleteW），不用外掛；存 Claude API 金鑰與帳號權杖；金鑰不寫入任何檔案或紀錄；測試以假實作，另有 Windows 實機整合測試）[important]
+- [ ] T4.2 Claude API 客戶端（`lib/core/ai/`：使用者自帶金鑰、`dart:io` 呼叫 Messages API、串流、逾時與錯誤分類（金鑰無效、額度、離線）；提示組裝只放引擎算好的數據並要求不得自行產生位置與時間；太陽主題自動附安全提醒；設定頁輸入／測試／刪除金鑰；mock HTTP 測試）[important]
+- [ ] T4.3 AI 今晚導覽與問答（`lib/features/ai/`：以 TonightPlan 與目標資料為依據的導覽與問答，可引用教學中心內容並附連結；回答中的數字與引擎比對，不一致時標示；沒有金鑰時隱藏入口並說明怎麼啟用；中英 l10n 與測試）
+- [ ] T4.4 個人化推薦（依日誌與偏好的規則式推薦（無金鑰也能用）；有金鑰時由 AI 寫推薦理由；排除已看過的目標選項；測試）
+- [ ] T4.5 自然語言輸入（`lib/core/nlp/`：規則解析「今晚／明天白天／這週末／下週六／在合歡山拍星雲」等句型成時間、地點、目標類型；地名經既有地名搜尋；解析不了且有金鑰時交給 AI；首頁一個輸入框；中英兩種語言的大量句型測試）
+- [ ] T4.6〔支線:content〕教學中心第二批（DeepSkyStacker、ImPPG 太陽影像處理、RSpec、Stellarium 與本 App 清單互通；格式照 docs/CONTENT_GUIDE.md，原創、附官方連結與適用版本、截圖待補標記）
+- [ ] T4.7〔支線:content〕新手學習區（天文名詞小辭典（點名詞就有解釋，中英）、「第一次觀測」教學：架設、對焦、暗適應、安全；辭典資料格式與驗證測試）
+- [ ] T4.8 Windows 地平線遮蔽編輯（手動畫出地平線輪廓（方位 → 遮蔽高度），存到地點；評分與排程排除被遮住的時段；測試）
+- [!] T4.9〔手機版暫緩〕手機指天（陀螺儀＋指南針顯示目標方向箭頭）
+- [!] T4.10〔手機版暫緩〕地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
+- [ ] T4.11 P4 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p4/`
+
+## P5 v1.3+ 豐富化
+依使用者回饋排序；以下為預設順序。
+
+- [ ] T5.1 特殊天象核心（`lib/core/events/`：流星雨（ZHR 與月光影響）、合月與行星合相、衝日、最大距角、月掩亮星；以引擎計算並對照參考值測試）
+- [ ] T5.2 天象頁與清單整合（近期天象列表、今晚清單顯示當晚天象、梅西耶馬拉松季節挑戰；中英 l10n 與測試）
+- [ ] T5.3 人造衛星過境（CelesTrak TLE 下載與快取、SGP4 純 Dart 實作並對照參考值、ISS 與亮衛星過境預報）
+- [ ] T5.4 彗星與小行星（MPC 軌道根數下載與快取、位置與預估亮度、加入清單）
+- [ ] T5.5〔支線:data〕雙星與變星目錄（WDS 亮雙星、AAVSO VSX 亮變星預處理進 catalog.sqlite，含授權標示；評分模型支援分離角與變光）
+- [ ] T5.6 最佳夜晚日曆（未來 7–14 夜依月相＋天氣打分，日曆畫面）
+- [ ] T5.7 攝影計算（`lib/core/imaging/`：NPF 法則、建議曝光時間、相機＋望遠鏡視野；與設備檔連動；測試）
+- [ ] T5.8 視野模擬（依望遠鏡＋目鏡或相機，以目錄星點自繪視野／構圖框，可旋轉；紅光測試）
+- [ ] T5.9 尋星路線（從亮星跳星的路線計算與圖示）
+- [ ] T5.10 銀河指南（銀河核心升起時間、銀河拱橋最佳時段）
+- [ ] T5.11 匯出擴充（Stellarium、SkySafari 清單與 N.I.N.A. 目標／序列檔；格式對照官方文件；測試）
+- [ ] T5.12〔支線:content〕預產解說擴充到 NGC 亮天體（格式同 T2.5，中英雙深度，通過語氣檢查）

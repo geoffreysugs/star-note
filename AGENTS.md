@@ -34,7 +34,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
    - 發布相關（簽章、權限、上架設定）
    - 大型架構調整（資料庫結構、狀態管理、目錄重組）
 7. 卡住（缺工具、缺帳號、需要使用者決定）：任務標 `[!]` 並在 `docs/BLOCKERS.md` 寫清楚需要使用者做什麼，然後換下一個任務。**不要猜測使用者的帳號、金鑰或個人資料。**
-8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（本 repo 根目錄）以外的任何東西**（開發工具安裝於 `C:\dev` 除外）。
+8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（本 repo 根目錄）以外的任何東西**（開發工具安裝於 `C:\dev` 除外；`C:\star` 是使用者 2026-12-14 授權給 Android 開發的純英文路徑建置資料夾，可在裡面建置與修改，用法見 BLOCKERS B13）。
 9. 禁止：自行 `git push`（無人值守時一律不可；手動模式只有使用者在對話中明確說「push」時才可一般 push）、`git push --force`、`git reset --hard`、`git clean`、刪除使用者資料、修改 `.claude/` 或 `~/.gemini/` 的權限設定、停用測試讓它通過、把 API 金鑰寫進程式碼。
 10. UI 工作：先重讀 `docs/design/DESIGN.md`，完成後跑一次其中的審美檢查清單並記在 DEVLOG。
 11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
@@ -42,6 +42,8 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 13. 太陽相關功能必須經過濾鏡安全檢查。
 14. **手機版（Android）暫緩**（使用者 2026-12-13 決定）：目前只開發與驗證 Windows 版。共用的 Dart 程式照常寫（不要寫死 Windows），
     但不要做 Android 專屬的功能、權限、資源或建置；遇到這類任務標 `[!]` 並註明「手機版暫緩」，換下一個。
+15. **任務與架構可以調整**：到 P5 的任務已列在 `docs/TASKS.md`，開發架構在 `docs/ARCHITECTURE.md`。實作中發現更好的做法時可以拆分、合併、重排、新增任務或改架構，
+    但要在 DEVLOG 加一段標題含「〔調整〕」說明原因；產品決策、階段範圍、安全與隱私規則不能自己改（詳見 ARCHITECTURE.md §5）。
 
 ## 環境提示（Windows 桌機）
 - flutter、dart、git 已在 PATH；`JAVA_HOME`、`ANDROID_HOME` 已設定（Android SDK 已裝，但專案路徑含中文會讓 APK 建置失敗，見 BLOCKERS B13；需要建 APK 的任務先標 `[!]`）。
