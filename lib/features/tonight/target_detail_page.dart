@@ -403,6 +403,9 @@ class _FieldNotePanel extends StatelessWidget {
       lang: contentLangForLocale(locale),
       depth: targetNoteDepthForLevel(level),
     );
+    final String? conditionHint = curatedCopy != null
+        ? TonightFormat.conditionHint(target, l10n)
+        : null;
     final String? limitExplain = TonightFormat.limitingExplanation(
       target.bestLimitingFactor,
       l10n,
@@ -444,6 +447,14 @@ class _FieldNotePanel extends StatelessWidget {
               key: const ValueKey<String>('target-detail-curated-observing'),
               style: text.bodySmall?.copyWith(color: p.text),
             ),
+            if (conditionHint != null) ...<Widget>[
+              const SizedBox(height: 6),
+              Text(
+                conditionHint,
+                key: const ValueKey<String>('target-detail-condition-hint'),
+                style: text.bodySmall?.copyWith(color: p.muted),
+              ),
+            ],
           ] else
             Text(
               TonightFormat.visualExpectation(target, l10n),

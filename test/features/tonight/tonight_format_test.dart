@@ -676,5 +676,107 @@ void main() {
       expect(zhTw.targetDetailColAirmass, '大氣質量');
       expect(en.targetDetailColAirmass, 'Airmass');
     });
+
+    test('conditionHint returns below-limit or DSO-hard warnings only', () {
+      final DateTime t0 = DateTime.utc(2026, 12, 14, 14);
+      final TargetTrack emptyTrack = TargetTrack(
+        id: 't',
+        scores: const <double>[],
+        positions: const <Horizontal>[],
+      );
+      PlannedTarget makeTarget({
+        required CatalogCandidate candidate,
+        required double bestScore,
+        required bool isVisible,
+      }) => PlannedTarget(
+        candidate: candidate,
+        raHours: 5.5,
+        decDeg: -5.0,
+        magnitude: 8.5,
+        bestScore: bestScore,
+        bestTime: t0,
+        bestPosition: const Horizontal(180, 45),
+        bestLimitingFactor: LimitingFactor.aperture,
+        peakAltitudeDeg: 45,
+        peakTime: t0,
+        visibleSpans: isVisible
+            ? <TimeSpan>[TimeSpan(t0, t0.add(const Duration(hours: 2)))]
+            : const <TimeSpan>[],
+        track: emptyTrack,
+      );
+
+      const CatalogCandidate dso = CatalogCandidate(
+        id: 'NGC4258',
+        designation: 'M106',
+        category: TargetCategory.galaxy,
+        dsoType: 'G',
+        messierNumber: 106,
+      );
+      const CatalogCandidate star = CatalogCandidate(
+        id: 'HYG24436',
+        designation: 'β Ori',
+        category: TargetCategory.star,
+      );
+      final CatalogCandidate planet = CatalogCandidate.fromBody(Body.jupiter);
+
+      // Invisible DSO -> below-limit hint.
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: dso, bestScore: 10, isVisible: false),
+          en,
+        ),
+        en.targetExpectBelowLimit,
+      );
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: dso, bestScore: 10, isVisible: false),
+          zhTw,
+        ),
+        zhTw.targetExpectBelowLimit,
+      );
+
+      // Visible DSO near equipment limit (bestScore < 55) -> DSO-hard hint.
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: dso, bestScore: 48, isVisible: true),
+          en,
+        ),
+        en.targetExpectDsoHard,
+      );
+
+      // Comfortable visible DSO (bestScore >= 55) -> null.
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: dso, bestScore: 55, isVisible: true),
+          en,
+        ),
+        isNull,
+      );
+
+      // Invisible star -> below-limit hint; visible star with low score -> null.
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: star, bestScore: 15, isVisible: false),
+          en,
+        ),
+        en.targetExpectBelowLimit,
+      );
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: star, bestScore: 45, isVisible: true),
+          en,
+        ),
+        isNull,
+      );
+
+      // Solar system bodies -> null even when low score or invisible.
+      expect(
+        TonightFormat.conditionHint(
+          makeTarget(candidate: planet, bestScore: 10, isVisible: false),
+          en,
+        ),
+        isNull,
+      );
+    });
   });
 }

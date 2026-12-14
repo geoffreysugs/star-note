@@ -529,6 +529,28 @@ abstract final class TonightFormat {
     return l10n.targetExpectDsoHard;
   }
 
+  /// Tonight-specific equipment/sky caution when a target is below the current
+  /// limit or near the limit for a DSO, or `null` when conditions are
+  /// comfortable.
+  ///
+  /// Kept separate from [visualExpectation] so curated target notes do not
+  /// suppress tonight's visibility warnings.
+  static String? conditionHint(PlannedTarget target, AppLocalizations l10n) {
+    if (target.candidate.solarSystemBody != null) {
+      return null;
+    }
+    if (!target.isVisible) {
+      return l10n.targetExpectBelowLimit;
+    }
+    if (target.candidate.category == TargetCategory.star) {
+      return null;
+    }
+    if (target.bestScore < 55) {
+      return l10n.targetExpectDsoHard;
+    }
+    return null;
+  }
+
   /// Calm explanation for the dominant limiting factor, or `null` for `none`.
   static String? limitingExplanation(
     LimitingFactor factor,

@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 ed6be57（保留目標詳細頁器材極限提示與修正三筆光譜解說事實）
+- 保留器材／天況極限提示（`lib/features/tonight/tonight_format.dart`、`lib/features/tonight/target_detail_page.dart`）：
+  - 新增 `TonightFormat.conditionHint`，在非太陽系目標 `!target.isVisible`（`targetExpectBelowLimit`）或深空天體 `bestScore < 55`（`targetExpectDsoHard`）時回傳當晚條件警語，其餘舒適條件或太陽系天體／可見恆星回傳 `null`。
+  - `_FieldNotePanel` 顯示預產解說時一併在 `curatedCopy.observing` 下方保留 `conditionHint`（`target-detail-condition-hint`），避免梅西耶等有預產解說的深空天體在肉眼或城市光害下蓋掉「不易看見／接近器材極限」提示。
+- 內容事實與措辭修正（`assets/data/target_notes.json`）：
+  - HYG17809（Pleione）新手中文 `observing` 將「七姊妹星（Atlas）」改為「昴宿七（Atlas）」（Atlas 為七姊妹之父，非七姊妹之一）。
+  - HYG85530（α Ara）新手中英文 `summary` 改為「天壇座最亮的兩顆星之一（杵二）」／`One of the two brightest stars in Ara`，與星表 α/β Ara 同為 2.84 等一致。
+  - HYG69451（Arcturus）進階中英文 `summary` 將「銀暈古老紅巨星」／`An ancient Galactic-halo` 改為「銀河厚盤的古老紅巨星」／`An old thick-disk`。
+- 測試（`test/features/tonight/tonight_format_test.dart`、`test/features/tonight/target_detail_test.dart`）：
+  - 新增 `TonightFormat.conditionHint` 單元測試涵蓋不可見深空、接近極限深空、舒適深空、不可見／可見恆星與行星。
+  - 新增 `TargetDetailPage` 元件測試驗證 M106 在肉眼＋Bortle 8 下同時顯示預產解說與 `targetExpectBelowLimit`，並確認舒適條件下的 M42 不顯示該提示。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 648 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.6 預產光譜代表星解說與詳細頁整合
 - 擴充預產目標解說（`assets/data/target_notes.json`、`lib/core/content/target_notes.dart`）：
   - 新增 75 筆 `kind: "spectral"` 代表星之中英雙語（`zh_TW`／`en`）與新手／進階雙深度解說（全檔共 185 筆：110 筆梅西耶 + 75 筆光譜代表星），涵蓋 `SpectralCatalog.specialStars` 全部 Be 星（含 P Cyg）、碳星、Wolf-Rayet 星與 M 型星，以及 OBAFGKM 七個光譜型各 ≥5 顆南北半球代表星，附帶 Bayer／HR／常見星名別稱索引與 R≈100／R≈1000+ 觀測重點。

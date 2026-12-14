@@ -409,6 +409,10 @@ void main() {
         ),
         findsNothing,
       );
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-condition-hint')),
+        findsNothing,
+      );
 
       // Toggle to Advanced mode -> curated note updates to advanced depth.
       await tester.tap(
@@ -503,6 +507,107 @@ void main() {
       expect(
         find.byKey(
           const ValueKey<String>('target-detail-fallback-expectation'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'TargetDetailPage keeps below-limit condition hint alongside curated note for faint DSOs',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      // M106 (mag 8.4 galaxy) under naked eye + Bortle 8 city sky -> below limit.
+      const CatalogCandidate m106Candidate = CatalogCandidate(
+        id: 'NGC4258',
+        designation: 'M106',
+        secondaryDesignation: 'NGC 4258',
+        englishName: 'M106',
+        category: TargetCategory.galaxy,
+        dsoType: 'G',
+        constellation: 'CVn',
+        raHours: 12.316,
+        decDeg: 47.304,
+        photometry: TargetPhotometry(
+          magnitude: 8.4,
+          majorArcmin: 18.6,
+          minorArcmin: 7.2,
+        ),
+        messierNumber: 106,
+      );
+
+      final TonightPlan cityPlan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 4, 15),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(8),
+        candidates: const <CatalogCandidate>[m106Candidate],
+      );
+      final PlannedTarget m106 = cityPlan.targets.first;
+      expect(m106.isVisible, isFalse);
+
+      final TargetNotesController notesCtrl = TargetNotesController(
+        reader: (String path) =>
+            Future<String>.value(File(path).readAsStringSync()),
+      );
+      await notesCtrl.load();
+      addTearDown(notesCtrl.dispose);
+
+      final TargetNote m106Note = notesCtrl.value!.byMessier(106)!;
+      final TargetNoteCopy begEn = m106Note.copyFor(
+        lang: ContentLang.en,
+        depth: TargetNoteDepth.beginner,
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          targetNotesController: notesCtrl,
+          home: TargetDetailPage(
+            target: m106,
+            plan: cityPlan,
+            now: DateTime.utc(2026, 4, 15, 14),
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Curated note and tonight's below-limit warning both appear together.
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-curated-summary')),
+        findsOneWidget,
+      );
+      expect(find.text(begEn.summary), findsOneWidget);
+      expect(find.text(begEn.observing), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-condition-hint')),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'Likely unresolved with the current instrument and sky',
         ),
         findsOneWidget,
       );

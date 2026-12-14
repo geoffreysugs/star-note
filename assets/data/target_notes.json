@@ -2919,7 +2919,7 @@
       "beginner": {
         "zh_TW": {
           "summary": "昴宿星團（M45）中以反覆形成與消散氣體盤聞名的 Be 星（昴宿增十二），與周邊成員星相距很近。",
-          "observing": "約 5.0 等，用透射光柵拍攝時建議留意鄰近亮星七姊妹星（Atlas）的光譜重疊，旋轉光柵角度即可乾淨分離出它的 Hα 發射線。"
+          "observing": "約 5.0 等，用透射光柵拍攝時建議留意鄰近亮星昴宿七（Atlas）的光譜重疊，旋轉光柵角度即可乾淨分離出它的 Hα 發射線。"
         },
         "en": {
           "summary": "Pleione in the Pleiades (M45), a well-known Be star that cycles between active gaseous disk phases and quieter B-star phases.",
@@ -3093,11 +3093,11 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "天壇座最亮的恆星（杵二），是一顆高速自轉且擁有穩定發光氫氣盤的南天 Be 星。",
+          "summary": "天壇座最亮的兩顆星之一（杵二），是一顆高速自轉且擁有穩定發光氫氣盤的南天 Be 星。",
           "observing": "約 2.8 等，在入門透射光柵下紅端 Hα 發射峰相當顯眼，與藍白連續譜形成鮮明對比。"
         },
         "en": {
-          "summary": "The brightest star in Ara, a rapidly spinning southern Be star surrounded by a persistent glowing hydrogen disk.",
+          "summary": "One of the two brightest stars in Ara, a rapidly spinning southern Be star surrounded by a persistent glowing hydrogen disk.",
           "observing": "At magnitude 2.8, its H-alpha emission peak stands out crisply in a starter transmission grating against the blue-white continuum."
         }
       },
@@ -4603,11 +4603,11 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "K1.5–K2IIIp 銀暈古老紅巨星，低金屬豐度但 α 元素（Mg、Ti、Ca）相對富集，呈現極為豐富的 Fe I、Mg b（517.5 nm）、Ca I（422.7 nm）、CH G 帶與 Na D（589.3 nm）吸收。",
+          "summary": "K1.5–K2IIIp 銀河厚盤的古老紅巨星，低金屬豐度但 α 元素（Mg、Ti、Ca）相對富集，呈現極為豐富的 Fe I、Mg b（517.5 nm）、Ca I（422.7 nm）、CH G 帶與 Na D（589.3 nm）吸收。",
           "observing": "亮度極高須縮短曝光防過曝；R≈1000+ 狹縫光譜中密集排列的金屬吸收線使其成為檢驗高解析光譜儀波長精度與解像力的經典基準星。"
         },
         "en": {
-          "summary": "An ancient Galactic-halo K1.5–K2IIIp giant with enhanced alpha-elements (Mg, Ca, Ti) and dense absorption across Ca I 422.7, CH G-band, Mg b 517.5, Fe I 527.0, and Na D 589.3 nm.",
+          "summary": "An old thick-disk K1.5–K2IIIp giant with enhanced alpha-elements (Mg, Ca, Ti) and dense absorption across Ca I 422.7, CH G-band, Mg b 517.5, Fe I 527.0, and Na D 589.3 nm.",
           "observing": "Use brief exposures to avoid clipping; its forest of sharp metallic lines makes it a classic wavelength-resolution benchmark for R~1000+ slit spectrographs."
         }
       }
