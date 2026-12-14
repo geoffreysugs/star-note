@@ -2099,7 +2099,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateCurrentVersionLabel => '目前版本';
 
   @override
-  String get updateStatusUnconfigured => '尚未設定公開發布檢查網址，啟動時會靜默略過。';
+  String get updateStatusUnconfigured => '尚未設定版本檢查網址，所以不會檢查更新。';
 
   @override
   String get updateStatusIdle => '尚未檢查更新。';
@@ -2133,7 +2133,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateAutoCheckTitle => '啟動時自動檢查更新';
 
   @override
-  String get updateAutoCheckDesc => '已設定 HTTPS 網址時每 24 小時最多查詢一次；離線或未設定時靜默略過。';
+  String get updateAutoCheckDesc =>
+      '已設定網址時，每 24 小時最多連線查詢一次最新版本；伺服器會看到你的 IP 位址與 App 版本，不會送出位置或其他個人資料。';
 
   @override
   String get updateUrlLabel => '版本檢查網址';
@@ -4300,7 +4301,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get updateCurrentVersionLabel => '目前版本';
 
   @override
-  String get updateStatusUnconfigured => '尚未設定公開發布檢查網址，啟動時會靜默略過。';
+  String get updateStatusUnconfigured => '尚未設定版本檢查網址，所以不會檢查更新。';
 
   @override
   String get updateStatusIdle => '尚未檢查更新。';
@@ -4334,7 +4335,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get updateAutoCheckTitle => '啟動時自動檢查更新';
 
   @override
-  String get updateAutoCheckDesc => '已設定 HTTPS 網址時每 24 小時最多查詢一次；離線或未設定時靜默略過。';
+  String get updateAutoCheckDesc =>
+      '已設定網址時，每 24 小時最多連線查詢一次最新版本；伺服器會看到你的 IP 位址與 App 版本，不會送出位置或其他個人資料。';
 
   @override
   String get updateUrlLabel => '版本檢查網址';

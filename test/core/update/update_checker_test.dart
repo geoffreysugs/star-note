@@ -194,6 +194,21 @@ void main() {
         );
         expect(badJson.status, UpdateCheckStatus.offlineOrError);
         expect(badJson.errorDetail, 'invalid_manifest');
+
+        final UpdateCheckResult tlsError = await runWith(
+          (Uri _, Map<String, String> _) => Future<HttpReply>.error(
+            const TlsException('TLS certificate error'),
+          ),
+        );
+        expect(tlsError.status, UpdateCheckStatus.offlineOrError);
+        expect(tlsError.errorDetail, 'tls_error');
+
+        final UpdateCheckResult unexpected = await runWith(
+          (Uri _, Map<String, String> _) =>
+              Future<HttpReply>.error(StateError('unexpected failure')),
+        );
+        expect(unexpected.status, UpdateCheckStatus.offlineOrError);
+        expect(unexpected.errorDetail, 'unexpected');
       },
     );
 
@@ -235,6 +250,101 @@ void main() {
       expect(results[0].status, UpdateCheckStatus.updateAvailable);
       expect(results[1].status, UpdateCheckStatus.updateAvailable);
     });
+  });
+
+  group('UpdateChecker HTTPS redirect and size guards', () {
+    test('nextRedirectTarget resolves relative HTTPS paths', () {
+      final Uri current = Uri.parse('https://a.example/releases/x');
+      final Uri target = UpdateChecker.nextRedirectTarget(
+        current,
+        '/latest.json',
+        0,
+      );
+      expect(target, Uri.parse('https://a.example/latest.json'));
+
+      final Uri absolute = UpdateChecker.nextRedirectTarget(
+        current,
+        '  https://b.example/v2/latest.json  ',
+        2,
+      );
+      expect(absolute, Uri.parse('https://b.example/v2/latest.json'));
+    });
+
+    test('nextRedirectTarget rejects HTTP downgrade, empty Location, '
+        'credentials, empty host, and excess hops', () {
+      final Uri current = Uri.parse('https://a.example/x');
+
+      expect(
+        () => UpdateChecker.nextRedirectTarget(current, 'http://evil/', 0),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => UpdateChecker.nextRedirectTarget(current, null, 0),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => UpdateChecker.nextRedirectTarget(current, '   ', 0),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => UpdateChecker.nextRedirectTarget(
+          current,
+          'https://a.example/next',
+          UpdateChecker.maxRedirects,
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => UpdateChecker.nextRedirectTarget(
+          current,
+          'https://user:pass@b.example/latest.json',
+          0,
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => UpdateChecker.nextRedirectTarget(current, 'https:///no-host', 0),
+        throwsA(isA<HttpException>()),
+      );
+    });
+
+    test(
+      'readCapped enforces maxResponseBytes and allows exact limit',
+      () async {
+        final Stream<List<int>> oversized = Stream<List<int>>.fromIterable(
+          <List<int>>[
+            List<int>.filled(200 * 1024, 0),
+            List<int>.filled(100 * 1024, 0),
+          ],
+        );
+        await expectLater(
+          UpdateChecker.readCapped(oversized),
+          throwsA(isA<FormatException>()),
+        );
+
+        final Stream<List<int>> exactLimit = Stream<List<int>>.fromIterable(
+          <List<int>>[
+            List<int>.filled(200 * 1024, 65),
+            List<int>.filled(56 * 1024, 66),
+          ],
+        );
+        final List<int> bytes = await UpdateChecker.readCapped(exactLimit);
+        expect(bytes.length, UpdateChecker.maxResponseBytes);
+      },
+    );
+
+    test(
+      'secureHttpsGet rejects non-HTTPS initial URL without network',
+      () async {
+        await expectLater(
+          UpdateChecker.secureHttpsGet(
+            Uri.parse('http://starnote.example/latest.json'),
+            const <String, String>{},
+          ),
+          throwsA(isA<HttpException>()),
+        );
+      },
+    );
   });
 
   group('ExternalLinkOpener', () {

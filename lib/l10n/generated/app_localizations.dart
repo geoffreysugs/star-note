@@ -3927,7 +3927,7 @@ abstract class AppLocalizations {
   /// Status line when no update check URL is configured.
   ///
   /// In en, this message translates to:
-  /// **'No public update URL is configured yet. Startup checks stay silent.'**
+  /// **'No version check URL is set, so updates are not checked.'**
   String get updateStatusUnconfigured;
 
   /// Status line before any update check has run.
@@ -3987,7 +3987,7 @@ abstract class AppLocalizations {
   /// Setting description for automatic startup update checks.
   ///
   /// In en, this message translates to:
-  /// **'Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.'**
+  /// **'When a URL is set, checks for a new version at most once every 24 hours. The server sees your IP address and app version; no location or other personal data is sent.'**
   String get updateAutoCheckDesc;
 
   /// Setting label for the HTTPS update manifest URL.

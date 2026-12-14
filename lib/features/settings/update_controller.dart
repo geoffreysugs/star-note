@@ -127,41 +127,45 @@ class UpdateController extends ChangeNotifier {
       _safeNotify();
     }
 
-    final UpdateCheckResult next = await _checker.check(
-      settings: _settings,
-      manual: manual,
-    );
-
-    if (_disposed) {
-      return next;
-    }
-
-    _isChecking = false;
-
-    if (next.status == UpdateCheckStatus.updateAvailable ||
-        next.status == UpdateCheckStatus.upToDate) {
-      _result = next;
-      _settings = _settings.copyWith(
-        lastCheckedAt: next.checkedAt,
-        cachedLatest: next.latest,
+    try {
+      final UpdateCheckResult next = await _checker.check(
+        settings: _settings,
+        manual: manual,
       );
-      await _persist();
-    } else if (next.status == UpdateCheckStatus.offlineOrError) {
-      if (manual) {
-        _result = next;
-      } else {
-        // Silent degradation on automatic startup check: keep any known
-        // cached update or stay idle without surfacing an error banner.
-        _result = _initialResult(_settings);
-      }
-    } else if (next.status == UpdateCheckStatus.throttled) {
-      _result = _initialResult(_settings);
-    } else {
-      _result = next;
-    }
 
-    _safeNotify();
-    return _result;
+      if (_disposed) {
+        return next;
+      }
+
+      _isChecking = false;
+
+      if (next.status == UpdateCheckStatus.updateAvailable ||
+          next.status == UpdateCheckStatus.upToDate) {
+        _result = next;
+        _settings = _settings.copyWith(
+          lastCheckedAt: next.checkedAt,
+          cachedLatest: next.latest,
+        );
+        await _persist();
+      } else if (next.status == UpdateCheckStatus.offlineOrError) {
+        if (manual) {
+          _result = next;
+        } else {
+          // Silent degradation on automatic startup check: keep any known
+          // cached update or stay idle without surfacing an error banner.
+          _result = _initialResult(_settings);
+        }
+      } else if (next.status == UpdateCheckStatus.throttled) {
+        _result = _initialResult(_settings);
+      } else {
+        _result = next;
+      }
+
+      return _result;
+    } finally {
+      _isChecking = false;
+      _safeNotify();
+    }
   }
 
   /// Dismisses the home banner for the currently announced remote version.

@@ -51,6 +51,47 @@ Future<void> _assertPureRedPixels(
 void main() {
   const String testUrl = 'https://starnote.example/releases/latest.json';
 
+  group('UpdateController error handling', () {
+    test(
+      'resets isChecking and returns offlineOrError on unexpected exception',
+      () async {
+        final UpdateController controller = UpdateController(
+          store: MemoryUpdateStore(const UpdateSettings(checkUrl: testUrl)),
+          checker: UpdateChecker(
+            get: (Uri _, Map<String, String> _) =>
+                Future<HttpReply>.error(StateError('boom')),
+            currentVersion: AppVersion.parse('1.0.0+1'),
+          ),
+        );
+        addTearDown(controller.dispose);
+        await controller.load();
+
+        final UpdateCheckResult res = await controller.checkNow();
+        expect(controller.isChecking, isFalse);
+        expect(res.status, UpdateCheckStatus.offlineOrError);
+        expect(res.errorDetail, 'unexpected');
+        expect(controller.result.status, UpdateCheckStatus.offlineOrError);
+      },
+    );
+
+    test('checkOnStartup degrades silently on unexpected exception', () async {
+      final UpdateController controller = UpdateController(
+        store: MemoryUpdateStore(const UpdateSettings(checkUrl: testUrl)),
+        checker: UpdateChecker(
+          get: (Uri _, Map<String, String> _) =>
+              Future<HttpReply>.error(StateError('boom')),
+          currentVersion: AppVersion.parse('1.0.0+1'),
+        ),
+      );
+      addTearDown(controller.dispose);
+      await controller.load();
+
+      final UpdateCheckResult res = await controller.checkOnStartup();
+      expect(controller.isChecking, isFalse);
+      expect(res.status, UpdateCheckStatus.idle);
+    });
+  });
+
   group('UpdateBanner and details dialog', () {
     testWidgets('stays hidden when unconfigured or offline on startup', (
       WidgetTester tester,

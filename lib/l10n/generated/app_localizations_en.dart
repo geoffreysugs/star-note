@@ -2190,7 +2190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateStatusUnconfigured =>
-      'No public update URL is configured yet. Startup checks stay silent.';
+      'No version check URL is set, so updates are not checked.';
 
   @override
   String get updateStatusIdle => 'Not checked yet.';
@@ -2226,7 +2226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateAutoCheckDesc =>
-      'Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.';
+      'When a URL is set, checks for a new version at most once every 24 hours. The server sees your IP address and app version; no location or other personal data is sent.';
 
   @override
   String get updateUrlLabel => 'Update check URL';

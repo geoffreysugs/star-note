@@ -2989,7 +2989,7 @@
   "@updateCurrentVersionLabel": {
     "description": "Label for the currently installed Star Note version."
   },
-  "updateStatusUnconfigured": "No public update URL is configured yet. Startup checks stay silent.",
+  "updateStatusUnconfigured": "No version check URL is set, so updates are not checked.",
   "@updateStatusUnconfigured": {
     "description": "Status line when no update check URL is configured."
   },
@@ -3039,7 +3039,7 @@
   "@updateAutoCheckTitle": {
     "description": "Setting label for automatic throttled startup update checks."
   },
-  "updateAutoCheckDesc": "Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.",
+  "updateAutoCheckDesc": "When a URL is set, checks for a new version at most once every 24 hours. The server sees your IP address and app version; no location or other personal data is sent.",
   "@updateAutoCheckDesc": {
     "description": "Setting description for automatic startup update checks."
   },

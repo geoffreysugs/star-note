@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 be47a19（T2.10 HTTPS 轉址與大小上限測試、控制器例外防護與隱私文案）
+- HTTPS 轉址與大小上限純函式與測試（`lib/core/update/update_checker.dart`、`test/core/update/update_checker_test.dart`）：
+  - 抽出 `UpdateChecker.nextRedirectTarget(current, location, hop)` 與 `UpdateChecker.readCapped(body, limit: maxResponseBytes)`，由 `secureHttpsGet` 直接呼叫；起始非 `https://`、空 host 或含帳密 URL 改於建立 `HttpClient` 前即拒絕並丟出 `HttpException`。
+  - 補齊單元測試驗證：相對路徑 HTTPS 轉址解析、降級 `http://`／空 Location／超過 `maxRedirects`（3 次）／空 host／含帳密轉址皆丟出 `HttpException`、`readCapped` 超過 256 KiB 丟出 `FormatException` 與剛好等於上限通過、以及 `secureHttpsGet` 直接拒絕 `http://` 初始網址不發出連線。
+- 例外穩健性（`lib/core/update/update_checker.dart`、`lib/features/settings/update_controller.dart`、`test/features/settings/update_ui_test.dart`）：
+  - `UpdateChecker._fetchAndCompare` 將 `HandshakeException` 擴大為捕捉所有 `TlsException`（`tls_error`），並在最後補上 `on Object` 回傳 `offlineOrError`（`unexpected`）。
+  - `UpdateController._runCheck` 將 `_isChecking = true` 之後的流程包進 `try ... finally { _isChecking = false; _safeNotify(); }`，確保任何非預期例外都不會使「檢查更新」按鈕永久停用或造成啟動未處理錯誤。
+  - 新增 `UpdateController` 測試驗證注入 `StateError('boom')` 時 `checkNow()` 重設 `isChecking == false` 並回傳 `offlineOrError`，`checkOnStartup()` 則靜默降級為 `idle`。
+- 隱私說明與白話文案（`lib/l10n/app_{en,zh,zh_TW}.arb`、`lib/l10n/app_localizations*.dart`）：
+  - 更新 `updateAutoCheckDesc` 明確說明已設定網址時每 24 小時最多連線查詢一次、伺服器會看到 IP 位址與 App 版本、不會送出位置或其他個人資料。
+  - 更新 `updateStatusUnconfigured` 移除「靜默略過」等開發者用語，改為白話說明未設定網址不會檢查更新；重新執行 `flutter gen-l10n`。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 680 項全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-14 — 修正 flutter analyze 警告〔除錯:Claude〕
 - 原因：be47a19（T2.10）在 `lib/features/settings/update_widgets.dart` 的 `Row` 寫了與預設值相同的 `crossAxisAlignment: CrossAxisAlignment.center`，觸發 `avoid_redundant_argument_values`。
 - 修正：移除該多餘參數，版面行為不變。

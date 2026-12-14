@@ -238,7 +238,7 @@ class UpdateChecker {
         checkedAt: checkedAt,
         errorDetail: 'offline',
       );
-    } on HandshakeException {
+    } on TlsException {
       return UpdateCheckResult(
         status: UpdateCheckStatus.offlineOrError,
         currentVersion: currentVersion,
@@ -262,7 +262,58 @@ class UpdateChecker {
         checkedAt: checkedAt,
         errorDetail: 'invalid_manifest',
       );
+    } on Object {
+      return UpdateCheckResult(
+        status: UpdateCheckStatus.offlineOrError,
+        currentVersion: currentVersion,
+        latest: previousLatest,
+        checkedAt: checkedAt,
+        errorDetail: 'unexpected',
+      );
     }
+  }
+
+  /// Resolves and validates the next HTTPS redirect target.
+  ///
+  /// Throws [HttpException] when [location] is missing/blank, [hop] has
+  /// reached [maxRedirects], or the resolved URI is not an `https://` URL
+  /// with a non-empty host and no embedded credentials.
+  static Uri nextRedirectTarget(Uri current, String? location, int hop) {
+    final String? trimmed = location?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      throw const HttpException('Redirect without Location header');
+    }
+    if (hop >= maxRedirects) {
+      throw const HttpException('Too many redirects');
+    }
+    final Uri next;
+    try {
+      next = current.resolve(trimmed);
+    } on FormatException {
+      throw const HttpException('Malformed redirect Location header');
+    }
+    if (next.scheme.toLowerCase() != 'https' ||
+        next.host.isEmpty ||
+        next.userInfo.isNotEmpty) {
+      throw const HttpException('Non-HTTPS redirect target rejected');
+    }
+    return next;
+  }
+
+  /// Reads all bytes from [body], throwing [FormatException] if the total
+  /// exceeds [limit] bytes.
+  static Future<List<int>> readCapped(
+    Stream<List<int>> body, {
+    int limit = maxResponseBytes,
+  }) async {
+    final List<int> bytes = <int>[];
+    await for (final List<int> chunk in body) {
+      if (bytes.length + chunk.length > limit) {
+        throw const FormatException('Update response exceeds size limit');
+      }
+      bytes.addAll(chunk);
+    }
+    return bytes;
   }
 
   /// Safe HTTPS-only GET implementation using `dart:io`'s [HttpClient].
@@ -273,13 +324,15 @@ class UpdateChecker {
     Uri uri,
     Map<String, String> headers,
   ) async {
+    if (uri.scheme.toLowerCase() != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      throw const HttpException('Non-HTTPS update URL rejected');
+    }
     final HttpClient client = HttpClient()..connectionTimeout = connectTimeout;
     try {
       Uri current = uri;
       for (int hop = 0; hop <= maxRedirects; hop++) {
-        if (current.scheme.toLowerCase() != 'https' || current.host.isEmpty) {
-          throw const HttpException('Non-HTTPS update URL rejected');
-        }
         final HttpClientRequest request = await client
             .getUrl(current)
             .timeout(requestTimeout);
@@ -295,23 +348,13 @@ class UpdateChecker {
             HttpHeaders.locationHeader,
           );
           await response.drain<void>().timeout(requestTimeout);
-          if (location == null || location.trim().isEmpty) {
-            throw const HttpException('Redirect without Location header');
-          }
-          if (hop == maxRedirects) {
-            throw const HttpException('Too many redirects');
-          }
-          current = current.resolve(location.trim());
+          current = nextRedirectTarget(current, location, hop);
           continue;
         }
 
-        final List<int> bytes = <int>[];
-        await for (final List<int> chunk in response.timeout(requestTimeout)) {
-          if (bytes.length + chunk.length > maxResponseBytes) {
-            throw const FormatException('Update response exceeds size limit');
-          }
-          bytes.addAll(chunk);
-        }
+        final List<int> bytes = await readCapped(
+          response.timeout(requestTimeout),
+        );
         final String body = utf8.decode(bytes);
         return (status: response.statusCode, body: body);
       }
