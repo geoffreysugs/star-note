@@ -592,16 +592,41 @@ void main() {
       expect(find.text('沒有這個資料夾的寫入權限，請改選其他資料夾。'), findsOneWidget);
       expect(find.textContaining('FileSystemException'), findsNothing);
 
-      // Generic PlatformException -> write failed with message.
+      // PlatformException(write_failed) -> generic localized message, no raw Java text.
       writer.errorToThrow = PlatformException(
         code: 'write_failed',
-        message: '磁碟空間不足',
+        message: 'java.io.IOException: x',
       );
       await tester.tap(
         find.byKey(const ValueKey<String>('export-submit-button')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('無法寫入檔案：磁碟空間不足'), findsOneWidget);
+      expect(find.text('無法寫入檔案，請換個位置再試一次。'), findsOneWidget);
+      expect(find.textContaining('java.io'), findsNothing);
+
+      // PlatformException(unavailable) -> picker unavailable message, no raw exception text.
+      writer.errorToThrow = PlatformException(
+        code: 'unavailable',
+        message: 'android.content.ActivityNotFoundException: No Activity found',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('這台裝置沒有可用的檔案儲存程式。'), findsOneWidget);
+      expect(find.textContaining('ActivityNotFoundException'), findsNothing);
+
+      // PlatformException(access_denied) -> access denied message, no raw exception text.
+      writer.errorToThrow = PlatformException(
+        code: 'access_denied',
+        message: 'java.lang.SecurityException: Permission Denial',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('export-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('沒有這個資料夾的寫入權限，請改選其他資料夾。'), findsOneWidget);
+      expect(find.textContaining('SecurityException'), findsNothing);
     },
   );
 }

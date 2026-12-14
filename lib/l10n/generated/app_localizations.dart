@@ -4488,6 +4488,18 @@ abstract class AppLocalizations {
   /// **'Permission denied for this folder. Choose another folder.'**
   String get exportErrorAccessDenied;
 
+  /// Localized error shown when the device has no document picker available to save the export.
+  ///
+  /// In en, this message translates to:
+  /// **'No file picker is available on this device.'**
+  String get exportErrorPickerUnavailable;
+
+  /// Generic localized error shown when writing an exported file fails without exposing raw platform exception text.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not write the file. Try another location.'**
+  String get exportErrorWriteFailedGeneric;
+
   /// Main document title on the exported PDF sheet.
   ///
   /// In en, this message translates to:

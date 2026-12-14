@@ -421,10 +421,17 @@ class _ExportObservingListDialogState
       return l10n.exportErrorWriteFailed(error.message);
     }
     if (error is PlatformException) {
-      if (error.code == 'access_denied') {
-        return l10n.exportErrorAccessDenied;
+      debugPrint(
+        'Export PlatformException(${error.code}): ${error.message ?? ''}',
+      );
+      switch (error.code) {
+        case 'access_denied':
+          return l10n.exportErrorAccessDenied;
+        case 'unavailable':
+          return l10n.exportErrorPickerUnavailable;
+        default:
+          return l10n.exportErrorWriteFailedGeneric;
       }
-      return l10n.exportErrorWriteFailed(error.message ?? error.code);
     }
     return l10n.exportErrorWriteFailed(error.toString());
   }

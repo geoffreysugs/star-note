@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 d6f51f9（Android SAF `"wt"` 模式安全退回 `"w"` 與 `PlatformException` 固定在地化文案）
+- 問題 1（Android 寫檔失敗顯示原生英文例外與 `"wt"` 模式不支援未退回）：
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`：`onActivityResult` 開啟 SAF 輸出串流時，將 `contentResolver.openOutputStream(uri, "wt")` 包在 `try { ... } catch (_: Exception) { null }` 中，不支援 `"wt"` 的雲端文件提供者拋出例外時可安全退回 `contentResolver.openOutputStream(uri, "w")`。
+  - `lib/l10n/app_{en,zh,zh_TW}.arb`（及重跑 `flutter gen-l10n`）：新增 `exportErrorPickerUnavailable`（「這台裝置沒有可用的檔案儲存程式。」／「No file picker is available on this device.」）與 `exportErrorWriteFailedGeneric`（「無法寫入檔案，請換個位置再試一次。」／「Could not write the file. Try another location.」）。
+  - `lib/features/tonight/export_dialog.dart`：`_friendlyWriteError` 的 `PlatformException` 分支改依 `error.code` 對應固定在地化文案（`access_denied` → `exportErrorAccessDenied`、`unavailable` → `exportErrorPickerUnavailable`、其餘 → `exportErrorWriteFailedGeneric`），原始平台例外僅輸出至 `debugPrint` 不再顯示於畫面。
+  - `test/features/tonight/export_dialog_test.dart`：更新並補齊 `PlatformException` 三種錯誤碼（`write_failed`、`unavailable`、`access_denied`）元件測試，驗證畫面顯示對應在地化文案且不出現 `java.io`／`ActivityNotFoundException`／`SecurityException` 等原文。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 761 項全過、`flutter build windows --debug` 建置成功（Android APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- 待注意：剩餘兩份 `status: open` 審查（`1788b75`、`55c0d8d`）留待後續輪次依序處理。
+
 ## 2026-12-14 — 處理審查 eeb41e1（T2.9 教學中心「怎麼拍這個」配套教學與生命週期、工作流程檢查清單前言）
 - 問題 1（「怎麼拍這個」面板導向與配套教學、深空範例說明與控制器生命週期）：
   - `lib/features/tutorials/target_how_to_image_panel.dart`：改為 `StatefulWidget` 持有單一 `TutorialsController`（`initState` 載入、`dispose` 釋放，不再每次點擊新建未釋放的 controller）；透過 `TutorialLibrary.index.byId` 解析教學名稱，主按鈕改顯示 `查看：{title}`／`Open: {title}`（載入前平順回退至原通用文字）；主按鈕下方以細線分隔並用細線 `TextButton` 列出每一篇 `supportingTutorialIds` 配套教學，點擊直接開啟該篇。

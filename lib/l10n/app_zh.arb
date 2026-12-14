@@ -729,6 +729,8 @@
   "exportErrorWriteFailed": "無法寫入檔案：{reason}",
   "exportErrorFileInUse": "檔案正由其他程式開啟中，請先關閉該檔案後再試。",
   "exportErrorAccessDenied": "沒有這個資料夾的寫入權限，請改選其他資料夾。",
+  "exportErrorPickerUnavailable": "這台裝置沒有可用的檔案儲存程式。",
+  "exportErrorWriteFailedGeneric": "無法寫入檔案，請換個位置再試一次。",
   "exportSheetTitle": "觀測清單與行程表",
   "exportScheduleHeading": "整晚行程表",
   "exportListHeading": "觀測清單",

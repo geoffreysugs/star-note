@@ -3463,6 +3463,14 @@
   "@exportErrorAccessDenied": {
     "description": "Localized error shown when the user lacks write permission for the target folder."
   },
+  "exportErrorPickerUnavailable": "No file picker is available on this device.",
+  "@exportErrorPickerUnavailable": {
+    "description": "Localized error shown when the device has no document picker available to save the export."
+  },
+  "exportErrorWriteFailedGeneric": "Could not write the file. Try another location.",
+  "@exportErrorWriteFailedGeneric": {
+    "description": "Generic localized error shown when writing an exported file fails without exposing raw platform exception text."
+  },
   "exportSheetTitle": "Observing Sheet",
   "@exportSheetTitle": {
     "description": "Main document title on the exported PDF sheet."

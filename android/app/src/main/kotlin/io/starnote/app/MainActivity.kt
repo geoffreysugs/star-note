@@ -481,8 +481,11 @@ class MainActivity : FlutterActivity() {
 
         Thread {
             try {
-                val stream = contentResolver.openOutputStream(uri, "wt")
-                    ?: contentResolver.openOutputStream(uri)
+                val stream = try {
+                    contentResolver.openOutputStream(uri, "wt")
+                } catch (_: Exception) {
+                    null
+                } ?: contentResolver.openOutputStream(uri, "w")
                     ?: throw java.io.IOException("Unable to open destination stream")
                 stream.use { out ->
                     out.write(bytes)

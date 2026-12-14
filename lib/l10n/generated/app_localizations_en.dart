@@ -2522,6 +2522,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Permission denied for this folder. Choose another folder.';
 
   @override
+  String get exportErrorPickerUnavailable =>
+      'No file picker is available on this device.';
+
+  @override
+  String get exportErrorWriteFailedGeneric =>
+      'Could not write the file. Try another location.';
+
+  @override
   String get exportSheetTitle => 'Observing Sheet';
 
   @override

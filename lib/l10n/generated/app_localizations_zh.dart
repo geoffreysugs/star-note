@@ -2416,6 +2416,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportErrorAccessDenied => '沒有這個資料夾的寫入權限，請改選其他資料夾。';
 
   @override
+  String get exportErrorPickerUnavailable => '這台裝置沒有可用的檔案儲存程式。';
+
+  @override
+  String get exportErrorWriteFailedGeneric => '無法寫入檔案，請換個位置再試一次。';
+
+  @override
   String get exportSheetTitle => '觀測清單與行程表';
 
   @override
@@ -5194,6 +5200,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exportErrorAccessDenied => '沒有這個資料夾的寫入權限，請改選其他資料夾。';
+
+  @override
+  String get exportErrorPickerUnavailable => '這台裝置沒有可用的檔案儲存程式。';
+
+  @override
+  String get exportErrorWriteFailedGeneric => '無法寫入檔案，請換個位置再試一次。';
 
   @override
   String get exportSheetTitle => '觀測清單與行程表';
