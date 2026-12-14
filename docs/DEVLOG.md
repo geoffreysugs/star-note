@@ -2,6 +2,26 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.10 App 內版本檢查
+- 核心版本檢查模組（`lib/core/update/`）：
+  - `app_version.dart`：`AppVersion` 實作 SemVer 2.0.0 語意版號與前置版（pre-release）／建置號（build）比對，`currentRaw` 與 `pubspec.yaml` 版本由單元測試鎖定同步；遠端未帶 `+build` 時不誤判同核心版本為新版。
+  - `update_manifest.dart`：`UpdateManifest` 嚴格解析 Star Note 雙語 JSON 清單與 GitHub Releases `/releases/latest` API，拒絕 draft 與非 `https://`、含帳密或空白的下載連結，並限制更新說明最大長度為 4000 字元。
+  - `update_settings.dart`、`update_store.dart`：`UpdateUrlValidator`、`UpdateSettings`（支援編譯期 `--dart-define=STAR_NOTE_UPDATE_URL` 與使用者自訂網址，預設未配置）與 `FileUpdateStore`（原子寫入 `update.json`，損毀檔案改名保留）。
+  - `update_checker.dart`：`UpdateChecker` 透過 `dart:io` `HttpClient` 強制初始請求與最多 3 次重新導向皆為 `https://`、設定連線／請求逾時與 256 KiB 回應大小上限；具備 24 小時自動檢查節流、併發去重、未設定靜默略過與離線靜默降級；絕不自動下載或執行任何二進位檔。
+  - `external_link.dart` + 原生通道（`windows/runner/flutter_window.h`、`windows/runner/flutter_window.cpp`、`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：免外掛新增 `io.starnote/links` 通道之 `openExternalUrl`，Dart 與原生端雙重驗證 `https://` 後分別以 Windows `ShellExecuteW` 與 Android `Intent(ACTION_VIEW)` 開啟外部瀏覽器。
+- 介面與設定整合（`lib/features/settings/update_controller.dart`、`lib/features/settings/update_widgets.dart`、`lib/features/settings/display_page.dart`、`lib/features/tonight/tonight_page.dart`、`lib/app.dart`、`lib/main.dart`）：
+  - `TonightPage` 頂部嵌入 `UpdateBanner`：僅於確實有新版且未略過該版時以 1px 黃銅細框非侵入式呈現，提供「查看更新說明」與「略過此版」。
+  - `showUpdateDetailsDialog` 呈現版號對照、依語系選擇的更新說明、安全說明、外部下載連結與「開啟下載頁／複製連結」按鈕（開啟失敗時提供手動複製指引）。
+  - `DisplayPage` 新增「關於與版本檢查」區塊（`AboutUpdateSection`），顯示目前版本、檢查狀態、上次檢查時間、手動「檢查更新」、啟動自動檢查開關與 HTTPS 檢查網址設定對話框。
+- 多語系與測試（`lib/l10n/app_{en,zh,zh_TW}.arb`、`test/core/update/`、`test/features/settings/update_ui_test.dart`）：
+  - 補齊中英三份 ARB 並重產 l10n；新增 26 項單元、mock HTTP、元件與 360dp／1440px 紅光逐像素測試。
+- DESIGN.md 審美檢查清單：
+  - 灰階層次清楚：橫幅與設定區塊沿用 1px 細線框、2–4px 小圓角、零陰影與明確字級階層。
+  - 僅使用單一黃銅色強調色、無純裝飾元素、無驚嘆號或 emoji、版號與時間戳採等寬數字。
+  - 紅光模式於 360dp 與 1440px 逐像素驗證零綠藍通道通過。
+- 待注意：公開發布網址仍待使用者決定（BLOCKERS B14）；決定後可於 Release 建置傳入 `--dart-define=STAR_NOTE_UPDATE_URL=https://...` 或於設定中填寫。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 通過、`flutter analyze` 無問題、`flutter test` 674 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 ed6be57（保留目標詳細頁器材極限提示與修正三筆光譜解說事實）
 - 保留器材／天況極限提示（`lib/features/tonight/tonight_format.dart`、`lib/features/tonight/target_detail_page.dart`）：
   - 新增 `TonightFormat.conditionHint`，在非太陽系目標 `!target.isVisible`（`targetExpectBelowLimit`）或深空天體 `bestScore < 55`（`targetExpectDsoHard`）時回傳當晚條件警語，其餘舒適條件或太陽系天體／可見恆星回傳 `null`。

@@ -68,6 +68,18 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        // Validated external HTTPS link launcher (lib/core/update/external_link.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/links")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "openExternalUrl" -> {
+                        val rawUrl = call.argument<String>("url")?.trim()
+                        result.success(openExternalHttpsUrl(rawUrl))
+                    }
+                    else -> result.notImplemented()
+                }
+            }
     }
 
     override fun onDestroy() {
@@ -76,6 +88,29 @@ class MainActivity : FlutterActivity() {
         pendingPermissionResult = null
         requestedWithRationale = false
         super.onDestroy()
+    }
+
+    private fun openExternalHttpsUrl(rawUrl: String?): Boolean {
+        if (rawUrl.isNullOrBlank() || rawUrl.any { it.isWhitespace() }) {
+            return false
+        }
+        val uri = try {
+            Uri.parse(rawUrl)
+        } catch (_: Exception) {
+            return false
+        }
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.host.isNullOrBlank()) {
+            return false
+        }
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun hasFinePermission(): Boolean {

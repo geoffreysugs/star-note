@@ -2980,5 +2980,172 @@
   "spectrumNoteHiiRegion": "Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.",
   "@spectrumNoteHiiRegion": {
     "description": "Beginner observing note for an H II region."
+  },
+  "updateSectionHeading": "About & updates",
+  "@updateSectionHeading": {
+    "description": "Section heading in Display/Settings for current version and in-app update check."
+  },
+  "updateCurrentVersionLabel": "Installed version",
+  "@updateCurrentVersionLabel": {
+    "description": "Label for the currently installed Star Note version."
+  },
+  "updateStatusUnconfigured": "No public update URL is configured yet. Startup checks stay silent.",
+  "@updateStatusUnconfigured": {
+    "description": "Status line when no update check URL is configured."
+  },
+  "updateStatusIdle": "Not checked yet.",
+  "@updateStatusIdle": {
+    "description": "Status line before any update check has run."
+  },
+  "updateStatusChecking": "Checking for updates…",
+  "@updateStatusChecking": {
+    "description": "Status line while an HTTPS update check is in flight."
+  },
+  "updateStatusUpToDate": "You are on the latest version.",
+  "@updateStatusUpToDate": {
+    "description": "Status line when installed version matches or exceeds remote version."
+  },
+  "updateStatusAvailable": "Version {version} is available.",
+  "@updateStatusAvailable": {
+    "description": "Status line when a newer version is available.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateStatusOffline": "Could not reach the update server. You can keep observing offline and try again later.",
+  "@updateStatusOffline": {
+    "description": "Status line when a manual update check fails due to network or server error."
+  },
+  "updateLastChecked": "Last checked: {timestamp}",
+  "@updateLastChecked": {
+    "description": "Shows the UTC or local timestamp of the last completed update check.",
+    "placeholders": {
+      "timestamp": {
+        "type": "String"
+      }
+    }
+  },
+  "updateCheckNow": "Check for updates",
+  "@updateCheckNow": {
+    "description": "Button to manually trigger an update check."
+  },
+  "updateViewDetails": "Release details",
+  "@updateViewDetails": {
+    "description": "Button opening the release notes and download link dialog."
+  },
+  "updateAutoCheckTitle": "Check automatically on startup",
+  "@updateAutoCheckTitle": {
+    "description": "Setting label for automatic throttled startup update checks."
+  },
+  "updateAutoCheckDesc": "Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.",
+  "@updateAutoCheckDesc": {
+    "description": "Setting description for automatic startup update checks."
+  },
+  "updateUrlLabel": "Update check URL",
+  "@updateUrlLabel": {
+    "description": "Setting label for the HTTPS update manifest URL."
+  },
+  "updateUrlNotSet": "Not configured",
+  "@updateUrlNotSet": {
+    "description": "Shown when no update check URL is configured."
+  },
+  "updateUrlEdit": "Configure",
+  "@updateUrlEdit": {
+    "description": "Button to open the update URL configuration dialog."
+  },
+  "updateUrlDialogTitle": "Update check URL",
+  "@updateUrlDialogTitle": {
+    "description": "Dialog title for setting the HTTPS update check URL."
+  },
+  "updateUrlDialogHint": "https://example.org/star-note/latest.json",
+  "@updateUrlDialogHint": {
+    "description": "Input placeholder for the HTTPS update check URL."
+  },
+  "updateUrlDialogHelper": "Accepts an HTTPS Star Note manifest JSON or GitHub latest-release API URL. Leave blank to disable checks. Star Note never downloads or runs installers automatically.",
+  "@updateUrlDialogHelper": {
+    "description": "Helper text explaining accepted URL formats and safety guarantee."
+  },
+  "updateUrlInvalid": "Enter a valid https:// URL without spaces or embedded credentials, or leave blank to clear.",
+  "@updateUrlInvalid": {
+    "description": "Validation error when the entered update URL is not valid HTTPS."
+  },
+  "updateUrlClear": "Clear",
+  "@updateUrlClear": {
+    "description": "Button in the update URL dialog to clear the configured URL."
+  },
+  "updateBannerTitle": "Update available: v{current} → v{latest}",
+  "@updateBannerTitle": {
+    "description": "Non-intrusive home banner headline when a newer version is available.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "updateBannerDismiss": "Skip this version",
+  "@updateBannerDismiss": {
+    "description": "Button dismissing the home update banner for the current remote version."
+  },
+  "updateDialogTitle": "Star Note v{version}",
+  "@updateDialogTitle": {
+    "description": "Dialog title showing the available release version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDialogVersionCompare": "Installed v{current} · Latest v{latest}",
+  "@updateDialogVersionCompare": {
+    "description": "Compact version comparison line inside the update details dialog.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDialogNotesHeading": "Release notes",
+  "@updateDialogNotesHeading": {
+    "description": "Heading above release notes in the update details dialog."
+  },
+  "updateDialogNoNotes": "No release notes were included with this version.",
+  "@updateDialogNoNotes": {
+    "description": "Fallback text when the remote manifest has no release notes."
+  },
+  "updateDialogSafetyNote": "Star Note only links to the external download page and never downloads or executes files automatically.",
+  "@updateDialogSafetyNote": {
+    "description": "Security note inside the update details dialog."
+  },
+  "updateOpenDownload": "Open download page",
+  "@updateOpenDownload": {
+    "description": "Primary action opening the validated external HTTPS download URL."
+  },
+  "updateCopyLink": "Copy link",
+  "@updateCopyLink": {
+    "description": "Secondary action copying the validated external HTTPS download URL."
+  },
+  "updateLinkCopied": "Download link copied to clipboard.",
+  "@updateLinkCopied": {
+    "description": "Confirmation message after copying the download URL."
+  },
+  "updateOpenLinkFailed": "Could not open the browser automatically. Copy the link below to open it manually.",
+  "@updateOpenLinkFailed": {
+    "description": "Fallback message when the OS could not open the external link."
+  },
+  "updateSettingsReadFailed": "Saved update settings could not be read and were set aside. Using defaults.",
+  "@updateSettingsReadFailed": {
+    "description": "Notice when update.json was corrupt and moved aside."
+  },
+  "updateSettingsSaveFailed": "Could not save update settings to disk.",
+  "@updateSettingsSaveFailed": {
+    "description": "Notice when writing update.json failed."
   }
 }

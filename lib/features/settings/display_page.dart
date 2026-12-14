@@ -7,6 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'display_controller.dart';
+import 'update_widgets.dart';
 
 /// Display preferences screen: night / paper / red-light appearance,
 /// adjustable red-light brightness, and large-text observing mode.
@@ -186,6 +187,8 @@ class DisplayPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(height: 24),
+                    const AboutUpdateSection(),
                   ],
                 ),
               ),

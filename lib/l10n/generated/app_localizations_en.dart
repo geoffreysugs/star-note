@@ -2181,4 +2181,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get spectrumNoteHiiRegion =>
       'Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.';
+
+  @override
+  String get updateSectionHeading => 'About & updates';
+
+  @override
+  String get updateCurrentVersionLabel => 'Installed version';
+
+  @override
+  String get updateStatusUnconfigured =>
+      'No public update URL is configured yet. Startup checks stay silent.';
+
+  @override
+  String get updateStatusIdle => 'Not checked yet.';
+
+  @override
+  String get updateStatusChecking => 'Checking for updates…';
+
+  @override
+  String get updateStatusUpToDate => 'You are on the latest version.';
+
+  @override
+  String updateStatusAvailable(String version) {
+    return 'Version $version is available.';
+  }
+
+  @override
+  String get updateStatusOffline =>
+      'Could not reach the update server. You can keep observing offline and try again later.';
+
+  @override
+  String updateLastChecked(String timestamp) {
+    return 'Last checked: $timestamp';
+  }
+
+  @override
+  String get updateCheckNow => 'Check for updates';
+
+  @override
+  String get updateViewDetails => 'Release details';
+
+  @override
+  String get updateAutoCheckTitle => 'Check automatically on startup';
+
+  @override
+  String get updateAutoCheckDesc =>
+      'Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.';
+
+  @override
+  String get updateUrlLabel => 'Update check URL';
+
+  @override
+  String get updateUrlNotSet => 'Not configured';
+
+  @override
+  String get updateUrlEdit => 'Configure';
+
+  @override
+  String get updateUrlDialogTitle => 'Update check URL';
+
+  @override
+  String get updateUrlDialogHint => 'https://example.org/star-note/latest.json';
+
+  @override
+  String get updateUrlDialogHelper =>
+      'Accepts an HTTPS Star Note manifest JSON or GitHub latest-release API URL. Leave blank to disable checks. Star Note never downloads or runs installers automatically.';
+
+  @override
+  String get updateUrlInvalid =>
+      'Enter a valid https:// URL without spaces or embedded credentials, or leave blank to clear.';
+
+  @override
+  String get updateUrlClear => 'Clear';
+
+  @override
+  String updateBannerTitle(String current, String latest) {
+    return 'Update available: v$current → v$latest';
+  }
+
+  @override
+  String get updateBannerDismiss => 'Skip this version';
+
+  @override
+  String updateDialogTitle(String version) {
+    return 'Star Note v$version';
+  }
+
+  @override
+  String updateDialogVersionCompare(String current, String latest) {
+    return 'Installed v$current · Latest v$latest';
+  }
+
+  @override
+  String get updateDialogNotesHeading => 'Release notes';
+
+  @override
+  String get updateDialogNoNotes =>
+      'No release notes were included with this version.';
+
+  @override
+  String get updateDialogSafetyNote =>
+      'Star Note only links to the external download page and never downloads or executes files automatically.';
+
+  @override
+  String get updateOpenDownload => 'Open download page';
+
+  @override
+  String get updateCopyLink => 'Copy link';
+
+  @override
+  String get updateLinkCopied => 'Download link copied to clipboard.';
+
+  @override
+  String get updateOpenLinkFailed =>
+      'Could not open the browser automatically. Copy the link below to open it manually.';
+
+  @override
+  String get updateSettingsReadFailed =>
+      'Saved update settings could not be read and were set aside. Using defaults.';
+
+  @override
+  String get updateSettingsSaveFailed =>
+      'Could not save update settings to disk.';
 }

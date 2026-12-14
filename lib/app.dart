@@ -16,6 +16,7 @@ import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
+import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/spectrum/spectrum_controller.dart';
 import 'features/tonight/tonight_controller.dart';
@@ -39,6 +40,7 @@ class StarNoteApp extends StatefulWidget {
     this.solarController,
     this.spectrumController,
     this.targetNotesController,
+    this.updateController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -75,6 +77,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Pre-generated target notes controller (Messier + spectral representative stars).
   final TargetNotesController? targetNotesController;
+
+  /// In-app version check controller; in memory and unconfigured when omitted.
+  final UpdateController? updateController;
 
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
@@ -125,6 +130,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
   late final TargetNotesController _targetNotes =
       widget.targetNotesController ??
       (TargetNotesController(reader: widget.contentReader)..load());
+  late final UpdateController _update =
+      widget.updateController ?? UpdateController();
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -164,6 +171,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.targetNotesController == null) {
       _targetNotes.dispose();
+    }
+    if (widget.updateController == null) {
+      _update.dispose();
     }
     super.dispose();
   }
@@ -221,7 +231,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                         controller: _spectrum,
                         child: TargetNotesScope(
                           controller: _targetNotes,
-                          child: child ?? const SizedBox.shrink(),
+                          child: UpdateScope(
+                            controller: _update,
+                            child: child ?? const SizedBox.shrink(),
+                          ),
                         ),
                       ),
                     ),

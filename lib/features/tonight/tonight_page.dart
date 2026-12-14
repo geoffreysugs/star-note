@@ -18,6 +18,7 @@ import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
+import '../settings/update_widgets.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
 import 'target_detail_page.dart';
@@ -288,16 +289,24 @@ class _TonightPageState extends State<TonightPage> {
                   const SizedBox(width: 4),
                 ],
               ),
-              body: site == null
-                  ? _EmptySiteView(equipmentBook: eqBook)
-                  : _TonightBody(
-                      site: site,
-                      equipmentBook: eqBook,
-                      state: state,
-                      controller: _controller,
-                      now: widget.now,
-                      liveNow: widget.liveNow,
-                    ),
+              body: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  const UpdateBanner(),
+                  Expanded(
+                    child: site == null
+                        ? _EmptySiteView(equipmentBook: eqBook)
+                        : _TonightBody(
+                            site: site,
+                            equipmentBook: eqBook,
+                            state: state,
+                            controller: _controller,
+                            now: widget.now,
+                            liveNow: widget.liveNow,
+                          ),
+                  ),
+                ],
+              ),
             );
           },
         );

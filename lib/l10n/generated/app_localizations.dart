@@ -3911,6 +3911,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Extended star-forming nebula dominated by Hα, [O III], and Hβ emission. Use a slit spectrograph to isolate clean 1-D emission lines.'**
   String get spectrumNoteHiiRegion;
+
+  /// Section heading in Display/Settings for current version and in-app update check.
+  ///
+  /// In en, this message translates to:
+  /// **'About & updates'**
+  String get updateSectionHeading;
+
+  /// Label for the currently installed Star Note version.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version'**
+  String get updateCurrentVersionLabel;
+
+  /// Status line when no update check URL is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'No public update URL is configured yet. Startup checks stay silent.'**
+  String get updateStatusUnconfigured;
+
+  /// Status line before any update check has run.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet.'**
+  String get updateStatusIdle;
+
+  /// Status line while an HTTPS update check is in flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get updateStatusChecking;
+
+  /// Status line when installed version matches or exceeds remote version.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the latest version.'**
+  String get updateStatusUpToDate;
+
+  /// Status line when a newer version is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available.'**
+  String updateStatusAvailable(String version);
+
+  /// Status line when a manual update check fails due to network or server error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the update server. You can keep observing offline and try again later.'**
+  String get updateStatusOffline;
+
+  /// Shows the UTC or local timestamp of the last completed update check.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked: {timestamp}'**
+  String updateLastChecked(String timestamp);
+
+  /// Button to manually trigger an update check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheckNow;
+
+  /// Button opening the release notes and download link dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Release details'**
+  String get updateViewDetails;
+
+  /// Setting label for automatic throttled startup update checks.
+  ///
+  /// In en, this message translates to:
+  /// **'Check automatically on startup'**
+  String get updateAutoCheckTitle;
+
+  /// Setting description for automatic startup update checks.
+  ///
+  /// In en, this message translates to:
+  /// **'Queries the configured HTTPS endpoint at most once every 24 hours; stays silent when offline or unconfigured.'**
+  String get updateAutoCheckDesc;
+
+  /// Setting label for the HTTPS update manifest URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check URL'**
+  String get updateUrlLabel;
+
+  /// Shown when no update check URL is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get updateUrlNotSet;
+
+  /// Button to open the update URL configuration dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure'**
+  String get updateUrlEdit;
+
+  /// Dialog title for setting the HTTPS update check URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check URL'**
+  String get updateUrlDialogTitle;
+
+  /// Input placeholder for the HTTPS update check URL.
+  ///
+  /// In en, this message translates to:
+  /// **'https://example.org/star-note/latest.json'**
+  String get updateUrlDialogHint;
+
+  /// Helper text explaining accepted URL formats and safety guarantee.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepts an HTTPS Star Note manifest JSON or GitHub latest-release API URL. Leave blank to disable checks. Star Note never downloads or runs installers automatically.'**
+  String get updateUrlDialogHelper;
+
+  /// Validation error when the entered update URL is not valid HTTPS.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid https:// URL without spaces or embedded credentials, or leave blank to clear.'**
+  String get updateUrlInvalid;
+
+  /// Button in the update URL dialog to clear the configured URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get updateUrlClear;
+
+  /// Non-intrusive home banner headline when a newer version is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available: v{current} → v{latest}'**
+  String updateBannerTitle(String current, String latest);
+
+  /// Button dismissing the home update banner for the current remote version.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this version'**
+  String get updateBannerDismiss;
+
+  /// Dialog title showing the available release version.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note v{version}'**
+  String updateDialogTitle(String version);
+
+  /// Compact version comparison line inside the update details dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed v{current} · Latest v{latest}'**
+  String updateDialogVersionCompare(String current, String latest);
+
+  /// Heading above release notes in the update details dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Release notes'**
+  String get updateDialogNotesHeading;
+
+  /// Fallback text when the remote manifest has no release notes.
+  ///
+  /// In en, this message translates to:
+  /// **'No release notes were included with this version.'**
+  String get updateDialogNoNotes;
+
+  /// Security note inside the update details dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note only links to the external download page and never downloads or executes files automatically.'**
+  String get updateDialogSafetyNote;
+
+  /// Primary action opening the validated external HTTPS download URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Open download page'**
+  String get updateOpenDownload;
+
+  /// Secondary action copying the validated external HTTPS download URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get updateCopyLink;
+
+  /// Confirmation message after copying the download URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Download link copied to clipboard.'**
+  String get updateLinkCopied;
+
+  /// Fallback message when the OS could not open the external link.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the browser automatically. Copy the link below to open it manually.'**
+  String get updateOpenLinkFailed;
+
+  /// Notice when update.json was corrupt and moved aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved update settings could not be read and were set aside. Using defaults.'**
+  String get updateSettingsReadFailed;
+
+  /// Notice when writing update.json failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save update settings to disk.'**
+  String get updateSettingsSaveFailed;
 }
 
 class _AppLocalizationsDelegate

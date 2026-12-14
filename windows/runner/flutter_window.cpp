@@ -1,9 +1,50 @@
 #include "flutter_window.h"
 
+#include <shellapi.h>
+
+#include <algorithm>
+#include <cctype>
 #include <optional>
 #include <string>
 
 #include "flutter/generated_plugin_registrant.h"
+
+namespace {
+
+bool IsSafeHttpsUrl(const std::string& url) {
+  if (url.size() < 9 || url.size() > 2048) {
+    return false;
+  }
+  std::string prefix = url.substr(0, 8);
+  std::transform(prefix.begin(), prefix.end(), prefix.begin(),
+                 [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+  if (prefix != "https://") {
+    return false;
+  }
+  for (unsigned char c : url) {
+    if (c <= 0x20 || c == 0x7F) {
+      return false;
+    }
+  }
+  return true;
+}
+
+std::wstring Utf8ToWide(const std::string& input) {
+  if (input.empty()) {
+    return std::wstring();
+  }
+  int len = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, input.data(),
+                                static_cast<int>(input.size()), nullptr, 0);
+  if (len <= 0) {
+    return std::wstring();
+  }
+  std::wstring out(static_cast<size_t>(len), L'\0');
+  MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, input.data(),
+                      static_cast<int>(input.size()), out.data(), len);
+  return out;
+}
+
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -68,6 +109,44 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
+  links_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "io.starnote/links",
+          &flutter::StandardMethodCodec::GetInstance());
+  links_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() == "openExternalUrl") {
+          std::string url;
+          const auto* args = call.arguments();
+          if (const auto* map = std::get_if<flutter::EncodableMap>(args)) {
+            auto it = map->find(flutter::EncodableValue("url"));
+            if (it != map->end()) {
+              if (const auto* val = std::get_if<std::string>(&it->second)) {
+                url = *val;
+              }
+            }
+          }
+          if (!IsSafeHttpsUrl(url)) {
+            result->Success(flutter::EncodableValue(false));
+            return;
+          }
+          std::wstring wide_url = Utf8ToWide(url);
+          if (wide_url.empty()) {
+            result->Success(flutter::EncodableValue(false));
+            return;
+          }
+          HINSTANCE opened = ShellExecuteW(
+              GetHandle(), L"open", wide_url.c_str(), nullptr, nullptr,
+              SW_SHOWNORMAL);
+          bool ok = reinterpret_cast<INT_PTR>(opened) > 32;
+          result->Success(flutter::EncodableValue(ok));
+          return;
+        }
+        result->NotImplemented();
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -83,6 +162,10 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (links_channel_) {
+    links_channel_->SetMethodCallHandler(nullptr);
+    links_channel_ = nullptr;
+  }
   if (window_channel_) {
     window_channel_->SetMethodCallHandler(nullptr);
     window_channel_ = nullptr;

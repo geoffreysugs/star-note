@@ -2091,6 +2091,119 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get spectrumNoteHiiRegion =>
       '延伸恆星形成區，以 Hα、[O III] 與 Hβ 發射線為主，需搭配狹縫光譜儀才能取得乾淨的一維光譜。';
+
+  @override
+  String get updateSectionHeading => '關於與版本檢查';
+
+  @override
+  String get updateCurrentVersionLabel => '目前版本';
+
+  @override
+  String get updateStatusUnconfigured => '尚未設定公開發布檢查網址，啟動時會靜默略過。';
+
+  @override
+  String get updateStatusIdle => '尚未檢查更新。';
+
+  @override
+  String get updateStatusChecking => '正在檢查更新…';
+
+  @override
+  String get updateStatusUpToDate => '目前已是最新版本。';
+
+  @override
+  String updateStatusAvailable(String version) {
+    return '已有新版本 $version 可供下載。';
+  }
+
+  @override
+  String get updateStatusOffline => '目前無法連線至更新伺服器，離線仍可正常觀測，稍後再試即可。';
+
+  @override
+  String updateLastChecked(String timestamp) {
+    return '上次檢查：$timestamp';
+  }
+
+  @override
+  String get updateCheckNow => '檢查更新';
+
+  @override
+  String get updateViewDetails => '查看更新說明';
+
+  @override
+  String get updateAutoCheckTitle => '啟動時自動檢查更新';
+
+  @override
+  String get updateAutoCheckDesc => '已設定 HTTPS 網址時每 24 小時最多查詢一次；離線或未設定時靜默略過。';
+
+  @override
+  String get updateUrlLabel => '版本檢查網址';
+
+  @override
+  String get updateUrlNotSet => '未設定';
+
+  @override
+  String get updateUrlEdit => '設定';
+
+  @override
+  String get updateUrlDialogTitle => '設定版本檢查網址';
+
+  @override
+  String get updateUrlDialogHint => 'https://example.org/star-note/latest.json';
+
+  @override
+  String get updateUrlDialogHelper =>
+      '接受 HTTPS 格式的 Star Note 版本清單 JSON 或 GitHub latest release API 網址；留空則停用檢查。本程式不會自動下載或執行安裝檔。';
+
+  @override
+  String get updateUrlInvalid => '請輸入有效的 https:// 網址（不可含空白或帳密資訊），或留空以清除。';
+
+  @override
+  String get updateUrlClear => '清除';
+
+  @override
+  String updateBannerTitle(String current, String latest) {
+    return '有新版本可用：v$current → v$latest';
+  }
+
+  @override
+  String get updateBannerDismiss => '略過此版';
+
+  @override
+  String updateDialogTitle(String version) {
+    return 'Star Note v$version';
+  }
+
+  @override
+  String updateDialogVersionCompare(String current, String latest) {
+    return '目前 v$current · 最新 v$latest';
+  }
+
+  @override
+  String get updateDialogNotesHeading => '更新說明';
+
+  @override
+  String get updateDialogNoNotes => '此版本未附帶更新說明。';
+
+  @override
+  String get updateDialogSafetyNote => '觀星手帖僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
+
+  @override
+  String get updateOpenDownload => '開啟下載頁';
+
+  @override
+  String get updateCopyLink => '複製連結';
+
+  @override
+  String get updateLinkCopied => '已複製下載連結。';
+
+  @override
+  String get updateOpenLinkFailed => '無法自動開啟瀏覽器，請複製下方連結手動前往。';
+
+  @override
+  String get updateSettingsReadFailed => '無法讀取先前的版本檢查設定，已改名保留並回復預設值。';
+
+  @override
+  String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4179,4 +4292,117 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get spectrumNoteHiiRegion =>
       '延伸恆星形成區，以 Hα、[O III] 與 Hβ 發射線為主，需搭配狹縫光譜儀才能取得乾淨的一維光譜。';
+
+  @override
+  String get updateSectionHeading => '關於與版本檢查';
+
+  @override
+  String get updateCurrentVersionLabel => '目前版本';
+
+  @override
+  String get updateStatusUnconfigured => '尚未設定公開發布檢查網址，啟動時會靜默略過。';
+
+  @override
+  String get updateStatusIdle => '尚未檢查更新。';
+
+  @override
+  String get updateStatusChecking => '正在檢查更新…';
+
+  @override
+  String get updateStatusUpToDate => '目前已是最新版本。';
+
+  @override
+  String updateStatusAvailable(String version) {
+    return '已有新版本 $version 可供下載。';
+  }
+
+  @override
+  String get updateStatusOffline => '目前無法連線至更新伺服器，離線仍可正常觀測，稍後再試即可。';
+
+  @override
+  String updateLastChecked(String timestamp) {
+    return '上次檢查：$timestamp';
+  }
+
+  @override
+  String get updateCheckNow => '檢查更新';
+
+  @override
+  String get updateViewDetails => '查看更新說明';
+
+  @override
+  String get updateAutoCheckTitle => '啟動時自動檢查更新';
+
+  @override
+  String get updateAutoCheckDesc => '已設定 HTTPS 網址時每 24 小時最多查詢一次；離線或未設定時靜默略過。';
+
+  @override
+  String get updateUrlLabel => '版本檢查網址';
+
+  @override
+  String get updateUrlNotSet => '未設定';
+
+  @override
+  String get updateUrlEdit => '設定';
+
+  @override
+  String get updateUrlDialogTitle => '設定版本檢查網址';
+
+  @override
+  String get updateUrlDialogHint => 'https://example.org/star-note/latest.json';
+
+  @override
+  String get updateUrlDialogHelper =>
+      '接受 HTTPS 格式的 Star Note 版本清單 JSON 或 GitHub latest release API 網址；留空則停用檢查。本程式不會自動下載或執行安裝檔。';
+
+  @override
+  String get updateUrlInvalid => '請輸入有效的 https:// 網址（不可含空白或帳密資訊），或留空以清除。';
+
+  @override
+  String get updateUrlClear => '清除';
+
+  @override
+  String updateBannerTitle(String current, String latest) {
+    return '有新版本可用：v$current → v$latest';
+  }
+
+  @override
+  String get updateBannerDismiss => '略過此版';
+
+  @override
+  String updateDialogTitle(String version) {
+    return 'Star Note v$version';
+  }
+
+  @override
+  String updateDialogVersionCompare(String current, String latest) {
+    return '目前 v$current · 最新 v$latest';
+  }
+
+  @override
+  String get updateDialogNotesHeading => '更新說明';
+
+  @override
+  String get updateDialogNoNotes => '此版本未附帶更新說明。';
+
+  @override
+  String get updateDialogSafetyNote => '觀星手帖僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
+
+  @override
+  String get updateOpenDownload => '開啟下載頁';
+
+  @override
+  String get updateCopyLink => '複製連結';
+
+  @override
+  String get updateLinkCopied => '已複製下載連結。';
+
+  @override
+  String get updateOpenLinkFailed => '無法自動開啟瀏覽器，請複製下方連結手動前往。';
+
+  @override
+  String get updateSettingsReadFailed => '無法讀取先前的版本檢查設定，已改名保留並回復預設值。';
+
+  @override
+  String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
 }

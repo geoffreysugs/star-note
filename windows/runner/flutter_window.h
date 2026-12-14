@@ -34,6 +34,10 @@ class FlutterWindow : public Win32Window {
   // Platform channel for window chrome (title-bar dark/light mode).
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       window_channel_;
+
+  // Platform channel for opening validated external HTTPS links.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      links_channel_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_
