@@ -82,5 +82,5 @@
 - [x] 1788b75 T2.13 P2 v1.0 四主模組頂層導覽整合、DESIGN.md UI 審美全面檢查與 Windows 實機截圖驗收（lib/features/shell/、lib/app.dart、lib/features/tonight|solar|spectrum|tutorials/、lib/l10n/、test/features/shell/、test/ui/design_audit_test.dart、test/features/location/locations_page_test.dart、integration_test/p2_screenshots_test.dart、test_driver/p2_screenshots.dart、docs/screenshots/p2/） → 2026-12-14-1788b75.md
 - [x] 55c0d8d 處理審查 db8cbd1（天氣隱私開關與 0.01° 座標模糊、Open-Meteo CC BY 4.0 標示、評分雲量去重複、SCORING.md 與離線自動重試） [important] → 2026-12-14-55c0d8d.md
 - [x] 466138a 處理審查 eeb41e1（教學中心「怎麼拍這個」具名與配套教學按鈕、控制器生命週期、深空範例說明與工作流程檢查清單前言） → 2026-12-14-466138a.md
-- [ ] 7dde77d 處理審查 d6f51f9（Android SAF "wt" 模式安全退回 "w" 與 PlatformException 固定在地化文案）
-- [ ] 89df0b5 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空）
+- [x] 7dde77d 處理審查 d6f51f9（Android SAF "wt" 模式安全退回 "w" 與 PlatformException 固定在地化文案） → 2026-12-14-7dde77d.md
+- [x] 89df0b5 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空） → 2026-12-14-89df0b5.md
