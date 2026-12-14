@@ -3,6 +3,10 @@ scripts/STOP
 docs/reviews/.pending/
 .env
 *.key
+*.pfx
+*.p12
+*.cer
+*.snk
 
 # Flutter / Dart
 .dart_tool/

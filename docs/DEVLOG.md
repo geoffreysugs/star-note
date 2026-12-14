@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.11 Windows v1.0 發布打包與安裝程式腳本
+- Inno Setup 6 安裝程式腳本（`packaging/windows/star_note.iss`）：
+  - 採固定 `AppId` GUID 支援覆蓋升級、預設目前使用者安裝（`PrivilegesRequired=lowest` + `PrivilegesRequiredOverridesAllowed=dialog`）、限定 Windows 10 1809+ x64（`MinVersion=10.0.17763`、`ArchitecturesAllowed=x64compatible`），使用專案自繪 `windows/runner/resources/app_icon.ico`，輸出至 `.gitignore` 內的 `build\windows\installer\StarNote-<version>-windows-x64-setup.exe`。
+  - `[Files]` 明確列出 `star_note.exe`、`flutter_windows.dll`、`sn_astro.dll`、`sqlite3.dll`、`data\app.so`、`data\icudtl.dat` 與 `data\flutter_assets\*`，缺任何必要執行期檔案即中止編譯；支援可選 `/DVcRedistDir=...` 附帶 app-local VC++ 執行階段 DLL，並以 `#if FileExists(...)` 自動偵測 `ChineseTraditional.isl` 避免標準 Inno Setup 環境缺檔失敗。
+  - 解除安裝刻意保留 `%APPDATA%\io.starnote\Star Note` 使用者資料；不含任何程式碼簽章憑證或密碼。
+- Release 產物檢查與冒煙測試（`tool/packaging/verify_windows_release.py`、`tool/packaging/test_verify_windows_release.py`、`test/packaging/windows_packaging_test.dart`、`.gitignore`）：
+  - `verify_windows_release.py` 解析 `pubspec.yaml` 比對 `build\windows\x64\runner\Release` 內全部必要 DLL、AOT 檔、資產與字型、拒絕 `.pdb`/`.pfx`/`.p12`/`.key` 混入，並提供 `--smoke-test` 以隔離暫存 `APPDATA` 實際啟動 `star_note.exe` 4 秒確認可正常啟動不崩潰。
+  - `windows_packaging_test.dart`（6 項）鎖定 `star_note.iss` 與 `pubspec.yaml`／`AppVersion.current` 版本號、`windows/CMakeLists.txt` 執行檔名稱、圖示路徑、必要產物、無憑證密碼與文件關鍵章節；`.gitignore` 補上 `*.pfx`、`*.p12`、`*.cer`、`*.snk`。
+- 發布文件（`docs/RELEASE_WINDOWS.md`）：完整記錄建置環境、三處版本同步與測試、`flutter build windows --release` 與 `--dart-define=STAR_NOTE_UPDATE_URL`、產物驗證、Inno Setup 編譯與 VC++ 執行階段選項、SHA-256 校驗碼、未購憑證之 Windows SmartScreen 中英操作指引、資料保留行為與發布前檢查清單。
+- 待注意：本機目前未將 `iscc`（Inno Setup 6）列入指令清單，正式發布前由使用者安裝 Inno Setup 6 後執行 `iscc packaging\windows\star_note.iss` 即可產出安裝檔並實測安裝流程。
+- 驗證：`flutter build windows --release` 通過（49 檔 47.51 MiB）、`verify_windows_release.py --smoke-test` 通過（隔離 `APPDATA` 啟動 4.0s 無錯誤）、`test_verify_windows_release.py` 6 項全過、`dart format` 通過、`flutter analyze` 無問題、`flutter test` 686 項全過、`flutter build windows --debug` 通過。
+
 ## 2026-12-14 — 處理審查 be47a19（T2.10 HTTPS 轉址與大小上限測試、控制器例外防護與隱私文案）
 - HTTPS 轉址與大小上限純函式與測試（`lib/core/update/update_checker.dart`、`test/core/update/update_checker_test.dart`）：
   - 抽出 `UpdateChecker.nextRedirectTarget(current, location, hop)` 與 `UpdateChecker.readCapped(body, limit: maxResponseBytes)`，由 `secureHttpsGet` 直接呼叫；起始非 `https://`、空 host 或含帳密 URL 改於建立 `HttpClient` 前即拒絕並丟出 `HttpException`。
