@@ -514,7 +514,9 @@ function Invoke-Developer {
             Write-Log ("Gemini 額度用完（{0} 重置），改用 agy 的 {1} 開發。" -f $wait.ToString('MM-dd HH:mm'), $AgyDevFallbackModel)
             return Invoke-Agy $TaskPrompt 'dev' $AgyDevFallbackModel
         }
-        Wait-Until $wait 'agy 額度用完（Gemini 與 Claude 都不夠）'; return $null
+        # 最多等一小時就重查：額度可能提早回來（週額度是滾動的），不要一路睡到重置
+        $until = @($wait, (Get-Date).AddHours(1)) | Sort-Object | Select-Object -First 1
+        Wait-Until $until ("agy 額度用完（{0} 重置，每小時重查）" -f $wait.ToString('MM-dd HH:mm')); return $null
     }
     $before = Get-Head
     $r = Invoke-Claude $TaskPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'dev'
