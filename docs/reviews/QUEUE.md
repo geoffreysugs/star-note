@@ -76,3 +76,4 @@
 - [x] 1ae5347 T2.12 Android release 簽章設定（android/key.properties 驗證與 debug 退回警告）、key.properties.example、RELEASE_ANDROID.md 與打包測試 [important] → 2026-12-14-1ae5347.md
 - [x] 3eb0c18 處理審查 1ae5347（RELEASE_ANDROID.md C:\star 切換步驟與隱私摘要、git ls-files 秘密檔追蹤測試） [important] → 2026-12-14-3eb0c18.md
 - [ ] eeb41e1 T2.9〔支線:tutorials〕教學中心介面（`lib/features/tutorials/` 離線瀏覽／篩選／搜尋、Markdown 閱讀頁與 `RedLightFilter` 圖片佔位、工作流程步驟＋檢查清單、疑難排解即時查詢、`TonightPage` 入口、`TargetDetailPage`「怎麼拍這個」、中英 l10n 與 12 項單元／元件／雙尺寸／紅光逐像素測試）
+- [x] 2c4e3c2 T2.8〔支線:export〕觀測清單匯出（CSV UTF-8 BOM 與可列印 A4 天文台帳本 PDF、原子寫檔、TonightPage 匯出對話框、中英 l10n 與 15 項單元／元件／360dp／紅光像素測試）（pubspec.yaml、lib/core/export/、lib/features/tonight/export_dialog.dart、tonight_page.dart、lib/l10n/、test/core/export/、test/features/tonight/export_dialog_test.dart） → 2026-12-14-2c4e3c2.md

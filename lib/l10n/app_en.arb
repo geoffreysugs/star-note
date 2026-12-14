@@ -3148,6 +3148,349 @@
   "@updateSettingsSaveFailed": {
     "description": "Notice when writing update.json failed."
   },
+  "exportButton": "Export",
+  "@exportButton": {
+    "description": "Button on the Tonight screen that opens the export dialog."
+  },
+  "exportDialogTitle": "Export observing list",
+  "@exportDialogTitle": {
+    "description": "Title of the observing list export dialog."
+  },
+  "exportFormatHeading": "Format",
+  "@exportFormatHeading": {
+    "description": "Section heading for choosing CSV or PDF format."
+  },
+  "exportFormatCsvTitle": "CSV spreadsheet (.csv)",
+  "@exportFormatCsvTitle": {
+    "description": "Option label for CSV export."
+  },
+  "exportFormatCsvDesc": "UTF-8 with BOM for Excel, Sheets, or further filtering.",
+  "@exportFormatCsvDesc": {
+    "description": "Short explanation of CSV format."
+  },
+  "exportFormatPdfTitle": "Printable sheet (.pdf)",
+  "@exportFormatPdfTitle": {
+    "description": "Option label for PDF export."
+  },
+  "exportFormatPdfDesc": "A4 observatory logbook layout with schedule, coordinates, and check boxes.",
+  "@exportFormatPdfDesc": {
+    "description": "Short explanation of PDF format."
+  },
+  "exportScopeHeading": "Targets to include",
+  "@exportScopeHeading": {
+    "description": "Section heading for choosing which targets to export."
+  },
+  "exportScopeScheduled": "Scheduled order ({count})",
+  "@exportScopeScheduled": {
+    "description": "Export scope containing only scheduled targets.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportScopeCurrent": "Current list ({count})",
+  "@exportScopeCurrent": {
+    "description": "Export scope matching the current filter and sort.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportScopeAllVisible": "All visible ({count})",
+  "@exportScopeAllVisible": {
+    "description": "Export scope containing all targets above the visibility threshold.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFolderLabel": "Destination folder",
+  "@exportFolderLabel": {
+    "description": "Text field label for the destination directory path."
+  },
+  "exportFileNameLabel": "File name",
+  "@exportFileNameLabel": {
+    "description": "Text field label for the output file name."
+  },
+  "exportAction": "Export file",
+  "@exportAction": {
+    "description": "Primary button that writes the CSV or PDF file."
+  },
+  "exportWorking": "Exporting…",
+  "@exportWorking": {
+    "description": "Button label while generating and writing the export file."
+  },
+  "exportClose": "Close",
+  "@exportClose": {
+    "description": "Dismiss button for the export dialog."
+  },
+  "exportCopyPath": "Copy path",
+  "@exportCopyPath": {
+    "description": "Action button to copy the saved file path to the clipboard."
+  },
+  "exportPathCopied": "File path copied to clipboard.",
+  "@exportPathCopied": {
+    "description": "Confirmation message after copying the saved file path."
+  },
+  "exportSavedSummary": "Saved {count} targets ({size}) to:",
+  "@exportSavedSummary": {
+    "description": "Success summary shown after writing the export file.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportErrorEmptyFolder": "Enter a destination folder path.",
+  "@exportErrorEmptyFolder": {
+    "description": "Validation error when the folder field is blank."
+  },
+  "exportErrorInvalidFileName": "Enter a valid file name.",
+  "@exportErrorInvalidFileName": {
+    "description": "Validation error when the file name is blank or invalid."
+  },
+  "exportErrorWriteFailed": "Could not write the file: {reason}",
+  "@exportErrorWriteFailed": {
+    "description": "Error message when writing the exported file fails.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSheetTitle": "Observing Sheet",
+  "@exportSheetTitle": {
+    "description": "Main document title on the exported PDF sheet."
+  },
+  "exportScheduleHeading": "Scheduled Observing Order",
+  "@exportScheduleHeading": {
+    "description": "Section heading for the scheduled targets table in the PDF."
+  },
+  "exportListHeading": "Observing List",
+  "@exportListHeading": {
+    "description": "Section heading for the full target list in the PDF."
+  },
+  "exportMetaSite": "Site",
+  "@exportMetaSite": {
+    "description": "Metadata cell label for observing site."
+  },
+  "exportMetaDate": "Date",
+  "@exportMetaDate": {
+    "description": "Metadata cell label for observing date."
+  },
+  "exportMetaSky": "Sky & Conditions",
+  "@exportMetaSky": {
+    "description": "Metadata cell label for sky darkness and suitability."
+  },
+  "exportMetaMoon": "Moon",
+  "@exportMetaMoon": {
+    "description": "Metadata cell label for moon phase and rise/set."
+  },
+  "exportMetaEquipment": "Equipment",
+  "@exportMetaEquipment": {
+    "description": "Metadata cell label for active equipment."
+  },
+  "exportMetaScope": "List",
+  "@exportMetaScope": {
+    "description": "Metadata line label for exported target scope."
+  },
+  "exportMoonRise": "Rise {time}",
+  "@exportMoonRise": {
+    "description": "Moonrise clock label on the PDF.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "exportMoonSet": "Set {time}",
+  "@exportMoonSet": {
+    "description": "Moonset clock label on the PDF.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "exportMoonMaxAlt": "Max alt {deg}°",
+  "@exportMoonMaxAlt": {
+    "description": "Fallback moon altitude label when neither rise nor set falls in the window.",
+    "placeholders": {
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTwilightSunset": "Sunset",
+  "@exportTwilightSunset": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightCivilDusk": "Civil dusk",
+  "@exportTwilightCivilDusk": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightNauticalDusk": "Naut. dusk",
+  "@exportTwilightNauticalDusk": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightAstroDusk": "Astro dusk",
+  "@exportTwilightAstroDusk": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightAstroDawn": "Astro dawn",
+  "@exportTwilightAstroDawn": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightNauticalDawn": "Naut. dawn",
+  "@exportTwilightNauticalDawn": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightCivilDawn": "Civil dawn",
+  "@exportTwilightCivilDawn": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportTwilightSunrise": "Sunrise",
+  "@exportTwilightSunrise": {
+    "description": "Short header in the PDF twilight strip."
+  },
+  "exportColOrder": "Order",
+  "@exportColOrder": {
+    "description": "CSV column header for schedule sequence number."
+  },
+  "exportColDesignation": "Designation",
+  "@exportColDesignation": {
+    "description": "CSV/PDF column header for primary catalogue code."
+  },
+  "exportColSecondaryDesignation": "Secondary ID",
+  "@exportColSecondaryDesignation": {
+    "description": "CSV column header for secondary catalogue code."
+  },
+  "exportColName": "Name",
+  "@exportColName": {
+    "description": "CSV column header for target name."
+  },
+  "exportColType": "Type",
+  "@exportColType": {
+    "description": "CSV/PDF column header for object type."
+  },
+  "exportColConstellation": "Constellation",
+  "@exportColConstellation": {
+    "description": "CSV column header for constellation abbreviation."
+  },
+  "exportColMagnitude": "Magnitude",
+  "@exportColMagnitude": {
+    "description": "CSV/PDF column header for visual magnitude."
+  },
+  "exportColSurfaceBrightness": "Surface Brightness",
+  "@exportColSurfaceBrightness": {
+    "description": "CSV column header for mean surface brightness."
+  },
+  "exportColAngularSize": "Angular Size",
+  "@exportColAngularSize": {
+    "description": "CSV column header for angular dimensions."
+  },
+  "exportColRaJ2000": "RA (J2000)",
+  "@exportColRaJ2000": {
+    "description": "CSV/PDF column header for J2000 right ascension."
+  },
+  "exportColDecJ2000": "Dec (J2000)",
+  "@exportColDecJ2000": {
+    "description": "CSV/PDF column header for J2000 declination."
+  },
+  "exportColScheduledWindow": "Scheduled Window",
+  "@exportColScheduledWindow": {
+    "description": "CSV column header for scheduled observing interval."
+  },
+  "exportColBestTime": "Best Time",
+  "@exportColBestTime": {
+    "description": "CSV column header for best observing clock time."
+  },
+  "exportColAltitudeDeg": "Altitude (deg)",
+  "@exportColAltitudeDeg": {
+    "description": "CSV column header for altitude in degrees."
+  },
+  "exportColAzimuthDeg": "Azimuth (deg)",
+  "@exportColAzimuthDeg": {
+    "description": "CSV column header for azimuth in degrees."
+  },
+  "exportColDirection": "Direction",
+  "@exportColDirection": {
+    "description": "CSV column header for 8-point compass direction."
+  },
+  "exportColPeakAltitudeDeg": "Peak Alt (deg)",
+  "@exportColPeakAltitudeDeg": {
+    "description": "CSV column header for peak altitude in degrees."
+  },
+  "exportColPeakTime": "Peak Time",
+  "@exportColPeakTime": {
+    "description": "CSV column header for peak altitude clock time."
+  },
+  "exportColAirmass": "Airmass",
+  "@exportColAirmass": {
+    "description": "CSV column header for airmass."
+  },
+  "exportColScore": "Score",
+  "@exportColScore": {
+    "description": "CSV/PDF column header for observability score."
+  },
+  "exportColVisibleWindows": "Visible Windows",
+  "@exportColVisibleWindows": {
+    "description": "CSV column header for visible time windows."
+  },
+  "exportColLimitingFactor": "Limiting Factor",
+  "@exportColLimitingFactor": {
+    "description": "CSV column header for primary limiting factor."
+  },
+  "exportColNotes": "Notes",
+  "@exportColNotes": {
+    "description": "CSV column header for observer notes."
+  },
+  "exportPdfColTime": "Time",
+  "@exportPdfColTime": {
+    "description": "PDF schedule table column header for time slot."
+  },
+  "exportPdfColTarget": "Target",
+  "@exportPdfColTarget": {
+    "description": "PDF table column header for target name."
+  },
+  "exportPdfColAltAz": "Alt / Dir",
+  "@exportPdfColAltAz": {
+    "description": "PDF schedule table column header for altitude and compass direction."
+  },
+  "exportPdfColLog": "Log",
+  "@exportPdfColLog": {
+    "description": "PDF schedule table column header for pencil check-off and notes."
+  },
+  "exportPdfColWindow": "Best / Window",
+  "@exportPdfColWindow": {
+    "description": "PDF list table column header for best time and visible window."
+  },
+  "exportPdfColAltAir": "Alt / Air",
+  "@exportPdfColAltAir": {
+    "description": "PDF list table column header for peak altitude and airmass."
+  },
+  "exportPdfEmptyList": "No targets match this export selection.",
+  "@exportPdfEmptyList": {
+    "description": "Placeholder text in PDF when zero targets are in the selected scope."
+  },
+  "exportPdfPageOf": "Page {page} / {total}",
+  "@exportPdfPageOf": {
+    "description": "Page counter in the PDF footer.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tutorialsNavLabel": "Tutorials",
   "@tutorialsNavLabel": {
     "description": "Short navigation label for the tutorial centre."

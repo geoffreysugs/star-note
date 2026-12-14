@@ -4116,6 +4116,444 @@ abstract class AppLocalizations {
   /// **'Could not save update settings to disk.'**
   String get updateSettingsSaveFailed;
 
+  /// Button on the Tonight screen that opens the export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportButton;
+
+  /// Title of the observing list export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Export observing list'**
+  String get exportDialogTitle;
+
+  /// Section heading for choosing CSV or PDF format.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get exportFormatHeading;
+
+  /// Option label for CSV export.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV spreadsheet (.csv)'**
+  String get exportFormatCsvTitle;
+
+  /// Short explanation of CSV format.
+  ///
+  /// In en, this message translates to:
+  /// **'UTF-8 with BOM for Excel, Sheets, or further filtering.'**
+  String get exportFormatCsvDesc;
+
+  /// Option label for PDF export.
+  ///
+  /// In en, this message translates to:
+  /// **'Printable sheet (.pdf)'**
+  String get exportFormatPdfTitle;
+
+  /// Short explanation of PDF format.
+  ///
+  /// In en, this message translates to:
+  /// **'A4 observatory logbook layout with schedule, coordinates, and check boxes.'**
+  String get exportFormatPdfDesc;
+
+  /// Section heading for choosing which targets to export.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets to include'**
+  String get exportScopeHeading;
+
+  /// Export scope containing only scheduled targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled order ({count})'**
+  String exportScopeScheduled(int count);
+
+  /// Export scope matching the current filter and sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Current list ({count})'**
+  String exportScopeCurrent(int count);
+
+  /// Export scope containing all targets above the visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'All visible ({count})'**
+  String exportScopeAllVisible(int count);
+
+  /// Text field label for the destination directory path.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination folder'**
+  String get exportFolderLabel;
+
+  /// Text field label for the output file name.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get exportFileNameLabel;
+
+  /// Primary button that writes the CSV or PDF file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export file'**
+  String get exportAction;
+
+  /// Button label while generating and writing the export file.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting…'**
+  String get exportWorking;
+
+  /// Dismiss button for the export dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get exportClose;
+
+  /// Action button to copy the saved file path to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy path'**
+  String get exportCopyPath;
+
+  /// Confirmation message after copying the saved file path.
+  ///
+  /// In en, this message translates to:
+  /// **'File path copied to clipboard.'**
+  String get exportPathCopied;
+
+  /// Success summary shown after writing the export file.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} targets ({size}) to:'**
+  String exportSavedSummary(int count, String size);
+
+  /// Validation error when the folder field is blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a destination folder path.'**
+  String get exportErrorEmptyFolder;
+
+  /// Validation error when the file name is blank or invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid file name.'**
+  String get exportErrorInvalidFileName;
+
+  /// Error message when writing the exported file fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not write the file: {reason}'**
+  String exportErrorWriteFailed(String reason);
+
+  /// Main document title on the exported PDF sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing Sheet'**
+  String get exportSheetTitle;
+
+  /// Section heading for the scheduled targets table in the PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Observing Order'**
+  String get exportScheduleHeading;
+
+  /// Section heading for the full target list in the PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing List'**
+  String get exportListHeading;
+
+  /// Metadata cell label for observing site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get exportMetaSite;
+
+  /// Metadata cell label for observing date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get exportMetaDate;
+
+  /// Metadata cell label for sky darkness and suitability.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky & Conditions'**
+  String get exportMetaSky;
+
+  /// Metadata cell label for moon phase and rise/set.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get exportMetaMoon;
+
+  /// Metadata cell label for active equipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get exportMetaEquipment;
+
+  /// Metadata line label for exported target scope.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get exportMetaScope;
+
+  /// Moonrise clock label on the PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Rise {time}'**
+  String exportMoonRise(String time);
+
+  /// Moonset clock label on the PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {time}'**
+  String exportMoonSet(String time);
+
+  /// Fallback moon altitude label when neither rise nor set falls in the window.
+  ///
+  /// In en, this message translates to:
+  /// **'Max alt {deg}°'**
+  String exportMoonMaxAlt(int deg);
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get exportTwilightSunset;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Civil dusk'**
+  String get exportTwilightCivilDusk;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Naut. dusk'**
+  String get exportTwilightNauticalDusk;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Astro dusk'**
+  String get exportTwilightAstroDusk;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Astro dawn'**
+  String get exportTwilightAstroDawn;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Naut. dawn'**
+  String get exportTwilightNauticalDawn;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Civil dawn'**
+  String get exportTwilightCivilDawn;
+
+  /// Short header in the PDF twilight strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get exportTwilightSunrise;
+
+  /// CSV column header for schedule sequence number.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get exportColOrder;
+
+  /// CSV/PDF column header for primary catalogue code.
+  ///
+  /// In en, this message translates to:
+  /// **'Designation'**
+  String get exportColDesignation;
+
+  /// CSV column header for secondary catalogue code.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary ID'**
+  String get exportColSecondaryDesignation;
+
+  /// CSV column header for target name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get exportColName;
+
+  /// CSV/PDF column header for object type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get exportColType;
+
+  /// CSV column header for constellation abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellation'**
+  String get exportColConstellation;
+
+  /// CSV/PDF column header for visual magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnitude'**
+  String get exportColMagnitude;
+
+  /// CSV column header for mean surface brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface Brightness'**
+  String get exportColSurfaceBrightness;
+
+  /// CSV column header for angular dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Angular Size'**
+  String get exportColAngularSize;
+
+  /// CSV/PDF column header for J2000 right ascension.
+  ///
+  /// In en, this message translates to:
+  /// **'RA (J2000)'**
+  String get exportColRaJ2000;
+
+  /// CSV/PDF column header for J2000 declination.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec (J2000)'**
+  String get exportColDecJ2000;
+
+  /// CSV column header for scheduled observing interval.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Window'**
+  String get exportColScheduledWindow;
+
+  /// CSV column header for best observing clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Time'**
+  String get exportColBestTime;
+
+  /// CSV column header for altitude in degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude (deg)'**
+  String get exportColAltitudeDeg;
+
+  /// CSV column header for azimuth in degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Azimuth (deg)'**
+  String get exportColAzimuthDeg;
+
+  /// CSV column header for 8-point compass direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get exportColDirection;
+
+  /// CSV column header for peak altitude in degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Alt (deg)'**
+  String get exportColPeakAltitudeDeg;
+
+  /// CSV column header for peak altitude clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Time'**
+  String get exportColPeakTime;
+
+  /// CSV column header for airmass.
+  ///
+  /// In en, this message translates to:
+  /// **'Airmass'**
+  String get exportColAirmass;
+
+  /// CSV/PDF column header for observability score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get exportColScore;
+
+  /// CSV column header for visible time windows.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible Windows'**
+  String get exportColVisibleWindows;
+
+  /// CSV column header for primary limiting factor.
+  ///
+  /// In en, this message translates to:
+  /// **'Limiting Factor'**
+  String get exportColLimitingFactor;
+
+  /// CSV column header for observer notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get exportColNotes;
+
+  /// PDF schedule table column header for time slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get exportPdfColTime;
+
+  /// PDF table column header for target name.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get exportPdfColTarget;
+
+  /// PDF schedule table column header for altitude and compass direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt / Dir'**
+  String get exportPdfColAltAz;
+
+  /// PDF schedule table column header for pencil check-off and notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get exportPdfColLog;
+
+  /// PDF list table column header for best time and visible window.
+  ///
+  /// In en, this message translates to:
+  /// **'Best / Window'**
+  String get exportPdfColWindow;
+
+  /// PDF list table column header for peak altitude and airmass.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt / Air'**
+  String get exportPdfColAltAir;
+
+  /// Placeholder text in PDF when zero targets are in the selected scope.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets match this export selection.'**
+  String get exportPdfEmptyList;
+
+  /// Page counter in the PDF footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} / {total}'**
+  String exportPdfPageOf(int page, int total);
+
   /// Short navigation label for the tutorial centre.
   ///
   /// In en, this message translates to:

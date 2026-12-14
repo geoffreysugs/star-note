@@ -26,6 +26,7 @@ dependencies:
   latlong2: 0.9.1
   material_ui: ^1.13.0
   native_toolchain_c: ^0.19.6
+  pdf: ^3.13.1
   sqlite3: ^3.9.3
   timezone: ^0.11.2
   typed_data: ^1.4.0
