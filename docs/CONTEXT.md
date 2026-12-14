@@ -79,15 +79,15 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-14（agy，處理審查 1ae5347 → `3eb0c18`）
+更新時間：2026-12-14（agy，處理審查 2c4e3c2 → `d6f51f9`）
 
-- **進度**：P0 與 P1 皆已完成；P2 v1.0 已完成 T2.1（太陽觀測核心與濾鏡安全閘門）、T2.2（太陽觀測頁與強制安全須知流程）、T2.3（光譜觀測核心）、T2.4（光譜觀測頁與參考光譜線圖）、T2.5（預產目標解說格式、載入器與 Messier 110 解說）、T2.6（預產光譜代表星解說與詳細頁整合）、T2.10（App 內 HTTPS 版本檢查，含審查 be47a19 修正）、T2.11（Windows v1.0 發布打包、Inno Setup 腳本、產物驗證與 RELEASE_WINDOWS.md，含審查 0f4943f 修正）與 T2.12（Android release 簽章改讀 `android/key.properties`、無設定時退回 debug 簽章並明確警告、`key.properties.example` 與 `docs/RELEASE_ANDROID.md`，含審查 1ae5347 修正）。
-- **下一個任務**：主線 `T2.13`（P2 v1.0 導覽整合、UI 審美全面檢查與截圖驗收；注意依賴 `T2.9〔支線:tutorials〕` 教學中心介面整合）；可並行支線 `T2.7〔支線:weather〕`、`T2.8〔支線:export〕`、`T2.9〔支線:tutorials〕`。
+- **進度**：P0 與 P1 皆已完成；P2 v1.0 已完成 T2.1～T2.12（含已合併之支線 T2.7 天氣、T2.8 匯出與審查 2c4e3c2 修正、T2.9 教學中心介面）。
+- **下一個任務**：主線 `T2.13`（P2 v1.0 導覽整合、UI 審美全面檢查與截圖驗收；前置 T2.7/T2.8/T2.9 皆已合併完成）。
 - **待處理審查（status: open）**：無。
-- **待審 commit**：`3eb0c18`（處理審查 1ae5347 [important]）。
+- **待審 commit**：`d6f51f9`（處理審查 2c4e3c2）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 692 項全過（含 `android_packaging_test.dart` 6 項；APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- **最近一次驗證**：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 無問題、`flutter test` 747 項全過、`flutter build windows --debug` 建置成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
-- **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）。
+- **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）、B17 Android SAF 匯出實機驗證（發布前，對應審查 2c4e3c2）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
 - **自動接力**：由外部腳本管理。
