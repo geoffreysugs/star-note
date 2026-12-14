@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/coordinate_input.dart';
+import '../../core/geo/device_location.dart';
 import '../../core/geo/map_tiles.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
@@ -46,6 +47,8 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
   /// Errors are only shown after the first save attempt, then kept live.
   bool _showErrors = false;
   bool _saving = false;
+  bool _locating = false;
+  DeviceLocationFailureKind? _gpsFailure;
 
   @override
   void initState() {
@@ -153,6 +156,7 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       return;
     }
     setState(() {
+      _gpsFailure = null;
       _lat.text = CoordinateInput.plain(r.latitudeDeg);
       _lon.text = CoordinateInput.plain(r.longitudeDeg);
       if (_name.text.trim().isEmpty) {
@@ -182,11 +186,127 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       return;
     }
     setState(() {
+      _gpsFailure = null;
       _lat.text = CoordinateInput.plain(picked.latitudeDeg);
       _lon.text = CoordinateInput.plain(picked.longitudeDeg);
     });
     messenger.showSnackBar(SnackBar(content: Text(l10n.mapPicked)));
   }
+
+  /// Reads one on-demand GPS fix after explaining why location is needed.
+  Future<void> _useCurrentLocation() async {
+    if (_locating) {
+      return;
+    }
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final DeviceLocationService gps = LocationScope.of(context).deviceLocation;
+    if (!gps.isSupported) {
+      return;
+    }
+
+    setState(() => _gpsFailure = null);
+    final LocationPermissionState status = await gps.checkPermission();
+    if (!mounted) {
+      return;
+    }
+
+    if (status == LocationPermissionState.permanentlyDenied) {
+      setState(
+        () =>
+            _gpsFailure = DeviceLocationFailureKind.permissionPermanentlyDenied,
+      );
+      return;
+    }
+
+    if (status != LocationPermissionState.granted) {
+      final bool? proceed = await showDialog<bool>(
+        context: context,
+        builder: (BuildContext dialogContext) => AlertDialog(
+          title: Text(l10n.gpsRationaleTitle),
+          content: Text(l10n.gpsRationaleBody),
+          actions: <Widget>[
+            TextButton(
+              key: const ValueKey<String>('gpsRationaleCancel'),
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l10n.dialogCancel),
+            ),
+            FilledButton(
+              key: const ValueKey<String>('gpsRationaleContinue'),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l10n.gpsRationaleContinue),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || proceed != true) {
+        return;
+      }
+      final LocationPermissionState requested = await gps.requestPermission();
+      if (!mounted) {
+        return;
+      }
+      if (requested == LocationPermissionState.permanentlyDenied) {
+        setState(
+          () => _gpsFailure =
+              DeviceLocationFailureKind.permissionPermanentlyDenied,
+        );
+        return;
+      }
+      if (requested != LocationPermissionState.granted) {
+        setState(
+          () => _gpsFailure = DeviceLocationFailureKind.permissionDenied,
+        );
+        return;
+      }
+    }
+
+    setState(() {
+      _locating = true;
+      _gpsFailure = null;
+    });
+    final DeviceLocationResult result = await gps.currentPosition();
+    if (!mounted) {
+      return;
+    }
+    final DevicePosition? pos = result.position;
+    if (pos == null) {
+      setState(() {
+        _locating = false;
+        _gpsFailure = result.failure ?? DeviceLocationFailureKind.unavailable;
+      });
+      return;
+    }
+    setState(() {
+      _locating = false;
+      _gpsFailure = null;
+      _lat.text = CoordinateInput.plain(pos.latitudeDeg);
+      _lon.text = CoordinateInput.plain(pos.longitudeDeg);
+      if (pos.elevationM != null) {
+        _elev.text = pos.elevationM!.round().toString();
+      }
+    });
+    final String message = switch ((pos.approximate, pos.elevationM != null)) {
+      (true, true) => l10n.gpsFilledApproximate,
+      (true, false) => l10n.gpsFilledApproximateNoElevation,
+      (false, true) => l10n.gpsFilled,
+      (false, false) => l10n.gpsFilledNoElevation,
+    };
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _gpsFailureMessage(
+    AppLocalizations l10n,
+    DeviceLocationFailureKind kind,
+  ) => switch (kind) {
+    DeviceLocationFailureKind.permissionDenied => l10n.gpsPermissionDenied,
+    DeviceLocationFailureKind.permissionPermanentlyDenied =>
+      l10n.gpsPermissionPermanentlyDenied,
+    DeviceLocationFailureKind.serviceDisabled => l10n.gpsServiceDisabled,
+    DeviceLocationFailureKind.timeout => l10n.gpsTimeout,
+    DeviceLocationFailureKind.unavailable ||
+    DeviceLocationFailureKind.unsupported => l10n.gpsUnavailable,
+  };
 
   Future<void> _save() async {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -312,6 +432,8 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
         : l10n.siteTimeZoneAuto;
 
     const TextInputType coordinateKeyboard = TextInputType.text;
+    final DeviceLocationService gps = LocationScope.of(context).deviceLocation;
+    final DeviceLocationFailureKind? gpsFailure = _gpsFailure;
 
     return Scaffold(
       appBar: AppBar(
@@ -340,8 +462,50 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
                     onPressed: _pickOnMap,
                     child: Text(l10n.mapPickOpen),
                   ),
+                  if (gps.isSupported)
+                    TextButton(
+                      key: const ValueKey<String>('useGps'),
+                      onPressed: _locating ? null : _useCurrentLocation,
+                      child: Text(
+                        _locating ? l10n.gpsLocating : l10n.gpsUseCurrent,
+                      ),
+                    ),
                 ],
               ),
+              if (gpsFailure != null) ...<Widget>[
+                const SizedBox(height: 8),
+                _GpsNotice(
+                  message: _gpsFailureMessage(l10n, gpsFailure),
+                  warning:
+                      gpsFailure ==
+                          DeviceLocationFailureKind.permissionDenied ||
+                      gpsFailure ==
+                          DeviceLocationFailureKind
+                              .permissionPermanentlyDenied ||
+                      gpsFailure == DeviceLocationFailureKind.serviceDisabled,
+                  actionLabel: switch (gpsFailure) {
+                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                      l10n.gpsOpenAppSettings,
+                    DeviceLocationFailureKind.serviceDisabled =>
+                      l10n.gpsOpenLocationSettings,
+                    _ => null,
+                  },
+                  actionKey: switch (gpsFailure) {
+                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                      const ValueKey<String>('gpsOpenAppSettings'),
+                    DeviceLocationFailureKind.serviceDisabled =>
+                      const ValueKey<String>('gpsOpenLocationSettings'),
+                    _ => null,
+                  },
+                  onAction: switch (gpsFailure) {
+                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                      () => unawaited(gps.openAppSettings()),
+                    DeviceLocationFailureKind.serviceDisabled =>
+                      () => unawaited(gps.openLocationSettings()),
+                    _ => null,
+                  },
+                ),
+              ],
               const SizedBox(height: 8),
               field(
                 SiteField.name,
@@ -433,6 +597,58 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GpsNotice extends StatelessWidget {
+  const _GpsNotice({
+    required this.message,
+    required this.warning,
+    this.actionLabel,
+    this.actionKey,
+    this.onAction,
+  });
+
+  final String message;
+  final bool warning;
+  final String? actionLabel;
+  final Key? actionKey;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    return DecoratedBox(
+      key: const ValueKey<String>('gpsNotice'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: warning ? p.signal : p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(message, style: text.bodySmall?.copyWith(color: p.text)),
+            if (actionLabel != null && onAction != null) ...<Widget>[
+              const SizedBox(height: 4),
+              TextButton(
+                key: actionKey,
+                onPressed: onAction,
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(actionLabel!),
+              ),
+            ],
+          ],
         ),
       ),
     );

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/geo/device_location.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
 import '../../core/geo/site_store.dart';
@@ -229,6 +230,7 @@ class LocationScope extends InheritedWidget {
     required this.places,
     required super.child,
     this.mapTileProviderBuilder,
+    this.deviceLocation = const AndroidDeviceLocationService(),
   });
 
   final SiteController sites;
@@ -240,6 +242,9 @@ class LocationScope extends InheritedWidget {
   /// Creates a fresh [TileProvider] for each map picker; tests pass an
   /// in-memory provider so widget tests never hit the network.
   final TileProvider Function()? mapTileProviderBuilder;
+
+  /// On-demand device GPS service (supported on Android only).
+  final DeviceLocationService deviceLocation;
 
   static LocationScope of(BuildContext context) {
     final LocationScope? scope = context
@@ -253,5 +258,6 @@ class LocationScope extends InheritedWidget {
       sites != oldWidget.sites ||
       timeZones != oldWidget.timeZones ||
       places != oldWidget.places ||
-      mapTileProviderBuilder != oldWidget.mapTileProviderBuilder;
+      mapTileProviderBuilder != oldWidget.mapTileProviderBuilder ||
+      deviceLocation != oldWidget.deviceLocation;
 }

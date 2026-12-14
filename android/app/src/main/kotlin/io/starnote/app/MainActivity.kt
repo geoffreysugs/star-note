@@ -1,10 +1,37 @@
 package io.starnote.app
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.atomic.AtomicBoolean
 
 class MainActivity : FlutterActivity() {
+    companion object {
+        private const val REQ_CODE_LOCATION = 1042
+        private const val DEFAULT_TIMEOUT_MS = 15_000L
+        private const val MIN_TIMEOUT_MS = 3_000L
+        private const val MAX_TIMEOUT_MS = 30_000L
+        private const val MAX_LAST_KNOWN_AGE_MS = 10L * 60L * 1000L
+    }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingPermissionResult: MethodChannel.Result? = null
+    private var activeLocationCancel: (() -> Unit)? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // App-private folder for user data (lib/features/location/app_storage.dart).
@@ -17,5 +44,304 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        // On-demand device GPS for observing sites (lib/core/geo/device_location.dart).
+        // Implemented directly on Android's LocationManager so no Flutter plugin
+        // is required and no background location is ever accessed.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/location")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "checkPermission" -> result.success(
+                        if (hasLocationPermission()) "granted" else "denied",
+                    )
+                    "requestPermission" -> handleRequestPermission(result)
+                    "getCurrentPosition" -> {
+                        val timeoutMs = (call.argument<Number>("timeoutMs")?.toLong()
+                            ?: DEFAULT_TIMEOUT_MS).coerceIn(MIN_TIMEOUT_MS, MAX_TIMEOUT_MS)
+                        handleGetCurrentPosition(timeoutMs, result)
+                    }
+                    "openAppSettings" -> result.success(openAppSettings())
+                    "openLocationSettings" -> result.success(openLocationSettings())
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    override fun onDestroy() {
+        activeLocationCancel?.invoke()
+        activeLocationCancel = null
+        pendingPermissionResult = null
+        super.onDestroy()
+    }
+
+    private fun hasFinePermission(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            return true
+        }
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun hasCoarsePermission(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            return true
+        }
+        return checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun hasLocationPermission(): Boolean = hasFinePermission() || hasCoarsePermission()
+
+    private fun handleRequestPermission(result: MethodChannel.Result) {
+        if (hasLocationPermission()) {
+            result.success("granted")
+            return
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            result.success("granted")
+            return
+        }
+        if (pendingPermissionResult != null) {
+            result.error("busy", "A location permission request is already in progress", null)
+            return
+        }
+        pendingPermissionResult = result
+        requestPermissions(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+            ),
+            REQ_CODE_LOCATION,
+        )
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_CODE_LOCATION) {
+            return
+        }
+        val callback = pendingPermissionResult ?: return
+        pendingPermissionResult = null
+        if (hasLocationPermission()) {
+            callback.success("granted")
+            return
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)
+        ) {
+            callback.success("permanentlyDenied")
+        } else {
+            callback.success("denied")
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun handleGetCurrentPosition(timeoutMs: Long, result: MethodChannel.Result) {
+        if (!hasLocationPermission()) {
+            result.error("permission_denied", "Location permission is not granted", null)
+            return
+        }
+        val locationManager = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+        if (locationManager == null) {
+            result.error("unavailable", "Location service is unavailable", null)
+            return
+        }
+        val locationEnabled = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            locationManager.isLocationEnabled
+        } else {
+            locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        }
+        if (!locationEnabled) {
+            result.error("service_disabled", "Location services are turned off", null)
+            return
+        }
+
+        val allProviders = locationManager.allProviders
+        val candidateProviders = mutableListOf<String>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            allProviders.contains(LocationManager.FUSED_PROVIDER) &&
+            locationManager.isProviderEnabled(LocationManager.FUSED_PROVIDER)
+        ) {
+            candidateProviders.add(LocationManager.FUSED_PROVIDER)
+        }
+        if (hasFinePermission() &&
+            allProviders.contains(LocationManager.GPS_PROVIDER) &&
+            locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+        ) {
+            candidateProviders.add(LocationManager.GPS_PROVIDER)
+        }
+        if (allProviders.contains(LocationManager.NETWORK_PROVIDER) &&
+            locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        ) {
+            candidateProviders.add(LocationManager.NETWORK_PROVIDER)
+        }
+
+        if (candidateProviders.isEmpty()) {
+            result.error("service_disabled", "No enabled location provider is available", null)
+            return
+        }
+
+        // Cancel any previous in-flight request before starting a new one.
+        activeLocationCancel?.invoke()
+        activeLocationCancel = null
+
+        val completed = AtomicBoolean(false)
+        lateinit var listener: LocationListener
+        lateinit var timeoutRunnable: Runnable
+
+        fun cleanup() {
+            mainHandler.removeCallbacks(timeoutRunnable)
+            try {
+                locationManager.removeUpdates(listener)
+            } catch (_: SecurityException) {
+                // Permission revoked mid-request; nothing more to remove.
+            } catch (_: Exception) {
+                // Ignore provider teardown errors.
+            }
+            activeLocationCancel = null
+        }
+
+        fun finishSuccess(location: Location) {
+            if (!completed.compareAndSet(false, true)) {
+                return
+            }
+            cleanup()
+            result.success(locationToMap(location))
+        }
+
+        fun finishError(code: String, message: String) {
+            if (!completed.compareAndSet(false, true)) {
+                return
+            }
+            cleanup()
+            result.error(code, message, null)
+        }
+
+        listener = object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                if (location.latitude.isFinite() && location.longitude.isFinite()) {
+                    finishSuccess(location)
+                }
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {
+                // Overridden for API 23-28 compatibility so the runtime never throws
+                // AbstractMethodError when an older provider emits status callbacks.
+            }
+
+            override fun onProviderEnabled(provider: String) {}
+
+            override fun onProviderDisabled(provider: String) {}
+        }
+
+        timeoutRunnable = Runnable {
+            val fallback = bestRecentLastKnownLocation(locationManager, candidateProviders)
+            if (fallback != null) {
+                finishSuccess(fallback)
+            } else {
+                finishError("timeout", "Location request timed out")
+            }
+        }
+
+        activeLocationCancel = {
+            finishError("unavailable", "Location request cancelled")
+        }
+
+        var registered = 0
+        for (provider in candidateProviders) {
+            try {
+                locationManager.requestLocationUpdates(
+                    provider,
+                    0L,
+                    0f,
+                    listener,
+                    Looper.getMainLooper(),
+                )
+                registered++
+            } catch (_: SecurityException) {
+                // Provider requires finer permission than granted; try the next one.
+            } catch (_: IllegalArgumentException) {
+                // Provider became unavailable; try the next one.
+            }
+        }
+
+        if (registered == 0) {
+            val fallback = bestRecentLastKnownLocation(locationManager, candidateProviders)
+            if (fallback != null) {
+                finishSuccess(fallback)
+            } else {
+                finishError("service_disabled", "No usable location provider is available")
+            }
+            return
+        }
+
+        mainHandler.postDelayed(timeoutRunnable, timeoutMs)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun bestRecentLastKnownLocation(
+        locationManager: LocationManager,
+        providers: List<String>,
+    ): Location? {
+        val nowMs = System.currentTimeMillis()
+        var best: Location? = null
+        for (provider in providers) {
+            val loc = try {
+                locationManager.getLastKnownLocation(provider)
+            } catch (_: SecurityException) {
+                null
+            } catch (_: IllegalArgumentException) {
+                null
+            } ?: continue
+            if (!loc.latitude.isFinite() || !loc.longitude.isFinite()) {
+                continue
+            }
+            if (nowMs - loc.time > MAX_LAST_KNOWN_AGE_MS) {
+                continue
+            }
+            if (best == null || loc.time > best.time) {
+                best = loc
+            }
+        }
+        return best
+    }
+
+    private fun locationToMap(location: Location): Map<String, Any?> {
+        val map = HashMap<String, Any?>()
+        map["latitude"] = location.latitude
+        map["longitude"] = location.longitude
+        if (location.hasAltitude() && location.altitude.isFinite()) {
+            map["altitude"] = location.altitude
+        }
+        if (location.hasAccuracy() && location.accuracy.isFinite() && location.accuracy >= 0f) {
+            map["accuracy"] = location.accuracy.toDouble()
+        }
+        map["approximate"] = !hasFinePermission()
+        return map
+    }
+
+    private fun openAppSettings(): Boolean = try {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null),
+        )
+        startActivity(intent)
+        true
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun openLocationSettings(): Boolean = try {
+        startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+        true
+    } catch (_: Exception) {
+        false
     }
 }

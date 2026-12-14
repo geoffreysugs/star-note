@@ -2,6 +2,12 @@
     <!-- Place-name search (OpenStreetMap Nominatim). Sent only when the user
          presses Search; see lib/core/geo/place_search.dart. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- On-demand GPS coordinates for observing sites. Requested only when the
+         user taps "Use current location" in the location editor; coordinates
+         stay on device and are never uploaded. No background location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"

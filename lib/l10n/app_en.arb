@@ -2008,5 +2008,69 @@
   "displaySessionOnly": "This device did not provide a storage folder, so display changes will reset when you close the app.",
   "@displaySessionOnly": {
     "description": "Banner shown when display settings cannot be persisted across runs."
+  },
+  "gpsUseCurrent": "Use current location",
+  "@gpsUseCurrent": {
+    "description": "Button in the location editor that fills coordinates from device GPS on Android."
+  },
+  "gpsLocating": "Locating…",
+  "@gpsLocating": {
+    "description": "Button label while waiting for a GPS fix."
+  },
+  "gpsRationaleTitle": "Location permission",
+  "@gpsRationaleTitle": {
+    "description": "Title of the dialog shown before requesting Android location permission."
+  },
+  "gpsRationaleBody": "Star Note reads your coordinates and elevation once when you tap this button so sky altitudes and twilight times match where you stand. Your location stays on this device, is never uploaded, and is never read in the background.",
+  "@gpsRationaleBody": {
+    "description": "Plain-language privacy and purpose explanation before requesting Android location permission."
+  },
+  "gpsRationaleContinue": "Continue",
+  "@gpsRationaleContinue": {
+    "description": "Confirm button in the location permission rationale dialog."
+  },
+  "gpsPermissionDenied": "Location permission was not granted. You can try again, or enter coordinates by hand, search by place name, or pick on the map.",
+  "@gpsPermissionDenied": {
+    "description": "Inline notice when the user denies location permission."
+  },
+  "gpsPermissionPermanentlyDenied": "Location permission is turned off in Android settings. Open app settings to allow it, or enter coordinates by hand, search by place name, or pick on the map.",
+  "@gpsPermissionPermanentlyDenied": {
+    "description": "Inline notice when location permission is permanently denied."
+  },
+  "gpsOpenAppSettings": "Open app settings",
+  "@gpsOpenAppSettings": {
+    "description": "Action button to open Android app settings when location permission is permanently denied."
+  },
+  "gpsServiceDisabled": "Location services are turned off on this device. Turn them on in settings to read GPS, or enter coordinates another way.",
+  "@gpsServiceDisabled": {
+    "description": "Inline notice when Android location services are disabled."
+  },
+  "gpsOpenLocationSettings": "Open location settings",
+  "@gpsOpenLocationSettings": {
+    "description": "Action button to open Android location settings when GPS is disabled."
+  },
+  "gpsTimeout": "Could not get a GPS fix in time. Move to an open sky and try again, or use place search or the map.",
+  "@gpsTimeout": {
+    "description": "Inline notice when waiting for a GPS fix timed out."
+  },
+  "gpsUnavailable": "Could not read the current location on this device. Enter coordinates by hand, search by place name, or pick on the map.",
+  "@gpsUnavailable": {
+    "description": "Inline notice when device location is unavailable."
+  },
+  "gpsFilled": "Coordinates and elevation filled from GPS. Check them and name this site.",
+  "@gpsFilled": {
+    "description": "SnackBar shown after GPS fills precise coordinates and elevation."
+  },
+  "gpsFilledNoElevation": "Coordinates filled from GPS. Elevation was not reported; enter it if known.",
+  "@gpsFilledNoElevation": {
+    "description": "SnackBar shown after GPS fills precise coordinates without elevation."
+  },
+  "gpsFilledApproximate": "Approximate coordinates and elevation filled. You can refine the position on the map.",
+  "@gpsFilledApproximate": {
+    "description": "SnackBar shown after Android coarse location fills approximate coordinates and elevation."
+  },
+  "gpsFilledApproximateNoElevation": "Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.",
+  "@gpsFilledApproximateNoElevation": {
+    "description": "SnackBar shown after Android coarse location fills approximate coordinates without elevation."
   }
 }

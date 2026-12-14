@@ -2651,6 +2651,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device did not provide a storage folder, so display changes will reset when you close the app.'**
   String get displaySessionOnly;
+
+  /// Button in the location editor that fills coordinates from device GPS on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location'**
+  String get gpsUseCurrent;
+
+  /// Button label while waiting for a GPS fix.
+  ///
+  /// In en, this message translates to:
+  /// **'Locating…'**
+  String get gpsLocating;
+
+  /// Title of the dialog shown before requesting Android location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission'**
+  String get gpsRationaleTitle;
+
+  /// Plain-language privacy and purpose explanation before requesting Android location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note reads your coordinates and elevation once when you tap this button so sky altitudes and twilight times match where you stand. Your location stays on this device, is never uploaded, and is never read in the background.'**
+  String get gpsRationaleBody;
+
+  /// Confirm button in the location permission rationale dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get gpsRationaleContinue;
+
+  /// Inline notice when the user denies location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was not granted. You can try again, or enter coordinates by hand, search by place name, or pick on the map.'**
+  String get gpsPermissionDenied;
+
+  /// Inline notice when location permission is permanently denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is turned off in Android settings. Open app settings to allow it, or enter coordinates by hand, search by place name, or pick on the map.'**
+  String get gpsPermissionPermanentlyDenied;
+
+  /// Action button to open Android app settings when location permission is permanently denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app settings'**
+  String get gpsOpenAppSettings;
+
+  /// Inline notice when Android location services are disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are turned off on this device. Turn them on in settings to read GPS, or enter coordinates another way.'**
+  String get gpsServiceDisabled;
+
+  /// Action button to open Android location settings when GPS is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Open location settings'**
+  String get gpsOpenLocationSettings;
+
+  /// Inline notice when waiting for a GPS fix timed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get a GPS fix in time. Move to an open sky and try again, or use place search or the map.'**
+  String get gpsTimeout;
+
+  /// Inline notice when device location is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the current location on this device. Enter coordinates by hand, search by place name, or pick on the map.'**
+  String get gpsUnavailable;
+
+  /// SnackBar shown after GPS fills precise coordinates and elevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates and elevation filled from GPS. Check them and name this site.'**
+  String get gpsFilled;
+
+  /// SnackBar shown after GPS fills precise coordinates without elevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinates filled from GPS. Elevation was not reported; enter it if known.'**
+  String get gpsFilledNoElevation;
+
+  /// SnackBar shown after Android coarse location fills approximate coordinates and elevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate coordinates and elevation filled. You can refine the position on the map.'**
+  String get gpsFilledApproximate;
+
+  /// SnackBar shown after Android coarse location fills approximate coordinates without elevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.'**
+  String get gpsFilledApproximateNoElevation;
 }
 
 class _AppLocalizationsDelegate

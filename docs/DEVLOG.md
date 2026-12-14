@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T1.3e Android GPS 定位（權限說明與拒絕時的處理）
+- Android 權限與原生實作（`android/app/src/main/AndroidManifest.xml`、`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：
+  - Manifest 宣告 `ACCESS_COARSE_LOCATION`、`ACCESS_FINE_LOCATION`（相容 Android 12+ 約略／精確選擇）與 `<uses-feature android:name="android.hardware.location.gps" android:required="false"/>`；**不宣告**背景定位，且加上用途與隱私註解。
+  - `MainActivity.kt` 新增 `io.starnote/location` MethodChannel（沿用免外掛策略，不需 Windows 開發人員模式）：支援 `checkPermission`、`requestPermission`（區分 `granted`/`denied`/`permanentlyDenied`）、`getCurrentPosition`（直接使用 Android `LocationManager` 監聽已啟用的 Fused/GPS/Network provider，單次回覆保護、逾時可退回 10 分鐘內 `getLastKnownLocation`、覆寫 `onStatusChanged` 相容 API 23–28、`onDestroy` 自動釋放監聽）、`openAppSettings` 與 `openLocationSettings`。
+- Dart 抽象層與狀態注入（`lib/core/geo/device_location.dart`、`lib/features/location/site_controller.dart`、`lib/app.dart`）：
+  - 新增 `DeviceLocationService`、`AndroidDeviceLocationService`、`DevicePosition`、`DeviceLocationResult` 與 `LocationPermissionState`，驗證座標與海拔範圍並將平台錯誤碼轉為明確失敗類型。
+  - 透過 `LocationScope` 與 `StarNoteApp(deviceLocation: ...)` 注入，Windows 與其他平台 `isSupported == false`，不顯示 GPS 按鈕也不呼叫通道。
+- 地點編輯頁與多語系（`lib/features/location/site_editor_page.dart`、`lib/l10n/app_{en,zh_TW,zh}.arb` 與 `generated/`）：
+  - Android 端在「用地名搜尋」「在地圖上點選」旁新增「使用目前位置」按鈕；尚未授權時**先跳出權限說明對話框**（說明僅在按下時讀取一次、只存本機、不上傳、不在背景讀取），按取消不呼叫系統權限。
+  - 拒絕權限顯示內嵌指引（可改手動、搜尋或地圖）；永久拒絕附「開啟應用程式設定」捷徑；裝置定位服務關閉附「開啟定位設定」捷徑；逾時與無法取得皆平實提示恢復方式。定位成功後填入經緯度、海拔（有回傳才填）並自動解析時區，且區分精確／約略與有無海拔四種 SnackBar 提示。
+  - 新增 16 組中英 ARB 字串，通過語氣稽核（無驚嘆號與 emoji）。
+- 測試（`test/core/geo/device_location_test.dart`、`test/features/location/site_editor_gps_test.dart`）：
+  - 新增 17 項測試，涵蓋不支援平台、權限解析與例外、精確／約略／異常海拔與座標驗證、平台錯誤碼映射、說明對話框取消與繼續、拒絕／永久拒絕／定位關閉／逾時、系統設定跳轉、繁中顯示、紅光逐像素零 G/B 與 360dp／1440px 特大字體零溢位。
+- DESIGN.md §8 審美檢查清單：
+  - 灰階下層次清楚（文字按鈕、細線內嵌提示框與對話框）✓
+  - 唯一強調色為黃銅色，權限／服務警示使用 `Palette.signal` ✓
+  - 無純裝飾元素、無漸層／陰影／大圓角／emoji／驚嘆號 ✓
+  - 填入之經緯度、海拔與時區仍使用等寬表格數字 ✓
+  - 紅光模式通過逐像素零 G/B 驗證 ✓
+  - 360dp 手機與 1440px Windows（含 145% 特大字體）通過零溢位測試 ✓
+- 待注意：Android APK 建置將由 autopilot 健康檢查在 `C:\star` 驗證；實機 GPS 接收與系統設定跳轉待有實體手機時一併確認。
+- 驗證：`flutter gen-l10n`、`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 538 項全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-14 — 處理審查 310a5a7（T1.11 顯示設定頁讀取失敗提示與預覽數字列在地化）
 - 讀取失敗提示（`lib/features/settings/display_page.dart`、`lib/l10n/`）：
   - 在 `app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 `displayReadFailed`，並重新產生 `lib/l10n/generated/`。

@@ -6,6 +6,7 @@ import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
 import 'core/equipment/equipment_store.dart';
+import 'core/geo/device_location.dart';
 import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
@@ -34,6 +35,7 @@ class StarNoteApp extends StatefulWidget {
     this.timeZones,
     this.placeSearch,
     this.mapTileProviderBuilder,
+    this.deviceLocation,
     this.home,
   });
 
@@ -65,6 +67,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Map tile provider factory; tests pass an in-memory provider.
   final TileProvider Function()? mapTileProviderBuilder;
+
+  /// On-demand device GPS service; tests inject a fake.
+  final DeviceLocationService? deviceLocation;
 
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
@@ -167,6 +172,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
                   timeZones: _timeZones,
                   places: _places,
                   mapTileProviderBuilder: widget.mapTileProviderBuilder,
+                  deviceLocation:
+                      widget.deviceLocation ??
+                      const AndroidDeviceLocationService(),
                   child: EquipmentScope(
                     equipment: _equipment,
                     child: child ?? const SizedBox.shrink(),

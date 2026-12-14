@@ -1388,6 +1388,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get displaySessionOnly => '這台裝置沒有提供儲存資料夾，關閉 App 後顯示設定會回復預設。';
+
+  @override
+  String get gpsUseCurrent => '使用目前位置';
+
+  @override
+  String get gpsLocating => '正在定位…';
+
+  @override
+  String get gpsRationaleTitle => '定位權限說明';
+
+  @override
+  String get gpsRationaleBody =>
+      '用來取得你目前的經緯度與海拔，讓星體仰角與晨昏時間符合你的所在地。座標只會保存在這台裝置上，不會上傳，也不會在背景讀取。';
+
+  @override
+  String get gpsRationaleContinue => '繼續';
+
+  @override
+  String get gpsPermissionDenied => '沒有取得定位權限。你可以再試一次，或改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsPermissionPermanentlyDenied =>
+      '定位權限已在系統設定中停用。你可以前往應用程式設定重新開啟，或改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsOpenAppSettings => '開啟應用程式設定';
+
+  @override
+  String get gpsServiceDisabled => '這台裝置的定位服務目前關閉中。請到定位設定開啟後再試，或改用其他方式填入座標。';
+
+  @override
+  String get gpsOpenLocationSettings => '開啟定位設定';
+
+  @override
+  String get gpsTimeout => '在時間內沒有收到定位訊號。請到開闊處再試一次，或改用地名搜尋與地圖點選。';
+
+  @override
+  String get gpsUnavailable => '目前無法在這台裝置取得定位。請改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsFilled => '已從 GPS 填入座標與海拔。請核對並為這個地點命名。';
+
+  @override
+  String get gpsFilledNoElevation => '已從 GPS 填入座標。這次沒有回傳海拔，若知道可自行補填。';
+
+  @override
+  String get gpsFilledApproximate => '已填入約略座標與海拔。若需要更準確的位置，可在地圖上微調。';
+
+  @override
+  String get gpsFilledApproximateNoElevation => '已填入約略座標。這次沒有回傳海拔，也可在地圖上微調位置。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2773,4 +2823,54 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get displaySessionOnly => '這台裝置沒有提供儲存資料夾，關閉 App 後顯示設定會回復預設。';
+
+  @override
+  String get gpsUseCurrent => '使用目前位置';
+
+  @override
+  String get gpsLocating => '正在定位…';
+
+  @override
+  String get gpsRationaleTitle => '定位權限說明';
+
+  @override
+  String get gpsRationaleBody =>
+      '用來取得你目前的經緯度與海拔，讓星體仰角與晨昏時間符合你的所在地。座標只會保存在這台裝置上，不會上傳，也不會在背景讀取。';
+
+  @override
+  String get gpsRationaleContinue => '繼續';
+
+  @override
+  String get gpsPermissionDenied => '沒有取得定位權限。你可以再試一次，或改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsPermissionPermanentlyDenied =>
+      '定位權限已在系統設定中停用。你可以前往應用程式設定重新開啟，或改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsOpenAppSettings => '開啟應用程式設定';
+
+  @override
+  String get gpsServiceDisabled => '這台裝置的定位服務目前關閉中。請到定位設定開啟後再試，或改用其他方式填入座標。';
+
+  @override
+  String get gpsOpenLocationSettings => '開啟定位設定';
+
+  @override
+  String get gpsTimeout => '在時間內沒有收到定位訊號。請到開闊處再試一次，或改用地名搜尋與地圖點選。';
+
+  @override
+  String get gpsUnavailable => '目前無法在這台裝置取得定位。請改用手動輸入、地名搜尋，或在地圖上點選。';
+
+  @override
+  String get gpsFilled => '已從 GPS 填入座標與海拔。請核對並為這個地點命名。';
+
+  @override
+  String get gpsFilledNoElevation => '已從 GPS 填入座標。這次沒有回傳海拔，若知道可自行補填。';
+
+  @override
+  String get gpsFilledApproximate => '已填入約略座標與海拔。若需要更準確的位置，可在地圖上微調。';
+
+  @override
+  String get gpsFilledApproximateNoElevation => '已填入約略座標。這次沒有回傳海拔，也可在地圖上微調位置。';
 }

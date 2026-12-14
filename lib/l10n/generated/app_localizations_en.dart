@@ -1439,4 +1439,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get displaySessionOnly =>
       'This device did not provide a storage folder, so display changes will reset when you close the app.';
+
+  @override
+  String get gpsUseCurrent => 'Use current location';
+
+  @override
+  String get gpsLocating => 'Locating…';
+
+  @override
+  String get gpsRationaleTitle => 'Location permission';
+
+  @override
+  String get gpsRationaleBody =>
+      'Star Note reads your coordinates and elevation once when you tap this button so sky altitudes and twilight times match where you stand. Your location stays on this device, is never uploaded, and is never read in the background.';
+
+  @override
+  String get gpsRationaleContinue => 'Continue';
+
+  @override
+  String get gpsPermissionDenied =>
+      'Location permission was not granted. You can try again, or enter coordinates by hand, search by place name, or pick on the map.';
+
+  @override
+  String get gpsPermissionPermanentlyDenied =>
+      'Location permission is turned off in Android settings. Open app settings to allow it, or enter coordinates by hand, search by place name, or pick on the map.';
+
+  @override
+  String get gpsOpenAppSettings => 'Open app settings';
+
+  @override
+  String get gpsServiceDisabled =>
+      'Location services are turned off on this device. Turn them on in settings to read GPS, or enter coordinates another way.';
+
+  @override
+  String get gpsOpenLocationSettings => 'Open location settings';
+
+  @override
+  String get gpsTimeout =>
+      'Could not get a GPS fix in time. Move to an open sky and try again, or use place search or the map.';
+
+  @override
+  String get gpsUnavailable =>
+      'Could not read the current location on this device. Enter coordinates by hand, search by place name, or pick on the map.';
+
+  @override
+  String get gpsFilled =>
+      'Coordinates and elevation filled from GPS. Check them and name this site.';
+
+  @override
+  String get gpsFilledNoElevation =>
+      'Coordinates filled from GPS. Elevation was not reported; enter it if known.';
+
+  @override
+  String get gpsFilledApproximate =>
+      'Approximate coordinates and elevation filled. You can refine the position on the map.';
+
+  @override
+  String get gpsFilledApproximateNoElevation =>
+      'Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.';
 }
