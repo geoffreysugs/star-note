@@ -326,6 +326,7 @@ class HourlyAstronomyConditions {
     required this.timeUtc,
     required this.weather,
     required this.effectiveCloudPct,
+    required this.aerosolTransparencyIndex,
     required this.transparencyIndex,
     required this.transparency,
     required this.seeingIndex,
@@ -340,7 +341,12 @@ class HourlyAstronomyConditions {
   /// Cloud obstruction weighted by altitude layer (low > mid > high), 0..100%.
   final double effectiveCloudPct;
 
-  /// Normalized atmospheric transparency, 0..1 (1 = crystal clear, dry).
+  /// Cloud-free atmospheric transparency from humidity and dew spread, 0..1.
+  ///
+  /// Passed to [ObservabilityModel.score] so cloud cover is not counted twice.
+  final double aerosolTransparencyIndex;
+
+  /// Overall transparency including cloud cover, 0..1 (1 = crystal clear, dry).
   final double transparencyIndex;
   final TransparencyLevel transparency;
 

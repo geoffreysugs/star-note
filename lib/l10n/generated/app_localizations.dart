@@ -4290,6 +4290,48 @@ abstract class AppLocalizations {
   /// **'Offline'**
   String get weatherStatusOffline;
 
+  /// Section heading for weather forecast privacy and toggle in Display settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast'**
+  String get weatherSettingsHeading;
+
+  /// Toggle label for enabling or disabling Open-Meteo weather forecasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch weather forecasts'**
+  String get weatherSettingsToggleTitle;
+
+  /// Plain-language privacy explanation for Open-Meteo weather requests.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, the app sends your site coordinates rounded to ~1 km to Open-Meteo (api.open-meteo.com) to fetch forecasts; Open-Meteo also sees your IP address. Site names and other data are never sent.'**
+  String get weatherPrivacyNote;
+
+  /// Message shown in the Tonight weather strip when weather forecasts are disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecast is off.'**
+  String get weatherDisabled;
+
+  /// Compact CC BY 4.0 attribution shown in the Tonight weather strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data by Open-Meteo.com'**
+  String get weatherAttribution;
+
+  /// Attribution line with license shown in weather settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather data by Open-Meteo.com (CC BY 4.0).'**
+  String get weatherAttributionLicense;
+
+  /// Compact link in the Tonight weather strip that opens weather privacy settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get weatherPrivacyLink;
+
   /// Button on the Tonight screen that opens the export dialog.
   ///
   /// In en, this message translates to:

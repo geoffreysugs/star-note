@@ -37,8 +37,8 @@ abstract final class OpenMeteoParser {
     final int days = forecastDays.clamp(1, 16);
     return base.replace(
       queryParameters: <String, String>{
-        'latitude': latitudeDeg.toStringAsFixed(4),
-        'longitude': longitudeDeg.toStringAsFixed(4),
+        'latitude': latitudeDeg.toStringAsFixed(2),
+        'longitude': longitudeDeg.toStringAsFixed(2),
         'hourly': hourlyVariables.join(','),
         'timezone': 'GMT',
         'forecast_days': '$days',

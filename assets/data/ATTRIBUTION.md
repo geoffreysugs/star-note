@@ -31,6 +31,18 @@ one byte per cell) and is released under **CC BY-NC 4.0** as the source requires
 - 原始論文 / Paper: Falchi et al. (2016), Science Advances 2(6), e1600377, https://doi.org/10.1126/sciadv.1600377
 - 授權全文 / License text: https://creativecommons.org/licenses/by-nc/4.0/
 
+## 天氣預報 / Weather forecast
+
+夜空模組的天氣預報（雲量、濕度、露點、風速與 250 hPa 高空風）取自 Open-Meteo 免費 API（不需金鑰，僅傳送四捨五入至 0.01° 約 1 公里精度之座標，使用者可於設定關閉），資料依 **CC BY 4.0** 授權使用。
+
+Night-sky weather forecasts (cloud cover, humidity, dew point, surface and 250 hPa wind) are fetched from the Open-Meteo free API (no API key required; only coordinates rounded to 0.01° / ~1 km are sent, and fetching can be disabled in Settings) under **CC BY 4.0**.
+
+| 服務 Service | 來源 Source | 端點 Endpoint | 授權 License |
+|---|---|---|---|
+| Weather forecast | Open-Meteo, https://open-meteo.com/ | https://api.open-meteo.com/v1/forecast | CC BY 4.0 |
+
+- 授權全文 / License text: https://creativecommons.org/licenses/by/4.0/
+
 ## 共同 / General
 
 - App 內「關於」頁面須顯示上述來源（T1.2 之後由主線加入）。The in-app About page must show these credits.

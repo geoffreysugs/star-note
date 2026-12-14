@@ -3303,6 +3303,34 @@
   "@weatherStatusOffline": {
     "description": "Compact status when weather service could not be reached."
   },
+  "weatherSettingsHeading": "Weather forecast",
+  "@weatherSettingsHeading": {
+    "description": "Section heading for weather forecast privacy and toggle in Display settings."
+  },
+  "weatherSettingsToggleTitle": "Fetch weather forecasts",
+  "@weatherSettingsToggleTitle": {
+    "description": "Toggle label for enabling or disabling Open-Meteo weather forecasts."
+  },
+  "weatherPrivacyNote": "When enabled, the app sends your site coordinates rounded to ~1 km to Open-Meteo (api.open-meteo.com) to fetch forecasts; Open-Meteo also sees your IP address. Site names and other data are never sent.",
+  "@weatherPrivacyNote": {
+    "description": "Plain-language privacy explanation for Open-Meteo weather requests."
+  },
+  "weatherDisabled": "Weather forecast is off.",
+  "@weatherDisabled": {
+    "description": "Message shown in the Tonight weather strip when weather forecasts are disabled."
+  },
+  "weatherAttribution": "Weather data by Open-Meteo.com",
+  "@weatherAttribution": {
+    "description": "Compact CC BY 4.0 attribution shown in the Tonight weather strip."
+  },
+  "weatherAttributionLicense": "Weather data by Open-Meteo.com (CC BY 4.0).",
+  "@weatherAttributionLicense": {
+    "description": "Attribution line with license shown in weather settings."
+  },
+  "weatherPrivacyLink": "Privacy",
+  "@weatherPrivacyLink": {
+    "description": "Compact link in the Tonight weather strip that opens weather privacy settings."
+  },
   "exportButton": "Export",
   "@exportButton": {
     "description": "Button on the Tonight screen that opens the export dialog."

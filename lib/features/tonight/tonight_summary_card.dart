@@ -21,7 +21,9 @@ class TonightSummaryCard extends StatelessWidget {
     this.liveNow = true,
     this.weatherResult,
     this.weatherLoading = false,
+    this.weatherEnabled = true,
     this.onRefreshWeather,
+    this.onOpenWeatherSettings,
   });
 
   final TonightPlan plan;
@@ -31,7 +33,9 @@ class TonightSummaryCard extends StatelessWidget {
   final bool liveNow;
   final WeatherFetchResult? weatherResult;
   final bool weatherLoading;
+  final bool weatherEnabled;
   final VoidCallback? onRefreshWeather;
+  final VoidCallback? onOpenWeatherSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -196,13 +200,16 @@ class TonightSummaryCard extends StatelessWidget {
           Divider(height: AppTheme.hairline, color: p.rule),
           if (plan.weather != null ||
               weatherLoading ||
-              weatherResult != null) ...<Widget>[
+              weatherResult != null ||
+              !weatherEnabled) ...<Widget>[
             _WeatherStrip(
-              summary: plan.weather,
-              result: weatherResult,
-              loading: weatherLoading,
+              summary: weatherEnabled ? plan.weather : null,
+              result: weatherEnabled ? weatherResult : null,
+              loading: weatherEnabled && weatherLoading,
+              weatherEnabled: weatherEnabled,
               timeZoneId: tz,
-              onRefresh: onRefreshWeather,
+              onRefresh: weatherEnabled ? onRefreshWeather : null,
+              onOpenSettings: onOpenWeatherSettings,
             ),
             Divider(height: AppTheme.hairline, color: p.rule),
           ],
@@ -411,14 +418,18 @@ class _WeatherStrip extends StatelessWidget {
     this.summary,
     this.result,
     this.loading = false,
+    this.weatherEnabled = true,
     this.onRefresh,
+    this.onOpenSettings,
   });
 
   final NightWeatherSummary? summary;
   final WeatherFetchResult? result;
   final bool loading;
+  final bool weatherEnabled;
   final String timeZoneId;
   final VoidCallback? onRefresh;
+  final VoidCallback? onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -436,7 +447,12 @@ class _WeatherStrip extends StatelessWidget {
             ObservingVerdict.stayHome => p.signal,
           };
 
-    final String statusText = _statusText(l10n);
+    final String statusText = weatherEnabled ? _statusText(l10n) : '';
+    final String metaText = !weatherEnabled
+        ? ''
+        : statusText.isEmpty
+        ? l10n.weatherAttribution
+        : '$statusText · ${l10n.weatherAttribution}';
 
     return Padding(
       key: const ValueKey<String>('tonight-weather-strip'),
@@ -484,8 +500,12 @@ class _WeatherStrip extends StatelessWidget {
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
-                  if (statusText.isNotEmpty)
-                    Text(statusText, style: sn.figures(size: 12, muted: true)),
+                  if (metaText.isNotEmpty)
+                    Text(
+                      metaText,
+                      key: const ValueKey<String>('tonight-weather-status'),
+                      style: sn.figures(size: 12, muted: true),
+                    ),
                   if (onRefresh != null && !loading)
                     InkWell(
                       key: const ValueKey<String>('tonight-weather-refresh'),
@@ -502,12 +522,34 @@ class _WeatherStrip extends StatelessWidget {
                         ),
                       ),
                     ),
+                  if (onOpenSettings != null)
+                    InkWell(
+                      key: const ValueKey<String>('tonight-weather-settings'),
+                      onTap: onOpenSettings,
+                      borderRadius: BorderRadius.circular(AppTheme.radius),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          l10n.weatherPrivacyLink,
+                          style: text.labelSmall?.copyWith(color: p.muted),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 6),
-          if (s != null)
+          if (!weatherEnabled)
+            Text(
+              l10n.weatherDisabled,
+              key: const ValueKey<String>('tonight-weather-disabled'),
+              style: text.bodySmall?.copyWith(color: p.muted),
+            )
+          else if (s != null)
             Wrap(
               spacing: 14,
               runSpacing: 4,

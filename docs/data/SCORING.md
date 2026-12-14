@@ -1,9 +1,9 @@
-# 評分模型 v1（觀測容易度 0–100）
+# 評分模型（觀測容易度 0–100）
 
-程式：`lib/core/sky/sky_model.dart`（目標方向的天空亮度）、`lib/core/sky/observability.dart`（評分）。
-測試：`test/core/sky/sky_model_test.dart`、`test/core/sky/observability_test.dart`。
+程式：`lib/core/sky/sky_model.dart`（目標方向的天空亮度）、`lib/core/sky/observability.dart`（評分）、`lib/core/weather/weather_conditions.dart`（天氣條件換算）。
+測試：`test/core/sky/sky_model_test.dart`、`test/core/sky/observability_test.dart`、`test/core/weather/weather_test.dart`。
 
-v1 只看「此刻、此地、這台設備能不能看到」。天氣、個人偏好、整晚排序（T1.10）不在範圍內。
+v1 只看「此刻、此地、這台設備能不能看到」；v1.1 加入可選的天氣乘法修正（未提供天氣時 `weatherFactor = 1.0`，結果與 v1 完全一致）。個人偏好、整晚排序（T1.10）不在本文件範圍內。
 
 ## 1. 目標方向的天空亮度
 
@@ -65,17 +65,63 @@ NELM(S) 用 T1.4 的 Unihedron 公式，S 為目標方向的天空亮度。NELM 
 
 ## 3. 分數
 
-    score = 100 · visibility · altitudeFactor
+    score = 100 · visibility · altitudeFactor · weatherFactor
     visibility     = 1 / (1 + e^(−2.5·margin))      （+1 mag → 0.92，−1 mag → 0.08）
     altitudeFactor = smoothstep(最低高度 → 40°)      （預設最低高度 10°）
+    weatherFactor  = 1.0（未提供天氣時）或見第 5 節
 
 高度因子處理消光以外的低空問題（視寧度、霧霾、遮蔽）。
 
 ## 4. 主要限制因素（給 UI 說明「為什麼分數低」）
 
-依序判斷：高度因子 < 0.5 → 高度；margin ≥ 1 → 無；曙暮光大於其他兩項總和 → 曙暮光；月光 > 暗天空 → 月光；換成無光害天空（22.0）時 margin ≥ 0.5 → 光害；否則 → 口徑。
+依序判斷：高度因子 < 0.5 → 高度；margin ≥ 1 → 無；曙暮光大於其他兩項總和 → 曙暮光；月光 > 暗天空 → 月光；換成無光害天空（22.0）時 margin ≥ 0.5 → 光害；否則 → 口徑。提供天氣時另加天氣覆寫條件（見第 5 節）。
 
-## 5. 已知限制與後續
+## 5. 天氣修正（v1.1）
+
+由 Open-Meteo 逐時預報（`WeatherConditions.evaluateHour` → `toObservabilityCondition`）換算三個歸一化輸入（皆在 0..1）：
+
+1. **有效雲量** `c`（`effectiveCloudFraction`，0 = 晴朗、1 = 全陰）：依低／中／高雲的光學厚度做獨立層重疊加權，低雲權重 **1.0**、中雲 **0.85**、高雲（卷雲）**0.55**：
+
+       weighted = 1 − (1 − low)·(1 − 0.85·mid)·(1 − 0.55·high)
+       c = max(weighted, 0.5 · total)
+
+   當分層雲量全為 0 但總雲量 `total > 0` 時，直接取 `c = total`。
+
+2. **不含雲大氣透明度** `t`（`aerosolTransparencyIndex`，1 = 乾燥清澈）：由 2 m 相對濕度（`relative_humidity_2m`）與氣溫－露點差（`temperature_2m − dew_point_2m`）計算水氣與霧霾衰減：
+
+       rhExcess = clamp((RH − 45) / 55, 0, 1)
+       humidityFactor = 1 − 0.48 · rhExcess²
+       dewFactor = (dewSpread < 3°C) ? 1 − 0.30 · clamp((3 − dewSpread) / 3, 0, 1) : 1.0
+       t = humidityFactor · dewFactor
+
+   評分路徑使用不含雲的 `aerosolTransparencyIndex`，避免雲量在 `t` 與 `clear = 1 − c` 中被重複計算兩次（介面摘要列顯示的整體透明度另乘 `1 − c`）。
+
+3. **視寧度** `s`（`seeingIndex`，1 = 氣流平穩）：由 10 m 地面風速（`wind_speed_10m`）、10 m 陣風差（`wind_gusts_10m`）與 250 hPa 高空噴流風速（`wind_speed_250hPa`）相乘估算，不乘雲量：
+
+       surfaceFactor = 1 − 0.65 · clamp((wind10m − 8) / 37, 0, 1)
+       gustFactor    = (gusts > wind10m + 8) ? 1 − 0.25 · clamp((gusts − wind10m − 8) / 25, 0, 1) : 1.0
+       jetFactor     = 1 − 0.55 · clamp((wind250hPa − 45) / 115, 0, 1)
+       s = surfaceFactor · gustFactor · jetFactor
+
+### 三種目標敏感度公式
+
+令 `clear = 1 − c`，`ObservabilityModel.weatherFactor` 依 `WeatherSensitivity` 計算乘法係數（夾在 0..1）：
+
+| 敏感度 `WeatherSensitivity` | 適用目標 | 公式 | 設計考量 |
+|---|---|---|---|
+| `deepSky` | 星系、星雲、星團 | `clear^1.4 · (0.82·(0.20 + 0.80·t) + 0.18·(0.50 + 0.50·s))` | 暗弱延伸天體對雲量與透明度最敏感，些許雲霧即大幅降低對比 |
+| `planetary` | 行星、月球 | `clear · (0.78·(0.20 + 0.80·s) + 0.22·(0.40 + 0.60·t))` | 高倍細節取決於視寧度，對薄雲與輕微霧霾容忍度較高 |
+| `star` | 亮星 | `clear^1.1 · (0.60·(0.30 + 0.70·t) + 0.40·(0.40 + 0.60·s))` | 介於深空與行星之間，同時受雲量、透明度與星點閃爍影響 |
+
+### 限制因素改判為 `LimitingFactor.weather` 的條件
+
+當同時滿足以下條件時，將原本的限制因素改判為 `LimitingFactor.weather`：
+
+    weather != null && wFactor < 0.6 && altFactor >= 0.5 && (baseLimit == none || visibility >= 0.5)
+
+理由：只有在目標仰角足夠（`altFactor >= 0.5`）且在無雲條件下本來就看得到或接近看得到（`baseLimit == none || visibility >= 0.5`）時，才應告訴使用者「是因為天氣不好才看不到」；若目標原本就太低、太暗或口徑不足，維持原本的 `altitude`／`aperture`／`skyBrightness` 提示才不會誤導。
+
+## 6. 已知限制與後續
 
 - 瞳孔固定 7 mm；年長觀測者（5–6 mm）的肉眼與低倍結果會偏樂觀。
 - 只有 V 星等的資料才準；只有 B 星等時用 B − 0.8（多數是星系的典型色指數）。

@@ -78,6 +78,9 @@ class DisplayController extends ValueNotifier<DisplaySettings> {
 
   Future<void> toggleLargeText() => _update(value.toggleLargeText());
 
+  Future<void> setWeatherForecastEnabled(bool enabled) =>
+      _update(value.withWeatherForecastEnabled(enabled));
+
   /// Updates the in-memory appearance without queuing a disk write (used when
   /// an externally injected `AppearanceController` drives the theme in tests).
   void syncExternalAppearance(Appearance appearance) {

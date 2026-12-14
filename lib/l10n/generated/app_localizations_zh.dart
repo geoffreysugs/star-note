@@ -2306,6 +2306,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weatherStatusOffline => '離線';
 
   @override
+  String get weatherSettingsHeading => '天氣預報';
+
+  @override
+  String get weatherSettingsToggleTitle => '自動取得天氣預報';
+
+  @override
+  String get weatherPrivacyNote =>
+      '開啟後，App 會把觀測地點四捨五入到約 1 公里的座標送到 Open-Meteo（api.open-meteo.com）取得預報，對方也會看到你的 IP 位址。不會送出地點名稱或其他資料。';
+
+  @override
+  String get weatherDisabled => '天氣預報已關閉。';
+
+  @override
+  String get weatherAttribution => '資料：Open-Meteo.com';
+
+  @override
+  String get weatherAttributionLicense => '資料來源：Open-Meteo.com（CC BY 4.0）。';
+
+  @override
+  String get weatherPrivacyLink => '隱私';
+
+  @override
   String get exportButton => '匯出';
 
   @override
@@ -5057,6 +5079,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get weatherStatusOffline => '離線';
+
+  @override
+  String get weatherSettingsHeading => '天氣預報';
+
+  @override
+  String get weatherSettingsToggleTitle => '自動取得天氣預報';
+
+  @override
+  String get weatherPrivacyNote =>
+      '開啟後，App 會把觀測地點四捨五入到約 1 公里的座標送到 Open-Meteo（api.open-meteo.com）取得預報，對方也會看到你的 IP 位址。不會送出地點名稱或其他資料。';
+
+  @override
+  String get weatherDisabled => '天氣預報已關閉。';
+
+  @override
+  String get weatherAttribution => '資料：Open-Meteo.com';
+
+  @override
+  String get weatherAttributionLicense => '資料來源：Open-Meteo.com（CC BY 4.0）。';
+
+  @override
+  String get weatherPrivacyLink => '隱私';
 
   @override
   String get exportButton => '匯出';

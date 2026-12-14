@@ -64,6 +64,7 @@ class DisplaySettings {
     double redBrightness = Palette.maxRedBrightness,
     this.textSize = TextSizeMode.standard,
     Appearance lastNonRedAppearance = Appearance.night,
+    this.weatherForecastEnabled = true,
   }) : redBrightness = redBrightness < Palette.minRedBrightness
            ? Palette.minRedBrightness
            : (redBrightness > Palette.maxRedBrightness
@@ -91,6 +92,10 @@ class DisplaySettings {
   /// red-light mode via the quick toggle.
   final Appearance lastNonRedAppearance;
 
+  /// Whether the app fetches Open-Meteo weather forecasts for the active site
+  /// using coordinates rounded to 0.01° (~1 km).
+  final bool weatherForecastEnabled;
+
   /// Whether red-light mode is currently active.
   bool get isRedLight => appearance == Appearance.red;
 
@@ -109,6 +114,7 @@ class DisplaySettings {
     lastNonRedAppearance: next == Appearance.red
         ? (appearance == Appearance.red ? lastNonRedAppearance : appearance)
         : next,
+    weatherForecastEnabled: weatherForecastEnabled,
   );
 
   /// Toggles red-light mode on or off, restoring [lastNonRedAppearance] on exit.
@@ -127,6 +133,7 @@ class DisplaySettings {
       redBrightness: rounded,
       textSize: textSize,
       lastNonRedAppearance: lastNonRedAppearance,
+      weatherForecastEnabled: weatherForecastEnabled,
     );
   }
 
@@ -136,6 +143,16 @@ class DisplaySettings {
     redBrightness: redBrightness,
     textSize: next,
     lastNonRedAppearance: lastNonRedAppearance,
+    weatherForecastEnabled: weatherForecastEnabled,
+  );
+
+  /// Returns a copy with [enabled] controlling Open-Meteo weather fetches.
+  DisplaySettings withWeatherForecastEnabled(bool enabled) => DisplaySettings(
+    appearance: appearance,
+    redBrightness: redBrightness,
+    textSize: textSize,
+    lastNonRedAppearance: lastNonRedAppearance,
+    weatherForecastEnabled: enabled,
   );
 
   /// One-tap toggle between [TextSizeMode.standard] and [TextSizeMode.large].
@@ -148,6 +165,7 @@ class DisplaySettings {
     'redBrightness': redBrightness,
     'textSize': textSize.name,
     'lastNonRedAppearance': lastNonRedAppearance.name,
+    'weatherForecastEnabled': weatherForecastEnabled,
   };
 
   String toJsonString() => const JsonEncoder.withIndent('  ').convert(toJson());
@@ -182,11 +200,15 @@ class DisplaySettings {
           json['textSize'] is String ? json['textSize']! as String : null,
         ) ??
         TextSizeMode.standard;
+    final bool weatherForecastEnabled = json['weatherForecastEnabled'] is bool
+        ? json['weatherForecastEnabled']! as bool
+        : true;
     return DisplaySettings(
       appearance: appearance,
       redBrightness: brightness,
       textSize: textSize,
       lastNonRedAppearance: lastNonRed,
+      weatherForecastEnabled: weatherForecastEnabled,
     );
   }
 
@@ -203,14 +225,21 @@ class DisplaySettings {
       other.appearance == appearance &&
       other.redBrightness == redBrightness &&
       other.textSize == textSize &&
-      other.lastNonRedAppearance == lastNonRedAppearance;
+      other.lastNonRedAppearance == lastNonRedAppearance &&
+      other.weatherForecastEnabled == weatherForecastEnabled;
 
   @override
-  int get hashCode =>
-      Object.hash(appearance, redBrightness, textSize, lastNonRedAppearance);
+  int get hashCode => Object.hash(
+    appearance,
+    redBrightness,
+    textSize,
+    lastNonRedAppearance,
+    weatherForecastEnabled,
+  );
 
   @override
   String toString() =>
       'DisplaySettings(appearance: $appearance, '
-      'redBrightness: $redBrightness, textSize: $textSize)';
+      'redBrightness: $redBrightness, textSize: $textSize, '
+      'weatherForecastEnabled: $weatherForecastEnabled)';
 }

@@ -2407,6 +2407,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weatherStatusOffline => 'Offline';
 
   @override
+  String get weatherSettingsHeading => 'Weather forecast';
+
+  @override
+  String get weatherSettingsToggleTitle => 'Fetch weather forecasts';
+
+  @override
+  String get weatherPrivacyNote =>
+      'When enabled, the app sends your site coordinates rounded to ~1 km to Open-Meteo (api.open-meteo.com) to fetch forecasts; Open-Meteo also sees your IP address. Site names and other data are never sent.';
+
+  @override
+  String get weatherDisabled => 'Weather forecast is off.';
+
+  @override
+  String get weatherAttribution => 'Weather data by Open-Meteo.com';
+
+  @override
+  String get weatherAttributionLicense =>
+      'Weather data by Open-Meteo.com (CC BY 4.0).';
+
+  @override
+  String get weatherPrivacyLink => 'Privacy';
+
+  @override
   String get exportButton => 'Export';
 
   @override

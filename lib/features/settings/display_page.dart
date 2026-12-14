@@ -188,6 +188,55 @@ class DisplayPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 24),
+                    _SectionHeading(label: l10n.weatherSettingsHeading),
+                    const SizedBox(height: 8),
+                    Container(
+                      key: const ValueKey<String>('display-weather-section'),
+                      decoration: BoxDecoration(
+                        color: p.surface,
+                        border: Border.all(color: p.rule),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(AppTheme.radius),
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text(
+                                  l10n.weatherSettingsToggleTitle,
+                                  style: tt.titleSmall,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Switch(
+                                key: const ValueKey<String>(
+                                  'display-weather-switch',
+                                ),
+                                value: settings.weatherForecastEnabled,
+                                onChanged: (bool value) => unawaited(
+                                  controller.setWeatherForecastEnabled(value),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Text(l10n.weatherPrivacyNote, style: tt.bodySmall),
+                          const SizedBox(height: 6),
+                          Text(
+                            l10n.weatherAttributionLicense,
+                            style: sn.figures(size: 12, muted: true),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     const AboutUpdateSection(),
                   ],
                 ),

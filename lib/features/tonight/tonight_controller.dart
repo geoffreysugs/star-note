@@ -74,6 +74,7 @@ class TonightState {
     this.selectedTargetId,
     this.weatherResult,
     this.weatherLoading = false,
+    this.weatherEnabled = true,
   });
 
   final TonightPlan? plan;
@@ -86,6 +87,7 @@ class TonightState {
   final String? selectedTargetId;
   final WeatherFetchResult? weatherResult;
   final bool weatherLoading;
+  final bool weatherEnabled;
 
   /// Filtered and sorted targets for the current controls.
   List<PlannedTarget> get filteredTargets => plan == null
@@ -105,6 +107,7 @@ class TonightState {
     Object? selectedTargetId = _keep,
     Object? weatherResult = _keep,
     bool? weatherLoading,
+    bool? weatherEnabled,
   }) => TonightState(
     plan: identical(plan, _keep) ? this.plan : plan as TonightPlan?,
     loading: loading ?? this.loading,
@@ -124,6 +127,7 @@ class TonightState {
         ? this.weatherResult
         : weatherResult as WeatherFetchResult?,
     weatherLoading: weatherLoading ?? this.weatherLoading,
+    weatherEnabled: weatherEnabled ?? this.weatherEnabled,
   );
 }
 
@@ -149,11 +153,15 @@ class TonightController extends ValueNotifier<TonightState> {
   final DateTime Function() _clock;
   final bool useIsolate;
 
+  /// Minimum cooldown between automatic weather retry/refresh attempts.
+  static const Duration weatherRetryInterval = Duration(minutes: 10);
+
   ObservingSite? _lastSite;
   Instrument? _lastInstrument;
   int _generation = 0;
   int _weatherGeneration = 0;
   String? _weatherSiteKey;
+  DateTime? _lastWeatherAttemptUtc;
   bool _disposed = false;
 
   /// Whether this controller is wired to a weather service.
@@ -164,11 +172,13 @@ class TonightController extends ValueNotifier<TonightState> {
   /// Current UTC instant according to the controller's clock.
   DateTime get nowUtc => _clock().toUtc();
 
-  /// Recomputes the plan when [site] or [instrument] changes (or when forced).
+  /// Recomputes the plan when [site], [instrument], or [weatherEnabled]
+  /// changes (or when forced).
   Future<void> syncInputs({
     required ObservingSite? site,
     required Instrument instrument,
     bool force = false,
+    bool weatherEnabled = true,
   }) async {
     if (_disposed) {
       return;
@@ -179,28 +189,55 @@ class TonightController extends ValueNotifier<TonightState> {
       _lastSite = null;
       _lastInstrument = instrument;
       _weatherSiteKey = null;
+      _lastWeatherAttemptUtc = null;
       value = value.copyWith(
         plan: null,
         loading: false,
         error: null,
         weatherResult: null,
         weatherLoading: false,
+        weatherEnabled: weatherEnabled,
       );
       return;
     }
+    final bool weatherEnabledChanged = value.weatherEnabled != weatherEnabled;
+    final bool hadWeatherData =
+        value.weatherResult?.hasData == true || value.plan?.weather != null;
     final String nextWeatherKey = OpenMeteoService.siteKey(
       site.latitudeDeg,
       site.longitudeDeg,
     );
     final bool weatherKeyChanged = _weatherSiteKey != nextWeatherKey;
-    if (weatherKeyChanged) {
+    if (!weatherEnabled) {
+      _weatherGeneration++;
       _weatherSiteKey = nextWeatherKey;
-      value = value.copyWith(weatherResult: null, weatherLoading: false);
-    }
-    if (weatherService != null &&
-        (weatherKeyChanged ||
-            (value.weatherResult == null && !value.weatherLoading))) {
-      unawaited(_fetchWeather(site, forceRefresh: false));
+      _lastWeatherAttemptUtc = null;
+      if (weatherEnabledChanged ||
+          value.weatherResult != null ||
+          value.weatherLoading) {
+        value = value.copyWith(
+          weatherEnabled: false,
+          weatherResult: null,
+          weatherLoading: false,
+        );
+      }
+    } else {
+      if (weatherEnabledChanged) {
+        value = value.copyWith(weatherEnabled: true);
+      }
+      if (weatherKeyChanged) {
+        _weatherSiteKey = nextWeatherKey;
+        _lastWeatherAttemptUtc = null;
+        value = value.copyWith(weatherResult: null, weatherLoading: false);
+      }
+      final OpenMeteoService? service = weatherService;
+      if (service != null &&
+          !value.weatherLoading &&
+          (weatherKeyChanged ||
+              value.weatherResult == null ||
+              _shouldAutoRefreshWeather(service))) {
+        unawaited(_fetchWeather(site, forceRefresh: false));
+      }
     }
     final LocalDate targetDate =
         value.eveningDate ??
@@ -210,7 +247,9 @@ class TonightController extends ValueNotifier<TonightState> {
         _lastInstrument != null &&
         _sameInstrument(_lastInstrument!, instrument);
     final bool sameDate = value.plan?.eveningDate == targetDate;
-    if (!force &&
+    final bool effectiveForce =
+        force || (weatherEnabledChanged && !weatherEnabled && hadWeatherData);
+    if (!effectiveForce &&
         sameSite &&
         sameInstrument &&
         sameDate &&
@@ -231,7 +270,8 @@ class TonightController extends ValueNotifier<TonightState> {
       if (_disposed || gen != _generation) {
         return;
       }
-      final WeatherForecast? activeForecast = _weatherSiteKey == nextWeatherKey
+      final WeatherForecast? activeForecast =
+          weatherEnabled && _weatherSiteKey == nextWeatherKey
           ? value.weatherResult?.forecast
           : null;
       final TonightPlan plan = useIsolate
@@ -267,10 +307,35 @@ class TonightController extends ValueNotifier<TonightState> {
     }
   }
 
+  bool _shouldAutoRefreshWeather(OpenMeteoService service) {
+    final WeatherFetchResult? r = value.weatherResult;
+    if (r == null) {
+      return true;
+    }
+    final DateTime now = nowUtc;
+    final bool staleOrExpired =
+        r.source == WeatherDataSource.unavailable ||
+        r.source == WeatherDataSource.staleCache ||
+        (r.forecast != null &&
+            now.difference(r.forecast!.fetchedAtUtc) >= service.cacheTtl);
+    if (!staleOrExpired) {
+      return false;
+    }
+    final DateTime? lastAttempt = _lastWeatherAttemptUtc;
+    if (lastAttempt != null &&
+        now.difference(lastAttempt) < weatherRetryInterval) {
+      return false;
+    }
+    return true;
+  }
+
   /// Forces a fresh weather fetch for the active site and updates the plan.
   Future<void> refreshWeather() async {
     final ObservingSite? site = _lastSite;
-    if (_disposed || weatherService == null || site == null) {
+    if (_disposed ||
+        weatherService == null ||
+        site == null ||
+        !value.weatherEnabled) {
       return;
     }
     await _fetchWeather(site, forceRefresh: true);
@@ -281,7 +346,7 @@ class TonightController extends ValueNotifier<TonightState> {
     required bool forceRefresh,
   }) async {
     final OpenMeteoService? service = weatherService;
-    if (_disposed || service == null) {
+    if (_disposed || service == null || !value.weatherEnabled) {
       return;
     }
     final String key = OpenMeteoService.siteKey(
@@ -289,13 +354,17 @@ class TonightController extends ValueNotifier<TonightState> {
       site.longitudeDeg,
     );
     final int wGen = ++_weatherGeneration;
+    _lastWeatherAttemptUtc = nowUtc;
     value = value.copyWith(weatherLoading: true);
     final WeatherFetchResult result = await service.fetch(
       latitudeDeg: site.latitudeDeg,
       longitudeDeg: site.longitudeDeg,
       forceRefresh: forceRefresh,
     );
-    if (_disposed || wGen != _weatherGeneration || _weatherSiteKey != key) {
+    if (_disposed ||
+        wGen != _weatherGeneration ||
+        _weatherSiteKey != key ||
+        !value.weatherEnabled) {
       return;
     }
     value = value.copyWith(weatherResult: result, weatherLoading: false);
@@ -306,6 +375,7 @@ class TonightController extends ValueNotifier<TonightState> {
         site: currentSite,
         instrument: currentInstrument,
         force: true,
+        weatherEnabled: value.weatherEnabled,
       );
     }
   }
@@ -338,7 +408,12 @@ class TonightController extends ValueNotifier<TonightState> {
     final ObservingSite? site = _lastSite;
     final Instrument? instrument = _lastInstrument;
     if (site != null && instrument != null) {
-      await syncInputs(site: site, instrument: instrument, force: true);
+      await syncInputs(
+        site: site,
+        instrument: instrument,
+        force: true,
+        weatherEnabled: value.weatherEnabled,
+      );
     }
   }
 

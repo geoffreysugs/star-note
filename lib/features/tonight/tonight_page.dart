@@ -75,12 +75,14 @@ class _TonightPageState extends State<TonightPage> {
 
   SiteController? _sites;
   EquipmentController? _equipment;
+  DisplayController? _display;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final SiteController nextSites = LocationScope.of(context).sites;
     final EquipmentController nextEquipment = EquipmentScope.of(context);
+    final DisplayController? nextDisplay = DisplayScope.maybeOf(context);
 
     if (_sites != nextSites) {
       _sites?.removeListener(_onInputsChanged);
@@ -92,6 +94,11 @@ class _TonightPageState extends State<TonightPage> {
       _equipment = nextEquipment;
       _equipment!.addListener(_onInputsChanged);
     }
+    if (_display != nextDisplay) {
+      _display?.removeListener(_onInputsChanged);
+      _display = nextDisplay;
+      _display?.addListener(_onInputsChanged);
+    }
     _syncPlan();
   }
 
@@ -99,6 +106,7 @@ class _TonightPageState extends State<TonightPage> {
   void dispose() {
     _sites?.removeListener(_onInputsChanged);
     _equipment?.removeListener(_onInputsChanged);
+    _display?.removeListener(_onInputsChanged);
     if (_ownsController) {
       _controller.dispose();
     }
@@ -115,8 +123,13 @@ class _TonightPageState extends State<TonightPage> {
     if (eq == null) {
       return;
     }
+    final bool weatherEnabled = _display?.value.weatherForecastEnabled ?? true;
     unawaited(
-      _controller.syncInputs(site: site, instrument: eq.activeInstrument),
+      _controller.syncInputs(
+        site: site,
+        instrument: eq.activeInstrument,
+        weatherEnabled: weatherEnabled,
+      ),
     );
   }
 
@@ -579,6 +592,7 @@ class _TonightBody extends StatelessWidget {
                             site: site,
                             instrument: equipmentBook.activeInstrument,
                             force: true,
+                            weatherEnabled: state.weatherEnabled,
                           ),
                           child: Text(l10n.tonightRetry),
                         ),
@@ -600,8 +614,19 @@ class _TonightBody extends StatelessWidget {
                     liveNow: liveNow,
                     weatherResult: state.weatherResult,
                     weatherLoading: state.weatherLoading,
-                    onRefreshWeather: controller.hasWeatherService
+                    weatherEnabled: controller.hasWeatherService
+                        ? state.weatherEnabled
+                        : true,
+                    onRefreshWeather:
+                        controller.hasWeatherService && state.weatherEnabled
                         ? controller.refreshWeather
+                        : null,
+                    onOpenWeatherSettings: DisplayScope.maybeOf(context) != null
+                        ? () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => const DisplayPage(),
+                            ),
+                          )
                         : null,
                   ),
                 ),

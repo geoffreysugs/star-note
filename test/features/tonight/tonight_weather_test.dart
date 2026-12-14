@@ -225,7 +225,11 @@ void main() {
     );
     expect(find.text('Worth heading out'), findsOneWidget);
     expect(find.textContaining('10% (L/M/H 5/5/0%)'), findsOneWidget);
-    expect(find.text('Updated 21:05'), findsOneWidget);
+    expect(find.textContaining('Updated 21:05'), findsOneWidget);
+    expect(
+      find.textContaining('Weather data by Open-Meteo.com'),
+      findsOneWidget,
+    );
     expect(httpCalls, 1);
 
     // Tap Refresh to fetch updated overcast forecast with dew risk.
@@ -272,9 +276,134 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('天氣條件'), findsOneWidget);
-    expect(find.text('離線'), findsOneWidget);
+    expect(find.textContaining('離線'), findsWidgets);
+    expect(find.textContaining('資料：Open-Meteo.com'), findsOneWidget);
     expect(find.textContaining('無法取得天氣預報'), findsOneWidget);
   });
+
+  testWidgets('does not call Open-Meteo when weather forecast toggle is off', (
+    WidgetTester tester,
+  ) async {
+    int httpCalls = 0;
+    final OpenMeteoService weather = OpenMeteoService(
+      clock: () => fixedNow,
+      get: (Uri uri, Map<String, String> headers) async {
+        httpCalls++;
+        return (
+          status: 200,
+          body: _forecastPayload(startUtc: DateTime.utc(2026, 12, 14, 6)),
+        );
+      },
+    );
+
+    final ({
+      SiteController sites,
+      EquipmentController equipment,
+      TonightController tonight,
+    })
+    c = await setup(weather);
+    final DisplayController display = DisplayController(
+      null,
+      const DisplaySettings(weatherForecastEnabled: false),
+    );
+    addTearDown(() {
+      c.sites.dispose();
+      c.equipment.dispose();
+      c.tonight.dispose();
+      display.dispose();
+    });
+
+    await tester.pumpWidget(
+      StarNoteApp(
+        localeController: LocaleController(const Locale('zh', 'TW')),
+        displayController: display,
+        siteController: c.sites,
+        equipmentController: c.equipment,
+        home: TonightPage(controller: c.tonight, now: fixedNow, liveNow: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(httpCalls, 0);
+    expect(
+      find.byKey(const ValueKey<String>('tonight-weather-disabled')),
+      findsOneWidget,
+    );
+    expect(find.text('天氣預報已關閉。'), findsOneWidget);
+
+    // DisplaySettings JSON round-trip preserves weatherForecastEnabled.
+    const DisplaySettings off = DisplaySettings(weatherForecastEnabled: false);
+    final DisplaySettings restored = DisplaySettings.parse(off.toJsonString());
+    expect(restored.weatherForecastEnabled, isFalse);
+    expect(restored, off);
+  });
+
+  test(
+    'retries weather automatically after 10 minutes when previously offline',
+    () async {
+      DateTime now = fixedNow;
+      bool offline = true;
+      int httpCalls = 0;
+
+      final OpenMeteoService weather = OpenMeteoService(
+        clock: () => now,
+        get: (Uri uri, Map<String, String> headers) async {
+          httpCalls++;
+          if (offline) {
+            throw const SocketException('offline');
+          }
+          return (
+            status: 200,
+            body: _forecastPayload(startUtc: DateTime.utc(2026, 12, 14, 6)),
+          );
+        },
+      );
+
+      final TonightController controller = TonightController(
+        dataSource: _FakeTonightSource(),
+        weatherService: weather,
+        clock: () => now,
+        useIsolate: false,
+      );
+      addTearDown(controller.dispose);
+
+      // Initial sync while offline → unavailable.
+      await controller.syncInputs(
+        site: hehuanshan,
+        instrument: const Instrument.nakedEye(),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(httpCalls, 1);
+      expect(
+        controller.value.weatherResult?.source,
+        WeatherDataSource.unavailable,
+      );
+
+      // Connection returns after 5 minutes (< 10 min retry cooldown) → no retry yet.
+      offline = false;
+      now = now.add(const Duration(minutes: 5));
+      await controller.syncInputs(
+        site: hehuanshan,
+        instrument: const Instrument.nakedEye(),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(httpCalls, 1);
+      expect(
+        controller.value.weatherResult?.source,
+        WeatherDataSource.unavailable,
+      );
+
+      // Advance past 10 minutes (total 11 min) → auto-refreshes to live.
+      now = now.add(const Duration(minutes: 6));
+      await controller.syncInputs(
+        site: hehuanshan,
+        instrument: const Instrument.nakedEye(),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(httpCalls, 2);
+      expect(controller.value.weatherResult?.source, WeatherDataSource.live);
+    },
+  );
 
   testWidgets('fits 360dp mobile at 145% text scale without overflow', (
     WidgetTester tester,

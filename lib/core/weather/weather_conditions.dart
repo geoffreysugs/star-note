@@ -16,22 +16,23 @@ abstract final class WeatherConditions {
         (dewSpread != null && dewSpread <= 2.5) ||
         weather.relativeHumidityPct >= 88.0;
 
-    final double trans = _transparencyIndex(
-      effectiveCloudFraction: effCloudFrac,
+    final double aerosolTrans = _aerosolTransparency(
       relativeHumidityPct: weather.relativeHumidityPct,
       dewSpreadC: dewSpread,
     );
+    final double cloudClear = (1.0 - effCloudFrac).clamp(0.0, 1.0);
+    final double trans = (cloudClear * aerosolTrans).clamp(0.0, 1.0);
     final double seeing = _seeingIndex(
       windSpeedKmh: weather.windSpeedKmh,
       windGustsKmh: weather.windGustsKmh,
       windSpeed250hPaKmh: weather.windSpeed250hPaKmh,
-      effectiveCloudFraction: effCloudFrac,
     );
 
     return HourlyAstronomyConditions(
       timeUtc: weather.timeUtc,
       weather: weather,
       effectiveCloudPct: effCloudFrac * 100.0,
+      aerosolTransparencyIndex: aerosolTrans,
       transparencyIndex: trans,
       transparency: transparencyLevel(trans),
       seeingIndex: seeing,
@@ -43,6 +44,9 @@ abstract final class WeatherConditions {
 
   /// Converts an [HourlyAstronomyConditions] sample into a [WeatherCondition]
   /// for [ObservabilityModel.score].
+  ///
+  /// Uses cloud-free [HourlyAstronomyConditions.aerosolTransparencyIndex] so
+  /// cloud obstruction is only applied once inside [ObservabilityModel.weatherFactor].
   static WeatherCondition toObservabilityCondition(
     HourlyAstronomyConditions conditions,
   ) => WeatherCondition(
@@ -50,7 +54,7 @@ abstract final class WeatherConditions {
       0.0,
       1.0,
     ),
-    transparency: conditions.transparencyIndex,
+    transparency: conditions.aerosolTransparencyIndex,
     seeing: conditions.seeingIndex,
   );
 
@@ -72,12 +76,10 @@ abstract final class WeatherConditions {
     return math.max(weighted, 0.5 * total).clamp(0.0, 1.0);
   }
 
-  static double _transparencyIndex({
-    required double effectiveCloudFraction,
+  static double _aerosolTransparency({
     required double relativeHumidityPct,
     double? dewSpreadC,
   }) {
-    final double cloudClear = (1.0 - effectiveCloudFraction).clamp(0.0, 1.0);
     // Dry air (<= 45% RH) has minimal aerosol swelling; humid air (> 50%)
     // steadily degrades transparency via haze and scattered light.
     final double rhExcess = ((relativeHumidityPct - 45.0) / 55.0).clamp(
@@ -92,12 +94,11 @@ abstract final class WeatherConditions {
       final double deficit = ((3.0 - dewSpreadC) / 3.0).clamp(0.0, 1.0);
       dewFactor = 1.0 - 0.30 * deficit;
     }
-    return (cloudClear * humidityFactor * dewFactor).clamp(0.0, 1.0);
+    return (humidityFactor * dewFactor).clamp(0.0, 1.0);
   }
 
   static double _seeingIndex({
     required double windSpeedKmh,
-    required double effectiveCloudFraction,
     double? windGustsKmh,
     double? windSpeed250hPaKmh,
   }) {
@@ -123,13 +124,7 @@ abstract final class WeatherConditions {
       jetFactor = 1.0 - 0.55 * jetExcess;
     }
 
-    // Frontal/convective cloud cover modestly correlates with unstable air.
-    final double stabilityFactor = 1.0 - 0.15 * effectiveCloudFraction;
-
-    return (surfaceFactor * gustFactor * jetFactor * stabilityFactor).clamp(
-      0.0,
-      1.0,
-    );
+    return (surfaceFactor * gustFactor * jetFactor).clamp(0.0, 1.0);
   }
 
   static TransparencyLevel transparencyLevel(double index) {

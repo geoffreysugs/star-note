@@ -2,6 +2,22 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 db8cbd1（T2.7 天氣隱私與 CC BY 4.0 標示、評分雲量去重複、SCORING.md 與自動重試）
+- 問題 1（隱私、座標精度、開關與 CC BY 4.0 標示）：
+  - `lib/core/weather/open_meteo_service.dart`：`OpenMeteoParser.buildUri` 改用 `toStringAsFixed(2)`（約 1.1 km，與快取鍵 `siteKey` 及 Open-Meteo 格點解析度一致），不再傳送小數 4 位精確座標；`test/core/weather/weather_test.dart` 補齊 `24.12345 / 121.27345 → 24.12 / 121.27` 驗證。
+  - `lib/core/settings/display_settings.dart`、`lib/features/settings/display_controller.dart`、`lib/features/settings/display_page.dart`：新增 `weatherForecastEnabled` 設定並持久化至 `display.json`，於顯示設定頁加入「天氣預報」區塊、開關、白話隱私說明（明確告知僅傳送四捨五入至約 1 km 座標與 IP，不送地點名稱或其他資料）與 CC BY 4.0 來源標示。預設值維持開啟（理由：夜空觀測計畫高度依賴雲量評估，且已模糊至約 1 km 精度、不含地點名稱或帳號個資；同時在今晚摘要卡天氣列右側提供「隱私」捷徑直達說明與開關，首次看到即可隨時關閉）。
+  - `lib/features/tonight/tonight_controller.dart`、`lib/features/tonight/tonight_page.dart`、`lib/features/tonight/tonight_summary_card.dart`：關閉時不呼叫 Open-Meteo、清除舊天氣並重算純天空評分、摘要列顯示「天氣預報已關閉。」；開啟時摘要列狀態後方固定附加 `資料：Open-Meteo.com`／`Weather data by Open-Meteo.com`；`assets/data/ATTRIBUTION.md` 補上 Open-Meteo CC BY 4.0 授權與連結。
+  - 中英三份 ARB（`lib/l10n/app_{en,zh,zh_TW}.arb`）補齊 7 組鍵並重跑 `flutter gen-l10n`。
+- 問題 2（評分模型雲量重複計算）：
+  - `lib/core/weather/weather_models.dart`、`lib/core/weather/weather_conditions.dart`：將透明度拆出不含雲的 `aerosolTransparencyIndex`（僅含濕度與露點差霧霾衰減），`toObservabilityCondition` 改傳 `aerosolTransparencyIndex`；`_seeingIndex` 移除乘上雲量的 `stabilityFactor`，確保評分路徑 `weatherFactor` 只乘一次雲量（介面摘要列仍保留含雲整體透明度等級）。
+  - `test/core/weather/weather_test.dart` 補齊 `0.3` 雲量深空因子約等於 `0.7^1.4` 與 `evaluateHour → toObservabilityCondition → weatherFactor` 一致性測試。
+- 問題 3（評分模型文件）：
+  - `docs/data/SCORING.md` 新增第 5 節「天氣修正（v1.1）」，詳列低／中／高雲分層權重（1.0／0.85／0.55）、不含雲透明度與視寧度來源欄位、三種 `WeatherSensitivity` 公式與係數，以及 `LimitingFactor.weather` 改判條件與理由。
+- 問題 4（離線／過期自動重試）：
+  - `lib/features/tonight/tonight_controller.dart` 新增 `_lastWeatherAttemptUtc` 與 10 分鐘冷卻（`weatherRetryInterval`），當 `weatherResult` 為 `unavailable`／`staleCache` 或已超過 `service.cacheTtl` 且距上次嘗試滿 10 分鐘時，`syncInputs` 自動重新取得預報；`test/features/tonight/tonight_weather_test.dart` 補齊假時鐘測試（5 分鐘內不重試、11 分鐘後恢復 `live`）與關閉開關時 `HttpGet` 呼叫次數為 0 之元件測試。
+- 驗證：`dart format lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 759 項全過、`flutter build windows --debug` 建置成功。
+- 待注意：剩餘三份 `status: open` 審查（`eeb41e1`、`d6f51f9`、`1788b75`）留待後續輪次依序處理。
+
 ## 2026-12-14 — T2.13 P2 v1.0 導覽整合、UI 審美全面檢查與截圖驗收
 - 四主模組頂層導覽整合（`lib/features/shell/`、`lib/app.dart`、`lib/l10n/`）：
   - 新增 `lib/features/shell/app_shell.dart`（`AppShell`、`AppShellScope`、`AppShellUtilityMenu`）與 `lib/features/shell/section_icons.dart`（`AppSection`、`SectionGlyph`），統一整合「夜空 / 太陽 / 光譜 / 教學」四個主模組並設為 `StarNoteApp` 預設首頁。

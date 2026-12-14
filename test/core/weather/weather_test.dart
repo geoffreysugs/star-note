@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert' show jsonEncode;
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/astro/types.dart';
@@ -86,8 +87,8 @@ void main() {
       expect(uri.scheme, 'https');
       expect(uri.host, 'api.open-meteo.com');
       expect(uri.path, '/v1/forecast');
-      expect(uri.queryParameters['latitude'], '24.1423');
-      expect(uri.queryParameters['longitude'], '121.2751');
+      expect(uri.queryParameters['latitude'], '24.14');
+      expect(uri.queryParameters['longitude'], '121.28');
       expect(uri.queryParameters['timezone'], 'GMT');
       expect(uri.queryParameters['forecast_days'], '7');
       expect(uri.queryParameters['wind_speed_unit'], 'kmh');
@@ -95,6 +96,15 @@ void main() {
         uri.queryParameters['hourly'],
         contains('cloud_cover_low,cloud_cover_mid,cloud_cover_high'),
       );
+    });
+
+    test('rounds coordinates to 0.01 deg (~1 km) matching siteKey', () {
+      final Uri uri = OpenMeteoParser.buildUri(
+        latitudeDeg: 24.12345,
+        longitudeDeg: 121.27345,
+      );
+      expect(uri.queryParameters['latitude'], '24.12');
+      expect(uri.queryParameters['longitude'], '121.27');
     });
 
     test('parses hourly forecast and normalizes timestamps to UTC', () {
@@ -702,6 +712,72 @@ void main() {
       );
       expect(cloudyM42.bestScore, lessThan(clearM42.bestScore * 0.25));
       expect(cloudyM42.bestLimitingFactor, LimitingFactor.weather);
+    });
+
+    test('cloud cover is only applied once in weatherFactor scoring path', () {
+      // Pure 30% cloud with ideal transparency and seeing → 0.7^1.4.
+      final double dso30 = ObservabilityModel.weatherFactor(
+        const WeatherCondition(
+          effectiveCloudFraction: 0.3,
+          transparency: 1.0,
+          seeing: 1.0,
+        ),
+      );
+      expect(dso30, closeTo(math.pow(0.7, 1.4).toDouble(), 0.01));
+
+      // Evaluate a 30% low-cloud hour and verify evaluateHour →
+      // toObservabilityCondition → weatherFactor matches direct cloud-free
+      // transparency and cloud-independent seeing.
+      final HourlyWeather clearRef = HourlyWeather(
+        timeUtc: baseUtc,
+        cloudCoverPct: 0,
+        cloudLowPct: 0,
+        cloudMidPct: 0,
+        cloudHighPct: 0,
+        relativeHumidityPct: 60,
+        dewPointC: 6.0,
+        temperatureC: 14.0,
+        windSpeedKmh: 10.0,
+        windGustsKmh: 14.0,
+        windSpeed250hPaKmh: 55.0,
+      );
+      final HourlyWeather partlyCloudy = HourlyWeather(
+        timeUtc: baseUtc,
+        cloudCoverPct: 30,
+        cloudLowPct: 30,
+        cloudMidPct: 0,
+        cloudHighPct: 0,
+        relativeHumidityPct: 60,
+        dewPointC: 6.0,
+        temperatureC: 14.0,
+        windSpeedKmh: 10.0,
+        windGustsKmh: 14.0,
+        windSpeed250hPaKmh: 55.0,
+      );
+
+      final HourlyAstronomyConditions clearEval =
+          WeatherConditions.evaluateHour(clearRef);
+      final HourlyAstronomyConditions cloudyEval =
+          WeatherConditions.evaluateHour(partlyCloudy);
+
+      // Cloud-free transparency and seeing must not be penalized by clouds.
+      expect(
+        cloudyEval.aerosolTransparencyIndex,
+        closeTo(clearEval.aerosolTransparencyIndex, 1e-12),
+      );
+      expect(cloudyEval.seeingIndex, closeTo(clearEval.seeingIndex, 1e-12));
+
+      final WeatherCondition obsCond =
+          WeatherConditions.toObservabilityCondition(cloudyEval);
+      final double fromPipeline = ObservabilityModel.weatherFactor(obsCond);
+      final double direct = ObservabilityModel.weatherFactor(
+        WeatherCondition(
+          effectiveCloudFraction: 0.3,
+          transparency: clearEval.aerosolTransparencyIndex,
+          seeing: clearEval.seeingIndex,
+        ),
+      );
+      expect(fromPipeline, closeTo(direct, 1e-12));
     });
   });
 }
