@@ -70,3 +70,4 @@
 - [x] 94d36ae 處理審查 ed6be57（新增 `TonightFormat.conditionHint` 於 `TargetDetailPage` 保留預產解說下的器材／天況極限提示，修正 Pleione／α Ara／Arcturus 三筆光譜解說事實與措辭，補齊單元與元件測試） → 2026-12-14-94d36ae.md
 - [x] be47a19 T2.10 App 內版本檢查（`lib/core/update/` HTTPS 版本查詢與節流／離線降級、Windows `ShellExecuteW` 與 Android `ACTION_VIEW` `io.starnote/links` 原生外部 HTTPS 連結通道、`TonightPage` 非侵入式更新橫幅、`DisplayPage` 關於與版本檢查區塊、中英 l10n 與 26 項測試） [important] → 2026-12-14-be47a19.md
 - [x] 928e953 除錯：移除 `lib/features/settings/update_widgets.dart` 多餘的 `Row.crossAxisAlignment` 預設值，修正 analyze 警告（docs/DEVLOG.md） [debug] → 2026-12-14-928e953.md
+- [ ] e219128 處理審查 be47a19：抽出 HTTPS 轉址與大小上限純函式並補測試、UpdateChecker／UpdateController 例外防護、更新版本檢查隱私與白話文案 [important]
