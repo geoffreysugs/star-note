@@ -2863,4 +2863,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetDetailOpenTutorials => 'Tutorial centre';
+
+  @override
+  String get tonightNavLabel => 'Night';
+
+  @override
+  String get navToolsHeading => 'Setup & tools';
 }

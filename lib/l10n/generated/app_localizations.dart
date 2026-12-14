@@ -5117,6 +5117,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tutorial centre'**
   String get targetDetailOpenTutorials;
+
+  /// Short top-level navigation label for the Night / Tonight observing list section.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get tonightNavLabel;
+
+  /// Section heading in the wide navigation rail above locations, equipment, display, and utility links.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup & tools'**
+  String get navToolsHeading;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,9 @@ import '../../core/update/external_link.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../settings/display_controller.dart';
+import '../settings/display_page.dart';
+import '../shell/app_shell.dart';
 import 'tutorial_detail_page.dart';
 import 'tutorials_controller.dart';
 import 'tutorials_format.dart';
@@ -79,9 +82,28 @@ class _TutorialsPageState extends State<TutorialsPage> {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
+    final DisplayController? display = DisplayScope.maybeOf(context);
+    final bool isRedLight = display?.value.isRedLight ?? false;
+    final AppShellScope? shell = AppShellScope.maybeOf(context);
+    final bool showCompactMenu = shell != null && !shell.showRail;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tutorialsPageTitle)),
+      appBar: AppBar(
+        title: Text(l10n.tutorialsPageTitle),
+        actions: <Widget>[
+          if (display != null)
+            IconButton(
+              key: const ValueKey<String>('tutorials-redlight-toggle'),
+              tooltip: isRedLight
+                  ? l10n.displayRedLightToggleOff
+                  : l10n.displayRedLightToggleOn,
+              onPressed: () => unawaited(display.toggleRedLight()),
+              icon: RedLightToggleIcon(active: isRedLight),
+            ),
+          if (showCompactMenu) const AppShellUtilityMenu(),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: ValueListenableBuilder<TutorialsState>(
         valueListenable: _controller,
         builder: (BuildContext context, TutorialsState state, Widget? _) {

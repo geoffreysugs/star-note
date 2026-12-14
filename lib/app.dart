@@ -18,10 +18,10 @@ import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'features/settings/update_controller.dart';
+import 'features/shell/app_shell.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/spectrum/spectrum_controller.dart';
 import 'features/tonight/tonight_controller.dart';
-import 'features/tonight/tonight_page.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
 import 'ui/content/target_notes_scope.dart';
@@ -250,9 +250,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
           },
           home:
               widget.home ??
-              TonightPage(
-                controller: widget.tonightController,
+              AppShell(
+                tonightController: widget.tonightController,
                 weatherService: widget.weatherService,
+                contentReader: widget.contentReader,
               ),
         );
       },

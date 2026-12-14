@@ -20,6 +20,7 @@ import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
+import '../shell/app_shell.dart';
 import '../tonight/tonight_format.dart';
 import 'solar_altitude_chart.dart';
 import 'solar_controller.dart';
@@ -138,6 +139,8 @@ class _SolarPageState extends State<SolarPage> {
       builder: (BuildContext context, Widget? _) {
         final SolarState state = solar.value;
         final bool acknowledged = state.safetyAcknowledged;
+        final AppShellScope? shell = AppShellScope.maybeOf(context);
+        final bool showCompactMenu = shell != null && !shell.showRail;
 
         return Scaffold(
           appBar: AppBar(
@@ -169,6 +172,7 @@ class _SolarPageState extends State<SolarPage> {
                   icon: const Icon(Icons.refresh, size: 20),
                 ),
               ],
+              if (showCompactMenu) const AppShellUtilityMenu(),
               const SizedBox(width: 4),
             ],
           ),

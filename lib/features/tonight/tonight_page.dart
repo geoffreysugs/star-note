@@ -21,6 +21,7 @@ import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../settings/update_widgets.dart';
+import '../shell/app_shell.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
 import '../tutorials/tutorials_page.dart';
@@ -134,15 +135,20 @@ class _TonightPageState extends State<TonightPage> {
 
         final DisplayController? display = DisplayScope.maybeOf(context);
         final bool isRedLight = display?.value.isRedLight ?? false;
+        final AppShellScope? shell = AppShellScope.maybeOf(context);
+        final bool inShell = shell != null;
+        final bool railVisible = shell?.showRail ?? false;
 
         return LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            final bool wideBar = constraints.maxWidth >= 720;
-            final bool showSpectrumInBar = constraints.maxWidth >= 960;
-            final bool showTutorialsInBar = constraints.maxWidth >= 1080;
+            final bool wideBar = !inShell && constraints.maxWidth >= 720;
+            final bool showSpectrumInBar =
+                !inShell && constraints.maxWidth >= 960;
+            final bool showTutorialsInBar =
+                !inShell && constraints.maxWidth >= 1080;
             return Scaffold(
               appBar: AppBar(
-                title: Text(l10n.appTitle),
+                title: Text(railVisible ? l10n.tonightNavLabel : l10n.appTitle),
                 actions: <Widget>[
                   if (site != null)
                     _ModeToggleButton(
@@ -164,174 +170,185 @@ class _TonightPageState extends State<TonightPage> {
                       onPressed: () => unawaited(display.toggleRedLight()),
                       icon: RedLightToggleIcon(active: isRedLight),
                     ),
-                  if (wideBar) ...<Widget>[
-                    TextButton(
-                      key: const ValueKey<String>('tonight-solar-button'),
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const SolarPage(),
-                        ),
-                      ),
-                      child: Text('☉ ${l10n.solarNavLabel}'),
-                    ),
-                    if (showSpectrumInBar)
+                  if (inShell) ...<Widget>[
+                    if (!railVisible) const AppShellUtilityMenu(),
+                  ] else ...<Widget>[
+                    if (wideBar) ...<Widget>[
                       TextButton(
-                        key: const ValueKey<String>('tonight-spectrum-button'),
+                        key: const ValueKey<String>('tonight-solar-button'),
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (BuildContext _) => const SpectrumPage(),
+                            builder: (BuildContext _) => const SolarPage(),
                           ),
                         ),
-                        child: Text(l10n.spectrumNavLabel),
+                        child: Text('☉ ${l10n.solarNavLabel}'),
                       ),
-                    if (showTutorialsInBar)
-                      TextButton(
-                        key: const ValueKey<String>('tonight-tutorials-button'),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (BuildContext _) => const TutorialsPage(),
+                      if (showSpectrumInBar)
+                        TextButton(
+                          key: const ValueKey<String>(
+                            'tonight-spectrum-button',
                           ),
-                        ),
-                        child: Text(l10n.tutorialsNavLabel),
-                      ),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const LocationsPage(),
-                        ),
-                      ),
-                      child: Text(l10n.locationsTitle),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const EquipmentPage(),
-                        ),
-                      ),
-                      child: Text(l10n.equipmentTitle),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (BuildContext _) => const DisplayPage(),
-                        ),
-                      ),
-                      child: Text(l10n.displayTitle),
-                    ),
-                  ],
-                  PopupMenuButton<_HeaderAction>(
-                    icon: const Icon(Icons.more_horiz),
-                    onSelected: (_HeaderAction action) {
-                      switch (action) {
-                        case _HeaderAction.solar:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) => const SolarPage(),
-                            ),
-                          );
-                        case _HeaderAction.spectrum:
-                          Navigator.of(context).push(
+                          onPressed: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (BuildContext _) => const SpectrumPage(),
                             ),
-                          );
-                        case _HeaderAction.tutorials:
-                          Navigator.of(context).push(
+                          ),
+                          child: Text(l10n.spectrumNavLabel),
+                        ),
+                      if (showTutorialsInBar)
+                        TextButton(
+                          key: const ValueKey<String>(
+                            'tonight-tutorials-button',
+                          ),
+                          onPressed: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (BuildContext _) =>
                                   const TutorialsPage(),
                             ),
-                          );
-                        case _HeaderAction.locations:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) =>
-                                  const LocationsPage(),
-                            ),
-                          );
-                        case _HeaderAction.equipment:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) =>
-                                  const EquipmentPage(),
-                            ),
-                          );
-                        case _HeaderAction.display:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) => const DisplayPage(),
-                            ),
-                          );
-                        case _HeaderAction.wizard:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) =>
-                                  const SetupWizardPage(),
-                            ),
-                          );
-                        case _HeaderAction.ephemeris:
-                          Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (BuildContext _) =>
-                                  const EphemerisPage(),
-                            ),
-                          );
-                      }
-                    },
-                    itemBuilder: (BuildContext context) =>
-                        <PopupMenuEntry<_HeaderAction>>[
-                          if (!wideBar) ...<PopupMenuEntry<_HeaderAction>>[
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.solar,
-                              child: Text('☉ ${l10n.solarPageTitle}'),
-                            ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.spectrum,
-                              child: Text(l10n.spectrumPageTitle),
-                            ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.tutorials,
-                              child: Text(l10n.tutorialsPageTitle),
-                            ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.locations,
-                              child: Text(l10n.locationsTitle),
-                            ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.equipment,
-                              child: Text(l10n.equipmentTitle),
-                            ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.display,
-                              child: Text(l10n.displayTitle),
-                            ),
-                            const PopupMenuDivider(),
-                          ] else if (!showSpectrumInBar ||
-                              !showTutorialsInBar) ...<
-                            PopupMenuEntry<_HeaderAction>
-                          >[
-                            if (!showSpectrumInBar)
+                          ),
+                          child: Text(l10n.tutorialsNavLabel),
+                        ),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const LocationsPage(),
+                          ),
+                        ),
+                        child: Text(l10n.locationsTitle),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const EquipmentPage(),
+                          ),
+                        ),
+                        child: Text(l10n.equipmentTitle),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const DisplayPage(),
+                          ),
+                        ),
+                        child: Text(l10n.displayTitle),
+                      ),
+                    ],
+                    PopupMenuButton<_HeaderAction>(
+                      icon: const Icon(Icons.more_horiz),
+                      onSelected: (_HeaderAction action) {
+                        switch (action) {
+                          case _HeaderAction.solar:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) => const SolarPage(),
+                              ),
+                            );
+                          case _HeaderAction.spectrum:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const SpectrumPage(),
+                              ),
+                            );
+                          case _HeaderAction.tutorials:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const TutorialsPage(),
+                              ),
+                            );
+                          case _HeaderAction.locations:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const LocationsPage(),
+                              ),
+                            );
+                          case _HeaderAction.equipment:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const EquipmentPage(),
+                              ),
+                            );
+                          case _HeaderAction.display:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const DisplayPage(),
+                              ),
+                            );
+                          case _HeaderAction.wizard:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const SetupWizardPage(),
+                              ),
+                            );
+                          case _HeaderAction.ephemeris:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const EphemerisPage(),
+                              ),
+                            );
+                        }
+                      },
+                      itemBuilder: (BuildContext context) =>
+                          <PopupMenuEntry<_HeaderAction>>[
+                            if (!wideBar) ...<PopupMenuEntry<_HeaderAction>>[
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.solar,
+                                child: Text('☉ ${l10n.solarPageTitle}'),
+                              ),
                               PopupMenuItem<_HeaderAction>(
                                 value: _HeaderAction.spectrum,
                                 child: Text(l10n.spectrumPageTitle),
                               ),
-                            if (!showTutorialsInBar)
                               PopupMenuItem<_HeaderAction>(
                                 value: _HeaderAction.tutorials,
                                 child: Text(l10n.tutorialsPageTitle),
                               ),
-                            const PopupMenuDivider(),
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.locations,
+                                child: Text(l10n.locationsTitle),
+                              ),
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.equipment,
+                                child: Text(l10n.equipmentTitle),
+                              ),
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.display,
+                                child: Text(l10n.displayTitle),
+                              ),
+                              const PopupMenuDivider(),
+                            ] else if (!showSpectrumInBar ||
+                                !showTutorialsInBar) ...<
+                              PopupMenuEntry<_HeaderAction>
+                            >[
+                              if (!showSpectrumInBar)
+                                PopupMenuItem<_HeaderAction>(
+                                  value: _HeaderAction.spectrum,
+                                  child: Text(l10n.spectrumPageTitle),
+                                ),
+                              if (!showTutorialsInBar)
+                                PopupMenuItem<_HeaderAction>(
+                                  value: _HeaderAction.tutorials,
+                                  child: Text(l10n.tutorialsPageTitle),
+                                ),
+                              const PopupMenuDivider(),
+                            ],
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.wizard,
+                              child: Text(l10n.homeOpenWizard),
+                            ),
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.ephemeris,
+                              child: Text(l10n.ephemerisOpen),
+                            ),
                           ],
-                          PopupMenuItem<_HeaderAction>(
-                            value: _HeaderAction.wizard,
-                            child: Text(l10n.homeOpenWizard),
-                          ),
-                          PopupMenuItem<_HeaderAction>(
-                            value: _HeaderAction.ephemeris,
-                            child: Text(l10n.ephemerisOpen),
-                          ),
-                        ],
-                  ),
+                    ),
+                  ],
                   const SizedBox(width: 4),
                 ],
               ),

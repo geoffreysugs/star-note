@@ -2,6 +2,31 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.13 P2 v1.0 導覽整合、UI 審美全面檢查與截圖驗收
+- 四主模組頂層導覽整合（`lib/features/shell/`、`lib/app.dart`、`lib/l10n/`）：
+  - 新增 `lib/features/shell/app_shell.dart`（`AppShell`、`AppShellScope`、`AppShellUtilityMenu`）與 `lib/features/shell/section_icons.dart`（`AppSection`、`SectionGlyph`），統一整合「夜空 / 太陽 / 光譜 / 教學」四個主模組並設為 `StarNoteApp` 預設首頁。
+  - 寬螢幕（`>= 840px`，含 1440px Windows）採左側 196px 細線天文台索引欄（上方四主模組，下方「設定與工具」：地點、設備、顯示、初次設定精靈、星曆核對）；窄螢幕（`< 840px`，含 360dp 手機）採底部細線分頁列，單一 2px 黃銅刻度線標示作用中分頁，零陰影、無膠囊。
+  - 採延遲掛載 `IndexedStack` 保留已造訪分頁狀態、避免啟動時觸發未造訪模組之計算或載入；不巢狀外層 `Scaffold`，避免破壞各頁原有單一 `Scaffold` 結構。
+  - 以 `CustomPainter` 自繪統一 1.5px 線寬的四枚天文儀器記號（封閉幾何新月、古典太陽圓點、狹縫三譜線、翻開手帖），避免系統彩色 emoji 字體介入與紅光模式漏色。
+  - `TonightPage`、`SolarPage`、`SpectrumPage`、`TutorialsPage` 依 `AppShellScope` 自動簡化 AppBar（不重複顯示主模組與側欄入口，窄螢幕補齊共用 `AppShellUtilityMenu`）；`TutorialsPage` 補齊 AppBar 紅光一鍵切換按鈕；`SpectrumPage` 右上模式切換按鈕統一改為與 `TonightPage` 一致的細線 `OutlinedButton`；中英三份 ARB 新增 `tonightNavLabel` 與 `navToolsHeading` 並重跑 `flutter gen-l10n`。
+- 審美全面檢查與測試（`test/features/shell/app_shell_test.dart`、`test/ui/design_audit_test.dart`、`test/features/location/locations_page_test.dart`）：
+  - 盤點全數 `lib/features/` 與 `lib/ui/`：零非零 `elevation`、零 >4px 大圓角、零偏離 5 階比例字級、零非透明 `Colors.*` 硬編碼。
+  - 新增 `app_shell_test.dart`（4 項：1440px 側欄與延遲掛載、360dp 繁中 100% 與英文 145% 底欄零溢位、寬窄雙殼紅光逐像素 G=0/B=0）。
+  - 擴充 `design_audit_test.dart` 納入 `AppShell`、`SolarPage`（未確認安全須知與已確認主頁）、`SpectrumPage`、`TutorialsPage`、`DisplayPage` 於 360dp／1440px 中英雙語無溢位與 9 頁紅光逐像素零 G/B 檢查；更新 `locations_page_test.dart` 透過新頂層導覽開啟地點頁。
+- Windows 實機截圖與目視驗收（`integration_test/p2_screenshots_test.dart`、`test_driver/p2_screenshots.dart`、`docs/screenshots/p2/`）：
+  - 擷取 12 張實機截圖（含 1440×900 夜間／白天／紅光／英文、360×800 手機版夜空／太陽／光譜、太陽安全須知與主頁、光譜巡禮、教學中心與 M42 流程、顯示設定與版本檢查）並附 `docs/screenshots/p2/README.md`。
+  - 首次目視驗收發現新月記號兩弧端點未完全閉合與光譜頁模式按鈕樣式不一，皆已修正並重新擷取複查確認。
+- DESIGN.md §8 審美檢查清單結果：
+  - [x] 拿掉所有顏色只看灰階，層次仍清楚（襯線標題、muted 次要資訊、等寬數字、1px 細線與 2px 刻度線）
+  - [x] 單一強調色（僅黃銅色 `Palette.accent`，狀態語意僅限 `good` / `signal`）
+  - [x] 無純裝飾元素（時間軸、太陽高度曲線、參考光譜圖、高度 sparkline、天氣摘要皆對應真實數據）
+  - [x] 數字對齊且等寬（全面使用 `IBM Plex Mono` + `tabularFigures`）
+  - [x] 辨識度明確（天文台索引欄、細線星表、古典幾何記號與深墨／紙本版面）
+  - [x] 紅光模式零非紅像素（9 頁自動化測試 + 寬窄雙殼測試 + Windows 實機 `shell-red-1440.png` 逐像素 G=0/B=0 通過）
+  - [x] 手機（360dp 寬，含 145% 字級）與 Windows（1440px 寬）雙尺寸皆檢查通過
+- 驗證：`dart format --output=none --set-exit-if-changed lib test integration_test test_driver` 無差異、`flutter analyze` 0 問題、`flutter test` 755 項全過、`flutter build windows --debug` 建置成功。
+- 待注意：P2 v1.0 已全部完成（T2.1–T2.13）；下一階段為 P3 v1.1（`T3.1` 使用者資料庫），發布前使用者待辦見 `docs/BLOCKERS.md`（B6、B14、B16、B17）。
+
 ## 2026-12-14 — 處理審查 2c4e3c2（T2.8 匯出 analyze、Android SAF、PDF 中文字集、CSV 公式中和、測試夾具抽離、防覆蓋與 Windows 文件夾）
 - 問題 1（`flutter analyze` 失敗）：確認 `test/features/tonight/export_dialog_test.dart` 已修正多餘預設參數與 `unawaited`，並於本次所有變更後實測 `flutter analyze` 回報 `No issues found!`。
 - 問題 2（Android SAF 匯出）與問題 7（Windows 重新導向文件夾）：

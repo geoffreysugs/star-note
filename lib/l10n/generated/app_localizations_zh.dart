@@ -2750,6 +2750,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetDetailOpenTutorials => '教學中心';
+
+  @override
+  String get tonightNavLabel => '夜空';
+
+  @override
+  String get navToolsHeading => '設定與工具';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5497,4 +5503,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetDetailOpenTutorials => '教學中心';
+
+  @override
+  String get tonightNavLabel => '夜空';
+
+  @override
+  String get navToolsHeading => '設定與工具';
 }

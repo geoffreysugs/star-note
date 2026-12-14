@@ -20,6 +20,7 @@ import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
+import '../shell/app_shell.dart';
 import '../tonight/tonight_format.dart';
 import 'reference_spectrum_chart.dart';
 import 'spectrum_controller.dart';
@@ -134,25 +135,38 @@ class _SpectrumPageState extends State<SpectrumPage> {
         final bool isAdvanced =
             eqBook.experienceLevel == ExperienceLevel.advanced;
         final bool isRedLight = display?.value.isRedLight ?? false;
+        final AppShellScope? shell = AppShellScope.maybeOf(context);
+        final bool showCompactMenu = shell != null && !shell.showRail;
 
         return Scaffold(
           appBar: AppBar(
             title: Text(l10n.spectrumPageTitle),
             actions: <Widget>[
               if (site != null)
-                TextButton(
-                  key: const ValueKey<String>('spectrum-mode-toggle'),
-                  onPressed: () {
-                    final ExperienceLevel next = isAdvanced
-                        ? ExperienceLevel.beginner
-                        : ExperienceLevel.advanced;
-                    unawaited(equipment.setExperienceLevel(next));
-                  },
-                  child: Text(
-                    isAdvanced
-                        ? l10n.experienceAdvanced
-                        : l10n.experienceBeginner,
-                    style: TextStyle(fontSize: 12, color: p.accent),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: OutlinedButton(
+                    key: const ValueKey<String>('spectrum-mode-toggle'),
+                    onPressed: () {
+                      final ExperienceLevel next = isAdvanced
+                          ? ExperienceLevel.beginner
+                          : ExperienceLevel.advanced;
+                      unawaited(equipment.setExperienceLevel(next));
+                    },
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: isAdvanced ? p.accent : p.rule),
+                      foregroundColor: isAdvanced ? p.accent : p.text,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 32),
+                    ),
+                    child: Text(
+                      isAdvanced
+                          ? l10n.experienceAdvanced
+                          : l10n.experienceBeginner,
+                    ),
                   ),
                 ),
               if (display != null)
@@ -164,6 +178,8 @@ class _SpectrumPageState extends State<SpectrumPage> {
                   onPressed: () => unawaited(display.toggleRedLight()),
                   icon: RedLightToggleIcon(active: isRedLight),
                 ),
+              if (showCompactMenu) const AppShellUtilityMenu(),
+              const SizedBox(width: 4),
             ],
           ),
           body: site == null

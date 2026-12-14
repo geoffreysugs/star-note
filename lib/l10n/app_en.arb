@@ -3933,5 +3933,13 @@
   "targetDetailOpenTutorials": "Tutorial centre",
   "@targetDetailOpenTutorials": {
     "description": "Secondary button on TargetDetailPage opening the full tutorial centre."
+  },
+  "tonightNavLabel": "Night",
+  "@tonightNavLabel": {
+    "description": "Short top-level navigation label for the Night / Tonight observing list section."
+  },
+  "navToolsHeading": "Setup & tools",
+  "@navToolsHeading": {
+    "description": "Section heading in the wide navigation rail above locations, equipment, display, and utility links."
   }
 }

@@ -833,5 +833,7 @@
   "targetDetailHowToImagePlanetary": "幸運成像流程：用 SharpCap 錄製高影格率 SER 影片，再交由 AutoStakkert 疊圖與銳化。",
   "targetDetailHowToImageStar": "可用 SharpCap 拍攝恆星或光譜影像，並在 BASS Project 中完成波長校正與譜線辨識。",
   "targetDetailOpenWorkflow": "查看對應流程",
-  "targetDetailOpenTutorials": "教學中心"
+  "targetDetailOpenTutorials": "教學中心",
+  "tonightNavLabel": "夜空",
+  "navToolsHeading": "設定與工具"
 }

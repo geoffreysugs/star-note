@@ -16,6 +16,8 @@ import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/solar/solar_activity.dart';
+import 'package:star_note/core/solar/solar_safety.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/equipment/equipment_page.dart';
 import 'package:star_note/features/equipment/setup_wizard_page.dart';
@@ -23,10 +25,17 @@ import 'package:star_note/features/location/locations_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/location/site_editor_page.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
+import 'package:star_note/features/settings/display_page.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/shell/app_shell.dart';
+import 'package:star_note/features/solar/solar_controller.dart';
+import 'package:star_note/features/solar/solar_page.dart';
+import 'package:star_note/features/spectrum/spectrum_controller.dart';
+import 'package:star_note/features/spectrum/spectrum_page.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
+import 'package:star_note/features/tutorials/tutorials_page.dart';
 import 'package:star_note/ui/theme/app_theme.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
@@ -104,6 +113,9 @@ List<CatalogCandidate> _sampleCandidates() => <CatalogCandidate>[
     messierNumber: 45,
   ),
 ];
+
+Future<String> _diskReader(String path) =>
+    Future<String>.value(File(path).readAsStringSync());
 
 final ObservingSite _hehuanshan = ObservingSite(
   id: 'hehuan',
@@ -488,12 +500,16 @@ void main() {
             const SiteEditorPage(),
             const EquipmentPage(),
             const SetupWizardPage(),
+            const DisplayPage(),
+            const TutorialsPage(contentReader: _diskReader),
           ]) {
             await tester.pumpWidget(
               StarNoteApp(
+                key: UniqueKey(),
                 localeController: localeCtrl,
                 siteController: c.sites,
                 equipmentController: c.equipment,
+                contentReader: _diskReader,
                 home: page,
               ),
             );
@@ -501,12 +517,133 @@ void main() {
           }
         },
       );
+
+      testWidgets('P2 AppShell, SolarPage (notice & main) and SpectrumPage at '
+          '${cfg.label}', (WidgetTester tester) async {
+        tester.view.physicalSize = cfg.size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final ({
+          SiteController sites,
+          EquipmentController equipment,
+          TonightController tonight,
+        })
+        c = await _buildControllers();
+        final LocaleController localeCtrl = LocaleController(cfg.locale);
+        final SolarController solarNotice = SolarController(
+          safetyStore: MemorySolarSafetyStore(),
+          activityService: SolarActivityService(
+            get: (Uri _, Map<String, String> _) async =>
+                (status: 200, body: '[]'),
+          ),
+          imageryService: SolarImageryService(
+            getBytes: (Uri _, Map<String, String> _) async =>
+                (status: 503, bytes: Uint8List(0)),
+          ),
+          clock: () => _fixedNow,
+        );
+        final SolarController solarReady = SolarController(
+          safetyStore: MemorySolarSafetyStore(
+            SolarSafetyRecord.confirm(_fixedNow),
+          ),
+          activityService: SolarActivityService(
+            get: (Uri _, Map<String, String> _) async =>
+                (status: 200, body: '[]'),
+          ),
+          imageryService: SolarImageryService(
+            getBytes: (Uri _, Map<String, String> _) async =>
+                (status: 503, bytes: Uint8List(0)),
+          ),
+          clock: () => _fixedNow,
+        );
+        final SpectrumController spectrum = SpectrumController(
+          clock: () => _fixedNow,
+          useIsolate: false,
+        );
+        addTearDown(() {
+          c.sites.dispose();
+          c.equipment.dispose();
+          c.tonight.dispose();
+          localeCtrl.dispose();
+          solarNotice.dispose();
+          solarReady.dispose();
+          spectrum.dispose();
+        });
+
+        // AppShell (Night)
+        await tester.pumpWidget(
+          StarNoteApp(
+            key: UniqueKey(),
+            localeController: localeCtrl,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            solarController: solarNotice,
+            spectrumController: spectrum,
+            contentReader: _diskReader,
+            home: AppShell(
+              tonightController: c.tonight,
+              contentReader: _diskReader,
+              now: _fixedNow,
+              liveNow: false,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // SolarPage (mandatory notice)
+        await tester.pumpWidget(
+          StarNoteApp(
+            key: UniqueKey(),
+            localeController: localeCtrl,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            solarController: solarNotice,
+            contentReader: _diskReader,
+            home: SolarPage(now: _fixedNow),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // SolarPage (acknowledged main body)
+        await tester.pumpWidget(
+          StarNoteApp(
+            key: UniqueKey(),
+            localeController: localeCtrl,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            solarController: solarReady,
+            contentReader: _diskReader,
+            home: SolarPage(now: _fixedNow),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // SpectrumPage
+        await tester.pumpWidget(
+          StarNoteApp(
+            key: UniqueKey(),
+            localeController: localeCtrl,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            spectrumController: spectrum,
+            contentReader: _diskReader,
+            home: SpectrumPage(now: _fixedNow, liveNow: false),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
     }
   });
 
-  group('DESIGN.md red-light pixel purity across P1 screens', () {
+  group('DESIGN.md red-light pixel purity across P1 & P2 screens', () {
     testWidgets(
-      'TonightPage, LocationsPage, EquipmentPage, SetupWizardPage emit zero G/B',
+      'AppShell, Tonight, Solar, Spectrum, Tutorials, Display, Locations, '
+      'Equipment and SetupWizard emit zero G/B',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(960, 800);
         tester.view.devicePixelRatio = 1.0;
@@ -527,16 +664,45 @@ void main() {
         final LocaleController localeCtrl = LocaleController(
           const Locale('zh', 'TW'),
         );
+        final SolarController solarReady = SolarController(
+          safetyStore: MemorySolarSafetyStore(
+            SolarSafetyRecord.confirm(_fixedNow),
+          ),
+          activityService: SolarActivityService(
+            get: (Uri _, Map<String, String> _) async =>
+                (status: 200, body: '[]'),
+          ),
+          imageryService: SolarImageryService(
+            getBytes: (Uri _, Map<String, String> _) async =>
+                (status: 503, bytes: Uint8List(0)),
+          ),
+          clock: () => _fixedNow,
+        );
+        final SpectrumController spectrum = SpectrumController(
+          clock: () => _fixedNow,
+          useIsolate: false,
+        );
         addTearDown(() {
           c.sites.dispose();
           c.equipment.dispose();
           c.tonight.dispose();
           appearance.dispose();
           localeCtrl.dispose();
+          solarReady.dispose();
+          spectrum.dispose();
         });
 
         final List<({String name, Widget page})> pages =
             <({String name, Widget page})>[
+              (
+                name: 'AppShell',
+                page: AppShell(
+                  tonightController: c.tonight,
+                  contentReader: _diskReader,
+                  now: _fixedNow,
+                  liveNow: false,
+                ),
+              ),
               (
                 name: 'TonightPage',
                 page: TonightPage(
@@ -545,6 +711,16 @@ void main() {
                   liveNow: false,
                 ),
               ),
+              (name: 'SolarPage', page: SolarPage(now: _fixedNow)),
+              (
+                name: 'SpectrumPage',
+                page: SpectrumPage(now: _fixedNow, liveNow: false),
+              ),
+              (
+                name: 'TutorialsPage',
+                page: const TutorialsPage(contentReader: _diskReader),
+              ),
+              (name: 'DisplayPage', page: const DisplayPage()),
               (name: 'LocationsPage', page: LocationsPage(now: _fixedNow)),
               (name: 'EquipmentPage', page: const EquipmentPage()),
               (name: 'SetupWizardPage', page: const SetupWizardPage()),
@@ -556,10 +732,14 @@ void main() {
             RepaintBoundary(
               key: key,
               child: StarNoteApp(
+                key: UniqueKey(),
                 appearanceController: appearance,
                 localeController: localeCtrl,
                 siteController: c.sites,
                 equipmentController: c.equipment,
+                solarController: solarReady,
+                spectrumController: spectrum,
+                contentReader: _diskReader,
                 home: entry.page,
               ),
             ),

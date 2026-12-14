@@ -6,6 +6,7 @@ import 'package:star_note/app.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/geo/time_zone_grid.dart';
+import 'package:star_note/features/location/locations_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/location/site_editor_page.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
@@ -53,8 +54,20 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openLocations(WidgetTester tester) async {
-    await tester.tap(find.widgetWithText(TextButton, 'Locations'));
+  Future<void> openLocations(
+    WidgetTester tester, {
+    String label = 'Locations',
+  }) async {
+    final Finder railLink = find.byKey(
+      const ValueKey<String>('shell-rail-locations'),
+    );
+    if (railLink.evaluate().isNotEmpty) {
+      await tester.tap(railLink);
+    } else {
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+    }
     await tester.pumpAndSettle();
   }
 
@@ -216,7 +229,7 @@ void main() {
     await tester.tap(find.text('Kenting'));
     await tester.pumpAndSettle();
     // Back on the home screen.
-    expect(find.widgetWithText(TextButton, 'Locations'), findsOneWidget);
+    expect(find.byType(LocationsPage), findsNothing);
     expect(find.text('Kenting'), findsOneWidget);
     expect(store.book.selectedId, 'b');
   });
@@ -364,14 +377,7 @@ void main() {
         ),
       );
       await pumpApp(tester, locale: const Locale('zh', 'TW'));
-      if (size.width < 520) {
-        await tester.tap(find.byIcon(Icons.more_horiz));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('地點'));
-      } else {
-        await tester.tap(find.widgetWithText(TextButton, '地點'));
-      }
-      await tester.pumpAndSettle();
+      await openLocations(tester, label: '地點');
       expect(find.text('使用中'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
