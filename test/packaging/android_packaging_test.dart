@@ -51,7 +51,14 @@ void main() {
       () {
         expect(buildGradle.toLowerCase(), isNot(contains('.jks')));
         expect(buildGradle.toLowerCase(), isNot(contains('.keystore')));
-        expect(File('android/key.properties').existsSync(), isFalse);
+        final ProcessResult tracked = Process.runSync('git', <String>[
+          'ls-files',
+          'android/key.properties',
+          '*.jks',
+          '*.keystore',
+        ]);
+        expect(tracked.exitCode, 0);
+        expect((tracked.stdout as String).trim(), isEmpty);
 
         final String rootGitignore = File('.gitignore').readAsStringSync();
         expect(rootGitignore, contains('android/key.properties'));
@@ -86,6 +93,8 @@ void main() {
         final String doc = docFile.readAsStringSync();
 
         expect(doc, contains(r'C:\star'));
+        expect(doc, contains(r'git -C C:\star checkout --detach main'));
+        expect(doc, contains('key.properties.off'));
         expect(doc, contains('android/key.properties'));
         expect(doc, contains('android/key.properties.example'));
         expect(doc, contains('keytool'));
@@ -93,6 +102,7 @@ void main() {
         expect(doc, contains('flutter build appbundle --release'));
         expect(doc, contains('apksigner'));
         expect(doc, contains('debug'));
+        expect(doc, contains('OpenStreetMap'));
         expect(doc, contains('B6'));
       },
     );

@@ -14,14 +14,19 @@
 ### 為什麼必須在 `C:\star` 建置 Android？
 本專案主工作目錄位於含中文字符的路徑（`C:\Users\蘇靖飛\Desktop\STAR NOTE`），Android Gradle 外掛與 NDK/CMake 工具鏈在非 ASCII 路徑下會失敗（見 `docs/BLOCKERS.md` B13）。因此本機已建立純英文路徑的 git worktree `C:\star` 專供 Android 建置使用。
 
-每次準備在 `C:\star` 建置前，先確認它已對齊要發布的 commit（例如主線 `HEAD`）：
+每次準備在 `C:\star` 建置前，請先停止自動接力並把 `C:\star` 切到要發布的 `main` commit：
 
 ```powershell
-git -C C:\star status
-git -C C:\star checkout --detach HEAD
+# 1. 先停止 autopilot（關掉執行 scripts/autopilot.ps1 的視窗），避免健康檢查在建置途中切換 C:\star
+# 2. 把 C:\star 切到要發布的 main commit 並確認
+git -C C:\star checkout --detach main
+git -C C:\star log -1 --oneline
+git log -1 --oneline main
 ```
 
-（若主線已有新 commit，可從主 repo 查詢 commit hash 後在 `C:\star` 切換到該 hash。）
+確認最後兩行輸出的 commit hash 相同，再開始建置。
+
+> **注意**：`C:\star\android\key.properties` 若內容錯誤或金鑰檔被移動，autopilot 的 debug APK 健康檢查也會失敗；暫時不用時可以把它改名為 `key.properties.off`。
 
 ---
 
@@ -163,8 +168,8 @@ APK 本質為 ZIP 檔，建置後確認內含：
 ## 7. 權限與隱私摘要
 
 `android/app/src/main/AndroidManifest.xml` 僅宣告以下權限：
-- `android.permission.INTERNET`：僅於使用者主動執行地名搜尋、抓取天氣／太陽活動參考資料或檢查新版本時使用。
-- `android.permission.ACCESS_COARSE_LOCATION`、`android.permission.ACCESS_FINE_LOCATION`（`gps required=false`）：僅於使用者點擊「使用目前位置」時請求；座標僅保存於本機 App 私有資料夾，絕不傳送至任何伺服器。**不宣告背景定位權限。**
+- `android.permission.INTERNET`：用於地名搜尋（Nominatim，會送出搜尋文字）、地圖圖磚（OpenStreetMap，伺服器會看到正在瀏覽的地圖範圍）、NOAA／SDO／GONG 太陽活動與影像，以及檢查新版本。
+- `android.permission.ACCESS_COARSE_LOCATION`、`android.permission.ACCESS_FINE_LOCATION`（`gps required=false`）：只有在使用者點「使用目前位置」時才請求；App 不會把 GPS 座標送到任何伺服器，只存在本機的 App 私有資料夾。開啟地圖時，圖磚請求會透露大略區域（見上一行）。**不宣告背景定位權限。**
 
 ---
 

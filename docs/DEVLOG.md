@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 1ae5347（T2.12 `C:\star` 切換步驟、秘密檔追蹤測試與隱私摘要修正）
+- `docs/RELEASE_ANDROID.md` §1 與 §7 修正：
+  - §1 改為先停止 autopilot、執行 `git -C C:\star checkout --detach main` 並比對 `git -C C:\star log -1 --oneline` 與 `git log -1 --oneline main` 兩行 commit hash 一致再建置，避免在 detached worktree 誤用自身 `HEAD` 建出舊版本或於建置途中遭健康檢查切換；並補充 `C:\star\android\key.properties` 錯誤或金鑰檔移動會導致 debug APK 健康檢查失敗，暫時不用可改名為 `key.properties.off`。
+  - §7 權限與隱私摘要移除尚未實作的天氣描述，補齊 OpenStreetMap 地圖圖磚請求會透露瀏覽區域的說明，並改寫位置權限文字使其與實際網路行為一致。
+- `test/packaging/android_packaging_test.dart` 修正：
+  - 移除會在已設定簽章環境必然失敗的 `File('android/key.properties').existsSync()` 斷言，改以 `git ls-files android/key.properties *.jks *.keystore` 驗證秘密檔未被 git 追蹤，並補上 `git -C C:\star checkout --detach main`、`key.properties.off` 與 `OpenStreetMap` 的文件關鍵字驗證。
+- 驗證：`dart format --output=none --set-exit-if-changed test/packaging/android_packaging_test.dart` 無差異、`flutter analyze` 無問題、`flutter test` 692 項全過。
+
 ## 2026-12-14 — T2.12 Android release 簽章設定與 APK 建置說明
 - Android Release 簽章設定（`android/app/build.gradle.kts`、`android/key.properties.example`）：
   - 改為讀取 `rootProject.file("key.properties")`（`android/key.properties`，已在 `.gitignore` 與 `android/.gitignore` 排除）：若存在則嚴格檢查必須為一般檔案、包含非空白之 `storeFile`/`storePassword`/`keyAlias`/`keyPassword` 且 `storeFile`（絕對路徑或相對於 `android/`）確實存在，任何一項不符即丟出 `GradleException`（絕不印出密碼）防止誤出錯誤簽章的正式版；檢查通過後建立 `signingConfigs.create("release")` 供 `buildTypes.release` 使用。
