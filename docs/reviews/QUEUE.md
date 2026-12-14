@@ -59,3 +59,4 @@
 - [x] 97a1135 T2.3 光譜觀測核心（`lib/core/spectrum/` OBAFGKM 巡禮、Be／碳星／Wolf-Rayet／M 型星與 PN／H II 內建特殊光譜目錄、A0V 校正標準星最小高度差配對、依 `SpectrographKind` 與口徑估算光譜極限星等並過濾不可行目標、關鍵譜線波長與參考光譜輪廓、`docs/data/SPECTRUM.md` 與 18 項單元測試）（lib/core/spectrum/、test/core/spectrum/、docs/data/SPECTRUM.md） [important] → 2026-12-14-97a1135.md
 - [x] d8551bc 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）（lib/l10n/、lib/features/solar/、test/features/solar/） [important] → 2026-12-14-d8551bc.md
 - [x] 71d5268 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）（lib/core/spectrum/、docs/data/SPECTRUM.md、test/core/spectrum/） [important] → 2026-12-14-71d5268.md
+- [ ] d03eb75 處理審查 d8551bc（T2.2 太陽高度圖 30 秒即時現在指示線與元件測試）（lib/features/solar/solar_page.dart、test/features/solar/solar_page_test.dart）
