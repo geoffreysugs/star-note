@@ -61,3 +61,4 @@
 - [x] 71d5268 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）（lib/core/spectrum/、docs/data/SPECTRUM.md、test/core/spectrum/） [important] → 2026-12-14-71d5268.md
 - [x] d03eb75 處理審查 d8551bc（T2.2 太陽高度圖 30 秒即時現在指示線與元件測試）（lib/features/solar/solar_page.dart、test/features/solar/solar_page_test.dart） → 2026-12-14-d03eb75.md
 - [x] 563b688 T2.4 光譜觀測頁與參考光譜線圖（`lib/features/spectrum/`：SpectrumController/SpectrumScope、SpectrumFormat、ReferenceSpectrumChart＋SpectrumCurveSampler（Planck 連續譜＋吸收／發射／分子帶／P Cygni 與單色光譜條，支援夜／日／純紅零綠藍）、SpectrumPage（OBAFGKM 巡禮、特殊恆星、發射線星雲、A0V 標準星配對、未設光譜儀預估橫幅與新手／進階雙模式）、SpectrumTargetDetailPage；`lib/app.dart`、`lib/features/tonight/tonight_page.dart`、`lib/l10n/` 與 `test/features/spectrum/` 13 項測試） → 2026-12-14-563b688.md
+- [ ] 332893a 處理審查 563b688（光譜頁永晝與缺少代表星文案修正、`AssetSpectrumDataSource` 失敗不快取、換日載入與錯誤重試提示，含 4 項新增單元／元件測試）
