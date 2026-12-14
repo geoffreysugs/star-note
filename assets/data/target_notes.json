@@ -61,7 +61,7 @@
       "messier": 3,
       "beginner": {
         "zh_TW": {
-          "summary": "獵犬座最亮的球狀星團之一，包含約五十萬顆恆星，是春季夜空的代表性目標。",
+          "summary": "獵犬座最亮的球狀星團之一，包含約五十萬顆恆星，也是梅西耶天體中極具代表性的球狀星團。",
           "observing": "雙筒中即可見到明顯的圓形霧斑；4 吋望遠鏡在中倍下就能在外圈看到密密麻麻的微弱星點。"
         },
         "en": {
@@ -582,7 +582,7 @@
       "beginner": {
         "zh_TW": {
           "summary": "人馬座西北部的大範圍疏散星團，超過一百顆亮度相近的恆星均勻鋪展。",
-          "observing": "雙筒中就能分辨出顆粒感，小口徑望遠鏡用低倍廣角可欣賞多條微彎的星列，是夏日銀河裡很耐看的星團。"
+          "observing": "雙筒中就能分辨出顆粒感，小口徑望遠鏡用低倍廣角可欣賞多條微彎的星列，是人馬座銀河裡很耐看的星團。"
         },
         "en": {
           "summary": "A wide, rich open cluster in northwestern Sagittarius containing more than a hundred stars of fairly uniform brightness.",
@@ -763,11 +763,11 @@
       "messier": 30,
       "beginner": {
         "zh_TW": {
-          "summary": "摩羯座東南部明亮的球狀星團，是秋季南天少數容易辨識的深空目標之一。",
+          "summary": "摩羯座東南部明亮的球狀星團，是這片稀疏天區裡少數容易辨識的深空目標之一。",
           "observing": "雙筒中像一團緊密小霧球；4 至 6 吋望遠鏡在中高倍下可看到明亮中心與兩條往北方伸出的微弱星線。"
         },
         "en": {
-          "summary": "A bright globular cluster in southeastern Capricornus, one of the standout deep-sky targets of the southern autumn sky.",
+          "summary": "A bright globular cluster in southeastern Capricornus, one of the few easy deep-sky targets in that sparse region.",
           "observing": "Appears as a tight fuzzy ball in binoculars; 100–150 mm telescopes at medium-high power show a bright core with two delicate chains of stars trailing northward."
         }
       },
@@ -893,11 +893,11 @@
       "messier": 35,
       "beginner": {
         "zh_TW": {
-          "summary": "雙子座足部的大型明亮疏散星團，是冬季夜空最容易觀賞的星團之一。",
+          "summary": "雙子座足部的大型明亮疏散星團，星點密集而寬廣，是梅西耶天體中最容易觀賞的疏散星團之一。",
           "observing": "雙筒中是一片清楚的亮霧與微星；小口徑低倍望遠鏡就能看到上百顆排成弧線的星點，色澤以藍白與淡黃為主。"
         },
         "en": {
-          "summary": "A large, bright open cluster at the foot of Gemini, one of the richest winter open clusters.",
+          "summary": "A large, bright open cluster at the foot of Gemini, one of the richest open clusters in the Messier catalog.",
           "observing": "Shows as a crisp hazy patch with faint stars in binoculars; a small telescope at low power opens up curving rows of over a hundred blue-white and warm yellow stars."
         }
       },
@@ -981,7 +981,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "距離約 3,500 光年、年齡約 2.2 億年的 Trumpler II2r 疏散星團，最亮成員為一顆 G0 型黃超巨星。",
+          "summary": "距離約 3,500 光年、年齡約 2.2 億年的 Trumpler II2r 疏散星團，最亮成員為一顆 G0 型黃巨星。",
           "observing": "低倍（40x–60x）可同時將南偏西僅約 30 角分的緊密小星團 NGC 1907 納入同視野，形成類似 M35 與 NGC 2158 的大小雙星團對照。"
         },
         "en": {
@@ -1049,11 +1049,11 @@
       "messier": 41,
       "beginner": {
         "zh_TW": {
-          "summary": "大犬座天狼星正南方約 4 度的明亮疏散星團，是冬季最好找的深空目標之一。",
+          "summary": "大犬座天狼星正南方約 4 度的明亮疏散星團，憑藉全天最亮恆星指引，是最好找的深空目標之一。",
           "observing": "把雙筒對準天狼星再往下移動一小段就會看到它；小口徑低倍望遠鏡下可見幾十顆藍白星圍繞中央一顆偏橘黃色的亮星。"
         },
         "en": {
-          "summary": "A bright open cluster in Canis Major lying just 4 degrees due south of Sirius, making it one of the easiest winter targets to find.",
+          "summary": "A bright open cluster in Canis Major lying just 4 degrees due south of Sirius, making it one of the easiest deep-sky targets to find.",
           "observing": "Drop straight south from Sirius with binoculars to spot it; a small telescope at low power shows dozens of blue-white stars around a warm orange-yellow star near the center."
         }
       },
@@ -1179,11 +1179,11 @@
       "messier": 46,
       "beginner": {
         "zh_TW": {
-          "summary": "船尾座非常豐富的疏散星團，與西側鄰近的 M47 構成冬季南天精彩的雙星團組合。",
+          "summary": "船尾座非常豐富的疏散星團，與西側鄰近的 M47 構成船尾座銀河裡精彩的雙星團組合。",
           "observing": "雙筒中像一團細密的圓霧；4 吋以上望遠鏡在中倍下可看到上百顆亮度接近的細星均勻分布，像灑了一層細砂。"
         },
         "en": {
-          "summary": "A rich, finely powdered open cluster in Puppis forming a classic winter pair with nearby M47 just to the west.",
+          "summary": "A rich, finely powdered open cluster in Puppis forming a classic visual pair with nearby M47 just to the west.",
           "observing": "Appears as a smooth round glow in binoculars; a 100 mm or larger telescope at medium power resolves over a hundred uniform faint stars across the face."
         }
       },
@@ -1673,11 +1673,11 @@
       "messier": 65,
       "beginner": {
         "zh_TW": {
-          "summary": "獅子座三星系（Leo Triplet）成員之一，與相鄰的 M66 及 NGC 3628 構成春季著名的星系三人組。",
+          "summary": "獅子座三星系（Leo Triplet）成員之一，與相鄰的 M66 及 NGC 3628 構成著名的星系三人組。",
           "observing": "小口徑望遠鏡在低中倍下可把 M65 和較亮的 M66 同時收進視野；M65 外型較細長整齊，呈南北向梭形光斑。"
         },
         "en": {
-          "summary": "A member of the Leo Triplet, forming a famous spring galaxy trio together with neighboring M66 and NGC 3628.",
+          "summary": "A member of the Leo Triplet, forming a famous galaxy trio together with neighboring M66 and NGC 3628.",
           "observing": "A small telescope at low-medium power frames both M65 and brighter M66 together; M65 appears as a neat, slender north-south spindle."
         }
       },
@@ -2037,22 +2037,22 @@
       "messier": 79,
       "beginner": {
         "zh_TW": {
-          "summary": "天兔座的球狀星團，是冬季夜空極少見的球狀星團之一，位於獵戶座腳下南方。",
+          "summary": "天兔座的球狀星團，少見地位於反銀心方向的天區，就在獵戶座腳下南方。",
           "observing": "雙筒中像一顆略模糊的小光斑；小口徑望遠鏡可見明亮圓核與柔和外暈，6 至 8 吋望遠鏡在中高倍下可開始解析外圍細微星點。"
         },
         "en": {
-          "summary": "A rare winter globular cluster in Lepus, positioned directly south of Orion's feet.",
+          "summary": "An unusual globular cluster in Lepus lying opposite the Galactic center, directly south of Orion's feet.",
           "observing": "Appears as a small hazy spot in binoculars; small telescopes show a bright core with a soft halo, and 150–200 mm apertures begin resolving fine outer stars at medium-high power."
         }
       },
       "advanced": {
         "zh_TW": {
           "summary": "距離約 41,000 光年的 V 級球狀星團，罕見地位於銀河系反銀心方向（距銀心約 60,000 光年），被認為可能源自過去被銀河系併吞的矮星系。",
-          "observing": "8 吋以上於 150x–200x 可解析外暈十多顆細星，核心保持高密度集中；因赤緯約 -24.5 度，建議於冬季中天附近觀測以避開低空擾動。"
+          "observing": "8 吋以上於 150x–200x 可解析外暈十多顆細星，核心保持高密度集中；因赤緯約 -24.5 度，建議於中天附近觀測以避開低空擾動。"
         },
         "en": {
           "summary": "A Class V globular ~41,000 ly away lying unusually in the Galactic anticenter direction (~60,000 ly from the Galactic center), possibly accreted from a disrupted dwarf galaxy.",
-          "observing": "Apertures of 200 mm at 150x–200x resolve fine outer stars around a compact, bright center; observe near winter transit to counter its -24.5 degree declination."
+          "observing": "Apertures of 200 mm at 150x–200x resolve fine outer stars around a compact, bright center; observe near transit to counter its -24.5 degree declination."
         }
       }
     },
@@ -2412,7 +2412,7 @@
       "advanced": {
         "zh_TW": {
           "summary": "距離約 3,600 光年、年齡約 3.8 億年的 Trumpler I3r 疏散星團，直徑約 22 角分，包含多顆藍白主序星與數顆暖色巨星。",
-          "observing": "60x–100x 最能呈現其三瓣或蝴蝶狀的星點結構與內部暗縫；星團邊界清晰，是船尾座冬季南天銀河裡對比度很高的疏散星團。"
+          "observing": "60x–100x 最能呈現其三瓣或蝴蝶狀的星點結構與內部暗縫；星團邊界清晰，是船尾座銀河裡對比度很高的疏散星團。"
         },
         "en": {
           "summary": "A Trumpler I3r open cluster ~3,600 ly away and ~380 Myr old spanning ~22 arcminutes, mixing blue-white main-sequence stars with several warmer giants.",
@@ -2427,11 +2427,11 @@
       "messier": 94,
       "beginner": {
         "zh_TW": {
-          "summary": "獵犬座核心極度明亮的正面螺旋星系，常被稱為「貓眼星系」的同好別稱之一。",
+          "summary": "獵犬座的正面螺旋星系，核心極為明亮集中，同好常稱它「貓眼星系」。",
           "observing": "因為中心非常集中，在雙筒中像一顆略微模糊的亮星；小口徑望遠鏡即可輕鬆看到耀眼圓核包著一圈明亮內盤，在有輕微光害時仍表現不錯。"
         },
         "en": {
-          "summary": "A face-on spiral galaxy in Canes Venatici with an exceptionally bright, concentrated center.",
+          "summary": "A face-on spiral galaxy in Canes Venatici with an exceptionally bright, concentrated center, sometimes nicknamed the Cat's Eye Galaxy.",
           "observing": "Looks like a slightly fuzzy star in binoculars; even under modest light pollution, small telescopes show a blazing round core surrounded by a bright inner glow."
         }
       },
@@ -2739,11 +2739,11 @@
       "messier": 106,
       "beginner": {
         "zh_TW": {
-          "summary": "獵犬座的大型明亮螺旋星系，外型優雅修長，是春季北方天空很容易觀賞的星系之一。",
+          "summary": "獵犬座的大型明亮螺旋星系，外型優雅修長，是北天極容易觀賞的星系之一。",
           "observing": "雙筒在暗空下即可看到明顯的長橢圓光斑；小口徑望遠鏡可見明亮核心與細長柔和的星系盤，朝西北—東南方向延伸。"
         },
         "en": {
-          "summary": "A large, bright spiral galaxy in Canes Venatici, one of the most rewarding spring galaxies in the northern sky.",
+          "summary": "A large, bright spiral galaxy in Canes Venatici, one of the most rewarding galaxies in the northern sky.",
           "observing": "Visible as a clear elongated smudge in binoculars under dark skies; small telescopes show a bright core and smooth oval disk stretching northwest to southeast."
         }
       },

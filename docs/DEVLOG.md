@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 8940479（T2.5 梅西耶解說去季節化、M38/M94 文案修正與季節詞檢查）
+- 去除半球相依的季節說法（`assets/data/target_notes.json`）：
+  - 修正 M3、M23（額外掃出的「夏日銀河」）、M30、M35、M41、M46、M65、M79（含進階「冬季中天」）、M93 與 M106 的中英文解說，改為南北半球皆適用的中立描述，避免南半球使用者看到相反季節。
+- 事實與文案修正（`assets/data/target_notes.json`）：
+  - M38 進階中文 `summary` 將誤植的「G0 型黃超巨星」改為「G0 型黃巨星」，與英文版及文獻一致。
+  - M94 新手中文 `summary` 改寫為通順平實句型，英文版同步補上「Cat's Eye Galaxy」別稱以維持中英一致。
+- 驗證器與測試（`lib/core/content/target_notes.dart`、`test/core/content/target_notes_test.dart`）：
+  - `_bannedZhPhrases` 增列春季／夏季／秋季／冬季（及天／日／夜變體），`_bannedEnPatterns` 增列 `\b(spring|summer|autumn|winter)\b`（避開 `fall` 動詞誤判），防止後續 T2.6／T5.12 擴充時再引入半球相依季節詞。
+  - 新增單元測試驗證中英文季節詞都會被 `validateTargetNotes` 攔截。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 642 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 332893a（光譜頁換日日期顯示與計算中文案）
 - 換日日期顯示修正（`lib/features/spectrum/spectrum_page.dart`）：
   - `_DateNavigationBar` 新增 `eveningDate` 參數並以 `state.eveningDate ?? plan.eveningDate` 顯示使用者選擇的日期，避免換日計算中或失敗時仍顯示舊 `plan.eveningDate`，造成錯誤與日期對不起來、再按下一晚時跳過失敗那晚的錯覺；地點與 Bortle 列維持取自 `plan`。

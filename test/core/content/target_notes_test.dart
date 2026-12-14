@@ -298,6 +298,25 @@ void main() {
       },
     );
 
+    test('flags hemisphere-dependent seasonal words in Chinese and English copy', () {
+      final TargetNotesLibrary bad = singleNote(
+        begZhSummary: '金牛座的超新星殘骸，是冬季夜空最常見的目標之一。',
+        begZhObserving: '雙筒中可見柔和霧斑，適合夏日銀河之外的觀測。',
+        begEnSummary:
+            'A supernova remnant in Taurus seen best as a winter target.',
+        begEnObserving:
+            'Shows as a soft oval smudge during spring evenings in binoculars.',
+      );
+      final List<String> problems = validateTargetNotes(
+        bad,
+        requireAllMessier: false,
+      );
+      expect(problems.any((String p) => p.contains('冬季')), isTrue);
+      expect(problems.any((String p) => p.contains('夏日')), isTrue);
+      expect(problems.any((String p) => p.contains('winter')), isTrue);
+      expect(problems.any((String p) => p.contains('spring')), isTrue);
+    });
+
     test('flags identical beginner/advanced copy, wrong script, and unknown catalogId', () {
       const String sameZh = '金牛座的超新星殘骸，為重複文案驗證。';
       final TargetNotesLibrary bad = singleNote(
