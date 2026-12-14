@@ -284,6 +284,7 @@ $DebugPromptBase = @'
 改動要小、找根本原因；不可停用或刪除測試讓它通過。工作區若有 agy 留下的未提交改動，先判斷能否完成它，不行就保留給 agy，不要丟棄。
 修好後：DEVLOG 最上方加一段（標題加〔除錯:Claude〕）、git commit（英文訊息說明 why）、docs/reviews/QUEUE.md 加一行並在行尾標 [debug]。
 需要使用者處理的事寫進 docs/BLOCKERS.md。
+Android APK 不能在本資料夾建（路徑含中文），由腳本在 C:\star 建：失敗時看 logs/autopilot/health-apk-*.log 找原因並在這裡修程式，修好後腳本下次檢查會重建。
 flutter、dart、git 已在 PATH，指令一次一個直接執行。最後一行回報：FIXED 或 BLOCKED <原因> 或 NO_PROBLEM。
 '@
 
@@ -572,6 +573,32 @@ function Test-Health {
     Set-Content -Path (Join-Path $LogDir "health-test-$stamp.log") -Value $t -Encoding utf8
     if ($tCode -ne 0) { return 'flutter test 有測試失敗' }
     Write-Log 'analyze / test 都通過。'
+    return (Test-AndroidBuild $stamp)
+}
+
+# Android APK 建置驗證（使用者 2026-12-14 恢復手機版開發，並授權 C:\star 給 Android 用）。
+# 專案路徑含中文，Android Gradle 外掛拒絕建置（BLOCKERS B13），所以在純英文路徑的 worktree C:\star（detached）建：
+# 把它切到目前 HEAD 再 flutter build apk --debug。只有 HEAD 從上次成功後動到 App 相關檔案才建。
+$AndroidDir = 'C:\star'
+function Test-AndroidBuild([string]$stamp) {
+    if ($Lane -or -not (Test-Path (Join-Path $AndroidDir '.git'))) { return $null }
+    $ErrorActionPreference = 'Continue'
+    $head = (git rev-parse HEAD 2>$null | Out-String).Trim()
+    $okFile = Join-Path $LogDir 'apk-ok.txt'
+    $last = if (Test-Path $okFile) { (Get-Content $okFile -Raw).Trim() } else { '' }
+    if ($last -eq $head) { return $null }
+    if ($last) {
+        $changed = @(git diff --name-only $last $head -- android lib assets hook native pubspec.yaml pubspec.lock 2>$null)
+        if (-not $changed) { Set-Content -Path $okFile -Value $head -Encoding ascii; return $null }
+    }
+    Write-Log '在 C:\star 建置 Android APK（debug）…'
+    git -C $AndroidDir checkout -q --detach --force $head 2>$null
+    Push-Location $AndroidDir
+    try { $o = (& flutter build apk --debug 2>&1) -join "`n"; $code = $LASTEXITCODE } finally { Pop-Location }
+    Set-Content -Path (Join-Path $LogDir "health-apk-$stamp.log") -Value $o -Encoding utf8
+    if ($code -ne 0) { return 'Android APK 建置失敗（C:\star，紀錄在 logs/autopilot/health-apk-*.log）' }
+    Set-Content -Path $okFile -Value $head -Encoding ascii
+    Write-Log 'Android APK 建置通過。'
     return $null
 }
 
