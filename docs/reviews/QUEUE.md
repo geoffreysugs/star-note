@@ -86,3 +86,4 @@
 - [x] 89df0b5 處理審查 1788b75（AppShell 非夜空分頁攔截系統返回鍵回夜空） → 2026-12-14-89df0b5.md
 - [ ] 9749abe 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器）
 - [ ] 64f2913 T3.1 使用者資料庫 user.sqlite（drift 四資料表、schemaVersion 與舊 JSON 匯入） [important]
+- [ ] adcc801 T3.2 觀測日誌核心（lib/core/journal/、TonightPlan 一鍵建立、查詢與 user.sqlite v1→v2 遷移） [important]
