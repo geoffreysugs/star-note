@@ -173,7 +173,9 @@ if ($five) {
     $quota.behind = ($five.Remaining -gt $expected + $SlackFraction) -and ($minsLeft -gt 20)
     if ($quota.behind) {
         $tasksText = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
-        $names = @([regex]::Matches($tasksText, '(?m)^\s*- \[[ ~]\][^\n]*〔支線:([a-z0-9-]+)〕') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+        # 只開目前階段（未完成任務中最小的 T<n>）的支線，v1.0 前不跨進 P3 以後
+        $phase = @([regex]::Matches($tasksText, '(?m)^\s*- \[[ ~!]\]\s*T(\d)\.') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object | Select-Object -First 1)
+        $names = if ($phase) { @([regex]::Matches($tasksText, "(?m)^\s*- \[[ ~]\]\s*T$($phase[0])\.[^\n]*〔支線:([a-z0-9-]+)〕") | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique) } else { @() }
         $running = @($lines | Where-Object { $_.running } | ForEach-Object { $_.name })
         $todo = @($names | Where-Object { $_ -notin $running })
         if ($todo) {
