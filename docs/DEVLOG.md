@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 97a1135（T2.3 無狹縫光柵星雲角徑限制與 A0V 標準星鄰近天區配對）
+- 無狹縫光柵延伸星雲過濾（`lib/core/spectrum/spectral_catalog.dart`、`spectral_limits.dart`、`spectrum_plan.dart`、`docs/data/SPECTRUM.md`）：
+  - `SpectralTargetSpec` 新增 `sizeArcmin`（恆星為 `null`），依 `assets/data/dso.json`（OpenNGC）補齊全部 18 筆發射線星雲（13 個行星狀星雲、5 個 H II 區）之主軸角徑。
+  - `SpectralLimitModel` 新增常數 `slitlessMaxExtentArcmin = 2.0`，`SpectralLimits.isTooExtendedForSlitless` 於 `effectiveSpectrograph == SpectrographKind.transmissionGrating`（含未設光譜設備之預設預估）且 `sizeArcmin > 2.0′` 時判為不適用。
+  - `SpectrumInfeasibleReason` 新增 `tooExtendedForSlitless`；`_evaluateBatch` 在目標可達最低高度但超過無狹縫角徑上限時標為不可行、清空可觀測時段並計入 `filteredOutCount`。
+  - 有狹縫光譜儀（`highResSpectrograph`）維持積分星等與發射線加成估算並於 `docs/data/SPECTRUM.md` §4 註明後續改採核心面亮度：主因大面積 H II 區（如 M42 `maj 90′`）亮度高度集中於亮核，若以均勻圓盤平均面亮度粗估會將 M42 誤判為過暗，故先保留積分星等近似。
+- A0V 校正標準星兩段式配對（`lib/core/spectrum/standard_star.dart`、`docs/data/SPECTRUM.md`）：
+  - 新增 `StandardStarMatcher.altitudeToleranceDeg = 2.0`。
+  - `StandardStarMatcher.match` 改為先求所有合格候選星的最小高度差 `bestAltDiff`，再於 `altitudeDiffDeg <= bestAltDiff + 2.0°` 內選出 `angularSeparationDeg` 最小者（角距相同再依星等、ID 排序），避免挑到方位差過大的對側天空標準星。
+- 測試（`test/core/spectrum/spectral_limits_test.dart`、`spectrum_plan_test.dart`）：
+  - 補上目錄 `sizeArcmin` 完整性檢查、`isTooExtendedForSlitless` 邊界測試、台北冬夜無狹縫／預設光柵排除 M42（`tooExtendedForSlitless`）並保留小型行星狀星雲（NGC 7662）、有狹縫光譜儀保留 M42、南半球（雪梨）分設備對照，以及 A0V 兩段式配對暴力驗證與北極幾何容差內外對照測試（總計 611 項全過）。
+- 驗證：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 611 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 a18ba6d（T2.2 日全食濾鏡安全說明、多語系時長格式與太陽高度圖現在指標）
 - 太陽安全文案（`lib/l10n/app_{en,zh,zh_TW}.arb`、`lib/l10n/generated/`）：
   - 更新 `solarEventsSafetyNote` 明確納入日全食指引：偏食、環食與凌日全程必裝合格太陽濾鏡；日全食僅於全食階段（第二接觸至第三接觸）可取下，前後偏食階段皆須配戴並於太陽邊緣重現前裝回。

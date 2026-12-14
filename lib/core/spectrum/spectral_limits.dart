@@ -75,6 +75,14 @@ class SpectralLimits {
         : zenithContinuumLimitMag;
     return base - extinctionK * (x - 1.0);
   }
+
+  /// Whether an extended target with major-axis angular diameter [sizeArcmin]
+  /// is too large to yield a usable 1-D spectrum with a slitless transmission
+  /// grating.
+  bool isTooExtendedForSlitless(double? sizeArcmin) =>
+      effectiveSpectrograph == SpectrographKind.transmissionGrating &&
+      sizeArcmin != null &&
+      sizeArcmin > SpectralLimitModel.slitlessMaxExtentArcmin;
 }
 
 /// Estimates spectroscopic limiting magnitudes from an [EquipmentProfile].
@@ -113,6 +121,12 @@ abstract final class SpectralLimitModel {
   /// slit spectrographs.
   static const double gratingSkyPenaltyPerMag = 0.35;
   static const double highResSkyPenaltyPerMag = 0.20;
+
+  /// Maximum angular diameter (arcminutes) for an extended nebula to produce
+  /// a usable 1-D spectrum with a slitless transmission grating (e.g. Star
+  /// Analyser 100). Larger nebulae disperse into overlapping monochromatic
+  /// images rather than separated emission lines.
+  static const double slitlessMaxExtentArcmin = 2.0;
 
   /// Computes [SpectralLimits] for [equipment] under [darkSky].
   static SpectralLimits forEquipment({

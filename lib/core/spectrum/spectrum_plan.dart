@@ -41,6 +41,12 @@ enum SpectrumInfeasibleReason {
   /// Fainter than the equipment's spectroscopic limiting magnitude at its
   /// highest dark-night altitude.
   tooFaint,
+
+  /// Extended nebula whose angular size exceeds
+  /// [SpectralLimitModel.slitlessMaxExtentArcmin] for a slitless transmission
+  /// grating (produces overlapping monochromatic images instead of a 1-D
+  /// spectrum).
+  tooExtendedForSlitless,
 }
 
 /// Isolate-safe catalog bundle loaded once from [CatalogDatabase] and passed
@@ -509,6 +515,7 @@ abstract final class SpectrumPlanner {
     final List<PlannedSpectrumTarget> results = <PlannedSpectrumTarget>[];
     for (int k = 0; k < n; k++) {
       final SpectralTargetSpec spec = targets[k];
+      final bool tooExtended = limits.isTooExtendedForSlitless(spec.sizeArcmin);
       final List<double> altitudes = List<double>.filled(sampleCount, -90);
       final List<double> feasibilitySignal = List<double>.filled(
         sampleCount,
@@ -537,7 +544,8 @@ abstract final class SpectrumPlanner {
           isEmissionNebula: spec.isEmissionNebula,
         );
         final double margin = limit - spec.magnitude;
-        final bool sampleFeasible = alt >= minAltitudeDeg && margin >= 0.0;
+        final bool sampleFeasible =
+            !tooExtended && alt >= minAltitudeDeg && margin >= 0.0;
         feasibilitySignal[i] = sampleFeasible ? 1.0 : -1.0;
 
         final double sampleScore = _sampleScore(
@@ -594,6 +602,8 @@ abstract final class SpectrumPlanner {
       final SpectrumInfeasibleReason reason;
       if (peakDarkAlt < minAltitudeDeg) {
         reason = SpectrumInfeasibleReason.belowMinAltitude;
+      } else if (tooExtended) {
+        reason = SpectrumInfeasibleReason.tooExtendedForSlitless;
       } else if (bestMargin < 0.0) {
         reason = SpectrumInfeasibleReason.tooFaint;
       } else {

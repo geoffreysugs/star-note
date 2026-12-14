@@ -43,14 +43,22 @@ abstract final class StandardStarMatcher {
   /// extinction uncertainty.
   static const double defaultMinAltitudeDeg = 15.0;
 
+  /// Altitude-difference tolerance (degrees) above the closest-in-altitude
+  /// candidate within which the matcher prefers the smallest angular
+  /// separation on the sky (same sky region / light-pollution direction).
+  static const double altitudeToleranceDeg = 2.0;
+
   /// Finds the best A0V standard star from [standards] for a target at
   /// [targetRaHours], [targetDecDeg], [targetAltitudeDeg] at [time] as seen
   /// from [observer].
   ///
   /// Excludes [excludeId] (so a target is never paired with itself), standards
   /// below [minAltitudeDeg], and standards fainter than [maxMagnitude].
-  /// Selects the candidate with the smallest `|alt_standard - alt_target|`,
-  /// breaking ties by brightness, smaller angular separation, and id.
+  /// Uses a two-stage rule: first finds the minimum `|alt_standard - alt_target|`
+  /// (`bestAltDiff`), then among candidates with
+  /// `altitudeDiffDeg <= bestAltDiff + altitudeToleranceDeg` selects the one
+  /// with the smallest angular separation on the sky, breaking ties by
+  /// brightness and id.
   static CalibrationStandardMatch? match({
     required List<SpectralTargetSpec> standards,
     required Observer observer,
@@ -88,7 +96,9 @@ abstract final class StandardStarMatcher {
         AstroEngine.fixedHorizon(raArr, decArr, time, observer);
 
     final Equatorial targetEq = Equatorial(targetRaHours, targetDecDeg);
-    CalibrationStandardMatch? best;
+    final List<CalibrationStandardMatch> candidates =
+        <CalibrationStandardMatch>[];
+    double bestAltDiff = double.infinity;
 
     for (int i = 0; i < pool.length; i++) {
       final double alt = h.altitudeDeg[i];
@@ -105,36 +115,48 @@ abstract final class StandardStarMatcher {
         targetEq,
         Equatorial(cand.raHours, cand.decDeg),
       );
-      final CalibrationStandardMatch current = CalibrationStandardMatch(
-        star: cand,
-        position: Horizontal(h.azimuthDeg[i], alt),
-        airmassValue: stdAirmass,
-        altitudeDiffDeg: altDiff,
-        airmassDiff: (stdAirmass - targetAirmass).abs(),
-        angularSeparationDeg: sep,
+      if (altDiff < bestAltDiff) {
+        bestAltDiff = altDiff;
+      }
+      candidates.add(
+        CalibrationStandardMatch(
+          star: cand,
+          position: Horizontal(h.azimuthDeg[i], alt),
+          airmassValue: stdAirmass,
+          altitudeDiffDeg: altDiff,
+          airmassDiff: (stdAirmass - targetAirmass).abs(),
+          angularSeparationDeg: sep,
+        ),
       );
-      if (best == null || _isBetter(current, best)) {
+    }
+    if (candidates.isEmpty) {
+      return null;
+    }
+
+    final double altCeiling = bestAltDiff + altitudeToleranceDeg;
+    CalibrationStandardMatch? best;
+    for (final CalibrationStandardMatch current in candidates) {
+      if (current.altitudeDiffDeg > altCeiling) {
+        continue;
+      }
+      if (best == null || _isBetterWithinTolerance(current, best)) {
         best = current;
       }
     }
     return best;
   }
 
-  static bool _isBetter(
+  static bool _isBetterWithinTolerance(
     CalibrationStandardMatch a,
     CalibrationStandardMatch b,
   ) {
-    final int altCmp = a.altitudeDiffDeg.compareTo(b.altitudeDiffDeg);
-    if (altCmp != 0) {
-      return altCmp < 0;
+    final int sepCmp = a.angularSeparationDeg.compareTo(b.angularSeparationDeg);
+    if (sepCmp != 0) {
+      return sepCmp < 0;
     }
     final int magCmp = a.star.magnitude.compareTo(b.star.magnitude);
     if (magCmp != 0) {
       return magCmp < 0;
-    }
-    final int sepCmp = a.angularSeparationDeg.compareTo(b.angularSeparationDeg);
-    if (sepCmp != 0) {
-      return sepCmp < 0;
     }
     return a.star.id.compareTo(b.star.id) < 0;
   }

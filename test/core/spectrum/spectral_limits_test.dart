@@ -131,6 +131,40 @@ void main() {
       expect(telescopeWithoutSpec.isEstimatedWithDefaultGrating, isTrue);
       expect(telescopeWithoutSpec.isEstimatedAperture, isFalse);
       expect(telescopeWithoutSpec.effectiveApertureMm, 150);
+      expect(telescopeWithoutSpec.isTooExtendedForSlitless(65.0), isTrue);
+      expect(telescopeWithoutSpec.isTooExtendedForSlitless(0.5), isFalse);
+      expect(telescopeWithoutSpec.isTooExtendedForSlitless(null), isFalse);
+    });
+
+    test('slitless extent check applies only to transmission gratings', () {
+      final SpectralLimits grating = SpectralLimitModel.forEquipment(
+        equipment: scope(
+          apertureMm: 200,
+          spectrograph: SpectrographKind.transmissionGrating,
+        ),
+        darkSky: darkSky,
+      );
+      final SpectralLimits highRes = SpectralLimitModel.forEquipment(
+        equipment: scope(
+          apertureMm: 200,
+          spectrograph: SpectrographKind.highResSpectrograph,
+        ),
+        darkSky: darkSky,
+      );
+
+      expect(
+        grating.isTooExtendedForSlitless(
+          SpectralLimitModel.slitlessMaxExtentArcmin,
+        ),
+        isFalse,
+      );
+      expect(
+        grating.isTooExtendedForSlitless(
+          SpectralLimitModel.slitlessMaxExtentArcmin + 0.1,
+        ),
+        isTrue,
+      );
+      expect(highRes.isTooExtendedForSlitless(90.0), isFalse);
     });
   });
 }

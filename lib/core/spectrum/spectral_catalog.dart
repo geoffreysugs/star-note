@@ -2,9 +2,10 @@
 // Wolf-Rayet stars, M-type stars) and emission-line nebulae (planetary nebulae
 // and H II regions), plus star-row conversion helpers.
 //
-// Coordinates and magnitudes match assets/data/stars.json and dso.json where
-// present; northern Wolf-Rayet stars fainter than HYG's V <= 6.5 cutoff use
-// J2000 SIMBAD / VIIth Catalogue of Galactic Wolf-Rayet Stars values.
+// Coordinates, magnitudes, and angular diameters match assets/data/stars.json
+// and dso.json where present; northern Wolf-Rayet stars fainter than HYG's
+// V <= 6.5 cutoff use J2000 SIMBAD / VIIth Catalogue of Galactic Wolf-Rayet
+// Stars values.
 
 import '../data/catalog_database.dart';
 import 'spectral_lines.dart';
@@ -25,6 +26,7 @@ class SpectralTargetSpec {
     this.chineseName,
     this.constellation,
     this.spectralClass,
+    this.sizeArcmin,
   });
 
   /// Builds a target spec from a HYG [StarRow] in [CatalogDatabase].
@@ -106,6 +108,10 @@ class SpectralTargetSpec {
 
   /// Visual magnitude (integrated V magnitude for nebulae).
   final double magnitude;
+
+  /// Major-axis angular diameter in arcminutes for extended nebulae, or `null`
+  /// for point-like stellar targets.
+  final double? sizeArcmin;
 
   /// Notable spectral lines / molecular bands for this target.
   final List<SpectralLine> keyLines;
@@ -786,6 +792,7 @@ abstract final class SpectralCatalog {
       raHours: 81.86746 / 15.0,
       decDeg: -12.69728,
       magnitude: 9.44,
+      sizeArcmin: 0.2,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -800,6 +807,7 @@ abstract final class SpectralCatalog {
       raHours: 112.29483 / 15.0,
       decDeg: 20.91183,
       magnitude: 9.61,
+      sizeArcmin: 0.86,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -814,6 +822,7 @@ abstract final class SpectralCatalog {
       raHours: 151.75721 / 15.0,
       decDeg: -40.43658,
       magnitude: 9.20,
+      sizeArcmin: 0.5,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -828,6 +837,7 @@ abstract final class SpectralCatalog {
       raHours: 156.19200 / 15.0,
       decDeg: -18.64222,
       magnitude: 7.70,
+      sizeArcmin: 0.42,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -841,6 +851,7 @@ abstract final class SpectralCatalog {
       raHours: 251.12300 / 15.0,
       decDeg: 23.79983,
       magnitude: 9.65,
+      sizeArcmin: 0.5,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -855,6 +866,7 @@ abstract final class SpectralCatalog {
       raHours: 269.63912 / 15.0,
       decDeg: 66.63319,
       magnitude: 9.01,
+      sizeArcmin: 0.9,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -868,6 +880,7 @@ abstract final class SpectralCatalog {
       raHours: 273.02587 / 15.0,
       decDeg: 6.85372,
       magnitude: 8.10,
+      sizeArcmin: 0.18,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -882,6 +895,7 @@ abstract final class SpectralCatalog {
       raHours: 283.39587 / 15.0,
       decDeg: 33.02858,
       magnitude: 8.80,
+      sizeArcmin: 1.27,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -896,6 +910,7 @@ abstract final class SpectralCatalog {
       raHours: 296.20046 / 15.0,
       decDeg: 50.52503,
       magnitude: 9.44,
+      sizeArcmin: 0.42,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -910,6 +925,7 @@ abstract final class SpectralCatalog {
       raHours: 299.90158 / 15.0,
       decDeg: 22.72103,
       magnitude: 7.40,
+      sizeArcmin: 6.7,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -924,6 +940,7 @@ abstract final class SpectralCatalog {
       raHours: 316.04496 / 15.0,
       decDeg: -11.36325,
       magnitude: 8.00,
+      sizeArcmin: 0.7,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -935,6 +952,7 @@ abstract final class SpectralCatalog {
       raHours: 316.75637 / 15.0,
       decDeg: 42.23653,
       magnitude: 8.50,
+      sizeArcmin: 0.23,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
     SpectralTargetSpec(
@@ -949,6 +967,7 @@ abstract final class SpectralCatalog {
       raHours: 351.47458 / 15.0,
       decDeg: 42.53494,
       magnitude: 8.30,
+      sizeArcmin: 0.28,
       keyLines: SpectralLines.planetaryNebulaLines,
     ),
   ];
@@ -967,6 +986,7 @@ abstract final class SpectralCatalog {
       raHours: 83.81867 / 15.0,
       decDeg: -5.38967,
       magnitude: 4.00,
+      sizeArcmin: 90.0,
       keyLines: SpectralLines.hiiRegionLines,
     ),
     SpectralTargetSpec(
@@ -981,6 +1001,7 @@ abstract final class SpectralCatalog {
       raHours: 84.67650 / 15.0,
       decDeg: -69.10089,
       magnitude: 7.25,
+      sizeArcmin: 16.0,
       keyLines: SpectralLines.hiiRegionLines,
     ),
     SpectralTargetSpec(
@@ -995,6 +1016,7 @@ abstract final class SpectralCatalog {
       raHours: 161.28554 / 15.0,
       decDeg: -59.86669,
       magnitude: 3.00,
+      sizeArcmin: 120.0,
       keyLines: SpectralLines.hiiRegionLines,
     ),
     SpectralTargetSpec(
@@ -1009,6 +1031,7 @@ abstract final class SpectralCatalog {
       raHours: 270.92196 / 15.0,
       decDeg: -24.38017,
       magnitude: 5.80,
+      sizeArcmin: 45.0,
       keyLines: SpectralLines.hiiRegionLines,
     ),
     SpectralTargetSpec(
@@ -1023,6 +1046,7 @@ abstract final class SpectralCatalog {
       raHours: 275.19629 / 15.0,
       decDeg: -16.17153,
       magnitude: 7.00,
+      sizeArcmin: 12.6,
       keyLines: SpectralLines.hiiRegionLines,
     ),
   ];
