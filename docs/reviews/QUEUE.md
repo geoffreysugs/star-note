@@ -67,3 +67,4 @@
 - [x] 1418df3 處理審查 8940479（T2.5 梅西耶解說去季節化、M38/M94 修正與季節詞檢查） → 2026-12-14-1418df3.md
 - [x] 82ab6d8 處理審查 1418df3（修正 M106 新手中文摘要「北天極」誤植為「北天最容易觀賞」） → 2026-12-14-82ab6d8.md
 - [ ] ed6be57 T2.6 預產光譜代表星解說與詳細頁整合（`assets/data/target_notes.json` 新增 75 筆 `spectral` 中英雙深度代表星解說、`lib/core/content/target_notes.dart` 補齊光譜 ID 與必備條目驗證、`lib/ui/content/target_notes_scope.dart` 與 `lib/app.dart` 接線、`TargetDetailPage` 與 `SpectrumTargetDetailPage` 雙深度顯示與無解說／載入失敗回退，及單元／元件測試） → 2026-12-14-ed6be57.md
+- [ ] 94d36ae 處理審查 ed6be57（新增 `TonightFormat.conditionHint` 於 `TargetDetailPage` 保留預產解說下的器材／天況極限提示，修正 Pleione／α Ara／Arcturus 三筆光譜解說事實與措辭，補齊單元與元件測試）
