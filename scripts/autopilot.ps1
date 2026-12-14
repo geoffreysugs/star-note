@@ -892,6 +892,29 @@ function Sync-Lanes {
 }
 
 # ---------- 主迴圈 ----------
+# 主線沒事做時，把還有未完成任務、但沒在跑的支線開起來（不然主線等支線、支線沒人開，整個停住）
+function Start-PendingLanes {
+    if ($Lane) { return }
+    $text = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
+    # 只開「目前階段」（未完成任務中最小的 T<n>）的支線，v1.0 前不跨進 P3 以後
+    $phase = @([regex]::Matches($text, '(?m)^\s*- \[[ ~!]\]\s*T(\d)\.') | ForEach-Object { [int]$_.Groups[1].Value } | Sort-Object | Select-Object -First 1)
+    if (-not $phase) { return }
+    $names = @([regex]::Matches($text, "(?m)^\s*- \[[ ~]\]\s*T$($phase[0])\.[^\n]*〔支線:([a-z0-9-]+)〕") | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+    $todo = @($names | Where-Object {
+        $pf = Join-Path $Root ".lanes\$_\logs\autopilot\autopilot-$_.pid"
+        $alive = $false
+        if (Test-Path $pf) {
+            $lanePid = (Get-Content $pf -Raw).Trim()
+            if ($lanePid -match '^\d+$') { $alive = [bool](Get-Process -Id ([int]$lanePid) -ErrorAction SilentlyContinue) }
+        }
+        -not $alive
+    })
+    if (-not $todo) { return }
+    $until = (Get-Date).AddHours(12).ToString('yyyy-MM-dd HH:mm')
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'start-lanes.ps1') -Names ($todo -join ',') -Until $until | Out-Null
+    Write-Log "主線沒有可做的任務，開支線 $($todo -join '、')（到 $until）。"
+}
+
 $who = if ($Lane) { "支線 $Lane" } elseif ($ReviewOnly) { '只審查' } else { "主線（開發：$Dev）" }
 $extras = @(); if ($useReview) { $extras += '審查' }; if ($useDebug) { $extras += '除錯' }
 Write-Log ("自動接力啟動（{0}；Claude：{1}；專案：{2}）。建立 scripts\STOP 檔案即可停止。" -f $who, ($(if ($extras) { $extras -join '、' } else { '不使用' })), $Root)
@@ -954,7 +977,10 @@ while (-not (Test-Path $StopFile)) {
     if ($Once -or ($done % $ReviewEvery -eq 0)) { Invoke-Review; Invoke-GeminiIfImportant }
     Push-Remote
     if ($Once) { break }
-    if ($r.Text -match 'NOTHING_TO_DO') { Wait-Until (Get-Date).AddHours(1) '沒有可做的任務' }
+    if ($r.Text -match 'NOTHING_TO_DO') {
+        Start-PendingLanes
+        Wait-Until (Get-Date).AddHours(1) '沒有可做的任務'
+    }
   } catch {
     # 任何意外錯誤都記下來並稍後重試，不讓整條線默默停掉
     Write-Log "意外錯誤（5 分鐘後重試）：$($_.Exception.Message) @ $($_.InvocationInfo.ScriptLineNumber)"
