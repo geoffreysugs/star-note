@@ -2,6 +2,31 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — T2.2 太陽觀測頁與強制安全須知流程
+- 太陽觀測狀態與接線（`lib/features/solar/solar_controller.dart`、`solar_format.dart`、`lib/app.dart`、`lib/main.dart`、`lib/features/tonight/tonight_page.dart`）：
+  - 新增 `SolarController` 與 `SolarScope`，整合 `FileSolarSafetyStore`（`<appDir>/solar_safety.json`）、`SolarDayWindow`、`SolarEventsService`、`SolarActivityService` 與 `SolarImageryService`（快取存放於 `solar_cache`，無儲存目錄時自動退回記憶體模式）。
+  - 於 `TonightPage` 頂部工具列（寬螢幕按鈕、窄螢幕選單）加入「☉ 太陽」入口，維持 360dp 寬度無溢位。
+- 強制首次安全須知與離線安全指南（`lib/features/solar/solar_safety_gate_view.dart`）：
+  - 未確認 `SolarSafetyRecord.currentNoticeVersion` 前，`SolarPage` 僅顯示 `SolarSafetyNoticeView`（5 條編號安全原則 + 必勾確認核取方塊 + 黃銅確認鈕），不露出太陽高度圖與任何望遠鏡觀測建議。
+  - 內附 `SolarSafetyGuidePage`，經 `TutorialLibrary` 直接離線讀取 `assets/content/tutorials/solar-safety/{zh_TW,en}.md` 並渲染標題、引文警語與清單。
+- 白天太陽高度時間軸與太陽頁主畫面（`lib/features/solar/solar_altitude_chart.dart`、`solar_page.dart`）：
+  - `SolarAltitudeChart` 繪製 24 小時真實太陽仰角曲線、20° 虛線門檻、> 20° 最佳觀測區段底帶、中天最高點標記與選配「現在」指標線，完整涵蓋一般日、低冬陽、極晝與極夜，並支援前後切換日期。
+  - 濾鏡安全閘門區塊：未設定設備或未勾選合格太陽濾鏡時，以訊號色（`p.signal`）邊框與左側色條明確警示並隱藏望遠鏡項目；若僅勾選夜間深空 `hAlpha` 濾鏡另顯示混淆警語，並提供前往設備設定與安全指南的按鈕。通過閘門時依濾鏡列出白光／Hα／Ca-K 項目，並依 `SolarObservationTarget.imagingOnly` 將 Ca-K 三項清楚標示為「僅供相機拍攝」與近紫外不可目視說明。
+  - 即時太陽活動與參考影像：顯示 NOAA SWPC 相對黑子數、黑子總數、活躍區表、最新 GOES 耀斑與資料來源狀態（即時／快取／離線快取時間戳／離線無快取）；SDO／GONG 參考影像依設備濾鏡優先排序頻道、支援切換與手動更新，影像外層包入 `RedLightFilter` 確保紅光模式零綠藍像素。
+  - 近期太陽特殊事件：離線列出此地點可見日食、全球日食與水星／金星凌日，並附濾鏡安全提醒。
+- 多語系與測試（`lib/l10n/app_{en,zh,zh_TW}.arb`、`test/features/solar/solar_page_test.dart`）：
+  - 補齊中英三份 ARB 太陽觀測與安全須知字串並重新產生 l10n。
+  - 新增 9 項測試涵蓋強制安全須知流程與離線指南開啟、未設太陽濾鏡與夜間 Hα 混淆阻擋、Ca-K「僅供相機拍攝」標記、NOAA 即時資料與頻道切換、離線過期快取時間戳、極夜與日期切換、1440px 桌機版面，以及 360dp 紅光模式對彩色參考影像與安全須知之逐像素 `G=0, B=0` 驗證。
+- DESIGN.md 審美檢查清單：
+  - [x] 拿掉所有顏色看灰階：以細線框、左側 3px 規則線、表格對齊與字級階層維持清楚層次。
+  - [x] 無第 2 強調色：互動強調僅用黃銅（`p.accent`），安全警告專用訊號色（`p.signal`）。
+  - [x] 無純裝飾元素：曲線、20° 門檻、活躍區表、參考影像與日食資料皆對應真實計算或資料源。
+  - [x] 數字皆用 `sn.figures`（IBM Plex Mono 等寬 tabular figures）並右對齊表格欄位。
+  - [x] 維持天文台手帖風格（細線、3px 小圓角、零陰影、無 emoji、無驚嘆號）。
+  - [x] 紅光模式經逐像素測試驗證 `SolarPage`（含彩色測試 PNG 參考影像）與 `SolarSafetyNoticeView` 皆為 0 個非紅像素。
+  - [x] 360dp 手機寬度與 1440px Windows 桌機寬度皆以測試驗證無溢位。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 586 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — 處理審查 5651a06（T2.1 太陽活動雙時間戳快取、SDO AIA 1600、極晝多段白天、日食接觸時刻對照與 Ca-K 攝影標記）
 - 修正 NOAA 部分失敗時誤報新鮮快取（`lib/core/solar/solar_activity.dart`）：
   - `SolarActivitySnapshot` 拆出獨立的 `regionsFetchedAtUtc` 與 `flareFetchedAtUtc` 時間戳（`fetchedAtUtc` 取兩者較舊者），`sunspotNumber` 與 `totalSpotCount` 改為可空並新增 `regionsAvailable` / `flareAvailable`，快取 JSON `formatVersion` 升為 `2` 並相容讀取舊版 `formatVersion: 1`。

@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
+import 'core/content/tutorial_library.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/geo/device_location.dart';
 import 'core/geo/place_search.dart';
@@ -15,6 +16,7 @@ import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
+import 'features/solar/solar_controller.dart';
 import 'features/tonight/tonight_controller.dart';
 import 'features/tonight/tonight_page.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -32,6 +34,8 @@ class StarNoteApp extends StatefulWidget {
     this.siteController,
     this.equipmentController,
     this.tonightController,
+    this.solarController,
+    this.contentReader,
     this.timeZones,
     this.placeSearch,
     this.mapTileProviderBuilder,
@@ -58,6 +62,13 @@ class StarNoteApp extends StatefulWidget {
 
   /// Nightly observing plan controller; created internally when omitted.
   final TonightController? tonightController;
+
+  /// Solar observing controller (safety gate, daytime curve, activity, imagery).
+  final SolarController? solarController;
+
+  /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
+  /// to `rootBundle.loadString`.
+  final ContentReader? contentReader;
 
   /// Coordinate → time zone grid; loaded from assets when not given.
   final TimeZoneGridSource? timeZones;
@@ -97,6 +108,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
   late final EquipmentController _equipment =
       widget.equipmentController ??
       (EquipmentController(MemoryEquipmentStore())..load());
+  late final SolarController _solar =
+      widget.solarController ?? SolarController();
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -127,6 +140,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.equipmentController == null) {
       _equipment.dispose();
+    }
+    if (widget.solarController == null) {
+      _solar.dispose();
     }
     super.dispose();
   }
@@ -177,7 +193,11 @@ class _StarNoteAppState extends State<StarNoteApp> {
                       const AndroidDeviceLocationService(),
                   child: EquipmentScope(
                     equipment: _equipment,
-                    child: child ?? const SizedBox.shrink(),
+                    child: SolarScope(
+                      controller: _solar,
+                      contentReader: widget.contentReader,
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),

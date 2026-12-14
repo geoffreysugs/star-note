@@ -1438,6 +1438,366 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gpsFilledApproximateNoElevation => '已填入約略座標。這次沒有回傳海拔，也可在地圖上微調位置。';
+
+  @override
+  String get solarNavLabel => '太陽';
+
+  @override
+  String get solarPageTitle => '太陽觀測';
+
+  @override
+  String get solarSafetyNoticeHeading => '太陽觀測安全須知';
+
+  @override
+  String get solarSafetyNoticeLead =>
+      '望遠鏡、雙筒、尋星鏡或相機鏡頭只要沒有合格的前端太陽濾鏡就對準太陽，一瞬間就可能造成永久性視力損傷。視網膜沒有痛覺，受傷當下不會感到疼痛。';
+
+  @override
+  String get solarSafetyRule1 =>
+      '對準太陽前，必須在鏡筒最前端（物鏡端）裝上合格太陽濾鏡。目視觀測僅限 ND 5.0 白光太陽膜或玻璃濾鏡，或完整的太陽專用 Hα 系統。';
+
+  @override
+  String get solarSafetyRule2 =>
+      '絕對不要使用旋在目鏡上的「SUN」太陽濾鏡、太陽眼鏡、燻黑玻璃、底片、光碟或來源不明的自製濾鏡。聚焦後的陽光可在數秒內震裂目鏡端濾鏡。';
+
+  @override
+  String get solarSafetyRule3 =>
+      '每次使用前先在室內或背對太陽檢查濾鏡是否有針孔、刮痕、裂紋或固定不牢。發現任何破損請立即淘汰換新。';
+
+  @override
+  String get solarSafetyRule4 =>
+      '拆下或蓋上尋星鏡、導星鏡與所有未加濾鏡的開口；對準太陽時改看鏡筒地面影子，不要沿鏡筒直視。';
+
+  @override
+  String get solarSafetyRule5 =>
+      '望遠鏡對著太陽時不可無人看管，旁有孩童或圍觀者時更需全程看顧。夜間深空 Hα 濾鏡不是太陽濾鏡；Ca-K（393.4 nm）僅供相機拍攝，不可用於目視。';
+
+  @override
+  String get solarSafetyCheckboxLabel => '我已完整閱讀並理解上述太陽觀測安全規範。';
+
+  @override
+  String get solarSafetyConfirmButton => '確認並進入太陽觀測';
+
+  @override
+  String get solarSafetyOpenGuide => '閱讀完整太陽安全指南';
+
+  @override
+  String get solarSafetyGuideTitle => '太陽觀測安全指南';
+
+  @override
+  String get solarSafetyGuideLoadError => '無法載入離線太陽安全指南。';
+
+  @override
+  String get solarSafetySaveError => '這台裝置無法寫入確認紀錄，本次確認僅在這次開啟期間有效。';
+
+  @override
+  String get solarDaytimeHeading => '白天太陽高度與時段';
+
+  @override
+  String get solarDaylightNormal => '仰角條件良好';
+
+  @override
+  String get solarDaylightLowSun => '全日低仰角';
+
+  @override
+  String get solarDaylightPolarDay => '極晝';
+
+  @override
+  String get solarDaylightPolarNight => '極夜';
+
+  @override
+  String get solarMetricSunrise => '日出';
+
+  @override
+  String get solarMetricNoon => '中天';
+
+  @override
+  String get solarMetricSunset => '日落';
+
+  @override
+  String get solarMetricOptimal => '20° 以上較佳時段';
+
+  @override
+  String solarMetricPeakAlt(String alt) {
+    return '最高 $alt';
+  }
+
+  @override
+  String get solarMetricNoneToday => '今日無';
+
+  @override
+  String solarOptimalSummary(String duration) {
+    return '太陽位於 20° 以上共 $duration，大氣色散較低、白晝視寧度較穩。';
+  }
+
+  @override
+  String solarLowSunSummary(String alt) {
+    return '今日最高仰角僅 $alt，未達 20° 門檻，大氣擾動會較明顯。';
+  }
+
+  @override
+  String get solarPolarNightSummary => '太陽在整個當地日期內都位於地平線以下。';
+
+  @override
+  String get solarChartThresholdLabel => '20° 較佳線';
+
+  @override
+  String get solarFilterGateHeading => '太陽濾鏡與觀測項目';
+
+  @override
+  String get solarBlockedNoEquipmentTitle => '尚未設定設備檔';
+
+  @override
+  String get solarBlockedNoFilterTitle => '目前設備未設定合格太陽濾鏡';
+
+  @override
+  String get solarBlockedBody =>
+      '在設備檔明確勾選合格太陽濾鏡（白光 ND 5.0、太陽 Hα 或太陽 Ca-K）之前，系統不會顯示望遠鏡太陽觀測建議。沒有濾鏡時，請改用針孔投影等間接方式，或瀏覽下方太空望遠鏡即時影像。';
+
+  @override
+  String get solarNightHAlphaWarning =>
+      '你目前的設備勾選了夜間深空 Hα 濾鏡。這不是太陽濾鏡，會通過危險的熱能與強光，絕不可拿來對準太陽。';
+
+  @override
+  String get solarOpenEquipment => '前往設定設備';
+
+  @override
+  String get solarActiveFiltersLabel => '已設定的合格太陽濾鏡';
+
+  @override
+  String get solarImagingOnlyBadge => '僅供相機拍攝';
+
+  @override
+  String get solarImagingOnlyNote =>
+      'Ca-K（393.4 nm）接近紫外波段，人眼幾乎無法感光，看起來很暗不代表安全。僅限接相機拍攝，請勿目視。';
+
+  @override
+  String get solarFeatureSunspots => '太陽黑子';
+
+  @override
+  String get solarFeatureSunspotsNote => '光球層活躍區中的暗本影與纖維狀半影結構。';
+
+  @override
+  String get solarFeatureFaculae => '光斑';
+
+  @override
+  String get solarFeatureFaculaeNote => '靠近太陽邊緣變暗區最容易辨識的明亮磁場斑塊。';
+
+  @override
+  String get solarFeatureGranulation => '米粒組織';
+
+  @override
+  String get solarFeatureGranulationNote => '遍布日面的細密對流胞，需清晨較穩定的視寧度與中倍率。';
+
+  @override
+  String get solarFeatureLimbDarkening => '邊緣變暗';
+
+  @override
+  String get solarFeatureLimbDarkeningNote => '光球層由日面中央向邊緣逐漸變暗的亮度分布。';
+
+  @override
+  String get solarFeatureProminences => '日珥';
+
+  @override
+  String get solarFeatureProminencesNote => '656.3 nm Hα 波段下突出日面邊緣的電漿環與柱狀結構。';
+
+  @override
+  String get solarFeatureFilaments => '暗條';
+
+  @override
+  String get solarFeatureFilamentsNote => '投影在色球層日面上的暗色帶狀日珥。';
+
+  @override
+  String get solarFeaturePlages => '譜斑';
+
+  @override
+  String get solarFeaturePlagesNote => '圍繞活躍黑子群的明亮色球層區域。';
+
+  @override
+  String get solarFeatureSpicules => '針狀體';
+
+  @override
+  String get solarFeatureSpiculesNote => '日面邊緣細密的垂直噴流，視寧度佳時以較高倍率可見。';
+
+  @override
+  String get solarFeatureFlares => '太陽耀斑';
+
+  @override
+  String get solarFeatureFlaresNote => '磁場結構複雜的活躍區內突然出現的局部增亮。';
+
+  @override
+  String get solarFeatureChromosphericNetwork => '色球層網絡';
+
+  @override
+  String get solarFeatureChromosphericNetworkNote =>
+      '393.4 nm 低層色球網狀磁場結構，建議以黑白相機拍攝。';
+
+  @override
+  String get solarFeatureCalciumPlages => '鈣線譜斑';
+
+  @override
+  String get solarFeatureCalciumPlagesNote => '活躍區周圍高對比的明亮區域，僅供相機拍攝。';
+
+  @override
+  String get solarFeatureActiveRegionBrightening => '活躍區增亮';
+
+  @override
+  String get solarFeatureActiveRegionBrighteningNote =>
+      '新興磁通量區域的緻密 Ca-K 增亮，僅供相機拍攝。';
+
+  @override
+  String get solarActivityHeading => '即時太陽活動';
+
+  @override
+  String get solarRefreshAction => '更新';
+
+  @override
+  String solarSourceLive(String time) {
+    return '即時 · $time';
+  }
+
+  @override
+  String solarSourceCached(String time) {
+    return '快取 · $time';
+  }
+
+  @override
+  String solarSourceStaleCache(String time) {
+    return '離線 · 快取於 $time';
+  }
+
+  @override
+  String get solarSourceUnavailable => '離線 · 尚無快取';
+
+  @override
+  String get solarActivityPartialNotice =>
+      'NOAA SWPC 其中一項資料源暫時無法連線，目前顯示另一項可用資料。';
+
+  @override
+  String get solarActivityOfflineBody =>
+      '目前無法連線至 NOAA SWPC，且本機尚無快取紀錄。連線後可更新黑子數、活躍區與 GOES X-ray 耀斑狀態。';
+
+  @override
+  String get solarMetricSunspotNumber => '相對黑子數';
+
+  @override
+  String get solarMetricTotalSpots => '黑子總數';
+
+  @override
+  String get solarMetricActiveRegions => '活躍區數';
+
+  @override
+  String get solarMetricLatestFlare => '最新 GOES 耀斑';
+
+  @override
+  String get solarNoRecentFlare => '近期無紀錄';
+
+  @override
+  String get solarRegionsTableHeading => 'NOAA 編號活躍區';
+
+  @override
+  String get solarRegionsEmpty => '目前日面沒有編號的活躍區。';
+
+  @override
+  String get solarColRegion => '編號';
+
+  @override
+  String get solarColLocation => '日面座標';
+
+  @override
+  String get solarColArea => '面積';
+
+  @override
+  String get solarColSpots => '黑子';
+
+  @override
+  String get solarColMagClass => '磁場型';
+
+  @override
+  String get solarColFlareProb => 'C / M / X';
+
+  @override
+  String get solarImageryHeading => 'SDO 與 GONG 參考影像';
+
+  @override
+  String get solarImageryChannelWhiteLight => '白光日面';
+
+  @override
+  String get solarImageryChannelHAlpha => 'GONG Hα';
+
+  @override
+  String get solarImageryChannelAia304 => 'AIA 304 Å';
+
+  @override
+  String get solarImageryChannelAia1600 => 'AIA 1600 Å';
+
+  @override
+  String get solarImageryChannelAia171 => 'AIA 171 Å';
+
+  @override
+  String get solarImageryChannelMagnetogram => '磁圖';
+
+  @override
+  String get solarImageryOfflineBody => '離線狀態且尚無快取影像。連線後點「更新」即可下載並快取。';
+
+  @override
+  String solarImageryAttribution(String observatory) {
+    return '來源：$observatory';
+  }
+
+  @override
+  String get solarEventsHeading => '近期太陽特殊事件';
+
+  @override
+  String get solarEventsLocalEclipses => '此地點可見日食';
+
+  @override
+  String get solarEventsGlobalEclipses => '全球日食';
+
+  @override
+  String get solarEventsTransits => '水星與金星凌日';
+
+  @override
+  String get solarEventsNoLocal => '未來 10 年內此地點沒有可見的日食。';
+
+  @override
+  String get solarEventsSafetyNote => '日偏食、日環食全程以及行星凌日皆須使用合格太陽濾鏡。';
+
+  @override
+  String get solarEclipsePartial => '日偏食';
+
+  @override
+  String get solarEclipseAnnular => '日環食';
+
+  @override
+  String get solarEclipseTotal => '日全食';
+
+  @override
+  String solarEclipseObscuration(String percent, String alt) {
+    return '遮蔽 $percent% · 食甚仰角 $alt';
+  }
+
+  @override
+  String solarTransitTitle(String planet) {
+    return '$planet凌日';
+  }
+
+  @override
+  String solarTransitDetail(String time, String duration, String sep) {
+    return '食甚 $time · 歷時 $duration · 最近角距 $sep';
+  }
+
+  @override
+  String get solarNoSitePrompt => '請先選擇或新增觀測地點，才能計算白天太陽仰角與當地日食。';
+
+  @override
+  String get solarDateToday => '今天';
+
+  @override
+  String get solarDatePrev => '前一天';
+
+  @override
+  String get solarDateNext => '後一天';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2873,4 +3233,364 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get gpsFilledApproximateNoElevation => '已填入約略座標。這次沒有回傳海拔，也可在地圖上微調位置。';
+
+  @override
+  String get solarNavLabel => '太陽';
+
+  @override
+  String get solarPageTitle => '太陽觀測';
+
+  @override
+  String get solarSafetyNoticeHeading => '太陽觀測安全須知';
+
+  @override
+  String get solarSafetyNoticeLead =>
+      '望遠鏡、雙筒、尋星鏡或相機鏡頭只要沒有合格的前端太陽濾鏡就對準太陽，一瞬間就可能造成永久性視力損傷。視網膜沒有痛覺，受傷當下不會感到疼痛。';
+
+  @override
+  String get solarSafetyRule1 =>
+      '對準太陽前，必須在鏡筒最前端（物鏡端）裝上合格太陽濾鏡。目視觀測僅限 ND 5.0 白光太陽膜或玻璃濾鏡，或完整的太陽專用 Hα 系統。';
+
+  @override
+  String get solarSafetyRule2 =>
+      '絕對不要使用旋在目鏡上的「SUN」太陽濾鏡、太陽眼鏡、燻黑玻璃、底片、光碟或來源不明的自製濾鏡。聚焦後的陽光可在數秒內震裂目鏡端濾鏡。';
+
+  @override
+  String get solarSafetyRule3 =>
+      '每次使用前先在室內或背對太陽檢查濾鏡是否有針孔、刮痕、裂紋或固定不牢。發現任何破損請立即淘汰換新。';
+
+  @override
+  String get solarSafetyRule4 =>
+      '拆下或蓋上尋星鏡、導星鏡與所有未加濾鏡的開口；對準太陽時改看鏡筒地面影子，不要沿鏡筒直視。';
+
+  @override
+  String get solarSafetyRule5 =>
+      '望遠鏡對著太陽時不可無人看管，旁有孩童或圍觀者時更需全程看顧。夜間深空 Hα 濾鏡不是太陽濾鏡；Ca-K（393.4 nm）僅供相機拍攝，不可用於目視。';
+
+  @override
+  String get solarSafetyCheckboxLabel => '我已完整閱讀並理解上述太陽觀測安全規範。';
+
+  @override
+  String get solarSafetyConfirmButton => '確認並進入太陽觀測';
+
+  @override
+  String get solarSafetyOpenGuide => '閱讀完整太陽安全指南';
+
+  @override
+  String get solarSafetyGuideTitle => '太陽觀測安全指南';
+
+  @override
+  String get solarSafetyGuideLoadError => '無法載入離線太陽安全指南。';
+
+  @override
+  String get solarSafetySaveError => '這台裝置無法寫入確認紀錄，本次確認僅在這次開啟期間有效。';
+
+  @override
+  String get solarDaytimeHeading => '白天太陽高度與時段';
+
+  @override
+  String get solarDaylightNormal => '仰角條件良好';
+
+  @override
+  String get solarDaylightLowSun => '全日低仰角';
+
+  @override
+  String get solarDaylightPolarDay => '極晝';
+
+  @override
+  String get solarDaylightPolarNight => '極夜';
+
+  @override
+  String get solarMetricSunrise => '日出';
+
+  @override
+  String get solarMetricNoon => '中天';
+
+  @override
+  String get solarMetricSunset => '日落';
+
+  @override
+  String get solarMetricOptimal => '20° 以上較佳時段';
+
+  @override
+  String solarMetricPeakAlt(String alt) {
+    return '最高 $alt';
+  }
+
+  @override
+  String get solarMetricNoneToday => '今日無';
+
+  @override
+  String solarOptimalSummary(String duration) {
+    return '太陽位於 20° 以上共 $duration，大氣色散較低、白晝視寧度較穩。';
+  }
+
+  @override
+  String solarLowSunSummary(String alt) {
+    return '今日最高仰角僅 $alt，未達 20° 門檻，大氣擾動會較明顯。';
+  }
+
+  @override
+  String get solarPolarNightSummary => '太陽在整個當地日期內都位於地平線以下。';
+
+  @override
+  String get solarChartThresholdLabel => '20° 較佳線';
+
+  @override
+  String get solarFilterGateHeading => '太陽濾鏡與觀測項目';
+
+  @override
+  String get solarBlockedNoEquipmentTitle => '尚未設定設備檔';
+
+  @override
+  String get solarBlockedNoFilterTitle => '目前設備未設定合格太陽濾鏡';
+
+  @override
+  String get solarBlockedBody =>
+      '在設備檔明確勾選合格太陽濾鏡（白光 ND 5.0、太陽 Hα 或太陽 Ca-K）之前，系統不會顯示望遠鏡太陽觀測建議。沒有濾鏡時，請改用針孔投影等間接方式，或瀏覽下方太空望遠鏡即時影像。';
+
+  @override
+  String get solarNightHAlphaWarning =>
+      '你目前的設備勾選了夜間深空 Hα 濾鏡。這不是太陽濾鏡，會通過危險的熱能與強光，絕不可拿來對準太陽。';
+
+  @override
+  String get solarOpenEquipment => '前往設定設備';
+
+  @override
+  String get solarActiveFiltersLabel => '已設定的合格太陽濾鏡';
+
+  @override
+  String get solarImagingOnlyBadge => '僅供相機拍攝';
+
+  @override
+  String get solarImagingOnlyNote =>
+      'Ca-K（393.4 nm）接近紫外波段，人眼幾乎無法感光，看起來很暗不代表安全。僅限接相機拍攝，請勿目視。';
+
+  @override
+  String get solarFeatureSunspots => '太陽黑子';
+
+  @override
+  String get solarFeatureSunspotsNote => '光球層活躍區中的暗本影與纖維狀半影結構。';
+
+  @override
+  String get solarFeatureFaculae => '光斑';
+
+  @override
+  String get solarFeatureFaculaeNote => '靠近太陽邊緣變暗區最容易辨識的明亮磁場斑塊。';
+
+  @override
+  String get solarFeatureGranulation => '米粒組織';
+
+  @override
+  String get solarFeatureGranulationNote => '遍布日面的細密對流胞，需清晨較穩定的視寧度與中倍率。';
+
+  @override
+  String get solarFeatureLimbDarkening => '邊緣變暗';
+
+  @override
+  String get solarFeatureLimbDarkeningNote => '光球層由日面中央向邊緣逐漸變暗的亮度分布。';
+
+  @override
+  String get solarFeatureProminences => '日珥';
+
+  @override
+  String get solarFeatureProminencesNote => '656.3 nm Hα 波段下突出日面邊緣的電漿環與柱狀結構。';
+
+  @override
+  String get solarFeatureFilaments => '暗條';
+
+  @override
+  String get solarFeatureFilamentsNote => '投影在色球層日面上的暗色帶狀日珥。';
+
+  @override
+  String get solarFeaturePlages => '譜斑';
+
+  @override
+  String get solarFeaturePlagesNote => '圍繞活躍黑子群的明亮色球層區域。';
+
+  @override
+  String get solarFeatureSpicules => '針狀體';
+
+  @override
+  String get solarFeatureSpiculesNote => '日面邊緣細密的垂直噴流，視寧度佳時以較高倍率可見。';
+
+  @override
+  String get solarFeatureFlares => '太陽耀斑';
+
+  @override
+  String get solarFeatureFlaresNote => '磁場結構複雜的活躍區內突然出現的局部增亮。';
+
+  @override
+  String get solarFeatureChromosphericNetwork => '色球層網絡';
+
+  @override
+  String get solarFeatureChromosphericNetworkNote =>
+      '393.4 nm 低層色球網狀磁場結構，建議以黑白相機拍攝。';
+
+  @override
+  String get solarFeatureCalciumPlages => '鈣線譜斑';
+
+  @override
+  String get solarFeatureCalciumPlagesNote => '活躍區周圍高對比的明亮區域，僅供相機拍攝。';
+
+  @override
+  String get solarFeatureActiveRegionBrightening => '活躍區增亮';
+
+  @override
+  String get solarFeatureActiveRegionBrighteningNote =>
+      '新興磁通量區域的緻密 Ca-K 增亮，僅供相機拍攝。';
+
+  @override
+  String get solarActivityHeading => '即時太陽活動';
+
+  @override
+  String get solarRefreshAction => '更新';
+
+  @override
+  String solarSourceLive(String time) {
+    return '即時 · $time';
+  }
+
+  @override
+  String solarSourceCached(String time) {
+    return '快取 · $time';
+  }
+
+  @override
+  String solarSourceStaleCache(String time) {
+    return '離線 · 快取於 $time';
+  }
+
+  @override
+  String get solarSourceUnavailable => '離線 · 尚無快取';
+
+  @override
+  String get solarActivityPartialNotice =>
+      'NOAA SWPC 其中一項資料源暫時無法連線，目前顯示另一項可用資料。';
+
+  @override
+  String get solarActivityOfflineBody =>
+      '目前無法連線至 NOAA SWPC，且本機尚無快取紀錄。連線後可更新黑子數、活躍區與 GOES X-ray 耀斑狀態。';
+
+  @override
+  String get solarMetricSunspotNumber => '相對黑子數';
+
+  @override
+  String get solarMetricTotalSpots => '黑子總數';
+
+  @override
+  String get solarMetricActiveRegions => '活躍區數';
+
+  @override
+  String get solarMetricLatestFlare => '最新 GOES 耀斑';
+
+  @override
+  String get solarNoRecentFlare => '近期無紀錄';
+
+  @override
+  String get solarRegionsTableHeading => 'NOAA 編號活躍區';
+
+  @override
+  String get solarRegionsEmpty => '目前日面沒有編號的活躍區。';
+
+  @override
+  String get solarColRegion => '編號';
+
+  @override
+  String get solarColLocation => '日面座標';
+
+  @override
+  String get solarColArea => '面積';
+
+  @override
+  String get solarColSpots => '黑子';
+
+  @override
+  String get solarColMagClass => '磁場型';
+
+  @override
+  String get solarColFlareProb => 'C / M / X';
+
+  @override
+  String get solarImageryHeading => 'SDO 與 GONG 參考影像';
+
+  @override
+  String get solarImageryChannelWhiteLight => '白光日面';
+
+  @override
+  String get solarImageryChannelHAlpha => 'GONG Hα';
+
+  @override
+  String get solarImageryChannelAia304 => 'AIA 304 Å';
+
+  @override
+  String get solarImageryChannelAia1600 => 'AIA 1600 Å';
+
+  @override
+  String get solarImageryChannelAia171 => 'AIA 171 Å';
+
+  @override
+  String get solarImageryChannelMagnetogram => '磁圖';
+
+  @override
+  String get solarImageryOfflineBody => '離線狀態且尚無快取影像。連線後點「更新」即可下載並快取。';
+
+  @override
+  String solarImageryAttribution(String observatory) {
+    return '來源：$observatory';
+  }
+
+  @override
+  String get solarEventsHeading => '近期太陽特殊事件';
+
+  @override
+  String get solarEventsLocalEclipses => '此地點可見日食';
+
+  @override
+  String get solarEventsGlobalEclipses => '全球日食';
+
+  @override
+  String get solarEventsTransits => '水星與金星凌日';
+
+  @override
+  String get solarEventsNoLocal => '未來 10 年內此地點沒有可見的日食。';
+
+  @override
+  String get solarEventsSafetyNote => '日偏食、日環食全程以及行星凌日皆須使用合格太陽濾鏡。';
+
+  @override
+  String get solarEclipsePartial => '日偏食';
+
+  @override
+  String get solarEclipseAnnular => '日環食';
+
+  @override
+  String get solarEclipseTotal => '日全食';
+
+  @override
+  String solarEclipseObscuration(String percent, String alt) {
+    return '遮蔽 $percent% · 食甚仰角 $alt';
+  }
+
+  @override
+  String solarTransitTitle(String planet) {
+    return '$planet凌日';
+  }
+
+  @override
+  String solarTransitDetail(String time, String duration, String sep) {
+    return '食甚 $time · 歷時 $duration · 最近角距 $sep';
+  }
+
+  @override
+  String get solarNoSitePrompt => '請先選擇或新增觀測地點，才能計算白天太陽仰角與當地日食。';
+
+  @override
+  String get solarDateToday => '今天';
+
+  @override
+  String get solarDatePrev => '前一天';
+
+  @override
+  String get solarDateNext => '後一天';
 }

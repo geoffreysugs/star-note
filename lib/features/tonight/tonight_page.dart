@@ -18,6 +18,7 @@ import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
+import '../solar/solar_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -144,6 +145,15 @@ class _TonightPageState extends State<TonightPage> {
                     ),
                   if (wideBar) ...<Widget>[
                     TextButton(
+                      key: const ValueKey<String>('tonight-solar-button'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => const SolarPage(),
+                        ),
+                      ),
+                      child: Text('☉ ${l10n.solarNavLabel}'),
+                    ),
+                    TextButton(
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (BuildContext _) => const LocationsPage(),
@@ -172,6 +182,12 @@ class _TonightPageState extends State<TonightPage> {
                     icon: const Icon(Icons.more_horiz),
                     onSelected: (_HeaderAction action) {
                       switch (action) {
+                        case _HeaderAction.solar:
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => const SolarPage(),
+                            ),
+                          );
                         case _HeaderAction.locations:
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -211,6 +227,10 @@ class _TonightPageState extends State<TonightPage> {
                     itemBuilder: (BuildContext context) =>
                         <PopupMenuEntry<_HeaderAction>>[
                           if (!wideBar) ...<PopupMenuEntry<_HeaderAction>>[
+                            PopupMenuItem<_HeaderAction>(
+                              value: _HeaderAction.solar,
+                              child: Text('☉ ${l10n.solarPageTitle}'),
+                            ),
                             PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.locations,
                               child: Text(l10n.locationsTitle),
@@ -256,7 +276,7 @@ class _TonightPageState extends State<TonightPage> {
   }
 }
 
-enum _HeaderAction { locations, equipment, display, wizard, ephemeris }
+enum _HeaderAction { solar, locations, equipment, display, wizard, ephemeris }
 
 class _ModeToggleButton extends StatelessWidget {
   const _ModeToggleButton({required this.level, required this.onToggle});

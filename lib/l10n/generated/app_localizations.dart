@@ -2747,6 +2747,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.'**
   String get gpsFilledApproximateNoElevation;
+
+  /// Short navigation label for the solar observing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar'**
+  String get solarNavLabel;
+
+  /// AppBar title of the solar observing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar observing'**
+  String get solarPageTitle;
+
+  /// Title of the mandatory first-entry solar safety notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar observing safety notice'**
+  String get solarSafetyNoticeHeading;
+
+  /// Opening paragraph of the mandatory solar safety notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at the Sun through a telescope, binoculars, finderscope, or camera lens without a certified front-mounted solar filter causes immediate, permanent eye injury. The retina has no pain receptors, so damage is not felt when it happens.'**
+  String get solarSafetyNoticeLead;
+
+  /// First mandatory solar safety checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Mount a certified solar filter on the front (objective) end of every optical tube before pointing at the Sun. Visual observing requires ND 5.0 white-light film or glass, or a complete solar H-alpha system.'**
+  String get solarSafetyRule1;
+
+  /// Second mandatory solar safety checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Never use eyepiece-mounted \"SUN\" filters, sunglasses, smoked glass, exposed film, CDs, or uncertified DIY filters. Concentrated sunlight can shatter an eyepiece filter in seconds.'**
+  String get solarSafetyRule2;
+
+  /// Third mandatory solar safety checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspect the filter indoors or away from the Sun before every session for pinholes, scratches, cracks, or loose mounting. Discard and replace any damaged filter.'**
+  String get solarSafetyRule3;
+
+  /// Fourth mandatory solar safety checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or cap finderscopes, guide scopes, and unused optical openings. Align on the Sun using the tube\'s shadow rather than looking along the tube.'**
+  String get solarSafetyRule4;
+
+  /// Fifth mandatory solar safety checklist item.
+  ///
+  /// In en, this message translates to:
+  /// **'Never leave a solar telescope unattended, especially when children or bystanders are nearby. Nighttime deep-sky H-alpha filters are not solar filters; Ca-K (393.4 nm) is intended for camera imaging rather than visual viewing.'**
+  String get solarSafetyRule5;
+
+  /// Checkbox label required before entering the solar observing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understood these solar observing safety requirements.'**
+  String get solarSafetyCheckboxLabel;
+
+  /// Primary button confirming the solar safety notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and continue'**
+  String get solarSafetyConfirmButton;
+
+  /// Button opening the offline solar-safety tutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Read Solar Safety Guide'**
+  String get solarSafetyOpenGuide;
+
+  /// AppBar title of the offline solar safety guide reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar safety guide'**
+  String get solarSafetyGuideTitle;
+
+  /// Error text when loading the solar-safety tutorial fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the offline solar safety guide.'**
+  String get solarSafetyGuideLoadError;
+
+  /// Notice shown if persisting solar_safety.json fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your confirmation on this device. Your confirmation applies for this session.'**
+  String get solarSafetySaveError;
+
+  /// Section heading for daytime solar altitude and optimal observing span.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime solar window'**
+  String get solarDaytimeHeading;
+
+  /// Daylight condition badge when the Sun rises above 20 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Good solar altitude'**
+  String get solarDaylightNormal;
+
+  /// Daylight condition badge when the Sun rises but stays below 20 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Sun all day'**
+  String get solarDaylightLowSun;
+
+  /// Daylight condition badge when the Sun never sets.
+  ///
+  /// In en, this message translates to:
+  /// **'Polar day'**
+  String get solarDaylightPolarDay;
+
+  /// Daylight condition badge when the Sun stays below the horizon all day.
+  ///
+  /// In en, this message translates to:
+  /// **'Polar night'**
+  String get solarDaylightPolarNight;
+
+  /// Metric label for sunrise time.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get solarMetricSunrise;
+
+  /// Metric label for solar upper culmination.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar noon'**
+  String get solarMetricNoon;
+
+  /// Metric label for sunset time.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get solarMetricSunset;
+
+  /// Metric label for the observing window with solar altitude at or above 20 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Above 20° window'**
+  String get solarMetricOptimal;
+
+  /// Detail text under solar noon showing maximum altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak {alt}'**
+  String solarMetricPeakAlt(String alt);
+
+  /// Shown when a solar metric (sunrise, sunset, or optimal window) does not occur today.
+  ///
+  /// In en, this message translates to:
+  /// **'None today'**
+  String get solarMetricNoneToday;
+
+  /// Summary line describing the >20 degree optimal solar observing window.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun stays at or above 20° for {duration}, reducing atmospheric dispersion and improving daytime seeing.'**
+  String solarOptimalSummary(String duration);
+
+  /// Summary line when the Sun stays below 20 degrees all day.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak altitude reaches {alt}, below the 20° seeing threshold. Expect stronger atmospheric shimmer.'**
+  String solarLowSunSummary(String alt);
+
+  /// Summary line during polar night.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun remains below the horizon for this entire local day.'**
+  String get solarPolarNightSummary;
+
+  /// Label on the 20 degree reference line in the solar altitude chart.
+  ///
+  /// In en, this message translates to:
+  /// **'20° optimal'**
+  String get solarChartThresholdLabel;
+
+  /// Section heading for the filter safety gate and solar observation targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar filter & observing targets'**
+  String get solarFilterGateHeading;
+
+  /// Signal warning title when no equipment profile exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment profile configured'**
+  String get solarBlockedNoEquipmentTitle;
+
+  /// Signal warning title when the active equipment profile has no certified solar filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No certified solar filter configured'**
+  String get solarBlockedNoFilterTitle;
+
+  /// Signal warning body explaining why telescope solar recommendations are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Telescope solar recommendations are hidden until your active equipment profile lists a certified solar filter (white-light ND 5.0, solar H-alpha, or solar Ca-K). Without one, observe indirectly by pinhole projection or view live observatory imagery below.'**
+  String get solarBlockedBody;
+
+  /// Explicit warning when a profile has a nighttime H-alpha filter without a certified solar H-alpha filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile includes a nighttime deep-sky H-alpha filter. That filter is NOT a solar filter and transmits dangerous heat and light; never point it at the Sun.'**
+  String get solarNightHAlphaWarning;
+
+  /// Button opening the equipment screen to add a certified solar filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure equipment'**
+  String get solarOpenEquipment;
+
+  /// Label above the active profile's certified solar filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified solar filters'**
+  String get solarActiveFiltersLabel;
+
+  /// Badge marking a Ca-K solar target as camera imaging only, not visual.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera imaging only'**
+  String get solarImagingOnlyBadge;
+
+  /// Explanatory note for Ca-K imaging-only solar targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Ca-K (393.4 nm) sits near ultraviolet where the eye has little sensitivity. Use with a camera only, not visual eyepieces.'**
+  String get solarImagingOnlyNote;
+
+  /// Solar white-light feature: sunspots.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunspots'**
+  String get solarFeatureSunspots;
+
+  /// Observing note for sunspots.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark umbrae and fibrous penumbrae in active regions on the photosphere.'**
+  String get solarFeatureSunspotsNote;
+
+  /// Solar white-light feature: faculae.
+  ///
+  /// In en, this message translates to:
+  /// **'Faculae'**
+  String get solarFeatureFaculae;
+
+  /// Observing note for faculae.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright magnetic patches easiest to trace near the darkened solar limb.'**
+  String get solarFeatureFaculaeNote;
+
+  /// Solar white-light feature: granulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Granulation'**
+  String get solarFeatureGranulation;
+
+  /// Observing note for granulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine convection cells across the disc; needs steady morning seeing and medium power.'**
+  String get solarFeatureGranulationNote;
+
+  /// Solar white-light feature: limb darkening.
+  ///
+  /// In en, this message translates to:
+  /// **'Limb darkening'**
+  String get solarFeatureLimbDarkening;
+
+  /// Observing note for limb darkening.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradual drop in photospheric brightness toward the edge of the disc.'**
+  String get solarFeatureLimbDarkeningNote;
+
+  /// Solar H-alpha feature: prominences.
+  ///
+  /// In en, this message translates to:
+  /// **'Prominences'**
+  String get solarFeatureProminences;
+
+  /// Observing note for prominences.
+  ///
+  /// In en, this message translates to:
+  /// **'Plasma loops and pillars projecting beyond the limb in 656.3 nm H-alpha.'**
+  String get solarFeatureProminencesNote;
+
+  /// Solar H-alpha feature: filaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Filaments'**
+  String get solarFeatureFilaments;
+
+  /// Observing note for filaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark ribbon-like prominences seen in absorption against the chromosphere.'**
+  String get solarFeatureFilamentsNote;
+
+  /// Solar H-alpha feature: plages.
+  ///
+  /// In en, this message translates to:
+  /// **'Plages'**
+  String get solarFeaturePlages;
+
+  /// Observing note for plages.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright chromospheric regions surrounding active sunspot groups.'**
+  String get solarFeaturePlagesNote;
+
+  /// Solar H-alpha feature: spicules.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicules'**
+  String get solarFeatureSpicules;
+
+  /// Observing note for spicules.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine vertical jets along the limb, visible at higher magnification in steady seeing.'**
+  String get solarFeatureSpiculesNote;
+
+  /// Solar H-alpha feature: solar flares.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar flares'**
+  String get solarFeatureFlares;
+
+  /// Observing note for solar flares.
+  ///
+  /// In en, this message translates to:
+  /// **'Sudden localized brightenings inside magnetically complex active regions.'**
+  String get solarFeatureFlaresNote;
+
+  /// Solar Ca-K feature: chromospheric network.
+  ///
+  /// In en, this message translates to:
+  /// **'Chromospheric network'**
+  String get solarFeatureChromosphericNetwork;
+
+  /// Observing note for chromospheric network.
+  ///
+  /// In en, this message translates to:
+  /// **'Cellular magnetic web across the lower chromosphere at 393.4 nm; capture with a monochrome camera.'**
+  String get solarFeatureChromosphericNetworkNote;
+
+  /// Solar Ca-K feature: calcium plages.
+  ///
+  /// In en, this message translates to:
+  /// **'Calcium plages'**
+  String get solarFeatureCalciumPlages;
+
+  /// Observing note for calcium plages.
+  ///
+  /// In en, this message translates to:
+  /// **'High-contrast bright fields around active regions; capture with a camera.'**
+  String get solarFeatureCalciumPlagesNote;
+
+  /// Solar Ca-K feature: active region brightening.
+  ///
+  /// In en, this message translates to:
+  /// **'Active region brightening'**
+  String get solarFeatureActiveRegionBrightening;
+
+  /// Observing note for active region brightening.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact Ca-K brightenings tracing emerging flux; capture with a camera.'**
+  String get solarFeatureActiveRegionBrighteningNote;
+
+  /// Section heading for NOAA SWPC real-time solar activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time solar activity'**
+  String get solarActivityHeading;
+
+  /// Button label to refresh live solar activity and imagery.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get solarRefreshAction;
+
+  /// Status tag when solar data was freshly fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Live · {time}'**
+  String solarSourceLive(String time);
+
+  /// Status tag when solar data is served from a fresh local cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached · {time}'**
+  String solarSourceCached(String time);
+
+  /// Status tag when offline and showing older cached solar data.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · cached {time}'**
+  String solarSourceStaleCache(String time);
+
+  /// Status tag when offline with no local cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · no cached data'**
+  String get solarSourceUnavailable;
+
+  /// Notice when only one of the two NOAA SWPC feeds succeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'One NOAA SWPC feed did not respond; showing available data from the remaining feed.'**
+  String get solarActivityPartialNotice;
+
+  /// Placeholder text when solar activity data is offline and uncached.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach NOAA SWPC right now and no local snapshot is cached. Connect to refresh sunspot counts, active regions, and GOES X-ray flare status.'**
+  String get solarActivityOfflineBody;
+
+  /// Metric label for Wolf relative sunspot number.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunspot number'**
+  String get solarMetricSunspotNumber;
+
+  /// Metric label for total individual sunspots.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spots'**
+  String get solarMetricTotalSpots;
+
+  /// Metric label for NOAA active region count.
+  ///
+  /// In en, this message translates to:
+  /// **'Active regions'**
+  String get solarMetricActiveRegions;
+
+  /// Metric label for latest GOES X-ray flare.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest GOES flare'**
+  String get solarMetricLatestFlare;
+
+  /// Shown when no recent GOES X-ray flare is reported.
+  ///
+  /// In en, this message translates to:
+  /// **'None reported'**
+  String get solarNoRecentFlare;
+
+  /// Subheading for the active regions table.
+  ///
+  /// In en, this message translates to:
+  /// **'NOAA active regions'**
+  String get solarRegionsTableHeading;
+
+  /// Shown when NOAA reports zero active regions.
+  ///
+  /// In en, this message translates to:
+  /// **'No numbered active regions reported on the solar disc.'**
+  String get solarRegionsEmpty;
+
+  /// Table column header: NOAA active region number.
+  ///
+  /// In en, this message translates to:
+  /// **'AR'**
+  String get solarColRegion;
+
+  /// Table column header: heliographic coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Pos'**
+  String get solarColLocation;
+
+  /// Table column header: sunspot group area.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get solarColArea;
+
+  /// Table column header: spot count.
+  ///
+  /// In en, this message translates to:
+  /// **'Spots'**
+  String get solarColSpots;
+
+  /// Table column header: Mount Wilson magnetic class.
+  ///
+  /// In en, this message translates to:
+  /// **'Mag'**
+  String get solarColMagClass;
+
+  /// Table column header: 24-hour C/M/X flare probabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'C / M / X'**
+  String get solarColFlareProb;
+
+  /// Section heading for SDO and GONG reference solar imagery.
+  ///
+  /// In en, this message translates to:
+  /// **'SDO & GONG reference imagery'**
+  String get solarImageryHeading;
+
+  /// Reference imagery channel label: SDO HMI white-light continuum.
+  ///
+  /// In en, this message translates to:
+  /// **'White-light'**
+  String get solarImageryChannelWhiteLight;
+
+  /// Reference imagery channel label: NSO GONG H-alpha.
+  ///
+  /// In en, this message translates to:
+  /// **'GONG Hα'**
+  String get solarImageryChannelHAlpha;
+
+  /// Reference imagery channel label: SDO AIA 304 Angstrom.
+  ///
+  /// In en, this message translates to:
+  /// **'AIA 304 Å'**
+  String get solarImageryChannelAia304;
+
+  /// Reference imagery channel label: SDO AIA 1600 Angstrom.
+  ///
+  /// In en, this message translates to:
+  /// **'AIA 1600 Å'**
+  String get solarImageryChannelAia1600;
+
+  /// Reference imagery channel label: SDO AIA 171 Angstrom.
+  ///
+  /// In en, this message translates to:
+  /// **'AIA 171 Å'**
+  String get solarImageryChannelAia171;
+
+  /// Reference imagery channel label: SDO HMI magnetogram.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetogram'**
+  String get solarImageryChannelMagnetogram;
+
+  /// Placeholder text when a reference solar image cannot be loaded offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference image unavailable offline. Tap Refresh when connected to download and cache it.'**
+  String get solarImageryOfflineBody;
+
+  /// Attribution caption below a SDO/GONG reference image.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {observatory}'**
+  String solarImageryAttribution(String observatory);
+
+  /// Section heading for offline-computed solar eclipses and planetary transits.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming solar events'**
+  String get solarEventsHeading;
+
+  /// Subheading for local solar eclipses visible from the active observing site.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible from this site'**
+  String get solarEventsLocalEclipses;
+
+  /// Subheading for upcoming global solar eclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Global solar eclipses'**
+  String get solarEventsGlobalEclipses;
+
+  /// Subheading for upcoming Mercury and Venus transits.
+  ///
+  /// In en, this message translates to:
+  /// **'Planetary transits'**
+  String get solarEventsTransits;
+
+  /// Shown when no local solar eclipse occurs within the search horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'No solar eclipse visible from this site within the next 10 years.'**
+  String get solarEventsNoLocal;
+
+  /// Brief safety reminder below upcoming solar events.
+  ///
+  /// In en, this message translates to:
+  /// **'A certified solar filter is required throughout partial and annular eclipses and all planetary transits.'**
+  String get solarEventsSafetyNote;
+
+  /// Solar eclipse kind: partial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial eclipse'**
+  String get solarEclipsePartial;
+
+  /// Solar eclipse kind: annular.
+  ///
+  /// In en, this message translates to:
+  /// **'Annular eclipse'**
+  String get solarEclipseAnnular;
+
+  /// Solar eclipse kind: total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total eclipse'**
+  String get solarEclipseTotal;
+
+  /// Local eclipse metrics: obscuration percentage and solar altitude at peak.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% covered · peak {alt}'**
+  String solarEclipseObscuration(String percent, String alt);
+
+  /// Row title for a planetary transit across the Sun.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit of {planet}'**
+  String solarTransitTitle(String planet);
+
+  /// Detail line for a planetary transit.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak {time} · {duration} · min sep {sep}'**
+  String solarTransitDetail(String time, String duration, String sep);
+
+  /// Prompt shown on the solar page when no observing site is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select or add an observing site to calculate daytime solar altitude and local eclipses.'**
+  String get solarNoSitePrompt;
+
+  /// Button resetting the solar page date to today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get solarDateToday;
+
+  /// Tooltip for shifting the solar page date back one day.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get solarDatePrev;
+
+  /// Tooltip for shifting the solar page date forward one day.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get solarDateNext;
 }
 
 class _AppLocalizationsDelegate

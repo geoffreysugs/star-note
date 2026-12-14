@@ -10,10 +10,13 @@ import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
 import 'core/settings/display_store.dart';
+import 'core/solar/solar_activity.dart';
+import 'core/solar/solar_safety.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/display_controller.dart';
+import 'features/solar/solar_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,6 +36,31 @@ Future<void> main() async {
   final DisplayController display = storageDir == null
       ? DisplayController(MemoryDisplayStore(), const DisplaySettings(), true)
       : DisplayController(FileDisplayStore(storageDir));
+  final Directory? solarCacheDir = tileCacheDir != null
+      ? Directory(
+          '${tileCacheDir.parent.path}${Platform.pathSeparator}solar_cache',
+        )
+      : (storageDir == null
+            ? null
+            : Directory(
+                '${storageDir.path}${Platform.pathSeparator}solar_cache',
+              ));
+  final SolarController solar = SolarController(
+    safetyStore: storageDir == null
+        ? MemorySolarSafetyStore()
+        : FileSolarSafetyStore(storageDir),
+    activityService: SolarActivityService(
+      cacheStore: solarCacheDir == null
+          ? MemorySolarActivityCacheStore()
+          : FileSolarActivityCacheStore(solarCacheDir),
+    ),
+    imageryService: SolarImageryService(
+      cacheStore: solarCacheDir == null
+          ? MemorySolarImageCacheStore()
+          : FileSolarImageCacheStore(solarCacheDir),
+    ),
+    sessionOnly: storageDir == null,
+  );
   // The files are a few kilobytes; reading them first avoids a flash of the
   // empty state. load() handles its own errors, but nothing here may keep
   // runApp from being reached.
@@ -51,11 +79,17 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved display settings not loaded: $e');
   }
+  try {
+    await solar.loadSafety();
+  } on Object catch (e) {
+    debugPrint('Saved solar safety record not loaded: $e');
+  }
   runApp(
     StarNoteApp(
       displayController: display,
       siteController: sites,
       equipmentController: equipment,
+      solarController: solar,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

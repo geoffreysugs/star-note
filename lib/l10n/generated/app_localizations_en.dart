@@ -1497,4 +1497,384 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get gpsFilledApproximateNoElevation =>
       'Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.';
+
+  @override
+  String get solarNavLabel => 'Solar';
+
+  @override
+  String get solarPageTitle => 'Solar observing';
+
+  @override
+  String get solarSafetyNoticeHeading => 'Solar observing safety notice';
+
+  @override
+  String get solarSafetyNoticeLead =>
+      'Looking at the Sun through a telescope, binoculars, finderscope, or camera lens without a certified front-mounted solar filter causes immediate, permanent eye injury. The retina has no pain receptors, so damage is not felt when it happens.';
+
+  @override
+  String get solarSafetyRule1 =>
+      'Mount a certified solar filter on the front (objective) end of every optical tube before pointing at the Sun. Visual observing requires ND 5.0 white-light film or glass, or a complete solar H-alpha system.';
+
+  @override
+  String get solarSafetyRule2 =>
+      'Never use eyepiece-mounted \"SUN\" filters, sunglasses, smoked glass, exposed film, CDs, or uncertified DIY filters. Concentrated sunlight can shatter an eyepiece filter in seconds.';
+
+  @override
+  String get solarSafetyRule3 =>
+      'Inspect the filter indoors or away from the Sun before every session for pinholes, scratches, cracks, or loose mounting. Discard and replace any damaged filter.';
+
+  @override
+  String get solarSafetyRule4 =>
+      'Remove or cap finderscopes, guide scopes, and unused optical openings. Align on the Sun using the tube\'s shadow rather than looking along the tube.';
+
+  @override
+  String get solarSafetyRule5 =>
+      'Never leave a solar telescope unattended, especially when children or bystanders are nearby. Nighttime deep-sky H-alpha filters are not solar filters; Ca-K (393.4 nm) is intended for camera imaging rather than visual viewing.';
+
+  @override
+  String get solarSafetyCheckboxLabel =>
+      'I have read and understood these solar observing safety requirements.';
+
+  @override
+  String get solarSafetyConfirmButton => 'Confirm and continue';
+
+  @override
+  String get solarSafetyOpenGuide => 'Read Solar Safety Guide';
+
+  @override
+  String get solarSafetyGuideTitle => 'Solar safety guide';
+
+  @override
+  String get solarSafetyGuideLoadError =>
+      'Could not load the offline solar safety guide.';
+
+  @override
+  String get solarSafetySaveError =>
+      'Could not save your confirmation on this device. Your confirmation applies for this session.';
+
+  @override
+  String get solarDaytimeHeading => 'Daytime solar window';
+
+  @override
+  String get solarDaylightNormal => 'Good solar altitude';
+
+  @override
+  String get solarDaylightLowSun => 'Low Sun all day';
+
+  @override
+  String get solarDaylightPolarDay => 'Polar day';
+
+  @override
+  String get solarDaylightPolarNight => 'Polar night';
+
+  @override
+  String get solarMetricSunrise => 'Sunrise';
+
+  @override
+  String get solarMetricNoon => 'Solar noon';
+
+  @override
+  String get solarMetricSunset => 'Sunset';
+
+  @override
+  String get solarMetricOptimal => 'Above 20° window';
+
+  @override
+  String solarMetricPeakAlt(String alt) {
+    return 'Peak $alt';
+  }
+
+  @override
+  String get solarMetricNoneToday => 'None today';
+
+  @override
+  String solarOptimalSummary(String duration) {
+    return 'Sun stays at or above 20° for $duration, reducing atmospheric dispersion and improving daytime seeing.';
+  }
+
+  @override
+  String solarLowSunSummary(String alt) {
+    return 'Peak altitude reaches $alt, below the 20° seeing threshold. Expect stronger atmospheric shimmer.';
+  }
+
+  @override
+  String get solarPolarNightSummary =>
+      'The Sun remains below the horizon for this entire local day.';
+
+  @override
+  String get solarChartThresholdLabel => '20° optimal';
+
+  @override
+  String get solarFilterGateHeading => 'Solar filter & observing targets';
+
+  @override
+  String get solarBlockedNoEquipmentTitle => 'No equipment profile configured';
+
+  @override
+  String get solarBlockedNoFilterTitle =>
+      'No certified solar filter configured';
+
+  @override
+  String get solarBlockedBody =>
+      'Telescope solar recommendations are hidden until your active equipment profile lists a certified solar filter (white-light ND 5.0, solar H-alpha, or solar Ca-K). Without one, observe indirectly by pinhole projection or view live observatory imagery below.';
+
+  @override
+  String get solarNightHAlphaWarning =>
+      'Your profile includes a nighttime deep-sky H-alpha filter. That filter is NOT a solar filter and transmits dangerous heat and light; never point it at the Sun.';
+
+  @override
+  String get solarOpenEquipment => 'Configure equipment';
+
+  @override
+  String get solarActiveFiltersLabel => 'Certified solar filters';
+
+  @override
+  String get solarImagingOnlyBadge => 'Camera imaging only';
+
+  @override
+  String get solarImagingOnlyNote =>
+      'Ca-K (393.4 nm) sits near ultraviolet where the eye has little sensitivity. Use with a camera only, not visual eyepieces.';
+
+  @override
+  String get solarFeatureSunspots => 'Sunspots';
+
+  @override
+  String get solarFeatureSunspotsNote =>
+      'Dark umbrae and fibrous penumbrae in active regions on the photosphere.';
+
+  @override
+  String get solarFeatureFaculae => 'Faculae';
+
+  @override
+  String get solarFeatureFaculaeNote =>
+      'Bright magnetic patches easiest to trace near the darkened solar limb.';
+
+  @override
+  String get solarFeatureGranulation => 'Granulation';
+
+  @override
+  String get solarFeatureGranulationNote =>
+      'Fine convection cells across the disc; needs steady morning seeing and medium power.';
+
+  @override
+  String get solarFeatureLimbDarkening => 'Limb darkening';
+
+  @override
+  String get solarFeatureLimbDarkeningNote =>
+      'Gradual drop in photospheric brightness toward the edge of the disc.';
+
+  @override
+  String get solarFeatureProminences => 'Prominences';
+
+  @override
+  String get solarFeatureProminencesNote =>
+      'Plasma loops and pillars projecting beyond the limb in 656.3 nm H-alpha.';
+
+  @override
+  String get solarFeatureFilaments => 'Filaments';
+
+  @override
+  String get solarFeatureFilamentsNote =>
+      'Dark ribbon-like prominences seen in absorption against the chromosphere.';
+
+  @override
+  String get solarFeaturePlages => 'Plages';
+
+  @override
+  String get solarFeaturePlagesNote =>
+      'Bright chromospheric regions surrounding active sunspot groups.';
+
+  @override
+  String get solarFeatureSpicules => 'Spicules';
+
+  @override
+  String get solarFeatureSpiculesNote =>
+      'Fine vertical jets along the limb, visible at higher magnification in steady seeing.';
+
+  @override
+  String get solarFeatureFlares => 'Solar flares';
+
+  @override
+  String get solarFeatureFlaresNote =>
+      'Sudden localized brightenings inside magnetically complex active regions.';
+
+  @override
+  String get solarFeatureChromosphericNetwork => 'Chromospheric network';
+
+  @override
+  String get solarFeatureChromosphericNetworkNote =>
+      'Cellular magnetic web across the lower chromosphere at 393.4 nm; capture with a monochrome camera.';
+
+  @override
+  String get solarFeatureCalciumPlages => 'Calcium plages';
+
+  @override
+  String get solarFeatureCalciumPlagesNote =>
+      'High-contrast bright fields around active regions; capture with a camera.';
+
+  @override
+  String get solarFeatureActiveRegionBrightening => 'Active region brightening';
+
+  @override
+  String get solarFeatureActiveRegionBrighteningNote =>
+      'Compact Ca-K brightenings tracing emerging flux; capture with a camera.';
+
+  @override
+  String get solarActivityHeading => 'Real-time solar activity';
+
+  @override
+  String get solarRefreshAction => 'Refresh';
+
+  @override
+  String solarSourceLive(String time) {
+    return 'Live · $time';
+  }
+
+  @override
+  String solarSourceCached(String time) {
+    return 'Cached · $time';
+  }
+
+  @override
+  String solarSourceStaleCache(String time) {
+    return 'Offline · cached $time';
+  }
+
+  @override
+  String get solarSourceUnavailable => 'Offline · no cached data';
+
+  @override
+  String get solarActivityPartialNotice =>
+      'One NOAA SWPC feed did not respond; showing available data from the remaining feed.';
+
+  @override
+  String get solarActivityOfflineBody =>
+      'Cannot reach NOAA SWPC right now and no local snapshot is cached. Connect to refresh sunspot counts, active regions, and GOES X-ray flare status.';
+
+  @override
+  String get solarMetricSunspotNumber => 'Sunspot number';
+
+  @override
+  String get solarMetricTotalSpots => 'Total spots';
+
+  @override
+  String get solarMetricActiveRegions => 'Active regions';
+
+  @override
+  String get solarMetricLatestFlare => 'Latest GOES flare';
+
+  @override
+  String get solarNoRecentFlare => 'None reported';
+
+  @override
+  String get solarRegionsTableHeading => 'NOAA active regions';
+
+  @override
+  String get solarRegionsEmpty =>
+      'No numbered active regions reported on the solar disc.';
+
+  @override
+  String get solarColRegion => 'AR';
+
+  @override
+  String get solarColLocation => 'Pos';
+
+  @override
+  String get solarColArea => 'Area';
+
+  @override
+  String get solarColSpots => 'Spots';
+
+  @override
+  String get solarColMagClass => 'Mag';
+
+  @override
+  String get solarColFlareProb => 'C / M / X';
+
+  @override
+  String get solarImageryHeading => 'SDO & GONG reference imagery';
+
+  @override
+  String get solarImageryChannelWhiteLight => 'White-light';
+
+  @override
+  String get solarImageryChannelHAlpha => 'GONG Hα';
+
+  @override
+  String get solarImageryChannelAia304 => 'AIA 304 Å';
+
+  @override
+  String get solarImageryChannelAia1600 => 'AIA 1600 Å';
+
+  @override
+  String get solarImageryChannelAia171 => 'AIA 171 Å';
+
+  @override
+  String get solarImageryChannelMagnetogram => 'Magnetogram';
+
+  @override
+  String get solarImageryOfflineBody =>
+      'Reference image unavailable offline. Tap Refresh when connected to download and cache it.';
+
+  @override
+  String solarImageryAttribution(String observatory) {
+    return 'Source: $observatory';
+  }
+
+  @override
+  String get solarEventsHeading => 'Upcoming solar events';
+
+  @override
+  String get solarEventsLocalEclipses => 'Visible from this site';
+
+  @override
+  String get solarEventsGlobalEclipses => 'Global solar eclipses';
+
+  @override
+  String get solarEventsTransits => 'Planetary transits';
+
+  @override
+  String get solarEventsNoLocal =>
+      'No solar eclipse visible from this site within the next 10 years.';
+
+  @override
+  String get solarEventsSafetyNote =>
+      'A certified solar filter is required throughout partial and annular eclipses and all planetary transits.';
+
+  @override
+  String get solarEclipsePartial => 'Partial eclipse';
+
+  @override
+  String get solarEclipseAnnular => 'Annular eclipse';
+
+  @override
+  String get solarEclipseTotal => 'Total eclipse';
+
+  @override
+  String solarEclipseObscuration(String percent, String alt) {
+    return '$percent% covered · peak $alt';
+  }
+
+  @override
+  String solarTransitTitle(String planet) {
+    return 'Transit of $planet';
+  }
+
+  @override
+  String solarTransitDetail(String time, String duration, String sep) {
+    return 'Peak $time · $duration · min sep $sep';
+  }
+
+  @override
+  String get solarNoSitePrompt =>
+      'Select or add an observing site to calculate daytime solar altitude and local eclipses.';
+
+  @override
+  String get solarDateToday => 'Today';
+
+  @override
+  String get solarDatePrev => 'Previous day';
+
+  @override
+  String get solarDateNext => 'Next day';
 }

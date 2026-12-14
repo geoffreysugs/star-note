@@ -2072,5 +2072,500 @@
   "gpsFilledApproximateNoElevation": "Approximate coordinates filled. Elevation was not reported; you can refine the position on the map.",
   "@gpsFilledApproximateNoElevation": {
     "description": "SnackBar shown after Android coarse location fills approximate coordinates without elevation."
+  },
+  "solarNavLabel": "Solar",
+  "@solarNavLabel": {
+    "description": "Short navigation label for the solar observing screen."
+  },
+  "solarPageTitle": "Solar observing",
+  "@solarPageTitle": {
+    "description": "AppBar title of the solar observing screen."
+  },
+  "solarSafetyNoticeHeading": "Solar observing safety notice",
+  "@solarSafetyNoticeHeading": {
+    "description": "Title of the mandatory first-entry solar safety notice."
+  },
+  "solarSafetyNoticeLead": "Looking at the Sun through a telescope, binoculars, finderscope, or camera lens without a certified front-mounted solar filter causes immediate, permanent eye injury. The retina has no pain receptors, so damage is not felt when it happens.",
+  "@solarSafetyNoticeLead": {
+    "description": "Opening paragraph of the mandatory solar safety notice."
+  },
+  "solarSafetyRule1": "Mount a certified solar filter on the front (objective) end of every optical tube before pointing at the Sun. Visual observing requires ND 5.0 white-light film or glass, or a complete solar H-alpha system.",
+  "@solarSafetyRule1": {
+    "description": "First mandatory solar safety checklist item."
+  },
+  "solarSafetyRule2": "Never use eyepiece-mounted \"SUN\" filters, sunglasses, smoked glass, exposed film, CDs, or uncertified DIY filters. Concentrated sunlight can shatter an eyepiece filter in seconds.",
+  "@solarSafetyRule2": {
+    "description": "Second mandatory solar safety checklist item."
+  },
+  "solarSafetyRule3": "Inspect the filter indoors or away from the Sun before every session for pinholes, scratches, cracks, or loose mounting. Discard and replace any damaged filter.",
+  "@solarSafetyRule3": {
+    "description": "Third mandatory solar safety checklist item."
+  },
+  "solarSafetyRule4": "Remove or cap finderscopes, guide scopes, and unused optical openings. Align on the Sun using the tube's shadow rather than looking along the tube.",
+  "@solarSafetyRule4": {
+    "description": "Fourth mandatory solar safety checklist item."
+  },
+  "solarSafetyRule5": "Never leave a solar telescope unattended, especially when children or bystanders are nearby. Nighttime deep-sky H-alpha filters are not solar filters; Ca-K (393.4 nm) is intended for camera imaging rather than visual viewing.",
+  "@solarSafetyRule5": {
+    "description": "Fifth mandatory solar safety checklist item."
+  },
+  "solarSafetyCheckboxLabel": "I have read and understood these solar observing safety requirements.",
+  "@solarSafetyCheckboxLabel": {
+    "description": "Checkbox label required before entering the solar observing screen."
+  },
+  "solarSafetyConfirmButton": "Confirm and continue",
+  "@solarSafetyConfirmButton": {
+    "description": "Primary button confirming the solar safety notice."
+  },
+  "solarSafetyOpenGuide": "Read Solar Safety Guide",
+  "@solarSafetyOpenGuide": {
+    "description": "Button opening the offline solar-safety tutorial."
+  },
+  "solarSafetyGuideTitle": "Solar safety guide",
+  "@solarSafetyGuideTitle": {
+    "description": "AppBar title of the offline solar safety guide reader."
+  },
+  "solarSafetyGuideLoadError": "Could not load the offline solar safety guide.",
+  "@solarSafetyGuideLoadError": {
+    "description": "Error text when loading the solar-safety tutorial fails."
+  },
+  "solarSafetySaveError": "Could not save your confirmation on this device. Your confirmation applies for this session.",
+  "@solarSafetySaveError": {
+    "description": "Notice shown if persisting solar_safety.json fails."
+  },
+  "solarDaytimeHeading": "Daytime solar window",
+  "@solarDaytimeHeading": {
+    "description": "Section heading for daytime solar altitude and optimal observing span."
+  },
+  "solarDaylightNormal": "Good solar altitude",
+  "@solarDaylightNormal": {
+    "description": "Daylight condition badge when the Sun rises above 20 degrees."
+  },
+  "solarDaylightLowSun": "Low Sun all day",
+  "@solarDaylightLowSun": {
+    "description": "Daylight condition badge when the Sun rises but stays below 20 degrees."
+  },
+  "solarDaylightPolarDay": "Polar day",
+  "@solarDaylightPolarDay": {
+    "description": "Daylight condition badge when the Sun never sets."
+  },
+  "solarDaylightPolarNight": "Polar night",
+  "@solarDaylightPolarNight": {
+    "description": "Daylight condition badge when the Sun stays below the horizon all day."
+  },
+  "solarMetricSunrise": "Sunrise",
+  "@solarMetricSunrise": {
+    "description": "Metric label for sunrise time."
+  },
+  "solarMetricNoon": "Solar noon",
+  "@solarMetricNoon": {
+    "description": "Metric label for solar upper culmination."
+  },
+  "solarMetricSunset": "Sunset",
+  "@solarMetricSunset": {
+    "description": "Metric label for sunset time."
+  },
+  "solarMetricOptimal": "Above 20° window",
+  "@solarMetricOptimal": {
+    "description": "Metric label for the observing window with solar altitude at or above 20 degrees."
+  },
+  "solarMetricPeakAlt": "Peak {alt}",
+  "@solarMetricPeakAlt": {
+    "description": "Detail text under solar noon showing maximum altitude.",
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "solarMetricNoneToday": "None today",
+  "@solarMetricNoneToday": {
+    "description": "Shown when a solar metric (sunrise, sunset, or optimal window) does not occur today."
+  },
+  "solarOptimalSummary": "Sun stays at or above 20° for {duration}, reducing atmospheric dispersion and improving daytime seeing.",
+  "@solarOptimalSummary": {
+    "description": "Summary line describing the >20 degree optimal solar observing window.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "solarLowSunSummary": "Peak altitude reaches {alt}, below the 20° seeing threshold. Expect stronger atmospheric shimmer.",
+  "@solarLowSunSummary": {
+    "description": "Summary line when the Sun stays below 20 degrees all day.",
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "solarPolarNightSummary": "The Sun remains below the horizon for this entire local day.",
+  "@solarPolarNightSummary": {
+    "description": "Summary line during polar night."
+  },
+  "solarChartThresholdLabel": "20° optimal",
+  "@solarChartThresholdLabel": {
+    "description": "Label on the 20 degree reference line in the solar altitude chart."
+  },
+  "solarFilterGateHeading": "Solar filter & observing targets",
+  "@solarFilterGateHeading": {
+    "description": "Section heading for the filter safety gate and solar observation targets."
+  },
+  "solarBlockedNoEquipmentTitle": "No equipment profile configured",
+  "@solarBlockedNoEquipmentTitle": {
+    "description": "Signal warning title when no equipment profile exists."
+  },
+  "solarBlockedNoFilterTitle": "No certified solar filter configured",
+  "@solarBlockedNoFilterTitle": {
+    "description": "Signal warning title when the active equipment profile has no certified solar filter."
+  },
+  "solarBlockedBody": "Telescope solar recommendations are hidden until your active equipment profile lists a certified solar filter (white-light ND 5.0, solar H-alpha, or solar Ca-K). Without one, observe indirectly by pinhole projection or view live observatory imagery below.",
+  "@solarBlockedBody": {
+    "description": "Signal warning body explaining why telescope solar recommendations are hidden."
+  },
+  "solarNightHAlphaWarning": "Your profile includes a nighttime deep-sky H-alpha filter. That filter is NOT a solar filter and transmits dangerous heat and light; never point it at the Sun.",
+  "@solarNightHAlphaWarning": {
+    "description": "Explicit warning when a profile has a nighttime H-alpha filter without a certified solar H-alpha filter."
+  },
+  "solarOpenEquipment": "Configure equipment",
+  "@solarOpenEquipment": {
+    "description": "Button opening the equipment screen to add a certified solar filter."
+  },
+  "solarActiveFiltersLabel": "Certified solar filters",
+  "@solarActiveFiltersLabel": {
+    "description": "Label above the active profile's certified solar filters."
+  },
+  "solarImagingOnlyBadge": "Camera imaging only",
+  "@solarImagingOnlyBadge": {
+    "description": "Badge marking a Ca-K solar target as camera imaging only, not visual."
+  },
+  "solarImagingOnlyNote": "Ca-K (393.4 nm) sits near ultraviolet where the eye has little sensitivity. Use with a camera only, not visual eyepieces.",
+  "@solarImagingOnlyNote": {
+    "description": "Explanatory note for Ca-K imaging-only solar targets."
+  },
+  "solarFeatureSunspots": "Sunspots",
+  "@solarFeatureSunspots": {
+    "description": "Solar white-light feature: sunspots."
+  },
+  "solarFeatureSunspotsNote": "Dark umbrae and fibrous penumbrae in active regions on the photosphere.",
+  "@solarFeatureSunspotsNote": {
+    "description": "Observing note for sunspots."
+  },
+  "solarFeatureFaculae": "Faculae",
+  "@solarFeatureFaculae": {
+    "description": "Solar white-light feature: faculae."
+  },
+  "solarFeatureFaculaeNote": "Bright magnetic patches easiest to trace near the darkened solar limb.",
+  "@solarFeatureFaculaeNote": {
+    "description": "Observing note for faculae."
+  },
+  "solarFeatureGranulation": "Granulation",
+  "@solarFeatureGranulation": {
+    "description": "Solar white-light feature: granulation."
+  },
+  "solarFeatureGranulationNote": "Fine convection cells across the disc; needs steady morning seeing and medium power.",
+  "@solarFeatureGranulationNote": {
+    "description": "Observing note for granulation."
+  },
+  "solarFeatureLimbDarkening": "Limb darkening",
+  "@solarFeatureLimbDarkening": {
+    "description": "Solar white-light feature: limb darkening."
+  },
+  "solarFeatureLimbDarkeningNote": "Gradual drop in photospheric brightness toward the edge of the disc.",
+  "@solarFeatureLimbDarkeningNote": {
+    "description": "Observing note for limb darkening."
+  },
+  "solarFeatureProminences": "Prominences",
+  "@solarFeatureProminences": {
+    "description": "Solar H-alpha feature: prominences."
+  },
+  "solarFeatureProminencesNote": "Plasma loops and pillars projecting beyond the limb in 656.3 nm H-alpha.",
+  "@solarFeatureProminencesNote": {
+    "description": "Observing note for prominences."
+  },
+  "solarFeatureFilaments": "Filaments",
+  "@solarFeatureFilaments": {
+    "description": "Solar H-alpha feature: filaments."
+  },
+  "solarFeatureFilamentsNote": "Dark ribbon-like prominences seen in absorption against the chromosphere.",
+  "@solarFeatureFilamentsNote": {
+    "description": "Observing note for filaments."
+  },
+  "solarFeaturePlages": "Plages",
+  "@solarFeaturePlages": {
+    "description": "Solar H-alpha feature: plages."
+  },
+  "solarFeaturePlagesNote": "Bright chromospheric regions surrounding active sunspot groups.",
+  "@solarFeaturePlagesNote": {
+    "description": "Observing note for plages."
+  },
+  "solarFeatureSpicules": "Spicules",
+  "@solarFeatureSpicules": {
+    "description": "Solar H-alpha feature: spicules."
+  },
+  "solarFeatureSpiculesNote": "Fine vertical jets along the limb, visible at higher magnification in steady seeing.",
+  "@solarFeatureSpiculesNote": {
+    "description": "Observing note for spicules."
+  },
+  "solarFeatureFlares": "Solar flares",
+  "@solarFeatureFlares": {
+    "description": "Solar H-alpha feature: solar flares."
+  },
+  "solarFeatureFlaresNote": "Sudden localized brightenings inside magnetically complex active regions.",
+  "@solarFeatureFlaresNote": {
+    "description": "Observing note for solar flares."
+  },
+  "solarFeatureChromosphericNetwork": "Chromospheric network",
+  "@solarFeatureChromosphericNetwork": {
+    "description": "Solar Ca-K feature: chromospheric network."
+  },
+  "solarFeatureChromosphericNetworkNote": "Cellular magnetic web across the lower chromosphere at 393.4 nm; capture with a monochrome camera.",
+  "@solarFeatureChromosphericNetworkNote": {
+    "description": "Observing note for chromospheric network."
+  },
+  "solarFeatureCalciumPlages": "Calcium plages",
+  "@solarFeatureCalciumPlages": {
+    "description": "Solar Ca-K feature: calcium plages."
+  },
+  "solarFeatureCalciumPlagesNote": "High-contrast bright fields around active regions; capture with a camera.",
+  "@solarFeatureCalciumPlagesNote": {
+    "description": "Observing note for calcium plages."
+  },
+  "solarFeatureActiveRegionBrightening": "Active region brightening",
+  "@solarFeatureActiveRegionBrightening": {
+    "description": "Solar Ca-K feature: active region brightening."
+  },
+  "solarFeatureActiveRegionBrighteningNote": "Compact Ca-K brightenings tracing emerging flux; capture with a camera.",
+  "@solarFeatureActiveRegionBrighteningNote": {
+    "description": "Observing note for active region brightening."
+  },
+  "solarActivityHeading": "Real-time solar activity",
+  "@solarActivityHeading": {
+    "description": "Section heading for NOAA SWPC real-time solar activity."
+  },
+  "solarRefreshAction": "Refresh",
+  "@solarRefreshAction": {
+    "description": "Button label to refresh live solar activity and imagery."
+  },
+  "solarSourceLive": "Live · {time}",
+  "@solarSourceLive": {
+    "description": "Status tag when solar data was freshly fetched.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "solarSourceCached": "Cached · {time}",
+  "@solarSourceCached": {
+    "description": "Status tag when solar data is served from a fresh local cache.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "solarSourceStaleCache": "Offline · cached {time}",
+  "@solarSourceStaleCache": {
+    "description": "Status tag when offline and showing older cached solar data.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "solarSourceUnavailable": "Offline · no cached data",
+  "@solarSourceUnavailable": {
+    "description": "Status tag when offline with no local cache."
+  },
+  "solarActivityPartialNotice": "One NOAA SWPC feed did not respond; showing available data from the remaining feed.",
+  "@solarActivityPartialNotice": {
+    "description": "Notice when only one of the two NOAA SWPC feeds succeeded."
+  },
+  "solarActivityOfflineBody": "Cannot reach NOAA SWPC right now and no local snapshot is cached. Connect to refresh sunspot counts, active regions, and GOES X-ray flare status.",
+  "@solarActivityOfflineBody": {
+    "description": "Placeholder text when solar activity data is offline and uncached."
+  },
+  "solarMetricSunspotNumber": "Sunspot number",
+  "@solarMetricSunspotNumber": {
+    "description": "Metric label for Wolf relative sunspot number."
+  },
+  "solarMetricTotalSpots": "Total spots",
+  "@solarMetricTotalSpots": {
+    "description": "Metric label for total individual sunspots."
+  },
+  "solarMetricActiveRegions": "Active regions",
+  "@solarMetricActiveRegions": {
+    "description": "Metric label for NOAA active region count."
+  },
+  "solarMetricLatestFlare": "Latest GOES flare",
+  "@solarMetricLatestFlare": {
+    "description": "Metric label for latest GOES X-ray flare."
+  },
+  "solarNoRecentFlare": "None reported",
+  "@solarNoRecentFlare": {
+    "description": "Shown when no recent GOES X-ray flare is reported."
+  },
+  "solarRegionsTableHeading": "NOAA active regions",
+  "@solarRegionsTableHeading": {
+    "description": "Subheading for the active regions table."
+  },
+  "solarRegionsEmpty": "No numbered active regions reported on the solar disc.",
+  "@solarRegionsEmpty": {
+    "description": "Shown when NOAA reports zero active regions."
+  },
+  "solarColRegion": "AR",
+  "@solarColRegion": {
+    "description": "Table column header: NOAA active region number."
+  },
+  "solarColLocation": "Pos",
+  "@solarColLocation": {
+    "description": "Table column header: heliographic coordinates."
+  },
+  "solarColArea": "Area",
+  "@solarColArea": {
+    "description": "Table column header: sunspot group area."
+  },
+  "solarColSpots": "Spots",
+  "@solarColSpots": {
+    "description": "Table column header: spot count."
+  },
+  "solarColMagClass": "Mag",
+  "@solarColMagClass": {
+    "description": "Table column header: Mount Wilson magnetic class."
+  },
+  "solarColFlareProb": "C / M / X",
+  "@solarColFlareProb": {
+    "description": "Table column header: 24-hour C/M/X flare probabilities."
+  },
+  "solarImageryHeading": "SDO & GONG reference imagery",
+  "@solarImageryHeading": {
+    "description": "Section heading for SDO and GONG reference solar imagery."
+  },
+  "solarImageryChannelWhiteLight": "White-light",
+  "@solarImageryChannelWhiteLight": {
+    "description": "Reference imagery channel label: SDO HMI white-light continuum."
+  },
+  "solarImageryChannelHAlpha": "GONG Hα",
+  "@solarImageryChannelHAlpha": {
+    "description": "Reference imagery channel label: NSO GONG H-alpha."
+  },
+  "solarImageryChannelAia304": "AIA 304 Å",
+  "@solarImageryChannelAia304": {
+    "description": "Reference imagery channel label: SDO AIA 304 Angstrom."
+  },
+  "solarImageryChannelAia1600": "AIA 1600 Å",
+  "@solarImageryChannelAia1600": {
+    "description": "Reference imagery channel label: SDO AIA 1600 Angstrom."
+  },
+  "solarImageryChannelAia171": "AIA 171 Å",
+  "@solarImageryChannelAia171": {
+    "description": "Reference imagery channel label: SDO AIA 171 Angstrom."
+  },
+  "solarImageryChannelMagnetogram": "Magnetogram",
+  "@solarImageryChannelMagnetogram": {
+    "description": "Reference imagery channel label: SDO HMI magnetogram."
+  },
+  "solarImageryOfflineBody": "Reference image unavailable offline. Tap Refresh when connected to download and cache it.",
+  "@solarImageryOfflineBody": {
+    "description": "Placeholder text when a reference solar image cannot be loaded offline."
+  },
+  "solarImageryAttribution": "Source: {observatory}",
+  "@solarImageryAttribution": {
+    "description": "Attribution caption below a SDO/GONG reference image.",
+    "placeholders": {
+      "observatory": {
+        "type": "String"
+      }
+    }
+  },
+  "solarEventsHeading": "Upcoming solar events",
+  "@solarEventsHeading": {
+    "description": "Section heading for offline-computed solar eclipses and planetary transits."
+  },
+  "solarEventsLocalEclipses": "Visible from this site",
+  "@solarEventsLocalEclipses": {
+    "description": "Subheading for local solar eclipses visible from the active observing site."
+  },
+  "solarEventsGlobalEclipses": "Global solar eclipses",
+  "@solarEventsGlobalEclipses": {
+    "description": "Subheading for upcoming global solar eclipses."
+  },
+  "solarEventsTransits": "Planetary transits",
+  "@solarEventsTransits": {
+    "description": "Subheading for upcoming Mercury and Venus transits."
+  },
+  "solarEventsNoLocal": "No solar eclipse visible from this site within the next 10 years.",
+  "@solarEventsNoLocal": {
+    "description": "Shown when no local solar eclipse occurs within the search horizon."
+  },
+  "solarEventsSafetyNote": "A certified solar filter is required throughout partial and annular eclipses and all planetary transits.",
+  "@solarEventsSafetyNote": {
+    "description": "Brief safety reminder below upcoming solar events."
+  },
+  "solarEclipsePartial": "Partial eclipse",
+  "@solarEclipsePartial": {
+    "description": "Solar eclipse kind: partial."
+  },
+  "solarEclipseAnnular": "Annular eclipse",
+  "@solarEclipseAnnular": {
+    "description": "Solar eclipse kind: annular."
+  },
+  "solarEclipseTotal": "Total eclipse",
+  "@solarEclipseTotal": {
+    "description": "Solar eclipse kind: total."
+  },
+  "solarEclipseObscuration": "{percent}% covered · peak {alt}",
+  "@solarEclipseObscuration": {
+    "description": "Local eclipse metrics: obscuration percentage and solar altitude at peak.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "alt": {
+        "type": "String"
+      }
+    }
+  },
+  "solarTransitTitle": "Transit of {planet}",
+  "@solarTransitTitle": {
+    "description": "Row title for a planetary transit across the Sun.",
+    "placeholders": {
+      "planet": {
+        "type": "String"
+      }
+    }
+  },
+  "solarTransitDetail": "Peak {time} · {duration} · min sep {sep}",
+  "@solarTransitDetail": {
+    "description": "Detail line for a planetary transit.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "sep": {
+        "type": "String"
+      }
+    }
+  },
+  "solarNoSitePrompt": "Select or add an observing site to calculate daytime solar altitude and local eclipses.",
+  "@solarNoSitePrompt": {
+    "description": "Prompt shown on the solar page when no observing site is selected."
+  },
+  "solarDateToday": "Today",
+  "@solarDateToday": {
+    "description": "Button resetting the solar page date to today."
+  },
+  "solarDatePrev": "Previous day",
+  "@solarDatePrev": {
+    "description": "Tooltip for shifting the solar page date back one day."
+  },
+  "solarDateNext": "Next day",
+  "@solarDateNext": {
+    "description": "Tooltip for shifting the solar page date forward one day."
   }
 }
