@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -5,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/data/sky_glow_atlas.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
 import 'package:star_note/core/geo/observing_site.dart';
@@ -228,6 +230,34 @@ class _MemorySpectrumDataSource implements SpectrumDataSource {
   Future<void> dispose() async {}
 }
 
+class _FakeSkyGlowAtlas implements SkyGlowAtlas {
+  @override
+  SkyGlowSample sample(double latitudeDeg, double longitudeDeg) =>
+      const SkyGlowSample(artificialRatio: 0.5, covered: true);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _ScriptedSpectrumDataSource implements SpectrumDataSource {
+  _ScriptedSpectrumDataSource(this._onLoadCatalog);
+
+  final Future<SpectrumCatalogData> Function(int callIndex) _onLoadCatalog;
+  int _calls = 0;
+
+  @override
+  Future<SpectrumCatalogData> loadCatalogData() => _onLoadCatalog(++_calls);
+
+  @override
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  ) async => (brightness: SkyBrightness.fromSqm(20.6), covered: true);
+
+  @override
+  Future<void> dispose() async {}
+}
+
 Future<void> _assertPureRedPixels(WidgetTester tester, Key boundaryKey) async {
   final RenderRepaintBoundary boundary = tester.renderObject(
     find.byKey(boundaryKey),
@@ -264,6 +294,7 @@ Future<void> _pumpSpectrumApp(
   Locale locale = const Locale('en'),
   DisplaySettings display = const DisplaySettings(),
   Key? repaintBoundaryKey,
+  SpectrumDataSource? dataSource,
 }) async {
   final SiteController sites = SiteController(
     MemorySiteStore(
@@ -289,7 +320,7 @@ Future<void> _pumpSpectrumApp(
   await eqCtrl.load();
 
   final SpectrumController spectrumCtrl = SpectrumController(
-    dataSource: _MemorySpectrumDataSource(_sampleCatalog()),
+    dataSource: dataSource ?? _MemorySpectrumDataSource(_sampleCatalog()),
     clock: () => nowUtc,
     useIsolate: false,
   );
@@ -459,7 +490,196 @@ void main() {
       find.byKey(const ValueKey<String>('spectrum-polar-day-notice')),
       findsOneWidget,
     );
+    expect(
+      find.text(
+        'The Sun stays above the horizon all day on this date (midnight sun), '
+        'so there is no dark window for stellar spectroscopy.',
+      ),
+      findsOneWidget,
+    );
   });
+
+  test('AssetSpectrumDataSource clears failed cache so syncInputs(force: true) recovers', () async {
+    int catalogAttempts = 0;
+    int atlasAttempts = 0;
+    final AssetSpectrumDataSource ds = AssetSpectrumDataSource(
+      loadCatalog: () async {
+        catalogAttempts++;
+        if (catalogAttempts == 1) {
+          throw StateError('transient catalog I/O failure');
+        }
+        return _sampleCatalog();
+      },
+      loadAtlas: () async {
+        atlasAttempts++;
+        if (atlasAttempts == 1) {
+          throw StateError('transient atlas I/O failure');
+        }
+        return _FakeSkyGlowAtlas();
+      },
+    );
+
+    final SpectrumController ctrl = SpectrumController(
+      dataSource: ds,
+      clock: () => winterNight,
+      useIsolate: false,
+    );
+    addTearDown(ctrl.dispose);
+
+    // 1st attempt: catalog fails -> plan is null, error is set.
+    await ctrl.syncInputs(site: _taipeiSite, equipment: null);
+    expect(ctrl.value.plan, isNull);
+    expect(ctrl.value.error, isA<StateError>());
+    expect(catalogAttempts, 1);
+
+    // 2nd attempt: catalog succeeds (cached), atlas fails -> error is set.
+    await ctrl.syncInputs(site: _taipeiSite, equipment: null, force: true);
+    expect(ctrl.value.plan, isNull);
+    expect(ctrl.value.error, isA<StateError>());
+    expect(catalogAttempts, 2);
+    expect(atlasAttempts, 1);
+
+    // 3rd attempt: catalog uses cache (still 2), atlas succeeds -> plan built, error cleared.
+    await ctrl.syncInputs(site: _taipeiSite, equipment: null, force: true);
+    expect(ctrl.value.plan, isNotNull);
+    expect(ctrl.value.error, isNull);
+    expect(catalogAttempts, 2);
+    expect(atlasAttempts, 2);
+  });
+
+  testWidgets(
+    'shows inline loading feedback while changing nights with an existing plan',
+    (WidgetTester tester) async {
+      final Completer<SpectrumCatalogData> nextNightCompleter =
+          Completer<SpectrumCatalogData>();
+      final _ScriptedSpectrumDataSource ds = _ScriptedSpectrumDataSource((
+        int call,
+      ) {
+        if (call == 1) {
+          return Future<SpectrumCatalogData>.value(_sampleCatalog());
+        }
+        return nextNightCompleter.future;
+      });
+
+      await _pumpSpectrumApp(
+        tester,
+        site: _taipeiSite,
+        equipment: null,
+        nowUtc: winterNight,
+        dataSource: ds,
+      );
+      expect(find.text('2026-12-14'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-loading')),
+        findsNothing,
+      );
+
+      // Tap next night: inline loading notice appears while plan stays visible.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-next-night')),
+      );
+      await tester.pump();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-loading')),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Calculating tonight’s spectroscopy list…'),
+        findsOneWidget,
+      );
+      expect(find.text('Mintaka'), findsOneWidget);
+
+      // Complete computation: loading indicator clears and date updates.
+      nextNightCompleter.complete(_sampleCatalog());
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-loading')),
+        findsNothing,
+      );
+      expect(find.text('2026-12-15'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows inline error and retry when night change fails with an existing plan',
+    (WidgetTester tester) async {
+      final _ScriptedSpectrumDataSource ds = _ScriptedSpectrumDataSource((
+        int call,
+      ) async {
+        if (call == 2) {
+          throw StateError('night switch failure');
+        }
+        return _sampleCatalog();
+      });
+
+      await _pumpSpectrumApp(
+        tester,
+        site: _taipeiSite,
+        equipment: null,
+        nowUtc: winterNight,
+        dataSource: ds,
+      );
+      expect(find.text('2026-12-14'), findsOneWidget);
+
+      // Tap next night -> fails on 2nd call -> inline error + retry button shown.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-next-night')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-error')),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Could not build the spectroscopy list. Check your location and try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('2026-12-14'), findsOneWidget);
+
+      // Tap inline retry -> succeeds on 3rd call -> error clears and date advances.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('spectrum-inline-retry')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('spectrum-inline-error')),
+        findsNothing,
+      );
+      expect(find.text('2026-12-15'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'missing tour classes note mentions both altitude and equipment reach',
+    (WidgetTester tester) async {
+      final SpectrumCatalogData full = _sampleCatalog();
+      final Map<SpectralClass, List<SpectralTargetSpec>> withoutO =
+          Map<SpectralClass, List<SpectralTargetSpec>>.of(
+            full.tourCandidatesByClass,
+          )..remove(SpectralClass.o);
+      final SpectrumCatalogData partial = SpectrumCatalogData(
+        tourCandidatesByClass: withoutO,
+        a0vStandards: full.a0vStandards,
+      );
+
+      await _pumpSpectrumApp(
+        tester,
+        site: _taipeiSite,
+        equipment: null,
+        nowUtc: winterNight,
+        dataSource: _MemorySpectrumDataSource(partial),
+      );
+
+      expect(
+        find.text(
+          "No feasible representative tonight (below 15° or beyond your setup's reach): O",
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets(
     'no overflow at 360dp phone (with 145% text) and 1440px desktop',

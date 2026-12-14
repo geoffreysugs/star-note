@@ -2618,7 +2618,7 @@
   "@spectrumNoSitePrompt": {
     "description": "Prompt shown on the spectroscopy page when no site is selected."
   },
-  "spectrumPolarDayNotice": "The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.",
+  "spectrumPolarDayNotice": "The Sun stays above the horizon all day on this date (midnight sun), so there is no dark window for stellar spectroscopy.",
   "@spectrumPolarDayNotice": {
     "description": "Shown on the spectroscopy page during polar day."
   },
@@ -2716,7 +2716,7 @@
   "@spectrumSectionTourSubtitle": {
     "description": "Subtitle explaining the OBAFGKM tour in beginner mode."
   },
-  "spectrumMissingClasses": "Unavailable tonight above 15°: {classes}",
+  "spectrumMissingClasses": "No feasible representative tonight (below 15° or beyond your setup's reach): {classes}",
   "@spectrumMissingClasses": {
     "description": "Note listing MK spectral classes with no feasible target tonight.",
     "placeholders": {

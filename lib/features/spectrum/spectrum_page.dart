@@ -316,7 +316,10 @@ class _SpectrumMainBody extends StatelessWidget {
               _DateNavigationBar(
                 site: site,
                 plan: plan,
+                loading: state.loading,
+                hasError: state.error != null,
                 controller: controller,
+                onRetry: onRetry,
               ),
               const SizedBox(height: 12),
 
@@ -464,12 +467,18 @@ class _DateNavigationBar extends StatelessWidget {
   const _DateNavigationBar({
     required this.site,
     required this.plan,
+    required this.loading,
+    required this.hasError,
     required this.controller,
+    required this.onRetry,
   });
 
   final ObservingSite site;
   final SpectrumPlan plan;
+  final bool loading;
+  final bool hasError;
   final SpectrumController controller;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -481,40 +490,83 @@ class _DateNavigationBar extends StatelessWidget {
     final String dateText =
         '${plan.eveningDate.year}-${plan.eveningDate.month.toString().padLeft(2, '0')}-${plan.eveningDate.day.toString().padLeft(2, '0')}';
 
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        IconButton(
-          key: const ValueKey<String>('spectrum-prev-night'),
-          tooltip: l10n.tonightPrevNight,
-          onPressed: () => unawaited(controller.previousNight()),
-          icon: const Icon(Icons.chevron_left, size: 20),
-          visualDensity: VisualDensity.compact,
-        ),
-        Expanded(
-          child: Column(
-            children: <Widget>[
-              Text(
-                dateText,
-                style: sn.figures(size: 14),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+        Row(
+          children: <Widget>[
+            IconButton(
+              key: const ValueKey<String>('spectrum-prev-night'),
+              tooltip: l10n.tonightPrevNight,
+              onPressed: () => unawaited(controller.previousNight()),
+              icon: const Icon(Icons.chevron_left, size: 20),
+              visualDensity: VisualDensity.compact,
+            ),
+            Expanded(
+              child: Column(
+                children: <Widget>[
+                  Text(
+                    dateText,
+                    style: sn.figures(size: 14),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${site.name} · ${l10n.tonightSkyBortle(plan.darkSky.bortle)}',
+                    style: tt.bodySmall?.copyWith(color: p.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (loading) ...<Widget>[
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.spectrumCalculating,
+                      key: const ValueKey<String>('spectrum-inline-loading'),
+                      style: tt.bodySmall?.copyWith(color: p.muted),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
               ),
-              Text(
-                '${site.name} · ${l10n.tonightSkyBortle(plan.darkSky.bortle)}',
-                style: tt.bodySmall?.copyWith(color: p.muted),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+            ),
+            IconButton(
+              key: const ValueKey<String>('spectrum-next-night'),
+              tooltip: l10n.tonightNextNight,
+              onPressed: () => unawaited(controller.nextNight()),
+              icon: const Icon(Icons.chevron_right, size: 20),
+              visualDensity: VisualDensity.compact,
+            ),
+          ],
+        ),
+        if (hasError && !loading) ...<Widget>[
+          const SizedBox(height: 6),
+          Row(
+            key: const ValueKey<String>('spectrum-inline-error'),
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  l10n.spectrumLoadFailed,
+                  style: tt.bodySmall?.copyWith(color: p.signal),
+                ),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                key: const ValueKey<String>('spectrum-inline-retry'),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: onRetry,
+                child: Text(l10n.tonightRetry),
               ),
             ],
           ),
-        ),
-        IconButton(
-          key: const ValueKey<String>('spectrum-next-night'),
-          tooltip: l10n.tonightNextNight,
-          onPressed: () => unawaited(controller.nextNight()),
-          icon: const Icon(Icons.chevron_right, size: 20),
-          visualDensity: VisualDensity.compact,
-        ),
+        ],
       ],
     );
   }

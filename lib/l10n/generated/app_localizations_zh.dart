@@ -1831,7 +1831,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get spectrumNoSitePrompt => '請先選擇或新增觀測地點，才能規劃今晚的光譜目標與 A0V 校正標準星。';
 
   @override
-  String get spectrumPolarDayNotice => '這一天太陽不會降到暮光線以下，恆星光譜觀測需要足夠的黑夜。';
+  String get spectrumPolarDayNotice => '這一天太陽整天都在地平線上（永晝），沒有可以做恆星光譜的黑夜。';
 
   @override
   String get spectrumDefaultGratingTitle => '目前以入門透射光柵（R ≈ 100）預估';
@@ -1901,7 +1901,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String spectrumMissingClasses(String classes) {
-    return '今晚無目標高於 15°：$classes';
+    return '今晚沒有可觀測的代表星（仰角不到 15° 或超出設備極限）：$classes';
   }
 
   @override
@@ -3916,7 +3916,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get spectrumNoSitePrompt => '請先選擇或新增觀測地點，才能規劃今晚的光譜目標與 A0V 校正標準星。';
 
   @override
-  String get spectrumPolarDayNotice => '這一天太陽不會降到暮光線以下，恆星光譜觀測需要足夠的黑夜。';
+  String get spectrumPolarDayNotice => '這一天太陽整天都在地平線上（永晝），沒有可以做恆星光譜的黑夜。';
 
   @override
   String get spectrumDefaultGratingTitle => '目前以入門透射光柵（R ≈ 100）預估';
@@ -3986,7 +3986,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String spectrumMissingClasses(String classes) {
-    return '今晚無目標高於 15°：$classes';
+    return '今晚沒有可觀測的代表星（仰角不到 15° 或超出設備極限）：$classes';
   }
 
   @override

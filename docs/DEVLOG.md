@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-14 — 處理審查 563b688（T2.4 光譜頁文案修正、資料來源失敗快取清理與換日回饋）
+- 永晝與缺少代表星文案修正（`lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`、`lib/l10n/generated/`）：
+  - 修正 `spectrumPolarDayNotice`，明確指出 `Darkness.polarDay` 是太陽整天在地平線上（永晝／midnight sun），避免與白夜混淆。
+  - 修正 `spectrumMissingClasses`，說明缺少代表星可能因仰角不到 15° 或超出設備極限，不誤歸為單純仰角不足。
+- 失敗 Future 不快取（`lib/features/spectrum/spectrum_controller.dart`）：
+  - `AssetSpectrumDataSource` 改以可注入 loader 的方式建構，並在 `loadCatalogData` 與 `darkSkyAt` 的 `catchError` 中清除 `_catalogFuture`／`_atlasFuture` 再重新拋出錯誤，確保首次資產載入失敗後按「重試」（`syncInputs(force: true)`）能恢復，且成功後仍正常快取。
+- 換日即時回饋與失敗提示（`lib/features/spectrum/spectrum_page.dart`）：
+  - `_DateNavigationBar` 在已有 `plan` 時顯示換日計算中的 muted 小字（`l10n.spectrumCalculating`，無轉圈動畫）；若換日計算失敗（`state.error != null && !state.loading`），於日期列下方以 `p.signal` 顯示錯誤提示並附重試 `TextButton`。
+- 測試（`test/features/spectrum/spectrum_page_test.dart`）：
+  - 永晝測試補上新版英文文案斷言；新增 `AssetSpectrumDataSource` 首次載入目錄與光害圖集失敗、重試恢復並快取之單元測試；新增換日 `Completer` 計算中回饋、換日失敗提示＋重試恢復與缺少代表星文案之元件測試（共增 4 項，總計 629 項全過）。
+- 驗證：`dart format`（修改檔案）無差異、`flutter analyze` 無問題、`flutter test` 629 項全過、`flutter build windows --debug` 成功（Android APK 由 autopilot 健康檢查於 `C:\star` 驗證）。
+
 ## 2026-12-14 — T2.4 光譜觀測頁與參考光譜線圖
 - 光譜觀測控制層與格式化（`lib/features/spectrum/spectrum_controller.dart`、`spectrum_format.dart`）：
   - 實作 `SpectrumDataSource`／`AssetSpectrumDataSource`（快取 `catalog.sqlite` 與 `skyglow.bin`）、`SpectrumController`（以 `Isolate.run` 執行 `SpectrumPlanner.build`，管理日期切換與分組篩選）與 `SpectrumScope`。

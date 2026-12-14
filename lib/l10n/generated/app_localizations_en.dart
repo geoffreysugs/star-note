@@ -1912,7 +1912,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spectrumPolarDayNotice =>
-      'The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.';
+      'The Sun stays above the horizon all day on this date (midnight sun), so there is no dark window for stellar spectroscopy.';
 
   @override
   String get spectrumDefaultGratingTitle =>
@@ -1984,7 +1984,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String spectrumMissingClasses(String classes) {
-    return 'Unavailable tonight above 15°: $classes';
+    return 'No feasible representative tonight (below 15° or beyond your setup\'s reach): $classes';
   }
 
   @override

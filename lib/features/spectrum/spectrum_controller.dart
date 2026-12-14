@@ -24,15 +24,28 @@ abstract class SpectrumDataSource {
 
 /// Asset-backed [SpectrumDataSource] reading `catalog.sqlite` and
 /// `skyglow.bin` once and caching the result.
+///
+/// Failed loads clear their cached [Future] so a subsequent retry can recover.
 class AssetSpectrumDataSource implements SpectrumDataSource {
+  AssetSpectrumDataSource({
+    Future<SpectrumCatalogData> Function()? loadCatalog,
+    Future<SkyGlowAtlas> Function()? loadAtlas,
+  }) : _loadCatalog = loadCatalog ?? _defaultOpenAndLoad,
+       _loadAtlas = loadAtlas ?? SkyGlowAtlas.openAsset;
+
+  final Future<SpectrumCatalogData> Function() _loadCatalog;
+  final Future<SkyGlowAtlas> Function() _loadAtlas;
   Future<SpectrumCatalogData>? _catalogFuture;
   Future<SkyGlowAtlas>? _atlasFuture;
 
   @override
   Future<SpectrumCatalogData> loadCatalogData() =>
-      _catalogFuture ??= _openAndLoad();
+      _catalogFuture ??= _loadCatalog().catchError((Object e, StackTrace s) {
+        _catalogFuture = null;
+        Error.throwWithStackTrace(e, s);
+      });
 
-  Future<SpectrumCatalogData> _openAndLoad() async {
+  static Future<SpectrumCatalogData> _defaultOpenAndLoad() async {
     final CatalogDatabase db = await CatalogDatabase.openAsset();
     try {
       return await SpectrumPlanner.loadCatalogData(db);
@@ -46,8 +59,13 @@ class AssetSpectrumDataSource implements SpectrumDataSource {
     double latitudeDeg,
     double longitudeDeg,
   ) async {
-    final SkyGlowAtlas atlas = await (_atlasFuture ??=
-        SkyGlowAtlas.openAsset());
+    final SkyGlowAtlas atlas = await (_atlasFuture ??= _loadAtlas().catchError((
+      Object e,
+      StackTrace s,
+    ) {
+      _atlasFuture = null;
+      Error.throwWithStackTrace(e, s);
+    }));
     final SkyGlowSample sample = atlas.sample(latitudeDeg, longitudeDeg);
     return (brightness: sample.brightness, covered: sample.covered);
   }

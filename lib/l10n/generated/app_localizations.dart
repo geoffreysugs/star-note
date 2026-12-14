@@ -3453,7 +3453,7 @@ abstract class AppLocalizations {
   /// Shown on the spectroscopy page during polar day.
   ///
   /// In en, this message translates to:
-  /// **'The Sun does not set below twilight on this date. Stellar spectroscopy requires dark skies.'**
+  /// **'The Sun stays above the horizon all day on this date (midnight sun), so there is no dark window for stellar spectroscopy.'**
   String get spectrumPolarDayNotice;
 
   /// Banner title when the active equipment profile has no spectrograph configured.
@@ -3573,7 +3573,7 @@ abstract class AppLocalizations {
   /// Note listing MK spectral classes with no feasible target tonight.
   ///
   /// In en, this message translates to:
-  /// **'Unavailable tonight above 15°: {classes}'**
+  /// **'No feasible representative tonight (below 15° or beyond your setup\'s reach): {classes}'**
   String spectrumMissingClasses(String classes);
 
   /// Section heading for Be, Carbon, Wolf-Rayet, and M-type stars.
