@@ -27,6 +27,8 @@ class TonightTargetRow extends StatelessWidget {
     this.selected = false,
     this.now,
     this.onTap,
+    this.logged = false,
+    this.onLog,
   });
 
   final PlannedTarget target;
@@ -38,6 +40,13 @@ class TonightTargetRow extends StatelessWidget {
   final bool selected;
   final DateTime? now;
   final VoidCallback? onTap;
+
+  /// Whether this target already has a journal entry for the plan's night.
+  final bool logged;
+
+  /// Logs the target in the journal (or opens its entry when [logged]);
+  /// the button is hidden when `null`.
+  final VoidCallback? onLog;
 
   @override
   Widget build(BuildContext context) {
@@ -193,10 +202,24 @@ class TonightTargetRow extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          if (experienceLevel == ExperienceLevel.beginner)
-            _BeginnerDetails(target: target, limiting: limiting)
-          else
-            _AdvancedDetails(target: target, limiting: limiting),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Expanded(
+                child: experienceLevel == ExperienceLevel.beginner
+                    ? _BeginnerDetails(target: target, limiting: limiting)
+                    : _AdvancedDetails(target: target, limiting: limiting),
+              ),
+              if (onLog != null) ...<Widget>[
+                const SizedBox(width: 8),
+                JournalLogButton(
+                  key: ValueKey<String>('tonight-log-${c.id}'),
+                  logged: logged,
+                  onPressed: onLog!,
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );
@@ -209,6 +232,100 @@ class TonightTargetRow extends StatelessWidget {
       child: onTap == null ? body : InkWell(onTap: onTap, child: body),
     );
   }
+}
+
+/// Compact ledger tick box on a Night list row: an empty square with "Log",
+/// or a ticked square with "Logged" once the target is in the journal.
+class JournalLogButton extends StatelessWidget {
+  const JournalLogButton({
+    required this.logged,
+    required this.onPressed,
+    super.key,
+  });
+
+  final bool logged;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+    final Color color = logged ? p.accent : p.muted;
+
+    return Tooltip(
+      message: logged ? l10n.journalLoggedTooltip : l10n.journalLogTooltip,
+      // The button's own label already says this.
+      excludeFromSemantics: true,
+      child: Semantics(
+        // Its own node, so the row's tap target does not swallow it.
+        container: true,
+        button: true,
+        checked: logged,
+        label: logged ? l10n.journalLoggedTooltip : l10n.journalLogTooltip,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(AppTheme.radius),
+          child: ExcludeSemantics(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 32, minWidth: 32),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              decoration: BoxDecoration(
+                border: Border.all(color: logged ? p.accent : p.rule),
+                borderRadius: BorderRadius.circular(AppTheme.radius),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SizedBox(
+                    width: 12,
+                    height: 12,
+                    child: CustomPaint(
+                      painter: _TickBoxPainter(color: color, ticked: logged),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    logged ? l10n.journalLoggedAction : l10n.journalLogAction,
+                    style: text.labelMedium?.copyWith(color: color),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TickBoxPainter extends CustomPainter {
+  const _TickBoxPainter({required this.color, required this.ticked});
+
+  final Color color;
+  final bool ticked;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawRect(Offset.zero & size, stroke);
+    if (ticked) {
+      final Path tick = Path()
+        ..moveTo(size.width * 0.2, size.height * 0.55)
+        ..lineTo(size.width * 0.42, size.height * 0.78)
+        ..lineTo(size.width * 0.82, size.height * 0.24);
+      canvas.drawPath(tick, stroke);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TickBoxPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.ticked != ticked;
 }
 
 class _BeginnerDetails extends StatelessWidget {

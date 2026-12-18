@@ -9,6 +9,7 @@ import '../../ui/theme/palette.dart';
 import '../debug/ephemeris_page.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/setup_wizard_page.dart';
+import '../journal/journal_page.dart';
 import '../location/locations_page.dart';
 import '../settings/display_page.dart';
 import '../solar/solar_page.dart';
@@ -164,6 +165,8 @@ class _AppShellState extends State<AppShell> {
                         _ObservatoryRail(
                           active: _active,
                           onSelect: _selectSection,
+                          onOpenJournal: () =>
+                              _pushUtilityPage(const JournalPage()),
                           onOpenLocations: () =>
                               _pushUtilityPage(const LocationsPage()),
                           onOpenEquipment: () =>
@@ -216,6 +219,7 @@ class AppShellUtilityMenu extends StatelessWidget {
       icon: const Icon(Icons.more_horiz),
       onSelected: (_UtilityAction action) {
         final Widget target = switch (action) {
+          _UtilityAction.journal => const JournalPage(),
           _UtilityAction.locations => const LocationsPage(),
           _UtilityAction.equipment => const EquipmentPage(),
           _UtilityAction.display => const DisplayPage(),
@@ -227,6 +231,12 @@ class AppShellUtilityMenu extends StatelessWidget {
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_UtilityAction>>[
         if (!railVisible) ...<PopupMenuEntry<_UtilityAction>>[
+          PopupMenuItem<_UtilityAction>(
+            key: const ValueKey<String>('shell-menu-journal'),
+            value: _UtilityAction.journal,
+            child: Text(l10n.journalTitle),
+          ),
+          const PopupMenuDivider(),
           PopupMenuItem<_UtilityAction>(
             value: _UtilityAction.locations,
             child: Text(l10n.locationsTitle),
@@ -254,7 +264,14 @@ class AppShellUtilityMenu extends StatelessWidget {
   }
 }
 
-enum _UtilityAction { locations, equipment, display, wizard, ephemeris }
+enum _UtilityAction {
+  journal,
+  locations,
+  equipment,
+  display,
+  wizard,
+  ephemeris,
+}
 
 String _sectionLabel(AppLocalizations l10n, AppSection section) =>
     switch (section) {
@@ -268,6 +285,7 @@ class _ObservatoryRail extends StatelessWidget {
   const _ObservatoryRail({
     required this.active,
     required this.onSelect,
+    required this.onOpenJournal,
     required this.onOpenLocations,
     required this.onOpenEquipment,
     required this.onOpenDisplay,
@@ -277,6 +295,7 @@ class _ObservatoryRail extends StatelessWidget {
 
   final AppSection active;
   final ValueChanged<AppSection> onSelect;
+  final VoidCallback onOpenJournal;
   final VoidCallback onOpenLocations;
   final VoidCallback onOpenEquipment;
   final VoidCallback onOpenDisplay;
@@ -335,6 +354,11 @@ class _ObservatoryRail extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+              ),
+              _RailUtilityTile(
+                key: const ValueKey<String>('shell-rail-journal'),
+                label: l10n.journalTitle,
+                onTap: onOpenJournal,
               ),
               _RailUtilityTile(
                 key: const ValueKey<String>('shell-rail-locations'),

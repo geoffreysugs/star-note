@@ -42,6 +42,10 @@ class FlutterWindow : public Win32Window {
   // Platform channel for export helpers (e.g. Known Folder Documents path).
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       export_channel_;
+
+  // Platform channel for the journal photo picker (native open-file dialog).
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      media_channel_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

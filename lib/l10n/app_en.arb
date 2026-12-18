@@ -3986,5 +3986,387 @@
   "navToolsHeading": "Setup & tools",
   "@navToolsHeading": {
     "description": "Section heading in the wide navigation rail above locations, equipment, display, and utility links."
+  },
+  "journalTitle": "Observing journal",
+  "@journalTitle": {
+    "description": "Title of the observing journal page and its navigation entry."
+  },
+  "journalViewList": "List",
+  "@journalViewList": {
+    "description": "Journal page view switch: entries grouped by night."
+  },
+  "journalViewCalendar": "Calendar",
+  "@journalViewCalendar": {
+    "description": "Journal page view switch: month calendar."
+  },
+  "journalSearchHint": "Search target, site, equipment or notes",
+  "@journalSearchHint": {
+    "description": "Hint text of the journal search field."
+  },
+  "journalSummary": "{entries} entries · {targets} targets",
+  "@journalSummary": {
+    "description": "Journal page header: total entries and distinct targets.",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      }
+    }
+  },
+  "journalEmptyTitle": "Nothing logged yet",
+  "@journalEmptyTitle": {
+    "description": "Journal page title when there are no entries."
+  },
+  "journalEmptyBody": "In the Night list, tap Log beside a target. The time, site, equipment, Moon and sky brightness are written down for you; add notes and photos afterwards.",
+  "@journalEmptyBody": {
+    "description": "Journal page explanation when there are no entries."
+  },
+  "journalNoMatches": "No entries match this search.",
+  "@journalNoMatches": {
+    "description": "Journal list when the search has no results."
+  },
+  "journalLoadFailed": "The journal could not be read. Nothing has been changed; restart the app to try again.",
+  "@journalLoadFailed": {
+    "description": "Journal page banner when the store could not be read."
+  },
+  "journalSessionOnly": "No app folder is available, so entries are kept only until the app closes.",
+  "@journalSessionOnly": {
+    "description": "Journal page note when there is no persistent storage."
+  },
+  "journalNightCount": "{count} entries",
+  "@journalNightCount": {
+    "description": "Entry count shown in a night header of the journal list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalNoNotes": "No notes",
+  "@journalNoNotes": {
+    "description": "Journal row placeholder when an entry has no notes."
+  },
+  "journalPhotoCount": "{count} photos",
+  "@journalPhotoCount": {
+    "description": "Number of photos attached to an entry.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalCalendarPrev": "Previous month",
+  "@journalCalendarPrev": {
+    "description": "Tooltip of the journal calendar previous-month button."
+  },
+  "journalCalendarNext": "Next month",
+  "@journalCalendarNext": {
+    "description": "Tooltip of the journal calendar next-month button."
+  },
+  "journalCalendarNoEntries": "No entries on this night.",
+  "@journalCalendarNoEntries": {
+    "description": "Journal calendar when the selected night has no entries."
+  },
+  "journalCalendarDaySemantics": "{date}, {count} entries",
+  "@journalCalendarDaySemantics": {
+    "description": "Screen reader label of a journal calendar day cell.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalLogAction": "Log",
+  "@journalLogAction": {
+    "description": "Button on a Night list row that logs the target in the journal."
+  },
+  "journalLoggedAction": "Logged",
+  "@journalLoggedAction": {
+    "description": "Night list row button state when the target is already logged for that night."
+  },
+  "journalLogTooltip": "Add to the observing journal",
+  "@journalLogTooltip": {
+    "description": "Tooltip of the Log button on a Night list row."
+  },
+  "journalLoggedTooltip": "Logged this night; open the entry",
+  "@journalLoggedTooltip": {
+    "description": "Tooltip of the Logged button on a Night list row."
+  },
+  "journalLoggedSnack": "Logged {target} at {time}",
+  "@journalLoggedSnack": {
+    "description": "Snack bar after a one-tap log from the Night list.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journalSnackEdit": "Edit",
+  "@journalSnackEdit": {
+    "description": "Snack bar action opening the entry just logged."
+  },
+  "journalLogFailed": "Could not save to the journal.",
+  "@journalLogFailed": {
+    "description": "Snack bar when a one-tap log could not be saved."
+  },
+  "journalEditorTitle": "Journal entry",
+  "@journalEditorTitle": {
+    "description": "Title of the journal entry editor."
+  },
+  "journalFieldTime": "Observed at",
+  "@journalFieldTime": {
+    "description": "Editor label for the observation time."
+  },
+  "journalChangeTime": "Change time",
+  "@journalChangeTime": {
+    "description": "Editor button that opens a time picker for the observation time."
+  },
+  "journalFieldSite": "Site",
+  "@journalFieldSite": {
+    "description": "Editor label for the observing site snapshot."
+  },
+  "journalFieldEquipment": "Equipment",
+  "@journalFieldEquipment": {
+    "description": "Editor label for the equipment snapshot."
+  },
+  "journalEquipmentNakedEye": "Naked eye",
+  "@journalEquipmentNakedEye": {
+    "description": "Equipment value when the entry was logged without optics."
+  },
+  "journalEquipmentAperture": "{aperture} mm aperture",
+  "@journalEquipmentAperture": {
+    "description": "Equipment value when only the aperture is known.",
+    "placeholders": {
+      "aperture": {
+        "type": "String"
+      }
+    }
+  },
+  "journalFieldMoon": "Moon",
+  "@journalFieldMoon": {
+    "description": "Editor label for the Moon snapshot."
+  },
+  "journalMoonBelow": "below the horizon",
+  "@journalMoonBelow": {
+    "description": "Moon snapshot note when the Moon was down."
+  },
+  "journalFieldSky": "Sky brightness",
+  "@journalFieldSky": {
+    "description": "Editor label for the zenith sky brightness."
+  },
+  "journalSkyValue": "{value} mag/arcsec²",
+  "@journalSkyValue": {
+    "description": "Sky brightness value with unit.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "journalFieldWeather": "Weather",
+  "@journalFieldWeather": {
+    "description": "Editor label for the weather snapshot."
+  },
+  "journalWeatherCloud": "cloud {pct}%",
+  "@journalWeatherCloud": {
+    "description": "Cloud cover in the weather snapshot.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "journalWeatherHumidity": "humidity {pct}%",
+  "@journalWeatherHumidity": {
+    "description": "Relative humidity in the weather snapshot.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "journalWeatherNone": "No forecast was available",
+  "@journalWeatherNone": {
+    "description": "Weather snapshot placeholder when no forecast was stored."
+  },
+  "journalSnapshotHeading": "Recorded conditions",
+  "@journalSnapshotHeading": {
+    "description": "Editor heading over the automatically recorded snapshot."
+  },
+  "journalSeeingLabel": "Seeing",
+  "@journalSeeingLabel": {
+    "description": "Editor label of the observer's seeing rating."
+  },
+  "journalTransparencyLabel": "Transparency",
+  "@journalTransparencyLabel": {
+    "description": "Editor label of the observer's transparency rating."
+  },
+  "journalSeeingHint": "How steady were the stars? 1 is boiling, 5 is rock steady.",
+  "@journalSeeingHint": {
+    "description": "Beginner explanation of the seeing rating."
+  },
+  "journalTransparencyHint": "How clear was the sky? 1 is hazy, 5 is crystal clear.",
+  "@journalTransparencyHint": {
+    "description": "Beginner explanation of the transparency rating."
+  },
+  "journalRating1": "Poor",
+  "@journalRating1": {
+    "description": "Rating word for 1 of 5."
+  },
+  "journalRating2": "Below average",
+  "@journalRating2": {
+    "description": "Rating word for 2 of 5."
+  },
+  "journalRating3": "Average",
+  "@journalRating3": {
+    "description": "Rating word for 3 of 5."
+  },
+  "journalRating4": "Good",
+  "@journalRating4": {
+    "description": "Rating word for 4 of 5."
+  },
+  "journalRating5": "Excellent",
+  "@journalRating5": {
+    "description": "Rating word for 5 of 5."
+  },
+  "journalRatingNone": "Not rated",
+  "@journalRatingNone": {
+    "description": "Rating placeholder when the observer has not rated."
+  },
+  "journalRatingClear": "Clear",
+  "@journalRatingClear": {
+    "description": "Button that removes a seeing or transparency rating."
+  },
+  "journalRatingSemantics": "{label} {rating} of 5",
+  "@journalRatingSemantics": {
+    "description": "Screen reader label of one rating button.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "journalSkyFieldLabel": "Sky brightness (mag/arcsec²)",
+  "@journalSkyFieldLabel": {
+    "description": "Editor text field label for a measured sky brightness."
+  },
+  "journalSkyFieldHelp": "Enter an SQM reading if you have one; prefilled with the model estimate.",
+  "@journalSkyFieldHelp": {
+    "description": "Helper text under the sky brightness field."
+  },
+  "journalSkyFieldError": "Enter a value from 10 to 25, or leave it empty.",
+  "@journalSkyFieldError": {
+    "description": "Validation error of the sky brightness field."
+  },
+  "journalNotesLabel": "Notes",
+  "@journalNotesLabel": {
+    "description": "Editor label of the free-form notes field."
+  },
+  "journalNotesHint": "What did you see? Eyepiece, details, anything worth remembering.",
+  "@journalNotesHint": {
+    "description": "Hint text of the notes field."
+  },
+  "journalPhotosHeading": "Photos",
+  "@journalPhotosHeading": {
+    "description": "Editor heading of the photo attachments."
+  },
+  "journalPhotosLocalNote": "Photos stay on this device and are not uploaded.",
+  "@journalPhotosLocalNote": {
+    "description": "Privacy note under the photo heading."
+  },
+  "journalAddPhoto": "Add photo",
+  "@journalAddPhoto": {
+    "description": "Button that picks a photo to attach."
+  },
+  "journalRemovePhoto": "Remove photo",
+  "@journalRemovePhoto": {
+    "description": "Tooltip of the button removing one attached photo."
+  },
+  "journalPhotoMissing": "Photo file not found",
+  "@journalPhotoMissing": {
+    "description": "Placeholder when an attached photo file is missing."
+  },
+  "journalPhotoUnavailable": "Photos cannot be attached on this device.",
+  "@journalPhotoUnavailable": {
+    "description": "Error when no photo picker or app folder is available."
+  },
+  "journalPhotoUnsupported": "Choose a JPG, PNG, WebP, GIF or BMP image.",
+  "@journalPhotoUnsupported": {
+    "description": "Error when the picked file is not a supported image."
+  },
+  "journalPhotoTooLarge": "That image is larger than 40 MB.",
+  "@journalPhotoTooLarge": {
+    "description": "Error when the picked image is too large."
+  },
+  "journalPhotoReadFailed": "The image could not be read.",
+  "@journalPhotoReadFailed": {
+    "description": "Error when the picked image could not be read."
+  },
+  "journalPhotoWriteFailed": "The image could not be copied into the app folder.",
+  "@journalPhotoWriteFailed": {
+    "description": "Error when copying the image failed."
+  },
+  "journalPickerTitle": "Choose a photo for the journal",
+  "@journalPickerTitle": {
+    "description": "Title of the native photo picker dialog (Windows)."
+  },
+  "journalSave": "Save",
+  "@journalSave": {
+    "description": "Editor primary action."
+  },
+  "journalDelete": "Delete entry",
+  "@journalDelete": {
+    "description": "Editor action that deletes the entry."
+  },
+  "journalDeleteConfirmTitle": "Delete this entry?",
+  "@journalDeleteConfirmTitle": {
+    "description": "Title of the delete confirmation dialog."
+  },
+  "journalDeleteConfirmBody": "The entry and its photos in the app folder will be removed.",
+  "@journalDeleteConfirmBody": {
+    "description": "Body of the delete confirmation dialog."
+  },
+  "journalDeleteConfirm": "Delete",
+  "@journalDeleteConfirm": {
+    "description": "Confirm button of the delete dialog."
+  },
+  "journalCancel": "Cancel",
+  "@journalCancel": {
+    "description": "Cancel button in journal dialogs."
+  },
+  "journalSaveFailed": "Could not save. Your changes are still here; try again.",
+  "@journalSaveFailed": {
+    "description": "Editor error when saving failed."
+  },
+  "journalEntryMissing": "This entry no longer exists.",
+  "@journalEntryMissing": {
+    "description": "Editor body when the entry was deleted elsewhere."
+  },
+  "journalDiscardTitle": "Discard changes?",
+  "@journalDiscardTitle": {
+    "description": "Title of the dialog shown when leaving the editor with unsaved changes."
+  },
+  "journalDiscardBody": "Notes, ratings and photos added here will not be kept.",
+  "@journalDiscardBody": {
+    "description": "Body of the discard-changes dialog."
+  },
+  "journalDiscard": "Discard",
+  "@journalDiscard": {
+    "description": "Confirm button of the discard-changes dialog."
+  },
+  "journalKeepEditing": "Keep editing",
+  "@journalKeepEditing": {
+    "description": "Cancel button of the discard-changes dialog."
   }
 }

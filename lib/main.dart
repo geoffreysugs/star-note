@@ -17,6 +17,8 @@ import 'core/store/store.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/journal/journal_controller.dart';
+import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/display_controller.dart';
@@ -50,6 +52,12 @@ Future<void> main() async {
       ? DisplayController(MemoryDisplayStore(), const DisplaySettings(), true)
       : DisplayController(
           DatabaseDisplayStore(userDb, legacyDirectory: storageDir),
+        );
+  final JournalController journal = userDb == null
+      ? JournalController(sessionOnly: true)
+      : JournalController(
+          store: DatabaseJournalStore(userDb),
+          media: JournalMediaStore(storageDir!),
         );
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
@@ -117,6 +125,11 @@ Future<void> main() async {
     debugPrint('Saved solar safety record not loaded: $e');
   }
   try {
+    await journal.load();
+  } on Object catch (e) {
+    debugPrint('Observing journal not loaded: $e');
+  }
+  try {
     await update.load();
   } on Object catch (e) {
     debugPrint('Saved update settings not loaded: $e');
@@ -131,6 +144,7 @@ Future<void> main() async {
       weatherService: weather,
       solarController: solar,
       updateController: update,
+      journalController: journal,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

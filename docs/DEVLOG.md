@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-18 — T3.3 日誌介面（`lib/features/journal/`）〔開發:Claude〕
+- 夜空清單每列右下加「記錄」小方框（`JournalLogButton`，1.5px 細線打勾，非圖示按鈕）：按下以 `JournalEntryBuilder.fromTonightTarget` 建一筆紀錄（夜間時段內記「現在」，否則記排程時間；月亮以當下時刻取樣、失敗退回整夜摘要；帶入目前設備與天氣），底部提示可直接「編輯」；已記錄的目標顯示「已記錄」並改為開啟那一筆。
+- `JournalController`／`JournalScope`：記憶體內新到舊清單、查詢、每月計數、已記錄目標；儲存失敗保留原清單並標 `saveFailed`；刪除紀錄或移除照片時清掉 App 自己的照片檔。`main.dart` 用 `DatabaseJournalStore(user.sqlite)`，無儲存資料夾時 `sessionOnly`。
+- `JournalPage`：清單（依觀測夜分組、搜尋）與月曆（有紀錄的夜晚標筆數、點選列出該夜）兩種檢視；新手模式顯示筆記摘要，進階模式加月相·天空亮度·S/T 評分·設備。
+- `JournalEditorPage`：時間（24 小時制，凌晨時刻歸入同一觀測夜）、視寧度／透明度 1–5（可清除，新手有白話說明）、進階天空亮度（10–25 驗證）、筆記、照片、記錄當下快照、刪除確認、未存離開確認（取消時丟掉這次新加的照片）。
+- 照片只存本機：新增原生通道 `io.starnote/media`——Windows `GetOpenFileNameW`（連結 `comdlg32.lib`），Android `ACTION_OPEN_DOCUMENT` 複製到 `cacheDir/journal_import`（40 MB 上限）；`JournalMediaStore` 再複製進 App 資料夾 `journal_media/<id>.<ext>`（先寫 `.part` 再改名），只接受 JPG/PNG/WebP/GIF/BMP，路徑檢查防止刪到資料夾外的檔案；圖片經 `RedLightFilter`。
+- 入口：導覽列工具區與窄版選單「觀測日誌」、夜空頁選單。約 85 組中英 ARB 鍵（en、zh、zh_TW）。
+- 測試：`test/features/journal/` 32 項（照片庫、格式、控制器單元測試；清單／日曆／編輯／錯誤／空狀態／導覽元件測試；360dp 中英 145%、1440px 版面；日誌與夜空頁紅光逐像素零綠藍；記錄按鈕語意 button+checked、可聚焦）。
+- 驗證：`dart format` 無差異、`flutter analyze` 0 問題、`flutter test` 832 項全過、`flutter build windows --debug` 成功（APK 由健康檢查在 `C:\star` 驗證）。
+- DESIGN.md 審美檢查：無漸層／陰影／emoji／大圓角；記錄按鈕是帳本式打勾方框而非 Material 圖示；數字用等寬字、目標名用襯線；強調色只用在「已記錄」與月曆有紀錄的日子；空狀態是一句白話說明怎麼開始，不放插圖；紅光模式逐像素零綠藍。
+- 待注意：
+  - 夜空頁在 360dp、字級 145% 時，`tonight_summary_card.dart` 的 `_TopPickChip` 列本來就會溢位（不是本任務造成），留給 T3.11 無障礙處理；本任務的測試改以單列 145% 與整頁 100% 驗證。
+  - 原生選圖需實機確認，寫進 BLOCKERS B18（不擋開發）。
+
 ## 2026-12-18 — 處理審查 64f2913 與 adcc801：讀不懂的資料列不再讓整本資料失敗或被誤刪〔開發:Claude〕
 （使用者 2026-12-18 指示：agy 週額度用完期間，由 Claude Code 開發到 19:00 再交回 agy。）
 - `DatabaseSiteStore`／`DatabaseEquipmentStore.load` 改成逐列解析，讀不懂的列（新版 App 寫入的列舉值、同步下來的資料、手動修改）跳過並記在 `unreadableRowIds`；`save` 的墓碑迴圈不碰這些列，`updated_at`／`deleted_at` 保持原樣。修正前，一列壞資料會讓 `load` 拋例外、控制器變成空 book，下一次儲存就把全部地點或設備標成已刪除。

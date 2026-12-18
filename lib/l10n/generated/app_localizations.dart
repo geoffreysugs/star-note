@@ -5189,6 +5189,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Setup & tools'**
   String get navToolsHeading;
+
+  /// Title of the observing journal page and its navigation entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing journal'**
+  String get journalTitle;
+
+  /// Journal page view switch: entries grouped by night.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get journalViewList;
+
+  /// Journal page view switch: month calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get journalViewCalendar;
+
+  /// Hint text of the journal search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search target, site, equipment or notes'**
+  String get journalSearchHint;
+
+  /// Journal page header: total entries and distinct targets.
+  ///
+  /// In en, this message translates to:
+  /// **'{entries} entries · {targets} targets'**
+  String journalSummary(int entries, int targets);
+
+  /// Journal page title when there are no entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing logged yet'**
+  String get journalEmptyTitle;
+
+  /// Journal page explanation when there are no entries.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Night list, tap Log beside a target. The time, site, equipment, Moon and sky brightness are written down for you; add notes and photos afterwards.'**
+  String get journalEmptyBody;
+
+  /// Journal list when the search has no results.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match this search.'**
+  String get journalNoMatches;
+
+  /// Journal page banner when the store could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The journal could not be read. Nothing has been changed; restart the app to try again.'**
+  String get journalLoadFailed;
+
+  /// Journal page note when there is no persistent storage.
+  ///
+  /// In en, this message translates to:
+  /// **'No app folder is available, so entries are kept only until the app closes.'**
+  String get journalSessionOnly;
+
+  /// Entry count shown in a night header of the journal list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} entries'**
+  String journalNightCount(int count);
+
+  /// Journal row placeholder when an entry has no notes.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes'**
+  String get journalNoNotes;
+
+  /// Number of photos attached to an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos'**
+  String journalPhotoCount(int count);
+
+  /// Tooltip of the journal calendar previous-month button.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get journalCalendarPrev;
+
+  /// Tooltip of the journal calendar next-month button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get journalCalendarNext;
+
+  /// Journal calendar when the selected night has no entries.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries on this night.'**
+  String get journalCalendarNoEntries;
+
+  /// Screen reader label of a journal calendar day cell.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {count} entries'**
+  String journalCalendarDaySemantics(String date, int count);
+
+  /// Button on a Night list row that logs the target in the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get journalLogAction;
+
+  /// Night list row button state when the target is already logged for that night.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get journalLoggedAction;
+
+  /// Tooltip of the Log button on a Night list row.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the observing journal'**
+  String get journalLogTooltip;
+
+  /// Tooltip of the Logged button on a Night list row.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged this night; open the entry'**
+  String get journalLoggedTooltip;
+
+  /// Snack bar after a one-tap log from the Night list.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {target} at {time}'**
+  String journalLoggedSnack(String target, String time);
+
+  /// Snack bar action opening the entry just logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get journalSnackEdit;
+
+  /// Snack bar when a one-tap log could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save to the journal.'**
+  String get journalLogFailed;
+
+  /// Title of the journal entry editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal entry'**
+  String get journalEditorTitle;
+
+  /// Editor label for the observation time.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed at'**
+  String get journalFieldTime;
+
+  /// Editor button that opens a time picker for the observation time.
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get journalChangeTime;
+
+  /// Editor label for the observing site snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get journalFieldSite;
+
+  /// Editor label for the equipment snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get journalFieldEquipment;
+
+  /// Equipment value when the entry was logged without optics.
+  ///
+  /// In en, this message translates to:
+  /// **'Naked eye'**
+  String get journalEquipmentNakedEye;
+
+  /// Equipment value when only the aperture is known.
+  ///
+  /// In en, this message translates to:
+  /// **'{aperture} mm aperture'**
+  String journalEquipmentAperture(String aperture);
+
+  /// Editor label for the Moon snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get journalFieldMoon;
+
+  /// Moon snapshot note when the Moon was down.
+  ///
+  /// In en, this message translates to:
+  /// **'below the horizon'**
+  String get journalMoonBelow;
+
+  /// Editor label for the zenith sky brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky brightness'**
+  String get journalFieldSky;
+
+  /// Sky brightness value with unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} mag/arcsec²'**
+  String journalSkyValue(String value);
+
+  /// Editor label for the weather snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get journalFieldWeather;
+
+  /// Cloud cover in the weather snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'cloud {pct}%'**
+  String journalWeatherCloud(int pct);
+
+  /// Relative humidity in the weather snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'humidity {pct}%'**
+  String journalWeatherHumidity(int pct);
+
+  /// Weather snapshot placeholder when no forecast was stored.
+  ///
+  /// In en, this message translates to:
+  /// **'No forecast was available'**
+  String get journalWeatherNone;
+
+  /// Editor heading over the automatically recorded snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded conditions'**
+  String get journalSnapshotHeading;
+
+  /// Editor label of the observer's seeing rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing'**
+  String get journalSeeingLabel;
+
+  /// Editor label of the observer's transparency rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency'**
+  String get journalTransparencyLabel;
+
+  /// Beginner explanation of the seeing rating.
+  ///
+  /// In en, this message translates to:
+  /// **'How steady were the stars? 1 is boiling, 5 is rock steady.'**
+  String get journalSeeingHint;
+
+  /// Beginner explanation of the transparency rating.
+  ///
+  /// In en, this message translates to:
+  /// **'How clear was the sky? 1 is hazy, 5 is crystal clear.'**
+  String get journalTransparencyHint;
+
+  /// Rating word for 1 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get journalRating1;
+
+  /// Rating word for 2 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Below average'**
+  String get journalRating2;
+
+  /// Rating word for 3 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get journalRating3;
+
+  /// Rating word for 4 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get journalRating4;
+
+  /// Rating word for 5 of 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get journalRating5;
+
+  /// Rating placeholder when the observer has not rated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated'**
+  String get journalRatingNone;
+
+  /// Button that removes a seeing or transparency rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get journalRatingClear;
+
+  /// Screen reader label of one rating button.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {rating} of 5'**
+  String journalRatingSemantics(String label, int rating);
+
+  /// Editor text field label for a measured sky brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky brightness (mag/arcsec²)'**
+  String get journalSkyFieldLabel;
+
+  /// Helper text under the sky brightness field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an SQM reading if you have one; prefilled with the model estimate.'**
+  String get journalSkyFieldHelp;
+
+  /// Validation error of the sky brightness field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from 10 to 25, or leave it empty.'**
+  String get journalSkyFieldError;
+
+  /// Editor label of the free-form notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get journalNotesLabel;
+
+  /// Hint text of the notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you see? Eyepiece, details, anything worth remembering.'**
+  String get journalNotesHint;
+
+  /// Editor heading of the photo attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get journalPhotosHeading;
+
+  /// Privacy note under the photo heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos stay on this device and are not uploaded.'**
+  String get journalPhotosLocalNote;
+
+  /// Button that picks a photo to attach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get journalAddPhoto;
+
+  /// Tooltip of the button removing one attached photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get journalRemovePhoto;
+
+  /// Placeholder when an attached photo file is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo file not found'**
+  String get journalPhotoMissing;
+
+  /// Error when no photo picker or app folder is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos cannot be attached on this device.'**
+  String get journalPhotoUnavailable;
+
+  /// Error when the picked file is not a supported image.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPG, PNG, WebP, GIF or BMP image.'**
+  String get journalPhotoUnsupported;
+
+  /// Error when the picked image is too large.
+  ///
+  /// In en, this message translates to:
+  /// **'That image is larger than 40 MB.'**
+  String get journalPhotoTooLarge;
+
+  /// Error when the picked image could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be read.'**
+  String get journalPhotoReadFailed;
+
+  /// Error when copying the image failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be copied into the app folder.'**
+  String get journalPhotoWriteFailed;
+
+  /// Title of the native photo picker dialog (Windows).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo for the journal'**
+  String get journalPickerTitle;
+
+  /// Editor primary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get journalSave;
+
+  /// Editor action that deletes the entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry'**
+  String get journalDelete;
+
+  /// Title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get journalDeleteConfirmTitle;
+
+  /// Body of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry and its photos in the app folder will be removed.'**
+  String get journalDeleteConfirmBody;
+
+  /// Confirm button of the delete dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get journalDeleteConfirm;
+
+  /// Cancel button in journal dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get journalCancel;
+
+  /// Editor error when saving failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Your changes are still here; try again.'**
+  String get journalSaveFailed;
+
+  /// Editor body when the entry was deleted elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry no longer exists.'**
+  String get journalEntryMissing;
+
+  /// Title of the dialog shown when leaving the editor with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get journalDiscardTitle;
+
+  /// Body of the discard-changes dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes, ratings and photos added here will not be kept.'**
+  String get journalDiscardBody;
+
+  /// Confirm button of the discard-changes dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get journalDiscard;
+
+  /// Cancel button of the discard-changes dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get journalKeepEditing;
 }
 
 class _AppLocalizationsDelegate

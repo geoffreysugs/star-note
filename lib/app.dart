@@ -13,6 +13,7 @@ import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
 import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/journal/journal_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
@@ -43,6 +44,7 @@ class StarNoteApp extends StatefulWidget {
     this.spectrumController,
     this.targetNotesController,
     this.updateController,
+    this.journalController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -85,6 +87,10 @@ class StarNoteApp extends StatefulWidget {
 
   /// In-app version check controller; in memory and unconfigured when omitted.
   final UpdateController? updateController;
+
+  /// Observing journal; in memory (no photos) when omitted. main.dart passes
+  /// one backed by `user.sqlite` and the app's media folder.
+  final JournalController? journalController;
 
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
@@ -137,6 +143,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
       (TargetNotesController(reader: widget.contentReader)..load());
   late final UpdateController _update =
       widget.updateController ?? UpdateController();
+  late final JournalController _journal =
+      widget.journalController ?? (JournalController()..load());
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -179,6 +187,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.updateController == null) {
       _update.dispose();
+    }
+    if (widget.journalController == null) {
+      _journal.dispose();
     }
     super.dispose();
   }
@@ -238,7 +249,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                           controller: _targetNotes,
                           child: UpdateScope(
                             controller: _update,
-                            child: child ?? const SizedBox.shrink(),
+                            child: JournalScope(
+                              controller: _journal,
+                              child: child ?? const SizedBox.shrink(),
+                            ),
                           ),
                         ),
                       ),

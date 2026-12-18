@@ -2789,6 +2789,267 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get navToolsHeading => '設定與工具';
+
+  @override
+  String get journalTitle => '觀測日誌';
+
+  @override
+  String get journalViewList => '列表';
+
+  @override
+  String get journalViewCalendar => '日曆';
+
+  @override
+  String get journalSearchHint => '搜尋目標、地點、設備或筆記';
+
+  @override
+  String journalSummary(int entries, int targets) {
+    return '$entries 筆紀錄 · $targets 個目標';
+  }
+
+  @override
+  String get journalEmptyTitle => '還沒有觀測紀錄';
+
+  @override
+  String get journalEmptyBody =>
+      '在夜空清單裡，按目標旁的「記錄」。時間、地點、設備、月相與天空亮度會自動記下，筆記和照片之後再補。';
+
+  @override
+  String get journalNoMatches => '沒有符合搜尋的紀錄。';
+
+  @override
+  String get journalLoadFailed => '讀不到觀測日誌。資料沒有被更動，請重新開啟 App 再試。';
+
+  @override
+  String get journalSessionOnly => '沒有可用的 App 資料夾，紀錄只會保留到關閉 App 為止。';
+
+  @override
+  String journalNightCount(int count) {
+    return '$count 筆';
+  }
+
+  @override
+  String get journalNoNotes => '沒有筆記';
+
+  @override
+  String journalPhotoCount(int count) {
+    return '$count 張照片';
+  }
+
+  @override
+  String get journalCalendarPrev => '上個月';
+
+  @override
+  String get journalCalendarNext => '下個月';
+
+  @override
+  String get journalCalendarNoEntries => '這晚沒有紀錄。';
+
+  @override
+  String journalCalendarDaySemantics(String date, int count) {
+    return '$date，$count 筆紀錄';
+  }
+
+  @override
+  String get journalLogAction => '記錄';
+
+  @override
+  String get journalLoggedAction => '已記錄';
+
+  @override
+  String get journalLogTooltip => '記入觀測日誌';
+
+  @override
+  String get journalLoggedTooltip => '這晚已記錄，開啟紀錄';
+
+  @override
+  String journalLoggedSnack(String target, String time) {
+    return '已記錄 $target（$time）';
+  }
+
+  @override
+  String get journalSnackEdit => '編輯';
+
+  @override
+  String get journalLogFailed => '無法寫入觀測日誌。';
+
+  @override
+  String get journalEditorTitle => '觀測紀錄';
+
+  @override
+  String get journalFieldTime => '觀測時間';
+
+  @override
+  String get journalChangeTime => '修改時間';
+
+  @override
+  String get journalFieldSite => '地點';
+
+  @override
+  String get journalFieldEquipment => '設備';
+
+  @override
+  String get journalEquipmentNakedEye => '肉眼';
+
+  @override
+  String journalEquipmentAperture(String aperture) {
+    return '口徑 $aperture mm';
+  }
+
+  @override
+  String get journalFieldMoon => '月亮';
+
+  @override
+  String get journalMoonBelow => '在地平線下';
+
+  @override
+  String get journalFieldSky => '天空亮度';
+
+  @override
+  String journalSkyValue(String value) {
+    return '$value mag/arcsec²';
+  }
+
+  @override
+  String get journalFieldWeather => '天氣';
+
+  @override
+  String journalWeatherCloud(int pct) {
+    return '雲量 $pct%';
+  }
+
+  @override
+  String journalWeatherHumidity(int pct) {
+    return '濕度 $pct%';
+  }
+
+  @override
+  String get journalWeatherNone => '當時沒有天氣預報';
+
+  @override
+  String get journalSnapshotHeading => '當時條件';
+
+  @override
+  String get journalSeeingLabel => '視寧度';
+
+  @override
+  String get journalTransparencyLabel => '透明度';
+
+  @override
+  String get journalSeeingHint => '星點穩不穩？1 是一直抖動，5 是非常穩定。';
+
+  @override
+  String get journalTransparencyHint => '天空通不通透？1 是霧濛濛，5 是非常清澈。';
+
+  @override
+  String get journalRating1 => '很差';
+
+  @override
+  String get journalRating2 => '偏差';
+
+  @override
+  String get journalRating3 => '普通';
+
+  @override
+  String get journalRating4 => '好';
+
+  @override
+  String get journalRating5 => '極好';
+
+  @override
+  String get journalRatingNone => '未評分';
+
+  @override
+  String get journalRatingClear => '清除';
+
+  @override
+  String journalRatingSemantics(String label, int rating) {
+    return '$label $rating 分（滿分 5）';
+  }
+
+  @override
+  String get journalSkyFieldLabel => '天空亮度（mag/arcsec²）';
+
+  @override
+  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算。';
+
+  @override
+  String get journalSkyFieldError => '請輸入 10 到 25 之間的數值，或留空。';
+
+  @override
+  String get journalNotesLabel => '筆記';
+
+  @override
+  String get journalNotesHint => '看到了什麼？目鏡、細節、值得記下的事。';
+
+  @override
+  String get journalPhotosHeading => '照片';
+
+  @override
+  String get journalPhotosLocalNote => '照片只存在這台裝置，不會上傳。';
+
+  @override
+  String get journalAddPhoto => '附加照片';
+
+  @override
+  String get journalRemovePhoto => '移除照片';
+
+  @override
+  String get journalPhotoMissing => '找不到照片檔';
+
+  @override
+  String get journalPhotoUnavailable => '這台裝置無法附加照片。';
+
+  @override
+  String get journalPhotoUnsupported => '請選 JPG、PNG、WebP、GIF 或 BMP 圖片。';
+
+  @override
+  String get journalPhotoTooLarge => '圖片超過 40 MB。';
+
+  @override
+  String get journalPhotoReadFailed => '讀不到這張圖片。';
+
+  @override
+  String get journalPhotoWriteFailed => '無法把圖片複製進 App 資料夾。';
+
+  @override
+  String get journalPickerTitle => '選擇要附在日誌的照片';
+
+  @override
+  String get journalSave => '儲存';
+
+  @override
+  String get journalDelete => '刪除紀錄';
+
+  @override
+  String get journalDeleteConfirmTitle => '刪除這筆紀錄？';
+
+  @override
+  String get journalDeleteConfirmBody => '紀錄和 App 資料夾中的照片都會刪除。';
+
+  @override
+  String get journalDeleteConfirm => '刪除';
+
+  @override
+  String get journalCancel => '取消';
+
+  @override
+  String get journalSaveFailed => '儲存失敗。修改內容還在，請再試一次。';
+
+  @override
+  String get journalEntryMissing => '這筆紀錄已不存在。';
+
+  @override
+  String get journalDiscardTitle => '放棄修改？';
+
+  @override
+  String get journalDiscardBody => '這次填的筆記、評分和新照片都不會保留。';
+
+  @override
+  String get journalDiscard => '放棄';
+
+  @override
+  String get journalKeepEditing => '繼續編輯';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5575,4 +5836,265 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get navToolsHeading => '設定與工具';
+
+  @override
+  String get journalTitle => '觀測日誌';
+
+  @override
+  String get journalViewList => '列表';
+
+  @override
+  String get journalViewCalendar => '日曆';
+
+  @override
+  String get journalSearchHint => '搜尋目標、地點、設備或筆記';
+
+  @override
+  String journalSummary(int entries, int targets) {
+    return '$entries 筆紀錄 · $targets 個目標';
+  }
+
+  @override
+  String get journalEmptyTitle => '還沒有觀測紀錄';
+
+  @override
+  String get journalEmptyBody =>
+      '在夜空清單裡，按目標旁的「記錄」。時間、地點、設備、月相與天空亮度會自動記下，筆記和照片之後再補。';
+
+  @override
+  String get journalNoMatches => '沒有符合搜尋的紀錄。';
+
+  @override
+  String get journalLoadFailed => '讀不到觀測日誌。資料沒有被更動，請重新開啟 App 再試。';
+
+  @override
+  String get journalSessionOnly => '沒有可用的 App 資料夾，紀錄只會保留到關閉 App 為止。';
+
+  @override
+  String journalNightCount(int count) {
+    return '$count 筆';
+  }
+
+  @override
+  String get journalNoNotes => '沒有筆記';
+
+  @override
+  String journalPhotoCount(int count) {
+    return '$count 張照片';
+  }
+
+  @override
+  String get journalCalendarPrev => '上個月';
+
+  @override
+  String get journalCalendarNext => '下個月';
+
+  @override
+  String get journalCalendarNoEntries => '這晚沒有紀錄。';
+
+  @override
+  String journalCalendarDaySemantics(String date, int count) {
+    return '$date，$count 筆紀錄';
+  }
+
+  @override
+  String get journalLogAction => '記錄';
+
+  @override
+  String get journalLoggedAction => '已記錄';
+
+  @override
+  String get journalLogTooltip => '記入觀測日誌';
+
+  @override
+  String get journalLoggedTooltip => '這晚已記錄，開啟紀錄';
+
+  @override
+  String journalLoggedSnack(String target, String time) {
+    return '已記錄 $target（$time）';
+  }
+
+  @override
+  String get journalSnackEdit => '編輯';
+
+  @override
+  String get journalLogFailed => '無法寫入觀測日誌。';
+
+  @override
+  String get journalEditorTitle => '觀測紀錄';
+
+  @override
+  String get journalFieldTime => '觀測時間';
+
+  @override
+  String get journalChangeTime => '修改時間';
+
+  @override
+  String get journalFieldSite => '地點';
+
+  @override
+  String get journalFieldEquipment => '設備';
+
+  @override
+  String get journalEquipmentNakedEye => '肉眼';
+
+  @override
+  String journalEquipmentAperture(String aperture) {
+    return '口徑 $aperture mm';
+  }
+
+  @override
+  String get journalFieldMoon => '月亮';
+
+  @override
+  String get journalMoonBelow => '在地平線下';
+
+  @override
+  String get journalFieldSky => '天空亮度';
+
+  @override
+  String journalSkyValue(String value) {
+    return '$value mag/arcsec²';
+  }
+
+  @override
+  String get journalFieldWeather => '天氣';
+
+  @override
+  String journalWeatherCloud(int pct) {
+    return '雲量 $pct%';
+  }
+
+  @override
+  String journalWeatherHumidity(int pct) {
+    return '濕度 $pct%';
+  }
+
+  @override
+  String get journalWeatherNone => '當時沒有天氣預報';
+
+  @override
+  String get journalSnapshotHeading => '當時條件';
+
+  @override
+  String get journalSeeingLabel => '視寧度';
+
+  @override
+  String get journalTransparencyLabel => '透明度';
+
+  @override
+  String get journalSeeingHint => '星點穩不穩？1 是一直抖動，5 是非常穩定。';
+
+  @override
+  String get journalTransparencyHint => '天空通不通透？1 是霧濛濛，5 是非常清澈。';
+
+  @override
+  String get journalRating1 => '很差';
+
+  @override
+  String get journalRating2 => '偏差';
+
+  @override
+  String get journalRating3 => '普通';
+
+  @override
+  String get journalRating4 => '好';
+
+  @override
+  String get journalRating5 => '極好';
+
+  @override
+  String get journalRatingNone => '未評分';
+
+  @override
+  String get journalRatingClear => '清除';
+
+  @override
+  String journalRatingSemantics(String label, int rating) {
+    return '$label $rating 分（滿分 5）';
+  }
+
+  @override
+  String get journalSkyFieldLabel => '天空亮度（mag/arcsec²）';
+
+  @override
+  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算。';
+
+  @override
+  String get journalSkyFieldError => '請輸入 10 到 25 之間的數值，或留空。';
+
+  @override
+  String get journalNotesLabel => '筆記';
+
+  @override
+  String get journalNotesHint => '看到了什麼？目鏡、細節、值得記下的事。';
+
+  @override
+  String get journalPhotosHeading => '照片';
+
+  @override
+  String get journalPhotosLocalNote => '照片只存在這台裝置，不會上傳。';
+
+  @override
+  String get journalAddPhoto => '附加照片';
+
+  @override
+  String get journalRemovePhoto => '移除照片';
+
+  @override
+  String get journalPhotoMissing => '找不到照片檔';
+
+  @override
+  String get journalPhotoUnavailable => '這台裝置無法附加照片。';
+
+  @override
+  String get journalPhotoUnsupported => '請選 JPG、PNG、WebP、GIF 或 BMP 圖片。';
+
+  @override
+  String get journalPhotoTooLarge => '圖片超過 40 MB。';
+
+  @override
+  String get journalPhotoReadFailed => '讀不到這張圖片。';
+
+  @override
+  String get journalPhotoWriteFailed => '無法把圖片複製進 App 資料夾。';
+
+  @override
+  String get journalPickerTitle => '選擇要附在日誌的照片';
+
+  @override
+  String get journalSave => '儲存';
+
+  @override
+  String get journalDelete => '刪除紀錄';
+
+  @override
+  String get journalDeleteConfirmTitle => '刪除這筆紀錄？';
+
+  @override
+  String get journalDeleteConfirmBody => '紀錄和 App 資料夾中的照片都會刪除。';
+
+  @override
+  String get journalDeleteConfirm => '刪除';
+
+  @override
+  String get journalCancel => '取消';
+
+  @override
+  String get journalSaveFailed => '儲存失敗。修改內容還在，請再試一次。';
+
+  @override
+  String get journalEntryMissing => '這筆紀錄已不存在。';
+
+  @override
+  String get journalDiscardTitle => '放棄修改？';
+
+  @override
+  String get journalDiscardBody => '這次填的筆記、評分和新照片都不會保留。';
+
+  @override
+  String get journalDiscard => '放棄';
+
+  @override
+  String get journalKeepEditing => '繼續編輯';
 }

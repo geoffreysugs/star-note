@@ -1,5 +1,6 @@
 #include "flutter_window.h"
 
+#include <commdlg.h>
 #include <knownfolders.h>
 #include <shellapi.h>
 #include <shlobj.h>
@@ -193,6 +194,69 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
+  // Journal photo picker: a plain read-only open-file dialog. The chosen file
+  // is never modified; Dart copies it into the app's journal_media folder.
+  media_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "io.starnote/media",
+          &flutter::StandardMethodCodec::GetInstance());
+  media_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() != "pickImage") {
+          result->NotImplemented();
+          return;
+        }
+        std::wstring title = L"Star Note";
+        if (const auto* map =
+                std::get_if<flutter::EncodableMap>(call.arguments())) {
+          auto it = map->find(flutter::EncodableValue("title"));
+          if (it != map->end()) {
+            if (const auto* val = std::get_if<std::string>(&it->second)) {
+              std::wstring wide = Utf8ToWide(*val);
+              if (!wide.empty()) {
+                title = wide;
+              }
+            }
+          }
+        }
+        // 32K wide chars covers long (\\?\) paths.
+        std::wstring buffer(32768, L'\0');
+        OPENFILENAMEW ofn = {};
+        ofn.lStructSize = sizeof(ofn);
+        ofn.hwndOwner = GetHandle();
+        ofn.lpstrFilter =
+            L"Images (*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp)\0"
+            L"*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp\0\0";
+        ofn.nFilterIndex = 1;
+        ofn.lpstrFile = buffer.data();
+        ofn.nMaxFile = static_cast<DWORD>(buffer.size());
+        ofn.lpstrTitle = title.c_str();
+        ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY |
+                    OFN_NOCHANGEDIR | OFN_EXPLORER;
+        if (!GetOpenFileNameW(&ofn)) {
+          DWORD err = CommDlgExtendedError();
+          if (err == 0) {
+            // User cancelled.
+            result->Success();
+          } else {
+            result->Error("unavailable", "Open file dialog failed");
+          }
+          return;
+        }
+        std::string path = WideToUtf8(buffer.c_str());
+        if (path.empty()) {
+          result->Error("unavailable", "Selected path is not valid UTF-16");
+          return;
+        }
+        flutter::EncodableMap picked;
+        picked[flutter::EncodableValue("path")] = flutter::EncodableValue(path);
+        picked[flutter::EncodableValue("temporary")] =
+            flutter::EncodableValue(false);
+        result->Success(flutter::EncodableValue(picked));
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -208,6 +272,10 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (media_channel_) {
+    media_channel_->SetMethodCallHandler(nullptr);
+    media_channel_ = nullptr;
+  }
   if (export_channel_) {
     export_channel_->SetMethodCallHandler(nullptr);
     export_channel_ = nullptr;

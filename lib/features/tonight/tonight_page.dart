@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/export/export.dart';
 import '../../core/geo/observing_site.dart';
+import '../../core/journal/journal_entry.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -16,6 +17,10 @@ import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/equipment_presets_l10n.dart';
 import '../equipment/setup_wizard_page.dart';
+import '../journal/journal_controller.dart';
+import '../journal/journal_editor_page.dart';
+import '../journal/journal_format.dart';
+import '../journal/journal_page.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
@@ -138,9 +143,15 @@ class _TonightPageState extends State<TonightPage> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final SiteController sites = LocationScope.of(context).sites;
     final EquipmentController equipment = EquipmentScope.of(context);
+    final JournalController? journal = JournalScope.maybeOf(context);
 
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[sites, equipment, _controller]),
+      listenable: Listenable.merge(<Listenable>[
+        sites,
+        equipment,
+        _controller,
+        ?journal,
+      ]),
       builder: (BuildContext context, Widget? _) {
         final ObservingSite? site = sites.value.selected;
         final EquipmentBook eqBook = equipment.value;
@@ -291,6 +302,13 @@ class _TonightPageState extends State<TonightPage> {
                                     const DisplayPage(),
                               ),
                             );
+                          case _HeaderAction.journal:
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (BuildContext _) =>
+                                    const JournalPage(),
+                              ),
+                            );
                           case _HeaderAction.wizard:
                             Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -351,6 +369,14 @@ class _TonightPageState extends State<TonightPage> {
                                 ),
                               const PopupMenuDivider(),
                             ],
+                            if (journal != null)
+                              PopupMenuItem<_HeaderAction>(
+                                key: const ValueKey<String>(
+                                  'tonight-menu-journal',
+                                ),
+                                value: _HeaderAction.journal,
+                                child: Text(l10n.journalTitle),
+                              ),
                             PopupMenuItem<_HeaderAction>(
                               value: _HeaderAction.wizard,
                               child: Text(l10n.homeOpenWizard),
@@ -400,6 +426,7 @@ enum _HeaderAction {
   locations,
   equipment,
   display,
+  journal,
   wizard,
   ephemeris,
 }
@@ -525,6 +552,78 @@ class _TonightBody extends StatelessWidget {
   final ExportWriter? exportWriter;
   final Future<PdfFontBundle> Function()? pdfFontsLoader;
 
+  static void _openEntry(NavigatorState navigator, String id) {
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext _) => JournalEditorPage(entryId: id),
+        ),
+      ),
+    );
+  }
+
+  /// One-tap journal log: opens the existing entry for this night, or
+  /// records a new one with the plan's context and offers to edit it.
+  Future<void> _logTarget(
+    BuildContext context,
+    JournalController journal,
+    TonightPlan plan,
+    PlannedTarget target,
+  ) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final NavigatorState navigator = Navigator.of(context);
+    final JournalEntry? existing = journal.entryForTarget(
+      target.candidate.id,
+      plan.eveningDate,
+    );
+    if (existing != null) {
+      _openEntry(navigator, existing.id);
+      return;
+    }
+    final JournalEntry? saved = await journal.quickLog(
+      plan: plan,
+      target: target,
+      equipment: equipmentBook.selected,
+      weatherForecast: state.weatherEnabled
+          ? state.weatherResult?.forecast
+          : null,
+    );
+    if (!context.mounted) {
+      return;
+    }
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(
+      context,
+    );
+    if (messenger == null) {
+      return;
+    }
+    messenger.hideCurrentSnackBar();
+    if (saved == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.journalLogFailed)));
+      return;
+    }
+    messenger.showSnackBar(
+      SnackBar(
+        key: const ValueKey<String>('tonight-logged-snack'),
+        content: Text(
+          l10n.journalLoggedSnack(
+            TonightFormat.displayName(target.candidate, l10n, locale),
+            JournalFormat.localClock(saved),
+          ),
+        ),
+        action: SnackBarAction(
+          label: l10n.journalSnackEdit,
+          onPressed: () {
+            if (navigator.mounted) {
+              _openEntry(navigator, saved.id);
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -540,6 +639,7 @@ class _TonightBody extends StatelessWidget {
     );
     final LocalDate activeDate = state.eveningDate ?? todayLocal;
     final bool isTonight = activeDate == todayLocal;
+    final JournalController? journal = JournalScope.maybeOf(context);
 
     return Center(
       child: ConstrainedBox(
@@ -693,6 +793,17 @@ class _TonightBody extends StatelessWidget {
                         experienceLevel: equipmentBook.experienceLevel,
                         selected: target.candidate.id == state.selectedTargetId,
                         now: now,
+                        logged:
+                            journal?.entryForTarget(
+                              target.candidate.id,
+                              plan.eveningDate,
+                            ) !=
+                            null,
+                        onLog: journal == null
+                            ? null
+                            : () => unawaited(
+                                _logTarget(context, journal, plan, target),
+                              ),
                         onTap: () {
                           controller.selectTarget(target.candidate.id);
                           Navigator.of(context).push(

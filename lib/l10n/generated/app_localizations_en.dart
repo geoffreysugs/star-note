@@ -2905,4 +2905,279 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navToolsHeading => 'Setup & tools';
+
+  @override
+  String get journalTitle => 'Observing journal';
+
+  @override
+  String get journalViewList => 'List';
+
+  @override
+  String get journalViewCalendar => 'Calendar';
+
+  @override
+  String get journalSearchHint => 'Search target, site, equipment or notes';
+
+  @override
+  String journalSummary(int entries, int targets) {
+    return '$entries entries · $targets targets';
+  }
+
+  @override
+  String get journalEmptyTitle => 'Nothing logged yet';
+
+  @override
+  String get journalEmptyBody =>
+      'In the Night list, tap Log beside a target. The time, site, equipment, Moon and sky brightness are written down for you; add notes and photos afterwards.';
+
+  @override
+  String get journalNoMatches => 'No entries match this search.';
+
+  @override
+  String get journalLoadFailed =>
+      'The journal could not be read. Nothing has been changed; restart the app to try again.';
+
+  @override
+  String get journalSessionOnly =>
+      'No app folder is available, so entries are kept only until the app closes.';
+
+  @override
+  String journalNightCount(int count) {
+    return '$count entries';
+  }
+
+  @override
+  String get journalNoNotes => 'No notes';
+
+  @override
+  String journalPhotoCount(int count) {
+    return '$count photos';
+  }
+
+  @override
+  String get journalCalendarPrev => 'Previous month';
+
+  @override
+  String get journalCalendarNext => 'Next month';
+
+  @override
+  String get journalCalendarNoEntries => 'No entries on this night.';
+
+  @override
+  String journalCalendarDaySemantics(String date, int count) {
+    return '$date, $count entries';
+  }
+
+  @override
+  String get journalLogAction => 'Log';
+
+  @override
+  String get journalLoggedAction => 'Logged';
+
+  @override
+  String get journalLogTooltip => 'Add to the observing journal';
+
+  @override
+  String get journalLoggedTooltip => 'Logged this night; open the entry';
+
+  @override
+  String journalLoggedSnack(String target, String time) {
+    return 'Logged $target at $time';
+  }
+
+  @override
+  String get journalSnackEdit => 'Edit';
+
+  @override
+  String get journalLogFailed => 'Could not save to the journal.';
+
+  @override
+  String get journalEditorTitle => 'Journal entry';
+
+  @override
+  String get journalFieldTime => 'Observed at';
+
+  @override
+  String get journalChangeTime => 'Change time';
+
+  @override
+  String get journalFieldSite => 'Site';
+
+  @override
+  String get journalFieldEquipment => 'Equipment';
+
+  @override
+  String get journalEquipmentNakedEye => 'Naked eye';
+
+  @override
+  String journalEquipmentAperture(String aperture) {
+    return '$aperture mm aperture';
+  }
+
+  @override
+  String get journalFieldMoon => 'Moon';
+
+  @override
+  String get journalMoonBelow => 'below the horizon';
+
+  @override
+  String get journalFieldSky => 'Sky brightness';
+
+  @override
+  String journalSkyValue(String value) {
+    return '$value mag/arcsec²';
+  }
+
+  @override
+  String get journalFieldWeather => 'Weather';
+
+  @override
+  String journalWeatherCloud(int pct) {
+    return 'cloud $pct%';
+  }
+
+  @override
+  String journalWeatherHumidity(int pct) {
+    return 'humidity $pct%';
+  }
+
+  @override
+  String get journalWeatherNone => 'No forecast was available';
+
+  @override
+  String get journalSnapshotHeading => 'Recorded conditions';
+
+  @override
+  String get journalSeeingLabel => 'Seeing';
+
+  @override
+  String get journalTransparencyLabel => 'Transparency';
+
+  @override
+  String get journalSeeingHint =>
+      'How steady were the stars? 1 is boiling, 5 is rock steady.';
+
+  @override
+  String get journalTransparencyHint =>
+      'How clear was the sky? 1 is hazy, 5 is crystal clear.';
+
+  @override
+  String get journalRating1 => 'Poor';
+
+  @override
+  String get journalRating2 => 'Below average';
+
+  @override
+  String get journalRating3 => 'Average';
+
+  @override
+  String get journalRating4 => 'Good';
+
+  @override
+  String get journalRating5 => 'Excellent';
+
+  @override
+  String get journalRatingNone => 'Not rated';
+
+  @override
+  String get journalRatingClear => 'Clear';
+
+  @override
+  String journalRatingSemantics(String label, int rating) {
+    return '$label $rating of 5';
+  }
+
+  @override
+  String get journalSkyFieldLabel => 'Sky brightness (mag/arcsec²)';
+
+  @override
+  String get journalSkyFieldHelp =>
+      'Enter an SQM reading if you have one; prefilled with the model estimate.';
+
+  @override
+  String get journalSkyFieldError =>
+      'Enter a value from 10 to 25, or leave it empty.';
+
+  @override
+  String get journalNotesLabel => 'Notes';
+
+  @override
+  String get journalNotesHint =>
+      'What did you see? Eyepiece, details, anything worth remembering.';
+
+  @override
+  String get journalPhotosHeading => 'Photos';
+
+  @override
+  String get journalPhotosLocalNote =>
+      'Photos stay on this device and are not uploaded.';
+
+  @override
+  String get journalAddPhoto => 'Add photo';
+
+  @override
+  String get journalRemovePhoto => 'Remove photo';
+
+  @override
+  String get journalPhotoMissing => 'Photo file not found';
+
+  @override
+  String get journalPhotoUnavailable =>
+      'Photos cannot be attached on this device.';
+
+  @override
+  String get journalPhotoUnsupported =>
+      'Choose a JPG, PNG, WebP, GIF or BMP image.';
+
+  @override
+  String get journalPhotoTooLarge => 'That image is larger than 40 MB.';
+
+  @override
+  String get journalPhotoReadFailed => 'The image could not be read.';
+
+  @override
+  String get journalPhotoWriteFailed =>
+      'The image could not be copied into the app folder.';
+
+  @override
+  String get journalPickerTitle => 'Choose a photo for the journal';
+
+  @override
+  String get journalSave => 'Save';
+
+  @override
+  String get journalDelete => 'Delete entry';
+
+  @override
+  String get journalDeleteConfirmTitle => 'Delete this entry?';
+
+  @override
+  String get journalDeleteConfirmBody =>
+      'The entry and its photos in the app folder will be removed.';
+
+  @override
+  String get journalDeleteConfirm => 'Delete';
+
+  @override
+  String get journalCancel => 'Cancel';
+
+  @override
+  String get journalSaveFailed =>
+      'Could not save. Your changes are still here; try again.';
+
+  @override
+  String get journalEntryMissing => 'This entry no longer exists.';
+
+  @override
+  String get journalDiscardTitle => 'Discard changes?';
+
+  @override
+  String get journalDiscardBody =>
+      'Notes, ratings and photos added here will not be kept.';
+
+  @override
+  String get journalDiscard => 'Discard';
+
+  @override
+  String get journalKeepEditing => 'Keep editing';
 }

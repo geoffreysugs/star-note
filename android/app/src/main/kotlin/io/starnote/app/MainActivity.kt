@@ -25,6 +25,10 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val REQ_CODE_LOCATION = 1042
         private const val REQ_CODE_EXPORT_DOCUMENT = 1043
+        private const val REQ_CODE_PICK_IMAGE = 1044
+        // Matches JournalMediaStore.defaultMaxBytes on the Dart side.
+        private const val MAX_IMPORT_BYTES = 40L * 1024L * 1024L
+        private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp")
         private const val PREFS_LOCATION = "starnote_location"
         private const val KEY_ASKED_BEFORE = "asked_before"
         private const val DEFAULT_TIMEOUT_MS = 15_000L
@@ -40,6 +44,7 @@ class MainActivity : FlutterActivity() {
     private var pendingExportResult: MethodChannel.Result? = null
     private var pendingExportBytes: ByteArray? = null
     private var pendingExportFileName: String? = null
+    private var pendingPickResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -106,6 +111,117 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        // Journal photo picker (lib/features/journal/journal_media.dart). Uses
+        // ACTION_OPEN_DOCUMENT so no storage permission is needed; the picked
+        // image is copied to cacheDir and Dart moves it into journal_media.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/media")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "pickImage" -> handlePickImage(result)
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun handlePickImage(result: MethodChannel.Result) {
+        if (pendingPickResult != null) {
+            result.error("busy", "A photo picker is already open", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "image/*"
+        }
+        pendingPickResult = result
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_CODE_PICK_IMAGE)
+        } catch (e: Exception) {
+            pendingPickResult = null
+            result.error("unavailable", e.message ?: "Could not open photo picker", null)
+        }
+    }
+
+    private fun imageExtension(uri: Uri): String? {
+        val name = queryDisplayName(uri)
+        val fromName = name?.substringAfterLast('.', "")?.lowercase()
+        if (!fromName.isNullOrEmpty() && fromName in IMAGE_EXTENSIONS) {
+            return fromName
+        }
+        return when (contentResolver.getType(uri)?.lowercase()) {
+            "image/jpeg", "image/jpg" -> "jpg"
+            "image/png" -> "png"
+            "image/webp" -> "webp"
+            "image/gif" -> "gif"
+            "image/bmp", "image/x-ms-bmp" -> "bmp"
+            else -> null
+        }
+    }
+
+    private fun finishPickImage(callback: MethodChannel.Result, uri: Uri?) {
+        if (uri == null) {
+            callback.success(null)
+            return
+        }
+        Thread {
+            try {
+                val ext = imageExtension(uri)
+                if (ext == null) {
+                    mainHandler.post {
+                        callback.error("unsupported_type", "Unsupported image type", null)
+                    }
+                    return@Thread
+                }
+                val dir = java.io.File(cacheDir, "journal_import")
+                if (!dir.exists() && !dir.mkdirs()) {
+                    throw java.io.IOException("Cannot create import folder")
+                }
+                val target = java.io.File(dir, "pick-${System.currentTimeMillis()}.$ext")
+                var total = 0L
+                var tooLarge = false
+                val input = contentResolver.openInputStream(uri)
+                    ?: throw java.io.IOException("Unable to open picked image")
+                input.use { inp ->
+                    target.outputStream().use { out ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = inp.read(buf)
+                            if (n < 0) break
+                            total += n
+                            if (total > MAX_IMPORT_BYTES) {
+                                tooLarge = true
+                                break
+                            }
+                            out.write(buf, 0, n)
+                        }
+                    }
+                }
+                if (tooLarge) {
+                    target.delete()
+                    mainHandler.post {
+                        callback.error("too_large", "Picked image is too large", null)
+                    }
+                    return@Thread
+                }
+                mainHandler.post {
+                    callback.success(
+                        mapOf(
+                            "path" to target.absolutePath,
+                            "temporary" to true,
+                        ),
+                    )
+                }
+            } catch (e: SecurityException) {
+                mainHandler.post {
+                    callback.error("access_denied", e.message ?: "Access denied", null)
+                }
+            } catch (e: Exception) {
+                mainHandler.post {
+                    callback.error("read_failed", e.message ?: "Could not read image", null)
+                }
+            }
+        }.start()
     }
 
     override fun onDestroy() {
@@ -116,6 +232,7 @@ class MainActivity : FlutterActivity() {
         pendingExportResult = null
         pendingExportBytes = null
         pendingExportFileName = null
+        pendingPickResult = null
         super.onDestroy()
     }
 
@@ -463,6 +580,13 @@ class MainActivity : FlutterActivity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_CODE_PICK_IMAGE) {
+            val pickCallback = pendingPickResult ?: return
+            pendingPickResult = null
+            val picked = if (resultCode == Activity.RESULT_OK) data?.data else null
+            finishPickImage(pickCallback, picked)
+            return
+        }
         if (requestCode != REQ_CODE_EXPORT_DOCUMENT) {
             return
         }
