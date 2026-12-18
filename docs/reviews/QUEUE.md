@@ -88,3 +88,4 @@
 - [x] 64f2913 T3.1 使用者資料庫 user.sqlite（drift 四資料表、schemaVersion 與舊 JSON 匯入） [important] → 2026-12-15-64f2913.md
 - [x] adcc801 T3.2 觀測日誌核心（lib/core/journal/、TonightPlan 一鍵建立、查詢與 user.sqlite v1→v2 遷移） [important] → 2026-12-15-adcc801.md
 - [ ] 5840694 處理審查 64f2913、adcc801（user.sqlite 讀不懂的列跳過且不標墓碑、未知經驗等級退回、ObservingSite.fromStoredFields 共用時區規則、日誌時間截到毫秒、日誌壞列跳過與覆寫；Claude Code 代開發） [important]
+- [ ] f2d8931 T3.3 日誌介面（lib/features/journal/、夜空清單「記錄」打勾、日誌列表與月曆、編輯頁、本機照片原生通道 io.starnote/media（windows/runner/flutter_window.cpp、MainActivity.kt）、app_shell／tonight_page 入口、l10n、test/features/journal/；Claude Code 代開發）
