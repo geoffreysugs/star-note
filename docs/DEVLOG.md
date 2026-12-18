@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-18 — T3.4a 成就與統計核心〔調整〕〔開發:Claude〕
+- 〔調整〕T3.4 拆成 T3.4a（核心＋資料＋測試，本次）與 T3.4b（統計頁 UI、入口、l10n），原因：Herschel 400 資料需要查證來源，核心與畫面分開各自完整驗證。
+- `lib/core/journal/achievements.dart`：`AchievementReport.compute(entries, today:)` 純函式，每次由日誌重算（不存任何成就狀態，刪改紀錄或日後同步都會自動反映）。同 id 的紀錄只算一次（後者為準）；同一目標重複觀測只算一項進度，但累計 `observationCount`；「首次觀測」取最早時間、同時刻以 id 決定，與輸入順序無關。
+  - 梅西耶 110／Caldwell 109：優先用 `JournalTarget.messierNumber`／`caldwellNumber`，沒有時讀 `M 31`、`C14` 這類手打名稱（`C/2023 A3` 彗星不會誤判）。
+  - Herschel 400：由 id `NGC0040` 或名稱 `NGC 891` 取 NGC 號（`NGC5194A` 這類帶字尾的視為別的天體）。
+  - 光譜型：`SpectralTypeParser.primaryClass`，碳星、WR、白矮星、sd 不算。
+  - 太陽連續觀測：觀測種類為 solar 或目標為 `body:sun` 的紀錄；日期用觀測地當地日曆日（不套 06:00 夜晚分界，清晨看太陽算當天），未知時區用經度平太陽時；`SolarStreak` 給最長連續（含起訖）、目前連續（最後一天是今天或昨天才算仍在進行）、里程碑 3/7/14/30 天。
+- `lib/core/journal/herschel_400.dart`：400 列。來源：英文與義大利文 Wikipedia 表格（相同，399 列，含 NGC 7814）＋天文聯盟（AL）網頁說明「手冊版是 NGC 1750、網站版是 NGC 7814」→ 兩者都收，湊滿 400，用手冊或網站清單的人都能完成。雙號列 650/651（M76）、2371/2372、4038/4039 任一號都算。
+  - 7 列在 OpenNGC 是 Dup（App 目錄只保留被指向的那筆，所以夜空清單記錄時會用那個 id）：2244→2239、2527→2520、3190→3189、3912→3899、4665→4664、6885→6882、7296→7295（取自 OpenNGC NGC.csv 的 Dup 列 NGC 欄；6885 那列只從摘要讀到，與 6882/6885 為同一星團的常見說法一致）。所以記錄一次 NGC 6882 會同時算 6882 與 6885 兩列。測試驗證每列都能在 `assets/data/dso.json` 找到可記錄的 id，且沒有多餘的對應號。
+- `lib/core/journal/journal_statistics.dart`：總筆數、不同目標、觀測夜、地點（有 siteId 用 id，否則名稱＋座標到小數 3 位）、附照片筆數、最長連續觀測夜、各分類目標數、各觀測種類筆數、每月筆數與夜數、最常觀測（先比夜數再比筆數）、平均視寧度／透明度、最暗天空（mag/arcsec² 最大）與來源紀錄。
+- 測試：`test/core/journal/achievements_test.dart` 27 項（Herschel 資料完整與目錄對應、比對規則與手打名稱、空日誌、重複觀測、同 id 去重、輸入順序無關、完成 110 項與完成日、一個天體同時算 Caldwell 與 Herschel、Dup 對應、光譜型、刪除後重算、連續觀測跨月跨年與閏日、同長取早、清晨看太陽、統計各欄位與跨年月份）。
+- 驗證：`dart format` 無差異、`flutter analyze` 0 問題、`flutter test` 859 項全過、`flutter build windows --debug` 成功。
+- 待注意：
+  - Herschel 400 第 400 列的取捨（NGC 1750＋NGC 7814 並收）請審查者確認；若日後取得 AL 清單全文，再核對一次。
+  - 曾試著寫小腳本解析 AL 的 PDF 清單，但執行被權限擋下，已刪除；AL 清單全文仍未直接核對。
+  - 下一步 T3.4b：統計頁與入口。
+
 ## 2026-12-18 — T3.3 日誌介面（`lib/features/journal/`）〔開發:Claude〕
 - 夜空清單每列右下加「記錄」小方框（`JournalLogButton`，1.5px 細線打勾，非圖示按鈕）：按下以 `JournalEntryBuilder.fromTonightTarget` 建一筆紀錄（夜間時段內記「現在」，否則記排程時間；月亮以當下時刻取樣、失敗退回整夜摘要；帶入目前設備與天氣），底部提示可直接「編輯」；已記錄的目標顯示「已記錄」並改為開啟那一筆。
 - `JournalController`／`JournalScope`：記憶體內新到舊清單、查詢、每月計數、已記錄目標；儲存失敗保留原清單並標 `saveFailed`；刪除紀錄或移除照片時清掉 App 自己的照片檔。`main.dart` 用 `DatabaseJournalStore(user.sqlite)`，無儲存資料夾時 `sessionOnly`。
