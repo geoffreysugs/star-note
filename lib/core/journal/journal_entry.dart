@@ -972,10 +972,10 @@ class JournalEntry {
     this.skyMpsas,
     this.notes = '',
     List<JournalAttachment> attachments = const <JournalAttachment>[],
-  }) : observedAtUtc = observedAtUtc.toUtc(),
+  }) : observedAtUtc = _toUtcMillis(observedAtUtc),
        observingDate =
            observingDate ??
-           deriveObservingDate(observedAtUtc.toUtc(), site.timeZoneId),
+           deriveObservingDate(_toUtcMillis(observedAtUtc), site.timeZoneId),
        attachments = List<JournalAttachment>.unmodifiable(attachments) {
     if (id.trim().isEmpty) {
       throw ArgumentError('journal entry id must not be empty');
@@ -1091,6 +1091,15 @@ class JournalEntry {
   ///
   /// Falls back to the UTC evening date (with the same 06:00 cutoff) if
   /// [timeZoneId] is not recognised by [TimeZoneRules].
+  /// [DateTime.now] carries microseconds but user.sqlite stores milliseconds;
+  /// truncating here keeps an entry equal to itself after a database round
+  /// trip, so re-saving it does not bump `updated_at`.
+  static DateTime _toUtcMillis(DateTime t) =>
+      DateTime.fromMillisecondsSinceEpoch(
+        t.toUtc().millisecondsSinceEpoch,
+        isUtc: true,
+      );
+
   static LocalDate deriveObservingDate(DateTime utc, String timeZoneId) {
     final DateTime t = utc.toUtc();
     if (TimeZoneRules.isKnown(timeZoneId)) {

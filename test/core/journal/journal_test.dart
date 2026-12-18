@@ -413,6 +413,22 @@ void main() {
         store = await createStore();
       });
 
+      test(
+        'microsecond observation time is truncated to milliseconds',
+        () async {
+          final JournalEntry entry = _sampleEntry(
+            id: 'micro',
+            observedAtUtc: DateTime.utc(2026, 12, 15, 12, 0, 0, 123, 456),
+          );
+          expect(
+            entry.observedAtUtc,
+            DateTime.utc(2026, 12, 15, 12, 0, 0, 123),
+          );
+          await store.save(entry);
+          expect(await store.findById('micro'), entry);
+        },
+      );
+
       test('save, findById, update, soft-delete, and restore', () async {
         final JournalEntry e1 = _sampleEntry(
           id: 'e1',
@@ -828,5 +844,54 @@ void main() {
         expect(await journalStore.findById('post-migrate-1'), entry);
       },
     );
+  });
+
+  group('DatabaseJournalStore precision and unreadable rows', () {
+    test('re-saving a microsecond entry does not bump updatedAt', () async {
+      final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 18, 1));
+      final UserDatabase db = UserDatabase.inMemory(clock: clock.call);
+      addTearDown(db.close);
+      final DatabaseJournalStore store = DatabaseJournalStore(db);
+      final JournalEntry entry = _sampleEntry(
+        id: 'micro',
+        observedAtUtc: DateTime.utc(2026, 12, 15, 12, 0, 0, 123, 456),
+      );
+      await store.save(entry);
+      final int t0 = (await db.journalEntryRow('micro'))!.updatedAt;
+
+      clock.advance(const Duration(minutes: 5));
+      await store.save(entry);
+      expect((await db.journalEntryRow('micro'))!.updatedAt, t0);
+    });
+
+    test('an unreadable row is skipped and can be overwritten', () async {
+      final UserDatabase db = UserDatabase.inMemory();
+      addTearDown(db.close);
+      final DatabaseJournalStore store = DatabaseJournalStore(db);
+      final JournalEntry good = _sampleEntry(
+        id: 'good',
+        observedAtUtc: DateTime.utc(2026, 12, 14, 13),
+      );
+      final JournalEntry bad = _sampleEntry(
+        id: 'bad',
+        observedAtUtc: DateTime.utc(2026, 12, 14, 14),
+      );
+      await store.save(good);
+      await store.save(bad);
+      await db.customStatement(
+        'UPDATE user_journal_entries SET attachments_json = '
+        """'[{"id":"a","kind":"hologram","localPath":"x.jpg"}]' """
+        "WHERE id = 'bad'",
+      );
+
+      expect(await store.query(), <JournalEntry>[good]);
+      expect(await store.count(), 1);
+      expect(await store.findById('bad'), isNull);
+      expect((await db.journalEntryRow('bad'))!.deletedAt, isNull);
+
+      await store.save(bad);
+      expect(await store.findById('bad'), bad);
+      expect(await store.count(), 2);
+    });
   });
 }

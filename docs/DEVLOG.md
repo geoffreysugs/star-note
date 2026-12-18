@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-18 — 處理審查 64f2913 與 adcc801：讀不懂的資料列不再讓整本資料失敗或被誤刪〔開發:Claude〕
+（使用者 2026-12-18 指示：agy 週額度用完期間，由 Claude Code 開發到 19:00 再交回 agy。）
+- `DatabaseSiteStore`／`DatabaseEquipmentStore.load` 改成逐列解析，讀不懂的列（新版 App 寫入的列舉值、同步下來的資料、手動修改）跳過並記在 `unreadableRowIds`；`save` 的墓碑迴圈不碰這些列，`updated_at`／`deleted_at` 保持原樣。修正前，一列壞資料會讓 `load` 拋例外、控制器變成空 book，下一次儲存就把全部地點或設備標成已刪除。
+- 設備的 `experience_level` 遇到未知值退回 `beginner`，不再拋例外。
+- 抽出 `ObservingSite.fromStoredFields`，`fromJson` 與資料庫讀取共用同一套未知時區規則（審查 64f2913 問題 2，純重構）。
+- `JournalEntry` 的 `observedAtUtc` 截到毫秒：`DateTime.now()` 的微秒在 SQLite 往返後會不見，造成同一筆紀錄重存時一直更新 `updated_at`。
+- `DatabaseJournalStore` 新增 `_tryRowToEntry`：`query`／`findById`／`count`／`observedTargetIds` 跳過讀不懂的列（不刪除、不標記）；`save` 把讀不懂的既有列視為「有變更」，可以用正確資料覆寫。分頁查詢遇到壞列時該頁會少幾筆，已寫在註解。
+- 測試：`user_database_test.dart` 新增 4 項（地點壞列跳過且存檔不誤刪、設備未來濾鏡列保留、未知經驗等級、控制器新增地點不誤刪），改寫「匯入後 DB 格式錯誤」一項配合新行為；`journal_test.dart` 新增 4 項（兩種 store 的微秒截斷契約、重存不更新 `updated_at`、壞列跳過與覆寫）。
+- 驗證：`flutter analyze` 0 問題、`flutter test` 800 項全過。
+- 待注意：19:00 起交回 agy，下一個任務照舊為 T3.3（日誌介面）。
+
 ## 2026-12-15 — T3.2 觀測日誌核心（`lib/core/journal/` 與 `user.sqlite` v1→v2 遷移）
 - 新增 `lib/core/journal/` 模組：
   - `journal_entry.dart`：定義不可變且具嚴格驗證／JSON 往返之 `JournalEntry`、`JournalTarget`（含 `messierNumber`、`caldwellNumber`、`spectralType` 與 `JournalObservationKind` 夜空／太陽／光譜分類，供後續 T3.4 成就與統計直接推算）、`JournalSiteSnapshot`、`JournalEquipmentSnapshot`、`JournalMoonSnapshot`、`JournalWeatherSnapshot`、`JournalAttachment`（本機照片與草圖路徑，不預先上傳）。`observedAtUtc` 一律正規化為 UTC，並依地點 IANA 時區與凌晨 06:00 跨夜界線推算 `observingDate`（未知時區平滑回退至 UTC 觀測日）。

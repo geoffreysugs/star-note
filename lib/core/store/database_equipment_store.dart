@@ -13,6 +13,11 @@ import 'user_database.dart';
 /// `equipment.json` into `user.sqlite` while leaving the original file
 /// untouched. Unreadable legacy files are renamed aside via
 /// [setAsideUnreadable].
+///
+/// A database row that cannot be decoded (for example a filter or optics kind
+/// written by a newer app version or pulled in by sync) is skipped by [load]
+/// instead of failing the whole book, and [save] leaves such rows untouched
+/// rather than tombstoning them.
 class DatabaseEquipmentStore implements EquipmentStore {
   DatabaseEquipmentStore(this.db, {Directory? legacyDirectory})
     : _legacyStore = legacyDirectory == null
@@ -22,6 +27,11 @@ class DatabaseEquipmentStore implements EquipmentStore {
   final UserDatabase db;
   final FileEquipmentStore? _legacyStore;
   bool _pendingLegacyUnreadable = false;
+  final Set<String> _unreadableRowIds = <String>{};
+
+  /// Ids of rows the last [load] could not decode; [save] never tombstones them.
+  Set<String> get unreadableRowIds =>
+      Set<String>.unmodifiable(_unreadableRowIds);
 
   @override
   Future<EquipmentBook> load() async {
@@ -41,14 +51,24 @@ class DatabaseEquipmentStore implements EquipmentStore {
       PreferenceKeys.setupCompleted,
     );
 
-    final ExperienceLevel experienceLevel = rawExp == null
-        ? ExperienceLevel.beginner
-        : _parseEnum(ExperienceLevel.values, rawExp, 'experienceLevel');
+    // An unknown level (e.g. written by a newer app) falls back to beginner,
+    // like DatabaseDisplayStore does for display settings.
+    final ExperienceLevel experienceLevel =
+        ExperienceLevel.values
+            .where((ExperienceLevel e) => e.name == rawExp)
+            .firstOrNull ??
+        ExperienceLevel.beginner;
     final bool setupCompleted = rawSetup == 'true';
 
-    final List<EquipmentProfile> profiles = <EquipmentProfile>[
-      for (final UserEquipmentRow row in rows) _rowToProfile(row),
-    ];
+    _unreadableRowIds.clear();
+    final List<EquipmentProfile> profiles = <EquipmentProfile>[];
+    for (final UserEquipmentRow row in rows) {
+      try {
+        profiles.add(_rowToProfile(row));
+      } on FormatException {
+        _unreadableRowIds.add(row.id);
+      }
+    }
     return EquipmentBook(
       profiles: profiles,
       selectedId: selectedId,
@@ -189,7 +209,9 @@ class DatabaseEquipmentStore implements EquipmentStore {
     }
 
     for (final UserEquipmentRow row in existingById.values) {
-      if (row.deletedAt == null && !activeIds.contains(row.id)) {
+      if (row.deletedAt == null &&
+          !activeIds.contains(row.id) &&
+          !_unreadableRowIds.contains(row.id)) {
         await (db.update(
           db.userEquipment,
         )..where((UserEquipment t) => t.id.equals(row.id))).write(

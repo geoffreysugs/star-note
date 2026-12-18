@@ -70,8 +70,40 @@ class ObservingSite {
         'site field "unknownTimeZone" is missing or mistyped',
       );
     }
-    final String? savedUnknown = (rawUnknown is String && rawUnknown.isNotEmpty)
-        ? rawUnknown
+    return fromStoredFields(
+      id: id,
+      name: name,
+      latitudeDeg: lat,
+      longitudeDeg: lon,
+      elevationM: elevation,
+      timeZoneId: storedZone,
+      timeZoneManual: manual,
+      unknownTimeZoneId: rawUnknown as String?,
+      onZoneReplaced: onZoneReplaced,
+    );
+  }
+
+  /// Builds a site from stored fields (JSON or a user.sqlite row), applying
+  /// the shared unknown-time-zone rules: a saved unknown zone that this build
+  /// now knows is recovered; otherwise an unknown zone falls back to the
+  /// nautical zone for the longitude, manual is cleared, and [onZoneReplaced]
+  /// is told. Throws [FormatException] when the fields are invalid.
+  static ObservingSite fromStoredFields({
+    required String id,
+    required String name,
+    required double latitudeDeg,
+    required double longitudeDeg,
+    required double elevationM,
+    required String timeZoneId,
+    required bool timeZoneManual,
+    String? unknownTimeZoneId,
+    ZoneReplaced? onZoneReplaced,
+  }) {
+    final String storedZone = timeZoneId;
+    final double lon = longitudeDeg;
+    final String? savedUnknown =
+        (unknownTimeZoneId != null && unknownTimeZoneId.isNotEmpty)
+        ? unknownTimeZoneId
         : null;
     final bool zoneKnown = TimeZoneRules.isKnown(storedZone);
     final String? recoveredZone =
@@ -88,9 +120,9 @@ class ObservingSite {
         : (!zoneKnown ? (savedUnknown ?? storedZone) : savedUnknown);
     final SiteProblem? problem = validate(
       name: name,
-      latitudeDeg: lat,
+      latitudeDeg: latitudeDeg,
       longitudeDeg: lon,
-      elevationM: elevation,
+      elevationM: elevationM,
       timeZoneId: zone,
     );
     if (id.isEmpty || problem != null) {
@@ -99,11 +131,11 @@ class ObservingSite {
     final ObservingSite site = ObservingSite(
       id: id,
       name: name,
-      latitudeDeg: lat,
+      latitudeDeg: latitudeDeg,
       longitudeDeg: lon,
-      elevationM: elevation,
+      elevationM: elevationM,
       timeZoneId: zone,
-      timeZoneManual: zoneKnown && unverifiedUnknown == null && manual,
+      timeZoneManual: zoneKnown && unverifiedUnknown == null && timeZoneManual,
       unknownTimeZoneId: unverifiedUnknown,
     );
     if (unverifiedUnknown != null) {

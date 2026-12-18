@@ -39,14 +39,15 @@ class DatabaseJournalStore implements JournalStore {
     if (!needsPostFilter && query.limit != null) {
       stmt.limit(query.limit!, offset: query.offset);
       final List<UserJournalEntryRow> rows = await stmt.get();
+      // Unreadable rows are skipped, so a page may come back a little short.
       return <JournalEntry>[
-        for (final UserJournalEntryRow row in rows) _rowToEntry(row),
+        for (final UserJournalEntryRow row in rows) ?_tryRowToEntry(row),
       ];
     }
 
     final List<UserJournalEntryRow> rows = await stmt.get();
     final List<JournalEntry> entries = <JournalEntry>[
-      for (final UserJournalEntryRow row in rows) _rowToEntry(row),
+      for (final UserJournalEntryRow row in rows) ?_tryRowToEntry(row),
     ];
     final List<JournalEntry> filtered = needsPostFilter
         ? <JournalEntry>[
@@ -71,17 +72,20 @@ class DatabaseJournalStore implements JournalStore {
     if (row == null || row.deletedAt != null) {
       return null;
     }
-    return _rowToEntry(row);
+    return _tryRowToEntry(row);
   }
 
   @override
   Future<void> save(JournalEntry entry) async {
     await db.transaction(() async {
       final UserJournalEntryRow? existing = await db.journalEntryRow(entry.id);
-      if (existing != null &&
-          existing.deletedAt == null &&
-          _rowToEntry(existing) == entry) {
-        return;
+      // A row this version cannot read counts as changed, so a correct entry
+      // with the same id can overwrite it.
+      if (existing != null && existing.deletedAt == null) {
+        final JournalEntry? current = _tryRowToEntry(existing);
+        if (current != null && current == entry) {
+          return;
+        }
       }
       final int now = db.nowEpochMs();
       await db
@@ -272,6 +276,21 @@ class DatabaseJournalStore implements JournalStore {
     updatedAt: Value<int>(now),
     deletedAt: const Value<int?>(null),
   );
+
+  /// Decodes [row], or returns `null` when it cannot be read (for example a
+  /// value written by a newer app version or pulled in by sync). Such rows are
+  /// left as they are in the table, never deleted or tombstoned.
+  static JournalEntry? _tryRowToEntry(UserJournalEntryRow row) {
+    try {
+      return _rowToEntry(row);
+    } on FormatException {
+      return null;
+      // JournalEntry and its parts validate with ArgumentError.
+      // ignore: avoid_catching_errors
+    } on ArgumentError {
+      return null;
+    }
+  }
 
   static JournalEntry _rowToEntry(UserJournalEntryRow row) {
     final TargetCategory? category = row.targetCategory == null

@@ -826,10 +826,124 @@ void main() {
           "UPDATE user_sites SET latitude_deg = 999.0 WHERE id = 'site-1'",
         );
 
-        await expectLater(store.load(), throwsFormatException);
+        // The bad row is skipped instead of failing the whole book.
+        final SiteBook reloaded = await store.load();
+        expect(reloaded.sites, isEmpty);
+        expect(store.unreadableRowIds, <String>{'site-1'});
         expect(await store.setAsideUnreadable(), isNull);
         expect(legacy.file.existsSync(), isTrue);
       },
     );
+  });
+
+  group('Unreadable rows are skipped and never tombstoned', () {
+    test(
+      'site: bad row is skipped on load and survives the next save',
+      () async {
+        final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 18, 1));
+        final UserDatabase db = UserDatabase.inMemory(clock: clock.call);
+        addTearDown(db.close);
+        final DatabaseSiteStore store = DatabaseSiteStore(db);
+        await store.save(
+          SiteBook(sites: <ObservingSite>[_taipei(), _hehuan()]),
+        );
+        await db.customStatement(
+          "UPDATE user_sites SET latitude_deg = 999.0 WHERE id = 'site-1'",
+        );
+        final UserSiteRow badBefore = (await db.allSitesIncludingDeleted())
+            .singleWhere((UserSiteRow r) => r.id == 'site-1');
+
+        final SiteBook loaded = await store.load();
+        expect(loaded.sites, <ObservingSite>[_hehuan()]);
+
+        clock.advance(const Duration(minutes: 5));
+        await store.save(
+          SiteBook(
+            sites: <ObservingSite>[
+              _hehuan(),
+              _taipei(id: 'site-3'),
+            ],
+          ),
+        );
+        final UserSiteRow badAfter = (await db.allSitesIncludingDeleted())
+            .singleWhere((UserSiteRow r) => r.id == 'site-1');
+        expect(badAfter.deletedAt, isNull);
+        expect(badAfter.updatedAt, badBefore.updatedAt);
+        expect(badAfter.latitudeDeg, 999.0);
+      },
+    );
+
+    test('equipment: future filter row is skipped and kept', () async {
+      final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 18, 1));
+      final UserDatabase db = UserDatabase.inMemory(clock: clock.call);
+      addTearDown(db.close);
+      final DatabaseEquipmentStore store = DatabaseEquipmentStore(db);
+      await store.save(
+        EquipmentBook(
+          profiles: <EquipmentProfile>[_refractor(), _binos()],
+          setupCompleted: true,
+        ),
+      );
+      await db.customStatement(
+        "UPDATE user_equipment SET filters_json = '[\"futureFilter\"]' "
+        "WHERE id = 'eq-1'",
+      );
+      final UserEquipmentRow badBefore =
+          (await db.allEquipmentIncludingDeleted()).singleWhere(
+            (UserEquipmentRow r) => r.id == 'eq-1',
+          );
+
+      final EquipmentBook loaded = await store.load();
+      expect(loaded.profiles, <EquipmentProfile>[_binos()]);
+      expect(loaded.setupCompleted, isTrue);
+      expect(store.unreadableRowIds, <String>{'eq-1'});
+
+      clock.advance(const Duration(minutes: 5));
+      await store.save(loaded);
+      final UserEquipmentRow badAfter =
+          (await db.allEquipmentIncludingDeleted()).singleWhere(
+            (UserEquipmentRow r) => r.id == 'eq-1',
+          );
+      expect(badAfter.deletedAt, isNull);
+      expect(badAfter.updatedAt, badBefore.updatedAt);
+    });
+
+    test(
+      'equipment: unknown experience level falls back to beginner',
+      () async {
+        final UserDatabase db = UserDatabase.inMemory();
+        addTearDown(db.close);
+        final DatabaseEquipmentStore store = DatabaseEquipmentStore(db);
+        await store.save(EquipmentBook(profiles: <EquipmentProfile>[_binos()]));
+        await db.setPreference(PreferenceKeys.experienceLevel, 'grandmaster');
+
+        final EquipmentBook loaded = await store.load();
+        expect(loaded.experienceLevel, ExperienceLevel.beginner);
+        expect(loaded.profiles, <EquipmentProfile>[_binos()]);
+      },
+    );
+
+    test('controller: adding a site keeps the unreadable row', () async {
+      final UserDatabase db = UserDatabase.inMemory();
+      addTearDown(db.close);
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_taipei(), _hehuan()]));
+      await db.customStatement(
+        "UPDATE user_sites SET latitude_deg = 999.0 WHERE id = 'site-1'",
+      );
+
+      final SiteController ctrl = SiteController(DatabaseSiteStore(db));
+      await ctrl.load();
+      expect(ctrl.value.sites, <ObservingSite>[_hehuan()]);
+      await ctrl.put(_taipei(id: 'site-3', name: 'New'));
+
+      final Map<String, UserSiteRow> rows = <String, UserSiteRow>{
+        for (final UserSiteRow r in await db.allSitesIncludingDeleted())
+          r.id: r,
+      };
+      expect(rows['site-1']!.deletedAt, isNull);
+      expect(rows['site-2']!.deletedAt, isNull);
+      expect(rows['site-3']!.deletedAt, isNull);
+    });
   });
 }

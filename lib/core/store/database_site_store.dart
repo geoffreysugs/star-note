@@ -4,8 +4,6 @@ import 'package:drift/drift.dart';
 
 import '../geo/observing_site.dart';
 import '../geo/site_store.dart';
-import '../geo/time_zone_grid.dart';
-import '../geo/time_zone_rules.dart';
 import 'user_database.dart';
 
 /// SQLite-backed [SiteStore] over [UserDatabase].
@@ -15,6 +13,11 @@ import 'user_database.dart';
 /// If `sites.json` is unreadable (corrupt UTF-8 or JSON), [load] throws
 /// [FormatException] and [setAsideUnreadable] renames it aside just like
 /// [FileSiteStore] did.
+///
+/// A database row that cannot be decoded (for example a value written by a
+/// newer app version or pulled in by sync) is skipped by [load] instead of
+/// failing the whole book, and [save] leaves such rows untouched rather than
+/// tombstoning them, so they survive for a newer app or a later sync to read.
 class DatabaseSiteStore implements SiteStore {
   DatabaseSiteStore(this.db, {Directory? legacyDirectory})
     : _legacyStore = legacyDirectory == null
@@ -24,6 +27,11 @@ class DatabaseSiteStore implements SiteStore {
   final UserDatabase db;
   final FileSiteStore? _legacyStore;
   bool _pendingLegacyUnreadable = false;
+  final Set<String> _unreadableRowIds = <String>{};
+
+  /// Ids of rows the last [load] could not decode; [save] never tombstones them.
+  Set<String> get unreadableRowIds =>
+      Set<String>.unmodifiable(_unreadableRowIds);
 
   @override
   Future<SiteBook> load({ZoneReplaced? onZoneReplaced}) async {
@@ -38,10 +46,15 @@ class DatabaseSiteStore implements SiteStore {
     final String? selectedId = await db.getPreference(
       PreferenceKeys.selectedSiteId,
     );
-    final List<ObservingSite> sites = <ObservingSite>[
-      for (final UserSiteRow row in rows)
-        _rowToSite(row, onZoneReplaced: onZoneReplaced),
-    ];
+    _unreadableRowIds.clear();
+    final List<ObservingSite> sites = <ObservingSite>[];
+    for (final UserSiteRow row in rows) {
+      try {
+        sites.add(_rowToSite(row, onZoneReplaced: onZoneReplaced));
+      } on FormatException {
+        _unreadableRowIds.add(row.id);
+      }
+    }
     return SiteBook(sites: sites, selectedId: selectedId);
   }
 
@@ -151,7 +164,9 @@ class DatabaseSiteStore implements SiteStore {
     }
 
     for (final UserSiteRow row in existingById.values) {
-      if (row.deletedAt == null && !activeIds.contains(row.id)) {
+      if (row.deletedAt == null &&
+          !activeIds.contains(row.id) &&
+          !_unreadableRowIds.contains(row.id)) {
         await (db.update(
           db.userSites,
         )..where((UserSites t) => t.id.equals(row.id))).write(
@@ -187,54 +202,15 @@ class DatabaseSiteStore implements SiteStore {
   static ObservingSite _rowToSite(
     UserSiteRow row, {
     ZoneReplaced? onZoneReplaced,
-  }) {
-    final String? savedUnknown =
-        (row.unknownTimeZoneId != null && row.unknownTimeZoneId!.isNotEmpty)
-        ? row.unknownTimeZoneId
-        : null;
-    final bool zoneKnown = TimeZoneRules.isKnown(row.timeZoneId);
-    final String? recoveredZone =
-        (savedUnknown != null && TimeZoneRules.isKnown(savedUnknown))
-        ? savedUnknown
-        : null;
-    final String zone =
-        recoveredZone ??
-        (zoneKnown
-            ? row.timeZoneId
-            : (row.longitudeDeg.isFinite
-                  ? TimeZoneGrid.nauticalZone(row.longitudeDeg)
-                  : row.timeZoneId));
-    final String? unverifiedUnknown = recoveredZone != null
-        ? null
-        : (!zoneKnown ? (savedUnknown ?? row.timeZoneId) : savedUnknown);
-
-    final SiteProblem? problem = ObservingSite.validate(
-      name: row.name,
-      latitudeDeg: row.latitudeDeg,
-      longitudeDeg: row.longitudeDeg,
-      elevationM: row.elevationM,
-      timeZoneId: zone,
-    );
-    if (row.id.isEmpty || problem != null) {
-      throw FormatException(
-        'site "${row.id}" is invalid: ${problem ?? 'empty id'}',
-      );
-    }
-
-    final ObservingSite site = ObservingSite(
-      id: row.id,
-      name: row.name,
-      latitudeDeg: row.latitudeDeg,
-      longitudeDeg: row.longitudeDeg,
-      elevationM: row.elevationM,
-      timeZoneId: zone,
-      timeZoneManual:
-          zoneKnown && unverifiedUnknown == null && row.timeZoneManual,
-      unknownTimeZoneId: unverifiedUnknown,
-    );
-    if (unverifiedUnknown != null) {
-      onZoneReplaced?.call(site, unverifiedUnknown);
-    }
-    return site;
-  }
+  }) => ObservingSite.fromStoredFields(
+    id: row.id,
+    name: row.name,
+    latitudeDeg: row.latitudeDeg,
+    longitudeDeg: row.longitudeDeg,
+    elevationM: row.elevationM,
+    timeZoneId: row.timeZoneId,
+    timeZoneManual: row.timeZoneManual,
+    unknownTimeZoneId: row.unknownTimeZoneId,
+    onZoneReplaced: onZoneReplaced,
+  );
 }
