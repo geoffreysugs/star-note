@@ -75,7 +75,7 @@ final ExportLabels testExportLabelsEn = ExportLabels(
 /// Test-only Traditional Chinese [ExportLabels] fixture for PDF/CSV rendering
 /// tests.
 final ExportLabels testExportLabelsZhTw = ExportLabels(
-  appTitle: '觀星手帖',
+  appTitle: 'Star Note',
   documentTitle: '觀測清單與行程表',
   scheduleHeading: '整晚行程表',
   listHeading: '觀測清單',

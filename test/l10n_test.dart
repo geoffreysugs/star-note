@@ -48,11 +48,14 @@ void main() {
 
     await tester.pumpWidget(StarNoteApp(localeController: controller));
     await tester.pumpAndSettle();
-    expect(find.text('觀星手帖'), findsOneWidget);
+    // The app name is English in every language, so check a translated navigation label.
+    expect(find.text('Star Note'), findsOneWidget);
+    expect(find.text('太陽'), findsWidgets);
 
     controller.select(const Locale('en'));
     await tester.pumpAndSettle();
     expect(find.text('Star Note'), findsOneWidget);
-    expect(find.text('觀星手帖'), findsNothing);
+    expect(find.text('Solar'), findsWidgets);
+    expect(find.text('太陽'), findsNothing);
   });
 }

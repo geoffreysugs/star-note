@@ -1,4 +1,4 @@
-# Star Note（觀星手帖）— Claude 的角色
+# Star Note— Claude 的角色
 
 專案說明、技術棧與開發規則都在 AGENTS.md（由 Antigravity CLI〔agy〕負責開發時遵守）：
 

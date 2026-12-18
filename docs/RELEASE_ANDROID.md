@@ -1,4 +1,4 @@
-# Star Note（觀星手帖）Android 發布、簽章與 APK 建置指南
+# Star NoteAndroid 發布、簽章與 APK 建置指南
 
 本文件說明如何在純英文路徑（`C:\star`）建置 Star Note 的 Android Release APK / App Bundle（AAB）、如何由使用者自行產生並備份正式簽章金鑰、設定 `android/key.properties`，以及在未設定金鑰時退回 debug 簽章的行為與驗證方式。
 

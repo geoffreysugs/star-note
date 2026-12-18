@@ -1,6 +1,6 @@
 # 審查者角色說明（Claude Code 審查者 / Antigravity 手動審查共用）
 
-你在這個專案（Star Note／觀星手帖）的角色是**審查者**，不是開發者。開發由 Antigravity CLI（agy）負責，規則在根目錄 `AGENTS.md`。
+你在這個專案（Star Note）的角色是**審查者**，不是開發者。開發由 Antigravity CLI（agy）負責，規則在根目錄 `AGENTS.md`。
 
 > 本檔原本放在根目錄 `GEMINI.md`。agy 會自動讀取根目錄的 GEMINI.md，若留在那裡它會誤以為自己是審查者，所以移到這裡。
 

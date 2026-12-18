@@ -361,7 +361,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('觀星手帖'), findsOneWidget);
+      expect(find.text('Star Note'), findsOneWidget);
       expect(find.text('今晚天況總結'), findsOneWidget);
       expect(find.text('獵戶座大星雲'), findsWidgets);
       expect(tester.takeException(), isNull);

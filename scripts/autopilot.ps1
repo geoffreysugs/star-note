@@ -178,7 +178,7 @@ $AgySettingsPath = Join-Path $LogDir 'agy-settings.json'
 
 # ---------- 提示詞（避免使用 ASCII 雙引號：PowerShell 5.1 傳給原生程式時會弄壞引號） ----------
 $TaskPrompt = @'
-你是 Star Note（觀星手帖）的開發者，現在是無人值守的自動開發模式，沒有人會回覆你。
+你是 Star Note的開發者，現在是無人值守的自動開發模式，沒有人會回覆你。
 請嚴格依照 AGENTS.md 的「自動開發規則」：
 1. 先處理 docs/reviews/ 中 status: open 的審查意見（若有）。
 2. 否則完成 docs/TASKS.md 中下一個 [ ] 任務。
@@ -261,7 +261,7 @@ $AgyReviewSettingsPath = Join-Path $LogDir 'agy-review-settings.json'
 
 $devName = if ($Dev -eq 'agy') { 'Antigravity CLI（agy，Gemini 系列模型）' } else { 'Claude Code' }
 $ReviewPrompt = @"
-你是 Star Note（觀星手帖）的獨立程式碼審查者，不是開發者。開發者是 $devName。現在是無人值守模式，沒有人會回覆你。
+你是 Star Note的獨立程式碼審查者，不是開發者。開發者是 $devName。現在是無人值守模式，沒有人會回覆你。
 請先閱讀 docs/reviews/REVIEWER.md（審查者規則）、docs/reviews/README.md（流程與格式）、AGENTS.md（開發規則）、docs/design/DESIGN.md。
 審查 docs/reviews/QUEUE.md 中尚未勾選的 commit：用 git show 看變更，並執行 flutter analyze 與 flutter test。
 flutter 已在 PATH：直接單獨執行 flutter analyze、flutter test，不要加管線、不要設定環境變數或串接指令（會被權限擋下）。
@@ -278,7 +278,7 @@ $AgyReviewPrompt = $ReviewPrompt + @'
 '@
 
 $DebugPromptBase = @'
-你是 Star Note（觀星手帖）的除錯者（Claude Code）。開發者是 Antigravity CLI（agy）。現在是無人值守模式，沒有人會回覆你。
+你是 Star Note的除錯者（Claude Code）。開發者是 Antigravity CLI（agy）。現在是無人值守模式，沒有人會回覆你。
 先讀 CLAUDE.md 的「除錯」一節與 AGENTS.md，照規則處理。
 目標只有一個：讓 main 回到 flutter analyze 無警告、flutter test 全過，或讓卡住的任務能繼續。不要開始新任務，新任務留給 agy。
 改動要小、找根本原因；不可停用或刪除測試讓它通過。工作區若有 agy 留下的未提交改動，先判斷能否完成它，不行就保留給 agy，不要丟棄。
@@ -795,7 +795,7 @@ function Invoke-GeminiIfImportant {
         foreach ($c in $commits) { git show --stat --patch $c | Set-Content -Path (Join-Path $GeminiInput "$c.diff") -Encoding utf8 }
         $list = ($commits | ForEach-Object { "- $_ → docs/reviews/$today-$($_.Substring(0,7))-gemini.md" }) -join "`n"
         $prompt = @"
-你是 Star Note（觀星手帖）的跨模型審查者（Gemini）。開發與第一輪審查都由 Claude 完成，你的價值是找出 Claude 可能共同忽略的盲點。
+你是 Star Note的跨模型審查者（Gemini）。開發與第一輪審查都由 Claude 完成，你的價值是找出 Claude 可能共同忽略的盲點。
 先讀 docs/reviews/REVIEWER.md、docs/reviews/README.md、AGENTS.md、docs/design/DESIGN.md。
 以下 commit 被標為重要，變更內容在 docs/reviews/_gemini_input/<commit>.diff，也可以讀取專案中任何相關檔案了解上下文；
 同一 commit 的 Claude 審查檔在 docs/reviews/ 中（檔名含 commit 前 7 碼），請避免重複，專注在它沒發現的問題。
@@ -823,7 +823,7 @@ $list
         git log --stat -n 200 | Set-Content -Path (Join-Path $GeminiInput 'git-log.txt') -Encoding utf8
         $file = "docs/reviews/$today-$phase-milestone-gemini.md"
         $prompt = @"
-你是 Star Note（觀星手帖）的跨模型審查者（Gemini）。專案的 $phase 階段剛全部完成，請做一次整體審查。
+你是 Star Note的跨模型審查者（Gemini）。專案的 $phase 階段剛全部完成，請做一次整體審查。
 先讀 docs/reviews/REVIEWER.md、docs/reviews/README.md、AGENTS.md、docs/PROJECT_PLAN.md、docs/design/DESIGN.md、docs/TASKS.md，
 再瀏覽 lib/、test/ 等程式碼；近期 commit 紀錄在 docs/reviews/_gemini_input/git-log.txt。
 從資深工程師與產品設計師角度審查：架構、天文計算正確性與測試、太陽安全、隱私、介面是否有 AI 味、多語系、可維護性，

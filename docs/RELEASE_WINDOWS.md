@@ -1,4 +1,4 @@
-# Star Note（觀星手帖）Windows 發布與打包指南
+# Star NoteWindows 發布與打包指南
 
 本文件說明如何建置 Star Note 的 Windows x64 Release 產物、驗證必備檔案（含 `sn_astro.dll`、`sqlite3.dll` 與全部 `assets/`）、使用 Inno Setup 產生安裝程式，以及未購買程式碼簽章憑證時的 Windows SmartScreen 說明。
 

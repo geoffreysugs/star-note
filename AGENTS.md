@@ -1,4 +1,4 @@
-# Star Note（觀星手帖）
+# Star Note
 
 給時間與地點，產生觀測清單（夜空、太陽、光譜、天象）的 Windows + Android App。
 

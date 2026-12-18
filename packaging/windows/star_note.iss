@@ -1,4 +1,4 @@
-; Star Note (觀星手帖) — Windows x64 Inno Setup 6 Installer Script
+; Star Note — Windows x64 Inno Setup 6 Installer Script
 ;
 ; Build the Flutter Windows release bundle first:
 ;   flutter build windows --release
