@@ -87,6 +87,6 @@
 - [x] 9749abe 處理審查 55c0d8d（TonightController 定期自動重試／刷新天氣計時器） → 2026-12-15-9749abe.md
 - [x] 64f2913 T3.1 使用者資料庫 user.sqlite（drift 四資料表、schemaVersion 與舊 JSON 匯入） [important] → 2026-12-15-64f2913.md
 - [x] adcc801 T3.2 觀測日誌核心（lib/core/journal/、TonightPlan 一鍵建立、查詢與 user.sqlite v1→v2 遷移） [important] → 2026-12-15-adcc801.md
-- [ ] 5840694 處理審查 64f2913、adcc801（user.sqlite 讀不懂的列跳過且不標墓碑、未知經驗等級退回、ObservingSite.fromStoredFields 共用時區規則、日誌時間截到毫秒、日誌壞列跳過與覆寫；Claude Code 代開發） [important]
-- [ ] f2d8931 T3.3 日誌介面（lib/features/journal/、夜空清單「記錄」打勾、日誌列表與月曆、編輯頁、本機照片原生通道 io.starnote/media（windows/runner/flutter_window.cpp、MainActivity.kt）、app_shell／tonight_page 入口、l10n、test/features/journal/；Claude Code 代開發）
-- [ ] 12eebe8 T3.4a 成就與統計核心（lib/core/journal/achievements.dart、herschel_400.dart（請核對第 400 列 NGC 1750＋7814 與 7 個 OpenNGC Dup 對應）、journal_statistics.dart、test/core/journal/achievements_test.dart；Claude Code 代開發）
+- [x] 5840694 處理審查 64f2913、adcc801（user.sqlite 讀不懂的列跳過且不標墓碑、未知經驗等級退回、ObservingSite.fromStoredFields 共用時區規則、日誌時間截到毫秒、日誌壞列跳過與覆寫；Claude Code 代開發） [important] → 2026-12-18-5840694.md
+- [x] f2d8931 T3.3 日誌介面（lib/features/journal/、夜空清單「記錄」打勾、日誌列表與月曆、編輯頁、本機照片原生通道 io.starnote/media（windows/runner/flutter_window.cpp、MainActivity.kt）、app_shell／tonight_page 入口、l10n、test/features/journal/；Claude Code 代開發） → 2026-12-18-f2d8931.md
+- [x] 12eebe8 T3.4a 成就與統計核心（lib/core/journal/achievements.dart、herschel_400.dart（請核對第 400 列 NGC 1750＋7814 與 7 個 OpenNGC Dup 對應）、journal_statistics.dart、test/core/journal/achievements_test.dart；Claude Code 代開發） → 2026-12-18-12eebe8.md
