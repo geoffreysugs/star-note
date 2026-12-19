@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-19 — 開發模型依任務難度分配〔調整〕〔開發:Claude〕
+- 使用者決定：簡單的程式開發交給 Gemini Helium（12-18 推出的較輕快模型），複雜的交給 Neon，審查照舊。
+- `scripts/autopilot.ps1`：新增 `-AgySimpleModel`（預設 `gemini-helium-medium`）、`Get-NextDevTask`、`Select-DevModel`。開工前先照 TASKS.md 找出這條線的下一個任務，只有標〔簡單〕、非 [important]、沒有待處理審查、沒有合併衝突時才用 Helium，並在提示詞指定只做那個任務；agy 回報 `SKIP` 時下一輪改用 Neon。
+- 拆任務提示詞加上〔簡單〕標記規則；AGENTS.md 規則 15、COLLABORATION.md 說明；狀態網頁的任務標題不顯示〔簡單〕。
+- 先標〔簡單〕的任務：T3.4b 成就與統計頁、T4.6、T4.7、T5.12（教學與解說內容）。
+- 待注意：Helium 與 Neon 可能共用 Gemini 額度，額度等待邏輯不變；Helium 的實際品質要看前幾個任務的審查結果再調整標記。
+
 ## 2026-12-18 — T3.4a 成就與統計核心〔調整〕〔開發:Claude〕
 - 〔調整〕T3.4 拆成 T3.4a（核心＋資料＋測試，本次）與 T3.4b（統計頁 UI、入口、l10n），原因：Herschel 400 資料需要查證來源，核心與畫面分開各自完整驗證。
 - `lib/core/journal/achievements.dart`：`AchievementReport.compute(entries, today:)` 純函式，每次由日誌重算（不存任何成就狀態，刪改紀錄或日後同步都會自動反映）。同 id 的紀錄只算一次（後者為準）；同一目標重複觀測只算一項進度，但累計 `observationCount`；「首次觀測」取最早時間、同時刻以 id 決定，與輸入順序無關。

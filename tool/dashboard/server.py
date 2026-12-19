@@ -1193,7 +1193,7 @@ def tasks_state() -> dict:
             continue
         mark, text = m.group(1), m.group(2).strip()
         code = re.match(r"(T[\w.]+|TC\.\d+)", text)
-        title = re.sub(r"（.*$", "", text)  # 去掉括號裡的長說明
+        title = re.sub(r"（.*$", "", text.replace("〔簡單〕", ""))  # 去掉括號裡的長說明與模型標記
         current["total"] += 1
         if mark == "x":
             current["done"] += 1

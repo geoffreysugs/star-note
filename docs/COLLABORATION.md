@@ -87,6 +87,13 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\STAR NOTE\scr
 | `-ReviewEvery 2` | 每完成幾個任務審查一次 |
 | `-AgyTimeout 3h` | agy 每個任務的時間上限 |
 
+### 開發模型依任務難度分配（使用者 2026-12-19 決定）
+- `docs/TASKS.md` 中編號後標〔簡單〕的任務用 **Gemini Helium**（`-AgySimpleModel`，預設 `gemini-helium-medium`）；其餘都用 **Gemini Neon**（`-AgyDevModel`）。
+- 下列情況一律用 Neon：有 `status: open` 的審查意見要處理、任務標 [important]、支線有未完成的合併、沒標〔簡單〕。
+- 用 Helium 時腳本會在提示詞指定這一輪只做那個任務；agy 覺得做不了或比預期複雜時回報 `SKIP`，下一輪自動改用 Neon。
+- 審查照舊（agy 的 Claude Opus 5.5，額度用完改 Claude Code）。`-AgySimpleModel ''` 可關閉這個分配。
+- 〔簡單〕的標準：範圍小、照既有模式就能做完、不碰演算法與資料結構（單一畫面、文件與教學內容、字串、小幅調整）；拿不準就不標。
+
 ### 它怎麼做到「不中斷、額度用完自動繼續」
 - 每個任務開一個**新的** agy 對話；進度、決策、待辦都寫在檔案裡（TASKS / DEVLOG / reviews），所以中斷再接續不會失憶。
 - **agy 額度**：每次開工前先執行 `agy usage --json`，Gemini 的每週或 5 小時額度剩不到 3% 就等到重置時間。

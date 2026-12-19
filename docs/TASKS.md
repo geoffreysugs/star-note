@@ -113,7 +113,7 @@
 - [x] T3.2 觀測日誌核心（`lib/core/journal/`：`journal_entry.dart` 定義 `JournalEntry`、`JournalTarget`（含梅西耶／Caldwell／光譜型與夜空／太陽／光譜分類供 T3.4 成就使用）、`JournalSiteSnapshot`、`JournalEquipmentSnapshot`、`JournalMoonSnapshot`、`JournalWeatherSnapshot`、`JournalAttachment`（本機照片與草圖路徑）與嚴格 JSON 序列化及 IANA 06:00 觀測日推算；`journal_builder.dart` 實作 `JournalEntryBuilder.fromTonightTarget` 從 `TonightPlan` 目標一鍵建立並自動帶入目標、地點、設備、月相／照度、逐時或整夜天氣快照與天光；`journal_query.dart` 與 `journal_store.dart` 提供依目標／日期／UTC 區間／地點／分類／附件／關鍵字查詢、排序、分頁、`count` 與 `observedTargetIds` 及 `MemoryJournalStore`；`lib/core/store/user_database.dart` 升級 `schemaVersion = 2` 新增 `user_journal_entries` 資料表（含 `updated_at`／`deleted_at` 墓碑與四個查詢索引）及 v1→v2 遷移、`database_journal_store.dart` 實作 `DatabaseJournalStore`；`test/core/journal/journal_test.dart` 12 項模型／一鍵建立／雙儲存契約／同步墓碑與 v1→v2 實檔遷移測試）
 - [x] T3.3 日誌介面（`lib/features/journal/`：清單頁目標「打勾」記錄（`JournalLogButton`，已記錄時開啟該筆）、日誌列表（依觀測夜分組、搜尋）與月曆、編輯頁（時間、視寧度／透明度 1–5、進階天空亮度、筆記、照片、記錄當下快照、刪除確認、未存離開確認）、附照片只存本機（Windows `GetOpenFileNameW`／Android `ACTION_OPEN_DOCUMENT` 原生通道 `io.starnote/media`，複製進 App 資料夾 `journal_media/`）；新手／進階雙模式；夜空頁選單與導覽列入口；中英 l10n、32 項單元／元件／360dp 145%／紅光逐像素測試；實機驗證見 BLOCKERS B18）
 - [x] T3.4a 成就與統計核心（`lib/core/journal/achievements.dart`：`AchievementReport.compute` 由日誌重算梅西耶 110、Caldwell 109、Herschel 400、光譜型 OBAFGKM 全收集（`CollectionProgress`：每項首次觀測、重複次數、缺漏清單、完成日）與太陽連續觀測（`SolarStreak`：當地日曆日、最長／目前連續、3/7/14/30 天里程碑）；`AchievementMatcher` 先用結構化編號、再讀手打的 M/C/NGC 名稱；`herschel_400.dart` 400 列（含 650/651 等雙號列與 7 個 OpenNGC Dup 對應號）；`journal_statistics.dart` 夜數、目標、地點、分類、每月、最常觀測、平均評分、最暗天空、連續觀測夜；`test/core/journal/achievements_test.dart` 27 項）
-- [ ] T3.4b 成就與統計頁（`lib/features/journal/` 統計頁：各成就進度、未完成清單、連續觀測、日誌統計；日誌頁入口；中英 l10n、360dp 145%／紅光測試）
+- [ ] T3.4b〔簡單〕 成就與統計頁（`lib/features/journal/` 統計頁：各成就進度、未完成清單、連續觀測、日誌統計；日誌頁入口；中英 l10n、360dp 145%／紅光測試）
 - [ ] T3.5 同步引擎（`lib/core/sync/`：遠端介面 + 變更追蹤（`updatedAt`、墓碑）、推拉與「每筆最後寫入者勝」衝突處理、離線排隊與重試、照片預設不同步（可選縮圖）；以記憶體假遠端做完整測試，含兩台裝置交錯離線修改後一致）[important]
 - [ ] T3.6 隱私與分享（觀測地點預設私密、同步與分享時可模糊化座標（可選精度）；「分享清單」產生檔案（JSON + 可讀 CSV）與匯入；隱私說明頁；測試）[important]
 - [!] T3.7 Firebase 帳號（`lib/core/account/`：Email 登入與 Google 登入，走 Identity Toolkit REST 與系統瀏覽器 OAuth loopback，不用 FlutterFire 外掛；權杖存安全儲存；登出清除本機權杖；設定讀不進 git 的設定檔）[important]（等 B5 Firebase 專案）
@@ -131,8 +131,8 @@
 - [ ] T4.3 AI 今晚導覽與問答（`lib/features/ai/`：以 TonightPlan 與目標資料為依據的導覽與問答，可引用教學中心內容並附連結；回答中的數字與引擎比對，不一致時標示；沒有金鑰時隱藏入口並說明怎麼啟用；中英 l10n 與測試）
 - [ ] T4.4 個人化推薦（依日誌與偏好的規則式推薦（無金鑰也能用）；有金鑰時由 AI 寫推薦理由；排除已看過的目標選項；測試）
 - [ ] T4.5 自然語言輸入（`lib/core/nlp/`：規則解析「今晚／明天白天／這週末／下週六／在合歡山拍星雲」等句型成時間、地點、目標類型；地名經既有地名搜尋；解析不了且有金鑰時交給 AI；首頁一個輸入框；中英兩種語言的大量句型測試）
-- [ ] T4.6〔支線:content〕教學中心第二批（DeepSkyStacker、ImPPG 太陽影像處理、RSpec、Stellarium 與本 App 清單互通；格式照 docs/CONTENT_GUIDE.md，原創、附官方連結與適用版本、截圖待補標記）
-- [ ] T4.7〔支線:content〕新手學習區（天文名詞小辭典（點名詞就有解釋，中英）、「第一次觀測」教學：架設、對焦、暗適應、安全；辭典資料格式與驗證測試）
+- [ ] T4.6〔支線:content〕〔簡單〕教學中心第二批（DeepSkyStacker、ImPPG 太陽影像處理、RSpec、Stellarium 與本 App 清單互通；格式照 docs/CONTENT_GUIDE.md，原創、附官方連結與適用版本、截圖待補標記）
+- [ ] T4.7〔支線:content〕〔簡單〕新手學習區（天文名詞小辭典（點名詞就有解釋，中英）、「第一次觀測」教學：架設、對焦、暗適應、安全；辭典資料格式與驗證測試）
 - [ ] T4.8 Windows 地平線遮蔽編輯（手動畫出地平線輪廓（方位 → 遮蔽高度），存到地點；評分與排程排除被遮住的時段；測試）
 - [ ] T4.9 手機指天（陀螺儀＋指南針顯示目標方向箭頭）
 - [ ] T4.10 地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
@@ -152,4 +152,4 @@
 - [ ] T5.9 尋星路線（從亮星跳星的路線計算與圖示）
 - [ ] T5.10 銀河指南（銀河核心升起時間、銀河拱橋最佳時段）
 - [ ] T5.11 匯出擴充（Stellarium、SkySafari 清單與 N.I.N.A. 目標／序列檔；格式對照官方文件；測試）
-- [ ] T5.12〔支線:content〕預產解說擴充到 NGC 亮天體（格式同 T2.5，中英雙深度，通過語氣檢查）
+- [ ] T5.12〔支線:content〕〔簡單〕預產解說擴充到 NGC 亮天體（格式同 T2.5，中英雙深度，通過語氣檢查）

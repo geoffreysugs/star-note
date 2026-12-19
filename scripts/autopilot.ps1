@@ -48,6 +48,7 @@ param(
     [string]$AgyTimeout = '3h',
     [string]$AgyDevModel = 'gemini-4-neon-medium',   # agy 開發用的模型（'' = 用 agy 設定檔的預設）。使用者 2026-12-13 決定改用 Neon 中
     [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
+    [string]$AgySimpleModel = 'gemini-helium-medium',   # 標〔簡單〕的任務改用這個較輕快的模型（'' = 一律用 AgyDevModel）。使用者 2026-12-19 決定：簡單開發給 Helium，複雜的給 Neon，審查照舊
     [string]$AgyDevFallbackModel = '',   # Gemini 額度用完時改用這個開發（'' = 等 Gemini 重置）。使用者 2026-12-13 決定：agy 的 Claude 只做審查
     [double]$AgyClaudeReserve = 0.15,   # agy 的 Claude 額度低於這個比例就不拿來開發，留給審查
     [switch]$Once,
@@ -505,10 +506,52 @@ function Invoke-Agy([string]$Prompt, [string]$Label, [string]$Model = '', [strin
     return [pscustomobject]@{ Code = $code; IsError = (-not $ok); Text = $text; Raw = ($out + "`n" + $stderr); Log = $log; Agent = 'agy'; Committed = $committed; Denied = $denied; Model = $Model }
 }
 
+# 依下一個任務的難度選 agy 的開發模型：只有 TASKS.md 中標〔簡單〕、且沒有待處理審查意見時才用 $AgySimpleModel，
+# 其餘（含 [important]、未標記、審查意見、合併衝突）都用 $AgyDevModel。回傳 @(模型, 提示詞)。
+$script:forceDevModelOnce = $false
+function Get-NextDevTask {
+    $text = Get-Content (Join-Path $Root 'docs\TASKS.md') -Raw -Encoding utf8
+    $lines = @($text -split "`n" | Where-Object { $_ -match '^\s*- \[[ ~]\]\s*T\d' })
+    $lines = if ($Lane) { @($lines | Where-Object { $_ -match "〔支線:$([regex]::Escape($Lane))〕" }) } else { @($lines | Where-Object { $_ -notmatch '〔支線:' }) }
+    $cur = @($lines | Where-Object { $_ -match '^\s*- \[~\]' } | Select-Object -First 1)
+    $line = if ($cur) { $cur[0] } else { @($lines | Select-Object -First 1)[0] }
+    if (-not $line) { return $null }
+    return [regex]::Match($line, 'T\d+\.\d+[a-z]?').Value, $line
+}
+function Select-DevModel {
+    $plain = @($AgyDevModel, $TaskPrompt)
+    if (-not $AgySimpleModel) { return $plain }
+    if ($script:forceDevModelOnce) { $script:forceDevModelOnce = $false; return $plain }
+    if (-not $Lane) {
+        $open = @(Get-ChildItem (Join-Path $Root 'docs\reviews') -Filter '*.md' -ErrorAction SilentlyContinue |
+            Where-Object { (Get-Content $_.FullName -TotalCount 5 -Encoding utf8) -match '^status:\s*open' })
+        if ($open) { return $plain }
+    }
+    if ((git -C $Root status --porcelain 2>$null) -match '^(UU|AA|DU|UD) ') { return $plain }
+    $next = Get-NextDevTask
+    if (-not $next -or $next[1] -notmatch '〔簡單〕' -or $next[1] -match '\[important\]') { return $plain }
+    $id = $next[0]
+    $prompt = $TaskPrompt + @"
+
+【這一輪指定任務】這一輪只做 $id（標〔簡單〕的任務，用較輕快的模型）。
+若 $id 目前不能做（依賴未完成的成果、需要使用者、或其實比預期複雜很多），不要改做別的任務：什麼都不改，最後一行回報 SKIP $id 並說明原因，腳本下一輪會改用主力模型。
+"@
+    Write-Log "下一個任務 $id 標〔簡單〕，這一輪用 $AgySimpleModel。"
+    return @($AgySimpleModel, $prompt)
+}
+
 function Invoke-Developer {
     if ($Dev -eq 'agy') {
         $wait = Get-AgyQuotaWait
-        if (-not $wait) { return Invoke-Agy $TaskPrompt 'dev' $AgyDevModel }
+        if (-not $wait) {
+            $pick = Select-DevModel
+            $r = Invoke-Agy $pick[1] 'dev' $pick[0]
+            if ($pick[0] -ne $AgyDevModel -and -not $r.Committed -and $r.Text -match 'SKIP\s+T\d') {
+                Write-Log "$($pick[0]) 回報 SKIP，下一輪改用 $AgyDevModel。"
+                $script:forceDevModelOnce = $true
+            }
+            return $r
+        }
         # Gemini 用完：改用 agy 的 Claude 群組（獨立額度），但留 $AgyClaudeReserve 給審查
         if ($AgyDevFallbackModel -and (Test-AgyGroupAvailable 'Claude' $AgyClaudeReserve)) {
             Write-Log ("Gemini 額度用完（{0} 重置），改用 agy 的 {1} 開發。" -f $wait.ToString('MM-dd HH:mm'), $AgyDevFallbackModel)
@@ -697,6 +740,7 @@ $PlanPrompt = @'
 - 挑 2～3 個彼此不相依、也不依賴其他未完成任務的任務，在編號後標〔支線:名稱〕（小寫英文，例如 solar、spectrum、weather），讓支線能同時開發。
 - Android 專屬的任務（APK、簽章、Android 權限、上架）標 [!] 並註明「手機版暫緩」（AGENTS.md 規則 14）。
 - 太陽觀測、帳號／雲端／隱私／API 金鑰、發布、資料庫結構相關的任務，行尾加 [important]。
+- 範圍小、照既有模式就能做完、不碰演算法與資料結構的任務（例如單一畫面、文件與教學內容、字串、小幅調整），在編號後標〔簡單〕，腳本會改用較輕快的模型開發；拿不準就不要標。[important] 任務不可標〔簡單〕。
 - 需要使用者的帳號、金鑰或決定才能做的，標 [!] 並寫進 docs/BLOCKERS.md。不要猜。
 - 這次只改 docs/TASKS.md（必要時 docs/BLOCKERS.md），DEVLOG 最上方加一段說明拆了什麼；不要寫程式。
 完成後 git add 這幾個檔案並 git commit（英文訊息說明 why）。最後一行回報：PLANNED <新任務數> 或 NOTHING_TO_PLAN。
