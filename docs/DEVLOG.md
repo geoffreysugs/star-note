@@ -2,6 +2,11 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-19 — 處理審查 5840694（修正 `deriveObservingDate` 文件註解位置）
+- 問題 1：`lib/core/journal/journal_entry.dart` 將私有輔助函式 `_toUtcMillis`（連同其三行說明）移至 `deriveObservingDate` 文件註解上方（緊接在 `parse` 之後），讓 `deriveObservingDate` 的公開 API 文件註解重新直接貼在方法宣告前。純搬移，無行為變更。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 859 項全過。
+- 待注意：剩餘兩份 `status: open` 審查檔（`2026-12-18-f2d8931.md`、`2026-12-18-12eebe8.md`）留待後續輪次逐一處理。
+
 ## 2026-12-19 — 開發模型依任務難度分配〔調整〕〔開發:Claude〕
 - 使用者決定：簡單的程式開發交給 Gemini Helium（12-18 推出的較輕快模型），複雜的交給 Neon，審查照舊。
 - `scripts/autopilot.ps1`：新增 `-AgySimpleModel`（預設 `gemini-helium-medium`）、`Get-NextDevTask`、`Select-DevModel`。開工前先照 TASKS.md 找出這條線的下一個任務，只有標〔簡單〕、非 [important]、沒有待處理審查、沒有合併衝突時才用 Helium，並在提示詞指定只做那個任務；agy 回報 `SKIP` 時下一輪改用 Neon。

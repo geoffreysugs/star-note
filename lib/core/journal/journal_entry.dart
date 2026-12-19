@@ -1087,10 +1087,6 @@ class JournalEntry {
     return JournalEntry.fromJson(decoded);
   }
 
-  /// Computes the observing evening [LocalDate] for [utc] in [timeZoneId].
-  ///
-  /// Falls back to the UTC evening date (with the same 06:00 cutoff) if
-  /// [timeZoneId] is not recognised by [TimeZoneRules].
   /// [DateTime.now] carries microseconds but user.sqlite stores milliseconds;
   /// truncating here keeps an entry equal to itself after a database round
   /// trip, so re-saving it does not bump `updated_at`.
@@ -1100,6 +1096,10 @@ class JournalEntry {
         isUtc: true,
       );
 
+  /// Computes the observing evening [LocalDate] for [utc] in [timeZoneId].
+  ///
+  /// Falls back to the UTC evening date (with the same 06:00 cutoff) if
+  /// [timeZoneId] is not recognised by [TimeZoneRules].
   static LocalDate deriveObservingDate(DateTime utc, String timeZoneId) {
     final DateTime t = utc.toUtc();
     if (TimeZoneRules.isKnown(timeZoneId)) {
