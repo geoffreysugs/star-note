@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 b257f58（`utcForNightClock` 改依觀測種類決定日曆日分界）
+- 問題 1：
+  - `lib/features/journal/journal_format.dart`：`utcForNightClock` 移除「選較近日曆日」的 `nearUtc` 參數，改接 `JournalObservationKind kind = JournalObservationKind.night`，夜空與光譜以 12:00 為界（涵蓋高緯度冬季 06:00 後日出前紀錄，也不再因傍晚改清晨或連續修改造成日曆日回退），太陽沿用 06:00 為界。
+  - `lib/features/journal/journal_editor_page.dart`：`_changeTime` 改傳 `kind: original.target.observationKind`。
+  - `test/features/journal/journal_logic_test.dart`：更新既有斷言並補上 `Europe/Berlin` 冬季 05:00→隔日、16:30→當日、光譜 07:10→隔日，以及太陽 `Asia/Taipei` 10:30／06:00→當日、05:30→隔日案例。
+- 審查檔 `docs/reviews/2026-12-20-b257f58.md` 標記為 `resolved`（commit `909041e`）。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 862 項全過。
+- 待注意：目前 `docs/reviews/` 已無 `status: open` 審查，下一輪可接著進行 `T3.4b`〔簡單〕（成就與統計頁 UI）。
+
 ## 2026-12-20 — 處理審查 12eebe8（Herschel 400 檔頭說明修正與 B19 追蹤）
 - 問題 1：
   - 更新 `lib/core/journal/herschel_400.dart` 檔頭註解，如實記載目前清單為 Wikipedia 399 列（已含 NGC 7814）加上 AL 手冊版 NGC 1750；由於 AL 手冊版 NGC 1750 與網站版 NGC 7814 是同一列的兩個版本，Wikipedia 實際漏掉的另 1 列尚未對照 AL 官方清單確認。

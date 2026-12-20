@@ -79,12 +79,12 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-20（agy 完成處理審查 `12eebe8`，commit `ca31647`）
+更新時間：2026-12-20（agy 完成處理審查 `b257f58`，commit `909041e`）
 
 - **進度**：P0、P1、P2 v1.0（T2.1～T2.13）與 P3 `T3.1`（使用者資料庫）、`T3.2`（觀測日誌核心）、`T3.3`（日誌介面 `lib/features/journal/`：清單頁打勾記錄、日誌列表與月曆、編輯頁、本機照片）、`T3.4a`（成就與統計核心 `lib/core/journal/achievements.dart`、`herschel_400.dart`、`journal_statistics.dart`）皆已完成。
 - **下一個任務**：主線 `T3.4b`〔簡單〕（成就與統計頁 UI）。
 - **待處理審查（status: open）**：無。
-- **待審 commit**：`b257f58`（除錯／處理審查 f2d8931）、`ca31647`（處理審查 12eebe8，見 `docs/reviews/QUEUE.md`）。
+- **待審 commit**：`909041e`（處理審查 b257f58，見 `docs/reviews/QUEUE.md`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
 - **最近一次驗證**：`dart format` 無差異、`flutter analyze` 無問題、`flutter test` 862 項全過（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **已知問題**：夜空頁 360dp／字級 145% 時 `_TopPickChip` 溢位（T3.3 之前就有），留給 T3.11。
