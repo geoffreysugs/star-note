@@ -328,6 +328,29 @@ void main() {
           ),
           isTrue,
         );
+
+        final OppositionEventItem opp = OppositionEventItem(
+          unsafe.oppositions.first,
+        );
+        expect(
+          EventsFormat.title(opp, en, const Locale('en')),
+          'Saturn at opposition',
+        );
+        expect(EventsFormat.title(opp, zh, const Locale('zh', 'TW')), '土星衝日');
+
+        final LunarOccultationEventItem occ = LunarOccultationEventItem(
+          unsafe.lunarOccultations.first,
+        );
+        expect(
+          EventsFormat.title(occ, en, const Locale('en')),
+          'Moon occults ${unsafe.lunarOccultations.first.star.name}',
+        );
+        expect(
+          EventsFormat.title(occ, zh, const Locale('zh', 'TW')),
+          startsWith('月掩'),
+        );
+        expect(EventsFormat.summary(occ, en), contains('65 min'));
+        expect(EventsFormat.summary(occ, zh), contains('65 分鐘'));
       },
     );
   });
@@ -370,8 +393,20 @@ void main() {
         find.byKey(const ValueKey<String>('events-filter-opposition')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Saturn Oppositions'), findsOneWidget);
+      expect(find.text('Saturn at opposition'), findsOneWidget);
       expect(find.text('Lyrids'), findsNothing);
+
+      // Filter by occultations and verify immersion limb & duration labels.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('events-filter-occultation')),
+      );
+      await tester.pumpAndSettle();
+      final String starName = BrightZodiacalStars.all.first.name;
+      await tester.tap(find.text('Moon occults $starName'));
+      await tester.pumpAndSettle();
+      expect(find.text('Immersion limb'), findsOneWidget);
+      expect(find.text('dark limb'), findsOneWidget);
+      expect(find.text('65 min'), findsOneWidget);
 
       // Open achievements from Messier Marathon card.
       await tester.tap(
@@ -396,6 +431,8 @@ void main() {
           loader: (_, _, _, _) async => _sampleBundle(includeCloseSun: true),
         );
         expect(find.textContaining('close to the Sun'), findsWidgets);
+        expect(find.textContaining('sunrise'), findsWidgets);
+        expect(find.textContaining('horizon'), findsWidgets);
 
         await tester.tap(find.text('Moon · Jupiter'));
         await tester.pumpAndSettle();
@@ -404,6 +441,19 @@ void main() {
         await tester.tap(safetyBtn);
         await tester.pumpAndSettle();
         expect(find.byType(SolarSafetyGuidePage), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'shows localized zh_TW solar safety warning with sunrise and horizon',
+      (WidgetTester tester) async {
+        await _pumpEventsPage(
+          tester,
+          locale: const Locale('zh', 'TW'),
+          loader: (_, _, _, _) async => _sampleBundle(includeCloseSun: true),
+        );
+        expect(find.textContaining('日出'), findsWidgets);
+        expect(find.textContaining('地平線'), findsWidgets);
       },
     );
 

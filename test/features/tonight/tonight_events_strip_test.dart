@@ -162,7 +162,7 @@ void main() {
     (WidgetTester tester) async {
       await _pumpStrip(tester, bundle: _busyBundle());
       expect(find.text('Total lunar eclipse'), findsOneWidget);
-      expect(find.text('Jupiter Oppositions'), findsOneWidget);
+      expect(find.text('Jupiter at opposition'), findsOneWidget);
       expect(find.text('Moon · Mars'), findsOneWidget);
       expect(find.text('1 more'), findsOneWidget);
 

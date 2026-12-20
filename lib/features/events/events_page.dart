@@ -956,16 +956,17 @@ class _EventRowCard extends StatelessWidget {
           '${EventsFormat.localClock(e.immersionUtc, tz)} – '
               '${EventsFormat.localClock(e.emersionUtc, tz)}',
         ));
-        rows.add((l10n.eventsDetailDuration, '${e.duration.inMinutes} min'));
+        rows.add((
+          l10n.eventsDetailDuration,
+          l10n.eventsDurationMinutes(e.duration.inMinutes),
+        ));
         rows.add((
           l10n.eventsDetailGrazing,
           e.isGrazing ? l10n.eventsDetailYes : l10n.eventsDetailNo,
         ));
         rows.add((
-          l10n.eventsDetailDarkLimb,
-          e.isDarkLimbImmersion
-              ? l10n.eventsDetailDarkLimb
-              : l10n.eventsDetailBrightLimb,
+          l10n.eventsDetailImmersionLimb,
+          e.isDarkLimbImmersion ? l10n.eventsLimbDark : l10n.eventsLimbBright,
         ));
       case LunarEclipseEventItem(event: final LunarEclipseEvent e):
         rows.add((

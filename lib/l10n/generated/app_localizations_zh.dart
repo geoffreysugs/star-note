@@ -4346,10 +4346,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get eventsDetailGrazing => '掠掩';
 
   @override
-  String get eventsDetailDarkLimb => '暗緣掩入';
+  String get eventsDetailImmersionLimb => '掩入位置';
 
   @override
-  String get eventsDetailBrightLimb => '亮緣掩入';
+  String get eventsLimbDark => '暗緣';
+
+  @override
+  String get eventsLimbBright => '亮緣';
+
+  @override
+  String eventsDurationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String eventsTitleOpposition(String body) {
+    return '$body衝日';
+  }
+
+  @override
+  String eventsTitleOccultation(String star) {
+    return '月掩$star';
+  }
 
   @override
   String get eventsDetailEclipseKind => '月食類型';
@@ -4374,7 +4392,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get eventsSunSafetyWarning =>
-      '此天象距太陽過近，使用望遠鏡或雙筒觀察時務必遠離太陽，並先閱讀太陽觀測安全指南。';
+      '這個天象離太陽很近。黃昏時要等太陽完全落到地平線下，清晨要在日出之前，才用雙筒、尋星鏡或望遠鏡搜尋；太陽還在地平線上時，不要把任何光學器材對準這一帶天空。';
 
   @override
   String get eventsOpenSolarSafety => '閱讀太陽安全指南';
@@ -8846,10 +8864,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get eventsDetailGrazing => '掠掩';
 
   @override
-  String get eventsDetailDarkLimb => '暗緣掩入';
+  String get eventsDetailImmersionLimb => '掩入位置';
 
   @override
-  String get eventsDetailBrightLimb => '亮緣掩入';
+  String get eventsLimbDark => '暗緣';
+
+  @override
+  String get eventsLimbBright => '亮緣';
+
+  @override
+  String eventsDurationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String eventsTitleOpposition(String body) {
+    return '$body衝日';
+  }
+
+  @override
+  String eventsTitleOccultation(String star) {
+    return '月掩$star';
+  }
 
   @override
   String get eventsDetailEclipseKind => '月食類型';
@@ -8874,7 +8910,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get eventsSunSafetyWarning =>
-      '此天象距太陽過近，使用望遠鏡或雙筒觀察時務必遠離太陽，並先閱讀太陽觀測安全指南。';
+      '這個天象離太陽很近。黃昏時要等太陽完全落到地平線下，清晨要在日出之前，才用雙筒、尋星鏡或望遠鏡搜尋；太陽還在地平線上時，不要把任何光學器材對準這一帶天空。';
 
   @override
   String get eventsOpenSolarSafety => '閱讀太陽安全指南';

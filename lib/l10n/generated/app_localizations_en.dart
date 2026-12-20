@@ -4599,10 +4599,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventsDetailGrazing => 'Grazing';
 
   @override
-  String get eventsDetailDarkLimb => 'Dark-limb immersion';
+  String get eventsDetailImmersionLimb => 'Immersion limb';
 
   @override
-  String get eventsDetailBrightLimb => 'Bright-limb immersion';
+  String get eventsLimbDark => 'dark limb';
+
+  @override
+  String get eventsLimbBright => 'bright limb';
+
+  @override
+  String eventsDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String eventsTitleOpposition(String body) {
+    return '$body at opposition';
+  }
+
+  @override
+  String eventsTitleOccultation(String star) {
+    return 'Moon occults $star';
+  }
 
   @override
   String get eventsDetailEclipseKind => 'Eclipse type';
@@ -4627,7 +4645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventsSunSafetyWarning =>
-      'This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.';
+      'This event is close to the Sun. In the evening, wait until the Sun is fully below the horizon; in the morning, stop before sunrise. Never sweep binoculars, a finder, or a telescope across this part of the sky while the Sun is up.';
 
   @override
   String get eventsOpenSolarSafety => 'Read solar safety guide';

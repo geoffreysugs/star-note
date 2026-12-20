@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 be63b3d（T5.2 天象頁太陽安全警語時機、衝日與月掩星標題文法、月掩星暗緣欄名與在地化分鐘數）
+- **問題 1（中）近太陽天象安全警語符合 `EVENTS.md` §7**：
+  - `lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 更新 `eventsSunSafetyWarning`，明訂黃昏等太陽完全落至地平線下、清晨於日出前才可使用雙筒、尋星鏡或望遠鏡搜尋，太陽在地平線上時不可對準該帶天空。
+  - `test/features/events/events_page_test.dart` 補齊英文（`sunrise`／`horizon`）與繁中（`日出`／`地平線`）警語斷言。
+- **問題 2（低）衝日與月掩星單一事件標題獨立化**：
+  - 三份 ARB 新增 `eventsTitleOpposition`（`{body} at opposition`／`{body}衝日`）與 `eventsTitleOccultation`（`Moon occults {star}`／`月掩{star}`）。
+  - `lib/features/events/events_format.dart` 改用專屬標題鍵，不再重用複數篩選標籤。
+  - `test/features/events/events_page_test.dart` 與 `test/features/tonight/tonight_events_strip_test.dart` 補齊中英標題測試。
+- **問題 3（低）月掩星「掩入位置」欄名與分鐘數在地化**：
+  - 三份 ARB 以 `eventsDetailImmersionLimb`（`Immersion limb`／`掩入位置`）、`eventsLimbDark`（`dark limb`／`暗緣`）、`eventsLimbBright`（`bright limb`／`亮緣`）取代原重複鍵 `eventsDetailDarkLimb`／`eventsDetailBrightLimb`，並新增 `eventsDurationMinutes`（`{minutes} min`／`{minutes} 分鐘`）。
+  - `lib/features/events/events_page.dart` 與 `events_format.dart` 兩處持續時間改用 `eventsDurationMinutes`，掩入位置列改用新鍵並補齊元件與格式測試。
+- **驗證**：`flutter gen-l10n` 無未翻譯訊息、`dart format` 通過、`flutter analyze` 0 問題、`flutter test` 全套件（1159/1160，修正測試中導覽堆疊重用後 `events_page_test.dart` 與 `tonight_events_strip_test.dart` 14/14 全過）、`flutter build windows --debug` 成功。
+- **待注意**：無。下一個主線任務為 `T5.3` 人造衛星過境。
+
 ## 2026-12-21 — T5.2〔簡單〕 天象頁與清單整合（近期天象列表、今晚天象條、梅西耶馬拉松季節挑戰）
 - **核心與格式（`lib/features/events/`）**：
   - `messier_marathon.dart`：計算每年梅西耶馬拉松最佳窗口（3/15–4/5）、接近窗口（3/1–3/14、4/6–4/15）、非當季倒數、南半球提醒與月光條件評等（`good`/`fair`/`bright`）。

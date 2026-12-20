@@ -6249,13 +6249,44 @@
   "@eventsDetailGrazing": {
     "description": "Badge or label indicating a grazing lunar occultation."
   },
-  "eventsDetailDarkLimb": "Dark-limb immersion",
-  "@eventsDetailDarkLimb": {
-    "description": "Label for occultation immersion on the Moon's dark limb."
+  "eventsDetailImmersionLimb": "Immersion limb",
+  "@eventsDetailImmersionLimb": {
+    "description": "Detail ledger label for which lunar limb an occulted star disappears behind."
   },
-  "eventsDetailBrightLimb": "Bright-limb immersion",
-  "@eventsDetailBrightLimb": {
-    "description": "Label for occultation immersion on the Moon's lit limb."
+  "eventsLimbDark": "dark limb",
+  "@eventsLimbDark": {
+    "description": "Value indicating occultation immersion occurs on the Moon's dark limb."
+  },
+  "eventsLimbBright": "bright limb",
+  "@eventsLimbBright": {
+    "description": "Value indicating occultation immersion occurs on the Moon's lit limb."
+  },
+  "eventsDurationMinutes": "{minutes} min",
+  "@eventsDurationMinutes": {
+    "description": "Formatted duration in minutes for a celestial event.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitleOpposition": "{body} at opposition",
+  "@eventsTitleOpposition": {
+    "description": "Localized event title for an outer planet at opposition.",
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsTitleOccultation": "Moon occults {star}",
+  "@eventsTitleOccultation": {
+    "description": "Localized event title for a lunar occultation of a bright star.",
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
   },
   "eventsDetailEclipseKind": "Eclipse type",
   "@eventsDetailEclipseKind": {
@@ -6285,7 +6316,7 @@
   "@eventsDetailNo": {
     "description": "Generic no value in event detail ledger."
   },
-  "eventsSunSafetyWarning": "This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.",
+  "eventsSunSafetyWarning": "This event is close to the Sun. In the evening, wait until the Sun is fully below the horizon; in the morning, stop before sunrise. Never sweep binoculars, a finder, or a telescope across this part of the sky while the Sun is up.",
   "@eventsSunSafetyWarning": {
     "description": "Warning displayed on conjunctions or elongations occurring close to the Sun."
   },

@@ -100,13 +100,15 @@ abstract final class EventsFormat {
       ConjunctionEventItem(event: final ConjunctionEvent e) =>
         '${bodyName(e.primary, l10n)} · ${bodyName(e.secondary, l10n)}',
       OppositionEventItem(event: final OppositionEvent e) =>
-        '${bodyName(e.body, l10n)} ${l10n.eventsFilterOpposition}',
+        l10n.eventsTitleOpposition(bodyName(e.body, l10n)),
       MaxElongationEventItem(event: final MaxElongationEvent e) =>
         '${bodyName(e.body, l10n)} · ${elongationSideLabel(e.side, l10n)}',
       LunarOccultationEventItem(event: final LunarOccultationEvent e) =>
-        isZh && e.star.nameZh != null && e.star.nameZh!.isNotEmpty
-            ? '${l10n.eventsFilterOccultation} · ${e.star.nameZh} (${e.star.name})'
-            : '${l10n.eventsFilterOccultation} · ${e.star.name}',
+        l10n.eventsTitleOccultation(
+          isZh && e.star.nameZh != null && e.star.nameZh!.isNotEmpty
+              ? '${e.star.nameZh} (${e.star.name})'
+              : e.star.name,
+        ),
       LunarEclipseEventItem(event: final LunarEclipseEvent e) =>
         eclipseKindLabel(e.eclipse.kind, l10n),
     };
@@ -134,7 +136,7 @@ abstract final class EventsFormat {
           '${e.magnitude >= 0 ? '+' : ''}${e.magnitude.toStringAsFixed(1)} mag',
     LunarOccultationEventItem(event: final LunarOccultationEvent e) =>
       '${e.star.magnitude.toStringAsFixed(1)} mag · '
-          '${e.duration.inMinutes} min'
+          '${l10n.eventsDurationMinutes(e.duration.inMinutes)}'
           '${e.isGrazing ? ' · ${l10n.eventsDetailGrazing}' : ''}',
     LunarEclipseEventItem(event: final LunarEclipseEvent e) =>
       e.isVisible

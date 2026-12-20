@@ -7979,17 +7979,41 @@ abstract class AppLocalizations {
   /// **'Grazing'**
   String get eventsDetailGrazing;
 
-  /// Label for occultation immersion on the Moon's dark limb.
+  /// Detail ledger label for which lunar limb an occulted star disappears behind.
   ///
   /// In en, this message translates to:
-  /// **'Dark-limb immersion'**
-  String get eventsDetailDarkLimb;
+  /// **'Immersion limb'**
+  String get eventsDetailImmersionLimb;
 
-  /// Label for occultation immersion on the Moon's lit limb.
+  /// Value indicating occultation immersion occurs on the Moon's dark limb.
   ///
   /// In en, this message translates to:
-  /// **'Bright-limb immersion'**
-  String get eventsDetailBrightLimb;
+  /// **'dark limb'**
+  String get eventsLimbDark;
+
+  /// Value indicating occultation immersion occurs on the Moon's lit limb.
+  ///
+  /// In en, this message translates to:
+  /// **'bright limb'**
+  String get eventsLimbBright;
+
+  /// Formatted duration in minutes for a celestial event.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String eventsDurationMinutes(int minutes);
+
+  /// Localized event title for an outer planet at opposition.
+  ///
+  /// In en, this message translates to:
+  /// **'{body} at opposition'**
+  String eventsTitleOpposition(String body);
+
+  /// Localized event title for a lunar occultation of a bright star.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon occults {star}'**
+  String eventsTitleOccultation(String star);
 
   /// Detail ledger label for lunar eclipse type.
   ///
@@ -8036,7 +8060,7 @@ abstract class AppLocalizations {
   /// Warning displayed on conjunctions or elongations occurring close to the Sun.
   ///
   /// In en, this message translates to:
-  /// **'This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.'**
+  /// **'This event is close to the Sun. In the evening, wait until the Sun is fully below the horizon; in the morning, stop before sunrise. Never sweep binoculars, a finder, or a telescope across this part of the sky while the Sun is up.'**
   String get eventsSunSafetyWarning;
 
   /// Action button to open the solar safety guide from a close-to-Sun event warning.
