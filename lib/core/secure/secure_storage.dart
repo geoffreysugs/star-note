@@ -32,6 +32,12 @@ enum SecureStorageError {
   accessDenied,
 
   /// Stored credential bytes could not be decrypted or decoded as valid UTF-8.
+  ///
+  /// On Android, when [SecureStorage.read] fails with this error (for example
+  /// after the Keystore key is cleared or invalidated, an AEAD tag check
+  /// fails, or the stored blob is malformed), the unreadable entry has already
+  /// been removed from local storage so subsequent [SecureStorage.containsKey]
+  /// calls return `false`.
   corrupted,
 
   /// An unexpected OS or platform-channel failure occurred.

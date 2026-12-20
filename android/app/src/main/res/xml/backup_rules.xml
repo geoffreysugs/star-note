@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6–11 (API 23–30) Auto Backup rules.
+     Exclude the Keystore-encrypted secrets SharedPreferences file because
+     Android Keystore keys are never backed up across devices or reinstalls. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="starnote_secure_v1.xml"/>
+</full-backup-content>

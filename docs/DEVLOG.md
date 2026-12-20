@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 c243f44（Android 安全儲存備份排除與損毀自癒、Windows FFI `isLeaf: true`）
+- **問題 1（Android 自動備份排除與讀取失敗自癒）**：
+  - 新增 `android/app/src/main/res/xml/data_extraction_rules.xml`（API 31+，同時於 `<cloud-backup>` 與 `<device-transfer>` 排除 `starnote_secure_v1.xml`）與 `android/app/src/main/res/xml/backup_rules.xml`（API 23–30 排除 `starnote_secure_v1.xml`），並於 `android/app/src/main/AndroidManifest.xml` `<application>` 掛載 `android:dataExtractionRules` 與 `android:fullBackupContent`（維持 `allowBackup` 預設啟用，不影響日誌與地點備份）。
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt` 的 `handleSecureRead` 於 Keystore 金鑰遺失、`AEADBadTagException`、`KeyPermanentlyInvalidatedException` 或 blob 版本／長度／Base64 損毀時，先以 `prefs.edit().remove(key).commit()` 清除該筆無法解密資料再回傳 `corrupted`，讓後續 `containsKey` 回傳 `false` 以利 UI 引導重設。
+  - 更新 `lib/core/secure/secure_storage.dart` `SecureStorageError.corrupted` 文件註解，說明 Android 遇到此錯誤時該筆資料已刪除。
+- **問題 2（Dart FFI `GetLastError` 競態風險）**：
+  - `lib/core/secure/windows_credential_storage.dart` 的 `Advapi32WinCredBindings` 五個 Win32 `lookupFunction`（`CredWriteW`、`CredReadW`、`CredDeleteW`、`CredFree`、`GetLastError`）皆加上 `isLeaf: true`，避免 Dart VM 狀態轉換覆寫執行緒最後錯誤碼（`dart-lang/sdk#38832`），並更新註解說明原因。
+- **測試與驗證**：
+  - `test/core/secure/secure_storage_test.dart` 新增 2 項測試（共 17 項）：mock `MethodChannel` 驗證 `read` 回傳 `corrupted` 自癒後 `containsKey` 回傳 `false` 與後續 `read` 回傳 `null`；另驗證 `AndroidManifest.xml` 與兩份備份規則 XML 正確排除 `starnote_secure_v1.xml` 且未關閉 `allowBackup`。
+  - `dart format --set-exit-if-changed` 0 變更、`flutter analyze` 0 問題、`flutter test` 970 項全過、`flutter test integration_test/windows_secure_storage_test.dart -d windows`（含 Windows debug 建置）全過。
+- **待注意**：Android 實機驗收時除基本加解密外，需多測一項：**清除 App 資料前後的讀取行為**（確認不會殘留無法解密的密文且 `containsKey` 回傳 `false`）。下一個主線任務為 `T4.2`（Claude API 客戶端）`[important]`。
+
 ## 2026-12-21 — T4.1 安全儲存（Windows Credential Manager FFI 與 Android Keystore）
 - **核心介面與安全不變量**（`lib/core/secure/secure_storage.dart`、`memory_secure_storage.dart`、`secure.dart`）：
   - 定義 `SecureStorage` 介面、`SecureStorageKeys`（`claudeApiKey`、`accountIdToken`、`accountRefreshToken`）、`SecureStorageError` 與 `SecureStorageException`（例外訊息僅含錯誤類型、非機密鍵名與 OS 錯誤碼，絕不寫入密文）。

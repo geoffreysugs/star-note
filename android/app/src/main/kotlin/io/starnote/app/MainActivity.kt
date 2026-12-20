@@ -863,11 +863,13 @@ class MainActivity : FlutterActivity() {
         try {
             val blob = Base64.decode(encoded, Base64.NO_WRAP)
             if (blob.size < 3 || blob[0] != SECURE_BLOB_VERSION) {
+                prefs.edit().remove(key).commit()
                 result.error("corrupted", "Unsupported encrypted blob format", null)
                 return
             }
             val ivLen = blob[1].toInt() and 0xFF
             if (ivLen <= 0 || blob.size < 2 + ivLen + 16) {
+                prefs.edit().remove(key).commit()
                 result.error("corrupted", "Truncated encrypted blob", null)
                 return
             }
@@ -875,6 +877,7 @@ class MainActivity : FlutterActivity() {
             val ciphertext = blob.copyOfRange(2 + ivLen, blob.size)
             val secretKey = getExistingSecureKey()
             if (secretKey == null) {
+                prefs.edit().remove(key).commit()
                 result.error("corrupted", "Keystore key missing", null)
                 return
             }
@@ -884,10 +887,13 @@ class MainActivity : FlutterActivity() {
             plainBytes = cipher.doFinal(ciphertext)
             result.success(String(plainBytes, Charsets.UTF_8))
         } catch (_: AEADBadTagException) {
+            prefs.edit().remove(key).commit()
             result.error("corrupted", "Secret authentication failed", null)
         } catch (_: KeyPermanentlyInvalidatedException) {
+            prefs.edit().remove(key).commit()
             result.error("corrupted", "Keystore key invalidated", null)
         } catch (_: IllegalArgumentException) {
+            prefs.edit().remove(key).commit()
             result.error("corrupted", "Malformed encrypted blob", null)
         } catch (_: SecurityException) {
             result.error("access_denied", "Keystore access denied", null)

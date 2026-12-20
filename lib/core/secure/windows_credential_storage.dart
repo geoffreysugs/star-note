@@ -103,19 +103,32 @@ class Advapi32WinCredBindings implements WinCredBindings {
   Advapi32WinCredBindings()
     : _advapi32 = DynamicLibrary.open('advapi32.dll'),
       _kernel32 = DynamicLibrary.open('kernel32.dll') {
+    // All five Win32 calls never call back into Dart, so bind them with
+    // `isLeaf: true` to avoid Dart VM state transitions that could clobber
+    // the thread-local Win32 last-error code between `Cred*` and
+    // `GetLastError` (dart-lang/sdk#38832).
     _credWriteW = _advapi32.lookupFunction<_CredWriteWNative, _CredWriteWDart>(
       'CredWriteW',
+      isLeaf: true,
     );
     _credReadW = _advapi32.lookupFunction<_CredReadWNative, _CredReadWDart>(
       'CredReadW',
+      isLeaf: true,
     );
     _credDeleteW = _advapi32
-        .lookupFunction<_CredDeleteWNative, _CredDeleteWDart>('CredDeleteW');
+        .lookupFunction<_CredDeleteWNative, _CredDeleteWDart>(
+          'CredDeleteW',
+          isLeaf: true,
+        );
     _credFree = _advapi32.lookupFunction<_CredFreeNative, _CredFreeDart>(
       'CredFree',
+      isLeaf: true,
     );
     _getLastError = _kernel32
-        .lookupFunction<_GetLastErrorNative, _GetLastErrorDart>('GetLastError');
+        .lookupFunction<_GetLastErrorNative, _GetLastErrorDart>(
+          'GetLastError',
+          isLeaf: true,
+        );
   }
 
   final DynamicLibrary _advapi32;
@@ -260,8 +273,9 @@ class WindowsCredentialStorage implements SecureStorage {
         ..targetAlias = nullptr
         ..userName = userPtr;
 
-      // Capture GetLastError immediately after CredWriteW with no intervening
-      // Dart allocations or awaits.
+      // Both CredWriteW and GetLastError are bound with `isLeaf: true`, so
+      // calling GetLastError immediately avoids Dart VM transitions clobbering
+      // the Win32 thread last-error slot (dart-lang/sdk#38832).
       final int ok = api.credWriteW(credPtr, 0);
       if (ok == 0) {
         final int err = api.getLastError();

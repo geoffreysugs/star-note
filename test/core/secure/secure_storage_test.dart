@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:ffi';
-import 'dart:io' show Platform;
+import 'dart:io' show File, Platform;
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter/services.dart';
@@ -525,11 +525,13 @@ void main() {
   group('AndroidKeystoreStorage (mock MethodChannel)', () {
     const MethodChannel channel = MethodChannel('io.starnote/secure_storage');
     final Map<String, String> backing = <String, String>{};
+    final Set<String> corruptedKeys = <String>{};
     String? forcedErrorCode;
     int channelCallCount = 0;
 
     setUp(() {
       backing.clear();
+      corruptedKeys.clear();
       forcedErrorCode = null;
       channelCallCount = 0;
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -545,13 +547,24 @@ void main() {
             switch (call.method) {
               case 'write':
                 backing[key] = args['value']! as String;
+                corruptedKeys.remove(key);
                 return null;
               case 'read':
+                if (corruptedKeys.remove(key)) {
+                  // Mirrors MainActivity.handleSecureRead self-healing: remove
+                  // unreadable ciphertext before returning `corrupted`.
+                  backing.remove(key);
+                  throw PlatformException(
+                    code: 'corrupted',
+                    message: 'Keystore key missing',
+                  );
+                }
                 return backing[key];
               case 'containsKey':
                 return backing.containsKey(key);
               case 'delete':
                 backing.remove(key);
+                corruptedKeys.remove(key);
                 return null;
               default:
                 throw MissingPluginException();
@@ -666,6 +679,83 @@ void main() {
         ),
       );
     });
+
+    test(
+      'containsKey returns false after corrupted read self-heals entry',
+      () async {
+        const AndroidKeystoreStorage storage = AndroidKeystoreStorage(
+          supportedOverride: true,
+        );
+        await storage.write(SecureStorageKeys.claudeApiKey, 'sk-ant-test');
+        expect(
+          await storage.containsKey(SecureStorageKeys.claudeApiKey),
+          isTrue,
+        );
+
+        // Simulate Keystore key cleared / AEAD failure on next read.
+        corruptedKeys.add(SecureStorageKeys.claudeApiKey);
+        await expectLater(
+          () => storage.read(SecureStorageKeys.claudeApiKey),
+          throwsA(
+            isA<SecureStorageException>().having(
+              (SecureStorageException e) => e.error,
+              'error',
+              SecureStorageError.corrupted,
+            ),
+          ),
+        );
+
+        expect(
+          await storage.containsKey(SecureStorageKeys.claudeApiKey),
+          isFalse,
+        );
+        expect(await storage.read(SecureStorageKeys.claudeApiKey), isNull);
+      },
+    );
+
+    test(
+      'Android manifest and backup rules exclude Keystore-encrypted prefs',
+      () {
+        final File manifest = File('android/app/src/main/AndroidManifest.xml');
+        final File extractionRules = File(
+          'android/app/src/main/res/xml/data_extraction_rules.xml',
+        );
+        final File backupRules = File(
+          'android/app/src/main/res/xml/backup_rules.xml',
+        );
+
+        expect(manifest.existsSync(), isTrue);
+        expect(extractionRules.existsSync(), isTrue);
+        expect(backupRules.existsSync(), isTrue);
+
+        final String manifestText = manifest.readAsStringSync();
+        expect(
+          manifestText,
+          contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+        );
+        expect(
+          manifestText,
+          contains('android:fullBackupContent="@xml/backup_rules"'),
+        );
+        expect(manifestText, isNot(contains('android:allowBackup="false"')));
+
+        final String extractionText = extractionRules.readAsStringSync();
+        expect(
+          RegExp(
+            r'<exclude\s+domain="sharedpref"\s+path="starnote_secure_v1\.xml"\s*/>',
+          ).allMatches(extractionText).length,
+          2,
+        );
+
+        final String backupText = backupRules.readAsStringSync();
+        expect(
+          backupText,
+          contains(
+            '<exclude domain="sharedpref" path="starnote_secure_v1.xml"/>',
+          ),
+        );
+      },
+    );
   });
 
   group('createPlatformSecureStorage', () {
