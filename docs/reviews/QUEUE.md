@@ -132,3 +132,4 @@
 - [x] 8ee172f T4.10 地平線掃描（`lib/core/sensors/horizon_scanner.dart` 72 格中位數滑動視窗／跨北連續內插／不可靠羅盤過濾、`lib/features/location/horizon_scanner_page.dart` 360° 覆蓋表盤與即時全景輪廓＋無感測器桌面手動降級、接線 `HorizonEditorPage`（含 Undo）與 `SiteEditorPage`、中英三份 ARB 與 15 項單元／元件／360dp 145%／紅光逐像素測試） → 2026-12-21-8ee172f.md
 - [x] fbf1fe6 處理審查 8ee172f（`HorizonScanner.buildProfile` 限定僅內插 ≤30°／6 格小缺口、`HorizonScannerPage` 羅盤不可靠時停用單點記錄、缺地點座標於帳本顯示磁北警示、三份 ARB 與單元／元件測試） → 2026-12-21-fbf1fe6.md
 - [x] 8668ffa T4.11 P4 UI 審美全面檢查（`test/ui/design_audit_test.dart` 擴充 6 個 P4 頁面響應式與 19 頁紅光零綠藍逐像素檢查、`integration_test/p4_screenshots_test.dart`、`test_driver/p4_screenshots.dart` 與 `docs/screenshots/p4/` 18 張實機截圖與 README） → 2026-12-21-8668ffa.md
+- [ ] 760d669 處理審查 8668ffa（補齊 AI 導覽已回覆／AI 設定已設金鑰／指天地平線上與以下實機截圖與 README；Android `io.starnote/screen` `FLAG_KEEP_SCREEN_ON` 與 `ScreenKeepAwake` 整合至 `SkyPointerPage`／`HorizonScannerPage` 及 3 項元件測試）
