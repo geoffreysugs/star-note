@@ -110,3 +110,4 @@
 - [x] c1ce5a5 處理審查 4ca6a13（夜空頁切換日期保留今晚提醒、中文規則名稱與 AppShell 太陽捷徑測試） → 2026-12-20-c1ce5a5.md
 - [x] c64306c 處理審查 da7be39（補回 _RailUtilityTile／_TopPickChip 語意點擊動作、前三推薦晶片語意 l10n 與鍵盤焦點／難度標籤測試強化） → 2026-12-20-c64306c.md
 - [ ] 3cd316f 處理審查 c1ce5a5（換地點時以 site.id 檢查避免快取舊地點今晚計畫與回歸測試）
+- [ ] abf2ff0 T3.12 P3 UI 審美全面檢查與 14 張 Windows 實機截圖 docs/screenshots/p3/（紅光逐像素檢查擴充至 13 頁）
