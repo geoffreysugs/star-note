@@ -3050,6 +3050,165 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalKeepEditing => '繼續編輯';
+
+  @override
+  String get journalAchievementsTitle => '成就與統計';
+
+  @override
+  String get journalAchievementsButton => '成就與統計';
+
+  @override
+  String get journalAchievementsHeading => '目錄收集';
+
+  @override
+  String get journalAchievementsMessier => '梅西耶';
+
+  @override
+  String get journalAchievementsCaldwell => '考德威爾';
+
+  @override
+  String get journalAchievementsHerschel400 => '赫歇爾 400';
+
+  @override
+  String get journalAchievementsSpectral => '光譜型';
+
+  @override
+  String journalAchievementsProgress(int observed, int total) {
+    return '$observed / $total';
+  }
+
+  @override
+  String journalAchievementsCompletedOn(String date) {
+    return '已於 $date 完成';
+  }
+
+  @override
+  String journalAchievementsMissingCount(int count) {
+    return '尚缺 $count 項';
+  }
+
+  @override
+  String get journalAchievementsShowMissing => '查看未完成清單';
+
+  @override
+  String get journalAchievementsHideMissing => '收合未完成清單';
+
+  @override
+  String get journalAchievementsCompleteAll => '這份清單的所有目標都已記錄。';
+
+  @override
+  String get journalStreakHeading => '連續觀測';
+
+  @override
+  String get journalStreakSolarTitle => '太陽連續觀測';
+
+  @override
+  String get journalStreakCurrent => '目前連續';
+
+  @override
+  String get journalStreakLongest => '最長連續';
+
+  @override
+  String get journalStreakTotalDays => '太陽觀測天數';
+
+  @override
+  String get journalStreakNightLongest => '最長連續觀測夜';
+
+  @override
+  String journalStreakDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String journalStreakRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get journalStreakMilestones => '里程碑';
+
+  @override
+  String journalStreakMilestoneItem(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String journalStreakNextMilestone(int days) {
+    return '下一個里程碑：連續 $days 天';
+  }
+
+  @override
+  String get journalStreakAllMilestones => '已達成所有太陽連續觀測里程碑。';
+
+  @override
+  String get journalStatsHeading => '日誌統計';
+
+  @override
+  String get journalStatsEmpty => '目前還沒有觀測紀錄。從夜空、太陽或光譜清單記錄目標後，進度與統計會自動出現在這裡。';
+
+  @override
+  String get journalStatsEntries => '紀錄數';
+
+  @override
+  String get journalStatsTargets => '不重複目標';
+
+  @override
+  String get journalStatsNights => '觀測夜數';
+
+  @override
+  String get journalStatsSites => '地點數';
+
+  @override
+  String get journalStatsPhotos => '含照片紀錄';
+
+  @override
+  String get journalStatsSpan => '紀錄範圍';
+
+  @override
+  String get journalStatsConditionsHeading => '觀測條件紀錄';
+
+  @override
+  String get journalStatsAvgSeeing => '平均視寧度';
+
+  @override
+  String get journalStatsAvgTransparency => '平均透明度';
+
+  @override
+  String get journalStatsDarkestSky => '最暗天空';
+
+  @override
+  String get journalStatsByKindHeading => '依模組';
+
+  @override
+  String get journalStatsKindNight => '夜空';
+
+  @override
+  String get journalStatsKindSolar => '太陽';
+
+  @override
+  String get journalStatsKindSpectrum => '光譜';
+
+  @override
+  String get journalStatsByCategoryHeading => '依目標分類';
+
+  @override
+  String get journalStatsCategoryOther => '其他';
+
+  @override
+  String get journalStatsMostObservedHeading => '最常觀測';
+
+  @override
+  String journalStatsTargetCount(int nights, int entries) {
+    return '$nights 夜 · $entries 筆';
+  }
+
+  @override
+  String get journalStatsMonthlyHeading => '每月活動';
+
+  @override
+  String journalStatsMonthSummary(int entries, int nights) {
+    return '$entries 筆 · $nights 夜';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6097,4 +6256,163 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get journalKeepEditing => '繼續編輯';
+
+  @override
+  String get journalAchievementsTitle => '成就與統計';
+
+  @override
+  String get journalAchievementsButton => '成就與統計';
+
+  @override
+  String get journalAchievementsHeading => '目錄收集';
+
+  @override
+  String get journalAchievementsMessier => '梅西耶';
+
+  @override
+  String get journalAchievementsCaldwell => '考德威爾';
+
+  @override
+  String get journalAchievementsHerschel400 => '赫歇爾 400';
+
+  @override
+  String get journalAchievementsSpectral => '光譜型';
+
+  @override
+  String journalAchievementsProgress(int observed, int total) {
+    return '$observed / $total';
+  }
+
+  @override
+  String journalAchievementsCompletedOn(String date) {
+    return '已於 $date 完成';
+  }
+
+  @override
+  String journalAchievementsMissingCount(int count) {
+    return '尚缺 $count 項';
+  }
+
+  @override
+  String get journalAchievementsShowMissing => '查看未完成清單';
+
+  @override
+  String get journalAchievementsHideMissing => '收合未完成清單';
+
+  @override
+  String get journalAchievementsCompleteAll => '這份清單的所有目標都已記錄。';
+
+  @override
+  String get journalStreakHeading => '連續觀測';
+
+  @override
+  String get journalStreakSolarTitle => '太陽連續觀測';
+
+  @override
+  String get journalStreakCurrent => '目前連續';
+
+  @override
+  String get journalStreakLongest => '最長連續';
+
+  @override
+  String get journalStreakTotalDays => '太陽觀測天數';
+
+  @override
+  String get journalStreakNightLongest => '最長連續觀測夜';
+
+  @override
+  String journalStreakDays(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String journalStreakRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get journalStreakMilestones => '里程碑';
+
+  @override
+  String journalStreakMilestoneItem(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String journalStreakNextMilestone(int days) {
+    return '下一個里程碑：連續 $days 天';
+  }
+
+  @override
+  String get journalStreakAllMilestones => '已達成所有太陽連續觀測里程碑。';
+
+  @override
+  String get journalStatsHeading => '日誌統計';
+
+  @override
+  String get journalStatsEmpty => '目前還沒有觀測紀錄。從夜空、太陽或光譜清單記錄目標後，進度與統計會自動出現在這裡。';
+
+  @override
+  String get journalStatsEntries => '紀錄數';
+
+  @override
+  String get journalStatsTargets => '不重複目標';
+
+  @override
+  String get journalStatsNights => '觀測夜數';
+
+  @override
+  String get journalStatsSites => '地點數';
+
+  @override
+  String get journalStatsPhotos => '含照片紀錄';
+
+  @override
+  String get journalStatsSpan => '紀錄範圍';
+
+  @override
+  String get journalStatsConditionsHeading => '觀測條件紀錄';
+
+  @override
+  String get journalStatsAvgSeeing => '平均視寧度';
+
+  @override
+  String get journalStatsAvgTransparency => '平均透明度';
+
+  @override
+  String get journalStatsDarkestSky => '最暗天空';
+
+  @override
+  String get journalStatsByKindHeading => '依模組';
+
+  @override
+  String get journalStatsKindNight => '夜空';
+
+  @override
+  String get journalStatsKindSolar => '太陽';
+
+  @override
+  String get journalStatsKindSpectrum => '光譜';
+
+  @override
+  String get journalStatsByCategoryHeading => '依目標分類';
+
+  @override
+  String get journalStatsCategoryOther => '其他';
+
+  @override
+  String get journalStatsMostObservedHeading => '最常觀測';
+
+  @override
+  String journalStatsTargetCount(int nights, int entries) {
+    return '$nights 夜 · $entries 筆';
+  }
+
+  @override
+  String get journalStatsMonthlyHeading => '每月活動';
+
+  @override
+  String journalStatsMonthSummary(int entries, int nights) {
+    return '$entries 筆 · $nights 夜';
+  }
 }

@@ -11,6 +11,7 @@ import '../../ui/theme/palette.dart';
 import '../equipment/equipment_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart' show RedLightToggleIcon;
+import 'journal_achievements_page.dart';
 import 'journal_controller.dart';
 import 'journal_editor_page.dart';
 import 'journal_format.dart';
@@ -372,9 +373,32 @@ class _Header extends StatelessWidget {
               ),
               Wrap(
                 spacing: 6,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
                   viewChip(JournalView.list, l10n.journalViewList),
                   viewChip(JournalView.calendar, l10n.journalViewCalendar),
+                  OutlinedButton(
+                    key: const ValueKey<String>('journal-open-achievements'),
+                    onPressed: () => unawaited(
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) =>
+                              const JournalAchievementsPage(),
+                        ),
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: p.rule),
+                      foregroundColor: p.text,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 32),
+                    ),
+                    child: Text(l10n.journalAchievementsButton),
+                  ),
                 ],
               ),
             ],

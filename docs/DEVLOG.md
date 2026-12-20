@@ -2,6 +2,22 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.4b 成就與統計頁
+- 做了什麼：
+  - 新增 `lib/features/journal/journal_achievements_page.dart`（`JournalAchievementsPage`）：顯示梅西耶 110、考德威爾 109、赫歇爾 400、光譜型 OBAFGKM 四項收集進度（細線進度條、等寬數字、完成日與可展開未完成清單）、太陽連續觀測與 3/7/14/30 天里程碑及最長連續觀測夜，以及日誌統計（紀錄數、目標數、夜數、地點數、含照片、紀錄範圍、平均視寧度／透明度、最暗天空、依模組、依目標分類、最常觀測與每月活動細線長條）。空日誌時顯示平實說明並保留 0/N 收集進度。
+  - `lib/features/journal/journal_page.dart`：在 `_Header` 的 `Wrap` 加入「成就與統計」入口按鈕（避免 360dp 145% 擠壓 AppBar）。
+  - `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊 48 組中英字串並執行 `flutter gen-l10n`。
+  - 新增 `test/features/journal/journal_achievements_page_test.dart` 6 項元件測試（空狀態、進度／完成日／展開收合未完成清單／NGC 650+869 雙列計數／里程碑／統計、日誌頁入口跳轉、360dp 145% 中英無溢位、紅光模式零綠藍像素）。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 868 項全過（含新增 6 項）。
+- DESIGN.md 審美檢查：
+  - 灰階仍層次清楚：是（標題襯線、數據等寬、`p.rule` 細線分隔）。
+  - 是否只有單一強調色：是（只用 `p.accent` 黃銅色／紅光純紅）。
+  - 是否有純裝飾元素：否（進度條與月活動條皆對應真實資料）。
+  - 數字是否等寬對齊：是（統一使用 `sn.figures`）。
+  - 紅光模式零綠藍像素：是（逐像素測試通過）。
+  - 360dp 寬 145% 字級中英皆無溢位：是（自動化測試通過）。
+- 待注意：下一個主線任務為 `T3.5`（同步引擎 `[important]`）。
+
 ## 2026-12-20 — 處理審查 b257f58（`utcForNightClock` 改依觀測種類決定日曆日分界）
 - 問題 1：
   - `lib/features/journal/journal_format.dart`：`utcForNightClock` 移除「選較近日曆日」的 `nearUtc` 參數，改接 `JournalObservationKind kind = JournalObservationKind.night`，夜空與光譜以 12:00 為界（涵蓋高緯度冬季 06:00 後日出前紀錄，也不再因傍晚改清晨或連續修改造成日曆日回退），太陽沿用 06:00 為界。

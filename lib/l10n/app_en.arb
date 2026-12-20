@@ -4368,5 +4368,250 @@
   "journalKeepEditing": "Keep editing",
   "@journalKeepEditing": {
     "description": "Cancel button of the discard-changes dialog."
+  },
+  "journalAchievementsTitle": "Achievements & stats",
+  "@journalAchievementsTitle": {
+    "description": "Title of the journal achievements and statistics page."
+  },
+  "journalAchievementsButton": "Achievements",
+  "@journalAchievementsButton": {
+    "description": "Button label on the journal page that opens achievements and statistics."
+  },
+  "journalAchievementsHeading": "Collections",
+  "@journalAchievementsHeading": {
+    "description": "Section heading for catalogue collection progress."
+  },
+  "journalAchievementsMessier": "Messier",
+  "@journalAchievementsMessier": {
+    "description": "Title for the Messier 110 collection."
+  },
+  "journalAchievementsCaldwell": "Caldwell",
+  "@journalAchievementsCaldwell": {
+    "description": "Title for the Caldwell 109 collection."
+  },
+  "journalAchievementsHerschel400": "Herschel 400",
+  "@journalAchievementsHerschel400": {
+    "description": "Title for the Herschel 400 collection."
+  },
+  "journalAchievementsSpectral": "Spectral classes",
+  "@journalAchievementsSpectral": {
+    "description": "Title for the OBAFGKM spectral class collection."
+  },
+  "journalAchievementsProgress": "{observed} / {total}",
+  "@journalAchievementsProgress": {
+    "description": "Observed count over total count in a collection.",
+    "placeholders": {
+      "observed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journalAchievementsCompletedOn": "Completed {date}",
+  "@journalAchievementsCompletedOn": {
+    "description": "Shown when a catalogue collection has been completed.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journalAchievementsMissingCount": "{count} remaining",
+  "@journalAchievementsMissingCount": {
+    "description": "Number of unobserved items left in a collection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalAchievementsShowMissing": "Show remaining",
+  "@journalAchievementsShowMissing": {
+    "description": "Toggle label to expand the unobserved items list."
+  },
+  "journalAchievementsHideMissing": "Hide remaining",
+  "@journalAchievementsHideMissing": {
+    "description": "Toggle label to collapse the unobserved items list."
+  },
+  "journalAchievementsCompleteAll": "Every item in this list has been logged.",
+  "@journalAchievementsCompleteAll": {
+    "description": "Shown inside a collection when no items remain."
+  },
+  "journalStreakHeading": "Streaks",
+  "@journalStreakHeading": {
+    "description": "Section heading for consecutive observing streaks."
+  },
+  "journalStreakSolarTitle": "Solar observing streak",
+  "@journalStreakSolarTitle": {
+    "description": "Label for consecutive days with a solar observation."
+  },
+  "journalStreakCurrent": "Current",
+  "@journalStreakCurrent": {
+    "description": "Metric label for current streak length."
+  },
+  "journalStreakLongest": "Longest",
+  "@journalStreakLongest": {
+    "description": "Metric label for longest streak length."
+  },
+  "journalStreakTotalDays": "Total solar days",
+  "@journalStreakTotalDays": {
+    "description": "Metric label for distinct days with a solar observation."
+  },
+  "journalStreakNightLongest": "Longest night streak",
+  "@journalStreakNightLongest": {
+    "description": "Metric label for longest run of consecutive observing evenings."
+  },
+  "journalStreakDays": "{days} d",
+  "@journalStreakDays": {
+    "description": "Compact streak length in days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStreakRange": "{start} – {end}",
+  "@journalStreakRange": {
+    "description": "Date range of the longest solar streak.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "journalStreakMilestones": "Milestones",
+  "@journalStreakMilestones": {
+    "description": "Label for solar streak milestone markers."
+  },
+  "journalStreakMilestoneItem": "{days} d",
+  "@journalStreakMilestoneItem": {
+    "description": "Single milestone marker label in days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStreakNextMilestone": "Next milestone: {days} consecutive days",
+  "@journalStreakNextMilestone": {
+    "description": "Shows the next solar streak milestone target.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStreakAllMilestones": "All solar streak milestones reached.",
+  "@journalStreakAllMilestones": {
+    "description": "Shown when the longest solar streak is 30 days or more."
+  },
+  "journalStatsHeading": "Journal statistics",
+  "@journalStatsHeading": {
+    "description": "Section heading for summary statistics computed from the journal."
+  },
+  "journalStatsEmpty": "No observations logged yet. Once you record targets from Tonight, Solar or Spectrum, progress and statistics appear here.",
+  "@journalStatsEmpty": {
+    "description": "Calm note shown at the top of the statistics page when the journal is empty."
+  },
+  "journalStatsEntries": "Entries",
+  "@journalStatsEntries": {
+    "description": "Stat label: total journal entries."
+  },
+  "journalStatsTargets": "Distinct targets",
+  "@journalStatsTargets": {
+    "description": "Stat label: distinct observed targets."
+  },
+  "journalStatsNights": "Observing nights",
+  "@journalStatsNights": {
+    "description": "Stat label: distinct observing evenings."
+  },
+  "journalStatsSites": "Sites",
+  "@journalStatsSites": {
+    "description": "Stat label: distinct observing sites."
+  },
+  "journalStatsPhotos": "With photos",
+  "@journalStatsPhotos": {
+    "description": "Stat label: entries that include at least one photo."
+  },
+  "journalStatsSpan": "Span",
+  "@journalStatsSpan": {
+    "description": "Stat label: first to last observing evening."
+  },
+  "journalStatsConditionsHeading": "Recorded conditions",
+  "@journalStatsConditionsHeading": {
+    "description": "Subheading for average seeing, transparency and darkest sky."
+  },
+  "journalStatsAvgSeeing": "Average seeing",
+  "@journalStatsAvgSeeing": {
+    "description": "Stat label: mean seeing rating (1 to 5)."
+  },
+  "journalStatsAvgTransparency": "Average transparency",
+  "@journalStatsAvgTransparency": {
+    "description": "Stat label: mean transparency rating (1 to 5)."
+  },
+  "journalStatsDarkestSky": "Darkest sky",
+  "@journalStatsDarkestSky": {
+    "description": "Stat label: highest recorded mag/arcsec²."
+  },
+  "journalStatsByKindHeading": "By module",
+  "@journalStatsByKindHeading": {
+    "description": "Subheading for entry counts grouped by night, solar and spectrum."
+  },
+  "journalStatsKindNight": "Night sky",
+  "@journalStatsKindNight": {
+    "description": "Module label for night-sky journal entries."
+  },
+  "journalStatsKindSolar": "Solar",
+  "@journalStatsKindSolar": {
+    "description": "Module label for solar journal entries."
+  },
+  "journalStatsKindSpectrum": "Spectrum",
+  "@journalStatsKindSpectrum": {
+    "description": "Module label for spectrum journal entries."
+  },
+  "journalStatsByCategoryHeading": "Targets by category",
+  "@journalStatsByCategoryHeading": {
+    "description": "Subheading for distinct target counts grouped by category."
+  },
+  "journalStatsCategoryOther": "Other",
+  "@journalStatsCategoryOther": {
+    "description": "Category label for targets without a specific category."
+  },
+  "journalStatsMostObservedHeading": "Most observed",
+  "@journalStatsMostObservedHeading": {
+    "description": "Subheading for the most frequently observed targets."
+  },
+  "journalStatsTargetCount": "{nights} n · {entries} log",
+  "@journalStatsTargetCount": {
+    "description": "Compact nights and entry count for a most-observed target row.",
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      },
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStatsMonthlyHeading": "Monthly activity",
+  "@journalStatsMonthlyHeading": {
+    "description": "Subheading for entries and nights per month."
+  },
+  "journalStatsMonthSummary": "{entries} · {nights} n",
+  "@journalStatsMonthSummary": {
+    "description": "Compact entry and night count in a monthly activity row.",
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      },
+      "nights": {
+        "type": "int"
+      }
+    }
   }
 }

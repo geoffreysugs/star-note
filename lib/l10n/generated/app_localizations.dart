@@ -5669,6 +5669,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get journalKeepEditing;
+
+  /// Title of the journal achievements and statistics page.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements & stats'**
+  String get journalAchievementsTitle;
+
+  /// Button label on the journal page that opens achievements and statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get journalAchievementsButton;
+
+  /// Section heading for catalogue collection progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections'**
+  String get journalAchievementsHeading;
+
+  /// Title for the Messier 110 collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Messier'**
+  String get journalAchievementsMessier;
+
+  /// Title for the Caldwell 109 collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Caldwell'**
+  String get journalAchievementsCaldwell;
+
+  /// Title for the Herschel 400 collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Herschel 400'**
+  String get journalAchievementsHerschel400;
+
+  /// Title for the OBAFGKM spectral class collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectral classes'**
+  String get journalAchievementsSpectral;
+
+  /// Observed count over total count in a collection.
+  ///
+  /// In en, this message translates to:
+  /// **'{observed} / {total}'**
+  String journalAchievementsProgress(int observed, int total);
+
+  /// Shown when a catalogue collection has been completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String journalAchievementsCompletedOn(String date);
+
+  /// Number of unobserved items left in a collection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} remaining'**
+  String journalAchievementsMissingCount(int count);
+
+  /// Toggle label to expand the unobserved items list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show remaining'**
+  String get journalAchievementsShowMissing;
+
+  /// Toggle label to collapse the unobserved items list.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide remaining'**
+  String get journalAchievementsHideMissing;
+
+  /// Shown inside a collection when no items remain.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item in this list has been logged.'**
+  String get journalAchievementsCompleteAll;
+
+  /// Section heading for consecutive observing streaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks'**
+  String get journalStreakHeading;
+
+  /// Label for consecutive days with a solar observation.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar observing streak'**
+  String get journalStreakSolarTitle;
+
+  /// Metric label for current streak length.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get journalStreakCurrent;
+
+  /// Metric label for longest streak length.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get journalStreakLongest;
+
+  /// Metric label for distinct days with a solar observation.
+  ///
+  /// In en, this message translates to:
+  /// **'Total solar days'**
+  String get journalStreakTotalDays;
+
+  /// Metric label for longest run of consecutive observing evenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest night streak'**
+  String get journalStreakNightLongest;
+
+  /// Compact streak length in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d'**
+  String journalStreakDays(int days);
+
+  /// Date range of the longest solar streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String journalStreakRange(String start, String end);
+
+  /// Label for solar streak milestone markers.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get journalStreakMilestones;
+
+  /// Single milestone marker label in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d'**
+  String journalStreakMilestoneItem(int days);
+
+  /// Shows the next solar streak milestone target.
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone: {days} consecutive days'**
+  String journalStreakNextMilestone(int days);
+
+  /// Shown when the longest solar streak is 30 days or more.
+  ///
+  /// In en, this message translates to:
+  /// **'All solar streak milestones reached.'**
+  String get journalStreakAllMilestones;
+
+  /// Section heading for summary statistics computed from the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal statistics'**
+  String get journalStatsHeading;
+
+  /// Calm note shown at the top of the statistics page when the journal is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations logged yet. Once you record targets from Tonight, Solar or Spectrum, progress and statistics appear here.'**
+  String get journalStatsEmpty;
+
+  /// Stat label: total journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get journalStatsEntries;
+
+  /// Stat label: distinct observed targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Distinct targets'**
+  String get journalStatsTargets;
+
+  /// Stat label: distinct observing evenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing nights'**
+  String get journalStatsNights;
+
+  /// Stat label: distinct observing sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get journalStatsSites;
+
+  /// Stat label: entries that include at least one photo.
+  ///
+  /// In en, this message translates to:
+  /// **'With photos'**
+  String get journalStatsPhotos;
+
+  /// Stat label: first to last observing evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Span'**
+  String get journalStatsSpan;
+
+  /// Subheading for average seeing, transparency and darkest sky.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded conditions'**
+  String get journalStatsConditionsHeading;
+
+  /// Stat label: mean seeing rating (1 to 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Average seeing'**
+  String get journalStatsAvgSeeing;
+
+  /// Stat label: mean transparency rating (1 to 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Average transparency'**
+  String get journalStatsAvgTransparency;
+
+  /// Stat label: highest recorded mag/arcsec².
+  ///
+  /// In en, this message translates to:
+  /// **'Darkest sky'**
+  String get journalStatsDarkestSky;
+
+  /// Subheading for entry counts grouped by night, solar and spectrum.
+  ///
+  /// In en, this message translates to:
+  /// **'By module'**
+  String get journalStatsByKindHeading;
+
+  /// Module label for night-sky journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Night sky'**
+  String get journalStatsKindNight;
+
+  /// Module label for solar journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar'**
+  String get journalStatsKindSolar;
+
+  /// Module label for spectrum journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectrum'**
+  String get journalStatsKindSpectrum;
+
+  /// Subheading for distinct target counts grouped by category.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets by category'**
+  String get journalStatsByCategoryHeading;
+
+  /// Category label for targets without a specific category.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get journalStatsCategoryOther;
+
+  /// Subheading for the most frequently observed targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Most observed'**
+  String get journalStatsMostObservedHeading;
+
+  /// Compact nights and entry count for a most-observed target row.
+  ///
+  /// In en, this message translates to:
+  /// **'{nights} n · {entries} log'**
+  String journalStatsTargetCount(int nights, int entries);
+
+  /// Subheading for entries and nights per month.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly activity'**
+  String get journalStatsMonthlyHeading;
+
+  /// Compact entry and night count in a monthly activity row.
+  ///
+  /// In en, this message translates to:
+  /// **'{entries} · {nights} n'**
+  String journalStatsMonthSummary(int entries, int nights);
 }
 
 class _AppLocalizationsDelegate

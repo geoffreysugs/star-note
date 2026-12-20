@@ -3180,4 +3180,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalKeepEditing => 'Keep editing';
+
+  @override
+  String get journalAchievementsTitle => 'Achievements & stats';
+
+  @override
+  String get journalAchievementsButton => 'Achievements';
+
+  @override
+  String get journalAchievementsHeading => 'Collections';
+
+  @override
+  String get journalAchievementsMessier => 'Messier';
+
+  @override
+  String get journalAchievementsCaldwell => 'Caldwell';
+
+  @override
+  String get journalAchievementsHerschel400 => 'Herschel 400';
+
+  @override
+  String get journalAchievementsSpectral => 'Spectral classes';
+
+  @override
+  String journalAchievementsProgress(int observed, int total) {
+    return '$observed / $total';
+  }
+
+  @override
+  String journalAchievementsCompletedOn(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String journalAchievementsMissingCount(int count) {
+    return '$count remaining';
+  }
+
+  @override
+  String get journalAchievementsShowMissing => 'Show remaining';
+
+  @override
+  String get journalAchievementsHideMissing => 'Hide remaining';
+
+  @override
+  String get journalAchievementsCompleteAll =>
+      'Every item in this list has been logged.';
+
+  @override
+  String get journalStreakHeading => 'Streaks';
+
+  @override
+  String get journalStreakSolarTitle => 'Solar observing streak';
+
+  @override
+  String get journalStreakCurrent => 'Current';
+
+  @override
+  String get journalStreakLongest => 'Longest';
+
+  @override
+  String get journalStreakTotalDays => 'Total solar days';
+
+  @override
+  String get journalStreakNightLongest => 'Longest night streak';
+
+  @override
+  String journalStreakDays(int days) {
+    return '$days d';
+  }
+
+  @override
+  String journalStreakRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get journalStreakMilestones => 'Milestones';
+
+  @override
+  String journalStreakMilestoneItem(int days) {
+    return '$days d';
+  }
+
+  @override
+  String journalStreakNextMilestone(int days) {
+    return 'Next milestone: $days consecutive days';
+  }
+
+  @override
+  String get journalStreakAllMilestones =>
+      'All solar streak milestones reached.';
+
+  @override
+  String get journalStatsHeading => 'Journal statistics';
+
+  @override
+  String get journalStatsEmpty =>
+      'No observations logged yet. Once you record targets from Tonight, Solar or Spectrum, progress and statistics appear here.';
+
+  @override
+  String get journalStatsEntries => 'Entries';
+
+  @override
+  String get journalStatsTargets => 'Distinct targets';
+
+  @override
+  String get journalStatsNights => 'Observing nights';
+
+  @override
+  String get journalStatsSites => 'Sites';
+
+  @override
+  String get journalStatsPhotos => 'With photos';
+
+  @override
+  String get journalStatsSpan => 'Span';
+
+  @override
+  String get journalStatsConditionsHeading => 'Recorded conditions';
+
+  @override
+  String get journalStatsAvgSeeing => 'Average seeing';
+
+  @override
+  String get journalStatsAvgTransparency => 'Average transparency';
+
+  @override
+  String get journalStatsDarkestSky => 'Darkest sky';
+
+  @override
+  String get journalStatsByKindHeading => 'By module';
+
+  @override
+  String get journalStatsKindNight => 'Night sky';
+
+  @override
+  String get journalStatsKindSolar => 'Solar';
+
+  @override
+  String get journalStatsKindSpectrum => 'Spectrum';
+
+  @override
+  String get journalStatsByCategoryHeading => 'Targets by category';
+
+  @override
+  String get journalStatsCategoryOther => 'Other';
+
+  @override
+  String get journalStatsMostObservedHeading => 'Most observed';
+
+  @override
+  String journalStatsTargetCount(int nights, int entries) {
+    return '$nights n · $entries log';
+  }
+
+  @override
+  String get journalStatsMonthlyHeading => 'Monthly activity';
+
+  @override
+  String journalStatsMonthSummary(int entries, int nights) {
+    return '$entries · $nights n';
+  }
 }
