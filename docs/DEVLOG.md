@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 cbe626c（太陽連續觀測當地日曆日與英文統計 ICU 複數）
+- 問題 1：
+  - `lib/features/location/site_controller.dart`：`LocationScope` 新增 `maybeOf`。
+  - `lib/features/journal/journal_achievements_page.dart`：同時監聽 `journal` 與 `sites`，改以選定地點（無則退回最新日誌地點，未知時區退回經度平太陽時，無地點退回 UTC）的當地日曆日（與 `AchievementMatcher.solarDate` 一致，不套 06:00 夜間分界）計算 `today`，避免正／負時差在跨 UTC 換日時將進行中的太陽連續觀測誤顯示為 0；「目前連續」格補上 `ValueKey('journal-streak-current')`。
+  - `test/features/journal/journal_achievements_page_test.dart`：新增台北（UTC+8，當地 12/21 07:30／UTC 12/20 23:30）與紐約（UTC-5，當地 12/21 20:00／UTC 12/22 01:00）兩項跨時區太陽連續測試。
+- 問題 2：
+  - `lib/l10n/app_en.arb`：`journalStreakDays`、`journalStreakMilestoneItem`、`journalStatsTargetCount`、`journalStatsMonthSummary` 改為自然英文 ICU 複數（`day/days`、`night/nights`、`entry/entries`），執行 `flutter gen-l10n` 並驗證 360dp 145% 英文無溢位。
+- 審查檔 `docs/reviews/2026-12-20-cbe626c.md` 標記為 `resolved`（commit `91e9009`）。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 871 項全過。
+- 待注意：目前 `docs/reviews/` 已無 `status: open` 審查，下一輪可開始主線 `T3.5`（同步引擎 `[important]`）。
+
 ## 2026-12-20 — 更多任務改給 Helium〔調整〕〔開發:Claude〕
 - 使用者看到 Helium 順利做完 T3.4b 後，要求多標〔簡單〕、能省就省。
 - 新標〔簡單〕：T3.9 提醒規則、T3.11 無障礙、T3.12、T4.4 個人化推薦、T4.8 地平線遮蔽編輯、T4.9 手機指天、T4.11、T5.2 天象頁、T5.6 最佳夜晚日曆、T5.7 攝影計算、T5.8 視野模擬、T5.10 銀河指南、T5.11 匯出擴充（未完成的共 16 個）。
