@@ -373,39 +373,46 @@ class _TopPickChip extends StatelessWidget {
           )
         : TonightFormat.localClock(target.bestTime, timeZoneId);
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppTheme.radius),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-        decoration: BoxDecoration(
-          color: p.background,
-          border: Border.all(color: selected ? p.accent : p.rule),
-          borderRadius: BorderRadius.circular(AppTheme.radius),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              target.candidate.designation,
-              style: sn.figures(size: 12).copyWith(color: p.accent),
-            ),
-            if (name != target.candidate.designation) ...<Widget>[
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
+    final String scoreText = '${target.bestScore.round()}';
+    final String semanticLabel = name != target.candidate.designation
+        ? '${target.candidate.designation} $name $timeText $scoreText'
+        : '${target.candidate.designation} $timeText $scoreText';
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: semanticLabel,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          decoration: BoxDecoration(
+            color: p.background,
+            border: Border.all(color: selected ? p.accent : p.rule),
+            borderRadius: BorderRadius.circular(AppTheme.radius),
+          ),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              Text(
+                target.candidate.designation,
+                style: sn.figures(size: 12).copyWith(color: p.accent),
+              ),
+              if (name != target.candidate.designation)
+                Text(
                   name,
                   style: text.bodySmall?.copyWith(color: p.text),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-              ),
+              Text(timeText, style: sn.figures(size: 12, muted: true)),
+              Text(scoreText, style: sn.figures(size: 12)),
             ],
-            const SizedBox(width: 8),
-            Text(timeText, style: sn.figures(size: 12, muted: true)),
-            const SizedBox(width: 6),
-            Text('${target.bestScore.round()}', style: sn.figures(size: 12)),
-          ],
+          ),
         ),
       ),
     );

@@ -354,97 +354,99 @@ class _ObservatoryRail extends StatelessWidget {
     final Palette p = StarNoteTheme.of(context).palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    return Material(
-      color: p.background,
-      child: Container(
-        key: const ValueKey<String>('shell-rail'),
-        width: 196,
-        decoration: BoxDecoration(
-          border: Border(right: BorderSide(color: p.rule)),
-        ),
-        child: SafeArea(
-          right: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              // App masthead aligned with AppBar height.
-              Container(
-                height: kToolbarHeight,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.centerLeft,
-                decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: p.rule)),
+    return FocusTraversalGroup(
+      child: Material(
+        color: p.background,
+        child: Container(
+          key: const ValueKey<String>('shell-rail'),
+          width: 196,
+          decoration: BoxDecoration(
+            border: Border(right: BorderSide(color: p.rule)),
+          ),
+          child: SafeArea(
+            right: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                // App masthead aligned with AppBar height.
+                Container(
+                  height: kToolbarHeight,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  alignment: Alignment.centerLeft,
+                  decoration: BoxDecoration(
+                    border: Border(bottom: BorderSide(color: p.rule)),
+                  ),
+                  child: Text(
+                    l10n.appTitle,
+                    style: text.titleMedium?.copyWith(color: p.text),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-                child: Text(
-                  l10n.appTitle,
-                  style: text.titleMedium?.copyWith(color: p.text),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                const SizedBox(height: 8),
+                for (final AppSection section in AppSection.values)
+                  _RailSectionTile(
+                    section: section,
+                    label: _sectionLabel(l10n, section),
+                    selected: section == active,
+                    onTap: () => onSelect(section),
+                  ),
+                const Spacer(),
+                Divider(height: AppTheme.hairline, color: p.rule),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: Text(
+                    l10n.navToolsHeading,
+                    style: text.labelMedium?.copyWith(color: p.muted),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              for (final AppSection section in AppSection.values)
-                _RailSectionTile(
-                  section: section,
-                  label: _sectionLabel(l10n, section),
-                  selected: section == active,
-                  onTap: () => onSelect(section),
-                ),
-              const Spacer(),
-              Divider(height: AppTheme.hairline, color: p.rule),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: Text(
-                  l10n.navToolsHeading,
-                  style: text.labelMedium?.copyWith(color: p.muted),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-journal'),
-                label: l10n.journalTitle,
-                onTap: onOpenJournal,
-              ),
-              if (onOpenReminders != null)
                 _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-reminders'),
-                  label: l10n.remindersMenuAction,
-                  onTap: onOpenReminders!,
+                  key: const ValueKey<String>('shell-rail-journal'),
+                  label: l10n.journalTitle,
+                  onTap: onOpenJournal,
                 ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-locations'),
-                label: l10n.locationsTitle,
-                onTap: onOpenLocations,
-              ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-equipment'),
-                label: l10n.equipmentTitle,
-                onTap: onOpenEquipment,
-              ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-display'),
-                label: l10n.displayTitle,
-                onTap: onOpenDisplay,
-              ),
-              if (onOpenPrivacy != null)
+                if (onOpenReminders != null)
+                  _RailUtilityTile(
+                    key: const ValueKey<String>('shell-rail-reminders'),
+                    label: l10n.remindersMenuAction,
+                    onTap: onOpenReminders!,
+                  ),
                 _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-privacy'),
-                  label: l10n.privacyTitle,
-                  onTap: onOpenPrivacy!,
+                  key: const ValueKey<String>('shell-rail-locations'),
+                  label: l10n.locationsTitle,
+                  onTap: onOpenLocations,
                 ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-wizard'),
-                label: l10n.homeOpenWizard,
-                onTap: onOpenWizard,
-              ),
-              _RailUtilityTile(
-                key: const ValueKey<String>('shell-rail-ephemeris'),
-                label: l10n.ephemerisOpen,
-                onTap: onOpenEphemeris,
-              ),
-              const SizedBox(height: 12),
-            ],
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-equipment'),
+                  label: l10n.equipmentTitle,
+                  onTap: onOpenEquipment,
+                ),
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-display'),
+                  label: l10n.displayTitle,
+                  onTap: onOpenDisplay,
+                ),
+                if (onOpenPrivacy != null)
+                  _RailUtilityTile(
+                    key: const ValueKey<String>('shell-rail-privacy'),
+                    label: l10n.privacyTitle,
+                    onTap: onOpenPrivacy!,
+                  ),
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-wizard'),
+                  label: l10n.homeOpenWizard,
+                  onTap: onOpenWizard,
+                ),
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-ephemeris'),
+                  label: l10n.ephemerisOpen,
+                  onTap: onOpenEphemeris,
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ),
       ),
@@ -526,17 +528,22 @@ class _RailUtilityTile extends StatelessWidget {
     final Palette p = StarNoteTheme.of(context).palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 36),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: text.bodySmall?.copyWith(color: p.muted),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 36),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          alignment: Alignment.centerLeft,
+          child: Text(
+            label,
+            style: text.bodySmall?.copyWith(color: p.muted),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );
@@ -555,67 +562,69 @@ class _BottomLedgerBar extends StatelessWidget {
     final Palette p = StarNoteTheme.of(context).palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    return Material(
-      color: p.background,
-      child: Container(
-        key: const ValueKey<String>('shell-bottom-bar'),
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: p.rule)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Row(
-            children: <Widget>[
-              for (final AppSection section in AppSection.values)
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: section == active,
-                    label: _sectionLabel(l10n, section),
-                    child: InkWell(
-                      key: ValueKey<String>('shell-nav-${section.name}'),
-                      onTap: () => onSelect(section),
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 54),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: section == active
-                                  ? p.accent
-                                  : const Color(0x00000000),
-                              width: 2,
+    return FocusTraversalGroup(
+      child: Material(
+        color: p.background,
+        child: Container(
+          key: const ValueKey<String>('shell-bottom-bar'),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: p.rule)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Row(
+              children: <Widget>[
+                for (final AppSection section in AppSection.values)
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: section == active,
+                      label: _sectionLabel(l10n, section),
+                      child: InkWell(
+                        key: ValueKey<String>('shell-nav-${section.name}'),
+                        onTap: () => onSelect(section),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 54),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              top: BorderSide(
+                                color: section == active
+                                    ? p.accent
+                                    : const Color(0x00000000),
+                                width: 2,
+                              ),
                             ),
                           ),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 6,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            SectionGlyph(
-                              section: section,
-                              color: section == active ? p.accent : p.muted,
-                              size: 18,
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              _sectionLabel(l10n, section),
-                              style: text.labelMedium?.copyWith(
-                                color: section == active ? p.text : p.muted,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 6,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              SectionGlyph(
+                                section: section,
+                                color: section == active ? p.accent : p.muted,
+                                size: 18,
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
+                              const SizedBox(height: 3),
+                              Text(
+                                _sectionLabel(l10n, section),
+                                style: text.labelMedium?.copyWith(
+                                  color: section == active ? p.text : p.muted,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

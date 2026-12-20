@@ -121,7 +121,7 @@
 - [!] T3.8 Firestore 同步實作（`lib/core/sync/` 的 Firestore REST 遠端：每使用者一個文件樹、安全規則草稿 `firebase/firestore.rules`、用量警示說明；整合 T3.5 引擎與帳號）[important]（等 B5，且需 T3.5、T3.7）
 - [x] T3.9〔簡單〕 提醒規則（`lib/core/notify/`：`reminder_models.dart`、`reminder_engine.dart`、`reminder_store.dart` 實作純 Dart 明晚晴朗＋新月、天象開始前、天氣明顯轉好三規則與排程切分、`local.*` 本機偏好與已略過紀錄；`lib/features/notify/`：`ReminderController`/`ReminderScope`/`ReminderCenterPage` 顯示目前／即將到來／已略過提醒與規則開關，接線 `app.dart`/`main.dart`/`app_shell.dart`；中英三份 ARB 補齊與 15 項單元／元件／360dp 145%／1440px／紅光零綠藍逐像素測試）
 - [!] T3.10 Windows 系統通知（把 T3.9 的提醒送到 Windows 通知中心；需要外掛或 WinRT，等 B15 開發人員模式或找到純 FFI 做法）
-- [ ] T3.11〔簡單〕 無障礙（鍵盤操作與焦點順序（Windows）、螢幕閱讀器語意標籤、色盲友善檢查（評分與狀態不只靠顏色）、字級在 145% 下所有畫面不溢位；自動化測試）
+- [x] T3.11〔簡單〕 無障礙（`lib/features/tonight/tonight_summary_card.dart` 修正 `_TopPickChip` 在 360dp／145% 字級溢位並補齊語意標籤、`lib/features/solar/solar_page.dart` 日期列改 `Wrap` 與白天狀態文字加 `Flexible`、`lib/features/equipment/equipment_editor_page.dart` 「從常用清單填入」移出 AppBar 至表單頂部且儀器類型改 `Wrap`、`lib/features/shell/app_shell.dart` 左右導覽與工具列補 `FocusTraversalGroup` 與語意標籤、`lib/ui/theme/app_theme.dart` `focusColor` 改用單色調低透明度 `p.accent` 兼顧鍵盤焦點可見與紅光純淨；新增 `test/ui/accessibility_test.dart` 7 項自動化測試驗證 17 畫面 × 360dp／1440px 中英 145% 字級零溢位、Windows 鍵盤 Tab 焦點走訪、語意標籤與非純色彩評分）
 - [ ] T3.12〔簡單〕 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`
 
 ## P4 v1.2 AI 與手機強化

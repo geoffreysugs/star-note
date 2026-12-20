@@ -331,8 +331,9 @@ class _SiteAndDateStrip extends StatelessWidget {
             ),
           ),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          runSpacing: 4,
           children: <Widget>[
             IconButton(
               key: const ValueKey<String>('solar-date-prev'),
@@ -484,9 +485,12 @@ class _DaytimeWindowPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Text(
-            SolarFormat.daylightLabel(window.daylight, l10n),
-            style: text.labelMedium?.copyWith(color: p.text),
+          Flexible(
+            child: Text(
+              SolarFormat.daylightLabel(window.daylight, l10n),
+              style: text.labelMedium?.copyWith(color: p.text),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),

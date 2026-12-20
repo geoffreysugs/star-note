@@ -260,7 +260,7 @@ abstract final class AppTheme {
       splashFactory: NoSplash.splashFactory,
       highlightColor: p.surface,
       hoverColor: p.surface,
-      focusColor: p.surface,
+      focusColor: p.accent.withValues(alpha: 0.18),
       extensions: <ThemeExtension<Object?>>[
         StarNoteTheme(
           palette: p,

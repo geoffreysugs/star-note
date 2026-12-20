@@ -400,13 +400,6 @@ class _EquipmentEditorPageState extends State<EquipmentEditorPage> {
               ? l10n.equipmentNewTitle
               : l10n.equipmentEditTitle,
         ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: _saving ? null : _pickPreset,
-            child: Text(l10n.equipmentPresetFill),
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -414,6 +407,14 @@ class _EquipmentEditorPageState extends State<EquipmentEditorPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 72),
             children: <Widget>[
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton(
+                  onPressed: _saving ? null : _pickPreset,
+                  child: Text(l10n.equipmentPresetFill),
+                ),
+              ),
+              const SizedBox(height: 16),
               TextField(
                 key: const ValueKey<EquipmentField>(EquipmentField.name),
                 controller: _name,
@@ -427,25 +428,18 @@ class _EquipmentEditorPageState extends State<EquipmentEditorPage> {
               const SizedBox(height: 20),
               Text(l10n.equipmentOpticsKind, style: text.labelLarge),
               const SizedBox(height: 8),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: <Widget>[
                   for (final OpticsKind k in OpticsKind.values)
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          right: k == OpticsKind.values.last ? 0 : 8,
-                        ),
-                        child: _ChoiceTile(
-                          label: EquipmentFormat.opticsKind(k, l10n),
-                          selected: _kind == k,
-                          onTap: () => setState(() {
-                            _kind = k;
-                            _lightLossMag = EquipmentProfile.defaultLightLoss(
-                              k,
-                            );
-                          }),
-                        ),
-                      ),
+                    _ChoiceTile(
+                      label: EquipmentFormat.opticsKind(k, l10n),
+                      selected: _kind == k,
+                      onTap: () => setState(() {
+                        _kind = k;
+                        _lightLossMag = EquipmentProfile.defaultLightLoss(k);
+                      }),
                     ),
                 ],
               ),

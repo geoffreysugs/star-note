@@ -2,6 +2,33 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.11〔簡單〕無障礙（鍵盤焦點、語意標籤、色盲友善與 145% 字級零溢位）
+- **145% 字級零溢位修正**：
+  - `lib/features/tonight/tonight_summary_card.dart`：修正 `_TopPickChip` 在 360dp／145% 字級溢位（原 `Row` 改為 `Wrap(spacing: 6, runSpacing: 2)`），解決既有已知問題。
+  - `lib/features/solar/solar_page.dart`：`_SiteAndDateStrip` 日期列改 `Wrap`（避免英文 `Today` 在 360dp／145% 溢位），`_DaytimeWindowPanel` 白天狀態文字加 `Flexible`。
+  - `lib/features/equipment/equipment_editor_page.dart`：將長字串按鈕「從常用清單填入」（英文 `Fill from common list`）從 `AppBar.actions` 移至表單頂部 `OutlinedButton`，避免 360dp／145% 溢位 95px；儀器類型選擇列改為 `Wrap`。
+- **鍵盤操作與焦點順序（Windows）**：
+  - `lib/features/shell/app_shell.dart`：`_ObservatoryRail` 與 `_BottomLedgerBar` 加上 `FocusTraversalGroup`，確保 Tab 先完整走訪導覽區再進入內容區。
+  - `lib/ui/theme/app_theme.dart`：`focusColor` 由 `p.surface` 改為 `p.accent.withValues(alpha: 0.18)`，讓夜間／白天／紅光三模式下的鍵盤焦點高亮清楚且紅光模式仍維持零綠藍像素。
+- **螢幕閱讀器語意標籤與色盲友善檢查**：
+  - `_TopPickChip` 補上 `Semantics(button: true, selected: selected, label: ...)`（合併編號、名稱、時段、分數）。
+  - `_RailUtilityTile` 補上 `Semantics(button: true, label: label)`。
+  - 驗證 `TonightTargetRow` 同時呈現數值分數與文字難度標籤（不只靠顏色區分），`AltitudeSparkline` 已具完整語意標籤。
+- **自動化測試**（`test/ui/accessibility_test.dart`，新增 7 項）：
+  - 17 個主要畫面於 `phone-360-zh-145%`、`phone-360-en-145%`、`desktop-1440-zh-145%`、`desktop-1440-en-145%` 皆零溢位。
+  - Windows 桌面版 `AppShell` 鍵盤 Tab 焦點可依序移動至多個不同節點。
+  - `AppShell` 導覽列具備非空語意標籤。
+  - `TonightTargetRow` 同時顯示數值分數與文字描述。
+- **DESIGN.md 審美檢查**：
+  - 灰階層次清楚（細線框＋文字＋數值，不靠顏色區分評分）。
+  - 僅使用單一強調色（`p.accent` 黃銅色；`focusColor` 同源低透明度）。
+  - 無純裝飾元素、無 emoji／漸層／陰影。
+  - 數字維持等寬 tabular figures。
+  - 紅光模式逐像素驗證通過（`test/ui/design_audit_test.dart` 包含於全套 950 項測試內，零綠藍像素）。
+  - 360dp（145% 字級）與 1440px 中英文全畫面無溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 950 項全過、`flutter build windows --debug` 成功。
+- **待注意**：下一未阻擋主線任務為 `T3.12〔簡單〕`（P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`）。
+
 ## 2026-12-20 — 處理審查 12d52da（接線提醒評估、太陽事件安全警語與文案修正）
 - 問題 1（`lib/features/notify/reminder_input_builder.dart`、`lib/features/notify/reminder_controller.dart`、`lib/features/tonight/tonight_page.dart`）：
   - 新增純函式 `buildReminderInput`：無地點時只回傳 `nowUtc`；僅於 `plan.eveningDate` 吻合觀測地點今晚日期時帶入暗夜起訖（極晝時維持 `null`）、月照度與前後天氣預報；日食與凌日事件透過 `ReminderEngine.eventsFromSolar` 轉入。
