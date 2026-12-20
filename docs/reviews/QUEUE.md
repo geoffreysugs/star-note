@@ -121,3 +121,4 @@
 - [x] eb42965 T4.4〔簡單〕個人化推薦（TargetRecommender 規則式推薦與排除已看過選項含手打編號比對、RecommendationAiService 選用 AI 理由與座標取整隱私保護、RecommendationsPage 與 TonightPage 入口、中英三份 ARB 與 15 項測試） → 2026-12-21-eb42965.md
 - [x] d360be2 處理審查 4f5d3fb（縮小地平線下關鍵詞範圍、子句斷點補冒號並保留標籤冒號，補單元測試） → 2026-12-21-d360be2.md
 - [x] 34aede9 處理審查 eb42965（AI 推薦理由數字核對、移除不可見目標回退與不實高分標籤，補中英空狀態與測試） → 2026-12-21-34aede9.md
+- [ ] 5be2c2e T4.5 自然語言輸入（`lib/core/nlp/` 規則解析＋選用 AI 回退＋Nominatim 地名與時區查詢、首頁 `NaturalQueryBar`、中英 ARB 與 25 項單元／mock HTTP／元件／紅光測試）
