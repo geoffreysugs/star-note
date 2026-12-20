@@ -156,6 +156,66 @@ void main() {
   });
 
   testWidgets(
+    'vertical touch drag on scrollable 360x640 screen draws without scrolling and undoes in one step',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpHorizonEditor(tester, siteName: 'Balcony');
+
+      final ScrollableState scrollable = tester.state<ScrollableState>(
+        find.byType(Scrollable).first,
+      );
+      expect(scrollable.position.maxScrollExtent, greaterThan(0));
+      expect(scrollable.position.pixels, 0.0);
+      expect(find.textContaining('Max 0°'), findsOneWidget);
+
+      final Finder canvasFinder = find.byKey(
+        const ValueKey<String>('horizonCanvas'),
+      );
+      final Rect box = tester.getRect(canvasFinder);
+      final Offset start = Offset(
+        box.left + box.width * 0.5,
+        box.top + box.height * 0.75,
+      );
+
+      // Vertical upward touch drag (timedDragFrom uses PointerDeviceKind.touch
+      // by default) must draw on the canvas, not scroll the ListView.
+      await tester.timedDragFrom(
+        start,
+        const Offset(0, -90),
+        const Duration(milliseconds: 300),
+      );
+      await tester.pumpAndSettle();
+
+      expect(scrollable.position.pixels, 0.0);
+      expect(find.textContaining('Max 0°'), findsNothing);
+
+      // A single tap on Undo restores the original clear horizon.
+      await tester.tap(find.byKey(const ValueKey<String>('horizonUndo')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Max 0°'), findsOneWidget);
+
+      // A slow touch drag (>100 ms before moving) also records only one undo step.
+      final TestGesture slowDrag = await tester.startGesture(start);
+      await tester.pump(const Duration(milliseconds: 200));
+      await slowDrag.moveBy(const Offset(36, -60));
+      await tester.pump();
+      await slowDrag.up();
+      await tester.pumpAndSettle();
+
+      expect(scrollable.position.pixels, 0.0);
+      expect(find.textContaining('Max 0°'), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey<String>('horizonUndo')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Max 0°'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'SiteEditorPage saves horizon to SiteController and shows preview',
     (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1280, 900);

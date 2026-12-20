@@ -3,6 +3,7 @@ import 'dart:math' show Random;
 
 import 'package:drift/drift.dart';
 
+import '../geo/horizon_profile.dart';
 import '../journal/journal_entry.dart';
 import '../store/user_database.dart';
 import 'sync_models.dart';
@@ -489,6 +490,18 @@ class LocalSyncAdapter {
       return;
     }
     final Map<String, Object?> p = record.payload!;
+    final Object? rawHorizon = p['horizonJson'];
+    final String? horizonJson;
+    if (rawHorizon == null || (rawHorizon is String && rawHorizon.isEmpty)) {
+      horizonJson = null;
+    } else if (rawHorizon is String && _isValidHorizonJson(rawHorizon)) {
+      horizonJson = rawHorizon;
+    } else {
+      // Unreadable or future-version horizon JSON: preserve any existing local
+      // horizon (or null for a new row) so the site itself remains readable.
+      final UserSiteRow? existing = await db.siteRow(record.id);
+      horizonJson = existing?.horizonJson;
+    }
     await db
         .into(db.userSites)
         .insertOnConflictUpdate(
@@ -503,7 +516,7 @@ class LocalSyncAdapter {
             unknownTimeZoneId: Value<String?>(
               _optString(p, 'unknownTimeZoneId'),
             ),
-            horizonJson: Value<String?>(_optString(p, 'horizonJson')),
+            horizonJson: Value<String?>(horizonJson),
             sortOrder: Value<int>(_optInt(p, 'sortOrder') ?? 0),
             updatedAt: Value<int>(record.updatedAtMs),
             deletedAt: const Value<int?>(null),
@@ -977,6 +990,18 @@ class LocalSyncAdapter {
       return out;
     } on FormatException {
       return const <JournalAttachment>[];
+    }
+  }
+
+  static bool _isValidHorizonJson(String raw) {
+    try {
+      HorizonProfile.parseJsonString(raw);
+      return true;
+    } on FormatException {
+      return false;
+      // ignore: avoid_catching_errors
+    } on ArgumentError {
+      return false;
     }
   }
 

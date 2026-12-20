@@ -272,7 +272,8 @@ class SpectrumController extends ValueNotifier<SpectrumState> {
         a.latitudeDeg == b.latitudeDeg &&
         a.longitudeDeg == b.longitudeDeg &&
         a.elevationM == b.elevationM &&
-        a.timeZoneId == b.timeZoneId;
+        a.timeZoneId == b.timeZoneId &&
+        a.horizon == b.horizon;
   }
 
   static bool _sameEquipment(EquipmentProfile? a, EquipmentProfile? b) {

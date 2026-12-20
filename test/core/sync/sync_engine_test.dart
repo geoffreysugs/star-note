@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
+import 'package:star_note/core/geo/horizon_profile.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/journal/journal_entry.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
@@ -1194,6 +1195,116 @@ void main() {
         expect((await devA.sites.load()).sites.single.id, 'good-site');
       },
     );
+
+    test('unreadable remote horizonJson keeps site readable, preserves local horizon, and does not push back', () async {
+      final MemorySyncRemote remote = MemorySyncRemote();
+      final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 21, 1));
+      final _DeviceHarness devA = _DeviceHarness(
+        deviceId: 'dev-a',
+        clock: clock,
+        remote: remote,
+      );
+      addTearDown(devA.close);
+
+      const String futureHorizon =
+          '{"version":2,"stepDeg":1,"altitudesDeg":[10,20]}';
+
+      // 1. New site with unsupported future-version horizonJson remains
+      // readable with horizon == null and is not pushed back to overwrite remote.
+      remote.seedRecord(
+        SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'future-site',
+          updatedAtMs: clock().millisecondsSinceEpoch,
+          payload: const <String, Object?>{
+            'name': 'Future Site',
+            'latitudeDeg': 25.033,
+            'longitudeDeg': 121.565,
+            'elevationM': 30.0,
+            'timeZoneId': 'Asia/Taipei',
+            'horizonJson': futureHorizon,
+          },
+        ),
+      );
+
+      final SyncResult firstPull = await devA.engine.sync();
+      expect(firstPull.isSuccess, isTrue);
+      expect(firstPull.pulledCount, 1);
+      expect(firstPull.skippedCount, 0);
+      expect(firstPull.pushedCount, 0);
+
+      final SiteBook loaded1 = await devA.sites.load();
+      expect(loaded1.sites.length, 1);
+      expect(loaded1.sites.single.id, 'future-site');
+      expect(loaded1.sites.single.name, 'Future Site');
+      expect(loaded1.sites.single.horizon, isNull);
+
+      // Next sync must not push null back over the remote's v2 horizonJson.
+      final SyncResult noopSync = await devA.engine.sync();
+      expect(noopSync.isSuccess, isTrue);
+      expect(noopSync.pushedCount, 0);
+      expect(
+        remote
+            .storedRecords[const SyncRecordKey(
+              SyncCollection.sites,
+              'future-site',
+            )]
+            ?.payload?['horizonJson'],
+        futureHorizon,
+      );
+
+      // 2. Existing local site with valid horizon preserves its local horizon
+      // when remote sends a newer update with unreadable horizonJson.
+      final HorizonProfile localHorizon = HorizonProfile.uniform(25);
+      clock.advance(const Duration(minutes: 1));
+      await devA.sites.save(
+        SiteBook(
+          sites: <ObservingSite>[
+            loaded1.sites.single.copyWith(horizon: localHorizon),
+          ],
+        ),
+      );
+      expect((await devA.engine.sync()).isSuccess, isTrue);
+
+      clock.advance(const Duration(minutes: 1));
+      remote.seedRecord(
+        SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'future-site',
+          updatedAtMs: clock().millisecondsSinceEpoch,
+          payload: const <String, Object?>{
+            'name': 'Future Site Renamed',
+            'latitudeDeg': 25.033,
+            'longitudeDeg': 121.565,
+            'elevationM': 30.0,
+            'timeZoneId': 'Asia/Taipei',
+            'horizonJson': futureHorizon,
+          },
+        ),
+      );
+
+      final SyncResult secondPull = await devA.engine.sync();
+      expect(secondPull.isSuccess, isTrue);
+      expect(secondPull.pulledCount, 1);
+      expect(secondPull.pushedCount, 0);
+
+      final ObservingSite updated = (await devA.sites.load()).sites.single;
+      expect(updated.name, 'Future Site Renamed');
+      expect(updated.horizon, localHorizon);
+
+      final SyncResult secondNoop = await devA.engine.sync();
+      expect(secondNoop.isSuccess, isTrue);
+      expect(secondNoop.pushedCount, 0);
+      expect(
+        remote
+            .storedRecords[const SyncRecordKey(
+              SyncCollection.sites,
+              'future-site',
+            )]
+            ?.payload?['horizonJson'],
+        futureHorizon,
+      );
+    });
 
     test('resetSyncState clears cursors and queue without deleting user data', () async {
       final MemorySyncRemote remote = MemorySyncRemote();

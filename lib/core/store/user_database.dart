@@ -344,6 +344,10 @@ class UserDatabase extends _$UserDatabase {
   // Sites
   // ---------------------------------------------------------------------------
 
+  Future<UserSiteRow?> siteRow(String id) => (select(
+    userSites,
+  )..where((UserSites t) => t.id.equals(id))).getSingleOrNull();
+
   Future<List<UserSiteRow>> activeSites() =>
       (select(userSites)
             ..where((UserSites t) => t.deletedAt.isNull())

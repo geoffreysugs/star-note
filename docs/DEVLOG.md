@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8985101（T4.8 地平線遮蔽編輯 3 項問題）
+- **問題 1（中）改了地平線光譜頁未重算**：
+  - `lib/features/spectrum/spectrum_controller.dart`：`_sameSite` 補上 `&& a.horizon == b.horizon`，確保只變更地點遮蔽輪廓並存檔時 `syncInputs` 會立即重算光譜計畫。
+  - `test/features/spectrum/spectrum_page_test.dart`：新增單元測試驗證同 site id 套用 `HorizonProfile.uniform(80)` 後 `syncInputs` 重算、受遮蔽目標自可行巡禮排除且底層不可行原因為 `SpectrumInfeasibleReason.belowMinAltitude`。
+- **問題 2（中）觸控拖曳被 ListView 搶走與慢拖記兩次復原**：
+  - `lib/features/location/horizon_editor_page.dart`：`_HorizonCanvas` 改為 `StatefulWidget`，以 `RawGestureDetector`＋`EagerGestureRecognizer` 在手勢競技場立即接管觸控避免外層 `ListView` 搶走垂直拖曳，並改用 `Listener`（`onPointerDown`／`onPointerMove`／`onPointerUp`／`onPointerCancel`，追蹤單一 `_activePointer` 並忽略非主滑鼠鍵）驅動完整筆畫，移除重複的 `onTapDown`，確保點擊與慢速拖曳皆只記錄一次復原步驟。
+  - `test/features/location/horizon_editor_page_test.dart`：新增 360×640 可捲動視窗元件測試，以垂直觸控拖曳與慢速拖曳（延遲 200 ms 後移動）驗證畫布正常繪製、ListView 捲動位置維持 `0.0`，且單次復原即可還原。
+- **問題 3（低）同步收到讀不懂的 horizonJson 導致整個地點消失**：
+  - `lib/core/store/user_database.dart` 新增 `siteRow(String id)` 查詢。
+  - `lib/core/sync/local_sync_adapter.dart`：`_applySite` 寫入前先以 `HorizonProfile.parseJsonString` 驗證遠端 `horizonJson`；若為未來版本（如 `version: 2`）或損毀內容，則保留既有本機 `horizonJson`（新列寫入 `null`）避免 `_rowToSite` 整列跳過，並藉由 `SyncEngine` 以實寫結果更新 `syncedState` 不回推覆蓋遠端。
+  - `test/core/sync/sync_engine_test.dart`：新增單元測試驗證遠端傳來 `{"version":2,...}` 時新地點可正常讀取（`horizon == null`）、既有地點保留本機有效遮蔽，且後續同步均不回推覆蓋遠端。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1084 項全過、`flutter build windows --debug` 成功。
+- **待注意**：所有 open 審查均已處理完畢；下一個主線任務為 `T4.9`〔簡單〕手機指天。
+
 ## 2026-12-21 — 處理審查 5be2c2e（T4.5 自然語言輸入 4 項問題）
 - **問題 1（高）無介系詞地名誤判與 Nominatim 改為手動確認**：
   - `lib/core/nlp/rule_parser.dart`：`_extractBareChinesePlace` 加上 `^\s*` 錨定（僅句首或緊接已抽離日期後）；`_isPlausiblePlace` 拒絕開頭為人稱／助動詞／介詞／動詞（如「可以」「我想」「用望遠鏡」「帶小孩」等）與器材／人物非地名詞彙。

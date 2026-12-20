@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -376,7 +377,7 @@ class _HorizonMiniPainter extends CustomPainter {
       old.profile != profile || old.palette != palette;
 }
 
-class _HorizonCanvas extends StatelessWidget {
+class _HorizonCanvas extends StatefulWidget {
   const _HorizonCanvas({
     super.key,
     required this.profile,
@@ -428,13 +429,20 @@ class _HorizonCanvas extends StatelessWidget {
   }
 
   @override
+  State<_HorizonCanvas> createState() => _HorizonCanvasState();
+}
+
+class _HorizonCanvasState extends State<_HorizonCanvas> {
+  int? _activePointer;
+
+  @override
   Widget build(BuildContext context) {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextStyle labelStyle = sn.figures(size: 11, muted: true);
 
     return Semantics(
-      label: semanticsLabel,
+      label: widget.semanticsLabel,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: p.surface,
@@ -442,65 +450,92 @@ class _HorizonCanvas extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppTheme.radius),
         ),
         child: SizedBox(
-          height: _chartHeight,
+          height: _HorizonCanvas._chartHeight,
           width: double.infinity,
           child: LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
-              final Size size = Size(constraints.maxWidth, _chartHeight);
+              final Size size = Size(
+                constraints.maxWidth,
+                _HorizonCanvas._chartHeight,
+              );
               return MouseRegion(
                 cursor: SystemMouseCursors.precise,
                 onHover: (PointerHoverEvent e) {
-                  final ({double azDeg, double altDeg})? pt = _pointFromLocal(
-                    e.localPosition,
-                    size,
-                  );
+                  final ({double azDeg, double altDeg})? pt =
+                      _HorizonCanvas._pointFromLocal(e.localPosition, size);
                   if (pt != null) {
-                    onHover((
+                    widget.onHover((
                       azDeg: pt.azDeg,
-                      altDeg: profile.altitudeAt(pt.azDeg),
+                      altDeg: widget.profile.altitudeAt(pt.azDeg),
                     ));
                   }
                 },
-                onExit: (_) => onHover(null),
-                child: GestureDetector(
+                onExit: (_) => widget.onHover(null),
+                // EagerGestureRecognizer claims the touch immediately in the
+                // gesture arena so the enclosing ListView does not steal
+                // vertical drags on mobile; Listener drives the single stroke
+                // from pointer down to up without duplicate tap/pan history.
+                child: RawGestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTapDown: (TapDownDetails d) {
-                    final ({double azDeg, double altDeg})? pt = _pointFromLocal(
-                      d.localPosition,
-                      size,
-                    );
-                    if (pt != null) {
-                      onStrokeStart(pt);
-                      onStrokeEnd();
-                    }
+                  gestures: <Type, GestureRecognizerFactory>{
+                    EagerGestureRecognizer:
+                        GestureRecognizerFactoryWithHandlers<
+                          EagerGestureRecognizer
+                        >(
+                          EagerGestureRecognizer.new,
+                          (EagerGestureRecognizer instance) {},
+                        ),
                   },
-                  onPanStart: (DragStartDetails d) {
-                    final ({double azDeg, double altDeg})? pt = _pointFromLocal(
-                      d.localPosition,
-                      size,
-                    );
-                    if (pt != null) {
-                      onStrokeStart(pt);
-                    }
-                  },
-                  onPanUpdate: (DragUpdateDetails d) {
-                    final ({double azDeg, double altDeg})? pt = _pointFromLocal(
-                      d.localPosition,
-                      size,
-                    );
-                    if (pt != null) {
-                      onStrokeUpdate(pt);
-                    }
-                  },
-                  onPanEnd: (_) => onStrokeEnd(),
-                  child: CustomPaint(
-                    size: size,
-                    painter: _HorizonChartPainter(
-                      profile: profile,
-                      palette: p,
-                      labelStyle: labelStyle,
-                      compassLabels: compassLabels,
-                      pointerAzDeg: pointerAzDeg,
+                  child: Listener(
+                    behavior: HitTestBehavior.opaque,
+                    onPointerDown: (PointerDownEvent e) {
+                      if (_activePointer != null) {
+                        return;
+                      }
+                      if (e.kind == PointerDeviceKind.mouse &&
+                          (e.buttons & kPrimaryMouseButton) == 0) {
+                        return;
+                      }
+                      final ({double azDeg, double altDeg})? pt =
+                          _HorizonCanvas._pointFromLocal(e.localPosition, size);
+                      if (pt != null) {
+                        _activePointer = e.pointer;
+                        widget.onStrokeStart(pt);
+                      }
+                    },
+                    onPointerMove: (PointerMoveEvent e) {
+                      if (e.pointer != _activePointer) {
+                        return;
+                      }
+                      final ({double azDeg, double altDeg})? pt =
+                          _HorizonCanvas._pointFromLocal(e.localPosition, size);
+                      if (pt != null) {
+                        widget.onStrokeUpdate(pt);
+                      }
+                    },
+                    onPointerUp: (PointerUpEvent e) {
+                      if (e.pointer != _activePointer) {
+                        return;
+                      }
+                      _activePointer = null;
+                      widget.onStrokeEnd();
+                    },
+                    onPointerCancel: (PointerCancelEvent e) {
+                      if (e.pointer != _activePointer) {
+                        return;
+                      }
+                      _activePointer = null;
+                      widget.onStrokeEnd();
+                    },
+                    child: CustomPaint(
+                      size: size,
+                      painter: _HorizonChartPainter(
+                        profile: widget.profile,
+                        palette: p,
+                        labelStyle: labelStyle,
+                        compassLabels: widget.compassLabels,
+                        pointerAzDeg: widget.pointerAzDeg,
+                      ),
                     ),
                   ),
                 ),

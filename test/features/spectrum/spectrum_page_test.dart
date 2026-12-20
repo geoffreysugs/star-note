@@ -12,6 +12,7 @@ import 'package:star_note/core/content/tutorial.dart';
 import 'package:star_note/core/data/sky_glow_atlas.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/horizon_profile.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart' show LocalDate;
@@ -938,6 +939,111 @@ void main() {
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  test(
+    'syncInputs recomputes spectrum plan when only site horizon changes',
+    () async {
+      final EquipmentProfile scope = EquipmentProfile(
+        id: 'sa200',
+        name: '200mm + SA100',
+        opticsKind: OpticsKind.telescope,
+        apertureMm: 200,
+        focalLengthMm: 1200,
+        spectrograph: SpectrographKind.transmissionGrating,
+      );
+      final SpectrumController controller = SpectrumController(
+        dataSource: _MemorySpectrumDataSource(_sampleCatalog()),
+        clock: () => winterNight,
+        useIsolate: false,
+      );
+      addTearDown(controller.dispose);
+
+      await controller.syncInputs(site: _taipeiSite, equipment: scope);
+      final SpectrumPlan? clearPlan = controller.value.plan;
+      expect(clearPlan, isNotNull);
+
+      final List<PlannedSpectrumTarget> initiallyFeasible = clearPlan!
+          .obafgkmTour
+          .where(
+            (PlannedSpectrumTarget t) =>
+                t.infeasibleReason == SpectrumInfeasibleReason.none,
+          )
+          .toList();
+      expect(initiallyFeasible, isNotEmpty);
+      expect(
+        clearPlan.obafgkmTour.any(
+          (PlannedSpectrumTarget t) => t.target.id == 'HYG32263',
+        ),
+        isTrue,
+      );
+      expect(
+        clearPlan.obafgkmTour.any(
+          (PlannedSpectrumTarget t) => t.target.id == 'HYG27919',
+        ),
+        isTrue,
+      );
+
+      // Same site id, only the horizon obstruction profile changes.
+      final ObservingSite obstructedSite = _taipeiSite.copyWith(
+        horizon: HorizonProfile.uniform(80),
+      );
+      await controller.syncInputs(site: obstructedSite, equipment: scope);
+      final SpectrumPlan? obstructedPlan = controller.value.plan;
+      expect(obstructedPlan, isNotNull);
+      expect(identical(clearPlan, obstructedPlan), isFalse);
+      expect(obstructedPlan!.site.horizon, HorizonProfile.uniform(80));
+
+      // Targets peaking at or below 80° (such as Sirius and Betelgeuse from
+      // Taipei) are excluded from the feasible tour and filtered out.
+      expect(
+        obstructedPlan.obafgkmTour.any(
+          (PlannedSpectrumTarget t) => t.target.id == 'HYG32263',
+        ),
+        isFalse,
+      );
+      expect(
+        obstructedPlan.obafgkmTour.any(
+          (PlannedSpectrumTarget t) => t.target.id == 'HYG27919',
+        ),
+        isFalse,
+      );
+      expect(
+        obstructedPlan.missingTourClasses,
+        containsAll(<SpectralClass>[SpectralClass.a, SpectralClass.m]),
+      );
+      expect(
+        obstructedPlan.filteredOutCount,
+        greaterThan(clearPlan.filteredOutCount),
+      );
+
+      // Verify the underlying infeasibility reason for previously feasible
+      // special/emission targets is specifically belowMinAltitude.
+      final PlannedSpectrumTarget previouslyFeasibleSpecial =
+          clearPlan.specialTargets.first;
+      expect(
+        previouslyFeasibleSpecial.infeasibleReason,
+        SpectrumInfeasibleReason.none,
+      );
+      final SpectrumPlan fullObstructed = SpectrumPlanner.build(
+        site: obstructedSite,
+        eveningDate: obstructedPlan.eveningDate,
+        darkSky: obstructedPlan.darkSky,
+        catalog: _sampleCatalog(),
+        equipment: scope,
+        includeInfeasible: true,
+      );
+      final PlannedSpectrumTarget obstructedSpecial = fullObstructed
+          .specialTargets
+          .firstWhere(
+            (PlannedSpectrumTarget t) =>
+                t.target.id == previouslyFeasibleSpecial.target.id,
+          );
+      expect(
+        obstructedSpecial.infeasibleReason,
+        SpectrumInfeasibleReason.belowMinAltitude,
+      );
     },
   );
 }
