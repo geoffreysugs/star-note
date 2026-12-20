@@ -102,3 +102,4 @@
 - [x] b407390 處理審查 eebf9b1（同步引擎防重入與未知例外捕捉，lib/core/sync/sync_engine.dart 與測試） [important] → 2026-12-20-b407390.md
 - [x] a901117 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正與拆出 T3.6b） [important] → 2026-12-20-a901117.md
 - [ ] 2bcb30c 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈） [important]
+- [ ] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW）
