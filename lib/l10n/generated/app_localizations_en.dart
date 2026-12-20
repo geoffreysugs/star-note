@@ -4161,6 +4161,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nlpQueryDismiss => 'Dismiss notice';
 
   @override
+  String get nlpQueryPrivacyNote =>
+      'Submitting an unsaved place name sends it and the app language to OpenStreetMap\'s Nominatim service, which also sees your IP address. Nothing is sent while you type.';
+
+  @override
+  String nlpQueryConfirmSite(String place) {
+    return 'Add & switch to “$place” (© OpenStreetMap)';
+  }
+
+  @override
+  String nlpQuerySiteFound(String place) {
+    return 'Found “$place” via OpenStreetMap; confirm below to add and switch.';
+  }
+
+  @override
   String get tonightLimitingHorizon => 'Blocked by horizon';
 
   @override

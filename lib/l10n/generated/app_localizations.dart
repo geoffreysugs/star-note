@@ -7229,6 +7229,24 @@ abstract class AppLocalizations {
   /// **'Dismiss notice'**
   String get nlpQueryDismiss;
 
+  /// Short privacy note below the natural-language query bar explaining when Nominatim is contacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting an unsaved place name sends it and the app language to OpenStreetMap\'s Nominatim service, which also sees your IP address. Nothing is sent while you type.'**
+  String get nlpQueryPrivacyNote;
+
+  /// Action button label to confirm saving and switching to a place found via Nominatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Add & switch to “{place}” (© OpenStreetMap)'**
+  String nlpQueryConfirmSite(String place);
+
+  /// Feedback shown when a natural-language query only matched a Nominatim place awaiting user confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Found “{place}” via OpenStreetMap; confirm below to add and switch.'**
+  String nlpQuerySiteFound(String place);
+
   /// Short limiting-factor label when a target is behind the site's local horizon obstruction profile.
   ///
   /// In en, this message translates to:

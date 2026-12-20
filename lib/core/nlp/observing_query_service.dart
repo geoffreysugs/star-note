@@ -32,6 +32,7 @@ class ObservingQueryService {
     required String languageTag,
     required AiPromptLanguage aiLanguage,
     required String Function() newSiteId,
+    LocalDate? referenceCalendarDate,
     NominatimPlaceSearch? placeSearch,
     Future<TimeZoneGrid> Function()? loadTimeZoneGrid,
     ClaudeClient? aiClient,
@@ -44,6 +45,7 @@ class ObservingQueryService {
     ParsedObservingQuery parsed = ObservingQueryRuleParser.parse(
       rawQuery,
       referenceDate: referenceDate,
+      referenceCalendarDate: referenceCalendarDate,
       savedSiteNames: savedNames,
     );
 
@@ -51,11 +53,17 @@ class ObservingQueryService {
     bool aiFailed = false;
 
     if (parsed.needsAiFallback && hasAiKey && aiClient != null) {
+      final LocalDate aiRefDate =
+          (parsed.timeOfDay == TimeOfDayIntent.daytime ||
+                  parsed.module == ObservingModuleIntent.solar) &&
+              referenceCalendarDate != null
+          ? referenceCalendarDate
+          : referenceDate;
       try {
         final ParsedObservingQuery? aiParsed = await aiParser.parse(
           client: aiClient,
           rawQuery: rawQuery,
-          referenceDate: referenceDate,
+          referenceDate: aiRefDate,
           language: aiLanguage,
           ruleBaseline: parsed.isEmpty ? null : parsed,
         );

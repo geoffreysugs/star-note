@@ -5617,6 +5617,28 @@
   "@nlpQueryDismiss": {
     "description": "Tooltip for dismissing the natural-language query feedback banner."
   },
+  "nlpQueryPrivacyNote": "Submitting an unsaved place name sends it and the app language to OpenStreetMap's Nominatim service, which also sees your IP address. Nothing is sent while you type.",
+  "@nlpQueryPrivacyNote": {
+    "description": "Short privacy note below the natural-language query bar explaining when Nominatim is contacted."
+  },
+  "nlpQueryConfirmSite": "Add & switch to “{place}” (© OpenStreetMap)",
+  "@nlpQueryConfirmSite": {
+    "description": "Action button label to confirm saving and switching to a place found via Nominatim.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpQuerySiteFound": "Found “{place}” via OpenStreetMap; confirm below to add and switch.",
+  "@nlpQuerySiteFound": {
+    "description": "Feedback shown when a natural-language query only matched a Nominatim place awaiting user confirmation.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "tonightLimitingHorizon": "Blocked by horizon",
   "@tonightLimitingHorizon": {
     "description": "Short limiting-factor label when a target is behind the site's local horizon obstruction profile."

@@ -140,8 +140,10 @@ void main() {
     DisplaySettings displaySettings = const DisplaySettings(),
     NominatimPlaceSearch? placeSearch,
     AiController? aiController,
+    DateTime? nowUtc,
     Key? boundaryKey,
   }) async {
+    final DateTime effectiveNow = nowUtc ?? pinnedNow;
     tester.view.physicalSize = surfaceSize;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -172,12 +174,12 @@ void main() {
 
     final TonightController tonight = TonightController(
       dataSource: _FakeTonightDataSource(),
-      clock: () => pinnedNow,
+      clock: () => effectiveNow,
       useIsolate: false,
     );
-    final SolarController solar = SolarController(clock: () => pinnedNow);
+    final SolarController solar = SolarController(clock: () => effectiveNow);
     final SpectrumController spectrum = SpectrumController(
-      clock: () => pinnedNow,
+      clock: () => effectiveNow,
       useIsolate: false,
     );
     final DisplayController display = DisplayController(null, displaySettings);
@@ -203,7 +205,7 @@ void main() {
           ),
       home: AppShell(
         tonightController: tonight,
-        now: pinnedNow,
+        now: effectiveNow,
         liveNow: false,
       ),
     );
@@ -218,7 +220,7 @@ void main() {
   }
 
   testWidgets(
-    'applies Chinese rule query with Nominatim place, date, and category',
+    'requires explicit confirmation before saving Nominatim place and shows privacy note',
     (WidgetTester tester) async {
       final NominatimPlaceSearch places = NominatimPlaceSearch(
         get: (Uri uri, Map<String, String> _) async {
@@ -238,6 +240,14 @@ void main() {
 
       final ctx = await pumpHome(tester, placeSearch: places);
 
+      // Privacy notice is visible below the input bar before submission.
+      expect(
+        find.byKey(const ValueKey<String>('nlp-query-privacy-note')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('OpenStreetMap'), findsOneWidget);
+      expect(ctx.sites.value.sites.length, 1);
+
       await tester.enterText(
         find.byKey(const ValueKey<String>('nlp-query-input')),
         '下週六在合歡山拍星雲',
@@ -246,17 +256,49 @@ void main() {
       await tester.tap(find.byKey(const ValueKey<String>('nlp-query-submit')));
       await tester.pumpAndSettle();
 
+      // Date and category apply immediately, but SiteBook is untouched until
+      // the user confirms the Nominatim result.
       expect(ctx.tonight.value.eveningDate, const LocalDate(2026, 12, 26));
       expect(ctx.tonight.value.category, TargetCategory.nebula);
-      expect(ctx.sites.value.selected?.name, '合歡山');
+      expect(ctx.sites.value.sites.length, 1);
+      expect(ctx.sites.value.selected?.name, '台北');
       expect(
         find.byKey(const ValueKey<String>('nlp-query-feedback')),
         findsOneWidget,
       );
-      // Required OSM attribution is displayed when Nominatim is used.
+      final Finder confirmBtn = find.byKey(
+        const ValueKey<String>('nlp-query-confirm-site'),
+      );
+      expect(confirmBtn, findsOneWidget);
+      // Required OSM attribution is displayed on the confirmation button.
       expect(find.textContaining('© OpenStreetMap'), findsOneWidget);
+
+      await tester.tap(confirmBtn);
+      await tester.pumpAndSettle();
+
+      expect(ctx.sites.value.sites.length, 2);
+      expect(ctx.sites.value.selected?.name, '合歡山');
+      expect(confirmBtn, findsNothing);
     },
   );
+
+  testWidgets('uses local calendar date at 02:00 local time for "今天白天看太陽"', (
+    WidgetTester tester,
+  ) async {
+    // 2026-12-16 18:00 UTC = 2026-12-17 02:00 Asia/Taipei.
+    final DateTime afterMidnightUtc = DateTime.utc(2026, 12, 16, 18);
+    final ctx = await pumpHome(tester, nowUtc: afterMidnightUtc);
+
+    await tester.enterText(
+      find.byKey(const ValueKey<String>('nlp-query-input')),
+      '今天白天看太陽',
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey<String>('nlp-query-submit')));
+    await tester.pumpAndSettle();
+
+    expect(ctx.solar.value.localDate, DateTime.utc(2026, 12, 17));
+  });
 
   testWidgets(
     'routes daytime solar query to Solar section with SolarSafetyGate intact',

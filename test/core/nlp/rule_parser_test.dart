@@ -233,6 +233,78 @@ void main() {
       expect(q.category, TargetCategory.cluster);
       expect(q.needsAiFallback, isFalse);
     });
+
+    test(
+      'does not misread common Chinese verbs/phrases as bare place names',
+      () {
+        final ParsedObservingQuery q1 = ObservingQueryRuleParser.parse(
+          '今晚可以看什麼',
+          referenceDate: wed,
+        );
+        expect(q1.placeName, isNull);
+        expect(q1.date, wed);
+        expect(q1.module, ObservingModuleIntent.nightSky);
+
+        final ParsedObservingQuery q2 = ObservingQueryRuleParser.parse(
+          '我想拍星雲',
+          referenceDate: wed,
+        );
+        expect(q2.placeName, isNull);
+        expect(q2.category, TargetCategory.nebula);
+        expect(q2.module, ObservingModuleIntent.nightSky);
+
+        final ParsedObservingQuery q3 = ObservingQueryRuleParser.parse(
+          '今晚用望遠鏡看木星',
+          referenceDate: wed,
+        );
+        expect(q3.placeName, isNull);
+        expect(q3.date, wed);
+        expect(q3.category, TargetCategory.planet);
+        expect(q3.targetHint, 'Jupiter');
+
+        final ParsedObservingQuery q4 = ObservingQueryRuleParser.parse(
+          '帶小孩看月亮',
+          referenceDate: wed,
+        );
+        expect(q4.placeName, isNull);
+        expect(q4.category, TargetCategory.planet);
+        expect(q4.targetHint, 'Moon');
+      },
+    );
+
+    test('uses local calendar date for daytime/solar queries after midnight (02:00)', () {
+      // 02:00 on 2026-12-17: observing evening is still 2026-12-16, while
+      // local calendar date is 2026-12-17.
+      const LocalDate observingRef = LocalDate(2026, 12, 16);
+      const LocalDate calendarRef = LocalDate(2026, 12, 17);
+
+      final ParsedObservingQuery zhDay = ObservingQueryRuleParser.parse(
+        '今天白天看太陽',
+        referenceDate: observingRef,
+        referenceCalendarDate: calendarRef,
+      );
+      expect(zhDay.date, calendarRef);
+      expect(zhDay.timeOfDay, TimeOfDayIntent.daytime);
+      expect(zhDay.module, ObservingModuleIntent.solar);
+
+      final ParsedObservingQuery enDay = ObservingQueryRuleParser.parse(
+        'today daytime',
+        referenceDate: observingRef,
+        referenceCalendarDate: calendarRef,
+      );
+      expect(enDay.date, calendarRef);
+      expect(enDay.timeOfDay, TimeOfDayIntent.daytime);
+      expect(enDay.module, ObservingModuleIntent.solar);
+
+      // Nighttime queries at 02:00 still refer to the current observing night.
+      final ParsedObservingQuery zhNight = ObservingQueryRuleParser.parse(
+        '今晚看星雲',
+        referenceDate: observingRef,
+        referenceCalendarDate: calendarRef,
+      );
+      expect(zhNight.date, observingRef);
+      expect(zhNight.module, ObservingModuleIntent.nightSky);
+    });
   });
 
   group('ObservingQueryRuleParser — English sentences', () {
@@ -367,5 +439,49 @@ void main() {
       expect(q3.isEmpty, isTrue);
       expect(q3.needsAiFallback, isFalse);
     });
+
+    test(
+      'distinguishes lunar eclipse and meridian transits from solar cues',
+      () {
+        final ParsedObservingQuery lunar = ObservingQueryRuleParser.parse(
+          'lunar eclipse tonight',
+          referenceDate: wed,
+        );
+        expect(lunar.date, wed);
+        expect(lunar.module, ObservingModuleIntent.nightSky);
+        expect(lunar.targetHint, 'Moon');
+
+        final ParsedObservingQuery jupTransit = ObservingQueryRuleParser.parse(
+          'Jupiter transit',
+          referenceDate: wed,
+        );
+        expect(jupTransit.module, ObservingModuleIntent.nightSky);
+        expect(jupTransit.category, TargetCategory.planet);
+        expect(jupTransit.targetHint, 'Jupiter');
+
+        final ParsedObservingQuery m42Transit = ObservingQueryRuleParser.parse(
+          'when does M42 transit',
+          referenceDate: wed,
+        );
+        expect(m42Transit.module, ObservingModuleIntent.nightSky);
+        expect(m42Transit.targetHint, 'M42');
+
+        final ParsedObservingQuery mercuryTransit =
+            ObservingQueryRuleParser.parse(
+              'transit of Mercury',
+              referenceDate: wed,
+            );
+        expect(mercuryTransit.module, ObservingModuleIntent.solar);
+        expect(mercuryTransit.timeOfDay, TimeOfDayIntent.daytime);
+
+        final ParsedObservingQuery venusTransit =
+            ObservingQueryRuleParser.parse('Venus transit', referenceDate: wed);
+        expect(venusTransit.module, ObservingModuleIntent.solar);
+
+        final ParsedObservingQuery solarEclipse =
+            ObservingQueryRuleParser.parse('solar eclipse', referenceDate: wed);
+        expect(solarEclipse.module, ObservingModuleIntent.solar);
+      },
+    );
   });
 }

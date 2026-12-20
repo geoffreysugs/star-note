@@ -49,6 +49,7 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
   bool _resolving = false;
   int _generation = 0;
   ResolvedObservingQuery? _lastResult;
+  bool _pendingSiteConfirmed = false;
 
   @override
   void dispose() {
@@ -83,6 +84,10 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
       nowUtc,
       zoneId,
     );
+    final LocalDate referenceCalendarDate = LocalDate.forCalendarInstant(
+      nowUtc,
+      zoneId,
+    );
 
     final String languageTag = locale.languageCode == 'zh' ? 'zh-TW' : 'en';
     final AiPromptLanguage aiLanguage = locale.languageCode == 'zh'
@@ -93,11 +98,13 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     setState(() {
       _resolving = true;
       _lastResult = null;
+      _pendingSiteConfirmed = false;
     });
 
     final ResolvedObservingQuery result = await widget.service.resolve(
       rawQuery: raw,
       referenceDate: referenceDate,
+      referenceCalendarDate: referenceCalendarDate,
       siteBook: sites.value,
       languageTag: languageTag,
       aiLanguage: aiLanguage,
@@ -112,14 +119,15 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
       return;
     }
 
-    // Apply resolved site (select saved site or add + select Nominatim site).
+    // Apply saved site immediately; Nominatim results require explicit user
+    // confirmation before being written to SiteBook.
     final ObservingSite? resolvedSite = result.resolvedSite;
-    if (resolvedSite != null) {
-      if (result.placeSource == PlaceResolutionSource.savedSite) {
-        await sites.select(resolvedSite.id);
-      } else {
-        await sites.put(resolvedSite);
-      }
+    final bool hasPendingNominatimSite =
+        resolvedSite != null &&
+        result.placeSource == PlaceResolutionSource.nominatim;
+    if (resolvedSite != null &&
+        result.placeSource == PlaceResolutionSource.savedSite) {
+      await sites.select(resolvedSite.id);
     }
 
     if (!mounted || gen != _generation) {
@@ -139,31 +147,15 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
               ),
             );
           }
-          if (shell != null) {
-            shell.onSelectSection(AppSection.solar);
-          } else {
-            unawaited(
-              navigator.push(
-                MaterialPageRoute<void>(
-                  builder: (BuildContext _) => const SolarPage(),
-                ),
-              ),
-            );
+          if (!hasPendingNominatimSite) {
+            _navigateToSection(AppSection.solar, shell, navigator);
           }
         case ObservingModuleIntent.spectrum:
           if (parsed.date != null && spectrum != null) {
             unawaited(spectrum.setDate(parsed.date!));
           }
-          if (shell != null) {
-            shell.onSelectSection(AppSection.spectrum);
-          } else {
-            unawaited(
-              navigator.push(
-                MaterialPageRoute<void>(
-                  builder: (BuildContext _) => const SpectrumPage(),
-                ),
-              ),
-            );
+          if (!hasPendingNominatimSite) {
+            _navigateToSection(AppSection.spectrum, shell, navigator);
           }
         case ObservingModuleIntent.nightSky || null:
           if (parsed.date != null) {
@@ -182,7 +174,56 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     setState(() {
       _resolving = false;
       _lastResult = result;
+      _pendingSiteConfirmed = false;
     });
+  }
+
+  void _navigateToSection(
+    AppSection section,
+    AppShellScope? shell,
+    NavigatorState navigator,
+  ) {
+    if (shell != null) {
+      shell.onSelectSection(section);
+      return;
+    }
+    final Widget page = switch (section) {
+      AppSection.solar => const SolarPage(),
+      AppSection.spectrum => const SpectrumPage(),
+      _ => const SolarPage(),
+    };
+    unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => page)));
+  }
+
+  Future<void> _confirmNominatimSite() async {
+    final ResolvedObservingQuery? result = _lastResult;
+    final ObservingSite? site = result?.resolvedSite;
+    if (result == null ||
+        site == null ||
+        result.placeSource != PlaceResolutionSource.nominatim ||
+        _pendingSiteConfirmed) {
+      return;
+    }
+    final LocationScope location = LocationScope.of(context);
+    final AppShellScope? shell = AppShellScope.maybeOf(context);
+    final NavigatorState navigator = Navigator.of(context);
+    final int gen = _generation;
+
+    await location.sites.put(site);
+    if (!mounted || gen != _generation) {
+      return;
+    }
+
+    setState(() {
+      _pendingSiteConfirmed = true;
+    });
+
+    final ObservingModuleIntent? module = result.parsed.module;
+    if (module == ObservingModuleIntent.solar) {
+      _navigateToSection(AppSection.solar, shell, navigator);
+    } else if (module == ObservingModuleIntent.spectrum) {
+      _navigateToSection(AppSection.spectrum, shell, navigator);
+    }
   }
 
   void _clear() {
@@ -191,6 +232,7 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     setState(() {
       _resolving = false;
       _lastResult = null;
+      _pendingSiteConfirmed = false;
     });
   }
 
@@ -202,10 +244,10 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     }
     if (result.resolvedSite != null) {
       final String name = result.resolvedSite!.name;
-      if (result.placeSource == PlaceResolutionSource.nominatim) {
-        parts.add('$name (${l10n.nlpQueryOsmAttribution})');
-      } else {
+      if (result.placeSource == PlaceResolutionSource.savedSite) {
         parts.add(name);
+      } else if (_pendingSiteConfirmed) {
+        parts.add('$name (${l10n.nlpQueryOsmAttribution})');
       }
     }
     switch (p.module) {
@@ -235,6 +277,13 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
+
+    final ObservingSite? pendingSite =
+        _lastResult != null &&
+            _lastResult!.placeSource == PlaceResolutionSource.nominatim &&
+            !_pendingSiteConfirmed
+        ? _lastResult!.resolvedSite
+        : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -311,6 +360,14 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
             ),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            l10n.nlpQueryPrivacyNote,
+            key: const ValueKey<String>('nlp-query-privacy-note'),
+            style: text.labelSmall?.copyWith(color: p.muted),
+          ),
+        ),
         if (_resolving)
           Padding(
             padding: const EdgeInsets.only(top: 6),
@@ -326,7 +383,14 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
             child: _QueryFeedbackBanner(
               result: _lastResult!,
               summary: _formatSummary(_lastResult!, l10n),
-              onDismiss: () => setState(() => _lastResult = null),
+              pendingSite: pendingSite,
+              onConfirmSite: pendingSite == null
+                  ? null
+                  : () => unawaited(_confirmNominatimSite()),
+              onDismiss: () => setState(() {
+                _lastResult = null;
+                _pendingSiteConfirmed = false;
+              }),
             ),
           ),
       ],
@@ -338,11 +402,15 @@ class _QueryFeedbackBanner extends StatelessWidget {
   const _QueryFeedbackBanner({
     required this.result,
     required this.summary,
+    required this.pendingSite,
+    required this.onConfirmSite,
     required this.onDismiss,
   });
 
   final ResolvedObservingQuery result;
   final String summary;
+  final ObservingSite? pendingSite;
+  final VoidCallback? onConfirmSite;
   final VoidCallback onDismiss;
 
   @override
@@ -358,7 +426,10 @@ class _QueryFeedbackBanner extends StatelessWidget {
         result.status == QueryResolutionStatus.aiFailed;
 
     final String message = switch (result.status) {
-      QueryResolutionStatus.resolved => l10n.nlpQueryApplied(summary),
+      QueryResolutionStatus.resolved =>
+        summary.isEmpty && pendingSite != null
+            ? l10n.nlpQuerySiteFound(pendingSite!.name)
+            : l10n.nlpQueryApplied(summary),
       QueryResolutionStatus.unrecognized => l10n.nlpQueryUnrecognized,
       QueryResolutionStatus.placeNotFound =>
         summary.isEmpty
@@ -380,40 +451,67 @@ class _QueryFeedbackBanner extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Expanded(
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: <Widget>[
-                  Text(
-                    message,
-                    style: text.labelMedium?.copyWith(
-                      color: isError ? p.signal : p.text,
-                    ),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        message,
+                        style: text.labelMedium?.copyWith(
+                          color: isError ? p.signal : p.text,
+                        ),
+                      ),
+                      if (result.parsed.source == ParseSource.ai &&
+                          result.status == QueryResolutionStatus.resolved)
+                        Text(
+                          l10n.nlpQueryAiTag,
+                          key: const ValueKey<String>('nlp-query-ai-tag'),
+                          style: sn.figures(size: 11).copyWith(color: p.accent),
+                        ),
+                    ],
                   ),
-                  if (result.parsed.source == ParseSource.ai &&
-                      result.status == QueryResolutionStatus.resolved)
-                    Text(
-                      l10n.nlpQueryAiTag,
-                      key: const ValueKey<String>('nlp-query-ai-tag'),
-                      style: sn.figures(size: 11).copyWith(color: p.accent),
+                ),
+                IconButton(
+                  key: const ValueKey<String>('nlp-query-dismiss'),
+                  tooltip: l10n.nlpQueryDismiss,
+                  onPressed: onDismiss,
+                  iconSize: 16,
+                  constraints: const BoxConstraints(
+                    minWidth: 28,
+                    minHeight: 28,
+                  ),
+                  padding: EdgeInsets.zero,
+                  color: p.muted,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            if (pendingSite != null && onConfirmSite != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6, right: 6, bottom: 2),
+                child: OutlinedButton(
+                  key: const ValueKey<String>('nlp-query-confirm-site'),
+                  onPressed: onConfirmSite,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: p.accent,
+                    side: BorderSide(color: p.accent),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
                     ),
-                ],
+                    minimumSize: const Size(0, 34),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(l10n.nlpQueryConfirmSite(pendingSite!.name)),
+                ),
               ),
-            ),
-            IconButton(
-              key: const ValueKey<String>('nlp-query-dismiss'),
-              tooltip: l10n.nlpQueryDismiss,
-              onPressed: onDismiss,
-              iconSize: 16,
-              constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-              padding: EdgeInsets.zero,
-              color: p.muted,
-              icon: const Icon(Icons.close),
-            ),
           ],
         ),
       ),

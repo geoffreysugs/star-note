@@ -15,14 +15,20 @@ import 'nlp_models.dart';
 class ObservingQueryRuleParser {
   const ObservingQueryRuleParser._();
 
-  /// Parses [input] relative to [referenceDate] (local calendar date in the
+  /// Parses [input] relative to [referenceDate] (observing-night date in the
   /// active site's IANA time zone).
+  ///
+  /// When [referenceCalendarDate] is provided and differs from [referenceDate]
+  /// (for example between 00:00 and 06:00 local time), daytime and solar
+  /// queries resolve relative dates against [referenceCalendarDate] so "today
+  /// daytime" refers to today's daylight rather than yesterday's.
   ///
   /// [savedSiteNames] are matched first (longest first) so saved observatory
   /// names work even without a preposition.
   static ParsedObservingQuery parse(
     String input, {
     required LocalDate referenceDate,
+    LocalDate? referenceCalendarDate,
     List<String> savedSiteNames = const <String>[],
   }) {
     final String raw = input.trim();
@@ -62,6 +68,8 @@ class ObservingQueryRuleParser {
         }
       }
     }
+
+    final String workingBeforeDate = working;
 
     // 2. Dates (explicit dates, relative days, weekends, weekdays).
     final _DateExtraction dateRes = _extractDate(working, referenceDate);
@@ -135,6 +143,23 @@ class ObservingQueryRuleParser {
     } else if (module == ObservingModuleIntent.spectrum &&
         timeOfDay == TimeOfDayIntent.unspecified) {
       timeOfDay = TimeOfDayIntent.night;
+    }
+
+    // 9b. Recompute relative dates against the local calendar date for daytime
+    // or solar queries (so "today daytime" at 02:00 refers to today's daylight
+    // rather than yesterday's).
+    final LocalDate calRef = referenceCalendarDate ?? referenceDate;
+    if (date != null &&
+        calRef != referenceDate &&
+        (timeOfDay == TimeOfDayIntent.daytime ||
+            module == ObservingModuleIntent.solar)) {
+      final _DateExtraction calDateRes = _extractDate(
+        workingBeforeDate,
+        calRef,
+      );
+      if (calDateRes.date != null) {
+        date = calDateRes.date;
+      }
     }
 
     // 10. Remainder analysis to decide confidence and AI fallback.
@@ -774,10 +799,43 @@ class ObservingQueryRuleParser {
       next = _blankSpan(next, m.start, m.end);
     }
 
-    // Solar cues
+    // Lunar eclipse cues must be matched before solar eclipse so "lunar
+    // eclipse" / "moon eclipse" routes to night sky with Moon targetHint
+    // instead of solar. Leave "lunar"/"moon" in place for category extraction.
+    final RegExp lunarEclipseLead = RegExp(
+      r'\b(?:lunar|moon)\s+(eclipses?)\b',
+      caseSensitive: false,
+    );
+    for (final RegExpMatch m in lunarEclipseLead.allMatches(next).toList()) {
+      module ??= ObservingModuleIntent.nightSky;
+      if (tod == TimeOfDayIntent.unspecified) {
+        tod = TimeOfDayIntent.night;
+      }
+      final int eclipseStart = next.toLowerCase().indexOf(
+        m.group(1)!.toLowerCase(),
+        m.start,
+      );
+      next = _blankSpan(next, eclipseStart, m.end);
+    }
+    final RegExp lunarEclipseOf = RegExp(
+      r'\b(eclipses?)\s+of\s+(?:the\s+)?moon\b',
+      caseSensitive: false,
+    );
+    for (final RegExpMatch m in lunarEclipseOf.allMatches(next).toList()) {
+      module ??= ObservingModuleIntent.nightSky;
+      if (tod == TimeOfDayIntent.unspecified) {
+        tod = TimeOfDayIntent.night;
+      }
+      next = _blankSpan(next, m.start, m.start + m.group(1)!.length);
+    }
+
+    // Solar cues: "transit" only counts as solar for Mercury/Venus/solar
+    // transits, not meridian transits like "Jupiter transit" or "M42 transit".
     final RegExp solarPattern = RegExp(
       r'太陽黑子|太阳黑子|太陽|太阳|日面|黑子|日珥|日食|日蝕|凌日|白光太陽|鈣K|钙K|'
-      r'\b(?:sunspots?|solar|sun|prominences?|eclipse|transit)\b',
+      r'\b(?:sunspots?|solar\s+eclipses?|solar\s+transits?|'
+      r'(?:mercury|venus)\s+transits?|transits?\s+of\s+(?:mercury|venus)|'
+      r'solar|sun|prominences?|eclipses?)\b',
       caseSensitive: false,
     );
     for (final RegExpMatch m in solarPattern.allMatches(next).toList()) {
@@ -860,8 +918,10 @@ class ObservingQueryRuleParser {
   static _MatchExtraction _extractBareChinesePlace(String working) {
     // Handles compact Chinese queries without preposition like "今晚合歡山拍星雲"
     // after "今晚" and "星雲" have been blanked out → "  合歡山拍  ".
+    // Anchor to leading whitespace so only tokens at the start of the query or
+    // directly after a stripped date/time phrase are considered.
     final RegExp bare = RegExp(
-      r'([\u4E00-\u9FFF]{2,10})(?=\s*(?:拍攝|拍摄|拍|觀測|观测|觀察|观察|看|賞|赏))',
+      r'^\s*([\u4E00-\u9FFF]{2,10})(?=\s*(?:拍攝|拍摄|拍|觀測|观测|觀察|观察|看|賞|赏))',
     );
     final RegExpMatch? m = bare.firstMatch(working);
     if (m != null) {
@@ -913,9 +973,24 @@ class ObservingQueryRuleParser {
     if (rejected.contains(lower)) {
       return false;
     }
-    // Reject Chinese question/modifier phrases that are not place names.
-    if (RegExp(r'什麼|什么|怎麼|怎么|為什麼|为什么|哪裡|哪里|適合|适合|推薦|推荐|新手|天氣|天气|滿月|满月|新月|流星雨')
-        .hasMatch(s)) {
+    // Reject Chinese candidates starting with pronouns, auxiliaries,
+    // prepositions, or action verbs (e.g. "可以", "我想", "用望遠鏡", "帶小孩").
+    if (RegExp(
+      r'^(?:我|你|您|他|她|它|們|想|要|可以|能夠|能(?!高)|會|会|用|使用|拿|'
+      r'帶|带|跟|和|與|与|一起|再|還|还|先|應該|应该|準備|准备|幫|帮|請|请|'
+      r'給|给|讓|让|試|试|找|查|不要|別|别|沒|没|不|很|最|都|也|就|只|才|'
+      r'比較|比较|大概|可能|如果|要是)',
+    ).hasMatch(s)) {
+      return false;
+    }
+    // Reject Chinese question/modifier/equipment/companion phrases that are
+    // not place names.
+    if (RegExp(
+      r'什麼|什么|怎麼|怎么|為什麼|为什么|哪裡|哪里|適合|适合|推薦|推荐|'
+      r'新手|入門|入门|天氣|天气|滿月|满月|新月|流星雨|'
+      r'望遠鏡|望远镜|雙筒|双筒|相機|相机|赤道儀|赤道仪|濾鏡|滤镜|腳架|脚架|'
+      r'小孩|朋友|家人|肉眼',
+    ).hasMatch(s)) {
       return false;
     }
     return true;

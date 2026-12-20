@@ -101,6 +101,15 @@ class LocalDate {
     return LocalDate(evening.year, evening.month, evening.day);
   }
 
+  /// The local calendar date for [utcNow] in [timeZoneId] (midnight boundary,
+  /// without the 06:00 observing-night shift).
+  factory LocalDate.forCalendarInstant(DateTime utcNow, String timeZoneId) {
+    final DateTime utc = utcNow.toUtc();
+    final Duration offset = TimeZoneRules.offsetAt(timeZoneId, utc);
+    final DateTime local = utc.add(offset);
+    return LocalDate(local.year, local.month, local.day);
+  }
+
   final int year;
   final int month;
   final int day;

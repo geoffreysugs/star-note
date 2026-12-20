@@ -3925,6 +3925,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nlpQueryDismiss => '關閉提示';
 
   @override
+  String get nlpQueryPrivacyNote =>
+      '輸入未儲存的地名送出查詢時，會把該地名與介面語言送到 OpenStreetMap 的 Nominatim 服務（對方也會看到你的 IP）；打字時不會送出。';
+
+  @override
+  String nlpQueryConfirmSite(String place) {
+    return '加入並切換到「$place」（© OpenStreetMap）';
+  }
+
+  @override
+  String nlpQuerySiteFound(String place) {
+    return '已在 OpenStreetMap 找到「$place」，確認後才會加入並切換。';
+  }
+
+  @override
   String get tonightLimitingHorizon => '地平線遮蔽';
 
   @override
@@ -7915,6 +7929,20 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get nlpQueryDismiss => '關閉提示';
+
+  @override
+  String get nlpQueryPrivacyNote =>
+      '輸入未儲存的地名送出查詢時，會把該地名與介面語言送到 OpenStreetMap 的 Nominatim 服務（對方也會看到你的 IP）；打字時不會送出。';
+
+  @override
+  String nlpQueryConfirmSite(String place) {
+    return '加入並切換到「$place」（© OpenStreetMap）';
+  }
+
+  @override
+  String nlpQuerySiteFound(String place) {
+    return '已在 OpenStreetMap 找到「$place」，確認後才會加入並切換。';
+  }
 
   @override
   String get tonightLimitingHorizon => '地平線遮蔽';

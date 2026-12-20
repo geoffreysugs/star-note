@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 5be2c2e（T4.5 自然語言輸入 4 項問題）
+- **問題 1（高）無介系詞地名誤判與 Nominatim 改為手動確認**：
+  - `lib/core/nlp/rule_parser.dart`：`_extractBareChinesePlace` 加上 `^\s*` 錨定（僅句首或緊接已抽離日期後）；`_isPlausiblePlace` 拒絕開頭為人稱／助動詞／介詞／動詞（如「可以」「我想」「用望遠鏡」「帶小孩」等）與器材／人物非地名詞彙。
+  - `lib/features/tonight/natural_query_bar.dart`：Nominatim 查詢結果不再自動寫入 `SiteBook`，改於回饋橫幅顯示「加入並切換到「<名稱>」（© OpenStreetMap）」確認按鈕，使用者按下後才呼叫 `sites.put()` 並切換（若目標為太陽／光譜分頁，亦延後至確認後再跳轉，避免橫幅被切走）；已儲存地點（`savedSite`）仍直接 `select()`。
+- **問題 2（中）Nominatim 隱私說明**：
+  - `NaturalQueryBar` 輸入列下方新增 muted 小字 `nlpQueryPrivacyNote`，清楚說明送出未儲存地名時會將地名與介面語言送往 OpenStreetMap Nominatim 且對方會看到 IP、打字時不會送出。
+- **問題 3（中）英文 `eclipse`／`transit` 誤判為太陽**：
+  - `lib/core/nlp/rule_parser.dart`：`lunar eclipse`／`moon eclipse`／`eclipse of the moon` 改判 `ObservingModuleIntent.nightSky` 並保留 `lunar`/`moon` 帶出 `targetHint: 'Moon'`；`transit` 僅於 `(mercury|venus|solar) transit(s)` 或 `transit(s) of (mercury|venus)` 時判為 `solar`，單獨出現（如 `Jupiter transit`、`when does M42 transit`）不設為太陽。
+- **問題 4（低）凌晨 0–6 點白天查詢日期基準**：
+  - `lib/core/plan/tonight_plan.dart` 新增 `LocalDate.forCalendarInstant`（以當地午夜為分界）；`ObservingQueryRuleParser.parse` 與 `ObservingQueryService.resolve` 新增可選 `referenceCalendarDate`，當查詢結果為 `daytime` 或 `solar` 時改以當地日曆日計算相對日期；`NaturalQueryBar` 同步傳入觀測夜與日曆日。
+- **多語系與測試**：三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 `nlpQueryPrivacyNote`、`nlpQueryConfirmSite`、`nlpQuerySiteFound` 並執行 `flutter gen-l10n`；`test/core/nlp/rule_parser_test.dart` 與 `test/features/tonight/natural_query_bar_test.dart` 補齊全部 4 項回歸測試。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 隱私說明採 muted 小字、確認按鈕為細線 `OutlinedButton` 搭單一黃銅強調色，無陰影漸層。
+  - [x] 360dp／145% 字級（中英雙語）與 1440px 桌機無溢位，紅光模式零綠藍逐像素通過。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1081 項全過、`flutter build windows --debug` 成功。
+- **待注意**：尚有 `docs/reviews/2026-12-21-8985101.md`（status: open）待下一輪處理。
+
 ## 2026-12-21 — T4.8〔簡單〕Windows 地平線遮蔽編輯
 - **地平線資料模型與持久化（`lib/core/geo/horizon_profile.dart`、`observing_site.dart`、`lib/core/store/`、`lib/core/sync/`）**：
   - 新增 `HorizonProfile`（72 格每 5° 方位角取樣、`0°..90°` 遮蔽高度、線性內插並無縫跨 355°→0°、全景筆畫段繪製 `withPanoramicSegment`、八方位 45° 快速設定 `withCompassSector`、`fromPoints` 與嚴格版本化 JSON 序列化）。
