@@ -79,14 +79,14 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-20（agy 完成 T3.12〔簡單〕於 `abf2ff0`）
+更新時間：2026-12-21（agy 處理審查 `abf2ff0` 於 `d7310bb`）
 
 - **進度**：P0、P1、P2 v1.0（T2.1～T2.13）與 P3 可獨立開發之任務（`T3.1`～`T3.6b`、`T3.9`、`T3.11`、`T3.12`）皆已完成。
 - **下一個任務**：主線 `T4.1` 安全儲存（Windows Credential Manager via `advapi32` FFI）`[important]`（P3 剩餘 `T3.7`／`T3.8` 等 B5 Firebase、`T3.10` 等 B15 開發人員模式）。
 - **待處理審查（status: open）**：無。
-- **待審 commit**：`3cd316f`、`abf2ff0`（見 `docs/reviews/QUEUE.md`）。
+- **待審 commit**：`d7310bb`（見 `docs/reviews/QUEUE.md`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：`dart format`、`flutter analyze` 無問題、`flutter test` 952 項全過、`flutter build windows --debug` 成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- **最近一次驗證**：`dart format`、`flutter analyze` 無問題、`flutter test` 953 項全過、`flutter drive -d windows`（含 Windows debug 建置與 P3 實機截圖）全過（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **已知問題**：無（夜空頁 `_TopPickChip` 360dp／145% 溢位已於 `T3.11` 修正）。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
 - **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）、B17 Android SAF 匯出實機驗證（發布前，對應審查 2c4e3c2）、B18 日誌附照片實機驗證（對應 T3.3）、B19 核對 Herschel 400 官方清單全文（不擋開發，對應審查 12eebe8）、B20 分享清單原生選檔匯入實機驗證（對應 T3.6b）。
