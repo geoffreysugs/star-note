@@ -113,3 +113,4 @@
 - [x] abf2ff0 T3.12 P3 UI 審美全面檢查與 14 張 Windows 實機截圖 docs/screenshots/p3/（紅光逐像素檢查擴充至 13 頁） → 2026-12-21-abf2ff0.md
 - [x] d7310bb 處理審查 abf2ff0（觀測夜統計排除太陽紀錄、成就頁最長連續觀測夜移至統計區、提醒中心截圖太陽事件改白天並重拍 6 張 P3 截圖） → 2026-12-21-d7310bb.md
 - [x] c243f44 T4.1 安全儲存（lib/core/secure/：Windows Credential Manager via advapi32.dll FFI、Android Keystore AES-256-GCM MethodChannel、MemorySecureStorage 假實作、15 項單元測試與 Windows 實機整合測試） [important] → 2026-12-21-c243f44.md
+- [ ] 81cc30c 處理審查 c243f44（Android 安全儲存排除自動備份、無法解密時自癒刪除、Windows Credential Manager FFI 加 isLeaf: true） [important]
