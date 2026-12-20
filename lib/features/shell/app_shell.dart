@@ -9,6 +9,7 @@ import '../../ui/theme/palette.dart';
 import '../debug/ephemeris_page.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/setup_wizard_page.dart';
+import '../events/events_page.dart';
 import '../journal/journal_page.dart';
 import '../location/locations_page.dart';
 import '../notify/reminder_center_page.dart';
@@ -169,6 +170,8 @@ class _AppShellState extends State<AppShell> {
                         _ObservatoryRail(
                           active: _active,
                           onSelect: _selectSection,
+                          onOpenEvents: () =>
+                              _pushUtilityPage(EventsPage(now: widget.now)),
                           onOpenJournal: () =>
                               _pushUtilityPage(const JournalPage()),
                           onOpenReminders:
@@ -238,6 +241,7 @@ class AppShellUtilityMenu extends StatelessWidget {
       onSelected: (_UtilityAction action) {
         final AppShellScope? shell = AppShellScope.maybeOf(context);
         final Widget target = switch (action) {
+          _UtilityAction.events => const EventsPage(),
           _UtilityAction.journal => const JournalPage(),
           _UtilityAction.reminders => ReminderCenterPage(
             onOpenSolar: shell == null
@@ -259,6 +263,11 @@ class AppShellUtilityMenu extends StatelessWidget {
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_UtilityAction>>[
         if (!railVisible) ...<PopupMenuEntry<_UtilityAction>>[
+          PopupMenuItem<_UtilityAction>(
+            key: const ValueKey<String>('shell-menu-events'),
+            value: _UtilityAction.events,
+            child: Text(l10n.eventsPageTitle),
+          ),
           PopupMenuItem<_UtilityAction>(
             key: const ValueKey<String>('shell-menu-journal'),
             value: _UtilityAction.journal,
@@ -305,6 +314,7 @@ class AppShellUtilityMenu extends StatelessWidget {
 }
 
 enum _UtilityAction {
+  events,
   journal,
   reminders,
   locations,
@@ -327,6 +337,7 @@ class _ObservatoryRail extends StatelessWidget {
   const _ObservatoryRail({
     required this.active,
     required this.onSelect,
+    required this.onOpenEvents,
     required this.onOpenJournal,
     required this.onOpenLocations,
     required this.onOpenEquipment,
@@ -339,6 +350,7 @@ class _ObservatoryRail extends StatelessWidget {
 
   final AppSection active;
   final ValueChanged<AppSection> onSelect;
+  final VoidCallback onOpenEvents;
   final VoidCallback onOpenJournal;
   final VoidCallback? onOpenReminders;
   final VoidCallback onOpenLocations;
@@ -401,6 +413,11 @@ class _ObservatoryRail extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                ),
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-events'),
+                  label: l10n.eventsPageTitle,
+                  onTap: onOpenEvents,
                 ),
                 _RailUtilityTile(
                   key: const ValueKey<String>('shell-rail-journal'),

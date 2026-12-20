@@ -46,6 +46,7 @@ import 'natural_query_bar.dart';
 import 'recommendations_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
+import 'tonight_events_strip.dart';
 import 'tonight_format.dart';
 import 'tonight_summary_card.dart';
 import 'tonight_target_row.dart';
@@ -984,6 +985,14 @@ class _TonightBody extends StatelessWidget {
                       );
                     },
                   ),
+                ),
+              ),
+
+              // Tonight celestial events strip.
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  child: TonightEventsStrip(plan: plan, now: now),
                 ),
               ),
 

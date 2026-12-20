@@ -6060,5 +6060,421 @@
   "horizonScanNoDeclination": "No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.",
   "@horizonScanNoDeclination": {
     "description": "Warning shown in the horizon scanner ledger when site coordinates are missing so magnetic declination cannot be applied."
+  },
+  "eventsNavLabel": "Events",
+  "@eventsNavLabel": {
+    "description": "Navigation label for the celestial events screen."
+  },
+  "eventsPageTitle": "Upcoming events",
+  "@eventsPageTitle": {
+    "description": "AppBar title for the celestial events screen."
+  },
+  "eventsNoSiteTitle": "No observing site selected",
+  "@eventsNoSiteTitle": {
+    "description": "Empty state heading when events page has no selected observing site."
+  },
+  "eventsNoSiteBody": "Add or select a site first to compute local altitudes, lunar occultation times, and eclipse visibility.",
+  "@eventsNoSiteBody": {
+    "description": "Empty state body when events page has no selected observing site."
+  },
+  "eventsOpenLocations": "Open locations",
+  "@eventsOpenLocations": {
+    "description": "Button to open the locations screen from the events empty state."
+  },
+  "eventsHorizon30": "30 days",
+  "@eventsHorizon30": {
+    "description": "Filter chip for a 30-day upcoming events horizon."
+  },
+  "eventsHorizon90": "90 days",
+  "@eventsHorizon90": {
+    "description": "Filter chip for a 90-day upcoming events horizon."
+  },
+  "eventsHorizon180": "180 days",
+  "@eventsHorizon180": {
+    "description": "Filter chip for a 180-day upcoming events horizon."
+  },
+  "eventsFilterAll": "All",
+  "@eventsFilterAll": {
+    "description": "Filter chip showing all celestial event types."
+  },
+  "eventsFilterMeteor": "Meteors",
+  "@eventsFilterMeteor": {
+    "description": "Filter chip showing meteor showers."
+  },
+  "eventsFilterConjunction": "Conjunctions",
+  "@eventsFilterConjunction": {
+    "description": "Filter chip showing lunar and planetary conjunctions."
+  },
+  "eventsFilterOpposition": "Oppositions",
+  "@eventsFilterOpposition": {
+    "description": "Filter chip showing planetary oppositions."
+  },
+  "eventsFilterElongation": "Elongations",
+  "@eventsFilterElongation": {
+    "description": "Filter chip showing greatest elongations."
+  },
+  "eventsFilterOccultation": "Occultations",
+  "@eventsFilterOccultation": {
+    "description": "Filter chip showing lunar occultations."
+  },
+  "eventsFilterEclipse": "Eclipses",
+  "@eventsFilterEclipse": {
+    "description": "Filter chip showing lunar eclipses."
+  },
+  "eventsLoading": "Calculating upcoming events…",
+  "@eventsLoading": {
+    "description": "Loading label while computing celestial events."
+  },
+  "eventsLoadFailed": "Could not calculate celestial events. Please try again.",
+  "@eventsLoadFailed": {
+    "description": "Error message when computing celestial events fails."
+  },
+  "eventsRetry": "Retry",
+  "@eventsRetry": {
+    "description": "Retry button label after an events calculation error."
+  },
+  "eventsEmptyTitle": "No matching events in this window",
+  "@eventsEmptyTitle": {
+    "description": "Empty state heading when no events match the current filter and horizon."
+  },
+  "eventsEmptyBody": "Try a longer time range or switch to another category.",
+  "@eventsEmptyBody": {
+    "description": "Empty state body when no events match the current filter and horizon."
+  },
+  "eventsLocalTimeLabel": "Local time",
+  "@eventsLocalTimeLabel": {
+    "description": "Detail ledger label for an event's local time."
+  },
+  "eventsUtcTimeLabel": "UTC",
+  "@eventsUtcTimeLabel": {
+    "description": "Detail ledger label for an event's UTC time."
+  },
+  "eventsDetailRate": "Est. visible rate",
+  "@eventsDetailRate": {
+    "description": "Detail ledger label for estimated meteor hourly rate."
+  },
+  "eventsDetailRateValue": "~{rate}/hr (ZHR {zhr})",
+  "@eventsDetailRateValue": {
+    "description": "Estimated visible meteor hourly rate with nominal ZHR.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "zhr": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsDetailRateVariable": "~{rate}/hr (ZHR ~{zhr}, variable)",
+  "@eventsDetailRateVariable": {
+    "description": "Estimated visible meteor hourly rate for variable showers.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "zhr": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsDetailRadiantPeak": "Radiant peak alt.",
+  "@eventsDetailRadiantPeak": {
+    "description": "Detail ledger label for meteor radiant peak altitude."
+  },
+  "eventsDetailMoonImpact": "Moon interference",
+  "@eventsDetailMoonImpact": {
+    "description": "Detail ledger label for moonlight interference on a meteor shower."
+  },
+  "eventsDetailParentBody": "Parent body",
+  "@eventsDetailParentBody": {
+    "description": "Detail ledger label for a meteor shower's parent comet or asteroid."
+  },
+  "eventsDetailSeparation": "Min. separation",
+  "@eventsDetailSeparation": {
+    "description": "Detail ledger label for conjunction minimum angular separation."
+  },
+  "eventsDetailNightSeparation": "Darkest-hour sep.",
+  "@eventsDetailNightSeparation": {
+    "description": "Detail ledger label for conjunction separation at the night's darkest midpoint."
+  },
+  "eventsDetailSunElongation": "Solar elongation",
+  "@eventsDetailSunElongation": {
+    "description": "Detail ledger label for angular distance from the Sun."
+  },
+  "eventsDetailAltitudes": "Alt. at closest",
+  "@eventsDetailAltitudes": {
+    "description": "Detail ledger label for body altitudes at closest approach."
+  },
+  "eventsDetailObservable": "Nighttime visible",
+  "@eventsDetailObservable": {
+    "description": "Detail ledger label indicating whether a conjunction is observable at night."
+  },
+  "eventsDetailDistance": "Distance",
+  "@eventsDetailDistance": {
+    "description": "Detail ledger label for planet distance in AU."
+  },
+  "eventsDetailMagnitude": "Magnitude",
+  "@eventsDetailMagnitude": {
+    "description": "Detail ledger label for visual magnitude."
+  },
+  "eventsDetailDiameter": "Apparent dia.",
+  "@eventsDetailDiameter": {
+    "description": "Detail ledger label for apparent angular diameter."
+  },
+  "eventsDetailElongationAngle": "Elongation",
+  "@eventsDetailElongationAngle": {
+    "description": "Detail ledger label for greatest elongation angle."
+  },
+  "eventsDetailIllumination": "Illumination",
+  "@eventsDetailIllumination": {
+    "description": "Detail ledger label for disc illumination percentage."
+  },
+  "eventsDetailTwilightAlt": "Twilight alt.",
+  "@eventsDetailTwilightAlt": {
+    "description": "Detail ledger label for planet altitude at sunset or sunrise."
+  },
+  "eventsDetailPolarNoTwilight": "No twilight (polar day/night)",
+  "@eventsDetailPolarNoTwilight": {
+    "description": "Label when twilight altitude is unavailable during polar day or night."
+  },
+  "eventsDetailOccultationTimes": "Immersion / emersion",
+  "@eventsDetailOccultationTimes": {
+    "description": "Detail ledger label for lunar occultation start and end times."
+  },
+  "eventsDetailDuration": "Duration",
+  "@eventsDetailDuration": {
+    "description": "Detail ledger label for lunar occultation duration."
+  },
+  "eventsDetailGrazing": "Grazing",
+  "@eventsDetailGrazing": {
+    "description": "Badge or label indicating a grazing lunar occultation."
+  },
+  "eventsDetailDarkLimb": "Dark-limb immersion",
+  "@eventsDetailDarkLimb": {
+    "description": "Label for occultation immersion on the Moon's dark limb."
+  },
+  "eventsDetailBrightLimb": "Bright-limb immersion",
+  "@eventsDetailBrightLimb": {
+    "description": "Label for occultation immersion on the Moon's lit limb."
+  },
+  "eventsDetailEclipseKind": "Eclipse type",
+  "@eventsDetailEclipseKind": {
+    "description": "Detail ledger label for lunar eclipse type."
+  },
+  "eventsDetailEclipseVisibility": "Local visibility",
+  "@eventsDetailEclipseVisibility": {
+    "description": "Detail ledger label for local lunar eclipse visibility."
+  },
+  "eventsDetailVisible": "Visible",
+  "@eventsDetailVisible": {
+    "description": "Label indicating an event is locally visible."
+  },
+  "eventsDetailNotVisible": "Not visible locally",
+  "@eventsDetailNotVisible": {
+    "description": "Label indicating an event is not visible from the current site."
+  },
+  "eventsDetailPeakAlt": "Alt. at maximum",
+  "@eventsDetailPeakAlt": {
+    "description": "Detail ledger label for Moon altitude at maximum eclipse."
+  },
+  "eventsDetailYes": "Yes",
+  "@eventsDetailYes": {
+    "description": "Generic yes value in event detail ledger."
+  },
+  "eventsDetailNo": "No",
+  "@eventsDetailNo": {
+    "description": "Generic no value in event detail ledger."
+  },
+  "eventsSunSafetyWarning": "This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.",
+  "@eventsSunSafetyWarning": {
+    "description": "Warning displayed on conjunctions or elongations occurring close to the Sun."
+  },
+  "eventsOpenSolarSafety": "Read solar safety guide",
+  "@eventsOpenSolarSafety": {
+    "description": "Action button to open the solar safety guide from a close-to-Sun event warning."
+  },
+  "eventsMoonMinimal": "Minimal",
+  "@eventsMoonMinimal": {
+    "description": "Minimal moonlight interference label."
+  },
+  "eventsMoonModerate": "Moderate",
+  "@eventsMoonModerate": {
+    "description": "Moderate moonlight interference label."
+  },
+  "eventsMoonSevere": "Severe",
+  "@eventsMoonSevere": {
+    "description": "Severe moonlight interference label."
+  },
+  "eventsElongationEast": "Greatest eastern (evening)",
+  "@eventsElongationEast": {
+    "description": "Label for eastern greatest elongation visible after sunset."
+  },
+  "eventsElongationWest": "Greatest western (morning)",
+  "@eventsElongationWest": {
+    "description": "Label for western greatest elongation visible before sunrise."
+  },
+  "eventsEclipsePenumbral": "Penumbral lunar eclipse",
+  "@eventsEclipsePenumbral": {
+    "description": "Label for a penumbral lunar eclipse."
+  },
+  "eventsEclipsePartial": "Partial lunar eclipse",
+  "@eventsEclipsePartial": {
+    "description": "Label for a partial lunar eclipse."
+  },
+  "eventsEclipseTotal": "Total lunar eclipse",
+  "@eventsEclipseTotal": {
+    "description": "Label for a total lunar eclipse."
+  },
+  "eventsShowerQua": "Quadrantids",
+  "@eventsShowerQua": {
+    "description": "Name of the Quadrantids meteor shower."
+  },
+  "eventsShowerLyr": "Lyrids",
+  "@eventsShowerLyr": {
+    "description": "Name of the Lyrids meteor shower."
+  },
+  "eventsShowerEta": "Eta Aquariids",
+  "@eventsShowerEta": {
+    "description": "Name of the Eta Aquariids meteor shower."
+  },
+  "eventsShowerSda": "Southern Delta Aquariids",
+  "@eventsShowerSda": {
+    "description": "Name of the Southern Delta Aquariids meteor shower."
+  },
+  "eventsShowerPer": "Perseids",
+  "@eventsShowerPer": {
+    "description": "Name of the Perseids meteor shower."
+  },
+  "eventsShowerDra": "Draconids",
+  "@eventsShowerDra": {
+    "description": "Name of the Draconids meteor shower."
+  },
+  "eventsShowerOri": "Orionids",
+  "@eventsShowerOri": {
+    "description": "Name of the Orionids meteor shower."
+  },
+  "eventsShowerSta": "Southern Taurids",
+  "@eventsShowerSta": {
+    "description": "Name of the Southern Taurids meteor shower."
+  },
+  "eventsShowerNta": "Northern Taurids",
+  "@eventsShowerNta": {
+    "description": "Name of the Northern Taurids meteor shower."
+  },
+  "eventsShowerLeo": "Leonids",
+  "@eventsShowerLeo": {
+    "description": "Name of the Leonids meteor shower."
+  },
+  "eventsShowerGem": "Geminids",
+  "@eventsShowerGem": {
+    "description": "Name of the Geminids meteor shower."
+  },
+  "eventsShowerUrs": "Ursids",
+  "@eventsShowerUrs": {
+    "description": "Name of the Ursids meteor shower."
+  },
+  "eventsTonightHeading": "Tonight's events",
+  "@eventsTonightHeading": {
+    "description": "Heading for the compact celestial events strip on the Tonight page."
+  },
+  "eventsTonightEmpty": "No special events listed for tonight.",
+  "@eventsTonightEmpty": {
+    "description": "Fallback text when there are no special events tonight."
+  },
+  "eventsTonightViewAll": "View upcoming",
+  "@eventsTonightViewAll": {
+    "description": "Action link from Tonight's events strip to the full events page."
+  },
+  "eventsTonightMore": "{count} more",
+  "@eventsTonightMore": {
+    "description": "Indicates additional events tonight beyond the compact preview.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsMarathonTitle": "Messier Marathon",
+  "@eventsMarathonTitle": {
+    "description": "Title of the seasonal Messier Marathon challenge card."
+  },
+  "eventsMarathonPrimeBadge": "Prime window",
+  "@eventsMarathonPrimeBadge": {
+    "description": "Badge shown when the current date is in the prime Messier Marathon window."
+  },
+  "eventsMarathonShoulderBadge": "Near window",
+  "@eventsMarathonShoulderBadge": {
+    "description": "Badge shown when the current date is near the Messier Marathon window."
+  },
+  "eventsMarathonOffBadge": "Off season",
+  "@eventsMarathonOffBadge": {
+    "description": "Badge shown outside the Messier Marathon season."
+  },
+  "eventsMarathonPrimeBody": "Mid-March to early April is the prime northern window to attempt all 110 Messier objects in one night around the New Moon.",
+  "@eventsMarathonPrimeBody": {
+    "description": "Description shown during the prime Messier Marathon window."
+  },
+  "eventsMarathonShoulderBody": "Approaching the marathon window—good time to rehearse the low western dusk and pre-dawn Sagittarius sequences.",
+  "@eventsMarathonShoulderBody": {
+    "description": "Description shown during the Messier Marathon shoulder window."
+  },
+  "eventsMarathonOffBody": "Next prime window opens {start} (~{days} days away). Good time to practice fainter entries ahead of spring.",
+  "@eventsMarathonOffBody": {
+    "description": "Description shown outside the Messier Marathon season.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsMarathonSouthernNote": "From the Southern Hemisphere, far-northern Messier targets (M81, M82, M103) stay low or below the horizon; plan a southern deep-sky run instead.",
+  "@eventsMarathonSouthernNote": {
+    "description": "Additional note shown for observers in the Southern Hemisphere on the Messier Marathon card."
+  },
+  "eventsMarathonProgress": "Logged {observed} / {total}",
+  "@eventsMarathonProgress": {
+    "description": "Messier catalog progress shown on the Messier Marathon card.",
+    "placeholders": {
+      "observed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsMarathonOpenAchievements": "View progress",
+  "@eventsMarathonOpenAchievements": {
+    "description": "Action button to open the achievements page from the Messier Marathon card."
+  },
+  "eventsMarathonMoonGood": "Favorable dark sky (Moon {pct}%)",
+  "@eventsMarathonMoonGood": {
+    "description": "Moon illumination note when conditions are good for a Messier Marathon.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsMarathonMoonFair": "Moderate moonlight (Moon {pct}%)",
+  "@eventsMarathonMoonFair": {
+    "description": "Moon illumination note when moonlight is moderate for a Messier Marathon.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsMarathonMoonBright": "Bright Moon ({pct}%); consider a closer New Moon night",
+  "@eventsMarathonMoonBright": {
+    "description": "Moon illumination note when moonlight is bright for a Messier Marathon.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
   }
 }

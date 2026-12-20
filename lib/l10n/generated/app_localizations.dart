@@ -7720,6 +7720,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.'**
   String get horizonScanNoDeclination;
+
+  /// Navigation label for the celestial events screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get eventsNavLabel;
+
+  /// AppBar title for the celestial events screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get eventsPageTitle;
+
+  /// Empty state heading when events page has no selected observing site.
+  ///
+  /// In en, this message translates to:
+  /// **'No observing site selected'**
+  String get eventsNoSiteTitle;
+
+  /// Empty state body when events page has no selected observing site.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or select a site first to compute local altitudes, lunar occultation times, and eclipse visibility.'**
+  String get eventsNoSiteBody;
+
+  /// Button to open the locations screen from the events empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Open locations'**
+  String get eventsOpenLocations;
+
+  /// Filter chip for a 30-day upcoming events horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get eventsHorizon30;
+
+  /// Filter chip for a 90-day upcoming events horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'90 days'**
+  String get eventsHorizon90;
+
+  /// Filter chip for a 180-day upcoming events horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'180 days'**
+  String get eventsHorizon180;
+
+  /// Filter chip showing all celestial event types.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get eventsFilterAll;
+
+  /// Filter chip showing meteor showers.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteors'**
+  String get eventsFilterMeteor;
+
+  /// Filter chip showing lunar and planetary conjunctions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conjunctions'**
+  String get eventsFilterConjunction;
+
+  /// Filter chip showing planetary oppositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Oppositions'**
+  String get eventsFilterOpposition;
+
+  /// Filter chip showing greatest elongations.
+  ///
+  /// In en, this message translates to:
+  /// **'Elongations'**
+  String get eventsFilterElongation;
+
+  /// Filter chip showing lunar occultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Occultations'**
+  String get eventsFilterOccultation;
+
+  /// Filter chip showing lunar eclipses.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipses'**
+  String get eventsFilterEclipse;
+
+  /// Loading label while computing celestial events.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating upcoming events…'**
+  String get eventsLoading;
+
+  /// Error message when computing celestial events fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not calculate celestial events. Please try again.'**
+  String get eventsLoadFailed;
+
+  /// Retry button label after an events calculation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get eventsRetry;
+
+  /// Empty state heading when no events match the current filter and horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching events in this window'**
+  String get eventsEmptyTitle;
+
+  /// Empty state body when no events match the current filter and horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a longer time range or switch to another category.'**
+  String get eventsEmptyBody;
+
+  /// Detail ledger label for an event's local time.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time'**
+  String get eventsLocalTimeLabel;
+
+  /// Detail ledger label for an event's UTC time.
+  ///
+  /// In en, this message translates to:
+  /// **'UTC'**
+  String get eventsUtcTimeLabel;
+
+  /// Detail ledger label for estimated meteor hourly rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. visible rate'**
+  String get eventsDetailRate;
+
+  /// Estimated visible meteor hourly rate with nominal ZHR.
+  ///
+  /// In en, this message translates to:
+  /// **'~{rate}/hr (ZHR {zhr})'**
+  String eventsDetailRateValue(String rate, int zhr);
+
+  /// Estimated visible meteor hourly rate for variable showers.
+  ///
+  /// In en, this message translates to:
+  /// **'~{rate}/hr (ZHR ~{zhr}, variable)'**
+  String eventsDetailRateVariable(String rate, int zhr);
+
+  /// Detail ledger label for meteor radiant peak altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Radiant peak alt.'**
+  String get eventsDetailRadiantPeak;
+
+  /// Detail ledger label for moonlight interference on a meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon interference'**
+  String get eventsDetailMoonImpact;
+
+  /// Detail ledger label for a meteor shower's parent comet or asteroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent body'**
+  String get eventsDetailParentBody;
+
+  /// Detail ledger label for conjunction minimum angular separation.
+  ///
+  /// In en, this message translates to:
+  /// **'Min. separation'**
+  String get eventsDetailSeparation;
+
+  /// Detail ledger label for conjunction separation at the night's darkest midpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Darkest-hour sep.'**
+  String get eventsDetailNightSeparation;
+
+  /// Detail ledger label for angular distance from the Sun.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar elongation'**
+  String get eventsDetailSunElongation;
+
+  /// Detail ledger label for body altitudes at closest approach.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt. at closest'**
+  String get eventsDetailAltitudes;
+
+  /// Detail ledger label indicating whether a conjunction is observable at night.
+  ///
+  /// In en, this message translates to:
+  /// **'Nighttime visible'**
+  String get eventsDetailObservable;
+
+  /// Detail ledger label for planet distance in AU.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get eventsDetailDistance;
+
+  /// Detail ledger label for visual magnitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnitude'**
+  String get eventsDetailMagnitude;
+
+  /// Detail ledger label for apparent angular diameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Apparent dia.'**
+  String get eventsDetailDiameter;
+
+  /// Detail ledger label for greatest elongation angle.
+  ///
+  /// In en, this message translates to:
+  /// **'Elongation'**
+  String get eventsDetailElongationAngle;
+
+  /// Detail ledger label for disc illumination percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Illumination'**
+  String get eventsDetailIllumination;
+
+  /// Detail ledger label for planet altitude at sunset or sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Twilight alt.'**
+  String get eventsDetailTwilightAlt;
+
+  /// Label when twilight altitude is unavailable during polar day or night.
+  ///
+  /// In en, this message translates to:
+  /// **'No twilight (polar day/night)'**
+  String get eventsDetailPolarNoTwilight;
+
+  /// Detail ledger label for lunar occultation start and end times.
+  ///
+  /// In en, this message translates to:
+  /// **'Immersion / emersion'**
+  String get eventsDetailOccultationTimes;
+
+  /// Detail ledger label for lunar occultation duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get eventsDetailDuration;
+
+  /// Badge or label indicating a grazing lunar occultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Grazing'**
+  String get eventsDetailGrazing;
+
+  /// Label for occultation immersion on the Moon's dark limb.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark-limb immersion'**
+  String get eventsDetailDarkLimb;
+
+  /// Label for occultation immersion on the Moon's lit limb.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright-limb immersion'**
+  String get eventsDetailBrightLimb;
+
+  /// Detail ledger label for lunar eclipse type.
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipse type'**
+  String get eventsDetailEclipseKind;
+
+  /// Detail ledger label for local lunar eclipse visibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Local visibility'**
+  String get eventsDetailEclipseVisibility;
+
+  /// Label indicating an event is locally visible.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible'**
+  String get eventsDetailVisible;
+
+  /// Label indicating an event is not visible from the current site.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible locally'**
+  String get eventsDetailNotVisible;
+
+  /// Detail ledger label for Moon altitude at maximum eclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt. at maximum'**
+  String get eventsDetailPeakAlt;
+
+  /// Generic yes value in event detail ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get eventsDetailYes;
+
+  /// Generic no value in event detail ledger.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get eventsDetailNo;
+
+  /// Warning displayed on conjunctions or elongations occurring close to the Sun.
+  ///
+  /// In en, this message translates to:
+  /// **'This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.'**
+  String get eventsSunSafetyWarning;
+
+  /// Action button to open the solar safety guide from a close-to-Sun event warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Read solar safety guide'**
+  String get eventsOpenSolarSafety;
+
+  /// Minimal moonlight interference label.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get eventsMoonMinimal;
+
+  /// Moderate moonlight interference label.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get eventsMoonModerate;
+
+  /// Severe moonlight interference label.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get eventsMoonSevere;
+
+  /// Label for eastern greatest elongation visible after sunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Greatest eastern (evening)'**
+  String get eventsElongationEast;
+
+  /// Label for western greatest elongation visible before sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Greatest western (morning)'**
+  String get eventsElongationWest;
+
+  /// Label for a penumbral lunar eclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Penumbral lunar eclipse'**
+  String get eventsEclipsePenumbral;
+
+  /// Label for a partial lunar eclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial lunar eclipse'**
+  String get eventsEclipsePartial;
+
+  /// Label for a total lunar eclipse.
+  ///
+  /// In en, this message translates to:
+  /// **'Total lunar eclipse'**
+  String get eventsEclipseTotal;
+
+  /// Name of the Quadrantids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadrantids'**
+  String get eventsShowerQua;
+
+  /// Name of the Lyrids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrids'**
+  String get eventsShowerLyr;
+
+  /// Name of the Eta Aquariids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Eta Aquariids'**
+  String get eventsShowerEta;
+
+  /// Name of the Southern Delta Aquariids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Delta Aquariids'**
+  String get eventsShowerSda;
+
+  /// Name of the Perseids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Perseids'**
+  String get eventsShowerPer;
+
+  /// Name of the Draconids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Draconids'**
+  String get eventsShowerDra;
+
+  /// Name of the Orionids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Orionids'**
+  String get eventsShowerOri;
+
+  /// Name of the Southern Taurids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Taurids'**
+  String get eventsShowerSta;
+
+  /// Name of the Northern Taurids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Taurids'**
+  String get eventsShowerNta;
+
+  /// Name of the Leonids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Leonids'**
+  String get eventsShowerLeo;
+
+  /// Name of the Geminids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Geminids'**
+  String get eventsShowerGem;
+
+  /// Name of the Ursids meteor shower.
+  ///
+  /// In en, this message translates to:
+  /// **'Ursids'**
+  String get eventsShowerUrs;
+
+  /// Heading for the compact celestial events strip on the Tonight page.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s events'**
+  String get eventsTonightHeading;
+
+  /// Fallback text when there are no special events tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'No special events listed for tonight.'**
+  String get eventsTonightEmpty;
+
+  /// Action link from Tonight's events strip to the full events page.
+  ///
+  /// In en, this message translates to:
+  /// **'View upcoming'**
+  String get eventsTonightViewAll;
+
+  /// Indicates additional events tonight beyond the compact preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String eventsTonightMore(int count);
+
+  /// Title of the seasonal Messier Marathon challenge card.
+  ///
+  /// In en, this message translates to:
+  /// **'Messier Marathon'**
+  String get eventsMarathonTitle;
+
+  /// Badge shown when the current date is in the prime Messier Marathon window.
+  ///
+  /// In en, this message translates to:
+  /// **'Prime window'**
+  String get eventsMarathonPrimeBadge;
+
+  /// Badge shown when the current date is near the Messier Marathon window.
+  ///
+  /// In en, this message translates to:
+  /// **'Near window'**
+  String get eventsMarathonShoulderBadge;
+
+  /// Badge shown outside the Messier Marathon season.
+  ///
+  /// In en, this message translates to:
+  /// **'Off season'**
+  String get eventsMarathonOffBadge;
+
+  /// Description shown during the prime Messier Marathon window.
+  ///
+  /// In en, this message translates to:
+  /// **'Mid-March to early April is the prime northern window to attempt all 110 Messier objects in one night around the New Moon.'**
+  String get eventsMarathonPrimeBody;
+
+  /// Description shown during the Messier Marathon shoulder window.
+  ///
+  /// In en, this message translates to:
+  /// **'Approaching the marathon window—good time to rehearse the low western dusk and pre-dawn Sagittarius sequences.'**
+  String get eventsMarathonShoulderBody;
+
+  /// Description shown outside the Messier Marathon season.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prime window opens {start} (~{days} days away). Good time to practice fainter entries ahead of spring.'**
+  String eventsMarathonOffBody(String start, int days);
+
+  /// Additional note shown for observers in the Southern Hemisphere on the Messier Marathon card.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Southern Hemisphere, far-northern Messier targets (M81, M82, M103) stay low or below the horizon; plan a southern deep-sky run instead.'**
+  String get eventsMarathonSouthernNote;
+
+  /// Messier catalog progress shown on the Messier Marathon card.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {observed} / {total}'**
+  String eventsMarathonProgress(int observed, int total);
+
+  /// Action button to open the achievements page from the Messier Marathon card.
+  ///
+  /// In en, this message translates to:
+  /// **'View progress'**
+  String get eventsMarathonOpenAchievements;
+
+  /// Moon illumination note when conditions are good for a Messier Marathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorable dark sky (Moon {pct}%)'**
+  String eventsMarathonMoonGood(int pct);
+
+  /// Moon illumination note when moonlight is moderate for a Messier Marathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate moonlight (Moon {pct}%)'**
+  String eventsMarathonMoonFair(int pct);
+
+  /// Moon illumination note when moonlight is bright for a Messier Marathon.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright Moon ({pct}%); consider a closer New Moon night'**
+  String eventsMarathonMoonBright(int pct);
 }
 
 class _AppLocalizationsDelegate

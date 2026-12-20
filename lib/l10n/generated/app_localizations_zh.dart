@@ -4211,6 +4211,298 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get horizonScanNoDeclination => '尚未設定地點座標，方位以磁北記錄，可能偏差十幾度；建議先填經緯度再掃描。';
+
+  @override
+  String get eventsNavLabel => '天象';
+
+  @override
+  String get eventsPageTitle => '近期天象';
+
+  @override
+  String get eventsNoSiteTitle => '尚未設定觀測地點';
+
+  @override
+  String get eventsNoSiteBody => '先選擇或新增地點，才能計算當地的升落仰角、月掩星時刻與月食可見性。';
+
+  @override
+  String get eventsOpenLocations => '前往地點設定';
+
+  @override
+  String get eventsHorizon30 => '30 天';
+
+  @override
+  String get eventsHorizon90 => '90 天';
+
+  @override
+  String get eventsHorizon180 => '180 天';
+
+  @override
+  String get eventsFilterAll => '全部';
+
+  @override
+  String get eventsFilterMeteor => '流星雨';
+
+  @override
+  String get eventsFilterConjunction => '合相／合月';
+
+  @override
+  String get eventsFilterOpposition => '衝日';
+
+  @override
+  String get eventsFilterElongation => '大距';
+
+  @override
+  String get eventsFilterOccultation => '月掩星';
+
+  @override
+  String get eventsFilterEclipse => '月食';
+
+  @override
+  String get eventsLoading => '正在計算近期天象…';
+
+  @override
+  String get eventsLoadFailed => '計算天象時發生問題，請再試一次。';
+
+  @override
+  String get eventsRetry => '重試';
+
+  @override
+  String get eventsEmptyTitle => '這段期間沒有符合條件的天象';
+
+  @override
+  String get eventsEmptyBody => '可以放寬查詢範圍或切換其他分類。';
+
+  @override
+  String get eventsLocalTimeLabel => '當地時間';
+
+  @override
+  String get eventsUtcTimeLabel => 'UTC';
+
+  @override
+  String get eventsDetailRate => '預估可見率';
+
+  @override
+  String eventsDetailRateValue(String rate, int zhr) {
+    return '約 $rate 顆/時（ZHR $zhr）';
+  }
+
+  @override
+  String eventsDetailRateVariable(String rate, int zhr) {
+    return '約 $rate 顆/時（ZHR ~$zhr，年際波動大）';
+  }
+
+  @override
+  String get eventsDetailRadiantPeak => '輻射點最高仰角';
+
+  @override
+  String get eventsDetailMoonImpact => '月光干擾';
+
+  @override
+  String get eventsDetailParentBody => '母體';
+
+  @override
+  String get eventsDetailSeparation => '最小角距';
+
+  @override
+  String get eventsDetailNightSeparation => '當晚最暗時角距';
+
+  @override
+  String get eventsDetailSunElongation => '距日角';
+
+  @override
+  String get eventsDetailAltitudes => '最接近時仰角';
+
+  @override
+  String get eventsDetailObservable => '夜間可觀測';
+
+  @override
+  String get eventsDetailDistance => '距離';
+
+  @override
+  String get eventsDetailMagnitude => '星等';
+
+  @override
+  String get eventsDetailDiameter => '視直徑';
+
+  @override
+  String get eventsDetailElongationAngle => '大距角';
+
+  @override
+  String get eventsDetailIllumination => '受光比例';
+
+  @override
+  String get eventsDetailTwilightAlt => '晨昏仰角';
+
+  @override
+  String get eventsDetailPolarNoTwilight => '極晝／極夜無晨昏';
+
+  @override
+  String get eventsDetailOccultationTimes => '掩入／復出';
+
+  @override
+  String get eventsDetailDuration => '持續時間';
+
+  @override
+  String get eventsDetailGrazing => '掠掩';
+
+  @override
+  String get eventsDetailDarkLimb => '暗緣掩入';
+
+  @override
+  String get eventsDetailBrightLimb => '亮緣掩入';
+
+  @override
+  String get eventsDetailEclipseKind => '月食類型';
+
+  @override
+  String get eventsDetailEclipseVisibility => '當地可見性';
+
+  @override
+  String get eventsDetailVisible => '可見';
+
+  @override
+  String get eventsDetailNotVisible => '當地不可見';
+
+  @override
+  String get eventsDetailPeakAlt => '食甚仰角';
+
+  @override
+  String get eventsDetailYes => '是';
+
+  @override
+  String get eventsDetailNo => '否';
+
+  @override
+  String get eventsSunSafetyWarning =>
+      '此天象距太陽過近，使用望遠鏡或雙筒觀察時務必遠離太陽，並先閱讀太陽觀測安全指南。';
+
+  @override
+  String get eventsOpenSolarSafety => '閱讀太陽安全指南';
+
+  @override
+  String get eventsMoonMinimal => '輕微';
+
+  @override
+  String get eventsMoonModerate => '中等';
+
+  @override
+  String get eventsMoonSevere => '嚴重';
+
+  @override
+  String get eventsElongationEast => '東大距（傍晚）';
+
+  @override
+  String get eventsElongationWest => '西大距（清晨）';
+
+  @override
+  String get eventsEclipsePenumbral => '半影月食';
+
+  @override
+  String get eventsEclipsePartial => '月偏食';
+
+  @override
+  String get eventsEclipseTotal => '月全食';
+
+  @override
+  String get eventsShowerQua => '象限儀座流星雨';
+
+  @override
+  String get eventsShowerLyr => '天琴座流星雨';
+
+  @override
+  String get eventsShowerEta => '寶瓶座 η 流星雨';
+
+  @override
+  String get eventsShowerSda => '寶瓶座 δ 南流星雨';
+
+  @override
+  String get eventsShowerPer => '英仙座流星雨';
+
+  @override
+  String get eventsShowerDra => '天龍座流星雨';
+
+  @override
+  String get eventsShowerOri => '獵戶座流星雨';
+
+  @override
+  String get eventsShowerSta => '金牛座南流星雨';
+
+  @override
+  String get eventsShowerNta => '金牛座北流星雨';
+
+  @override
+  String get eventsShowerLeo => '獅子座流星雨';
+
+  @override
+  String get eventsShowerGem => '雙子座流星雨';
+
+  @override
+  String get eventsShowerUrs => '小熊座流星雨';
+
+  @override
+  String get eventsTonightHeading => '今晚天象';
+
+  @override
+  String get eventsTonightEmpty => '今晚沒有特殊天象紀錄。';
+
+  @override
+  String get eventsTonightViewAll => '查看近期天象';
+
+  @override
+  String eventsTonightMore(int count) {
+    return '另有 $count 項天象';
+  }
+
+  @override
+  String get eventsMarathonTitle => '梅西耶馬拉松';
+
+  @override
+  String get eventsMarathonPrimeBadge => '最佳窗口';
+
+  @override
+  String get eventsMarathonShoulderBadge => '接近窗口';
+
+  @override
+  String get eventsMarathonOffBadge => '非當季';
+
+  @override
+  String get eventsMarathonPrimeBody =>
+      '3 月中旬至 4 月初是北半球挑戰一晚看遍 110 個梅西耶天體的最佳時機，挑選新月前後出發。';
+
+  @override
+  String get eventsMarathonShoulderBody => '接近梅西耶馬拉松窗口，可先熟悉西南低空與黎明前人馬座一帶的目標順序。';
+
+  @override
+  String eventsMarathonOffBody(String start, int days) {
+    return '下次最佳窗口為 $start（約 $days 天後），現在適合先練習熟悉較暗的目標。';
+  }
+
+  @override
+  String get eventsMarathonSouthernNote =>
+      '你在南半球，經典馬拉松的北天目標（如 M81、M82、M103）會偏低或在地平線下，可改以南天深空為主。';
+
+  @override
+  String eventsMarathonProgress(int observed, int total) {
+    return '日誌已記錄 $observed / $total';
+  }
+
+  @override
+  String get eventsMarathonOpenAchievements => '查看成就進度';
+
+  @override
+  String eventsMarathonMoonGood(int pct) {
+    return '月光條件理想（照度 $pct%）';
+  }
+
+  @override
+  String eventsMarathonMoonFair(int pct) {
+    return '月光影響中等（照度 $pct%）';
+  }
+
+  @override
+  String eventsMarathonMoonBright(int pct) {
+    return '月光較亮（照度 $pct%），建議另擇新月前後';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8419,4 +8711,296 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get horizonScanNoDeclination => '尚未設定地點座標，方位以磁北記錄，可能偏差十幾度；建議先填經緯度再掃描。';
+
+  @override
+  String get eventsNavLabel => '天象';
+
+  @override
+  String get eventsPageTitle => '近期天象';
+
+  @override
+  String get eventsNoSiteTitle => '尚未設定觀測地點';
+
+  @override
+  String get eventsNoSiteBody => '先選擇或新增地點，才能計算當地的升落仰角、月掩星時刻與月食可見性。';
+
+  @override
+  String get eventsOpenLocations => '前往地點設定';
+
+  @override
+  String get eventsHorizon30 => '30 天';
+
+  @override
+  String get eventsHorizon90 => '90 天';
+
+  @override
+  String get eventsHorizon180 => '180 天';
+
+  @override
+  String get eventsFilterAll => '全部';
+
+  @override
+  String get eventsFilterMeteor => '流星雨';
+
+  @override
+  String get eventsFilterConjunction => '合相／合月';
+
+  @override
+  String get eventsFilterOpposition => '衝日';
+
+  @override
+  String get eventsFilterElongation => '大距';
+
+  @override
+  String get eventsFilterOccultation => '月掩星';
+
+  @override
+  String get eventsFilterEclipse => '月食';
+
+  @override
+  String get eventsLoading => '正在計算近期天象…';
+
+  @override
+  String get eventsLoadFailed => '計算天象時發生問題，請再試一次。';
+
+  @override
+  String get eventsRetry => '重試';
+
+  @override
+  String get eventsEmptyTitle => '這段期間沒有符合條件的天象';
+
+  @override
+  String get eventsEmptyBody => '可以放寬查詢範圍或切換其他分類。';
+
+  @override
+  String get eventsLocalTimeLabel => '當地時間';
+
+  @override
+  String get eventsUtcTimeLabel => 'UTC';
+
+  @override
+  String get eventsDetailRate => '預估可見率';
+
+  @override
+  String eventsDetailRateValue(String rate, int zhr) {
+    return '約 $rate 顆/時（ZHR $zhr）';
+  }
+
+  @override
+  String eventsDetailRateVariable(String rate, int zhr) {
+    return '約 $rate 顆/時（ZHR ~$zhr，年際波動大）';
+  }
+
+  @override
+  String get eventsDetailRadiantPeak => '輻射點最高仰角';
+
+  @override
+  String get eventsDetailMoonImpact => '月光干擾';
+
+  @override
+  String get eventsDetailParentBody => '母體';
+
+  @override
+  String get eventsDetailSeparation => '最小角距';
+
+  @override
+  String get eventsDetailNightSeparation => '當晚最暗時角距';
+
+  @override
+  String get eventsDetailSunElongation => '距日角';
+
+  @override
+  String get eventsDetailAltitudes => '最接近時仰角';
+
+  @override
+  String get eventsDetailObservable => '夜間可觀測';
+
+  @override
+  String get eventsDetailDistance => '距離';
+
+  @override
+  String get eventsDetailMagnitude => '星等';
+
+  @override
+  String get eventsDetailDiameter => '視直徑';
+
+  @override
+  String get eventsDetailElongationAngle => '大距角';
+
+  @override
+  String get eventsDetailIllumination => '受光比例';
+
+  @override
+  String get eventsDetailTwilightAlt => '晨昏仰角';
+
+  @override
+  String get eventsDetailPolarNoTwilight => '極晝／極夜無晨昏';
+
+  @override
+  String get eventsDetailOccultationTimes => '掩入／復出';
+
+  @override
+  String get eventsDetailDuration => '持續時間';
+
+  @override
+  String get eventsDetailGrazing => '掠掩';
+
+  @override
+  String get eventsDetailDarkLimb => '暗緣掩入';
+
+  @override
+  String get eventsDetailBrightLimb => '亮緣掩入';
+
+  @override
+  String get eventsDetailEclipseKind => '月食類型';
+
+  @override
+  String get eventsDetailEclipseVisibility => '當地可見性';
+
+  @override
+  String get eventsDetailVisible => '可見';
+
+  @override
+  String get eventsDetailNotVisible => '當地不可見';
+
+  @override
+  String get eventsDetailPeakAlt => '食甚仰角';
+
+  @override
+  String get eventsDetailYes => '是';
+
+  @override
+  String get eventsDetailNo => '否';
+
+  @override
+  String get eventsSunSafetyWarning =>
+      '此天象距太陽過近，使用望遠鏡或雙筒觀察時務必遠離太陽，並先閱讀太陽觀測安全指南。';
+
+  @override
+  String get eventsOpenSolarSafety => '閱讀太陽安全指南';
+
+  @override
+  String get eventsMoonMinimal => '輕微';
+
+  @override
+  String get eventsMoonModerate => '中等';
+
+  @override
+  String get eventsMoonSevere => '嚴重';
+
+  @override
+  String get eventsElongationEast => '東大距（傍晚）';
+
+  @override
+  String get eventsElongationWest => '西大距（清晨）';
+
+  @override
+  String get eventsEclipsePenumbral => '半影月食';
+
+  @override
+  String get eventsEclipsePartial => '月偏食';
+
+  @override
+  String get eventsEclipseTotal => '月全食';
+
+  @override
+  String get eventsShowerQua => '象限儀座流星雨';
+
+  @override
+  String get eventsShowerLyr => '天琴座流星雨';
+
+  @override
+  String get eventsShowerEta => '寶瓶座 η 流星雨';
+
+  @override
+  String get eventsShowerSda => '寶瓶座 δ 南流星雨';
+
+  @override
+  String get eventsShowerPer => '英仙座流星雨';
+
+  @override
+  String get eventsShowerDra => '天龍座流星雨';
+
+  @override
+  String get eventsShowerOri => '獵戶座流星雨';
+
+  @override
+  String get eventsShowerSta => '金牛座南流星雨';
+
+  @override
+  String get eventsShowerNta => '金牛座北流星雨';
+
+  @override
+  String get eventsShowerLeo => '獅子座流星雨';
+
+  @override
+  String get eventsShowerGem => '雙子座流星雨';
+
+  @override
+  String get eventsShowerUrs => '小熊座流星雨';
+
+  @override
+  String get eventsTonightHeading => '今晚天象';
+
+  @override
+  String get eventsTonightEmpty => '今晚沒有特殊天象紀錄。';
+
+  @override
+  String get eventsTonightViewAll => '查看近期天象';
+
+  @override
+  String eventsTonightMore(int count) {
+    return '另有 $count 項天象';
+  }
+
+  @override
+  String get eventsMarathonTitle => '梅西耶馬拉松';
+
+  @override
+  String get eventsMarathonPrimeBadge => '最佳窗口';
+
+  @override
+  String get eventsMarathonShoulderBadge => '接近窗口';
+
+  @override
+  String get eventsMarathonOffBadge => '非當季';
+
+  @override
+  String get eventsMarathonPrimeBody =>
+      '3 月中旬至 4 月初是北半球挑戰一晚看遍 110 個梅西耶天體的最佳時機，挑選新月前後出發。';
+
+  @override
+  String get eventsMarathonShoulderBody => '接近梅西耶馬拉松窗口，可先熟悉西南低空與黎明前人馬座一帶的目標順序。';
+
+  @override
+  String eventsMarathonOffBody(String start, int days) {
+    return '下次最佳窗口為 $start（約 $days 天後），現在適合先練習熟悉較暗的目標。';
+  }
+
+  @override
+  String get eventsMarathonSouthernNote =>
+      '你在南半球，經典馬拉松的北天目標（如 M81、M82、M103）會偏低或在地平線下，可改以南天深空為主。';
+
+  @override
+  String eventsMarathonProgress(int observed, int total) {
+    return '日誌已記錄 $observed / $total';
+  }
+
+  @override
+  String get eventsMarathonOpenAchievements => '查看成就進度';
+
+  @override
+  String eventsMarathonMoonGood(int pct) {
+    return '月光條件理想（照度 $pct%）';
+  }
+
+  @override
+  String eventsMarathonMoonFair(int pct) {
+    return '月光影響中等（照度 $pct%）';
+  }
+
+  @override
+  String eventsMarathonMoonBright(int pct) {
+    return '月光較亮（照度 $pct%），建議另擇新月前後';
+  }
 }

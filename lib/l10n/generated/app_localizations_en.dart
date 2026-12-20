@@ -4461,4 +4461,300 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get horizonScanNoDeclination =>
       'No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.';
+
+  @override
+  String get eventsNavLabel => 'Events';
+
+  @override
+  String get eventsPageTitle => 'Upcoming events';
+
+  @override
+  String get eventsNoSiteTitle => 'No observing site selected';
+
+  @override
+  String get eventsNoSiteBody =>
+      'Add or select a site first to compute local altitudes, lunar occultation times, and eclipse visibility.';
+
+  @override
+  String get eventsOpenLocations => 'Open locations';
+
+  @override
+  String get eventsHorizon30 => '30 days';
+
+  @override
+  String get eventsHorizon90 => '90 days';
+
+  @override
+  String get eventsHorizon180 => '180 days';
+
+  @override
+  String get eventsFilterAll => 'All';
+
+  @override
+  String get eventsFilterMeteor => 'Meteors';
+
+  @override
+  String get eventsFilterConjunction => 'Conjunctions';
+
+  @override
+  String get eventsFilterOpposition => 'Oppositions';
+
+  @override
+  String get eventsFilterElongation => 'Elongations';
+
+  @override
+  String get eventsFilterOccultation => 'Occultations';
+
+  @override
+  String get eventsFilterEclipse => 'Eclipses';
+
+  @override
+  String get eventsLoading => 'Calculating upcoming events…';
+
+  @override
+  String get eventsLoadFailed =>
+      'Could not calculate celestial events. Please try again.';
+
+  @override
+  String get eventsRetry => 'Retry';
+
+  @override
+  String get eventsEmptyTitle => 'No matching events in this window';
+
+  @override
+  String get eventsEmptyBody =>
+      'Try a longer time range or switch to another category.';
+
+  @override
+  String get eventsLocalTimeLabel => 'Local time';
+
+  @override
+  String get eventsUtcTimeLabel => 'UTC';
+
+  @override
+  String get eventsDetailRate => 'Est. visible rate';
+
+  @override
+  String eventsDetailRateValue(String rate, int zhr) {
+    return '~$rate/hr (ZHR $zhr)';
+  }
+
+  @override
+  String eventsDetailRateVariable(String rate, int zhr) {
+    return '~$rate/hr (ZHR ~$zhr, variable)';
+  }
+
+  @override
+  String get eventsDetailRadiantPeak => 'Radiant peak alt.';
+
+  @override
+  String get eventsDetailMoonImpact => 'Moon interference';
+
+  @override
+  String get eventsDetailParentBody => 'Parent body';
+
+  @override
+  String get eventsDetailSeparation => 'Min. separation';
+
+  @override
+  String get eventsDetailNightSeparation => 'Darkest-hour sep.';
+
+  @override
+  String get eventsDetailSunElongation => 'Solar elongation';
+
+  @override
+  String get eventsDetailAltitudes => 'Alt. at closest';
+
+  @override
+  String get eventsDetailObservable => 'Nighttime visible';
+
+  @override
+  String get eventsDetailDistance => 'Distance';
+
+  @override
+  String get eventsDetailMagnitude => 'Magnitude';
+
+  @override
+  String get eventsDetailDiameter => 'Apparent dia.';
+
+  @override
+  String get eventsDetailElongationAngle => 'Elongation';
+
+  @override
+  String get eventsDetailIllumination => 'Illumination';
+
+  @override
+  String get eventsDetailTwilightAlt => 'Twilight alt.';
+
+  @override
+  String get eventsDetailPolarNoTwilight => 'No twilight (polar day/night)';
+
+  @override
+  String get eventsDetailOccultationTimes => 'Immersion / emersion';
+
+  @override
+  String get eventsDetailDuration => 'Duration';
+
+  @override
+  String get eventsDetailGrazing => 'Grazing';
+
+  @override
+  String get eventsDetailDarkLimb => 'Dark-limb immersion';
+
+  @override
+  String get eventsDetailBrightLimb => 'Bright-limb immersion';
+
+  @override
+  String get eventsDetailEclipseKind => 'Eclipse type';
+
+  @override
+  String get eventsDetailEclipseVisibility => 'Local visibility';
+
+  @override
+  String get eventsDetailVisible => 'Visible';
+
+  @override
+  String get eventsDetailNotVisible => 'Not visible locally';
+
+  @override
+  String get eventsDetailPeakAlt => 'Alt. at maximum';
+
+  @override
+  String get eventsDetailYes => 'Yes';
+
+  @override
+  String get eventsDetailNo => 'No';
+
+  @override
+  String get eventsSunSafetyWarning =>
+      'This event occurs close to the Sun. Never aim binoculars or a telescope near the Sun; read the solar safety guide first.';
+
+  @override
+  String get eventsOpenSolarSafety => 'Read solar safety guide';
+
+  @override
+  String get eventsMoonMinimal => 'Minimal';
+
+  @override
+  String get eventsMoonModerate => 'Moderate';
+
+  @override
+  String get eventsMoonSevere => 'Severe';
+
+  @override
+  String get eventsElongationEast => 'Greatest eastern (evening)';
+
+  @override
+  String get eventsElongationWest => 'Greatest western (morning)';
+
+  @override
+  String get eventsEclipsePenumbral => 'Penumbral lunar eclipse';
+
+  @override
+  String get eventsEclipsePartial => 'Partial lunar eclipse';
+
+  @override
+  String get eventsEclipseTotal => 'Total lunar eclipse';
+
+  @override
+  String get eventsShowerQua => 'Quadrantids';
+
+  @override
+  String get eventsShowerLyr => 'Lyrids';
+
+  @override
+  String get eventsShowerEta => 'Eta Aquariids';
+
+  @override
+  String get eventsShowerSda => 'Southern Delta Aquariids';
+
+  @override
+  String get eventsShowerPer => 'Perseids';
+
+  @override
+  String get eventsShowerDra => 'Draconids';
+
+  @override
+  String get eventsShowerOri => 'Orionids';
+
+  @override
+  String get eventsShowerSta => 'Southern Taurids';
+
+  @override
+  String get eventsShowerNta => 'Northern Taurids';
+
+  @override
+  String get eventsShowerLeo => 'Leonids';
+
+  @override
+  String get eventsShowerGem => 'Geminids';
+
+  @override
+  String get eventsShowerUrs => 'Ursids';
+
+  @override
+  String get eventsTonightHeading => 'Tonight\'s events';
+
+  @override
+  String get eventsTonightEmpty => 'No special events listed for tonight.';
+
+  @override
+  String get eventsTonightViewAll => 'View upcoming';
+
+  @override
+  String eventsTonightMore(int count) {
+    return '$count more';
+  }
+
+  @override
+  String get eventsMarathonTitle => 'Messier Marathon';
+
+  @override
+  String get eventsMarathonPrimeBadge => 'Prime window';
+
+  @override
+  String get eventsMarathonShoulderBadge => 'Near window';
+
+  @override
+  String get eventsMarathonOffBadge => 'Off season';
+
+  @override
+  String get eventsMarathonPrimeBody =>
+      'Mid-March to early April is the prime northern window to attempt all 110 Messier objects in one night around the New Moon.';
+
+  @override
+  String get eventsMarathonShoulderBody =>
+      'Approaching the marathon window—good time to rehearse the low western dusk and pre-dawn Sagittarius sequences.';
+
+  @override
+  String eventsMarathonOffBody(String start, int days) {
+    return 'Next prime window opens $start (~$days days away). Good time to practice fainter entries ahead of spring.';
+  }
+
+  @override
+  String get eventsMarathonSouthernNote =>
+      'From the Southern Hemisphere, far-northern Messier targets (M81, M82, M103) stay low or below the horizon; plan a southern deep-sky run instead.';
+
+  @override
+  String eventsMarathonProgress(int observed, int total) {
+    return 'Logged $observed / $total';
+  }
+
+  @override
+  String get eventsMarathonOpenAchievements => 'View progress';
+
+  @override
+  String eventsMarathonMoonGood(int pct) {
+    return 'Favorable dark sky (Moon $pct%)';
+  }
+
+  @override
+  String eventsMarathonMoonFair(int pct) {
+    return 'Moderate moonlight (Moon $pct%)';
+  }
+
+  @override
+  String eventsMarathonMoonBright(int pct) {
+    return 'Bright Moon ($pct%); consider a closer New Moon night';
+  }
 }

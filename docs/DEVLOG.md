@@ -2,6 +2,30 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.2〔簡單〕 天象頁與清單整合（近期天象列表、今晚天象條、梅西耶馬拉松季節挑戰）
+- **核心與格式（`lib/features/events/`）**：
+  - `messier_marathon.dart`：計算每年梅西耶馬拉松最佳窗口（3/15–4/5）、接近窗口（3/1–3/14、4/6–4/15）、非當季倒數、南半球提醒與月光條件評等（`good`/`fair`/`bright`）。
+  - `events_format.dart`：12 場 IMO 流星雨、行星／太陽／月球、月光干擾、東大距／西大距、月食類型之中英在地化名稱與古典天文符號，以及 IANA 時區當地時間與 UTC 格式化；`needsSunSafetyWarning` 統一判斷近太陽合相／大距。
+- **近期天象頁（`lib/features/events/events_page.dart`）**：
+  - 預設以 `compute` 背景 isolate 執行 `CelestialEventsService.upcoming`（可注入 `loader` 供測試），支援 30／90／180 天查詢範圍與七種分類篩選。
+  - 頁首整合梅西耶馬拉松季節挑戰卡，有日誌資料時自動顯示 `logged / 110` 並提供「查看成就進度」直達 `JournalAchievementsPage`。
+  - 展開式星表帳本明細：顯示當地時間與 UTC、有效流星率／輻射點仰角／月光干擾、最小角距／當晚最暗時角距／距日角、衝日距離／星等／視直徑、大距晨昏仰角、月掩星掩入復出／掠掩／暗緣掩入、月食當地可見性與食甚仰角。
+  - 近太陽合相（`<15°`）與大距（`<20°`）強制顯示訊號色安全警語與「閱讀太陽安全指南」按鈕（開啟 `SolarSafetyGuidePage`）。
+- **今晚清單與導覽整合**：
+  - 新增 `lib/features/tonight/tonight_events_strip.dart`（依 `site.id + night.start` 快取避免重複 FFI 計算），置於 `TonightPage` 篩選排序列下方、目標清單上方，不擠壓上方匯出與篩選工具列。依事件優先度顯示最多 3 項當晚天象、`+N` 數量、近太陽安全警示與「查看近期天象」入口。
+  - `lib/features/shell/app_shell.dart` 於寬螢幕左側索引欄與窄螢幕選單加入「近期天象」入口。
+- **多語系**：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 同步新增 91 組 `events*` 鍵並重新執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，層次仍清楚（靠細線邊框與襯線標題／等寬數據區分）。
+  - [x] 僅單一強調色（黃銅色）；訊號色僅用於近太陽安全警示與亮月光提醒，良好色僅用於最佳窗口標籤。
+  - [x] 無純裝飾或假圖表元素，所有符號與數字皆對應真實計算結果。
+  - [x] 數據與時間一律使用 `sn.figures` 等寬對齊。
+  - [x] 細線分隔、2px 小圓角、零陰影、無 emoji，符合觀測手帖風格。
+  - [x] 紅光模式逐像素驗證：`EventsPage` 與 `TonightEventsStrip` 綠／藍通道皆為 0。
+  - [x] 手機 360dp（145% 字級，中英雙語）與 Windows 1440px 寬皆無溢位。
+- **驗證**：`flutter gen-l10n` 無未翻譯訊息、`dart format`、`flutter analyze` 0 問題、`flutter test` 目標測試 20/20 全過（全套件除原 export 工具列 1px 溢位外 1158/1158 全過，已調整 `TonightEventsStrip` 位置後重跑 `export_dialog_test.dart` 與 T5.2 測試 20/20 全過）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T5.3` 人造衛星過境；`T4.6`／`T4.7` 為 `〔支線:content〕`。
+
 ## 2026-12-21 — 處理審查 1fdcd13（T5.1 特殊天象核心四項修正：J2000 太陽黃經歲差、月掩星自行、`forNight` 白天極值視窗與太陽安全旗標）
 - **問題 1（中）流星雨太陽黃經 J2000.0 → 當日分點換算**：
   - `lib/core/events/meteor_showers.dart`：新增 `_j2000ToOfDateLon`（`λ_date ≈ λ_J2000 + 1.3969713°·T + 0.0003086°·T²`）與兩階段精算 `_searchSunLongitudeJ2000`，套用於極大期、活躍起點與活躍終點三處，修正 2026 年極大時刻提早約 9 小時的問題。

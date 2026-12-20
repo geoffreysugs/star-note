@@ -143,7 +143,7 @@
 依使用者回饋排序；以下為預設順序。
 
 - [x] T5.1 特殊天象核心（`native/astronomy/sn_astro.c` 與 `lib/core/astro/` 升至 native v3，新增 `searchMaxElongation`、`searchRelativeLongitude`、`searchSunLongitude`、`searchLunarEclipse`/`nextLunarEclipse` 與 `j2000Astrometric`（免周年光行差之站心 J2000 天體位置供掩星計算）；`lib/core/events/`：`meteor_showers.dart` 內建 12 場 IMO 年度流星雨、太陽黃經精確極大期與活耀區間、`SkyModel`＋輻射點高度估算受月光影響之有效天頂每時出現率與 `MoonInterference`、`conjunctions.dart` 站心合月（≤6°）與行星合相（≤3°）三點夾逼＋黃金分割精算與太陽眩光過濾、`oppositions.dart` 外行星衝日時刻／距離／星等／視直徑、`elongations.dart` 水金東大距／西大距與當地日落日出仰角、`lunar_occultations.dart` 內建 HYG 4.1 44 顆亮黃道星（V≤3.8、|β|≤6.5°）之站心月掩亮星掩入／最接近／復出／掠掩／暗緣掩入精算、`lunar_eclipses.dart` 月食與當地可見度、`celestial_events.dart` 統一 `CelestialEventsService.upcoming` 與 `forNight`（支援背景 isolate）；附說明 `docs/data/EVENTS.md`、`tool/astro_reference/generate_events.py` 產生 Skyfield + JPL DE421 對照夾具 `test/fixtures/events_reference.json` 與 `test/core/events/` 20 項對照與單元測試）
-- [ ] T5.2〔簡單〕 天象頁與清單整合（近期天象列表、今晚清單顯示當晚天象、梅西耶馬拉松季節挑戰；中英 l10n 與測試）
+- [x] T5.2〔簡單〕 天象頁與清單整合（`lib/features/events/`：`messier_marathon.dart` 季節窗口／南半球提醒／月光評等、`events_format.dart` 在地化名稱與 IANA 時區格式、`events_page.dart` 近期天象列表含 30/90/180 天範圍、七類篩選、展開明細、梅西耶馬拉松挑戰卡串接 `JournalController` 進度與 `JournalAchievementsPage`、近太陽合相與大距之訊號色安全警語與 `SolarSafetyGuidePage` 連結、`compute` 背景 isolate；`lib/features/tonight/tonight_events_strip.dart` 依 `site.id + night.start` 快取當晚天象整合至 `TonightPage` 與 `AppShell` 導覽／選單；中英三份 ARB 91 鍵與 13 項單元／元件／360dp 145%／紅光零綠藍逐像素測試）
 - [ ] T5.3 人造衛星過境（CelesTrak TLE 下載與快取、SGP4 純 Dart 實作並對照參考值、ISS 與亮衛星過境預報）
 - [ ] T5.4 彗星與小行星（MPC 軌道根數下載與快取、位置與預估亮度、加入清單）
 - [ ] T5.5〔支線:data〕雙星與變星目錄（WDS 亮雙星、AAVSO VSX 亮變星預處理進 catalog.sqlite，含授權標示；評分模型支援分離角與變光）
