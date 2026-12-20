@@ -16,7 +16,7 @@ class MonthlyCount {
   /// Journal entries whose observing evening falls in the month.
   final int entries;
 
-  /// Distinct observing evenings in the month.
+  /// Distinct non-solar observing evenings in the month.
   final int nights;
 }
 
@@ -85,6 +85,7 @@ class JournalStatistics {
       });
 
     final Set<LocalDate> nights = <LocalDate>{};
+    final Set<LocalDate> darkNights = <LocalDate>{};
     final Set<String> sites = <String>{};
     final Map<JournalObservationKind, int> byKind =
         <JournalObservationKind, int>{};
@@ -100,6 +101,9 @@ class JournalStatistics {
 
     for (final JournalEntry e in ordered) {
       nights.add(e.observingDate);
+      if (e.target.observationKind != JournalObservationKind.solar) {
+        darkNights.add(e.observingDate);
+      }
       sites.add(_siteKey(e.site));
       byKind[e.target.observationKind] =
           (byKind[e.target.observationKind] ?? 0) + 1;
@@ -138,14 +142,16 @@ class JournalStatistics {
 
     final List<int> monthKeys = months.keys.toList()..sort();
     final List<LocalDate> sortedNights = nights.toList()..sort(_compareDates);
+    final List<LocalDate> sortedDarkNights = darkNights.toList()
+      ..sort(_compareDates);
 
     return JournalStatistics(
       totalEntries: ordered.length,
       distinctTargets: targets.length,
-      observingNights: nights.length,
+      observingNights: darkNights.length,
       distinctSites: sites.length,
       entriesWithPhotos: withPhotos,
-      longestNightStreak: _longestRun(sortedNights),
+      longestNightStreak: _longestRun(sortedDarkNights),
       targetsByCategory: Map<TargetCategory?, int>.unmodifiable(byCategory),
       entriesByKind: Map<JournalObservationKind, int>.unmodifiable(byKind),
       monthly: List<MonthlyCount>.unmodifiable(<MonthlyCount>[
@@ -184,13 +190,16 @@ class JournalStatistics {
 
   final int totalEntries;
   final int distinctTargets;
+
+  /// Distinct non-solar observing evenings.
   final int observingNights;
 
   /// Distinct sites, by saved site id or else by name and rounded position.
   final int distinctSites;
   final int entriesWithPhotos;
 
-  /// Longest run of consecutive observing evenings.
+  /// Longest run of consecutive non-solar observing evenings (excludes daytime
+  /// solar entries).
   final int longestNightStreak;
 
   /// Distinct targets per category (`null` for targets without one).
@@ -283,6 +292,8 @@ class _MonthTally {
 
   void add(JournalEntry e) {
     entries++;
-    nights.add(e.observingDate);
+    if (e.target.observationKind != JournalObservationKind.solar) {
+      nights.add(e.observingDate);
+    }
   }
 }

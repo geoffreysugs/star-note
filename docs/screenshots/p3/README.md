@@ -33,12 +33,13 @@ flutter test test/ui/design_audit_test.dart test/ui/accessibility_test.dart
 | `reminders-en-1440.png` | 提醒中心（英文介面） | 1440×900 | 夜間 · 英文 |
 | `reminders-red-1440.png` | 提醒中心（紅光模式，實機逐像素 G=0, B=0 驗證） | 1440×900 | 紅光 · 繁中 |
 
-## 本次檢查項目與目視觀察
+## 本次檢查項目
 
 1. **自動化紅光像素純淨度擴充**（`test/ui/design_audit_test.dart`）：
    - 將紅光逐像素（G=0、B=0）自動檢查從 9 頁擴充至 13 頁，新增 `JournalPage`、`JournalAchievementsPage`、`PrivacyPage`、`ReminderCenterPage`。
-2. **目視觀察（細微可改善點，非阻塞）**：
-   - `journal-achievements-1440.png`：「太陽連續觀測」區塊的 4 張統計小格在 1440px 寬螢幕下呈現 3+1 換行（第 4 格「最長連續觀測夜」獨占第二列），在 360dp 手機上則整齊排成 2×2；無溢位、可讀性良好，後續若要微調可改為對稱 2×2 或單列 4 格。
+2. **目視驗收修正**：
+   - 成就頁「最長連續觀測夜」排除白天太陽紀錄並移至「日誌統計」區，使太陽連續觀測區塊在 1440px 寬度下對齊單列 3 格且觀測夜數／連續夜數正確。
+   - 提醒中心樣本之日食與水星凌日時間改為合歡山白天（`12-21 09:30`、`12-22 10:00`）。
 
 ## DESIGN.md §8 審美檢查清單結果
 

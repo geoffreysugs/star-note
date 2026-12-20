@@ -711,5 +711,39 @@ void main() {
       );
       expect(s.monthly.first.entries, 2, reason: '01:00 on Jan 1 is Dec 31');
     });
+
+    test(
+      'solar entries do not count toward observing nights or night streak',
+      () {
+        // Night entries on Dec 16, 17, 19; daytime solar entries on Dec 18, 20.
+        final JournalStatistics s = JournalStatistics.compute(<JournalEntry>[
+          _entry('n1', _taipei(2026, 12, 16)),
+          _entry('n2', _taipei(2026, 12, 17)),
+          _entry('s1', _taipei(2026, 12, 18, 10), target: _sun()),
+          _entry('n3', _taipei(2026, 12, 19)),
+          _entry('s2', _taipei(2026, 12, 20, 10), target: _sun()),
+        ]);
+        expect(s.totalEntries, 5);
+        expect(s.observingNights, 3);
+        expect(s.longestNightStreak, 2);
+        expect(s.monthly.single.entries, 5);
+        expect(s.monthly.single.nights, 3);
+        expect(s.firstNight, const LocalDate(2026, 12, 16));
+        expect(s.lastNight, const LocalDate(2026, 12, 20));
+
+        // Solar-only journal still computes span without throwing.
+        final JournalStatistics solarOnly = JournalStatistics.compute(
+          <JournalEntry>[
+            _entry('s', _taipei(2026, 12, 18, 10), target: _sun()),
+          ],
+        );
+        expect(solarOnly.observingNights, 0);
+        expect(solarOnly.longestNightStreak, 0);
+        expect(solarOnly.monthly.single.entries, 1);
+        expect(solarOnly.monthly.single.nights, 0);
+        expect(solarOnly.firstNight, const LocalDate(2026, 12, 18));
+        expect(solarOnly.lastNight, const LocalDate(2026, 12, 18));
+      },
+    );
   });
 }

@@ -327,10 +327,36 @@ void main() {
       findsOneWidget,
     );
 
-    // Statistics section is present with monthly activity and most observed.
+    // Statistics section is present with monthly activity, night streak, and
+    // most observed (night streak belongs in statistics, not solar streak).
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-streaks')),
+        matching: find.byKey(
+          const ValueKey<String>('journal-stats-night-streak'),
+        ),
+      ),
+      findsNothing,
+    );
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey<String>('journal-statistics')),
       200,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-statistics')),
+        matching: find.byKey(
+          const ValueKey<String>('journal-stats-night-streak'),
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-stats-night-streak')),
+        matching: find.text('3 days'),
+      ),
+      findsOneWidget,
     );
     expect(find.text('2026-12'), findsOneWidget);
     expect(find.text('2026-11'), findsOneWidget);

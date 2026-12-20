@@ -438,15 +438,15 @@ void main() {
           UpcomingEventInput(
             id: 'eclipse-2026',
             kind: ReminderEventKind.solarEclipse,
-            startsAtUtc: fixedNow.add(const Duration(hours: 1, minutes: 30)),
-            endsAtUtc: fixedNow.add(const Duration(hours: 3, minutes: 10)),
+            startsAtUtc: DateTime.utc(2026, 12, 21, 1, 30),
+            endsAtUtc: DateTime.utc(2026, 12, 21, 3, 10),
             eclipseKind: 'partial',
             obscuration: 0.42,
           ),
           UpcomingEventInput(
             id: 'transit-2026',
             kind: ReminderEventKind.planetaryTransit,
-            startsAtUtc: fixedNow.add(const Duration(days: 2)),
+            startsAtUtc: DateTime.utc(2026, 12, 22, 2),
             transitBody: 'mercury',
           ),
         ],

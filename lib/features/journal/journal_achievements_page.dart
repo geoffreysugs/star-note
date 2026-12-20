@@ -133,10 +133,7 @@ class _JournalAchievementsPageState extends State<JournalAchievementsPage> {
                   const SizedBox(height: 24),
                   _SectionHeading(text: l10n.journalStreakHeading),
                   const SizedBox(height: 8),
-                  _StreakSection(
-                    solar: report.solarStreak,
-                    longestNightStreak: stats.longestNightStreak,
-                  ),
+                  _StreakSection(solar: report.solarStreak),
                   if (!stats.isEmpty) ...<Widget>[
                     const SizedBox(height: 24),
                     _SectionHeading(text: l10n.journalStatsHeading),
@@ -374,10 +371,9 @@ class _CollectionRow extends StatelessWidget {
 }
 
 class _StreakSection extends StatelessWidget {
-  const _StreakSection({required this.solar, required this.longestNightStreak});
+  const _StreakSection({required this.solar});
 
   final SolarStreak solar;
-  final int longestNightStreak;
 
   @override
   Widget build(BuildContext context) {
@@ -424,12 +420,6 @@ class _StreakSection extends StatelessWidget {
                 key: null,
                 label: l10n.journalStreakTotalDays,
                 value: l10n.journalStreakDays(solar.totalDays),
-                detail: null,
-              ),
-              (
-                key: null,
-                label: l10n.journalStreakNightLongest,
-                value: l10n.journalStreakDays(longestNightStreak),
                 detail: null,
               ),
             ],
@@ -544,6 +534,12 @@ class _StatisticsSection extends StatelessWidget {
               key: null,
               label: l10n.journalStatsNights,
               value: '${stats.observingNights}',
+              detail: null,
+            ),
+            (
+              key: const ValueKey<String>('journal-stats-night-streak'),
+              label: l10n.journalStreakNightLongest,
+              value: l10n.journalStreakDays(stats.longestNightStreak),
               detail: null,
             ),
             (

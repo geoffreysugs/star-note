@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 abf2ff0（觀測夜統計排除太陽紀錄、成就頁版面與提醒截圖太陽事件白天時間）
+- 問題 1（`lib/core/journal/journal_statistics.dart`、`lib/features/journal/journal_achievements_page.dart`）：
+  - `JournalStatistics.compute` 新增只收非太陽紀錄的 `darkNights` 集合：`observingNights`、`longestNightStreak` 與 `_MonthTally.nights` 皆改為排除 `JournalObservationKind.solar`；`firstNight`／`lastNight` 維持涵蓋全部紀錄以避免純太陽日誌拋例外，並更新文件註解。
+  - `JournalAchievementsPage` 將「最長連續觀測夜」格由 `_StreakSection`（太陽連續觀測）移至 `_StatisticsSection` 摘要格中「觀測夜數」旁，使 1440px 下太陽區塊整齊呈單列 3 格。
+- 問題 2（`integration_test/p3_screenshots_test.dart`）：
+  - 提醒中心截圖樣本之日食改為 `2026-12-21 01:30–03:10 UTC`（台北 09:30–11:10）、水星凌日改為 `2026-12-22 02:00 UTC`（台北 10:00），使兩者落在合歡山白天並出現在「即將到來」。
+- 測試與截圖（`test/core/journal/achievements_test.dart`、`test/features/journal/journal_achievements_page_test.dart`、`docs/screenshots/p3/`）：
+  - 新增太陽紀錄不計入 `observingNights`／`longestNightStreak`／每月夜數與純太陽日誌邊界單元測試，並強化成就頁元件測試驗證「最長連續觀測夜」位於統計區而非太陽連續區。
+  - 以 `flutter drive -d windows` 重拍 `docs/screenshots/p3/` 截圖並目視確認 `journal-achievements-1440/360.png` 與 4 張 `reminders-*.png` 數值、排版、時間與紅光純淨度皆正確；同步更新 `docs/screenshots/p3/README.md`。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 953 項全過、`flutter drive -d windows`（含 Windows debug 建置）全過。
+- 待注意：目前無待處理 open 審查，下一主線任務為 `T4.1`（安全儲存：Windows Credential Manager via `advapi32` FFI）`[important]`。
+
 ## 2026-12-20 — T3.12〔簡單〕P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`
 - **截圖與實機驗收**（`integration_test/p3_screenshots_test.dart`、`test_driver/p3_screenshots.dart`、`docs/screenshots/p3/`）：
   - 以 Windows 實機引擎與真實打包字體擷取 14 張 P3 畫面截圖（`journal-night-1440/360`、`journal-calendar-1440`、`journal-red-1440`、`journal-editor-1440`、`journal-achievements-1440/360`、`privacy-night/day/red-1440`、`reminders-night-1440/360`、`reminders-en-1440`、`reminders-red-1440`），並附 `docs/screenshots/p3/README.md`。
@@ -10,7 +22,6 @@
   - 將紅光模式零綠藍逐像素純淨度測試自 9 頁擴充至 13 頁，新增 `JournalPage`、`JournalAchievementsPage`、`PrivacyPage`、`ReminderCenterPage`。
 - **DESIGN.md §8 審美檢查清單結果**：
   - 灰階層次清楚、單一黃銅強調色（太陽安全警語用訊號色）、無純裝飾元素、所有數據等寬對齊、帳本式視覺辨識度一致、紅光零非紅像素、360dp 手機與 1440px Windows 皆已目視驗收通過。
-- **目視觀察（非阻塞小點）**：`journal-achievements-1440.png` 中「太陽連續觀測」4 張統計格在 1440px 寬下排成 3+1，360dp 下為 2×2；無溢位、可讀性佳，之後可視需要調整為對稱排列。
 - **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 952 項全過、`flutter drive -d windows`（含 Windows debug 建置）全過。
 - **待注意**：P3 可獨立開發之任務至此已全數完成（`T3.7`／`T3.8` 等 B5 Firebase，`T3.10` 等 B15 開發人員模式）。
 
