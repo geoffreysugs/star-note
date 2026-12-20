@@ -9,18 +9,45 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../location/site_controller.dart';
+import '../shell/app_shell.dart';
+import '../solar/solar_page.dart';
 import 'reminder_controller.dart';
 
 /// In-app reminder center displaying active, upcoming, and dismissed
 /// reminders alongside local rule toggles.
 class ReminderCenterPage extends StatelessWidget {
-  const ReminderCenterPage({super.key, this.controller, this.now});
+  const ReminderCenterPage({
+    super.key,
+    this.controller,
+    this.now,
+    this.onOpenSolar,
+  });
 
   /// Optional injected controller for tests. Falls back to [ReminderScope].
   final ReminderController? controller;
 
   /// Optional pinned UTC time for deterministic widget tests.
   final DateTime? now;
+
+  /// Optional callback invoked when the user taps the Solar page shortcut on
+  /// a solar eclipse or planetary transit reminder.
+  final VoidCallback? onOpenSolar;
+
+  void _openSolar(BuildContext context) {
+    final VoidCallback? callback = onOpenSolar;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    final AppShellScope? shell = AppShellScope.maybeOf(context);
+    if (shell != null) {
+      shell.onSelectSection(AppSection.solar);
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (BuildContext _) => const SolarPage()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +115,7 @@ class ReminderCenterPage extends StatelessWidget {
                         isActive: true,
                         onAction: () => unawaited(ctrl.dismiss(item.id)),
                         actionLabel: l10n.remindersDismissAction,
+                        onOpenSolar: () => _openSolar(context),
                       ),
                     const SizedBox(height: 20),
                   ],
@@ -104,6 +132,7 @@ class ReminderCenterPage extends StatelessWidget {
                         isActive: false,
                         onAction: () => unawaited(ctrl.dismiss(item.id)),
                         actionLabel: l10n.remindersDismissAction,
+                        onOpenSolar: () => _openSolar(context),
                       ),
                     const SizedBox(height: 20),
                   ],
@@ -121,6 +150,7 @@ class ReminderCenterPage extends StatelessWidget {
                         muted: true,
                         onAction: () => unawaited(ctrl.restore(item.id)),
                         actionLabel: l10n.remindersRestoreAction,
+                        onOpenSolar: () => _openSolar(context),
                       ),
                     const SizedBox(height: 20),
                   ],
@@ -142,6 +172,7 @@ class ReminderCenterPage extends StatelessWidget {
                     title: l10n.remindersRuleEventStarting,
                     subtitle: l10n.remindersRuleEventStartingHint(
                       _num(rules.eventLeadTime.inMinutes / 60),
+                      _num(rules.eventLookahead.inHours / 24),
                     ),
                     value: rules.eventStartingEnabled,
                     onChanged: (bool v) =>
@@ -249,6 +280,7 @@ class _ReminderRow extends StatelessWidget {
     required this.isActive,
     required this.actionLabel,
     required this.onAction,
+    this.onOpenSolar,
     this.muted = false,
   });
 
@@ -258,6 +290,7 @@ class _ReminderRow extends StatelessWidget {
   final bool muted;
   final String actionLabel;
   final VoidCallback onAction;
+  final VoidCallback? onOpenSolar;
 
   @override
   Widget build(BuildContext context) {
@@ -270,6 +303,10 @@ class _ReminderRow extends StatelessWidget {
     final String scheduled = l10n.remindersScheduledAt(
       _formatTime(item.scheduledAtUtc, site),
     );
+    final ReminderEventKind? eventKind = item.event?.kind;
+    final bool isSolarEvent =
+        eventKind == ReminderEventKind.solarEclipse ||
+        eventKind == ReminderEventKind.planetaryTransit;
 
     return Container(
       key: ValueKey<String>('reminder-row-${item.id}'),
@@ -309,6 +346,50 @@ class _ReminderRow extends StatelessWidget {
                       fontFamily: 'IBM Plex Mono',
                       fontFeatures: const <FontFeature>[
                         FontFeature.tabularFigures(),
+                      ],
+                    ),
+                  ),
+                ],
+                if (isSolarEvent) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Container(
+                    key: ValueKey<String>('reminder-solar-safety-${item.id}'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: p.surface,
+                      border: Border(
+                        top: BorderSide(color: p.rule),
+                        right: BorderSide(color: p.rule),
+                        bottom: BorderSide(color: p.rule),
+                        left: BorderSide(color: p.signal, width: 2),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          l10n.remindersSolarSafetyLine,
+                          style: text.labelMedium?.copyWith(color: p.signal),
+                        ),
+                        if (onOpenSolar != null) ...<Widget>[
+                          const SizedBox(height: 4),
+                          TextButton(
+                            key: ValueKey<String>(
+                              'reminder-open-solar-${item.id}',
+                            ),
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              minimumSize: const Size(0, 32),
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              alignment: Alignment.centerLeft,
+                            ),
+                            onPressed: onOpenSolar,
+                            child: Text(l10n.remindersOpenSolarAction),
+                          ),
+                        ],
                       ],
                     ),
                   ),

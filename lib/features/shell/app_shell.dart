@@ -175,7 +175,12 @@ class _AppShellState extends State<AppShell> {
                               ReminderScope.maybeOf(context) == null
                               ? null
                               : () => _pushUtilityPage(
-                                  const ReminderCenterPage(),
+                                  ReminderCenterPage(
+                                    onOpenSolar: () {
+                                      Navigator.of(context).pop();
+                                      _selectSection(AppSection.solar);
+                                    },
+                                  ),
                                 ),
                           onOpenLocations: () =>
                               _pushUtilityPage(const LocationsPage()),
@@ -231,9 +236,17 @@ class AppShellUtilityMenu extends StatelessWidget {
       key: const ValueKey<String>('shell-utility-menu'),
       icon: const Icon(Icons.more_horiz),
       onSelected: (_UtilityAction action) {
+        final AppShellScope? shell = AppShellScope.maybeOf(context);
         final Widget target = switch (action) {
           _UtilityAction.journal => const JournalPage(),
-          _UtilityAction.reminders => const ReminderCenterPage(),
+          _UtilityAction.reminders => ReminderCenterPage(
+            onOpenSolar: shell == null
+                ? null
+                : () {
+                    Navigator.of(context).pop();
+                    shell.onSelectSection(AppSection.solar);
+                  },
+          ),
           _UtilityAction.locations => const LocationsPage(),
           _UtilityAction.equipment => const EquipmentPage(),
           _UtilityAction.display => const DisplayPage(),

@@ -3687,7 +3687,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersNoSiteNote =>
-      'No observing site selected. Only site-independent event reminders are shown.';
+      'No observing site selected. Reminders need a site to be calculated.';
 
   @override
   String get remindersLocalOnlyNote =>
@@ -3763,8 +3763,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersRuleEventStarting => 'Before astronomical events';
 
   @override
-  String remindersRuleEventStartingHint(String hours) {
-    return '$hours h before start (next 7 days)';
+  String remindersRuleEventStartingHint(String hours, String days) {
+    return '$hours h before start (next $days days)';
   }
 
   @override
@@ -3774,4 +3774,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String remindersRuleWeatherImprovingHint(String drop, String max) {
     return 'Drop ≥ $drop%, ending ≤ $max% cloud';
   }
+
+  @override
+  String get remindersSolarSafetyLine =>
+      'Looking at the Sun can damage your eyes. Use only a certified front-aperture solar filter or eclipse glasses, and read the solar safety guide first.';
+
+  @override
+  String get remindersOpenSolarAction => 'Solar page';
 }

@@ -1,3 +1,4 @@
+import 'dart:convert' show jsonEncode;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -5,14 +6,79 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
+import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/observing_site.dart';
+import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/notify/notify.dart';
+import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/settings/display_settings.dart';
-import 'package:star_note/core/weather/weather_models.dart';
+import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/weather/weather.dart';
+import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/notify/reminder_center_page.dart';
 import 'package:star_note/features/notify/reminder_controller.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/shell/app_shell.dart';
+import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/ui/theme/palette.dart';
+
+class _FakeTonightDataSource implements TonightDataSource {
+  @override
+  Future<List<CatalogCandidate>> loadCandidates() async => <CatalogCandidate>[
+    CatalogCandidate.fromBody(Body.jupiter),
+  ];
+
+  @override
+  Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
+    double latitudeDeg,
+    double longitudeDeg,
+  ) async => (brightness: SkyBrightness.fromBortle(3), covered: true);
+
+  @override
+  Future<void> dispose() async {}
+}
+
+String _clearOpenMeteoJson(DateTime startUtc) {
+  final List<String> times = <String>[];
+  final List<double> zeros = <double>[];
+  final List<double> humidity = <double>[];
+  final List<double> dew = <double>[];
+  final List<double> temp = <double>[];
+  final List<double> wind = <double>[];
+  for (int i = 0; i < 36; i++) {
+    final DateTime t = startUtc.toUtc().add(Duration(hours: i));
+    times.add(
+      '${t.year.toString().padLeft(4, '0')}-'
+      '${t.month.toString().padLeft(2, '0')}-'
+      '${t.day.toString().padLeft(2, '0')}T'
+      '${t.hour.toString().padLeft(2, '0')}:00',
+    );
+    zeros.add(5);
+    humidity.add(50);
+    dew.add(10);
+    temp.add(18);
+    wind.add(8);
+  }
+  return jsonEncode(<String, Object?>{
+    'latitude': 25.03,
+    'longitude': 121.57,
+    'hourly': <String, Object?>{
+      'time': times,
+      'cloud_cover': zeros,
+      'cloud_cover_low': zeros,
+      'cloud_cover_mid': zeros,
+      'cloud_cover_high': zeros,
+      'relative_humidity_2m': humidity,
+      'dew_point_2m': dew,
+      'temperature_2m': temp,
+      'wind_speed_10m': wind,
+    },
+  });
+}
 
 WeatherForecast _forecast(DateTime startUtc, double cloudPct) {
   return WeatherForecast(
@@ -107,7 +173,10 @@ void main() {
     expect(find.text('Dismissed'), findsOneWidget);
 
     // Restore it.
-    await tester.tap(find.text('Restore').first);
+    final Finder restoreBtn = find.text('Restore').first;
+    await tester.ensureVisible(restoreBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(restoreBtn);
     await tester.pumpAndSettle();
     expect(ctrl.dismissedIds, isEmpty);
 
@@ -210,4 +279,173 @@ void main() {
     }
     expect(nonRedPixels, 0);
   });
+
+  testWidgets(
+    'shows solar safety warning only on solar events and opens solar page',
+    (WidgetTester tester) async {
+      bool openedSolar = false;
+      final ReminderController ctrl = ReminderController(clock: () => now)
+        ..evaluate(_sampleInput(now));
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          reminderController: ctrl,
+          home: ReminderCenterPage(
+            controller: ctrl,
+            now: now,
+            onOpenSolar: () => openedSolar = true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Solar eclipse row has safety warning and Solar page button.
+      expect(
+        find.byKey(
+          const ValueKey<String>('reminder-solar-safety-event:eclipse-2026'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>('reminder-open-solar-event:eclipse-2026'),
+        ),
+        findsOneWidget,
+      );
+
+      // Nighttime rows do not display solar safety warning.
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-solar-safety-clear-new-moon:taipei:2026-12-20',
+          ),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-solar-safety-weather-improving:taipei:2026-12-20',
+          ),
+        ),
+        findsNothing,
+      );
+
+      final Finder openSolarBtn = find.byKey(
+        const ValueKey<String>('reminder-open-solar-event:eclipse-2026'),
+      );
+      await tester.ensureVisible(openSolarBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(openSolarBtn);
+      await tester.pumpAndSettle();
+      expect(openedSolar, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('event rule hint reflects configured eventLookahead days', (
+    WidgetTester tester,
+  ) async {
+    final ReminderController ctrl = ReminderController(
+      clock: () => now,
+      initialSettings: const ReminderRuleSettings(
+        eventLeadTime: Duration(hours: 3),
+        eventLookahead: Duration(days: 14),
+      ),
+    );
+
+    await tester.pumpWidget(
+      StarNoteApp(
+        localeController: LocaleController(const Locale('en')),
+        reminderController: ctrl,
+        home: ReminderCenterPage(controller: ctrl, now: now),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('3 h before start (next 14 days)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'TonightPage evaluates ReminderController and populates ReminderCenterPage',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
+      final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
+      final ObservingSite taipei = ObservingSite(
+        id: 'taipei',
+        name: 'Taipei',
+        latitudeDeg: 25.033,
+        longitudeDeg: 121.565,
+        elevationM: 20,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(sites: <ObservingSite>[taipei], selectedId: taipei.id),
+        ),
+      );
+      await sites.load();
+      final EquipmentController equipment = EquipmentController(
+        MemoryEquipmentStore(EquipmentBook()),
+      );
+      await equipment.load();
+      final OpenMeteoService weatherService = OpenMeteoService(
+        cacheStore: MemoryWeatherCacheStore(),
+        clock: () => newMoonNow,
+        get: (Uri _, Map<String, String> _) async =>
+            (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
+      );
+      final TonightController tonight = TonightController(
+        dataSource: _FakeTonightDataSource(),
+        weatherService: weatherService,
+        clock: () => newMoonNow,
+        useIsolate: false,
+      );
+      addTearDown(tonight.dispose);
+      final ReminderController reminders = ReminderController(
+        clock: () => newMoonNow,
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: sites,
+          equipmentController: equipment,
+          tonightController: tonight,
+          weatherService: weatherService,
+          reminderController: reminders,
+          home: AppShell(
+            tonightController: tonight,
+            weatherService: weatherService,
+            now: newMoonNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open Reminder Center from the wide observatory rail.
+      final Finder remindersNav = find.text('Reminders');
+      expect(remindersNav, findsOneWidget);
+      await tester.tap(remindersNav);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-row-clear-new-moon:taipei:2026-12-09',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -1056,7 +1056,7 @@
   "remindersEmpty": "目前沒有符合條件的提醒。條件轉好或有天象接近時，會列在這裡。",
   "remindersSessionOnlyBanner": "無法寫入本機設定，本次提醒設定與略過紀錄僅在關閉 App 前保留。",
   "remindersSaveFailedBanner": "無法儲存提醒設定，請稍後再試。",
-  "remindersNoSiteNote": "尚未選擇觀測地點，僅顯示不需要地點的天象提醒。",
+  "remindersNoSiteNote": "尚未選擇觀測地點，提醒需要地點才能計算。",
   "remindersLocalOnlyNote": "提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。",
   "remindersDismissAction": "略過",
   "remindersRestoreAction": "恢復",
@@ -1077,7 +1077,9 @@
   "remindersRuleClearNewMoon": "明晚晴朗且接近新月",
   "remindersRuleClearNewMoonHint": "雲量 ≤ {cloud}%、月照度 ≤ {moon}%",
   "remindersRuleEventStarting": "天象開始前提醒",
-  "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 7 天內）",
+  "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 {days} 天內）",
   "remindersRuleWeatherImproving": "天氣明顯轉好",
-  "remindersRuleWeatherImprovingHint": "雲量減少 ≥ {drop}% 且低於 {max}%"
+  "remindersRuleWeatherImprovingHint": "雲量減少 ≥ {drop}% 且低於 {max}%",
+  "remindersSolarSafetyLine": "直接看太陽會傷眼：只用物鏡前端的合格太陽濾鏡或日食眼鏡，先讀太陽觀測安全須知。",
+  "remindersOpenSolarAction": "太陽觀測頁"
 }

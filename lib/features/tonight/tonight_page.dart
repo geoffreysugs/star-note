@@ -1,13 +1,17 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
 
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/astro/types.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/export/export.dart';
 import '../../core/geo/observing_site.dart';
+import '../../core/geo/time_zone_rules.dart';
 import '../../core/journal/journal_entry.dart';
 import '../../core/plan/tonight_plan.dart';
+import '../../core/solar/solar_events.dart';
 import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
@@ -25,6 +29,8 @@ import '../journal/journal_page.dart';
 import '../location/app_storage.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
+import '../notify/reminder_controller.dart';
+import '../notify/reminder_input_builder.dart';
 import '../privacy/share_list_dialog.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
@@ -84,6 +90,16 @@ class _TonightPageState extends State<TonightPage> {
   SiteController? _sites;
   EquipmentController? _equipment;
   DisplayController? _display;
+  ReminderController? _reminders;
+  String? _solarEventsCacheKey;
+  SolarSpecialEvents? _cachedSolarEvents;
+  bool _reminderSyncScheduled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_onTonightStateChanged);
+  }
 
   @override
   void didChangeDependencies() {
@@ -91,6 +107,7 @@ class _TonightPageState extends State<TonightPage> {
     final SiteController nextSites = LocationScope.of(context).sites;
     final EquipmentController nextEquipment = EquipmentScope.of(context);
     final DisplayController? nextDisplay = DisplayScope.maybeOf(context);
+    _reminders = ReminderScope.maybeRead(context);
 
     if (_sites != nextSites) {
       _sites?.removeListener(_onInputsChanged);
@@ -108,10 +125,12 @@ class _TonightPageState extends State<TonightPage> {
       _display?.addListener(_onInputsChanged);
     }
     _syncPlan();
+    _scheduleReminderSync();
   }
 
   @override
   void dispose() {
+    _controller.removeListener(_onTonightStateChanged);
     _sites?.removeListener(_onInputsChanged);
     _equipment?.removeListener(_onInputsChanged);
     _display?.removeListener(_onInputsChanged);
@@ -123,6 +142,96 @@ class _TonightPageState extends State<TonightPage> {
 
   void _onInputsChanged() {
     _syncPlan();
+    _scheduleReminderSync();
+  }
+
+  void _onTonightStateChanged() {
+    _scheduleReminderSync();
+  }
+
+  void _scheduleReminderSync() {
+    if (_reminders == null) {
+      return;
+    }
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      _syncReminders();
+      return;
+    }
+    if (_reminderSyncScheduled) {
+      return;
+    }
+    _reminderSyncScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _reminderSyncScheduled = false;
+      if (mounted) {
+        _syncReminders();
+      }
+    });
+  }
+
+  void _syncReminders() {
+    final ReminderController? reminders = _reminders;
+    if (reminders == null) {
+      return;
+    }
+    final ObservingSite? site = _sites?.value.selected;
+    final DateTime nowUtc = (widget.now ?? _controller.nowUtc).toUtc();
+    if (site == null) {
+      _solarEventsCacheKey = null;
+      _cachedSolarEvents = null;
+      reminders.evaluate(buildReminderInput(nowUtc: nowUtc));
+      return;
+    }
+
+    final TonightState state = _controller.value;
+    final WeatherForecast? forecast = state.weatherResult?.forecast;
+    final String forecastKey =
+        '${site.id}:${OpenMeteoService.siteKey(site.latitudeDeg, site.longitudeDeg)}';
+    if (forecast != null) {
+      reminders.updateForecast(forecastKey, forecast);
+    }
+
+    final SolarSpecialEvents? solarEvents = _solarEventsFor(site, nowUtc);
+    reminders.evaluate(
+      buildReminderInput(
+        nowUtc: nowUtc,
+        site: site,
+        plan: state.plan,
+        forecast: forecast,
+        previousForecast: forecast == null
+            ? null
+            : reminders.previousForecastFor(forecastKey),
+        solarEvents: solarEvents,
+      ),
+    );
+  }
+
+  SolarSpecialEvents? _solarEventsFor(ObservingSite site, DateTime nowUtc) {
+    final String zoneId = TimeZoneRules.isKnown(site.timeZoneId)
+        ? site.timeZoneId
+        : 'Etc/UTC';
+    final LocalDate localDay = LocalDate.forObservingInstant(nowUtc, zoneId);
+    final String key = '${site.id}:${localDay.iso}';
+    if (_solarEventsCacheKey == key) {
+      return _cachedSolarEvents;
+    }
+    _solarEventsCacheKey = key;
+    try {
+      _cachedSolarEvents = SolarEventsService.upcoming(
+        Observer(
+          latitudeDeg: site.latitudeDeg,
+          longitudeDeg: site.longitudeDeg,
+          elevationM: site.elevationM,
+        ),
+        nowUtc,
+        maxLocalEclipses: 1,
+        maxGlobalEclipses: 0,
+        localEclipseHorizon: const Duration(days: 30),
+      );
+    } on Object {
+      _cachedSolarEvents = null;
+    }
+    return _cachedSolarEvents;
   }
 
   void _syncPlan() {

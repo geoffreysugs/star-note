@@ -3482,7 +3482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersSaveFailedBanner => '無法儲存提醒設定，請稍後再試。';
 
   @override
-  String get remindersNoSiteNote => '尚未選擇觀測地點，僅顯示不需要地點的天象提醒。';
+  String get remindersNoSiteNote => '尚未選擇觀測地點，提醒需要地點才能計算。';
 
   @override
   String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
@@ -3557,8 +3557,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersRuleEventStarting => '天象開始前提醒';
 
   @override
-  String remindersRuleEventStartingHint(String hours) {
-    return '提前 $hours 小時提示（未來 7 天內）';
+  String remindersRuleEventStartingHint(String hours, String days) {
+    return '提前 $hours 小時提示（未來 $days 天內）';
   }
 
   @override
@@ -3568,6 +3568,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String remindersRuleWeatherImprovingHint(String drop, String max) {
     return '雲量減少 ≥ $drop% 且低於 $max%';
   }
+
+  @override
+  String get remindersSolarSafetyLine =>
+      '直接看太陽會傷眼：只用物鏡前端的合格太陽濾鏡或日食眼鏡，先讀太陽觀測安全須知。';
+
+  @override
+  String get remindersOpenSolarAction => '太陽觀測頁';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7047,7 +7054,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersSaveFailedBanner => '無法儲存提醒設定，請稍後再試。';
 
   @override
-  String get remindersNoSiteNote => '尚未選擇觀測地點，僅顯示不需要地點的天象提醒。';
+  String get remindersNoSiteNote => '尚未選擇觀測地點，提醒需要地點才能計算。';
 
   @override
   String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
@@ -7122,8 +7129,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersRuleEventStarting => '天象開始前提醒';
 
   @override
-  String remindersRuleEventStartingHint(String hours) {
-    return '提前 $hours 小時提示（未來 7 天內）';
+  String remindersRuleEventStartingHint(String hours, String days) {
+    return '提前 $hours 小時提示（未來 $days 天內）';
   }
 
   @override
@@ -7133,4 +7140,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String remindersRuleWeatherImprovingHint(String drop, String max) {
     return '雲量減少 ≥ $drop% 且低於 $max%';
   }
+
+  @override
+  String get remindersSolarSafetyLine =>
+      '直接看太陽會傷眼：只用物鏡前端的合格太陽濾鏡或日食眼鏡，先讀太陽觀測安全須知。';
+
+  @override
+  String get remindersOpenSolarAction => '太陽觀測頁';
 }

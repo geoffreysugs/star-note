@@ -6453,7 +6453,7 @@ abstract class AppLocalizations {
   /// Notice when no observing site is selected in the reminder center.
   ///
   /// In en, this message translates to:
-  /// **'No observing site selected. Only site-independent event reminders are shown.'**
+  /// **'No observing site selected. Reminders need a site to be calculated.'**
   String get remindersNoSiteNote;
 
   /// Plain-language privacy and scope note in the reminder center.
@@ -6579,8 +6579,8 @@ abstract class AppLocalizations {
   /// Threshold hint for the event-starting rule.
   ///
   /// In en, this message translates to:
-  /// **'{hours} h before start (next 7 days)'**
-  String remindersRuleEventStartingHint(String hours);
+  /// **'{hours} h before start (next {days} days)'**
+  String remindersRuleEventStartingHint(String hours, String days);
 
   /// Toggle label for the weather-improving rule.
   ///
@@ -6593,6 +6593,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop ≥ {drop}%, ending ≤ {max}% cloud'**
   String remindersRuleWeatherImprovingHint(String drop, String max);
+
+  /// Solar observing eye-safety warning shown on solar eclipse and planetary transit reminder rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at the Sun can damage your eyes. Use only a certified front-aperture solar filter or eclipse glasses, and read the solar safety guide first.'**
+  String get remindersSolarSafetyLine;
+
+  /// Action button on a solar reminder row that opens the Solar observing section.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar page'**
+  String get remindersOpenSolarAction;
 }
 
 class _AppLocalizationsDelegate

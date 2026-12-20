@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 12d52da（接線提醒評估、太陽事件安全警語與文案修正）
+- 問題 1（`lib/features/notify/reminder_input_builder.dart`、`lib/features/notify/reminder_controller.dart`、`lib/features/tonight/tonight_page.dart`）：
+  - 新增純函式 `buildReminderInput`：無地點時只回傳 `nowUtc`；僅於 `plan.eveningDate` 吻合觀測地點今晚日期時帶入暗夜起訖（極晝時維持 `null`）、月照度與前後天氣預報；日食與凌日事件透過 `ReminderEngine.eventsFromSolar` 轉入。
+  - `ReminderController` 新增 `updateForecast(siteKey, forecast)` 與 `previousForecastFor(siteKey)`，於記憶體內追蹤同一地點的較新預報輪替並在切換地點時清除前份預報；`ReminderScope` 新增不註冊依賴的 `maybeRead` 避免觸發重建迴圈。
+  - `TonightPage` 監聽 `TonightController` 與地點／顯示設定變更，更新天氣預報並呼叫 `reminders.evaluate(buildReminderInput(...))`；日食／凌日透過 `SolarEventsService.upcoming(..., maxLocalEclipses: 1, maxGlobalEclipses: 0, localEclipseHorizon: Duration(days: 30))` 依「地點 id＋當地日期」每日快取一次。
+- 問題 2（`lib/features/notify/reminder_center_page.dart`、`lib/features/shell/app_shell.dart`、`lib/l10n/`）：
+  - 新增 `remindersSolarSafetyLine` 與 `remindersOpenSolarAction`（三份 ARB 補齊並重跑 `flutter gen-l10n`）。
+  - 日食與行星凌日提醒列於摘要下方顯示 `p.signal` 左側 2px 安全警語框（`reminder-solar-safety-<id>`）及「太陽觀測頁」捷徑按鈕（`reminder-open-solar-<id>`），於 `AppShell` 內點擊即關閉提醒中心並切至受 `SolarSafetyGate` 保護的太陽觀測頁（符合 AGENTS.md 規則 13）。
+- 問題 3（`lib/l10n/`、`lib/features/notify/reminder_center_page.dart`）：
+  - 修正 `remindersNoSiteNote` 為「尚未選擇觀測地點，提醒需要地點才能計算。」／「No observing site selected. Reminders need a site to be calculated.」。
+  - `remindersRuleEventStartingHint` 改為雙參數 `{hours}`、`{days}`，動態顯示 `eventLookahead` 天數。
+- 測試（`test/features/notify/reminder_input_builder_test.dart`、`test/features/notify/reminder_center_page_test.dart`）：新增 9 項單元與元件測試（無地點／極晝／非今晚日期／今晚完整輸入、`updateForecast` 輪替與換地點清除、太陽安全警語與夜間排除、`eventLookahead` 動態天數、以及 `StarNoteApp`＋`AppShell`＋`TonightPage` 自動評估並顯示 `reminder-row-clear-new-moon:...`）。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 943 項全過、`flutter build windows --debug` 成功。
+- 待注意：下一未阻擋主線任務為 `T3.11〔簡單〕`（無障礙）。
+
 ## 2026-12-20 — T3.9〔簡單〕提醒規則與 App 內提醒中心
 - 核心模組（`lib/core/notify/`，純 Dart，不含 Flutter UI）：
   - `reminder_models.dart`：定義 `ReminderRuleKind`（`clearNewMoon`／`eventStarting`／`weatherImproving`）、`ReminderEventKind`、`ReminderRuleSettings`（含 JSON 讀寫與邊界夾限）、`UpcomingEventInput`、`ReminderEvaluationInput`、`ReminderItem`（確定性去重 ID）與 `ReminderSchedule`。
