@@ -105,6 +105,51 @@ void main() {
       expect(fuzzed.longitudeDeg, 121.6);
       expect(fuzzed.elevationM, 0.0);
     });
+
+    test('possibleFuzzedForms covers direct and chained coarsening', () {
+      // 25.046 -> 1km: 25.05 -> 10km: 25.1 (direct 10km is 25.0)
+      // 42.0   -> 1km: 50.0  -> 10km: 100.0 (direct 10km is 0.0)
+      final List<(double, double, double?)> forms =
+          CoordinateFuzzer.possibleFuzzedForms(
+            25.046,
+            121.56341,
+            42.0,
+          ).toList();
+      expect(forms, contains((25.05, 121.56, 50.0))); // [1km]
+      expect(forms, contains((25.0, 121.6, 0.0))); // [10km]
+      expect(forms, contains((25.0, 121.5, 0.0))); // [50km]
+      expect(forms, contains((25.1, 121.6, 100.0))); // [1km -> 10km]
+      expect(forms, contains((25.0, 121.5, 200.0))); // [1km -> 10km -> 50km]
+
+      // Null elevation stays null across all chains.
+      final List<(double, double, double?)> nullElevForms =
+          CoordinateFuzzer.possibleFuzzedForms(
+            25.046,
+            121.56341,
+            null,
+          ).toList();
+      expect(nullElevForms, isNotEmpty);
+      expect(
+        nullElevForms.every(((double, double, double?) f) => f.$3 == null),
+        isTrue,
+      );
+      expect(nullElevForms, contains((25.1, 121.6, null)));
+
+      // Rejects non-finite inputs immediately.
+      expect(
+        () => CoordinateFuzzer.possibleFuzzedForms(double.nan, 0, 0),
+        throwsArgumentError,
+      );
+      expect(
+        () => CoordinateFuzzer.possibleFuzzedForms(0, double.infinity, 0),
+        throwsArgumentError,
+      );
+      expect(
+        () =>
+            CoordinateFuzzer.possibleFuzzedForms(0, 0, double.negativeInfinity),
+        throwsArgumentError,
+      );
+    });
   });
 
   group('PrivacySettings & PrivacySettingsStore', () {
@@ -383,6 +428,248 @@ void main() {
         expect(movedOnA.elevationM, 3300.0);
       },
     );
+
+    test('preserves exact coordinates when device A loosens or disables fuzzing after syncing', () async {
+      int nowMs = DateTime.utc(2026, 12, 20, 12).millisecondsSinceEpoch;
+      DateTime clock() =>
+          DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true);
+
+      final UserDatabase dbA = UserDatabase.inMemory(clock: clock);
+      final UserDatabase dbB = UserDatabase.inMemory(clock: clock);
+      addTearDown(dbA.close);
+      addTearDown(dbB.close);
+
+      final DatabaseSiteStore sitesA = DatabaseSiteStore(dbA);
+      final DatabaseSiteStore sitesB = DatabaseSiteStore(dbB);
+      final DatabaseJournalStore journalA = DatabaseJournalStore(dbA);
+      final DatabaseJournalStore journalB = DatabaseJournalStore(dbB);
+
+      final ObservingSite homeA = ObservingSite(
+        id: 'site-home',
+        name: 'Home Roof',
+        latitudeDeg: 25.03712,
+        longitudeDeg: 121.56341,
+        elevationM: 42,
+        timeZoneId: 'Asia/Taipei',
+      );
+      await sitesA.save(SiteBook(sites: <ObservingSite>[homeA]));
+      await journalA.save(
+        JournalEntry(
+          id: 'j-1',
+          observedAtUtc: DateTime.utc(2026, 12, 20, 13, 30),
+          observingDate: const LocalDate(2026, 12, 20),
+          target: JournalTarget(
+            id: 'M42',
+            designation: 'M42',
+            englishName: 'Orion Nebula',
+          ),
+          site: JournalSiteSnapshot.fromSite(homeA),
+          equipment: JournalEquipmentSnapshot(name: '80mm ED'),
+          moon: JournalMoonSnapshot(
+            phaseAngleDeg: 10,
+            illuminatedFraction: 0.02,
+            isWaxing: true,
+          ),
+          notes: 'Original note.',
+        ),
+      );
+
+      final MemorySyncRemote remote = MemorySyncRemote();
+      PrivacySettings privacyA = const PrivacySettings(); // approx10km
+      const PrivacySettings privacyB = PrivacySettings(); // approx10km
+      final SyncEngine engineA = SyncEngine(
+        db: dbA,
+        remote: remote,
+        deviceId: 'dev-a',
+        clock: clock,
+        transform: PrivacySyncTransform(readSettings: () => privacyA),
+      );
+      final SyncEngine engineB = SyncEngine(
+        db: dbB,
+        remote: remote,
+        deviceId: 'dev-b',
+        clock: clock,
+        transform: PrivacySyncTransform(readSettings: () => privacyB),
+      );
+
+      // A pushes at ~10 km, B pulls fuzzed (25.0, 121.6, 0).
+      expect((await engineA.sync()).isSuccess, isTrue);
+      nowMs += 5000;
+      expect((await engineB.sync()).isSuccess, isTrue);
+
+      // A disables coordinate fuzzing without editing the site.
+      privacyA = privacyA.copyWith(fuzzSyncCoordinates: false);
+
+      // B renames the site and updates journal notes, then pushes.
+      nowMs += 5000;
+      final ObservingSite siteOnB = (await sitesB.load()).sites.single;
+      await sitesB.save(
+        SiteBook(
+          sites: <ObservingSite>[siteOnB.copyWith(name: 'Rooftop West')],
+        ),
+      );
+      final JournalEntry entryOnB = (await journalB.findById('j-1'))!;
+      await journalB.save(entryOnB.copyWith(notes: 'Note from B.'));
+      expect((await engineB.sync()).isSuccess, isTrue);
+
+      // A pulls B's edits: name & notes update, exact coords stay intact.
+      nowMs += 5000;
+      final SyncResult pullA = await engineA.sync();
+      expect(pullA.isSuccess, isTrue);
+      expect(pullA.pulledCount, 2);
+      expect(pullA.pushedCount, 0);
+
+      final ObservingSite siteOnA = (await sitesA.load()).sites.single;
+      expect(siteOnA.name, 'Rooftop West');
+      expect(siteOnA.latitudeDeg, 25.03712);
+      expect(siteOnA.longitudeDeg, 121.56341);
+      expect(siteOnA.elevationM, 42.0);
+
+      final JournalEntry entryOnA = (await journalA.findById('j-1'))!;
+      expect(entryOnA.notes, 'Note from B.');
+      expect(entryOnA.site.latitudeDeg, 25.03712);
+      expect(entryOnA.site.longitudeDeg, 121.56341);
+      expect(entryOnA.site.elevationM, 42.0);
+
+      // Also holds when A switches to a finer fuzzed grid (~1 km).
+      privacyA = const PrivacySettings(
+        syncCoordinatePrecision: CoordinatePrecision.approx1km,
+      );
+      nowMs += 5000;
+      await sitesB.save(
+        SiteBook(
+          sites: <ObservingSite>[siteOnB.copyWith(name: 'Rooftop East')],
+        ),
+      );
+      expect((await engineB.sync()).isSuccess, isTrue);
+
+      nowMs += 5000;
+      expect((await engineA.sync()).isSuccess, isTrue);
+      final ObservingSite siteOnA2 = (await sitesA.load()).sites.single;
+      expect(siteOnA2.name, 'Rooftop East');
+      expect(siteOnA2.latitudeDeg, 25.03712);
+      expect(siteOnA2.longitudeDeg, 121.56341);
+      expect(siteOnA2.elevationM, 42.0);
+    });
+
+    test('preserves exact coordinates across devices with different precisions (1km -> 10km chain)', () async {
+      int nowMs = DateTime.utc(2026, 12, 20, 12).millisecondsSinceEpoch;
+      DateTime clock() =>
+          DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true);
+
+      final UserDatabase dbA = UserDatabase.inMemory(clock: clock);
+      final UserDatabase dbB = UserDatabase.inMemory(clock: clock);
+      addTearDown(dbA.close);
+      addTearDown(dbB.close);
+
+      final DatabaseSiteStore sitesA = DatabaseSiteStore(dbA);
+      final DatabaseSiteStore sitesB = DatabaseSiteStore(dbB);
+      final DatabaseJournalStore journalA = DatabaseJournalStore(dbA);
+      final DatabaseJournalStore journalB = DatabaseJournalStore(dbB);
+
+      // Chosen so 1km -> 10km (25.1, 121.6, 100.0) differs from direct 10km
+      // (25.0, 121.6, 0.0).
+      final ObservingSite homeA = ObservingSite(
+        id: 'site-home',
+        name: 'Home Roof',
+        latitudeDeg: 25.046,
+        longitudeDeg: 121.56341,
+        elevationM: 42,
+        timeZoneId: 'Asia/Taipei',
+      );
+      await sitesA.save(SiteBook(sites: <ObservingSite>[homeA]));
+      await journalA.save(
+        JournalEntry(
+          id: 'j-1',
+          observedAtUtc: DateTime.utc(2026, 12, 20, 13, 30),
+          observingDate: const LocalDate(2026, 12, 20),
+          target: JournalTarget(
+            id: 'M42',
+            designation: 'M42',
+            englishName: 'Orion Nebula',
+          ),
+          site: JournalSiteSnapshot.fromSite(homeA),
+          equipment: JournalEquipmentSnapshot(name: '80mm ED'),
+          moon: JournalMoonSnapshot(
+            phaseAngleDeg: 10,
+            illuminatedFraction: 0.02,
+            isWaxing: true,
+          ),
+          notes: 'Original note.',
+        ),
+      );
+
+      final MemorySyncRemote remote = MemorySyncRemote();
+      const PrivacySettings privacyA = PrivacySettings(
+        syncCoordinatePrecision: CoordinatePrecision.approx1km,
+      );
+      const PrivacySettings privacyB = PrivacySettings(); // approx10km
+      final SyncEngine engineA = SyncEngine(
+        db: dbA,
+        remote: remote,
+        deviceId: 'dev-a',
+        clock: clock,
+        transform: PrivacySyncTransform(readSettings: () => privacyA),
+      );
+      final SyncEngine engineB = SyncEngine(
+        db: dbB,
+        remote: remote,
+        deviceId: 'dev-b',
+        clock: clock,
+        transform: PrivacySyncTransform(readSettings: () => privacyB),
+      );
+
+      // 1. A pushes at ~1 km -> remote has (25.05, 121.56, 50.0).
+      expect((await engineA.sync()).isSuccess, isTrue);
+
+      // 2. B pulls (25.05, 121.56, 50.0).
+      nowMs += 5000;
+      expect((await engineB.sync()).isSuccess, isTrue);
+      final ObservingSite siteOnB = (await sitesB.load()).sites.single;
+      expect(siteOnB.latitudeDeg, 25.05);
+      expect(siteOnB.longitudeDeg, 121.56);
+      expect(siteOnB.elevationM, 50.0);
+
+      // 3. B renames site & updates journal notes, then pushes at ~10 km ->
+      // remote gets chained (25.1, 121.6, 100.0).
+      nowMs += 5000;
+      await sitesB.save(
+        SiteBook(
+          sites: <ObservingSite>[siteOnB.copyWith(name: 'Rooftop South')],
+        ),
+      );
+      final JournalEntry entryOnB = (await journalB.findById('j-1'))!;
+      await journalB.save(entryOnB.copyWith(notes: 'Chained sync note.'));
+      expect((await engineB.sync()).isSuccess, isTrue);
+
+      final SyncRecord remoteSite =
+          remote.storedRecords[const SyncRecordKey(
+            SyncCollection.sites,
+            'site-home',
+          )]!;
+      expect(remoteSite.payload!['latitudeDeg'], 25.1);
+      expect(remoteSite.payload!['longitudeDeg'], 121.6);
+      expect(remoteSite.payload!['elevationM'], 100.0);
+
+      // 4. A pulls B's edits: name & notes update, exact coords stay intact.
+      nowMs += 5000;
+      final SyncResult pullA = await engineA.sync();
+      expect(pullA.isSuccess, isTrue);
+      expect(pullA.pulledCount, 2);
+      expect(pullA.pushedCount, 0);
+
+      final ObservingSite siteOnA = (await sitesA.load()).sites.single;
+      expect(siteOnA.name, 'Rooftop South');
+      expect(siteOnA.latitudeDeg, 25.046);
+      expect(siteOnA.longitudeDeg, 121.56341);
+      expect(siteOnA.elevationM, 42.0);
+
+      final JournalEntry entryOnA = (await journalA.findById('j-1'))!;
+      expect(entryOnA.notes, 'Chained sync note.');
+      expect(entryOnA.site.latitudeDeg, 25.046);
+      expect(entryOnA.site.longitudeDeg, 121.56341);
+      expect(entryOnA.site.elevationM, 42.0);
+    });
 
     test('requeueLocationRecords re-uploads existing sites and journal entries when precision is tightened', () async {
       final int nowMs = DateTime.utc(2026, 12, 20, 12).millisecondsSinceEpoch;

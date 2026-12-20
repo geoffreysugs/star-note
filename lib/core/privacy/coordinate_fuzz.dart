@@ -158,6 +158,73 @@ abstract final class CoordinateFuzzer {
     return _normalizeZero(snapped);
   }
 
+  /// All non-empty precision chains ordered from finer to coarser.
+  ///
+  /// Because coarser grid steps are integer multiples of finer ones, any
+  /// sequence of fuzzing operations across multiple devices reduces to one of
+  /// these 7 chains.
+  static const List<List<CoordinatePrecision>> _coarseningChains =
+      <List<CoordinatePrecision>>[
+        <CoordinatePrecision>[CoordinatePrecision.approx1km],
+        <CoordinatePrecision>[CoordinatePrecision.approx10km],
+        <CoordinatePrecision>[CoordinatePrecision.approx50km],
+        <CoordinatePrecision>[
+          CoordinatePrecision.approx1km,
+          CoordinatePrecision.approx10km,
+        ],
+        <CoordinatePrecision>[
+          CoordinatePrecision.approx1km,
+          CoordinatePrecision.approx50km,
+        ],
+        <CoordinatePrecision>[
+          CoordinatePrecision.approx10km,
+          CoordinatePrecision.approx50km,
+        ],
+        <CoordinatePrecision>[
+          CoordinatePrecision.approx1km,
+          CoordinatePrecision.approx10km,
+          CoordinatePrecision.approx50km,
+        ],
+      ];
+
+  /// Returns all distinct fuzzed `(latitudeDeg, longitudeDeg, elevationM)`
+  /// tuples reachable from exact coordinates via one or more fuzzing passes
+  /// across devices using any combination of [CoordinatePrecision] levels.
+  ///
+  /// Throws [ArgumentError] if any provided coordinate or elevation is not
+  /// finite.
+  static Iterable<(double, double, double?)> possibleFuzzedForms(
+    double latitudeDeg,
+    double longitudeDeg,
+    double? elevationM,
+  ) {
+    if (!latitudeDeg.isFinite) {
+      throw ArgumentError('latitudeDeg must be finite: $latitudeDeg');
+    }
+    if (!longitudeDeg.isFinite) {
+      throw ArgumentError('longitudeDeg must be finite: $longitudeDeg');
+    }
+    if (elevationM != null && !elevationM.isFinite) {
+      throw ArgumentError('elevationM must be finite: $elevationM');
+    }
+
+    final Set<(double, double, double?)> forms = <(double, double, double?)>{};
+    for (final List<CoordinatePrecision> chain in _coarseningChains) {
+      double lat = latitudeDeg;
+      double lon = longitudeDeg;
+      double? elev = elevationM;
+      for (final CoordinatePrecision precision in chain) {
+        lat = fuzzLatitude(lat, precision);
+        lon = fuzzLongitude(lon, precision);
+        if (elev != null) {
+          elev = fuzzElevation(elev, precision);
+        }
+      }
+      forms.add((lat, lon, elev));
+    }
+    return forms;
+  }
+
   /// Fuzzes latitude, longitude, and elevation together.
   static FuzzedCoordinates fuzz({
     required double latitudeDeg,

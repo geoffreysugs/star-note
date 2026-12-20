@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈）
+- 問題 1（`lib/core/privacy/coordinate_fuzz.dart`、`lib/core/privacy/privacy_sync_transform.dart`）：
+  - `CoordinateFuzzer` 新增 `possibleFuzzedForms(latitudeDeg, longitudeDeg, elevationM)`，列舉所有 7 條由細到粗的精度鏈（`[1km]`、`[10km]`、`[50km]`、`[1km→10km]`、`[1km→50km]`、`[10km→50km]`、`[1km→10km→50km]`）並去重，涵蓋多裝置跨精度接力取整的所有可能模糊值；非有限數值立即拋出 `ArgumentError`。
+  - `PrivacySyncTransform.reconcileIncoming` 移除對目前精度 `readSettings()`／`!precision.isFuzzed` 的早退（目前精度只影響推送，不影響判斷遠端是否為本機模糊版）；`_reconcilePayloadFields` 改為比對 `possibleFuzzedForms`，同一條鏈的緯度、經度與海拔（維持 `1e-9` 度、`1e-6` m 容差與既有 null 海拔處理）全部吻合即保留本機精確座標，並於文件註解補記已知限制（另一台刻意移至恰好等於本機模糊格點時會視為未移動）。
+- 測試（`test/core/privacy/privacy_test.dart`）：新增 3 項測試（共 914 項）：`CoordinateFuzzer.possibleFuzzedForms` 直接與多段串聯取整及 null／非有限值驗證、裝置 A 同步後改鬆或關閉模糊化仍保留精確座標、裝置 A（約 1 km）與裝置 B（約 10 km）跨精度接力取整（含 `25.046→25.05→25.1` 與 `42→50→100` 雙段漂移）仍保留精確座標，並保留既有的異格點移位採用新座標反例測試。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 914 項全過、`flutter build windows --debug` 成功。
+- 待注意：本修復涉及隱私與同步合約（`[important]`），已加入審查佇列；下一未阻擋主線任務為 `T3.6b〔簡單〕`（分享清單原生選檔匯入）。
+
 ## 2026-12-20 — 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正）〔調整〕
 - 問題 1（`lib/core/sync/sync_models.dart`、`lib/core/sync/sync_engine.dart`、`lib/core/privacy/privacy_sync_transform.dart`）：
   - `SyncPayloadTransform` 新增 `reconcileIncoming({required SyncRecord? local, required SyncRecord remote})`（`PassThroughSyncTransform` 直接回傳 `remote`）；`SyncEngine` 於三處 `_applyRemoteWithThumbnails` 呼叫前先經 `transform.reconcileIncoming` 協調，並將同時間戳模糊指紋比對放寬為不限 `sourceDeviceId` 以避免還原精確座標後重複拉取觸發假衝突。
