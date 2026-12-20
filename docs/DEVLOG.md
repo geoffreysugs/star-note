@@ -2,6 +2,11 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — agy 反覆權限被拒與 CI 排版失敗〔除錯:Claude〕
+- 權限被拒：b257f58 已放寬規則讓 agy 能用 `Select-String -Path "a","b"` 這種陣列參數，但主線自動接力從 12-19 14:53 一直在跑，權限設定檔只在啟動時產生，修正從沒生效，18:50、18:56、19:59 又被拒三次。已用新規則重新產生 `logs/autopilot/agy-settings.json`（正在跑的主線下一輪就會讀到）。
+- 根本修正：`autopilot.ps1` 新增 `Restart-IfScriptChanged`，每輪開頭發現腳本被改過就用同樣參數重新啟動自己，以後修腳本不必等人重啟。
+- CI 失敗：T3.4b 的 `journal_achievements_page_test.dart` 沒跑 `dart format`（之後的 commit 已排好）。健康檢查現在先跑 `dart format lib test`，有改動就自動 commit，不再讓 CI 因排版失敗。
+
 ## 2026-12-20 — 處理審查 cbe626c（太陽連續觀測當地日曆日與英文統計 ICU 複數）
 - 問題 1：
   - `lib/features/location/site_controller.dart`：`LocationScope` 新增 `maybeOf`。

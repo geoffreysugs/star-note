@@ -76,6 +76,21 @@ if (Test-Path $PidFile) {
     }
 }
 Set-Content -Path $PidFile -Value $PID -Encoding ascii
+# 腳本只在啟動時載入一次；之後若被修改（修權限規則、改模型分配…），在每輪開頭用同樣參數重新啟動自己，讓修正立刻生效
+$ScriptStamp = (Get-Item $PSCommandPath).LastWriteTimeUtc
+$ScriptArgs = @{} + $PSBoundParameters
+function Restart-IfScriptChanged {
+    if ($Once -or (Get-Item $PSCommandPath).LastWriteTimeUtc -eq $ScriptStamp) { return }
+    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $PSCommandPath))
+    foreach ($kv in $ScriptArgs.GetEnumerator()) {
+        if ($kv.Value -is [switch]) { if ($kv.Value.IsPresent) { $argList += "-$($kv.Key)" } }
+        else { $argList += "-$($kv.Key)"; $argList += ('"{0}"' -f $kv.Value) }
+    }
+    Write-Log '偵測到 autopilot.ps1 已更新，用同樣參數重新啟動以載入新版。'
+    Remove-Item $PidFile -ErrorAction SilentlyContinue
+    Start-Process powershell.exe -WindowStyle Hidden -ArgumentList ($argList -join ' ') | Out-Null
+    exit 0
+}
 try { $Host.UI.RawUI.WindowTitle = 'Star Note 自動接力（關閉此視窗會立刻停止；正常停止請用 scripts\stop-autopilot.ps1）' } catch { }
 
 # ---------- 讓電腦不要進入睡眠（只在本腳本執行期間有效） ----------
@@ -612,6 +627,16 @@ function Complete-Run($r, [string]$what) {
 function Test-Health {
     $ErrorActionPreference = 'Continue'
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    # GitHub CI 會檢查 dart format；開發者常漏跑，這裡直接排版並自動 commit，省一輪除錯
+    if (-not (git status --porcelain -- lib test 2>$null)) {
+        & dart format lib test 2>&1 | Out-Null
+        $fmt = @(git status --porcelain -- lib test 2>$null)
+        if ($fmt) {
+            git add -- lib test 2>$null
+            git commit -q -m 'Apply dart format so CI formatting check passes' -- lib test 2>$null | Out-Null
+            if ($LASTEXITCODE -eq 0) { Write-Log "dart format 改了 $($fmt.Count) 個檔案，已自動 commit。" }
+        }
+    }
     Write-Log '檢查 flutter analyze / flutter test…'
     $a = (& flutter analyze 2>&1) -join "`n"; $aCode = $LASTEXITCODE
     Set-Content -Path (Join-Path $LogDir "health-analyze-$stamp.log") -Value $a -Encoding utf8
@@ -982,6 +1007,7 @@ if ($Canary) {
 }
 while (-not (Test-Path $StopFile)) {
     if ((Get-Date) -ge $untilTime) { Write-Log "已到預定結束時間 $Until，結束。"; break }
+    Restart-IfScriptChanged
   try {
     Sync-Remote
     Sync-Lanes
