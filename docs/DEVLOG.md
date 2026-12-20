@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.5 同步引擎（`lib/core/sync/`）
+- 新增 `lib/core/sync/`：
+  - `sync_models.dart`：定義 `SyncCollection`（sites／equipment／displaySettings／preferences／journalEntries）、`SyncRecordKey`、`SyncRecord`（含決定性 `canonicalFingerprint()`）、`SyncThumbnail`、`SyncConflict`、`SyncErrorKind`、`SyncRemoteException`、`SyncStatus`、`SyncResult`、`SyncStateSnapshot`、`SyncRetryPolicy`、`SyncOptions`（預設 `syncPhotoThumbnails = false`、`maxThumbnailBytes = 64 KiB`）與 `SyncPayloadTransform`（預留給 T3.6 座標模糊化）。
+  - `sync_conflict.dart`：實作決定性 per-record Last-Write-Wins（`resolveLwwConflict`、`compareLwwPreference`）——`updatedAtMs` 較大者勝，同毫秒衝突刪除墓碑優先，再以 `sourceDeviceId` 與 `canonicalFingerprint` 構成嚴格全序，確保多裝置任意同步順序皆收斂至相同狀態。
+  - `sync_remote.dart` 與 `memory_sync_remote.dart`：定義 `SyncRemote`（分頁 `pull`、LWW `push`、可選縮圖上傳／下載）與 `SyncThumbnailStore` 介面，並實作完整 `MemorySyncRemote` 供測試與離線／錯誤注入模擬。
+  - `local_sync_adapter.dart`：橋接 `UserDatabase` 五張資料表（維持 `schemaVersion = 2` 不變），自動排除 `PreferenceKeys.isLocalOnly`（`local.*`）偏好，將 `device_id`、`pull_cursor`、`synced_state`、`pending_queue`、`retry_state`、`last_synced_at` 持久化於 `local.sync.*`；日誌推送絕不外洩本機 `localPath`，拉取更新文字時完整保留本機既有照片路徑。
+  - `sync_engine.dart` 與 `sync.dart`：實作 Pull-then-Push 同步引擎，含增量游標、推時競態拒絕合併、分頁拉取／分批推送與部分進度保留、離線佇列去重合併（coalescing）、指數退避與 `Retry-After`、強制重試、併發防重入、損壞遠端紀錄跳過容錯，以及轉換後本機回聲偵測（避免 T3.6 座標模糊化造成重推迴圈）。
+- 新增 `test/core/sync/sync_engine_test.dart`：18 項單元測試涵蓋 LWW 規則、五類資料同步與 `local.*` 隔離、兩台裝置交錯離線修改（A→B→A 與 B→A→B 雙向順序一致收斂）、推時競態衝突、遠端未知墓碑、分頁／分批與中途失敗續傳、離線排隊合併與指數退避／`Retry-After`／未授權／防重入、照片預設不同步與本機照片保護、可選縮圖大小上限與不洩漏路徑、座標模糊化 transform 鉤子、壞資料跳過與 `resetSyncState()`。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 889 項全過、`flutter build windows --debug` 成功。
+- 待注意：本任務屬 `[important]` 範圍，已加入審查佇列；下一主線任務為 `T3.6`（隱私與分享 `[important]`），可直接實作 `SyncPayloadTransform` 接上座標模糊化。
+
 ## 2026-12-20 — agy 反覆權限被拒與 CI 排版失敗〔除錯:Claude〕
 - 權限被拒：b257f58 已放寬規則讓 agy 能用 `Select-String -Path "a","b"` 這種陣列參數，但主線自動接力從 12-19 14:53 一直在跑，權限設定檔只在啟動時產生，修正從沒生效，18:50、18:56、19:59 又被拒三次。已用新規則重新產生 `logs/autopilot/agy-settings.json`（正在跑的主線下一輪就會讀到）。
 - 根本修正：`autopilot.ps1` 新增 `Restart-IfScriptChanged`，每輪開頭發現腳本被改過就用同樣參數重新啟動自己，以後修腳本不必等人重啟。
