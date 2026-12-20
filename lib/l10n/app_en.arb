@@ -1212,6 +1212,24 @@
   "@tonightTopPicksNone": {
     "description": "Shown when no targets reach the visibility threshold."
   },
+  "tonightTopPickSemantics": "{designation} {name}, best at {time}, score {score}",
+  "@tonightTopPickSemantics": {
+    "description": "Screen reader label for a top-pick target chip in the tonight summary card.",
+    "placeholders": {
+      "designation": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
   "tonightCategoryAll": "All",
   "@tonightCategoryAll": {
     "description": "Filter chip showing all target categories."

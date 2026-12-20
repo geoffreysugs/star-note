@@ -250,6 +250,9 @@ class TonightSummaryCard extends StatelessWidget {
                       for (final PlannedTarget target
                           in plan.topRecommendations)
                         _TopPickChip(
+                          key: ValueKey<String>(
+                            'tonight-top-pick-${target.candidate.id}',
+                          ),
                           target: target,
                           timeZoneId: tz,
                           selected: target.candidate.id == selectedTargetId,
@@ -345,6 +348,7 @@ class _TopPickChip extends StatelessWidget {
     required this.timeZoneId,
     required this.selected,
     this.onTap,
+    super.key,
   });
 
   final PlannedTarget target;
@@ -374,14 +378,19 @@ class _TopPickChip extends StatelessWidget {
         : TonightFormat.localClock(target.bestTime, timeZoneId);
 
     final String scoreText = '${target.bestScore.round()}';
-    final String semanticLabel = name != target.candidate.designation
-        ? '${target.candidate.designation} $name $timeText $scoreText'
-        : '${target.candidate.designation} $timeText $scoreText';
+    final String extraName = name == target.candidate.designation ? '' : name;
+    final String semanticLabel = l10n.tonightTopPickSemantics(
+      target.candidate.designation,
+      extraName,
+      timeText,
+      scoreText,
+    );
 
     return Semantics(
       button: true,
       selected: selected,
       label: semanticLabel,
+      onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,

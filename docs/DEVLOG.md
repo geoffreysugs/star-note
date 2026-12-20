@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 da7be39（補回語意點擊動作、前三推薦晶片語意 l10n 與無障礙測試強化）
+- 問題 1（`lib/features/shell/app_shell.dart`、`lib/features/tonight/tonight_summary_card.dart`）：`_RailUtilityTile` 與 `_TopPickChip` 的外層 `Semantics` 皆補上 `onTap: onTap`，避免 `excludeSemantics: true` 一併排除 `InkWell` 的 `SemanticsAction.tap`，讓螢幕閱讀器可正常雙擊啟動；`_TopPickChip` 補上 `ValueKey('tonight-top-pick-<id>')` 供語意測試定位。
+- 問題 2（`lib/l10n/app_en.arb`、`lib/l10n/app_zh.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/generated/`、`lib/features/tonight/tonight_summary_card.dart`）：新增 `tonightTopPickSemantics`（含 `designation`、`name`、`time`、`score` 參數），`_TopPickChip` 朗讀改走 l10n（`name` 與 `designation` 相同時傳空字串），重跑 `flutter gen-l10n`。
+- 問題 3（`test/ui/accessibility_test.dart`）：
+  - `Tab traverses AppShell navigation items cleanly` 改為逐一確認前 4 次（`AppSection.values.length`）Tab 焦點皆位於 `shell-rail` 內且第一站落在 `shell-nav-tonight`。
+  - `AppShell navigation exposes selected & button semantics` 新增 `shell-rail-journal` 與 `_TopPickChip` 的 `SemanticsAction.tap`、`flagsCollection.isButton` 及中英雙語標籤（「評分」／`score`）斷言。
+  - `TonightTargetRow shows numeric score and text difficulty (not color only)` 補上 M42 列內實際比對 `TonightFormat.difficultyLabel(score, l10n)` 文字標籤的斷言。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 951 項全過、`flutter build windows --debug` 成功。
+- 待注意：目前無待處理 open 審查，下一主線任務為 `T3.12〔簡單〕`（P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`）。
+
 ## 2026-12-20 — 處理審查 4ca6a13（夜空頁切換日期保留今晚提醒、中文規則名稱與 AppShell 太陽捷徑測試）
 - 問題 1（`lib/features/tonight/tonight_page.dart`）：`_TonightPageState` 新增 `_reminderPlan` 與 `_reminderPlanSiteId` 快取最後一份「今晚」計畫；切換地點、無地點或跨夜時自動清除，於夜空頁瀏覽其他日期時仍將今晚計畫傳入 `buildReminderInput`，避免提醒中心裡的「晴朗新月夜」與「天氣轉好」隨日期切換消失。
 - 問題 2（`lib/l10n/app_zh.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/generated/`）：`remindersRuleClearNewMoon` 由「明晚晴朗且接近新月」改為「今晚晴朗且接近新月」，並重跑 `flutter gen-l10n` 與現行今晚計畫評估一致。

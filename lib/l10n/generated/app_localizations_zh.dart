@@ -871,6 +871,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightTopPicksNone => '目前器材與天況下沒有達到可觀測門檻的目標。';
 
   @override
+  String tonightTopPickSemantics(
+    String designation,
+    String name,
+    String time,
+    String score,
+  ) {
+    return '$designation $name，最佳時間 $time，評分 $score';
+  }
+
+  @override
   String get tonightCategoryAll => '全部';
 
   @override
@@ -4441,6 +4451,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightTopPicksNone => '目前器材與天況下沒有達到可觀測門檻的目標。';
+
+  @override
+  String tonightTopPickSemantics(
+    String designation,
+    String name,
+    String time,
+    String score,
+  ) {
+    return '$designation $name，最佳時間 $time，評分 $score';
+  }
 
   @override
   String get tonightCategoryAll => '全部';

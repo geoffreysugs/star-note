@@ -1722,6 +1722,17 @@ abstract class AppLocalizations {
   /// **'No targets clear the visibility threshold with the current setup.'**
   String get tonightTopPicksNone;
 
+  /// Screen reader label for a top-pick target chip in the tonight summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'{designation} {name}, best at {time}, score {score}'**
+  String tonightTopPickSemantics(
+    String designation,
+    String name,
+    String time,
+    String score,
+  );
+
   /// Filter chip showing all target categories.
   ///
   /// In en, this message translates to:

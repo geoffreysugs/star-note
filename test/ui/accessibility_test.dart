@@ -44,8 +44,10 @@ import 'package:star_note/features/spectrum/spectrum_controller.dart';
 import 'package:star_note/features/spectrum/spectrum_page.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
+import 'package:star_note/features/tonight/tonight_format.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
 import 'package:star_note/features/tutorials/tutorials_page.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
 
 class _A11yDataSource implements TonightDataSource {
   _A11yDataSource(this.candidates);
@@ -531,17 +533,53 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Press Tab repeatedly and verify focus moves across distinct nodes.
+      bool isWithin(BuildContext focusContext, Finder ancestorFinder) {
+        final Element ancestor = tester.element(ancestorFinder);
+        if (focusContext == ancestor) {
+          return true;
+        }
+        bool found = false;
+        focusContext.visitAncestorElements((Element element) {
+          if (element == ancestor) {
+            found = true;
+            return false;
+          }
+          return true;
+        });
+        return found;
+      }
+
+      final Finder railFinder = find.byKey(
+        const ValueKey<String>('shell-rail'),
+      );
+      final Finder tonightNavFinder = find.byKey(
+        const ValueKey<String>('shell-nav-tonight'),
+      );
+
+      // Press Tab repeatedly and verify focus stays inside the navigation rail
+      // for all AppSection items first, starting with the tonight nav item.
       final Set<FocusNode> visited = <FocusNode>{};
-      for (int i = 0; i < 6; i++) {
+      for (int i = 0; i < AppSection.values.length; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
         final FocusNode? current = FocusManager.instance.primaryFocus;
-        if (current != null) {
-          visited.add(current);
+        expect(current, isNotNull);
+        expect(current!.context, isNotNull);
+        expect(
+          isWithin(current.context!, railFinder),
+          isTrue,
+          reason: 'Tab #$i focus should be inside shell-rail',
+        );
+        if (i == 0) {
+          expect(
+            isWithin(current.context!, tonightNavFinder),
+            isTrue,
+            reason: 'First Tab focus should land on shell-nav-tonight',
+          );
         }
+        visited.add(current);
       }
-      expect(visited.length, greaterThanOrEqualTo(4));
+      expect(visited.length, AppSection.values.length);
     });
   });
 
@@ -602,6 +640,42 @@ void main() {
       expect(solarNav, findsOneWidget);
       expect(tester.getSemantics(solarNav).label, isNotEmpty);
 
+      // Rail utility tiles keep tap action even with excludeSemantics: true.
+      final Finder journalRail = find.byKey(
+        const ValueKey<String>('shell-rail-journal'),
+      );
+      expect(journalRail, findsOneWidget);
+      final SemanticsData railData = tester
+          .getSemantics(journalRail)
+          .getSemanticsData();
+      expect(railData.hasAction(SemanticsAction.tap), isTrue);
+      expect(railData.flagsCollection.isButton, isTrue);
+
+      // Top-pick chips expose localized semantics and tap action.
+      final TonightPlan plan = b.tonight.value.plan!;
+      expect(plan.topRecommendations, isNotEmpty);
+      final String topId = plan.topRecommendations.first.candidate.id;
+      final Finder topChip = find.byKey(
+        ValueKey<String>('tonight-top-pick-$topId'),
+      );
+      expect(topChip, findsOneWidget);
+      final SemanticsData zhChipData = tester
+          .getSemantics(topChip)
+          .getSemanticsData();
+      expect(zhChipData.hasAction(SemanticsAction.tap), isTrue);
+      expect(zhChipData.flagsCollection.isButton, isTrue);
+      expect(zhChipData.label, contains('評分'));
+
+      // Verify English localization of top-pick chip semantics.
+      localeCtrl.select(const Locale('en'));
+      await tester.pumpAndSettle();
+      final SemanticsData enChipData = tester
+          .getSemantics(topChip)
+          .getSemanticsData();
+      expect(enChipData.hasAction(SemanticsAction.tap), isTrue);
+      expect(enChipData.flagsCollection.isButton, isTrue);
+      expect(enChipData.label, contains('score'));
+
       handle.dispose();
     });
 
@@ -650,7 +724,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Numeric score and plain-language label are both rendered inside the row.
+        // Numeric score and plain-language difficulty label are both rendered.
         expect(
           find.descendant(of: m42, matching: find.byType(Text)),
           findsWidgets,
@@ -662,6 +736,20 @@ void main() {
           (Text t) => t.data != null && RegExp(r'^\d{1,3}$').hasMatch(t.data!),
         );
         expect(hasNumericScore, isTrue);
+
+        final PlannedTarget m42Target = b.tonight.value.plan!.targets
+            .firstWhere((PlannedTarget t) => t.candidate.id == 'NGC1976');
+        final AppLocalizations l10n = AppLocalizations.of(tester.element(m42));
+        final String expectedDifficulty = TonightFormat.difficultyLabel(
+          m42Target.bestScore,
+          l10n,
+        );
+        expect(
+          texts.any((Text t) => t.data == expectedDifficulty),
+          isTrue,
+          reason:
+              'Expected difficulty label "$expectedDifficulty" inside M42 row',
+        );
       },
     );
   });

@@ -900,6 +900,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'No targets clear the visibility threshold with the current setup.';
 
   @override
+  String tonightTopPickSemantics(
+    String designation,
+    String name,
+    String time,
+    String score,
+  ) {
+    return '$designation $name, best at $time, score $score';
+  }
+
+  @override
   String get tonightCategoryAll => 'All';
 
   @override
