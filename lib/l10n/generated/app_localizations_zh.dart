@@ -4085,7 +4085,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skyPointerCalibrationHint => '請將手機在空中緩慢畫出 8 字形，以校正電子羅盤。';
 
   @override
-  String get skyPointerMagneticNote => '指南針採用磁北，各地磁偏角可能使方位誤差數度。';
+  String get skyPointerMagneticNote => '已依所在地磁偏角換算成真北；附近有金屬或磁鐵仍可能偏差。';
+
+  @override
+  String get skyPointerDeclinationLabel => '磁偏角';
+
+  @override
+  String skyPointerDeclinationApplied(String deg) {
+    return '$deg（已校正）';
+  }
 
   @override
   String get skyPointerSourceRotationVector => '陀螺儀＋指南針融合';
@@ -8204,7 +8212,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get skyPointerCalibrationHint => '請將手機在空中緩慢畫出 8 字形，以校正電子羅盤。';
 
   @override
-  String get skyPointerMagneticNote => '指南針採用磁北，各地磁偏角可能使方位誤差數度。';
+  String get skyPointerMagneticNote => '已依所在地磁偏角換算成真北；附近有金屬或磁鐵仍可能偏差。';
+
+  @override
+  String get skyPointerDeclinationLabel => '磁偏角';
+
+  @override
+  String skyPointerDeclinationApplied(String deg) {
+    return '$deg（已校正）';
+  }
 
   @override
   String get skyPointerSourceRotationVector => '陀螺儀＋指南針融合';

@@ -67,10 +67,12 @@ void main() {
       final OrientationReading a = OrientationReading.fromAim(
         azimuthDeg: 350,
         altitudeDeg: 20,
+        declinationDeg: -4.5,
       );
       final OrientationReading b = OrientationReading.fromAim(
         azimuthDeg: 10,
         altitudeDeg: 40,
+        declinationDeg: -4.5,
       );
       final OrientationReading mid = a.smoothedToward(b, 0.5);
       expect(
@@ -80,6 +82,43 @@ void main() {
       expect(mid.altitudeDeg, closeTo(30, 1.5));
       expect(mid.aimVector.length, closeTo(1.0, 1e-6));
       expect(mid.aimVector.dot(mid.screenUpVector), closeTo(0, 1e-6));
+      expect(mid.declinationDeg, closeTo(-4.5, 1e-9));
+    });
+
+    test('withDeclination rotates magnetic north to true north', () {
+      final OrientationReading magnetic = OrientationReading.fromAim(
+        azimuthDeg: 100,
+        altitudeDeg: 30,
+      );
+      final OrientationReading trueNorth = magnetic.withDeclination(10.0);
+      expect(trueNorth.azimuthDeg, closeTo(110.0, 0.01));
+      expect(trueNorth.altitudeDeg, closeTo(30.0, 1e-6));
+      expect(trueNorth.declinationDeg, closeTo(10.0, 1e-9));
+      // Orthonormality preserved after Up-axis rotation.
+      expect(trueNorth.aimVector.length, closeTo(1.0, 1e-6));
+      expect(
+        trueNorth.aimVector.dot(trueNorth.screenRightVector),
+        closeTo(0, 1e-6),
+      );
+      expect(
+        trueNorth.aimVector.dot(trueNorth.screenUpVector),
+        closeTo(0, 1e-6),
+      );
+
+      // Wraparound across north for positive and negative declination.
+      final OrientationReading wrappedPos = OrientationReading.fromAim(
+        azimuthDeg: 355,
+        altitudeDeg: 15,
+      ).withDeclination(10.0);
+      expect(wrappedPos.azimuthDeg, closeTo(5.0, 0.01));
+      expect(wrappedPos.altitudeDeg, closeTo(15.0, 1e-6));
+
+      final OrientationReading wrappedNeg = OrientationReading.fromAim(
+        azimuthDeg: 2,
+        altitudeDeg: 45,
+      ).withDeclination(-5.0);
+      expect(wrappedNeg.azimuthDeg, closeTo(357.0, 0.01));
+      expect(wrappedNeg.altitudeDeg, closeTo(45.0, 1e-6));
     });
   });
 
@@ -169,7 +208,23 @@ void main() {
       expect(parsed!.accuracy, OrientationAccuracy.high);
       expect(parsed.source, OrientationSensorSource.rotationVector);
       expect(parsed.timestampMs, 123456789);
+      expect(parsed.azimuthDeg, closeTo(120, 1e-6));
       expect(parsed.altitudeDeg, closeTo(45, 1e-6));
+      expect(parsed.declinationDeg, isNull);
+
+      final OrientationReading? withDecl = AndroidOrientationSensor.parseEvent(
+        <String, Object?>{
+          'matrix': valid.rotationMatrix,
+          'accuracy': 3,
+          'source': 'rotation_vector',
+          'timestampMs': 123456789,
+          'declinationDeg': -4.5,
+        },
+      );
+      expect(withDecl, isNotNull);
+      expect(withDecl!.azimuthDeg, closeTo(115.5, 0.01));
+      expect(withDecl.altitudeDeg, closeTo(45, 1e-6));
+      expect(withDecl.declinationDeg, closeTo(-4.5, 1e-9));
 
       expect(AndroidOrientationSensor.parseEvent('bad'), isNull);
       expect(

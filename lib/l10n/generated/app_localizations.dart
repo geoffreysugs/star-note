@@ -7493,11 +7493,23 @@ abstract class AppLocalizations {
   /// **'Move the phone slowly in a figure-8 to calibrate the compass.'**
   String get skyPointerCalibrationHint;
 
-  /// Disclosure about magnetic vs true north.
+  /// Disclosure about true-north declination correction and magnetic interference.
   ///
   /// In en, this message translates to:
-  /// **'Compass headings use magnetic north; local declination may shift azimuth by a few degrees.'**
+  /// **'Headings are converted to true north using local magnetic declination; nearby metal or magnets can still cause drift.'**
   String get skyPointerMagneticNote;
+
+  /// Ledger row label for local magnetic declination.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic declination'**
+  String get skyPointerDeclinationLabel;
+
+  /// Ledger value showing the applied magnetic declination angle.
+  ///
+  /// In en, this message translates to:
+  /// **'{deg} (applied)'**
+  String skyPointerDeclinationApplied(String deg);
 
   /// Label for Android TYPE_ROTATION_VECTOR source.
   ///

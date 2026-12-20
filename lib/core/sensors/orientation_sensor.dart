@@ -130,6 +130,7 @@ class OrientationReading {
     required this.accuracy,
     required this.source,
     required this.timestampMs,
+    this.declinationDeg,
   }) : assert(rotationMatrix.length == 9);
 
   /// Builds a level, zero-roll reading aiming the back of the phone at
@@ -140,6 +141,7 @@ class OrientationReading {
     OrientationAccuracy accuracy = OrientationAccuracy.high,
     OrientationSensorSource source = OrientationSensorSource.simulated,
     int timestampMs = 0,
+    double? declinationDeg,
   }) {
     final EnuVector aim = EnuVector.fromHorizontal(
       azimuthDeg: azimuthDeg,
@@ -171,6 +173,7 @@ class OrientationReading {
       accuracy: accuracy,
       source: source,
       timestampMs: timestampMs,
+      declinationDeg: declinationDeg,
     );
   }
 
@@ -180,6 +183,11 @@ class OrientationReading {
   final OrientationAccuracy accuracy;
   final OrientationSensorSource source;
   final int timestampMs;
+
+  /// Local magnetic declination in degrees (east positive) that was applied to
+  /// convert this reading from magnetic north to true north, or `null` when no
+  /// declination correction was supplied.
+  final double? declinationDeg;
 
   /// Back-camera aiming direction (`-Z` device axis) in world ENU.
   EnuVector get aimVector => EnuVector(
@@ -202,11 +210,30 @@ class OrientationReading {
     rotationMatrix[7],
   ).normalized();
 
-  /// Magnetic azimuth the phone back is pointing toward, `[0, 360)`.
+  /// Azimuth the phone back is pointing toward, `[0, 360)` (true north when
+  /// [declinationDeg] has been applied).
   double get azimuthDeg => aimVector.azimuthDeg;
 
   /// Altitude above horizon the phone back is pointing toward, `[-90, 90]`.
   double get altitudeDeg => aimVector.altitudeDeg;
+
+  /// Returns a copy of this reading rotated around the Up axis from magnetic
+  /// north to true north by [declinationDeg] (east positive).
+  OrientationReading withDeclination(double declinationDeg) {
+    if (!declinationDeg.isFinite) {
+      return this;
+    }
+    return OrientationReading(
+      rotationMatrix: SkyPointerMath.applyDeclination(
+        rotationMatrix,
+        declinationDeg,
+      ),
+      accuracy: accuracy,
+      source: source,
+      timestampMs: timestampMs,
+      declinationDeg: declinationDeg,
+    );
+  }
 
   /// Smoothly blends this reading toward [next] with factor [alpha] in `(0, 1]`.
   OrientationReading smoothedToward(OrientationReading next, double alpha) {
@@ -240,6 +267,7 @@ class OrientationReading {
       accuracy: next.accuracy,
       source: next.source,
       timestampMs: next.timestampMs,
+      declinationDeg: next.declinationDeg,
     );
   }
 }
@@ -310,6 +338,36 @@ abstract final class SkyPointerMath {
     return math.acos(a.dot(b).clamp(-1.0, 1.0)) * 180.0 / math.pi;
   }
 
+  /// Rotates a row-major 3×3 device-to-ENU rotation matrix around the Up axis
+  /// by [declinationDeg] (east positive) so magnetic north becomes true north.
+  ///
+  /// For each column `(E, N, U)`:
+  /// `E' = E·cos(D) + N·sin(D)`, `N' = N·cos(D) − E·sin(D)`, `U' = U`,
+  /// increasing azimuth by `D` (`trueAz = magneticAz + D`).
+  static List<double> applyDeclination(
+    List<double> rotationMatrix,
+    double declinationDeg,
+  ) {
+    assert(rotationMatrix.length == 9);
+    if (!declinationDeg.isFinite || declinationDeg == 0.0) {
+      return List<double>.of(rotationMatrix, growable: false);
+    }
+    final double rad = declinationDeg * math.pi / 180.0;
+    final double cosD = math.cos(rad);
+    final double sinD = math.sin(rad);
+    return <double>[
+      rotationMatrix[0] * cosD + rotationMatrix[3] * sinD,
+      rotationMatrix[1] * cosD + rotationMatrix[4] * sinD,
+      rotationMatrix[2] * cosD + rotationMatrix[5] * sinD,
+      rotationMatrix[3] * cosD - rotationMatrix[0] * sinD,
+      rotationMatrix[4] * cosD - rotationMatrix[1] * sinD,
+      rotationMatrix[5] * cosD - rotationMatrix[2] * sinD,
+      rotationMatrix[6],
+      rotationMatrix[7],
+      rotationMatrix[8],
+    ];
+  }
+
   /// Projects a sky target at `(targetAzimuthDeg, targetAltitudeDeg)` onto the
   /// phone screen plane described by [reading].
   static SkyPointerGuidance computeGuidance({
@@ -350,7 +408,15 @@ abstract class OrientationSensor {
   bool get isSupported;
 
   /// Broadcast stream of fused orientation snapshots.
-  Stream<OrientationReading> get readings;
+  ///
+  /// When [latitudeDeg] and [longitudeDeg] are provided, platform sensors use
+  /// them to compute local magnetic declination so readings are referenced to
+  /// true north.
+  Stream<OrientationReading> readings({
+    double? latitudeDeg,
+    double? longitudeDeg,
+    double elevationM = 0.0,
+  });
 }
 
 /// Fallback sensor implementation for platforms without gyro/compass (e.g. Windows).
@@ -361,8 +427,11 @@ class UnsupportedOrientationSensor implements OrientationSensor {
   bool get isSupported => false;
 
   @override
-  Stream<OrientationReading> get readings =>
-      const Stream<OrientationReading>.empty();
+  Stream<OrientationReading> readings({
+    double? latitudeDeg,
+    double? longitudeDeg,
+    double elevationM = 0.0,
+  }) => const Stream<OrientationReading>.empty();
 }
 
 /// Android [OrientationSensor] backed by `MainActivity`'s
@@ -380,20 +449,33 @@ class AndroidOrientationSensor implements OrientationSensor {
   /// Optional test override for [isSupported].
   final bool? supportedOverride;
 
-  Stream<OrientationReading>? _cached;
-
   @override
   bool get isSupported =>
       supportedOverride ??
       (!kIsWeb && defaultTargetPlatform == TargetPlatform.android);
 
   @override
-  Stream<OrientationReading> get readings {
+  Stream<OrientationReading> readings({
+    double? latitudeDeg,
+    double? longitudeDeg,
+    double elevationM = 0.0,
+  }) {
     if (!isSupported) {
       return const Stream<OrientationReading>.empty();
     }
-    return _cached ??= _channel
-        .receiveBroadcastStream()
+    final Map<String, Object?>? args =
+        (latitudeDeg != null &&
+            longitudeDeg != null &&
+            latitudeDeg.isFinite &&
+            longitudeDeg.isFinite)
+        ? <String, Object?>{
+            'latitudeDeg': latitudeDeg,
+            'longitudeDeg': longitudeDeg,
+            'elevationM': elevationM.isFinite ? elevationM : 0.0,
+          }
+        : null;
+    return _channel
+        .receiveBroadcastStream(args)
         .map(parseEvent)
         .where((OrientationReading? r) => r != null)
         .cast<OrientationReading>();
@@ -401,8 +483,9 @@ class AndroidOrientationSensor implements OrientationSensor {
 
   /// Parses one raw platform event map into an [OrientationReading].
   ///
-  /// Returns `null` when malformed so transient corrupt events never break
-  /// the live UI stream.
+  /// When `declinationDeg` is present and finite, the rotation matrix is
+  /// rotated around Up from magnetic north to true north. Returns `null` when
+  /// malformed so transient corrupt events never break the live UI stream.
   static OrientationReading? parseEvent(Object? event) {
     if (event is! Map<Object?, Object?>) {
       return null;
@@ -424,12 +507,21 @@ class AndroidOrientationSensor implements OrientationSensor {
     final String? sourceStr = rawSource is String ? rawSource : null;
     final Object? rawTimestamp = event['timestampMs'];
     final int timestampMs = rawTimestamp is num ? rawTimestamp.toInt() : 0;
+    final Object? rawDeclination = event['declinationDeg'];
+    final double? declinationDeg =
+        rawDeclination is num && rawDeclination.toDouble().isFinite
+        ? rawDeclination.toDouble()
+        : null;
+    final List<double> correctedMatrix = declinationDeg != null
+        ? SkyPointerMath.applyDeclination(matrix, declinationDeg)
+        : matrix;
 
     return OrientationReading(
-      rotationMatrix: matrix,
+      rotationMatrix: correctedMatrix,
       accuracy: OrientationAccuracy.fromAndroidAccuracy(accuracyInt),
       source: OrientationSensorSource.fromName(sourceStr),
       timestampMs: timestampMs,
+      declinationDeg: declinationDeg,
     );
   }
 }

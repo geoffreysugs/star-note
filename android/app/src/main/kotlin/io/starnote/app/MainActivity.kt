@@ -6,9 +6,13 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.GeomagneticField
 import android.hardware.Sensor
+import android.hardware.GeomagneticField
 import android.hardware.SensorEvent
+import android.hardware.GeomagneticField
 import android.hardware.SensorEventListener
+import android.hardware.GeomagneticField
 import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
@@ -98,6 +102,7 @@ class MainActivity : FlutterActivity() {
     private var lastAccelAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
     private var lastMagAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
     private var lastOrientationEmitMs = 0L
+    private var currentDeclinationDeg: Double? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -205,7 +210,7 @@ class MainActivity : FlutterActivity() {
                 override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
                     stopOrientationUpdates()
                     if (events == null) return
-                    startOrientationUpdates(events)
+                    startOrientationUpdates(arguments, events)
                 }
 
                 override fun onCancel(arguments: Any?) {
@@ -214,7 +219,28 @@ class MainActivity : FlutterActivity() {
             })
     }
 
-    private fun startOrientationUpdates(events: EventChannel.EventSink) {
+    private fun computeDeclinationDeg(arguments: Any?): Double? {
+        val map = arguments as? Map<*, *> ?: return null
+        val lat = (map["latitudeDeg"] as? Number)?.toDouble() ?: return null
+        val lon = (map["longitudeDeg"] as? Number)?.toDouble() ?: return null
+        val elev = (map["elevationM"] as? Number)?.toDouble() ?: 0.0
+        if (!lat.isFinite() || !lon.isFinite() || !elev.isFinite()) return null
+        if (lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0) return null
+        return try {
+            val field = GeomagneticField(
+                lat.toFloat(),
+                lon.toFloat(),
+                elev.toFloat(),
+                System.currentTimeMillis(),
+            )
+            val decl = field.declination.toDouble()
+            if (decl.isFinite()) decl else null
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun startOrientationUpdates(arguments: Any?, events: EventChannel.EventSink) {
         val manager = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
         if (manager == null) {
             events.error("unavailable", "SensorManager unavailable", null)
@@ -225,6 +251,7 @@ class MainActivity : FlutterActivity() {
         lastOrientationEmitMs = 0L
         hasAccelValues = false
         hasMagValues = false
+        currentDeclinationDeg = computeDeclinationDeg(arguments)
 
         val rotationVector = manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
         if (rotationVector != null) {
@@ -250,10 +277,12 @@ class MainActivity : FlutterActivity() {
                     when (event.sensor.type) {
                         Sensor.TYPE_ACCELEROMETER -> {
                             System.arraycopy(event.values, 0, lastAccelValues, 0, 3)
+                            lastAccelAccuracy = event.accuracy
                             hasAccelValues = true
                         }
                         Sensor.TYPE_MAGNETIC_FIELD -> {
                             System.arraycopy(event.values, 0, lastMagValues, 0, 3)
+                            lastMagAccuracy = event.accuracy
                             hasMagValues = true
                         }
                     }
@@ -283,6 +312,7 @@ class MainActivity : FlutterActivity() {
         }
 
         orientationSink = null
+        currentDeclinationDeg = null
         events.error("unavailable", "No orientation sensor available", null)
     }
 
@@ -290,6 +320,7 @@ class MainActivity : FlutterActivity() {
         var currentAccuracy = SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM
         return object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
+                currentAccuracy = event.accuracy
                 SensorManager.getRotationMatrixFromVector(rawRotationMatrix, event.values)
                 emitRemappedOrientation(currentAccuracy, sourceName)
             }
@@ -329,14 +360,13 @@ class MainActivity : FlutterActivity() {
         for (i in 0 until 9) {
             list.add(remapped[i].toDouble())
         }
-        sink.success(
-            mapOf(
-                "matrix" to list,
-                "accuracy" to accuracy,
-                "source" to sourceName,
-                "timestampMs" to System.currentTimeMillis(),
-            ),
-        )
+        val payload = HashMap<String, Any?>(5)
+        payload["matrix"] = list
+        payload["accuracy"] = accuracy
+        payload["source"] = sourceName
+        payload["timestampMs"] = System.currentTimeMillis()
+        currentDeclinationDeg?.let { payload["declinationDeg"] = it }
+        sink.success(payload)
     }
 
     @Suppress("DEPRECATION")
@@ -360,6 +390,7 @@ class MainActivity : FlutterActivity() {
         }
         orientationListener = null
         orientationSink = null
+        currentDeclinationDeg = null
     }
 
     private fun handlePickSharedList(maxBytes: Long, result: MethodChannel.Result) {

@@ -23,11 +23,24 @@ class _FakeOrientationSensor implements OrientationSensor {
   @override
   bool get isSupported => true;
 
+  double? lastLatitudeDeg;
+  double? lastLongitudeDeg;
+  double? lastElevationM;
+
   final StreamController<OrientationReading> _controller =
       StreamController<OrientationReading>.broadcast();
 
   @override
-  Stream<OrientationReading> get readings => _controller.stream;
+  Stream<OrientationReading> readings({
+    double? latitudeDeg,
+    double? longitudeDeg,
+    double elevationM = 0.0,
+  }) {
+    lastLatitudeDeg = latitudeDeg;
+    lastLongitudeDeg = longitudeDeg;
+    lastElevationM = elevationM;
+    return _controller.stream;
+  }
 
   void emit(OrientationReading reading) {
     _controller.add(reading);
@@ -167,13 +180,20 @@ void main() {
       ),
     );
 
-    // Emit initial reading pointing away from target with low accuracy.
+    // Verify site coordinates were passed to the sensor for declination.
+    expect(sensor.lastLatitudeDeg, closeTo(f.plan.site.latitudeDeg, 1e-6));
+    expect(sensor.lastLongitudeDeg, closeTo(f.plan.site.longitudeDeg, 1e-6));
+    expect(sensor.lastElevationM, closeTo(f.plan.site.elevationM, 1e-6));
+
+    // Emit initial reading pointing away from target with low accuracy and
+    // applied magnetic declination.
     sensor.emit(
       OrientationReading.fromAim(
         azimuthDeg: 150,
         altitudeDeg: 30,
         accuracy: OrientationAccuracy.low,
         source: OrientationSensorSource.rotationVector,
+        declinationDeg: -4.5,
       ),
     );
     await tester.pumpAndSettle();
@@ -182,12 +202,23 @@ void main() {
       find.byKey(const ValueKey<String>('sky-pointer-calibration')),
       findsOneWidget,
     );
+    expect(
+      find.byKey(const ValueKey<String>('sky-pointer-declination')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('−4.5° (applied)'), findsOneWidget);
     expect(find.textContaining('Turn right'), findsOneWidget);
     expect(find.textContaining('Raise'), findsOneWidget);
 
     // Emit locked-on readings until smoothed vector enters 5° tolerance.
     for (int i = 0; i < 20; i++) {
-      sensor.emit(OrientationReading.fromAim(azimuthDeg: 180, altitudeDeg: 45));
+      sensor.emit(
+        OrientationReading.fromAim(
+          azimuthDeg: 180,
+          altitudeDeg: 45,
+          declinationDeg: -4.5,
+        ),
+      );
     }
     await tester.pumpAndSettle();
 
@@ -196,6 +227,10 @@ void main() {
       findsNothing,
     );
     expect(find.text('On target'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('sky-pointer-declination')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('shows behind-observer and below-horizon warnings', (
@@ -318,7 +353,13 @@ void main() {
         ),
       ),
     );
-    sensor.emit(OrientationReading.fromAim(azimuthDeg: 155, altitudeDeg: 32));
+    sensor.emit(
+      OrientationReading.fromAim(
+        azimuthDeg: 155,
+        altitudeDeg: 32,
+        declinationDeg: -4.5,
+      ),
+    );
     await tester.pumpAndSettle();
 
     final RenderRepaintBoundary boundary =

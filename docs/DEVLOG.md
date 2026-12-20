@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 f3e7218（T4.9 手機指天：磁偏角真北校正與感測器精度即時更新）
+- **問題 1（中）方位由磁北換算成真北**：
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`：`io.starnote/orientation` `onListen(arguments)` 讀取 Dart 端傳入的 `latitudeDeg`／`longitudeDeg`／`elevationM`，以 Android 內建 `android.hardware.GeomagneticField` 計算當地磁偏角（東偏為正，度），在每筆事件帶上 `declinationDeg`，並於 `stopOrientationUpdates` 清除。
+  - `lib/core/sensors/orientation_sensor.dart`：`OrientationSensor.readings` 改為接收可選地點座標（`latitudeDeg`／`longitudeDeg`／`elevationM`），`AndroidOrientationSensor` 透過 `EventChannel.receiveBroadcastStream(args)` 傳給原生端；新增 `SkyPointerMath.applyDeclination` 與 `OrientationReading.withDeclination`／`declinationDeg`（對旋轉矩陣每欄 `(E, N, U)` 繞 Up 軸旋轉 `E' = E·cosD + N·sinD`、`N' = N·cosD − E·sinD`、`U' = U`），`parseEvent` 讀到有限 `declinationDeg` 即換算成真北、缺欄時視為 0，`smoothedToward` 保留 `declinationDeg`。
+  - `lib/features/pointer/sky_pointer_page.dart`：訂閱感測器時傳入 `plan.site` 經緯度與海拔；有 `declinationDeg` 時於座標帳本顯示「磁偏角 ±x.x°（已校正）」；三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）更新 `skyPointerMagneticNote` 並補齊 `skyPointerDeclinationLabel`／`skyPointerDeclinationApplied`（已執行 `flutter gen-l10n`）。
+  - `test/core/sensors/orientation_sensor_test.dart` 與 `test/features/pointer/sky_pointer_page_test.dart`：新增 `withDeclination`（含 100°+10°→110°、跨北 355°+10° 與 2°−5°、仰角與正交性不變）、`parseEvent` 含 `-4.5°` 與缺欄測試、`smoothedToward` 保留磁偏角測試，以及 `SkyPointerPage` 傳遞地點座標與顯示磁偏角列／紅光零綠藍測試。
+- **問題 2（低）精度只靠 `onAccuracyChanged`**：
+  - `MainActivity.kt`：`createRotationVectorListener` 與加速度計＋磁力計回退監聽器改在 `onSensorChanged` 直接以 `event.accuracy` 更新 `currentAccuracy`／`lastAccelAccuracy`／`lastMagAccuracy`，並保留 `onAccuracyChanged` 作為補充（原生感測器行為無法以 Dart 單元測試模擬，實機確認時一併檢查）。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1098 項全過、`flutter build windows --debug` 成功（APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證）。
+- **待注意**：Android 實機確認 `GeomagneticField` 磁偏角校正與 `event.accuracy` 8 字形校正提示觸發／解除；下一個主線任務為 `T4.10` 地平線掃描。
+
 ## 2026-12-21 — T4.9〔簡單〕手機指天（陀螺儀＋指南針方向箭頭）
 - **純 Dart 感測器抽象與球面幾何（`lib/core/sensors/`）**：
   - `orientation_sensor.dart`：定義 `EnuVector`、`OrientationReading`（3×3 ENU 旋轉矩陣，手機 `-Z` 背面軸對準夜空以避免天頂萬向節鎖）、`OrientationAccuracy`、`OrientationSensorSource`、`SkyPointerMath`（最短方位角差、大圓角距、螢幕平面箭頭角度、對準閾值 5°、背面目標判斷與向量平滑濾波）、`OrientationSensor`／`UnsupportedOrientationSensor` 與 `AndroidOrientationSensor`（解析 `io.starnote/orientation` EventChannel，對畸形或 NaN 事件靜默略過）。

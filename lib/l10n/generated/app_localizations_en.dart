@@ -4328,7 +4328,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skyPointerMagneticNote =>
-      'Compass headings use magnetic north; local declination may shift azimuth by a few degrees.';
+      'Headings are converted to true north using local magnetic declination; nearby metal or magnets can still cause drift.';
+
+  @override
+  String get skyPointerDeclinationLabel => 'Magnetic declination';
+
+  @override
+  String skyPointerDeclinationApplied(String deg) {
+    return '$deg (applied)';
+  }
 
   @override
   String get skyPointerSourceRotationVector => 'Gyro + compass fusion';

@@ -75,16 +75,22 @@ class _SkyPointerPageState extends State<SkyPointerPage> {
     );
 
     if (_sensor.isSupported) {
-      _subscription = _sensor.readings.listen(
-        _onSensorReading,
-        onError: (Object _) {
-          if (!mounted) return;
-          setState(() {
-            _sensorUnavailable = true;
-          });
-        },
-        cancelOnError: false,
-      );
+      _subscription = _sensor
+          .readings(
+            latitudeDeg: widget.plan.site.latitudeDeg,
+            longitudeDeg: widget.plan.site.longitudeDeg,
+            elevationM: widget.plan.site.elevationM,
+          )
+          .listen(
+            _onSensorReading,
+            onError: (Object _) {
+              if (!mounted) return;
+              setState(() {
+                _sensorUnavailable = true;
+              });
+            },
+            cancelOnError: false,
+          );
     } else {
       _sensorUnavailable = true;
     }
@@ -455,6 +461,20 @@ class _SkyPointerPageState extends State<SkyPointerPage> {
                           palette: p,
                           mono: sn.figures(size: 13),
                         ),
+                        if (reading.declinationDeg != null) ...<Widget>[
+                          Divider(height: 1, thickness: 1, color: p.rule),
+                          _LedgerRow(
+                            key: const ValueKey<String>(
+                              'sky-pointer-declination',
+                            ),
+                            label: l10n.skyPointerDeclinationLabel,
+                            value: l10n.skyPointerDeclinationApplied(
+                              SkyFormat.signedDeg(reading.declinationDeg!),
+                            ),
+                            palette: p,
+                            mono: sn.figures(size: 13),
+                          ),
+                        ],
                       ],
                     ],
                   ),
@@ -571,6 +591,7 @@ class _LedgerRow extends StatelessWidget {
     required this.palette,
     required this.mono,
     this.valueColor,
+    super.key,
   });
 
   final String label;

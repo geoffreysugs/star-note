@@ -5873,9 +5873,22 @@
   "@skyPointerCalibrationHint": {
     "description": "Calibration guidance shown when sensor accuracy is low or unreliable."
   },
-  "skyPointerMagneticNote": "Compass headings use magnetic north; local declination may shift azimuth by a few degrees.",
+  "skyPointerMagneticNote": "Headings are converted to true north using local magnetic declination; nearby metal or magnets can still cause drift.",
   "@skyPointerMagneticNote": {
-    "description": "Disclosure about magnetic vs true north."
+    "description": "Disclosure about true-north declination correction and magnetic interference."
+  },
+  "skyPointerDeclinationLabel": "Magnetic declination",
+  "@skyPointerDeclinationLabel": {
+    "description": "Ledger row label for local magnetic declination."
+  },
+  "skyPointerDeclinationApplied": "{deg} (applied)",
+  "@skyPointerDeclinationApplied": {
+    "description": "Ledger value showing the applied magnetic declination angle.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
   },
   "skyPointerSourceRotationVector": "Gyro + compass fusion",
   "@skyPointerSourceRotationVector": {
