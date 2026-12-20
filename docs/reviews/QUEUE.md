@@ -93,5 +93,5 @@
 - [x] 210897f 處理審查 5840694（lib/core/journal/journal_entry.dart 將 _toUtcMillis 移至 deriveObservingDate 文件註解上方） → 2026-12-20-210897f.md
 - [x] b257f58 處理審查 f2d8931（utcForNightClock 選較近日曆日、quickLog 防連點、journal 測試時區改 Europe/Berlin；scripts/autopilot.ps1 $AgyArg 允許多段相連參數） [debug] → 2026-12-20-b257f58.md
 - [x] ca31647 處理審查 12eebe8（herschel_400.dart 檔頭如實註明 Wikipedia 缺列尚未核對 AL 清單，並於 BLOCKERS 新增 B19） → 2026-12-20-ca31647.md
-- [ ] 909041e 處理審查 b257f58（utcForNightClock 改依觀測種類決定 12:00／06:00 日曆日分界，移除 nearUtc）
-- [ ] cbe626c T3.4b 成就與統計頁 UI（journal_achievements_page.dart、日誌頁入口、中英 ARB、6 項測試含 360dp 145% 與紅光逐像素）
+- [x] 909041e 處理審查 b257f58（utcForNightClock 改依觀測種類決定 12:00／06:00 日曆日分界，移除 nearUtc） → 2026-12-20-909041e.md
+- [x] cbe626c T3.4b 成就與統計頁 UI（journal_achievements_page.dart、日誌頁入口、中英 ARB、6 項測試含 360dp 145% 與紅光逐像素） → 2026-12-20-cbe626c.md
