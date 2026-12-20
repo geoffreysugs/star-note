@@ -3877,6 +3877,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get recommendationsReasonRevisit => '適合重看';
+
+  @override
+  String get nlpQueryHint => '試著輸入「這週末在合歡山拍星雲」「明天白天看太陽」';
+
+  @override
+  String get nlpQueryLabel => '自然語言輸入';
+
+  @override
+  String get nlpQuerySubmit => '查詢';
+
+  @override
+  String get nlpQueryClear => '清除輸入';
+
+  @override
+  String get nlpQueryResolving => '解析條件與地點中…';
+
+  @override
+  String nlpQueryApplied(String summary) {
+    return '已套用：$summary';
+  }
+
+  @override
+  String get nlpQueryAiTag => '由 AI 解析';
+
+  @override
+  String get nlpQueryOsmAttribution => '© OpenStreetMap';
+
+  @override
+  String get nlpQueryUnrecognized =>
+      '無法解析這句話。可以指定時間、地點或目標，例如「下週六在合歡山拍星雲」「明天白天」。';
+
+  @override
+  String nlpQueryPlaceNotFound(String place) {
+    return '找不到「$place」，已先套用其餘條件。';
+  }
+
+  @override
+  String nlpQueryPlaceSearchFailed(String place) {
+    return '地名查詢暫時失敗（$place），請檢查網路或手動選地點。';
+  }
+
+  @override
+  String get nlpQueryAiFailed => 'AI 解析暫時無法使用，請改用簡短的時間、地點或目標類型。';
+
+  @override
+  String get nlpQueryDismiss => '關閉提示';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7751,4 +7797,50 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get recommendationsReasonRevisit => '適合重看';
+
+  @override
+  String get nlpQueryHint => '試著輸入「這週末在合歡山拍星雲」「明天白天看太陽」';
+
+  @override
+  String get nlpQueryLabel => '自然語言輸入';
+
+  @override
+  String get nlpQuerySubmit => '查詢';
+
+  @override
+  String get nlpQueryClear => '清除輸入';
+
+  @override
+  String get nlpQueryResolving => '解析條件與地點中…';
+
+  @override
+  String nlpQueryApplied(String summary) {
+    return '已套用：$summary';
+  }
+
+  @override
+  String get nlpQueryAiTag => '由 AI 解析';
+
+  @override
+  String get nlpQueryOsmAttribution => '© OpenStreetMap';
+
+  @override
+  String get nlpQueryUnrecognized =>
+      '無法解析這句話。可以指定時間、地點或目標，例如「下週六在合歡山拍星雲」「明天白天」。';
+
+  @override
+  String nlpQueryPlaceNotFound(String place) {
+    return '找不到「$place」，已先套用其餘條件。';
+  }
+
+  @override
+  String nlpQueryPlaceSearchFailed(String place) {
+    return '地名查詢暫時失敗（$place），請檢查網路或手動選地點。';
+  }
+
+  @override
+  String get nlpQueryAiFailed => 'AI 解析暫時無法使用，請改用簡短的時間、地點或目標類型。';
+
+  @override
+  String get nlpQueryDismiss => '關閉提示';
 }

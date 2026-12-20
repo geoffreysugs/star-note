@@ -2,6 +2,27 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.5 自然語言輸入
+- **自然語言解析核心（`lib/core/nlp/`）**：
+  - `nlp_models.dart` 定義 `ObservingModuleIntent`（`nightSky`／`solar`／`spectrum`）、`TimeOfDayIntent`、`ParseSource`、`ParseConfidence`、`ParsedObservingQuery`、`PlaceResolutionSource`、`QueryResolutionStatus` 與 `ResolvedObservingQuery`。
+  - `rule_parser.dart` 實作離線 `ObservingQueryRuleParser`：支援繁中（含常見簡體變體）與英文之相對日期（今晚／明晚／明天白天／後天／大後天／昨晚／N天後、tonight／tomorrow daytime／in N days）、週末（這週末／下週末、this/next weekend）、星期（這／本／下週一至日、this/next weekday）、明確日期（`YYYY-MM-DD`、`M月D日`、`Dec 25` 等並拒絕如 `2026-02-30` 之無效日期）、白天／太陽／光譜／夜空模組、五大目標分類與行星／星表編號（`M1`–`M110`、`NGC`/`IC`/`C`）、已儲存地點優先比對、中英介系詞地名（在／去／到／於、in／at／from／near）與精簡中文地名（如「今晚合歡山拍星雲」），並於殘餘未解析詞彙時標記 `needsAiFallback`。
+  - `ai_query_parser.dart` 實作 `AiObservingQueryParser`：僅在規則無法完整解析且使用者有設 Claude API 金鑰時呼叫 `ClaudeClient`（`fastModel`、`maxTokens: 256`），`[ENGINE_DATA]` 僅含參考日期與星期，絕不送出已儲存地點名稱或座標；嚴格驗證回傳 JSON 與日期範圍（±10 年）。
+  - `observing_query_service.dart` 實作 `ObservingQueryService`：串接規則解析、選用 AI 回退、已儲存地點優先比對與 `NominatimPlaceSearch` + `TimeZoneGrid`（失敗時退回經度航海時區），全程回傳型別化結果不拋例外至介面。
+- **首頁自然語言輸入列（`lib/features/tonight/natural_query_bar.dart`、`tonight_page.dart`、`lib/l10n/`）**：
+  - 於 `TonightPage` 頂部（含未設地點狀態與主清單頂部）加入細線框 `NaturalQueryBar`，支援 Enter 送出、清除與解析狀態／摘要橫幅。
+  - 套用日期、地點（Nominatim 結果明確顯示 `© OpenStreetMap` 並加入選取）、夜空分類，或切換至太陽（維持 `SolarSafetyGate` 強制檢查）與光譜分頁。
+  - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 13 組鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階層次清楚（細線 `1px solid p.rule` 與 `p.surface` 底色，無陰影漸層）。
+  - [x] 僅單一黃銅強調色（送出按鈕與 AI 標籤），錯誤使用訊號色 `p.signal`。
+  - [x] 無純裝飾元素、無 emoji 或驚嘆號。
+  - [x] 數字／日期 ISO 與標籤使用等寬字體（`StarNoteTheme.figures`）。
+  - [x] 符合觀測手帖風格，不似 AI 套版。
+  - [x] 紅光模式零綠藍逐像素驗證通過（`natural_query_bar_test.dart` 與 `design_audit_test.dart`）。
+  - [x] 360dp／145% 字級（中英雙語）與 1440px 桌機皆通過無溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1062 項全過（新增 25 項）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.8`〔簡單〕Windows 地平線遮蔽編輯（`T4.6`／`T4.7` 屬 `〔支線:content〕`）。
+
 ## 2026-12-21 — 處理審查 eb42965（AI 推薦理由數字核對、移除不可見目標回退與不實高分標籤）
 - **問題 1（AI 推薦理由數字核對，`lib/core/ai/recommendation_ai.dart`）**：
   - 新增 `RecommendationAiService.buildFacts` 由同批推薦與 `TonightPlan` 建出 `EngineFactsIndex`（各目標最高仰角、星等與 SQM、目標評分與整晚評分、月照百分比、Bortle 等級與各目標最佳當地時刻）。

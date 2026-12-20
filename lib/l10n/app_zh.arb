@@ -1171,5 +1171,18 @@
   "recommendationsReasonFavoriteCategory": "符合偏好分類",
   "recommendationsReasonHighScore": "今晚評分高",
   "recommendationsReasonOptimalAltitude": "仰角理想",
-  "recommendationsReasonRevisit": "適合重看"
+  "recommendationsReasonRevisit": "適合重看",
+  "nlpQueryHint": "試著輸入「這週末在合歡山拍星雲」「明天白天看太陽」",
+  "nlpQueryLabel": "自然語言輸入",
+  "nlpQuerySubmit": "查詢",
+  "nlpQueryClear": "清除輸入",
+  "nlpQueryResolving": "解析條件與地點中…",
+  "nlpQueryApplied": "已套用：{summary}",
+  "nlpQueryAiTag": "由 AI 解析",
+  "nlpQueryOsmAttribution": "© OpenStreetMap",
+  "nlpQueryUnrecognized": "無法解析這句話。可以指定時間、地點或目標，例如「下週六在合歡山拍星雲」「明天白天」。",
+  "nlpQueryPlaceNotFound": "找不到「{place}」，已先套用其餘條件。",
+  "nlpQueryPlaceSearchFailed": "地名查詢暫時失敗（{place}），請檢查網路或手動選地點。",
+  "nlpQueryAiFailed": "AI 解析暫時無法使用，請改用簡短的時間、地點或目標類型。",
+  "nlpQueryDismiss": "關閉提示"
 }

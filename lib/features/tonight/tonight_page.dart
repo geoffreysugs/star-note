@@ -42,6 +42,7 @@ import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
 import '../tutorials/tutorials_page.dart';
 import 'export_dialog.dart';
+import 'natural_query_bar.dart';
 import 'recommendations_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
@@ -533,7 +534,11 @@ class _TonightPageState extends State<TonightPage> {
                   const UpdateBanner(),
                   Expanded(
                     child: site == null
-                        ? _EmptySiteView(equipmentBook: eqBook)
+                        ? _EmptySiteView(
+                            equipmentBook: eqBook,
+                            controller: _controller,
+                            now: widget.now,
+                          )
                         : _TonightBody(
                             site: site,
                             equipmentBook: eqBook,
@@ -598,9 +603,15 @@ class _ModeToggleButton extends StatelessWidget {
 }
 
 class _EmptySiteView extends StatelessWidget {
-  const _EmptySiteView({required this.equipmentBook});
+  const _EmptySiteView({
+    required this.equipmentBook,
+    required this.controller,
+    this.now,
+  });
 
   final EquipmentBook equipmentBook;
+  final TonightController controller;
+  final DateTime? now;
 
   @override
   Widget build(BuildContext context) {
@@ -611,12 +622,14 @@ class _EmptySiteView extends StatelessWidget {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 460),
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
+              NaturalQueryBar(tonightController: controller, now: now),
+              const SizedBox(height: 20),
               Text(
                 l10n.homeNoLocation,
                 style: text.labelMedium?.copyWith(color: p.muted),
@@ -791,10 +804,18 @@ class _TonightBody extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 960),
         child: CustomScrollView(
           slivers: <Widget>[
+            // Natural-language quick query bar.
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: NaturalQueryBar(tonightController: controller, now: now),
+              ),
+            ),
+
             // Date & site/equipment context strip.
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: _ContextBar(
                   site: site,
                   equipmentBook: equipmentBook,

@@ -7150,6 +7150,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Worth revisiting'**
   String get recommendationsReasonRevisit;
+
+  /// Placeholder text for the natural-language observing query input bar on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Try “nebulae at Hehuanshan this weekend” or “sun tomorrow”'**
+  String get nlpQueryHint;
+
+  /// Accessible label for the natural-language observing query input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural-language query'**
+  String get nlpQueryLabel;
+
+  /// Submit button label for the natural-language query bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get nlpQuerySubmit;
+
+  /// Tooltip for clearing the natural-language query input.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear input'**
+  String get nlpQueryClear;
+
+  /// Status text shown while resolving a natural-language query or place name.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsing query and location…'**
+  String get nlpQueryResolving;
+
+  /// Summary banner shown after applying a parsed natural-language query.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied: {summary}'**
+  String nlpQueryApplied(String summary);
+
+  /// Short tag indicating the query was parsed with the AI fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Parsed with AI'**
+  String get nlpQueryAiTag;
+
+  /// Required OpenStreetMap attribution shown when a place name was resolved via Nominatim.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap'**
+  String get nlpQueryOsmAttribution;
+
+  /// Notice shown when a natural-language query could not be parsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not parse that query. Try a time, place, or target, such as “nebulae at Hehuanshan next Saturday” or “tomorrow daytime”.'**
+  String get nlpQueryUnrecognized;
+
+  /// Notice shown when a place name in a natural-language query returned no search results.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find “{place}”; applied the rest of the query.'**
+  String nlpQueryPlaceNotFound(String place);
+
+  /// Notice shown when Nominatim place search failed during natural-language query resolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Place lookup for “{place}” failed; check your connection or pick a site manually.'**
+  String nlpQueryPlaceSearchFailed(String place);
+
+  /// Notice shown when the AI fallback parser fails.
+  ///
+  /// In en, this message translates to:
+  /// **'AI parsing is unavailable right now; try a simpler time, place, or target category.'**
+  String get nlpQueryAiFailed;
+
+  /// Tooltip for dismissing the natural-language query feedback banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss notice'**
+  String get nlpQueryDismiss;
 }
 
 class _AppLocalizationsDelegate

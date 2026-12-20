@@ -5549,5 +5549,72 @@
   "recommendationsReasonRevisit": "Worth revisiting",
   "@recommendationsReasonRevisit": {
     "description": "Rule reason: previously observed target with strong conditions tonight."
+  },
+  "nlpQueryHint": "Try “nebulae at Hehuanshan this weekend” or “sun tomorrow”",
+  "@nlpQueryHint": {
+    "description": "Placeholder text for the natural-language observing query input bar on the home screen."
+  },
+  "nlpQueryLabel": "Natural-language query",
+  "@nlpQueryLabel": {
+    "description": "Accessible label for the natural-language observing query input field."
+  },
+  "nlpQuerySubmit": "Go",
+  "@nlpQuerySubmit": {
+    "description": "Submit button label for the natural-language query bar."
+  },
+  "nlpQueryClear": "Clear input",
+  "@nlpQueryClear": {
+    "description": "Tooltip for clearing the natural-language query input."
+  },
+  "nlpQueryResolving": "Parsing query and location…",
+  "@nlpQueryResolving": {
+    "description": "Status text shown while resolving a natural-language query or place name."
+  },
+  "nlpQueryApplied": "Applied: {summary}",
+  "@nlpQueryApplied": {
+    "description": "Summary banner shown after applying a parsed natural-language query.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpQueryAiTag": "Parsed with AI",
+  "@nlpQueryAiTag": {
+    "description": "Short tag indicating the query was parsed with the AI fallback."
+  },
+  "nlpQueryOsmAttribution": "© OpenStreetMap",
+  "@nlpQueryOsmAttribution": {
+    "description": "Required OpenStreetMap attribution shown when a place name was resolved via Nominatim."
+  },
+  "nlpQueryUnrecognized": "Could not parse that query. Try a time, place, or target, such as “nebulae at Hehuanshan next Saturday” or “tomorrow daytime”.",
+  "@nlpQueryUnrecognized": {
+    "description": "Notice shown when a natural-language query could not be parsed."
+  },
+  "nlpQueryPlaceNotFound": "Could not find “{place}”; applied the rest of the query.",
+  "@nlpQueryPlaceNotFound": {
+    "description": "Notice shown when a place name in a natural-language query returned no search results.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpQueryPlaceSearchFailed": "Place lookup for “{place}” failed; check your connection or pick a site manually.",
+  "@nlpQueryPlaceSearchFailed": {
+    "description": "Notice shown when Nominatim place search failed during natural-language query resolution.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpQueryAiFailed": "AI parsing is unavailable right now; try a simpler time, place, or target category.",
+  "@nlpQueryAiFailed": {
+    "description": "Notice shown when the AI fallback parser fails."
+  },
+  "nlpQueryDismiss": "Dismiss notice",
+  "@nlpQueryDismiss": {
+    "description": "Tooltip for dismissing the natural-language query feedback banner."
   }
 }

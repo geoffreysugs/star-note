@@ -4111,4 +4111,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recommendationsReasonRevisit => 'Worth revisiting';
+
+  @override
+  String get nlpQueryHint =>
+      'Try “nebulae at Hehuanshan this weekend” or “sun tomorrow”';
+
+  @override
+  String get nlpQueryLabel => 'Natural-language query';
+
+  @override
+  String get nlpQuerySubmit => 'Go';
+
+  @override
+  String get nlpQueryClear => 'Clear input';
+
+  @override
+  String get nlpQueryResolving => 'Parsing query and location…';
+
+  @override
+  String nlpQueryApplied(String summary) {
+    return 'Applied: $summary';
+  }
+
+  @override
+  String get nlpQueryAiTag => 'Parsed with AI';
+
+  @override
+  String get nlpQueryOsmAttribution => '© OpenStreetMap';
+
+  @override
+  String get nlpQueryUnrecognized =>
+      'Could not parse that query. Try a time, place, or target, such as “nebulae at Hehuanshan next Saturday” or “tomorrow daytime”.';
+
+  @override
+  String nlpQueryPlaceNotFound(String place) {
+    return 'Could not find “$place”; applied the rest of the query.';
+  }
+
+  @override
+  String nlpQueryPlaceSearchFailed(String place) {
+    return 'Place lookup for “$place” failed; check your connection or pick a site manually.';
+  }
+
+  @override
+  String get nlpQueryAiFailed =>
+      'AI parsing is unavailable right now; try a simpler time, place, or target category.';
+
+  @override
+  String get nlpQueryDismiss => 'Dismiss notice';
 }
