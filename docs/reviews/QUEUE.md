@@ -108,3 +108,4 @@
 - [x] 4ca6a13 處理審查 12d52da（接線提醒評估、太陽事件安全警語與文案修正，9 項單元／元件測試） [important] → 2026-12-20-4ca6a13.md
 - [ ] da7be39 T3.11〔簡單〕無障礙（145% 字級零溢位修正：_TopPickChip、SolarPage 日期列、EquipmentEditorPage 表單；AppShell FocusTraversalGroup 與語意標籤；focusColor 單色調焦點；test/ui/accessibility_test.dart 7 項測試） → 2026-12-20-da7be39.md
 - [ ] c1ce5a5 處理審查 4ca6a13（夜空頁切換日期保留今晚提醒、中文規則名稱與 AppShell 太陽捷徑測試）
+- [ ] c64306c 處理審查 da7be39（補回 _RailUtilityTile／_TopPickChip 語意點擊動作、前三推薦晶片語意 l10n 與鍵盤焦點／難度標籤測試強化）
