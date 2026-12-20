@@ -6258,6 +6258,42 @@ abstract class AppLocalizations {
   /// **'From file path'**
   String get importListModeFile;
 
+  /// Import mode tab when the native file picker is available.
+  ///
+  /// In en, this message translates to:
+  /// **'From file'**
+  String get importListModeFilePicker;
+
+  /// Button that opens the native file picker to select a shared observing list.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file (.json / .csv)'**
+  String get importListChooseFileButton;
+
+  /// Helper text shown before a user picks a shared list file.
+  ///
+  /// In en, this message translates to:
+  /// **'No file selected yet (up to 4 MB).'**
+  String get importListNoFileSelected;
+
+  /// Displays the name of the file chosen via the native picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {name}'**
+  String importListSelectedFile(String name);
+
+  /// Validation error when the user clicks Import without choosing a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a .json or .csv file first.'**
+  String get importListErrorNoFileSelected;
+
+  /// Error when the selected shared list file is larger than 4 MB.
+  ///
+  /// In en, this message translates to:
+  /// **'File exceeds the 4 MB limit and cannot be imported.'**
+  String get importListErrorTooLarge;
+
   /// Import mode tab: paste JSON or CSV text directly.
   ///
   /// In en, this message translates to:

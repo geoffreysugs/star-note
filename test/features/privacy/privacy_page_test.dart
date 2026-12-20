@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter/services.dart' show MethodCall, MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
@@ -18,6 +19,7 @@ import 'package:star_note/core/store/preference_store.dart';
 import 'package:star_note/features/privacy/privacy_controller.dart';
 import 'package:star_note/features/privacy/privacy_page.dart';
 import 'package:star_note/features/privacy/share_list_dialog.dart';
+import 'package:star_note/features/privacy/share_list_picker.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/tonight/export_dialog.dart';
@@ -437,4 +439,191 @@ void main() {
     }
     expect(nonRedPixels, 0, reason: 'Red-light mode must emit zero G/B pixels');
   });
+
+  group('NativeSharedListFilePicker', () {
+    const MethodChannel channel = MethodChannel('io.starnote/media');
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    test(
+      'maps Android bytes response, Windows path response, and cancel',
+      () async {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (MethodCall call) async {
+              expect(call.method, 'pickSharedList');
+              return <String, Object?>{
+                'name': 'club-list.json',
+                'bytes': Uint8List.fromList(<int>[123, 125]),
+              };
+            });
+
+        const NativeSharedListFilePicker picker = NativeSharedListFilePicker();
+        final PickedSharedListFile? androidFile = await picker.pickFile();
+        expect(androidFile, isNotNull);
+        expect(androidFile!.displayName, 'club-list.json');
+        expect(androidFile.bytes, hasLength(2));
+
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (MethodCall call) async {
+              return <String, Object?>{'path': r'C:\lists\orion.csv'};
+            });
+        final PickedSharedListFile? winFile = await picker.pickFile();
+        expect(winFile, isNotNull);
+        expect(winFile!.displayName, 'orion.csv');
+        expect(winFile.path, r'C:\lists\orion.csv');
+
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (MethodCall call) async => null);
+        expect(await picker.pickFile(), isNull);
+      },
+    );
+
+    test('rejects oversize bytes returned from platform channel', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall call) async {
+            return <String, Object?>{
+              'name': 'huge.json',
+              'bytes': Uint8List(32),
+            };
+          });
+      const NativeSharedListFilePicker picker = NativeSharedListFilePicker();
+      await expectLater(
+        () => picker.pickFile(maxBytes: 16),
+        throwsA(
+          isA<SharedListPickException>().having(
+            (SharedListPickException e) => e.error,
+            'error',
+            SharedListPickError.tooLarge,
+          ),
+        ),
+      );
+    });
+  });
+
+  testWidgets(
+    'Import dialog uses native file picker button instead of path field',
+    (WidgetTester tester) async {
+      final SharedObservingList sample = sampleSharedList();
+      final Uint8List jsonBytes = SharedListJsonCodec.encodeBytes(sample);
+      final _FakeSharedListFilePicker picker = _FakeSharedListFilePicker(
+        PickedSharedListFile(name: 'weekend.json', bytes: jsonBytes),
+      );
+      final PrivacyController privacy = PrivacyController();
+      await privacy.load();
+
+      await tester.pumpWidget(
+        wrapApp(
+          home: PrivacyPage(filePicker: picker),
+          privacyController: privacy,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.pumpAndSettle();
+
+      // Manual path field is replaced by native picker button.
+      expect(
+        find.byKey(const ValueKey<String>('import-path-field')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('import-pick-file-button')),
+        findsOneWidget,
+      );
+
+      // Importing before selecting shows validation error.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-confirm-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('import-error-text')),
+        findsOneWidget,
+      );
+
+      // Choose file and import.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-pick-file-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('weekend.json'), findsOneWidget);
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-confirm-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Orion Weekend'), findsOneWidget);
+      expect(privacy.importedLists, hasLength(1));
+      expect(privacy.importedLists.single.sourceName, 'weekend.json');
+    },
+  );
+
+  testWidgets(
+    'Import dialog displays too-large error when picker rejects file',
+    (WidgetTester tester) async {
+      final _FakeSharedListFilePicker picker = _FakeSharedListFilePicker(
+        null,
+        error: const SharedListPickException(SharedListPickError.tooLarge),
+      );
+      final PrivacyController privacy = PrivacyController();
+      await privacy.load();
+
+      await tester.pumpWidget(
+        wrapApp(
+          home: PrivacyPage(filePicker: picker),
+          privacyController: privacy,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-pick-file-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('import-error-text')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('4 MB'), findsWidgets);
+    },
+  );
+}
+
+class _FakeSharedListFilePicker implements SharedListFilePicker {
+  _FakeSharedListFilePicker(this.result, {this.error});
+
+  final PickedSharedListFile? result;
+  final SharedListPickException? error;
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<PickedSharedListFile?> pickFile({
+    String? title,
+    int maxBytes = SharedObservingList.maxImportBytes,
+  }) async {
+    if (error != null) {
+      throw error!;
+    }
+    return result;
+  }
 }

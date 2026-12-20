@@ -4852,6 +4852,35 @@
   "@importListModeFile": {
     "description": "Import mode tab: load from local file path."
   },
+  "importListModeFilePicker": "From file",
+  "@importListModeFilePicker": {
+    "description": "Import mode tab when the native file picker is available."
+  },
+  "importListChooseFileButton": "Choose file (.json / .csv)",
+  "@importListChooseFileButton": {
+    "description": "Button that opens the native file picker to select a shared observing list."
+  },
+  "importListNoFileSelected": "No file selected yet (up to 4 MB).",
+  "@importListNoFileSelected": {
+    "description": "Helper text shown before a user picks a shared list file."
+  },
+  "importListSelectedFile": "Selected: {name}",
+  "@importListSelectedFile": {
+    "description": "Displays the name of the file chosen via the native picker.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "importListErrorNoFileSelected": "Choose a .json or .csv file first.",
+  "@importListErrorNoFileSelected": {
+    "description": "Validation error when the user clicks Import without choosing a file."
+  },
+  "importListErrorTooLarge": "File exceeds the 4 MB limit and cannot be imported.",
+  "@importListErrorTooLarge": {
+    "description": "Error when the selected shared list file is larger than 4 MB."
+  },
   "importListModePaste": "Paste JSON or CSV",
   "@importListModePaste": {
     "description": "Import mode tab: paste JSON or CSV text directly."

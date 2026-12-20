@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW）
+- 原生通道（重用 `io.starnote/media`，新增 `pickSharedList` 方法）：
+  - Android（`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：以 `ACTION_OPEN_DOCUMENT`（`CATEGORY_OPENABLE`、`type = "*/*"`、`EXTRA_MIME_TYPES` 含 `application/json`、`text/csv`、`text/comma-separated-values`、`text/plain`）在背景執行緒串流讀回位元組，超過 `SharedObservingList.maxImportBytes`（4 MiB）立即拒絕並回傳 `too_large`，成功回傳 `{"name", "bytes"}`，於 `onDestroy` 清理 pending result。
+  - Windows（`windows/runner/flutter_window.cpp`）：以 `GetOpenFileNameW` 唯讀開啟 `.json`／`.csv` 選檔對話框，取消回傳 `null`，成功回傳 `{"path"}` 由 Dart 經 `SharedListFileReader` 檢查大小上限後讀取。
+- Dart 介面與對話框：
+  - 新增 `lib/features/privacy/share_list_picker.dart`（`PickedSharedListFile`、`SharedListFilePicker`、`SharedListPickError`、`SharedListPickException`、`NativeSharedListFilePicker`）。
+  - 更新 `lib/features/privacy/share_list_dialog.dart` 與 `privacy_page.dart`：有原生選檔器時於檔案模式顯示「選擇檔案（.json／.csv）」按鈕與已選檔名取代手打路徑欄；未選檔按匯入或超過 4 MB 皆顯示明確錯誤訊息；呼叫端若僅注入自訂 `fileReader`（既有測試）仍保留手動路徑欄相容。
+- 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`）：新增 6 組 `importList*` 鍵並重跑 `flutter gen-l10n`。
+- 測試（`test/features/privacy/privacy_page_test.dart`）：新增 4 項測試（`NativeSharedListFilePicker` 通道映射 Android bytes／Windows path／取消／超限拒絕、對話框以原生選檔按鈕取代路徑欄與未選檔提示／匯入成功、`too_large` 錯誤顯示）。
+- DESIGN.md 審美檢查：對話框沿用細線 `OutlinedButton`（`p.rule` 邊框、零陰影）、等寬數字字型 `sn.figures` 顯示檔名、訊號色 `p.signal` 顯示錯誤、無 emoji／漸層／硬編碼字串，紅光模式測試通過。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 918 項全過、`flutter build windows --debug` 成功。
+- 待注意：Android SAF 與 Windows 原生選檔實機驗證列於 `docs/BLOCKERS.md`（B20）；下一未阻擋主線任務為 `T3.9〔簡單〕`（提醒規則）。
+
 ## 2026-12-20 — 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈）
 - 問題 1（`lib/core/privacy/coordinate_fuzz.dart`、`lib/core/privacy/privacy_sync_transform.dart`）：
   - `CoordinateFuzzer` 新增 `possibleFuzzedForms(latitudeDeg, longitudeDeg, elevationM)`，列舉所有 7 條由細到粗的精度鏈（`[1km]`、`[10km]`、`[50km]`、`[1km→10km]`、`[1km→50km]`、`[10km→50km]`、`[1km→10km→50km]`）並去重，涵蓋多裝置跨精度接力取整的所有可能模糊值；非有限數值立即拋出 `ArgumentError`。

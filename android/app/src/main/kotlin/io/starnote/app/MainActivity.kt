@@ -26,8 +26,17 @@ class MainActivity : FlutterActivity() {
         private const val REQ_CODE_LOCATION = 1042
         private const val REQ_CODE_EXPORT_DOCUMENT = 1043
         private const val REQ_CODE_PICK_IMAGE = 1044
+        private const val REQ_CODE_PICK_SHARED_LIST = 1045
         // Matches JournalMediaStore.defaultMaxBytes on the Dart side.
         private const val MAX_IMPORT_BYTES = 40L * 1024L * 1024L
+        // Matches SharedObservingList.maxImportBytes on the Dart side.
+        private const val MAX_SHARED_LIST_BYTES = 4L * 1024L * 1024L
+        private val SHARED_LIST_MIME_TYPES = arrayOf(
+            "application/json",
+            "text/csv",
+            "text/comma-separated-values",
+            "text/plain",
+        )
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp")
         private const val PREFS_LOCATION = "starnote_location"
         private const val KEY_ASKED_BEFORE = "asked_before"
@@ -45,6 +54,8 @@ class MainActivity : FlutterActivity() {
     private var pendingExportBytes: ByteArray? = null
     private var pendingExportFileName: String? = null
     private var pendingPickResult: MethodChannel.Result? = null
+    private var pendingSharedListResult: MethodChannel.Result? = null
+    private var pendingSharedListMaxBytes: Long = MAX_SHARED_LIST_BYTES
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -119,9 +130,92 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "pickImage" -> handlePickImage(result)
+                    "pickSharedList" -> {
+                        val maxBytes = (call.argument<Number>("maxBytes")?.toLong()
+                            ?: MAX_SHARED_LIST_BYTES).coerceIn(1L, MAX_SHARED_LIST_BYTES)
+                        handlePickSharedList(maxBytes, result)
+                    }
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun handlePickSharedList(maxBytes: Long, result: MethodChannel.Result) {
+        if (pendingSharedListResult != null) {
+            result.error("busy", "A file picker is already open", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, SHARED_LIST_MIME_TYPES)
+        }
+        pendingSharedListResult = result
+        pendingSharedListMaxBytes = maxBytes
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQ_CODE_PICK_SHARED_LIST)
+        } catch (e: Exception) {
+            pendingSharedListResult = null
+            result.error("unavailable", e.message ?: "Could not open file picker", null)
+        }
+    }
+
+    private fun finishPickSharedList(
+        callback: MethodChannel.Result,
+        maxBytes: Long,
+        uri: Uri?,
+    ) {
+        if (uri == null) {
+            callback.success(null)
+            return
+        }
+        Thread {
+            try {
+                val input = contentResolver.openInputStream(uri)
+                    ?: throw java.io.IOException("Unable to open selected file")
+                val out = java.io.ByteArrayOutputStream()
+                var total = 0L
+                var tooLarge = false
+                input.use { inp ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = inp.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > maxBytes) {
+                            tooLarge = true
+                            break
+                        }
+                        out.write(buf, 0, n)
+                    }
+                }
+                if (tooLarge) {
+                    mainHandler.post {
+                        callback.error("too_large", "Selected file exceeds maximum size", null)
+                    }
+                    return@Thread
+                }
+                val displayName = queryDisplayName(uri) ?: ""
+                val bytes = out.toByteArray()
+                mainHandler.post {
+                    callback.success(
+                        mapOf(
+                            "name" to displayName,
+                            "bytes" to bytes,
+                        ),
+                    )
+                }
+            } catch (e: SecurityException) {
+                mainHandler.post {
+                    callback.error("access_denied", e.message ?: "Access denied", null)
+                }
+            } catch (e: Exception) {
+                mainHandler.post {
+                    callback.error("read_failed", e.message ?: "Could not read file", null)
+                }
+            }
+        }.start()
     }
 
     private fun handlePickImage(result: MethodChannel.Result) {
@@ -233,6 +327,8 @@ class MainActivity : FlutterActivity() {
         pendingExportBytes = null
         pendingExportFileName = null
         pendingPickResult = null
+        pendingSharedListResult = null
+        pendingSharedListMaxBytes = MAX_SHARED_LIST_BYTES
         super.onDestroy()
     }
 
@@ -585,6 +681,15 @@ class MainActivity : FlutterActivity() {
             pendingPickResult = null
             val picked = if (resultCode == Activity.RESULT_OK) data?.data else null
             finishPickImage(pickCallback, picked)
+            return
+        }
+        if (requestCode == REQ_CODE_PICK_SHARED_LIST) {
+            val listCallback = pendingSharedListResult ?: return
+            val maxBytes = pendingSharedListMaxBytes
+            pendingSharedListResult = null
+            pendingSharedListMaxBytes = MAX_SHARED_LIST_BYTES
+            val picked = if (resultCode == Activity.RESULT_OK) data?.data else null
+            finishPickSharedList(listCallback, maxBytes, picked)
             return
         }
         if (requestCode != REQ_CODE_EXPORT_DOCUMENT) {

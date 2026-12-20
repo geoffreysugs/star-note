@@ -8,13 +8,17 @@ import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'privacy_controller.dart';
 import 'share_list_dialog.dart';
+import 'share_list_picker.dart';
 
 /// Privacy settings, plain-language privacy notice, and imported shared lists.
 class PrivacyPage extends StatelessWidget {
-  const PrivacyPage({super.key, this.fileReader});
+  const PrivacyPage({super.key, this.fileReader, this.filePicker});
 
   /// Optional file reader override for testing list import.
   final SharedListFileReader? fileReader;
+
+  /// Optional native file picker override for testing list import.
+  final SharedListFilePicker? filePicker;
 
   static const double _maxColumnWidth = 680;
 
@@ -237,6 +241,7 @@ class PrivacyPage extends StatelessWidget {
                             showImportSharedListDialog(
                               context,
                               fileReader: fileReader,
+                              filePicker: filePicker,
                             ),
                           ),
                           style: OutlinedButton.styleFrom(

@@ -3379,6 +3379,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importListModeFile => '從檔案路徑';
 
   @override
+  String get importListModeFilePicker => '從檔案';
+
+  @override
+  String get importListChooseFileButton => '選擇檔案（.json／.csv）';
+
+  @override
+  String get importListNoFileSelected => '尚未選擇檔案（上限 4 MB）';
+
+  @override
+  String importListSelectedFile(String name) {
+    return '已選取：$name';
+  }
+
+  @override
+  String get importListErrorNoFileSelected => '請先選擇 .json 或 .csv 檔案。';
+
+  @override
+  String get importListErrorTooLarge => '檔案超過 4 MB 上限，無法匯入。';
+
+  @override
   String get importListModePaste => '貼上 JSON 或 CSV';
 
   @override
@@ -6798,6 +6818,26 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get importListModeFile => '從檔案路徑';
+
+  @override
+  String get importListModeFilePicker => '從檔案';
+
+  @override
+  String get importListChooseFileButton => '選擇檔案（.json／.csv）';
+
+  @override
+  String get importListNoFileSelected => '尚未選擇檔案（上限 4 MB）';
+
+  @override
+  String importListSelectedFile(String name) {
+    return '已選取：$name';
+  }
+
+  @override
+  String get importListErrorNoFileSelected => '請先選擇 .json 或 .csv 檔案。';
+
+  @override
+  String get importListErrorTooLarge => '檔案超過 4 MB 上限，無法匯入。';
 
   @override
   String get importListModePaste => '貼上 JSON 或 CSV';

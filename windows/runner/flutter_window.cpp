@@ -194,8 +194,8 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
-  // Journal photo picker: a plain read-only open-file dialog. The chosen file
-  // is never modified; Dart copies it into the app's journal_media folder.
+  // Journal photo picker and shared list file picker: plain read-only
+  // open-file dialogs. Chosen files are never modified by the runner.
   media_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(), "io.starnote/media",
@@ -204,7 +204,9 @@ bool FlutterWindow::OnCreate() {
       [this](const flutter::MethodCall<flutter::EncodableValue>& call,
              std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
                  result) {
-        if (call.method_name() != "pickImage") {
+        const bool is_image = call.method_name() == "pickImage";
+        const bool is_shared_list = call.method_name() == "pickSharedList";
+        if (!is_image && !is_shared_list) {
           result->NotImplemented();
           return;
         }
@@ -226,9 +228,15 @@ bool FlutterWindow::OnCreate() {
         OPENFILENAMEW ofn = {};
         ofn.lStructSize = sizeof(ofn);
         ofn.hwndOwner = GetHandle();
-        ofn.lpstrFilter =
-            L"Images (*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp)\0"
-            L"*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp\0\0";
+        if (is_image) {
+          ofn.lpstrFilter =
+              L"Images (*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp)\0"
+              L"*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp\0\0";
+        } else {
+          ofn.lpstrFilter =
+              L"Star Note lists (*.json;*.csv)\0*.json;*.csv\0"
+              L"All files (*.*)\0*.*\0\0";
+        }
         ofn.nFilterIndex = 1;
         ofn.lpstrFile = buffer.data();
         ofn.nMaxFile = static_cast<DWORD>(buffer.size());
@@ -252,8 +260,10 @@ bool FlutterWindow::OnCreate() {
         }
         flutter::EncodableMap picked;
         picked[flutter::EncodableValue("path")] = flutter::EncodableValue(path);
-        picked[flutter::EncodableValue("temporary")] =
-            flutter::EncodableValue(false);
+        if (is_image) {
+          picked[flutter::EncodableValue("temporary")] =
+              flutter::EncodableValue(false);
+        }
         result->Success(flutter::EncodableValue(picked));
       });
 

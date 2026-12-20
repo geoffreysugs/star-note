@@ -3575,6 +3575,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importListModeFile => 'From file path';
 
   @override
+  String get importListModeFilePicker => 'From file';
+
+  @override
+  String get importListChooseFileButton => 'Choose file (.json / .csv)';
+
+  @override
+  String get importListNoFileSelected => 'No file selected yet (up to 4 MB).';
+
+  @override
+  String importListSelectedFile(String name) {
+    return 'Selected: $name';
+  }
+
+  @override
+  String get importListErrorNoFileSelected =>
+      'Choose a .json or .csv file first.';
+
+  @override
+  String get importListErrorTooLarge =>
+      'File exceeds the 4 MB limit and cannot be imported.';
+
+  @override
   String get importListModePaste => 'Paste JSON or CSV';
 
   @override

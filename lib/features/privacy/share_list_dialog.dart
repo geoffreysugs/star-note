@@ -15,6 +15,7 @@ import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'privacy_controller.dart';
 import 'privacy_page.dart';
+import 'share_list_picker.dart';
 
 /// Which file(s) to generate when sharing an observing list.
 enum ShareFileMode {
@@ -525,18 +526,27 @@ class _ShareObservingListDialogState extends State<_ShareObservingListDialog> {
   }
 }
 
-/// Opens the "Import shared observing list" dialog (from file path or pasted
-/// JSON / CSV). On success, stores the list in [PrivacyController] and opens
-/// [SharedListDetailPage].
+/// Opens the "Import shared observing list" dialog (from native file picker,
+/// file path fallback, or pasted JSON / CSV). On success, stores the list in
+/// [PrivacyController] and opens [SharedListDetailPage].
 Future<ImportedSharedList?> showImportSharedListDialog(
   BuildContext context, {
   SharedListFileReader? fileReader,
+  SharedListFilePicker? filePicker,
   bool openDetailOnImport = true,
 }) async {
+  // When a caller injects a custom fileReader without a filePicker (e.g. unit
+  // tests), keep the manual path field so existing callers continue to work.
+  final SharedListFilePicker? resolvedPicker =
+      filePicker ??
+      (fileReader == null ? const NativeSharedListFilePicker() : null);
   final ImportedSharedList? imported = await showDialog<ImportedSharedList>(
     context: context,
     builder: (BuildContext dialogContext) => _ImportSharedListDialog(
       fileReader: fileReader ?? const LocalSharedListFileReader(),
+      filePicker: (resolvedPicker != null && resolvedPicker.isSupported)
+          ? resolvedPicker
+          : null,
     ),
   );
   if (imported != null && openDetailOnImport && context.mounted) {
@@ -554,9 +564,10 @@ Future<ImportedSharedList?> showImportSharedListDialog(
 enum _ImportInputMode { file, paste }
 
 class _ImportSharedListDialog extends StatefulWidget {
-  const _ImportSharedListDialog({required this.fileReader});
+  const _ImportSharedListDialog({required this.fileReader, this.filePicker});
 
   final SharedListFileReader fileReader;
+  final SharedListFilePicker? filePicker;
 
   @override
   State<_ImportSharedListDialog> createState() =>
@@ -567,14 +578,63 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
   _ImportInputMode _mode = _ImportInputMode.file;
   final TextEditingController _pathController = TextEditingController();
   final TextEditingController _pasteController = TextEditingController();
+  PickedSharedListFile? _pickedFile;
+  bool _picking = false;
   bool _importing = false;
   String? _error;
+
+  bool get _hasPicker => widget.filePicker != null;
+  bool get _busy => _picking || _importing;
 
   @override
   void dispose() {
     _pathController.dispose();
     _pasteController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickFile() async {
+    final SharedListFilePicker? picker = widget.filePicker;
+    if (picker == null || _busy) {
+      return;
+    }
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    setState(() {
+      _picking = true;
+      _error = null;
+    });
+    try {
+      final PickedSharedListFile? picked = await picker.pickFile(
+        title: l10n.importListDialogTitle,
+      );
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _picking = false;
+        if (picked != null) {
+          _pickedFile = picked;
+        }
+      });
+    } on SharedListPickException catch (e) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _picking = false;
+        _error = e.error == SharedListPickError.tooLarge
+            ? l10n.importListErrorTooLarge
+            : l10n.importListErrorNotFound;
+      });
+    } on Object {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _picking = false;
+        _error = l10n.importListErrorNotFound;
+      });
+    }
   }
 
   Future<void> _import() async {
@@ -589,20 +649,59 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
       final SharedObservingList parsed;
       String? sourceName;
       if (_mode == _ImportInputMode.file) {
-        final String path = _pathController.text.trim();
-        if (path.isEmpty) {
-          setState(() {
-            _importing = false;
-            _error = l10n.importListErrorEmpty;
-          });
-          return;
+        if (_hasPicker) {
+          final PickedSharedListFile? picked = _pickedFile;
+          if (picked == null) {
+            setState(() {
+              _importing = false;
+              _error = l10n.importListErrorNoFileSelected;
+            });
+            return;
+          }
+          final Uint8List bytes;
+          if (picked.bytes != null) {
+            if (picked.bytes!.length > SharedObservingList.maxImportBytes) {
+              setState(() {
+                _importing = false;
+                _error = l10n.importListErrorTooLarge;
+              });
+              return;
+            }
+            bytes = picked.bytes!;
+          } else {
+            final String path = picked.path?.trim() ?? '';
+            if (path.isEmpty) {
+              setState(() {
+                _importing = false;
+                _error = l10n.importListErrorNotFound;
+              });
+              return;
+            }
+            bytes = await widget.fileReader.readBytes(path);
+          }
+          sourceName = picked.displayName;
+          parsed = SharedListCodec.decodeAutoBytes(
+            bytes,
+            fallbackTitle: sourceName.isEmpty
+                ? l10n.sharedListDetailTitle
+                : _stripExt(sourceName),
+          );
+        } else {
+          final String path = _pathController.text.trim();
+          if (path.isEmpty) {
+            setState(() {
+              _importing = false;
+              _error = l10n.importListErrorEmpty;
+            });
+            return;
+          }
+          final Uint8List bytes = await widget.fileReader.readBytes(path);
+          sourceName = _basename(path);
+          parsed = SharedListCodec.decodeAutoBytes(
+            bytes,
+            fallbackTitle: _stripExt(sourceName),
+          );
         }
-        final Uint8List bytes = await widget.fileReader.readBytes(path);
-        sourceName = _basename(path);
-        parsed = SharedListCodec.decodeAutoBytes(
-          bytes,
-          fallbackTitle: _stripExt(sourceName),
-        );
       } else {
         final String raw = _pasteController.text.trim();
         if (raw.isEmpty) {
@@ -638,13 +737,15 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
         _importing = false;
         _error = l10n.importListErrorNotFound;
       });
-    } on FormatException {
+    } on FormatException catch (e) {
       if (!mounted) {
         return;
       }
       setState(() {
         _importing = false;
-        _error = l10n.importListErrorFormat;
+        _error = e.message.contains('maximum size')
+            ? l10n.importListErrorTooLarge
+            : l10n.importListErrorFormat;
       });
     } on Object {
       if (!mounted) {
@@ -694,9 +795,11 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
                 children: <Widget>[
                   _SmallChoiceChip(
                     key: const ValueKey<String>('import-mode-file'),
-                    label: l10n.importListModeFile,
+                    label: _hasPicker
+                        ? l10n.importListModeFilePicker
+                        : l10n.importListModeFile,
                     selected: _mode == _ImportInputMode.file,
-                    enabled: !_importing,
+                    enabled: !_busy,
                     onTap: () => setState(() {
                       _mode = _ImportInputMode.file;
                       _error = null;
@@ -706,7 +809,7 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
                     key: const ValueKey<String>('import-mode-paste'),
                     label: l10n.importListModePaste,
                     selected: _mode == _ImportInputMode.paste,
-                    enabled: !_importing,
+                    enabled: !_busy,
                     onTap: () => setState(() {
                       _mode = _ImportInputMode.paste;
                       _error = null;
@@ -716,21 +819,52 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
               ),
               const SizedBox(height: 14),
               if (_mode == _ImportInputMode.file)
-                TextField(
-                  key: const ValueKey<String>('import-path-field'),
-                  controller: _pathController,
-                  enabled: !_importing,
-                  decoration: InputDecoration(
-                    labelText: l10n.importListPathLabel,
-                    hintText: l10n.importListPathHint,
-                  ),
-                  style: sn.figures(size: 12),
-                )
+                if (_hasPicker)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      OutlinedButton(
+                        key: const ValueKey<String>('import-pick-file-button'),
+                        onPressed: _busy ? null : _pickFile,
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: p.rule),
+                          foregroundColor: p.text,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                        ),
+                        child: Text(l10n.importListChooseFileButton),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _pickedFile != null &&
+                                _pickedFile!.displayName.isNotEmpty
+                            ? l10n.importListSelectedFile(
+                                _pickedFile!.displayName,
+                              )
+                            : l10n.importListNoFileSelected,
+                        key: const ValueKey<String>('import-selected-file'),
+                        style: sn.figures(size: 12, muted: _pickedFile == null),
+                      ),
+                    ],
+                  )
+                else
+                  TextField(
+                    key: const ValueKey<String>('import-path-field'),
+                    controller: _pathController,
+                    enabled: !_busy,
+                    decoration: InputDecoration(
+                      labelText: l10n.importListPathLabel,
+                      hintText: l10n.importListPathHint,
+                    ),
+                    style: sn.figures(size: 12),
+                  )
               else
                 TextField(
                   key: const ValueKey<String>('import-paste-field'),
                   controller: _pasteController,
-                  enabled: !_importing,
+                  enabled: !_busy,
                   maxLines: 6,
                   minLines: 4,
                   decoration: InputDecoration(
@@ -753,12 +887,12 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
       ),
       actions: <Widget>[
         TextButton(
-          onPressed: _importing ? null : () => Navigator.of(context).pop(),
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
           child: Text(l10n.exportClose),
         ),
         FilledButton(
           key: const ValueKey<String>('import-confirm-button'),
-          onPressed: _importing ? null : _import,
+          onPressed: _busy ? null : _import,
           child: Text(l10n.importListConfirmAction),
         ),
       ],
