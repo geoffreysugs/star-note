@@ -84,7 +84,7 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - **進度**：P0、P1、P2 v1.0（T2.1～T2.13）與 P3 `T3.1`（使用者資料庫）、`T3.2`（觀測日誌核心）、`T3.3`（日誌介面）、`T3.4a`（成就與統計核心）、`T3.4b`（成就與統計頁）、`T3.5`（同步引擎，審查 `eebf9b1` 已於 `b407390` 修正並通過）、`T3.6`（隱私與分享，審查 `ef24d08` 已於 `a901117` 修正並拆出 `T3.6b`，審查 `a901117` 已於 `2bcb30c` 修正並通過）、`T3.6b`（分享清單原生選檔匯入，審查 `d5e04c5` 已於 `559223c` 修正並通過）、`T3.9`（提醒規則與 App 內提醒中心，審查 `12d52da` 已於 `4ca6a13` 修正）、`T3.11`（無障礙：鍵盤焦點、語意標籤、色盲友善與 17 畫面 145% 字級零溢位）皆已完成。
 - **下一個任務**：主線 `T3.12`〔簡單〕P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`（`T3.7`／`T3.8` 等 B5 Firebase，`T3.10` 等 B15 開發人員模式）。
 - **待處理審查（status: open）**：無。
-- **待審 commit**：`4ca6a13` 與本輪 `T3.11`（見 `docs/reviews/QUEUE.md`）。
+- **待審 commit**：`4ca6a13`、`da7be39`（見 `docs/reviews/QUEUE.md`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
 - **最近一次驗證**：`dart format`、`flutter analyze` 無問題、`flutter test` 950 項全過、`flutter build windows --debug` 成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **已知問題**：無（夜空頁 `_TopPickChip` 360dp／145% 溢位已於 `T3.11` 修正）。

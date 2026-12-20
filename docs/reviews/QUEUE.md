@@ -106,3 +106,4 @@
 - [x] 559223c 處理審查 d5e04c5（Windows 選檔濾鏡在地化、SharedListTooLargeException、Windows 路徑測試、Android SAF MIME 放寬） → 2026-12-20-559223c.md
 - [x] 12d52da T3.9 提醒規則與 App 內提醒中心（lib/core/notify/、lib/features/notify/、app.dart、main.dart、app_shell.dart、l10n、15 項單元／元件測試） → 2026-12-20-12d52da.md
 - [ ] 4ca6a13 處理審查 12d52da（接線提醒評估、太陽事件安全警語與文案修正，9 項單元／元件測試） [important]
+- [ ] da7be39 T3.11〔簡單〕無障礙（145% 字級零溢位修正：_TopPickChip、SolarPage 日期列、EquipmentEditorPage 表單；AppShell FocusTraversalGroup 與語意標籤；focusColor 單色調焦點；test/ui/accessibility_test.dart 7 項測試）
