@@ -91,3 +91,4 @@
 - [x] f2d8931 T3.3 日誌介面（lib/features/journal/、夜空清單「記錄」打勾、日誌列表與月曆、編輯頁、本機照片原生通道 io.starnote/media（windows/runner/flutter_window.cpp、MainActivity.kt）、app_shell／tonight_page 入口、l10n、test/features/journal/；Claude Code 代開發） → 2026-12-18-f2d8931.md
 - [x] 12eebe8 T3.4a 成就與統計核心（lib/core/journal/achievements.dart、herschel_400.dart（請核對第 400 列 NGC 1750＋7814 與 7 個 OpenNGC Dup 對應）、journal_statistics.dart、test/core/journal/achievements_test.dart；Claude Code 代開發） → 2026-12-18-12eebe8.md
 - [ ] 210897f 處理審查 5840694（lib/core/journal/journal_entry.dart 將 _toUtcMillis 移至 deriveObservingDate 文件註解上方）
+- [ ] b257f58 處理審查 f2d8931（utcForNightClock 選較近日曆日、quickLog 防連點、journal 測試時區改 Europe/Berlin；scripts/autopilot.ps1 $AgyArg 允許多段相連參數） [debug]
