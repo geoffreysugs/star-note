@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 4ca6a13（夜空頁切換日期保留今晚提醒、中文規則名稱與 AppShell 太陽捷徑測試）
+- 問題 1（`lib/features/tonight/tonight_page.dart`）：`_TonightPageState` 新增 `_reminderPlan` 與 `_reminderPlanSiteId` 快取最後一份「今晚」計畫；切換地點、無地點或跨夜時自動清除，於夜空頁瀏覽其他日期時仍將今晚計畫傳入 `buildReminderInput`，避免提醒中心裡的「晴朗新月夜」與「天氣轉好」隨日期切換消失。
+- 問題 2（`lib/l10n/app_zh.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/generated/`）：`remindersRuleClearNewMoon` 由「明晚晴朗且接近新月」改為「今晚晴朗且接近新月」，並重跑 `flutter gen-l10n` 與現行今晚計畫評估一致。
+- 問題 3（`test/features/notify/reminder_center_page_test.dart`）：補齊兩項整合驗證——在夜空頁切換至隔天後重開提醒中心確認 `clear-new-moon` 提醒維持顯示，以及從 `AppShell` 開啟提醒中心並點擊 `reminder-open-solar-event:eclipse-2026` 後自動關閉提醒中心並切至 `SolarPage`。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 951 項全過、`flutter build windows --debug` 成功。
+- 待注意：尚有一份待處理審查 `docs/reviews/2026-12-20-da7be39.md`（下一輪優先處理）。
+
 ## 2026-12-20 — T3.11〔簡單〕無障礙（鍵盤焦點、語意標籤、色盲友善與 145% 字級零溢位）
 - **145% 字級零溢位修正**：
   - `lib/features/tonight/tonight_summary_card.dart`：修正 `_TopPickChip` 在 360dp／145% 字級溢位（原 `Row` 改為 `Wrap(spacing: 6, runSpacing: 2)`），解決既有已知問題。

@@ -3546,7 +3546,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '明晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -7118,7 +7118,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '明晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {

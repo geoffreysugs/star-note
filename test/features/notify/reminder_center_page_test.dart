@@ -15,6 +15,8 @@ import 'package:star_note/core/notify/notify.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/settings/display_settings.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/solar/solar_activity.dart';
+import 'package:star_note/core/solar/solar_safety.dart';
 import 'package:star_note/core/weather/weather.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
@@ -23,6 +25,8 @@ import 'package:star_note/features/notify/reminder_controller.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/shell/app_shell.dart';
+import 'package:star_note/features/solar/solar_controller.dart';
+import 'package:star_note/features/solar/solar_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
@@ -445,6 +449,109 @@ void main() {
         ),
         findsOneWidget,
       );
+
+      // Return to TonightPage, browse the next date, and verify tonight's
+      // clear-new-moon reminder remains intact in Reminder Center.
+      Navigator.of(tester.element(find.byType(ReminderCenterPage))).pop();
+      await tester.pumpAndSettle();
+
+      await tonight.setDate(const LocalDate(2026, 12, 10));
+      await tester.pumpAndSettle();
+
+      await tester.tap(remindersNav);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-row-clear-new-moon:taipei:2026-12-09',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'AppShell ReminderCenterPage solar shortcut pops page and switches to Solar tab',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final ObservingSite taipei = ObservingSite(
+        id: 'taipei',
+        name: 'Taipei',
+        latitudeDeg: 25.033,
+        longitudeDeg: 121.565,
+        elevationM: 20,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(sites: <ObservingSite>[taipei], selectedId: taipei.id),
+        ),
+      );
+      await sites.load();
+      final EquipmentController equipment = EquipmentController(
+        MemoryEquipmentStore(EquipmentBook()),
+      );
+      await equipment.load();
+      final TonightController tonight = TonightController(
+        dataSource: _FakeTonightDataSource(),
+        clock: () => now,
+        useIsolate: false,
+      );
+      addTearDown(tonight.dispose);
+      final SolarController solar = SolarController(
+        safetyStore: MemorySolarSafetyStore(),
+        activityService: SolarActivityService(
+          get: (Uri _, Map<String, String> _) async =>
+              (status: 200, body: '[]'),
+        ),
+        imageryService: SolarImageryService(
+          getBytes: (Uri _, Map<String, String> _) async =>
+              (status: 503, bytes: Uint8List(0)),
+        ),
+        clock: () => now,
+      );
+      addTearDown(solar.dispose);
+      final ReminderController reminders = ReminderController(clock: () => now);
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: sites,
+          equipmentController: equipment,
+          tonightController: tonight,
+          solarController: solar,
+          reminderController: reminders,
+          home: AppShell(tonightController: tonight, now: now, liveNow: false),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Evaluate an input containing a solar eclipse event, then open
+      // Reminder Center from the AppShell rail.
+      reminders.evaluate(_sampleInput(now));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Reminders'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ReminderCenterPage), findsOneWidget);
+
+      final Finder openSolarBtn = find.byKey(
+        const ValueKey<String>('reminder-open-solar-event:eclipse-2026'),
+      );
+      await tester.ensureVisible(openSolarBtn);
+      await tester.pumpAndSettle();
+      await tester.tap(openSolarBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ReminderCenterPage), findsNothing);
+      expect(find.byType(SolarPage), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

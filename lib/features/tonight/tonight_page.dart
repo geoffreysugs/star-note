@@ -91,6 +91,8 @@ class _TonightPageState extends State<TonightPage> {
   EquipmentController? _equipment;
   DisplayController? _display;
   ReminderController? _reminders;
+  TonightPlan? _reminderPlan;
+  String? _reminderPlanSiteId;
   String? _solarEventsCacheKey;
   SolarSpecialEvents? _cachedSolarEvents;
   bool _reminderSyncScheduled = false;
@@ -177,13 +179,30 @@ class _TonightPageState extends State<TonightPage> {
     final ObservingSite? site = _sites?.value.selected;
     final DateTime nowUtc = (widget.now ?? _controller.nowUtc).toUtc();
     if (site == null) {
+      _reminderPlan = null;
+      _reminderPlanSiteId = null;
       _solarEventsCacheKey = null;
       _cachedSolarEvents = null;
       reminders.evaluate(buildReminderInput(nowUtc: nowUtc));
       return;
     }
 
+    final String zoneId = TimeZoneRules.isKnown(site.timeZoneId)
+        ? site.timeZoneId
+        : 'Etc/UTC';
+    final LocalDate tonight = LocalDate.forObservingInstant(nowUtc, zoneId);
     final TonightState state = _controller.value;
+    if (_reminderPlanSiteId != site.id ||
+        _reminderPlan?.eveningDate != tonight) {
+      _reminderPlan = null;
+      _reminderPlanSiteId = site.id;
+    }
+    final TonightPlan? currentPlan = state.plan;
+    if (currentPlan != null && currentPlan.eveningDate == tonight) {
+      _reminderPlan = currentPlan;
+      _reminderPlanSiteId = site.id;
+    }
+
     final WeatherForecast? forecast = state.weatherResult?.forecast;
     final String forecastKey =
         '${site.id}:${OpenMeteoService.siteKey(site.latitudeDeg, site.longitudeDeg)}';
@@ -196,7 +215,7 @@ class _TonightPageState extends State<TonightPage> {
       buildReminderInput(
         nowUtc: nowUtc,
         site: site,
-        plan: state.plan,
+        plan: _reminderPlan,
         forecast: forecast,
         previousForecast: forecast == null
             ? null

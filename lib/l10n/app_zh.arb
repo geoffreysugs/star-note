@@ -1074,7 +1074,7 @@
   "remindersEclipseKindAnnular": "環食",
   "remindersEclipseKindPartial": "偏食",
   "remindersEclipseKindHybrid": "全環食",
-  "remindersRuleClearNewMoon": "明晚晴朗且接近新月",
+  "remindersRuleClearNewMoon": "今晚晴朗且接近新月",
   "remindersRuleClearNewMoonHint": "雲量 ≤ {cloud}%、月照度 ≤ {moon}%",
   "remindersRuleEventStarting": "天象開始前提醒",
   "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 {days} 天內）",
