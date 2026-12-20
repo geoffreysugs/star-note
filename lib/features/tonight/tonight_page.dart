@@ -1,4 +1,5 @@
 import 'dart:async' show unawaited;
+import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -21,8 +22,10 @@ import '../journal/journal_controller.dart';
 import '../journal/journal_editor_page.dart';
 import '../journal/journal_format.dart';
 import '../journal/journal_page.dart';
+import '../location/app_storage.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
+import '../privacy/share_list_dialog.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../settings/update_widgets.dart';
@@ -762,6 +765,54 @@ class _TonightBody extends StatelessWidget {
                         pdfFontsLoader: pdfFontsLoader,
                       ),
                     ),
+                    onShare: () {
+                      final List<PlannedTarget> allVisible = plan.query();
+                      final List<PlannedTarget> scheduled = <PlannedTarget>[
+                        for (final PlannedTarget t in allVisible)
+                          if (t.isScheduled) t,
+                      ];
+                      unawaited(
+                        showShareObservingListDialog(
+                          context,
+                          site: plan.site,
+                          eveningDateIso: plan.eveningDate.iso,
+                          scheduledCount: scheduled.length,
+                          currentCount: filtered.length,
+                          allVisibleCount: allVisible.length,
+                          writer:
+                              exportWriter ??
+                              (Platform.isAndroid
+                                  ? AndroidSafExportWriter()
+                                  : FileExportWriter(
+                                      fallbackDirectoryProvider:
+                                          AppStorage.directory,
+                                    )),
+                          buildSheet: (ExportScope scope) {
+                            final List<PlannedTarget> targets = switch (scope) {
+                              ExportScope.scheduledOnly => scheduled,
+                              ExportScope.currentList => filtered,
+                              ExportScope.allVisible => allVisible,
+                            };
+                            final String scopeLabel = switch (scope) {
+                              ExportScope.scheduledOnly =>
+                                l10n.exportScopeScheduled(targets.length),
+                              ExportScope.currentList =>
+                                l10n.exportScopeCurrent(targets.length),
+                              ExportScope.allVisible =>
+                                l10n.exportScopeAllVisible(targets.length),
+                            };
+                            return buildLocalizedSheetData(
+                              plan: plan,
+                              targets: targets,
+                              equipmentBook: equipmentBook,
+                              scopeLabel: scopeLabel,
+                              l10n: l10n,
+                              locale: Localizations.localeOf(context),
+                            );
+                          },
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
@@ -938,6 +989,7 @@ class _FilterSortBar extends StatelessWidget {
     required this.onOnlyVisibleChanged,
     required this.onSortChanged,
     required this.onExport,
+    required this.onShare,
   });
 
   final TargetCategory? selectedCategory;
@@ -948,6 +1000,7 @@ class _FilterSortBar extends StatelessWidget {
   final ValueChanged<bool> onOnlyVisibleChanged;
   final ValueChanged<TonightSort> onSortChanged;
   final VoidCallback onExport;
+  final VoidCallback onShare;
 
   static const List<TargetCategory?> _categories = <TargetCategory?>[
     null,
@@ -1077,6 +1130,20 @@ class _FilterSortBar extends StatelessWidget {
                     minimumSize: const Size(0, 32),
                   ),
                   child: Text(l10n.exportButton),
+                ),
+                OutlinedButton(
+                  key: const ValueKey<String>('tonight-share-button'),
+                  onPressed: onShare,
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(color: p.rule),
+                    foregroundColor: p.text,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    minimumSize: const Size(0, 32),
+                  ),
+                  child: Text(l10n.shareListButton),
                 ),
               ],
             ),

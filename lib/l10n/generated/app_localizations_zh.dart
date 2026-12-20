@@ -3209,6 +3209,217 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalStatsMonthSummary(int entries, int nights) {
     return '$entries 筆 · $nights 夜';
   }
+
+  @override
+  String get privacyTitle => '隱私與分享';
+
+  @override
+  String get privacySettingsEntryDesc => '同步與分享的座標模糊化、白話隱私說明與已匯入清單。';
+
+  @override
+  String get privacyLocationHeading => '觀測地點隱私';
+
+  @override
+  String get privacySyncFuzzTitle => '同步時模糊化觀測地點座標';
+
+  @override
+  String get privacySyncFuzzDesc => '本機資料庫維持精確座標；開啟後，上傳到雲端同步的地點與日誌座標會依下方精度取整。';
+
+  @override
+  String get privacySyncPrecisionLabel => '同步座標精度';
+
+  @override
+  String get privacyShareDefaultLabel => '分享清單預設地點隱私';
+
+  @override
+  String get privacyPrecisionExact => '精確座標';
+
+  @override
+  String get privacyPrecisionApprox1km => '約 1 km（0.01°）';
+
+  @override
+  String get privacyPrecisionApprox10km => '約 10 km（0.1°）';
+
+  @override
+  String get privacyPrecisionApprox50km => '約 50 km（0.5°）';
+
+  @override
+  String get privacyShareOmit => '不含地點（預設私密）';
+
+  @override
+  String privacyFuzzPreviewLabel(String from, String to) {
+    return '範例：$from → $to';
+  }
+
+  @override
+  String get privacyNoticeHeading => 'Star Note 如何處理你的資料';
+
+  @override
+  String get privacyNoticeLocalTitle => '本機優先儲存';
+
+  @override
+  String get privacyNoticeLocalBody => '常用地點、設備檔、觀測日誌與偏好設定都儲存在本機的 SQLite 資料庫中。';
+
+  @override
+  String get privacyNoticeSitesTitle => '觀測地點預設私密';
+
+  @override
+  String get privacyNoticeSitesBody =>
+      '分享清單預設不包含地點名稱與座標；雲端同步預設會模糊化地點與日誌座標，並可自行調整精度。';
+
+  @override
+  String get privacyNoticePhotosTitle => '日誌照片只留在本機';
+
+  @override
+  String get privacyNoticePhotosBody =>
+      '附加的照片與草圖會複製到 App 私有資料夾，雲端同步預設不會上傳原始照片。';
+
+  @override
+  String get privacyNoticeNetworkTitle => '可選的外部網路查詢';
+
+  @override
+  String get privacyNoticeNetworkBody =>
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
+
+  @override
+  String get privacyNoticeKeysTitle => '帳號權杖與 API 金鑰';
+
+  @override
+  String get privacyNoticeKeysBody =>
+      '使用者自行提供的 API 金鑰與帳號權杖僅存於系統安全儲存區，不會寫入明文設定檔或紀錄檔。';
+
+  @override
+  String get privacyImportedHeading => '已匯入的分享清單';
+
+  @override
+  String get privacyImportedEmpty => '尚未匯入任何分享清單。點「匯入清單」可讀取同好分享的 JSON 或 CSV 檔。';
+
+  @override
+  String privacyImportedCount(int count) {
+    return '$count 個目標';
+  }
+
+  @override
+  String get privacyDeleteImportedTooltip => '移除已匯入清單';
+
+  @override
+  String get shareListButton => '分享清單';
+
+  @override
+  String get shareListDialogTitle => '分享觀測清單';
+
+  @override
+  String get shareListFormatHeading => '檔案格式';
+
+  @override
+  String get shareListFormatBoth => 'JSON + CSV';
+
+  @override
+  String get shareListFormatBothDesc => '同時產生 Star Note JSON（方便匯入）與可讀 CSV 表格。';
+
+  @override
+  String get shareListFormatJson => 'Star Note JSON（.json）';
+
+  @override
+  String get shareListFormatJsonDesc => '含備註與地點隱私標記的結構化檔案，可直接匯入。';
+
+  @override
+  String get shareListFormatCsv => '可讀 CSV（.csv）';
+
+  @override
+  String get shareListFormatCsvDesc => '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。';
+
+  @override
+  String get shareListLocationHeading => '地點隱私';
+
+  @override
+  String get shareListLocationOmittedPreview => '不會包含地點名稱與座標。';
+
+  @override
+  String shareListLocationFuzzedPreview(String coords) {
+    return '僅含模糊座標（$coords），不包含地點名稱。';
+  }
+
+  @override
+  String shareListLocationExactPreview(String name, String coords) {
+    return '包含精確座標（$name：$coords）。';
+  }
+
+  @override
+  String get shareListNoteLabel => '給同好的備註（選填）';
+
+  @override
+  String get shareListNoteHint => '簡短觀測說明或集合時間';
+
+  @override
+  String get shareListSaveAction => '產生分享檔';
+
+  @override
+  String get shareListSavedTitle => '已產生分享檔';
+
+  @override
+  String shareListSavedSummary(int count, int targets) {
+    return '已儲存 $count 個檔案（$targets 個目標）';
+  }
+
+  @override
+  String get shareListOpenPrivacy => '隱私設定';
+
+  @override
+  String get importListButton => '匯入清單';
+
+  @override
+  String get importListDialogTitle => '匯入分享清單';
+
+  @override
+  String get importListModeFile => '從檔案路徑';
+
+  @override
+  String get importListModePaste => '貼上 JSON 或 CSV';
+
+  @override
+  String get importListPathLabel => '檔案路徑（.json 或 .csv）';
+
+  @override
+  String get importListPathHint => '輸入 Star Note 分享的 JSON 或 CSV 檔案路徑';
+
+  @override
+  String get importListPasteLabel => 'JSON 或 CSV 內容';
+
+  @override
+  String get importListPasteHint => '貼上分享的 .json 或 .csv 檔案內容';
+
+  @override
+  String get importListConfirmAction => '匯入';
+
+  @override
+  String get importListErrorEmpty => '請先輸入檔案路徑或貼上 JSON／CSV 內容。';
+
+  @override
+  String get importListErrorNotFound => '找不到檔案或無法讀取。';
+
+  @override
+  String get importListErrorFormat =>
+      '無法解析這份清單，請確認為有效的 Star Note JSON 或 CSV 檔。';
+
+  @override
+  String get sharedListDetailTitle => '分享清單';
+
+  @override
+  String get sharedListLocationOmitted => '未含地點（私密）';
+
+  @override
+  String sharedListLocationApprox(int km, String coords) {
+    return '約略地點（約 $km km）：$coords';
+  }
+
+  @override
+  String sharedListLocationExact(String coords) {
+    return '地點：$coords';
+  }
+
+  @override
+  String get sharedListEmptyItems => '這份分享清單沒有目標。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6415,4 +6626,215 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String journalStatsMonthSummary(int entries, int nights) {
     return '$entries 筆 · $nights 夜';
   }
+
+  @override
+  String get privacyTitle => '隱私與分享';
+
+  @override
+  String get privacySettingsEntryDesc => '同步與分享的座標模糊化、白話隱私說明與已匯入清單。';
+
+  @override
+  String get privacyLocationHeading => '觀測地點隱私';
+
+  @override
+  String get privacySyncFuzzTitle => '同步時模糊化觀測地點座標';
+
+  @override
+  String get privacySyncFuzzDesc => '本機資料庫維持精確座標；開啟後，上傳到雲端同步的地點與日誌座標會依下方精度取整。';
+
+  @override
+  String get privacySyncPrecisionLabel => '同步座標精度';
+
+  @override
+  String get privacyShareDefaultLabel => '分享清單預設地點隱私';
+
+  @override
+  String get privacyPrecisionExact => '精確座標';
+
+  @override
+  String get privacyPrecisionApprox1km => '約 1 km（0.01°）';
+
+  @override
+  String get privacyPrecisionApprox10km => '約 10 km（0.1°）';
+
+  @override
+  String get privacyPrecisionApprox50km => '約 50 km（0.5°）';
+
+  @override
+  String get privacyShareOmit => '不含地點（預設私密）';
+
+  @override
+  String privacyFuzzPreviewLabel(String from, String to) {
+    return '範例：$from → $to';
+  }
+
+  @override
+  String get privacyNoticeHeading => 'Star Note 如何處理你的資料';
+
+  @override
+  String get privacyNoticeLocalTitle => '本機優先儲存';
+
+  @override
+  String get privacyNoticeLocalBody => '常用地點、設備檔、觀測日誌與偏好設定都儲存在本機的 SQLite 資料庫中。';
+
+  @override
+  String get privacyNoticeSitesTitle => '觀測地點預設私密';
+
+  @override
+  String get privacyNoticeSitesBody =>
+      '分享清單預設不包含地點名稱與座標；雲端同步預設會模糊化地點與日誌座標，並可自行調整精度。';
+
+  @override
+  String get privacyNoticePhotosTitle => '日誌照片只留在本機';
+
+  @override
+  String get privacyNoticePhotosBody =>
+      '附加的照片與草圖會複製到 App 私有資料夾，雲端同步預設不會上傳原始照片。';
+
+  @override
+  String get privacyNoticeNetworkTitle => '可選的外部網路查詢';
+
+  @override
+  String get privacyNoticeNetworkBody =>
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
+
+  @override
+  String get privacyNoticeKeysTitle => '帳號權杖與 API 金鑰';
+
+  @override
+  String get privacyNoticeKeysBody =>
+      '使用者自行提供的 API 金鑰與帳號權杖僅存於系統安全儲存區，不會寫入明文設定檔或紀錄檔。';
+
+  @override
+  String get privacyImportedHeading => '已匯入的分享清單';
+
+  @override
+  String get privacyImportedEmpty => '尚未匯入任何分享清單。點「匯入清單」可讀取同好分享的 JSON 或 CSV 檔。';
+
+  @override
+  String privacyImportedCount(int count) {
+    return '$count 個目標';
+  }
+
+  @override
+  String get privacyDeleteImportedTooltip => '移除已匯入清單';
+
+  @override
+  String get shareListButton => '分享清單';
+
+  @override
+  String get shareListDialogTitle => '分享觀測清單';
+
+  @override
+  String get shareListFormatHeading => '檔案格式';
+
+  @override
+  String get shareListFormatBoth => 'JSON + CSV';
+
+  @override
+  String get shareListFormatBothDesc => '同時產生 Star Note JSON（方便匯入）與可讀 CSV 表格。';
+
+  @override
+  String get shareListFormatJson => 'Star Note JSON（.json）';
+
+  @override
+  String get shareListFormatJsonDesc => '含備註與地點隱私標記的結構化檔案，可直接匯入。';
+
+  @override
+  String get shareListFormatCsv => '可讀 CSV（.csv）';
+
+  @override
+  String get shareListFormatCsvDesc => '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。';
+
+  @override
+  String get shareListLocationHeading => '地點隱私';
+
+  @override
+  String get shareListLocationOmittedPreview => '不會包含地點名稱與座標。';
+
+  @override
+  String shareListLocationFuzzedPreview(String coords) {
+    return '僅含模糊座標（$coords），不包含地點名稱。';
+  }
+
+  @override
+  String shareListLocationExactPreview(String name, String coords) {
+    return '包含精確座標（$name：$coords）。';
+  }
+
+  @override
+  String get shareListNoteLabel => '給同好的備註（選填）';
+
+  @override
+  String get shareListNoteHint => '簡短觀測說明或集合時間';
+
+  @override
+  String get shareListSaveAction => '產生分享檔';
+
+  @override
+  String get shareListSavedTitle => '已產生分享檔';
+
+  @override
+  String shareListSavedSummary(int count, int targets) {
+    return '已儲存 $count 個檔案（$targets 個目標）';
+  }
+
+  @override
+  String get shareListOpenPrivacy => '隱私設定';
+
+  @override
+  String get importListButton => '匯入清單';
+
+  @override
+  String get importListDialogTitle => '匯入分享清單';
+
+  @override
+  String get importListModeFile => '從檔案路徑';
+
+  @override
+  String get importListModePaste => '貼上 JSON 或 CSV';
+
+  @override
+  String get importListPathLabel => '檔案路徑（.json 或 .csv）';
+
+  @override
+  String get importListPathHint => '輸入 Star Note 分享的 JSON 或 CSV 檔案路徑';
+
+  @override
+  String get importListPasteLabel => 'JSON 或 CSV 內容';
+
+  @override
+  String get importListPasteHint => '貼上分享的 .json 或 .csv 檔案內容';
+
+  @override
+  String get importListConfirmAction => '匯入';
+
+  @override
+  String get importListErrorEmpty => '請先輸入檔案路徑或貼上 JSON／CSV 內容。';
+
+  @override
+  String get importListErrorNotFound => '找不到檔案或無法讀取。';
+
+  @override
+  String get importListErrorFormat =>
+      '無法解析這份清單，請確認為有效的 Star Note JSON 或 CSV 檔。';
+
+  @override
+  String get sharedListDetailTitle => '分享清單';
+
+  @override
+  String get sharedListLocationOmitted => '未含地點（私密）';
+
+  @override
+  String sharedListLocationApprox(int km, String coords) {
+    return '約略地點（約 $km km）：$coords';
+  }
+
+  @override
+  String sharedListLocationExact(String coords) {
+    return '地點：$coords';
+  }
+
+  @override
+  String get sharedListEmptyItems => '這份分享清單沒有目標。';
 }

@@ -6,10 +6,11 @@ import 'dart:io';
 import '../astro/night.dart';
 import '../plan/tonight_plan.dart';
 
-/// Supported observing-list export file formats.
+/// Supported observing-list export and share file formats.
 enum ExportFormat {
   csv('csv'),
-  pdf('pdf');
+  pdf('pdf'),
+  json('json');
 
   const ExportFormat(this.extension);
 
@@ -309,8 +310,10 @@ abstract final class ExportFileNamer {
     if (trimmed.toLowerCase().endsWith(ext)) {
       trimmed = trimmed.substring(0, trimmed.length - ext.length);
     } else if (trimmed.toLowerCase().endsWith('.csv') ||
-        trimmed.toLowerCase().endsWith('.pdf')) {
-      trimmed = trimmed.substring(0, trimmed.length - 4);
+        trimmed.toLowerCase().endsWith('.pdf') ||
+        trimmed.toLowerCase().endsWith('.json')) {
+      final int dot = trimmed.lastIndexOf('.');
+      trimmed = trimmed.substring(0, dot);
     }
     final String safeStem = sanitizeSegment(trimmed, maxLength: 80);
     if (safeStem.isEmpty) {

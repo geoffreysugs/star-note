@@ -374,6 +374,8 @@ class _ExportObservingListDialogState
         case ExportFormat.pdf:
           final PdfFontBundle fonts = await widget.pdfFontsLoader();
           bytes = await ObservingPdfExporter.encodeBytes(sheet, fonts: fonts);
+        case ExportFormat.json:
+          throw UnsupportedError('JSON is handled by the share list dialog');
       }
 
       final ExportWriteResult? result = await widget.writer.write(

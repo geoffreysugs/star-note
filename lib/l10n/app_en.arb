@@ -4613,5 +4613,308 @@
         "type": "int"
       }
     }
+  },
+  "privacyTitle": "Privacy & sharing",
+  "@privacyTitle": {
+    "description": "Screen title and navigation label for privacy settings, privacy notice, and shared lists."
+  },
+  "privacySettingsEntryDesc": "Coordinate fuzzing for sync and sharing, plain-language privacy notice, and imported lists.",
+  "@privacySettingsEntryDesc": {
+    "description": "Subtitle on DisplayPage linking to the privacy & sharing screen."
+  },
+  "privacyLocationHeading": "Observing site privacy",
+  "@privacyLocationHeading": {
+    "description": "Section heading for coordinate fuzzing settings."
+  },
+  "privacySyncFuzzTitle": "Fuzz site coordinates during sync",
+  "@privacySyncFuzzTitle": {
+    "description": "Toggle label for fuzzing coordinates before pushing to cloud sync."
+  },
+  "privacySyncFuzzDesc": "Your local database keeps exact coordinates. When enabled, coordinates pushed to cloud sync are snapped to the grid below.",
+  "@privacySyncFuzzDesc": {
+    "description": "Explanation under the sync coordinate fuzzing toggle."
+  },
+  "privacySyncPrecisionLabel": "Sync coordinate precision",
+  "@privacySyncPrecisionLabel": {
+    "description": "Subheading for choosing sync coordinate fuzzing grid."
+  },
+  "privacyShareDefaultLabel": "Default location in shared lists",
+  "@privacyShareDefaultLabel": {
+    "description": "Subheading for default location privacy when sharing an observing list."
+  },
+  "privacyPrecisionExact": "Exact",
+  "@privacyPrecisionExact": {
+    "description": "Option label: keep exact coordinates without fuzzing."
+  },
+  "privacyPrecisionApprox1km": "Approx. 1 km (0.01°)",
+  "@privacyPrecisionApprox1km": {
+    "description": "Option label: fuzz coordinates to 0.01 degree (~1 km)."
+  },
+  "privacyPrecisionApprox10km": "Approx. 10 km (0.1°)",
+  "@privacyPrecisionApprox10km": {
+    "description": "Option label: fuzz coordinates to 0.1 degree (~10 km)."
+  },
+  "privacyPrecisionApprox50km": "Approx. 50 km (0.5°)",
+  "@privacyPrecisionApprox50km": {
+    "description": "Option label: fuzz coordinates to 0.5 degree (~50 km)."
+  },
+  "privacyShareOmit": "Omit location (private)",
+  "@privacyShareOmit": {
+    "description": "Default sharing option: omit site name and coordinates."
+  },
+  "privacyFuzzPreviewLabel": "Example: {from} → {to}",
+  "@privacyFuzzPreviewLabel": {
+    "description": "Concrete preview showing how an example coordinate is rounded.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeHeading": "How Star Note handles your data",
+  "@privacyNoticeHeading": {
+    "description": "Section heading for the plain-language privacy notice."
+  },
+  "privacyNoticeLocalTitle": "Local-first storage",
+  "@privacyNoticeLocalTitle": {
+    "description": "Privacy notice item title: local storage."
+  },
+  "privacyNoticeLocalBody": "Saved sites, equipment profiles, observing journal entries, and preferences are stored in a local SQLite database on this device.",
+  "@privacyNoticeLocalBody": {
+    "description": "Privacy notice item body: local storage."
+  },
+  "privacyNoticeSitesTitle": "Observing sites are private by default",
+  "@privacyNoticeSitesTitle": {
+    "description": "Privacy notice item title: private sites."
+  },
+  "privacyNoticeSitesBody": "Shared observing lists omit site names and coordinates unless you opt in. Cloud sync fuzzes site and journal coordinates by default, with selectable precision.",
+  "@privacyNoticeSitesBody": {
+    "description": "Privacy notice item body: private sites."
+  },
+  "privacyNoticePhotosTitle": "Journal photos stay on this device",
+  "@privacyNoticePhotosTitle": {
+    "description": "Privacy notice item title: local photos."
+  },
+  "privacyNoticePhotosBody": "Attached photos and sketches are copied into the app's private folder and are not uploaded during cloud sync by default.",
+  "@privacyNoticePhotosBody": {
+    "description": "Privacy notice item body: local photos."
+  },
+  "privacyNoticeNetworkTitle": "Optional network requests",
+  "@privacyNoticeNetworkTitle": {
+    "description": "Privacy notice item title: external network requests."
+  },
+  "privacyNoticeNetworkBody": "Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.",
+  "@privacyNoticeNetworkBody": {
+    "description": "Privacy notice item body: external network requests."
+  },
+  "privacyNoticeKeysTitle": "Credentials and API keys",
+  "@privacyNoticeKeysTitle": {
+    "description": "Privacy notice item title: keys and credentials."
+  },
+  "privacyNoticeKeysBody": "User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.",
+  "@privacyNoticeKeysBody": {
+    "description": "Privacy notice item body: keys and credentials."
+  },
+  "privacyImportedHeading": "Imported shared lists",
+  "@privacyImportedHeading": {
+    "description": "Section heading for locally imported shared observing lists."
+  },
+  "privacyImportedEmpty": "No shared lists imported yet. Use Import list to open a JSON or CSV file from a fellow observer.",
+  "@privacyImportedEmpty": {
+    "description": "Empty state when no shared lists have been imported."
+  },
+  "privacyImportedCount": "{count, plural, =1{1 target} other{{count} targets}}",
+  "@privacyImportedCount": {
+    "description": "Target count label on an imported shared list row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyDeleteImportedTooltip": "Remove imported list",
+  "@privacyDeleteImportedTooltip": {
+    "description": "Tooltip for removing an imported shared list."
+  },
+  "shareListButton": "Share list",
+  "@shareListButton": {
+    "description": "Button label on TonightPage to open the share observing list dialog."
+  },
+  "shareListDialogTitle": "Share observing list",
+  "@shareListDialogTitle": {
+    "description": "Title of the share observing list dialog."
+  },
+  "shareListFormatHeading": "File format",
+  "@shareListFormatHeading": {
+    "description": "Subheading for choosing share file format."
+  },
+  "shareListFormatBoth": "JSON + CSV",
+  "@shareListFormatBoth": {
+    "description": "Share format option: save both a Star Note JSON file and a readable CSV file."
+  },
+  "shareListFormatBothDesc": "Creates both a Star Note JSON file (for re-importing) and a readable CSV table.",
+  "@shareListFormatBothDesc": {
+    "description": "Description for JSON + CSV share format."
+  },
+  "shareListFormatJson": "Star Note JSON (.json)",
+  "@shareListFormatJson": {
+    "description": "Share format option: JSON only."
+  },
+  "shareListFormatJsonDesc": "Structured file with optional note and location privacy metadata; can be re-imported directly.",
+  "@shareListFormatJsonDesc": {
+    "description": "Description for JSON share format."
+  },
+  "shareListFormatCsv": "Readable CSV (.csv)",
+  "@shareListFormatCsv": {
+    "description": "Share format option: readable CSV only."
+  },
+  "shareListFormatCsvDesc": "Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.",
+  "@shareListFormatCsvDesc": {
+    "description": "Description for CSV share format."
+  },
+  "shareListLocationHeading": "Location privacy",
+  "@shareListLocationHeading": {
+    "description": "Subheading for choosing location privacy in the share dialog."
+  },
+  "shareListLocationOmittedPreview": "Site name and coordinates will not be included.",
+  "@shareListLocationOmittedPreview": {
+    "description": "Preview line when location is omitted from a shared list."
+  },
+  "shareListLocationFuzzedPreview": "Approximate coordinates only ({coords}); site name omitted.",
+  "@shareListLocationFuzzedPreview": {
+    "description": "Preview line when location is fuzzed in a shared list.",
+    "placeholders": {
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "shareListLocationExactPreview": "Exact site coordinates ({name}: {coords}).",
+  "@shareListLocationExactPreview": {
+    "description": "Preview line when exact location is included in a shared list.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "shareListNoteLabel": "Note for recipient (optional)",
+  "@shareListNoteLabel": {
+    "description": "Text field label for an optional note included in a shared JSON list."
+  },
+  "shareListNoteHint": "Short observing note or meeting time",
+  "@shareListNoteHint": {
+    "description": "Hint text for the optional share note field."
+  },
+  "shareListSaveAction": "Create share file",
+  "@shareListSaveAction": {
+    "description": "Primary action button in the share observing list dialog."
+  },
+  "shareListSavedTitle": "Share file created",
+  "@shareListSavedTitle": {
+    "description": "Confirmation heading after creating shared list file(s)."
+  },
+  "shareListSavedSummary": "{count, plural, =1{1 file saved} other{{count} files saved}} ({targets, plural, =1{1 target} other{{targets} targets}})",
+  "@shareListSavedSummary": {
+    "description": "Confirmation summary after saving share files.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      }
+    }
+  },
+  "shareListOpenPrivacy": "Privacy settings",
+  "@shareListOpenPrivacy": {
+    "description": "Link in share dialog opening Privacy & sharing."
+  },
+  "importListButton": "Import list",
+  "@importListButton": {
+    "description": "Button label to open the import shared observing list dialog."
+  },
+  "importListDialogTitle": "Import shared list",
+  "@importListDialogTitle": {
+    "description": "Title of the import shared observing list dialog."
+  },
+  "importListModeFile": "From file path",
+  "@importListModeFile": {
+    "description": "Import mode tab: load from local file path."
+  },
+  "importListModePaste": "Paste JSON or CSV",
+  "@importListModePaste": {
+    "description": "Import mode tab: paste JSON or CSV text directly."
+  },
+  "importListPathLabel": "File path (.json or .csv)",
+  "@importListPathLabel": {
+    "description": "Text field label for local file path in import dialog."
+  },
+  "importListPathHint": "Path to a shared Star Note JSON or CSV file",
+  "@importListPathHint": {
+    "description": "Hint text for the file path field in import dialog."
+  },
+  "importListPasteLabel": "JSON or CSV content",
+  "@importListPasteLabel": {
+    "description": "Text field label for pasted JSON or CSV content."
+  },
+  "importListPasteHint": "Paste the contents of a shared .json or .csv file",
+  "@importListPasteHint": {
+    "description": "Hint text for pasted JSON or CSV content."
+  },
+  "importListConfirmAction": "Import",
+  "@importListConfirmAction": {
+    "description": "Primary confirm button in import shared list dialog."
+  },
+  "importListErrorEmpty": "Enter a file path or paste JSON/CSV content first.",
+  "@importListErrorEmpty": {
+    "description": "Validation error when import input is empty."
+  },
+  "importListErrorNotFound": "File not found or unreadable.",
+  "@importListErrorNotFound": {
+    "description": "Error when the specified file path cannot be read."
+  },
+  "importListErrorFormat": "Could not parse this list. Make sure it is a valid Star Note JSON or CSV file.",
+  "@importListErrorFormat": {
+    "description": "Error when imported JSON or CSV is malformed or unsupported."
+  },
+  "sharedListDetailTitle": "Shared list",
+  "@sharedListDetailTitle": {
+    "description": "Fallback AppBar title for viewing an imported shared list."
+  },
+  "sharedListLocationOmitted": "Location omitted (private)",
+  "@sharedListLocationOmitted": {
+    "description": "Badge when a shared list has no location data."
+  },
+  "sharedListLocationApprox": "Approximate location (~{km} km): {coords}",
+  "@sharedListLocationApprox": {
+    "description": "Badge when a shared list includes fuzzed coordinates.",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      },
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedListLocationExact": "Location: {coords}",
+  "@sharedListLocationExact": {
+    "description": "Badge when a shared list includes exact coordinates.",
+    "placeholders": {
+      "coords": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedListEmptyItems": "This shared list has no targets.",
+  "@sharedListEmptyItems": {
+    "description": "Shown when an imported shared list contains zero targets."
   }
 }

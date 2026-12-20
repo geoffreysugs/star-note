@@ -3378,4 +3378,245 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 · $_temp1';
   }
+
+  @override
+  String get privacyTitle => 'Privacy & sharing';
+
+  @override
+  String get privacySettingsEntryDesc =>
+      'Coordinate fuzzing for sync and sharing, plain-language privacy notice, and imported lists.';
+
+  @override
+  String get privacyLocationHeading => 'Observing site privacy';
+
+  @override
+  String get privacySyncFuzzTitle => 'Fuzz site coordinates during sync';
+
+  @override
+  String get privacySyncFuzzDesc =>
+      'Your local database keeps exact coordinates. When enabled, coordinates pushed to cloud sync are snapped to the grid below.';
+
+  @override
+  String get privacySyncPrecisionLabel => 'Sync coordinate precision';
+
+  @override
+  String get privacyShareDefaultLabel => 'Default location in shared lists';
+
+  @override
+  String get privacyPrecisionExact => 'Exact';
+
+  @override
+  String get privacyPrecisionApprox1km => 'Approx. 1 km (0.01°)';
+
+  @override
+  String get privacyPrecisionApprox10km => 'Approx. 10 km (0.1°)';
+
+  @override
+  String get privacyPrecisionApprox50km => 'Approx. 50 km (0.5°)';
+
+  @override
+  String get privacyShareOmit => 'Omit location (private)';
+
+  @override
+  String privacyFuzzPreviewLabel(String from, String to) {
+    return 'Example: $from → $to';
+  }
+
+  @override
+  String get privacyNoticeHeading => 'How Star Note handles your data';
+
+  @override
+  String get privacyNoticeLocalTitle => 'Local-first storage';
+
+  @override
+  String get privacyNoticeLocalBody =>
+      'Saved sites, equipment profiles, observing journal entries, and preferences are stored in a local SQLite database on this device.';
+
+  @override
+  String get privacyNoticeSitesTitle =>
+      'Observing sites are private by default';
+
+  @override
+  String get privacyNoticeSitesBody =>
+      'Shared observing lists omit site names and coordinates unless you opt in. Cloud sync fuzzes site and journal coordinates by default, with selectable precision.';
+
+  @override
+  String get privacyNoticePhotosTitle => 'Journal photos stay on this device';
+
+  @override
+  String get privacyNoticePhotosBody =>
+      'Attached photos and sketches are copied into the app\'s private folder and are not uploaded during cloud sync by default.';
+
+  @override
+  String get privacyNoticeNetworkTitle => 'Optional network requests';
+
+  @override
+  String get privacyNoticeNetworkBody =>
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.';
+
+  @override
+  String get privacyNoticeKeysTitle => 'Credentials and API keys';
+
+  @override
+  String get privacyNoticeKeysBody =>
+      'User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.';
+
+  @override
+  String get privacyImportedHeading => 'Imported shared lists';
+
+  @override
+  String get privacyImportedEmpty =>
+      'No shared lists imported yet. Use Import list to open a JSON or CSV file from a fellow observer.';
+
+  @override
+  String privacyImportedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count targets',
+      one: '1 target',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyDeleteImportedTooltip => 'Remove imported list';
+
+  @override
+  String get shareListButton => 'Share list';
+
+  @override
+  String get shareListDialogTitle => 'Share observing list';
+
+  @override
+  String get shareListFormatHeading => 'File format';
+
+  @override
+  String get shareListFormatBoth => 'JSON + CSV';
+
+  @override
+  String get shareListFormatBothDesc =>
+      'Creates both a Star Note JSON file (for re-importing) and a readable CSV table.';
+
+  @override
+  String get shareListFormatJson => 'Star Note JSON (.json)';
+
+  @override
+  String get shareListFormatJsonDesc =>
+      'Structured file with optional note and location privacy metadata; can be re-imported directly.';
+
+  @override
+  String get shareListFormatCsv => 'Readable CSV (.csv)';
+
+  @override
+  String get shareListFormatCsvDesc =>
+      'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.';
+
+  @override
+  String get shareListLocationHeading => 'Location privacy';
+
+  @override
+  String get shareListLocationOmittedPreview =>
+      'Site name and coordinates will not be included.';
+
+  @override
+  String shareListLocationFuzzedPreview(String coords) {
+    return 'Approximate coordinates only ($coords); site name omitted.';
+  }
+
+  @override
+  String shareListLocationExactPreview(String name, String coords) {
+    return 'Exact site coordinates ($name: $coords).';
+  }
+
+  @override
+  String get shareListNoteLabel => 'Note for recipient (optional)';
+
+  @override
+  String get shareListNoteHint => 'Short observing note or meeting time';
+
+  @override
+  String get shareListSaveAction => 'Create share file';
+
+  @override
+  String get shareListSavedTitle => 'Share file created';
+
+  @override
+  String shareListSavedSummary(int count, int targets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files saved',
+      one: '1 file saved',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      targets,
+      locale: localeName,
+      other: '$targets targets',
+      one: '1 target',
+    );
+    return '$_temp0 ($_temp1)';
+  }
+
+  @override
+  String get shareListOpenPrivacy => 'Privacy settings';
+
+  @override
+  String get importListButton => 'Import list';
+
+  @override
+  String get importListDialogTitle => 'Import shared list';
+
+  @override
+  String get importListModeFile => 'From file path';
+
+  @override
+  String get importListModePaste => 'Paste JSON or CSV';
+
+  @override
+  String get importListPathLabel => 'File path (.json or .csv)';
+
+  @override
+  String get importListPathHint =>
+      'Path to a shared Star Note JSON or CSV file';
+
+  @override
+  String get importListPasteLabel => 'JSON or CSV content';
+
+  @override
+  String get importListPasteHint =>
+      'Paste the contents of a shared .json or .csv file';
+
+  @override
+  String get importListConfirmAction => 'Import';
+
+  @override
+  String get importListErrorEmpty =>
+      'Enter a file path or paste JSON/CSV content first.';
+
+  @override
+  String get importListErrorNotFound => 'File not found or unreadable.';
+
+  @override
+  String get importListErrorFormat =>
+      'Could not parse this list. Make sure it is a valid Star Note JSON or CSV file.';
+
+  @override
+  String get sharedListDetailTitle => 'Shared list';
+
+  @override
+  String get sharedListLocationOmitted => 'Location omitted (private)';
+
+  @override
+  String sharedListLocationApprox(int km, String coords) {
+    return 'Approximate location (~$km km): $coords';
+  }
+
+  @override
+  String sharedListLocationExact(String coords) {
+    return 'Location: $coords';
+  }
+
+  @override
+  String get sharedListEmptyItems => 'This shared list has no targets.';
 }

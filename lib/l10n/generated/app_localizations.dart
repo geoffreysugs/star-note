@@ -5951,6 +5951,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{entries, plural, =1{1 entry} other{{entries} entries}} · {nights, plural, =1{1 night} other{{nights} nights}}'**
   String journalStatsMonthSummary(int entries, int nights);
+
+  /// Screen title and navigation label for privacy settings, privacy notice, and shared lists.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & sharing'**
+  String get privacyTitle;
+
+  /// Subtitle on DisplayPage linking to the privacy & sharing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Coordinate fuzzing for sync and sharing, plain-language privacy notice, and imported lists.'**
+  String get privacySettingsEntryDesc;
+
+  /// Section heading for coordinate fuzzing settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing site privacy'**
+  String get privacyLocationHeading;
+
+  /// Toggle label for fuzzing coordinates before pushing to cloud sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuzz site coordinates during sync'**
+  String get privacySyncFuzzTitle;
+
+  /// Explanation under the sync coordinate fuzzing toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your local database keeps exact coordinates. When enabled, coordinates pushed to cloud sync are snapped to the grid below.'**
+  String get privacySyncFuzzDesc;
+
+  /// Subheading for choosing sync coordinate fuzzing grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync coordinate precision'**
+  String get privacySyncPrecisionLabel;
+
+  /// Subheading for default location privacy when sharing an observing list.
+  ///
+  /// In en, this message translates to:
+  /// **'Default location in shared lists'**
+  String get privacyShareDefaultLabel;
+
+  /// Option label: keep exact coordinates without fuzzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get privacyPrecisionExact;
+
+  /// Option label: fuzz coordinates to 0.01 degree (~1 km).
+  ///
+  /// In en, this message translates to:
+  /// **'Approx. 1 km (0.01°)'**
+  String get privacyPrecisionApprox1km;
+
+  /// Option label: fuzz coordinates to 0.1 degree (~10 km).
+  ///
+  /// In en, this message translates to:
+  /// **'Approx. 10 km (0.1°)'**
+  String get privacyPrecisionApprox10km;
+
+  /// Option label: fuzz coordinates to 0.5 degree (~50 km).
+  ///
+  /// In en, this message translates to:
+  /// **'Approx. 50 km (0.5°)'**
+  String get privacyPrecisionApprox50km;
+
+  /// Default sharing option: omit site name and coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Omit location (private)'**
+  String get privacyShareOmit;
+
+  /// Concrete preview showing how an example coordinate is rounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: {from} → {to}'**
+  String privacyFuzzPreviewLabel(String from, String to);
+
+  /// Section heading for the plain-language privacy notice.
+  ///
+  /// In en, this message translates to:
+  /// **'How Star Note handles your data'**
+  String get privacyNoticeHeading;
+
+  /// Privacy notice item title: local storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Local-first storage'**
+  String get privacyNoticeLocalTitle;
+
+  /// Privacy notice item body: local storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved sites, equipment profiles, observing journal entries, and preferences are stored in a local SQLite database on this device.'**
+  String get privacyNoticeLocalBody;
+
+  /// Privacy notice item title: private sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing sites are private by default'**
+  String get privacyNoticeSitesTitle;
+
+  /// Privacy notice item body: private sites.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared observing lists omit site names and coordinates unless you opt in. Cloud sync fuzzes site and journal coordinates by default, with selectable precision.'**
+  String get privacyNoticeSitesBody;
+
+  /// Privacy notice item title: local photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal photos stay on this device'**
+  String get privacyNoticePhotosTitle;
+
+  /// Privacy notice item body: local photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached photos and sketches are copied into the app\'s private folder and are not uploaded during cloud sync by default.'**
+  String get privacyNoticePhotosBody;
+
+  /// Privacy notice item title: external network requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional network requests'**
+  String get privacyNoticeNetworkTitle;
+
+  /// Privacy notice item body: external network requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.'**
+  String get privacyNoticeNetworkBody;
+
+  /// Privacy notice item title: keys and credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Credentials and API keys'**
+  String get privacyNoticeKeysTitle;
+
+  /// Privacy notice item body: keys and credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.'**
+  String get privacyNoticeKeysBody;
+
+  /// Section heading for locally imported shared observing lists.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported shared lists'**
+  String get privacyImportedHeading;
+
+  /// Empty state when no shared lists have been imported.
+  ///
+  /// In en, this message translates to:
+  /// **'No shared lists imported yet. Use Import list to open a JSON or CSV file from a fellow observer.'**
+  String get privacyImportedEmpty;
+
+  /// Target count label on an imported shared list row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 target} other{{count} targets}}'**
+  String privacyImportedCount(int count);
+
+  /// Tooltip for removing an imported shared list.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove imported list'**
+  String get privacyDeleteImportedTooltip;
+
+  /// Button label on TonightPage to open the share observing list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Share list'**
+  String get shareListButton;
+
+  /// Title of the share observing list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Share observing list'**
+  String get shareListDialogTitle;
+
+  /// Subheading for choosing share file format.
+  ///
+  /// In en, this message translates to:
+  /// **'File format'**
+  String get shareListFormatHeading;
+
+  /// Share format option: save both a Star Note JSON file and a readable CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON + CSV'**
+  String get shareListFormatBoth;
+
+  /// Description for JSON + CSV share format.
+  ///
+  /// In en, this message translates to:
+  /// **'Creates both a Star Note JSON file (for re-importing) and a readable CSV table.'**
+  String get shareListFormatBothDesc;
+
+  /// Share format option: JSON only.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note JSON (.json)'**
+  String get shareListFormatJson;
+
+  /// Description for JSON share format.
+  ///
+  /// In en, this message translates to:
+  /// **'Structured file with optional note and location privacy metadata; can be re-imported directly.'**
+  String get shareListFormatJsonDesc;
+
+  /// Share format option: readable CSV only.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable CSV (.csv)'**
+  String get shareListFormatCsv;
+
+  /// Description for CSV share format.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.'**
+  String get shareListFormatCsvDesc;
+
+  /// Subheading for choosing location privacy in the share dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Location privacy'**
+  String get shareListLocationHeading;
+
+  /// Preview line when location is omitted from a shared list.
+  ///
+  /// In en, this message translates to:
+  /// **'Site name and coordinates will not be included.'**
+  String get shareListLocationOmittedPreview;
+
+  /// Preview line when location is fuzzed in a shared list.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate coordinates only ({coords}); site name omitted.'**
+  String shareListLocationFuzzedPreview(String coords);
+
+  /// Preview line when exact location is included in a shared list.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact site coordinates ({name}: {coords}).'**
+  String shareListLocationExactPreview(String name, String coords);
+
+  /// Text field label for an optional note included in a shared JSON list.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for recipient (optional)'**
+  String get shareListNoteLabel;
+
+  /// Hint text for the optional share note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Short observing note or meeting time'**
+  String get shareListNoteHint;
+
+  /// Primary action button in the share observing list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Create share file'**
+  String get shareListSaveAction;
+
+  /// Confirmation heading after creating shared list file(s).
+  ///
+  /// In en, this message translates to:
+  /// **'Share file created'**
+  String get shareListSavedTitle;
+
+  /// Confirmation summary after saving share files.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file saved} other{{count} files saved}} ({targets, plural, =1{1 target} other{{targets} targets}})'**
+  String shareListSavedSummary(int count, int targets);
+
+  /// Link in share dialog opening Privacy & sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy settings'**
+  String get shareListOpenPrivacy;
+
+  /// Button label to open the import shared observing list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import list'**
+  String get importListButton;
+
+  /// Title of the import shared observing list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import shared list'**
+  String get importListDialogTitle;
+
+  /// Import mode tab: load from local file path.
+  ///
+  /// In en, this message translates to:
+  /// **'From file path'**
+  String get importListModeFile;
+
+  /// Import mode tab: paste JSON or CSV text directly.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON or CSV'**
+  String get importListModePaste;
+
+  /// Text field label for local file path in import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'File path (.json or .csv)'**
+  String get importListPathLabel;
+
+  /// Hint text for the file path field in import dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Path to a shared Star Note JSON or CSV file'**
+  String get importListPathHint;
+
+  /// Text field label for pasted JSON or CSV content.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON or CSV content'**
+  String get importListPasteLabel;
+
+  /// Hint text for pasted JSON or CSV content.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the contents of a shared .json or .csv file'**
+  String get importListPasteHint;
+
+  /// Primary confirm button in import shared list dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importListConfirmAction;
+
+  /// Validation error when import input is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a file path or paste JSON/CSV content first.'**
+  String get importListErrorEmpty;
+
+  /// Error when the specified file path cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found or unreadable.'**
+  String get importListErrorNotFound;
+
+  /// Error when imported JSON or CSV is malformed or unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not parse this list. Make sure it is a valid Star Note JSON or CSV file.'**
+  String get importListErrorFormat;
+
+  /// Fallback AppBar title for viewing an imported shared list.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared list'**
+  String get sharedListDetailTitle;
+
+  /// Badge when a shared list has no location data.
+  ///
+  /// In en, this message translates to:
+  /// **'Location omitted (private)'**
+  String get sharedListLocationOmitted;
+
+  /// Badge when a shared list includes fuzzed coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate location (~{km} km): {coords}'**
+  String sharedListLocationApprox(int km, String coords);
+
+  /// Badge when a shared list includes exact coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'Location: {coords}'**
+  String sharedListLocationExact(String coords);
+
+  /// Shown when an imported shared list contains zero targets.
+  ///
+  /// In en, this message translates to:
+  /// **'This shared list has no targets.'**
+  String get sharedListEmptyItems;
 }
 
 class _AppLocalizationsDelegate

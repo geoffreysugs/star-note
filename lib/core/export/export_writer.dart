@@ -212,6 +212,7 @@ class AndroidSafExportWriter implements ExportWriter {
     final String mimeType = switch (format) {
       ExportFormat.csv => 'text/csv',
       ExportFormat.pdf => 'application/pdf',
+      ExportFormat.json => 'application/json',
     };
 
     final Object? response = await _channel.invokeMethod<Object?>(

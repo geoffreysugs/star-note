@@ -21,6 +21,7 @@ import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
+import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
@@ -59,6 +60,9 @@ Future<void> main() async {
           store: DatabaseJournalStore(userDb),
           media: JournalMediaStore(storageDir!),
         );
+  final PrivacyController privacy = userDb == null
+      ? PrivacyController(sessionOnly: true)
+      : PrivacyController(preferences: DatabasePreferenceStore(userDb));
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));
@@ -130,6 +134,11 @@ Future<void> main() async {
     debugPrint('Observing journal not loaded: $e');
   }
   try {
+    await privacy.load();
+  } on Object catch (e) {
+    debugPrint('Saved privacy settings not loaded: $e');
+  }
+  try {
     await update.load();
   } on Object catch (e) {
     debugPrint('Saved update settings not loaded: $e');
@@ -145,6 +154,7 @@ Future<void> main() async {
       solarController: solar,
       updateController: update,
       journalController: journal,
+      privacyController: privacy,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

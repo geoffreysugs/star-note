@@ -15,6 +15,7 @@ import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/location/site_controller.dart';
+import 'features/privacy/privacy_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
@@ -45,6 +46,7 @@ class StarNoteApp extends StatefulWidget {
     this.targetNotesController,
     this.updateController,
     this.journalController,
+    this.privacyController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -91,6 +93,10 @@ class StarNoteApp extends StatefulWidget {
   /// Observing journal; in memory (no photos) when omitted. main.dart passes
   /// one backed by `user.sqlite` and the app's media folder.
   final JournalController? journalController;
+
+  /// Privacy preferences (coordinate fuzzing) and imported shared lists; in
+  /// memory when omitted. main.dart passes one backed by `user.sqlite`.
+  final PrivacyController? privacyController;
 
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
@@ -145,6 +151,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.updateController ?? UpdateController();
   late final JournalController _journal =
       widget.journalController ?? (JournalController()..load());
+  late final PrivacyController _privacy =
+      widget.privacyController ?? (PrivacyController()..load());
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -190,6 +198,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.journalController == null) {
       _journal.dispose();
+    }
+    if (widget.privacyController == null) {
+      _privacy.dispose();
     }
     super.dispose();
   }
@@ -251,7 +262,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                             controller: _update,
                             child: JournalScope(
                               controller: _journal,
-                              child: child ?? const SizedBox.shrink(),
+                              child: PrivacyScope(
+                                controller: _privacy,
+                                child: child ?? const SizedBox.shrink(),
+                              ),
                             ),
                           ),
                         ),

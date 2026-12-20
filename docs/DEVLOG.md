@@ -2,6 +2,30 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.6 隱私與分享（`lib/core/privacy/`、`lib/features/privacy/`）
+- 新增 `lib/core/privacy/`（純 Dart）：
+  - `coordinate_fuzz.dart`：`CoordinatePrecision`（`exact`／`approx1km` 0.01°／`approx10km` 0.1°／`approx50km` 0.5°）與 `CoordinateFuzzer`，以決定性格網取整緯經度與海拔（50／100／200 m），處理南北西半球、極區／換日線邊界與 `-0.0` 正規化。
+  - `privacy_settings.dart`：`ShareLocationPrivacy`（預設 `omit` 不含地點名稱與座標）、`PrivacySettings`（預設同步模糊化開啟、精度 `approx10km`；分享預設 `omit`）與 `PrivacySettingsStore`（存於 `local.privacy.settings_v1`，屬 `local.*` 不被雲端同步覆寫）。
+  - `privacy_sync_transform.dart`：`PrivacySyncTransform` 實作 T3.5 的 `SyncPayloadTransform`，推送 `sites` 與 `journalEntries` 前依設定模糊化座標與海拔，本機 SQLite 維持精確座標且不觸發重推迴圈。
+  - `shared_list.dart`：`SharedObservingList`、`SharedListSite`、`SharedListItem`、`SharedListJsonCodec`（嚴格格式與版本檢查、4 MiB 上限）、`SharedListCsvCodec`（UTF-8 BOM + CRLF、公式字元中和與還原、可讀欄位且支援匯回 Star Note 中英文匯出 CSV）、`SharedListCodec.decodeAuto*`、`SharedListFileReader` 與 `SharedListStore`。
+- 擴充 `lib/core/export/`：`ExportFormat` 新增 `json`（`application/json`），讓分享清單直接共用 Windows 原子寫檔與 Android SAF 存檔。
+- 新增 `lib/features/privacy/` 並接線至 `app.dart`、`main.dart`、`DisplayPage`、`AppShell` 與 `TonightPage`：
+  - `PrivacyController`／`PrivacyScope`（含即時 `syncTransform`）。
+  - `PrivacyPage`：觀測地點隱私設定與即時座標範例、五項白話隱私說明（本機優先、地點預設私密、照片不上雲、可選外部網路清單、金鑰安全儲存）、已匯入分享清單列表與匯入入口。
+  - `showShareObservingListDialog`（預設私密、支援 JSON + CSV 雙檔或單檔）、`showImportSharedListDialog`（檔案路徑或貼上 JSON／CSV）、`SharedListDetailPage`。
+- 多語系：`app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊隱私與分享字串（無驚嘆號與 emoji，英文複數採 ICU）並執行 `flutter gen-l10n`。
+- 測試：新增 `test/core/privacy/privacy_test.dart`（12 項，含 `PrivacySyncTransform` + `SyncEngine` 端對端驗證與無回聲重推）與 `test/features/privacy/privacy_page_test.dart`（5 項，含 360dp 145% 中英、1440px 桌機與紅光零綠藍逐像素檢查）。
+- DESIGN.md 審美檢查清單：
+  - [x] 拿掉所有顏色看灰階，層次以細線與字級區分清楚
+  - [x] 僅使用單一黃銅強調色（`p.accent`），無第二強調色
+  - [x] 無純裝飾、不對應資料的元素；座標範例與分享預覽皆對應真實計算
+  - [x] 座標與數據全採等寬表格數字（`sn.figures`）
+  - [x] 延續天文台觀測手帖細線表格式版面、無漸層與卡片陰影
+  - [x] 紅光模式像素檢查通過（零非紅像素）
+  - [x] 手機 360dp（145% 字級中英）與 Windows 1440px 皆無溢位
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 906 項全過、`flutter build windows --debug` 成功。
+- 待注意：本任務屬 `[important]` 範圍，已加入審查佇列；下一未阻擋主線任務為 `T3.9`〔簡單〕提醒規則（T3.7／T3.8 等 B5 Firebase）。
+
 ## 2026-12-20 — T3.5 同步引擎（`lib/core/sync/`）
 - 新增 `lib/core/sync/`：
   - `sync_models.dart`：定義 `SyncCollection`（sites／equipment／displaySettings／preferences／journalEntries）、`SyncRecordKey`、`SyncRecord`（含決定性 `canonicalFingerprint()`）、`SyncThumbnail`、`SyncConflict`、`SyncErrorKind`、`SyncRemoteException`、`SyncStatus`、`SyncResult`、`SyncStateSnapshot`、`SyncRetryPolicy`、`SyncOptions`（預設 `syncPhotoThumbnails = false`、`maxThumbnailBytes = 64 KiB`）與 `SyncPayloadTransform`（預留給 T3.6 座標模糊化）。

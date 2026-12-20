@@ -11,6 +11,8 @@ import '../equipment/equipment_page.dart';
 import '../equipment/setup_wizard_page.dart';
 import '../journal/journal_page.dart';
 import '../location/locations_page.dart';
+import '../privacy/privacy_controller.dart';
+import '../privacy/privacy_page.dart';
 import '../settings/display_page.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
@@ -173,6 +175,9 @@ class _AppShellState extends State<AppShell> {
                               _pushUtilityPage(const EquipmentPage()),
                           onOpenDisplay: () =>
                               _pushUtilityPage(const DisplayPage()),
+                          onOpenPrivacy: PrivacyScope.maybeOf(context) == null
+                              ? null
+                              : () => _pushUtilityPage(const PrivacyPage()),
                           onOpenWizard: () =>
                               _pushUtilityPage(const SetupWizardPage()),
                           onOpenEphemeris: () =>
@@ -223,6 +228,7 @@ class AppShellUtilityMenu extends StatelessWidget {
           _UtilityAction.locations => const LocationsPage(),
           _UtilityAction.equipment => const EquipmentPage(),
           _UtilityAction.display => const DisplayPage(),
+          _UtilityAction.privacy => const PrivacyPage(),
           _UtilityAction.wizard => const SetupWizardPage(),
           _UtilityAction.ephemeris => const EphemerisPage(),
         };
@@ -249,6 +255,12 @@ class AppShellUtilityMenu extends StatelessWidget {
             value: _UtilityAction.display,
             child: Text(l10n.displayTitle),
           ),
+          if (PrivacyScope.maybeOf(context) != null)
+            PopupMenuItem<_UtilityAction>(
+              key: const ValueKey<String>('shell-menu-privacy'),
+              value: _UtilityAction.privacy,
+              child: Text(l10n.privacyTitle),
+            ),
           const PopupMenuDivider(),
         ],
         PopupMenuItem<_UtilityAction>(
@@ -269,6 +281,7 @@ enum _UtilityAction {
   locations,
   equipment,
   display,
+  privacy,
   wizard,
   ephemeris,
 }
@@ -291,6 +304,7 @@ class _ObservatoryRail extends StatelessWidget {
     required this.onOpenDisplay,
     required this.onOpenWizard,
     required this.onOpenEphemeris,
+    this.onOpenPrivacy,
   });
 
   final AppSection active;
@@ -299,6 +313,7 @@ class _ObservatoryRail extends StatelessWidget {
   final VoidCallback onOpenLocations;
   final VoidCallback onOpenEquipment;
   final VoidCallback onOpenDisplay;
+  final VoidCallback? onOpenPrivacy;
   final VoidCallback onOpenWizard;
   final VoidCallback onOpenEphemeris;
 
@@ -375,6 +390,12 @@ class _ObservatoryRail extends StatelessWidget {
                 label: l10n.displayTitle,
                 onTap: onOpenDisplay,
               ),
+              if (onOpenPrivacy != null)
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-privacy'),
+                  label: l10n.privacyTitle,
+                  onTap: onOpenPrivacy!,
+                ),
               _RailUtilityTile(
                 key: const ValueKey<String>('shell-rail-wizard'),
                 label: l10n.homeOpenWizard,

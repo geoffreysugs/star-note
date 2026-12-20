@@ -6,6 +6,8 @@ import '../../core/settings/display_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../privacy/privacy_controller.dart';
+import '../privacy/privacy_page.dart';
 import 'display_controller.dart';
 import 'update_widgets.dart';
 
@@ -236,6 +238,61 @@ class DisplayPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (PrivacyScope.maybeOf(context) != null) ...<Widget>[
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.privacyTitle),
+                      const SizedBox(height: 8),
+                      InkWell(
+                        key: const ValueKey<String>('display-privacy-entry'),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const PrivacyPage(),
+                          ),
+                        ),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(AppTheme.radius),
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: p.surface,
+                            border: Border.all(color: p.rule),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(AppTheme.radius),
+                            ),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      l10n.privacyTitle,
+                                      style: tt.titleSmall,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      l10n.privacySettingsEntryDesc,
+                                      style: tt.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.chevron_right,
+                                size: 18,
+                                color: p.muted,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 24),
                     const AboutUpdateSection(),
                   ],
