@@ -5276,6 +5276,10 @@
   "@aiSettingsFeedbackTimeout": {
     "description": "Feedback banner shown when the request times out."
   },
+  "aiSettingsFeedbackModelUnavailable": "The Claude model this version uses is no longer available. Please update Star Note.",
+  "@aiSettingsFeedbackModelUnavailable": {
+    "description": "Feedback banner shown when the configured Claude model returns 404 not_found_error."
+  },
   "aiSettingsFeedbackServerError": "Anthropic returned a service error. Try again later.",
   "@aiSettingsFeedbackServerError": {
     "description": "Feedback banner shown on HTTP 5xx or unexpected protocol error."

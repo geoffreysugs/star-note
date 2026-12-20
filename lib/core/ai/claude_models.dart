@@ -1,10 +1,10 @@
 /// Default Anthropic Claude model identifiers supported by Star Note.
 abstract final class ClaudeModels {
   /// Default balanced model for observing guides and Q&A.
-  static const String defaultModel = 'claude-sonnet-4-6';
+  static const String defaultModel = 'claude-sonnet-5-5';
 
   /// Lightweight model used for minimal key/connection checks and fast tasks.
-  static const String fastModel = 'claude-haiku-4-5-20251001';
+  static const String fastModel = 'claude-haiku-5-5';
 }
 
 /// Role of a single turn in a Claude Messages API conversation.
@@ -184,7 +184,10 @@ enum ClaudeErrorKind {
   /// Connection, request, or stream idle timeout elapsed.
   timeout,
 
-  /// Client request rejected as malformed or unsupported (HTTP 400/404/413/422).
+  /// Configured Claude model is no longer available (HTTP 404 / `not_found_error`).
+  modelUnavailable,
+
+  /// Client request rejected as malformed or unsupported (HTTP 400/413/422).
   invalidRequest,
 
   /// Unexpected Anthropic server failure (HTTP 5xx).

@@ -3681,6 +3681,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiSettingsFeedbackTimeout => '連線逾時，請在網路穩定時再試。';
 
   @override
+  String get aiSettingsFeedbackModelUnavailable =>
+      '目前使用的 Claude 模型已無法使用，請更新 Star Note。';
+
+  @override
   String get aiSettingsFeedbackServerError => 'Anthropic 伺服器回傳錯誤，請稍後再試。';
 
   @override
@@ -7376,6 +7380,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiSettingsFeedbackTimeout => '連線逾時，請在網路穩定時再試。';
+
+  @override
+  String get aiSettingsFeedbackModelUnavailable =>
+      '目前使用的 Claude 模型已無法使用，請更新 Star Note。';
 
   @override
   String get aiSettingsFeedbackServerError => 'Anthropic 伺服器回傳錯誤，請稍後再試。';

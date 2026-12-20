@@ -52,40 +52,33 @@ class AiPromptContext {
 abstract final class SolarPromptGuard {
   static final RegExp _solarKeywordEn = RegExp(
     r'\b(sun|solar|sunspot|sunspots|photosphere|chromosphere|prominence|'
-    r'prominences|corona|solar\s+eclipse|annular\s+eclipse|total\s+eclipse|'
-    r'partial\s+eclipse|solar\s+flare|solar\s+filter|ca-k|calcium-k|'
-    r'baader\s+film|herschel\s+wedge|transit\s+of\s+mercury|'
-    r'transit\s+of\s+venus)\b',
+    r'prominences|corona|eclipse|solar\s+eclipse|annular\s+eclipse|'
+    r'total\s+eclipse|partial\s+eclipse|solar\s+flare|solar\s+filter|'
+    r'h[-\s]?alpha|ca-k|calcium-k|baader\s+film|herschel\s+wedge|'
+    r'transit\s+of\s+mercury|transit\s+of\s+venus)\b|\bhα',
     caseSensitive: false,
   );
 
   static final RegExp _solarKeywordZh = RegExp(
-    r'(太陽|日食|日全食|日環食|日偏食|太陽黑子|黑子|日珥|色球|光球|日冕|'
-    r'耀斑|太陽濾鏡|太陽膜|巴德膜|鈣K|水星凌日|金星凌日)',
+    r'(太陽|日面|日食|日全食|日環食|日偏食|日食眼鏡|太陽黑子|黑子|日珥|色球|光球|日冕|'
+    r'耀斑|太陽濾鏡|白光濾鏡|太陽膜|巴德膜|Hα|H-alpha|鈣K|水星凌日|金星凌日)',
     caseSensitive: false,
   );
 
-  static final RegExp _alreadyHasReminderEn = RegExp(
-    r'(solar\s+filter|never\s+look\s+at\s+the\s+sun|eye\s+damage)',
-    caseSensitive: false,
-  );
-
-  static final RegExp _alreadyHasReminderZh = RegExp(
-    r'(太陽濾鏡|不可直視太陽|安全濾鏡|失明|視力受損)',
-  );
-
-  /// Standard mandatory safety reminder appended when a solar response lacks one.
+  /// Standard mandatory safety reminder appended deterministically to solar
+  /// responses.
   static const String reminderZhTw =
-      '安全提醒：任何時候都不可在未加裝合格物鏡端太陽濾鏡（白光太陽膜、專用太陽 Hα 或 Ca-K 濾鏡）'
-      '的情況下，用肉眼、雙筒或望遠鏡直視太陽；切勿使用目鏡端太陽濾鏡或夜間深空 Hα 濾鏡，並務必蓋上尋星鏡。';
+      '安全提醒：肉眼看太陽只能戴符合 ISO 12312-2 的日食眼鏡；雙筒或望遠鏡必須在物鏡前端裝合格太陽濾鏡'
+      '（白光太陽膜、專用太陽 Hα 或 Ca-K）。不要用目鏡端太陽濾鏡或夜間深空 Hα 濾鏡，尋星鏡要蓋上或拆下。';
 
-  /// Standard English mandatory safety reminder appended when a solar response
-  /// lacks one.
+  /// Standard English mandatory safety reminder appended deterministically to
+  /// solar responses.
   static const String reminderEn =
-      'Safety reminder: Never look at or point binoculars or a telescope at the '
-      'Sun without a certified objective-side solar filter (white-light solar '
-      'film, dedicated solar H-alpha, or Ca-K). Never use eyepiece-mounted '
-      'solar filters or nighttime deep-sky H-alpha filters, and always cap or '
+      'Safety reminder: View the Sun with the naked eye only through ISO '
+      '12312-2 certified eclipse glasses; binoculars and telescopes require a '
+      'certified objective-side solar filter (white-light solar film, '
+      'dedicated solar H-alpha, or Ca-K). Never use eyepiece-mounted solar '
+      'filters or nighttime deep-sky H-alpha filters, and always cap or '
       'remove the finder scope.';
 
   /// Returns `true` if [text] mentions solar observing, eclipses, or solar
@@ -114,8 +107,12 @@ abstract final class SolarPromptGuard {
     return false;
   }
 
-  /// Ensures [responseText] includes a solar safety reminder when
-  /// [isSolarTopic] is `true`.
+  /// Deterministically appends the fixed solar safety reminder to
+  /// [responseText] whenever [isSolarTopic] is `true`.
+  ///
+  /// Only skips appending when the exact fixed reminder text ([reminderZhTw]
+  /// or [reminderEn]) is already present (e.g. if called twice after stream
+  /// reassembly). Never relies on heuristics over model-generated wording.
   static String ensureSafetyReminder(
     String responseText, {
     required AiPromptLanguage language,
@@ -125,10 +122,7 @@ abstract final class SolarPromptGuard {
       return responseText;
     }
     final String trimmed = responseText.trim();
-    final bool hasReminder = language == AiPromptLanguage.zhTw
-        ? _alreadyHasReminderZh.hasMatch(trimmed)
-        : _alreadyHasReminderEn.hasMatch(trimmed);
-    if (hasReminder) {
+    if (trimmed.contains(reminderZhTw) || trimmed.contains(reminderEn)) {
       return trimmed;
     }
     final String reminder = language == AiPromptLanguage.zhTw

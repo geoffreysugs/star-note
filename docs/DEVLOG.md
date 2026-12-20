@@ -2,6 +2,24 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 f60d6d9（太陽安全固定提醒、SSE `message_stop` 嚴格檢查、安全儲存異常與 Claude 5.5／404 分類）
+- **問題 1（太陽安全提醒與關鍵字補齊，`lib/core/ai/prompt_builder.dart`）**：
+  - 移除 `_alreadyHasReminderEn`／`_alreadyHasReminderZh` 啟發式判斷；`isSolarTopic` 為 `true` 時一律於回覆結尾決定性附上固定安全提醒，僅在文字已包含完整 `reminderZhTw` 或 `reminderEn` 字串時避免重複（防止模型寫出「不需要太陽濾鏡」等危險句型繞過提醒）。
+  - 補齊太陽關鍵字：英文加入 `h[-\s]?alpha`、`eclipse` 及 `\bhα`，中文加入 `日面`、`Hα`、`H-alpha`、`白光濾鏡`、`日食眼鏡`。
+  - 修正中英文提醒文字，將肉眼（ISO 12312-2 日食眼鏡）與雙筒／望遠鏡（物鏡前端合格太陽濾鏡）分開說明，與 `remindersSolarSafetyLine` 一致。
+- **問題 2（SSE 串流提早中斷檢查，`lib/core/ai/claude_client.dart`）**：
+  - 串流結束時若尚未收到 `message_stop`（`!emittedDone`），不再合成 `ClaudeMessageDoneEvent`，改丟出 `ClaudeException(ClaudeErrorKind.protocolError, 'Claude stream ended before message_stop.')`，保留結尾無空白行但含 `message_stop` 的 flush 路徑。
+- **問題 3（安全儲存讀取失敗一致轉型與狀態同步，`lib/core/ai/claude_client.dart`、`lib/features/ai/ai_controller.dart`）**：
+  - `_resolveApiKey` 以 `try ... on SecureStorageException` 包覆 `_secureStorage.read`，一律轉為 `ClaudeException(ClaudeErrorKind.missingApiKey, 'Saved Claude API key could not be read.')`，確保 `sendMessage`／`streamMessage` 不外洩非 `ClaudeException` 例外且不帶敏感資料。
+  - `AiController.testConnection` 使用已存金鑰（`override == null`）且回傳 `missingApiKey` 時，重新呼叫 `client.hasApiKey()`（失敗設為 `false`）同步 `_hasApiKey`，避免狀態卡與刪除按鈕殘留矛盾狀態。
+- **問題 4（更新預設模型至 Claude 5.5 與 404 下架分類，`lib/core/ai/claude_models.dart`、`claude_client.dart`、`lib/features/ai/`、`lib/l10n/`）**：
+  - `ClaudeModels.defaultModel` 改為 `claude-sonnet-5-5`、`fastModel` 改為 `claude-haiku-5-5`。
+  - 新增 `ClaudeErrorKind.modelUnavailable` 與 `AiFeedbackKind.modelUnavailable`，`_mapErrorStatus` 將 HTTP 404 或 `not_found_error` 歸類為 `modelUnavailable`，中英三份 ARB 補齊 `aiSettingsFeedbackModelUnavailable` 提示使用者更新 Star Note。
+- **測試與驗證**：
+  - 更新並新增 `test/core/ai/prompt_builder_test.dart`、`test/core/ai/claude_client_test.dart`、`test/features/ai/ai_settings_page_test.dart`（新增 6 項測試，含危險否定句不繞過、重複呼叫不重複、H-alpha／Hα／日面／eclipse 偵測、SSE 缺 `message_stop` 拋 `protocolError`、無尾空白行 flush、`SecureStorageException` 轉型與 UI 狀態同步、404 `not_found_error` 分類與 UI 顯示）。
+  - `dart format --set-exit-if-changed` 0 變更、`flutter analyze` 0 問題、`flutter test` 999 項全過、`flutter build windows --debug` 成功。
+- **待注意**：T4.3 開始送出 `[ENGINE_DATA]` 時，需依審查 f60d6d9 附註同步更新 `aiSettingsNoteBilling` 與隱私說明頁，並決定座標是否模糊化。下一個主線任務為 `T4.3`。
+
 ## 2026-12-21 — T4.2 Claude API 客戶端與金鑰設定頁
 - **核心客戶端與傳輸層**（`lib/core/ai/claude_models.dart`、`claude_transport.dart`、`claude_client.dart`、`ai.dart`）：
   - 以純 Dart `dart:io` `HttpClient` 實作 `DartIoClaudeTransport` 呼叫 Anthropic Messages API（`https://api.anthropic.com/v1/messages`、`anthropic-version: 2023-06-01`），強制 `https://`、停用重新導向（`followRedirects = false`，防止 `x-api-key` 外洩至第三方）、設定連線／請求／串流閒置逾時與 2 MiB 回應大小上限；抽離 `ClaudeHttpTransport` 介面讓測試完全不連網。

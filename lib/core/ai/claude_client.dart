@@ -352,12 +352,9 @@ class ClaudeClient {
       }
 
       if (!emittedDone) {
-        yield ClaudeMessageDoneEvent(
-          id: messageId,
-          model: model,
-          fullText: fullText.toString(),
-          stopReason: stopReason,
-          usage: usage,
+        throw const ClaudeException(
+          ClaudeErrorKind.protocolError,
+          'Claude stream ended before message_stop.',
         );
       }
     } finally {
@@ -410,9 +407,15 @@ class ClaudeClient {
         'Secure storage is not available on this platform.',
       );
     }
-    final String? stored = await _secureStorage.read(
-      SecureStorageKeys.claudeApiKey,
-    );
+    final String? stored;
+    try {
+      stored = await _secureStorage.read(SecureStorageKeys.claudeApiKey);
+    } on SecureStorageException {
+      throw const ClaudeException(
+        ClaudeErrorKind.missingApiKey,
+        'Saved Claude API key could not be read.',
+      );
+    }
     if (stored == null || stored.trim().isEmpty) {
       throw const ClaudeException(
         ClaudeErrorKind.missingApiKey,
@@ -674,6 +677,15 @@ class ClaudeClient {
       return ClaudeException(
         ClaudeErrorKind.protocolError,
         'Unexpected HTTP redirect rejected for security.',
+        statusCode: statusCode,
+        apiErrorType: apiErrorType,
+      );
+    }
+
+    if (statusCode == HttpStatus.notFound || lowerType == 'not_found_error') {
+      return ClaudeException(
+        ClaudeErrorKind.modelUnavailable,
+        apiErrorMessage,
         statusCode: statusCode,
         apiErrorType: apiErrorType,
       );

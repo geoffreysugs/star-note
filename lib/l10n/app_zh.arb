@@ -1113,6 +1113,7 @@
   "aiSettingsFeedbackOverloaded": "Anthropic 服務暫時忙碌，請稍後再試。",
   "aiSettingsFeedbackOffline": "無法連線至 api.anthropic.com，請檢查網路狀態。",
   "aiSettingsFeedbackTimeout": "連線逾時，請在網路穩定時再試。",
+  "aiSettingsFeedbackModelUnavailable": "目前使用的 Claude 模型已無法使用，請更新 Star Note。",
   "aiSettingsFeedbackServerError": "Anthropic 伺服器回傳錯誤，請稍後再試。",
   "aiSettingsFeedbackStorageError": "無法存取本機安全儲存。",
   "aiSettingsNotesHeading": "金鑰與資料處理說明",

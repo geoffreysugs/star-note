@@ -64,6 +64,31 @@ class _FakeClaudeTransport implements ClaudeHttpTransport {
   }
 }
 
+class _CorruptedSecureStorage implements SecureStorage {
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<bool> containsKey(String key) async => true;
+
+  @override
+  Future<void> delete(String key) async {}
+
+  @override
+  Future<void> deleteAll(Iterable<String> keys) async {}
+
+  @override
+  Future<String?> read(String key) async {
+    throw const SecureStorageException(
+      SecureStorageError.corrupted,
+      'Stored credential could not be decrypted.',
+    );
+  }
+
+  @override
+  Future<void> write(String key, String value) async {}
+}
+
 void main() {
   const String sampleKey = 'sk-ant-api03-test-secret-key-9876543210';
 
@@ -362,6 +387,17 @@ void main() {
       );
       expect(e302.kind, ClaudeErrorKind.protocolError);
 
+      // 404 model not found -> modelUnavailable
+      final ClaudeException e404 = await expectError(
+        (_) async => const ClaudeHttpResponse(
+          statusCode: 404,
+          headers: <String, String>{},
+          body: '{"error":{"type":"not_found_error","message":"model not found"}}',
+        ),
+      );
+      expect(e404.kind, ClaudeErrorKind.modelUnavailable);
+      expect(e404.statusCode, 404);
+
       // 500 server error -> serverError
       final ClaudeException e500 = await expectError(
         (_) async => const ClaudeHttpResponse(
@@ -406,7 +442,7 @@ void main() {
 
         final String ssePayload = <String>[
           'event: message_start',
-          'data: {"type":"message_start","message":{"id":"msg_stream_1","model":"claude-sonnet-4-6","usage":{"input_tokens":50}}}',
+          'data: {"type":"message_start","message":{"id":"msg_stream_1","model":"claude-sonnet-5-5","usage":{"input_tokens":50}}}',
           '',
           'event: ping',
           'data: {"type":"ping"}',
@@ -559,6 +595,143 @@ void main() {
             (ClaudeException e) => e.kind,
             'kind',
             ClaudeErrorKind.invalidApiKey,
+          ),
+        ),
+      );
+    });
+
+    test('throws protocolError when stream ends before message_stop', () async {
+      final MemorySecureStorage storage = MemorySecureStorage();
+      await storage.write(SecureStorageKeys.claudeApiKey, sampleKey);
+      bool closed = false;
+
+      final String truncatedSse = <String>[
+        'event: message_start',
+        'data: {"type":"message_start","message":{"id":"msg_trunc","model":"claude-sonnet-5-5","usage":{"input_tokens":10}}}',
+        '',
+        'event: content_block_delta',
+        'data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"第一段"}}',
+        '',
+        'event: content_block_delta',
+        'data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"第二段"}}',
+        '',
+      ].join('\n');
+
+      final _FakeClaudeTransport transport = _FakeClaudeTransport()
+        ..onPostStream = (_) async => ClaudeHttpStreamResponse(
+          statusCode: 200,
+          headers: const <String, String>{'content-type': 'text/event-stream'},
+          byteStream: Stream<List<int>>.value(utf8.encode(truncatedSse)),
+          onClose: () async {
+            closed = true;
+          },
+        );
+
+      final ClaudeClient client = ClaudeClient(
+        secureStorage: storage,
+        transport: transport,
+      );
+      final List<ClaudeStreamEvent> received = <ClaudeStreamEvent>[];
+      ClaudeException? caught;
+      try {
+        await for (final ClaudeStreamEvent event in client.streamMessage(
+          ClaudeRequest(
+            messages: const <ClaudeMessage>[ClaudeMessage.user('Hi')],
+          ),
+        )) {
+          received.add(event);
+        }
+      } on ClaudeException catch (e) {
+        caught = e;
+      }
+
+      expect(closed, isTrue);
+      expect(
+        received.whereType<ClaudeTextDeltaEvent>().map((e) => e.text),
+        <String>['第一段', '第二段'],
+      );
+      expect(caught, isNotNull);
+      expect(caught!.kind, ClaudeErrorKind.protocolError);
+    });
+
+    test('flushes trailing message_stop without final blank line', () async {
+      final MemorySecureStorage storage = MemorySecureStorage();
+      await storage.write(SecureStorageKeys.claudeApiKey, sampleKey);
+
+      final String noTrailingBlankLineSse = <String>[
+        'event: message_start',
+        'data: {"type":"message_start","message":{"id":"msg_flush","model":"claude-sonnet-5-5","usage":{"input_tokens":5}}}',
+        '',
+        'event: content_block_delta',
+        'data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"OK"}}',
+        '',
+        'event: message_stop',
+        'data: {"type":"message_stop"}',
+      ].join('\n');
+
+      final _FakeClaudeTransport transport = _FakeClaudeTransport()
+        ..onPostStream = (_) async => ClaudeHttpStreamResponse(
+          statusCode: 200,
+          headers: const <String, String>{'content-type': 'text/event-stream'},
+          byteStream: Stream<List<int>>.value(
+            utf8.encode(noTrailingBlankLineSse),
+          ),
+        );
+
+      final ClaudeClient client = ClaudeClient(
+        secureStorage: storage,
+        transport: transport,
+      );
+      final List<ClaudeStreamEvent> events = await client
+          .streamMessage(
+            ClaudeRequest(
+              messages: const <ClaudeMessage>[ClaudeMessage.user('Hi')],
+            ),
+          )
+          .toList();
+
+      final ClaudeMessageDoneEvent done = events
+          .whereType<ClaudeMessageDoneEvent>()
+          .single;
+      expect(done.id, 'msg_flush');
+      expect(done.fullText, 'OK');
+    });
+
+    test('wraps SecureStorageException from read into ClaudeException(missingApiKey)', () async {
+      final _CorruptedSecureStorage storage = _CorruptedSecureStorage();
+      final ClaudeClient client = ClaudeClient(
+        secureStorage: storage,
+        transport: _FakeClaudeTransport(),
+      );
+
+      await expectLater(
+        client.sendMessage(
+          ClaudeRequest(
+            messages: const <ClaudeMessage>[ClaudeMessage.user('Hi')],
+          ),
+        ),
+        throwsA(
+          isA<ClaudeException>().having(
+            (ClaudeException e) => e.kind,
+            'kind',
+            ClaudeErrorKind.missingApiKey,
+          ),
+        ),
+      );
+
+      await expectLater(
+        client
+            .streamMessage(
+              ClaudeRequest(
+                messages: const <ClaudeMessage>[ClaudeMessage.user('Hi')],
+              ),
+            )
+            .toList(),
+        throwsA(
+          isA<ClaudeException>().having(
+            (ClaudeException e) => e.kind,
+            'kind',
+            ClaudeErrorKind.missingApiKey,
           ),
         ),
       );

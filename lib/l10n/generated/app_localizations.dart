@@ -6797,6 +6797,12 @@ abstract class AppLocalizations {
   /// **'Connection timed out. Try again when the network is steady.'**
   String get aiSettingsFeedbackTimeout;
 
+  /// Feedback banner shown when the configured Claude model returns 404 not_found_error.
+  ///
+  /// In en, this message translates to:
+  /// **'The Claude model this version uses is no longer available. Please update Star Note.'**
+  String get aiSettingsFeedbackModelUnavailable;
+
   /// Feedback banner shown on HTTP 5xx or unexpected protocol error.
   ///
   /// In en, this message translates to:

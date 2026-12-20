@@ -42,6 +42,41 @@ class _StubTransport implements ClaudeHttpTransport {
   }) => throw UnimplementedError();
 }
 
+class _CorruptingSecureStorage implements SecureStorage {
+  bool _present = true;
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  Future<bool> containsKey(String key) async => _present;
+
+  @override
+  Future<void> delete(String key) async {
+    _present = false;
+  }
+
+  @override
+  Future<void> deleteAll(Iterable<String> keys) async {
+    _present = false;
+  }
+
+  @override
+  Future<String?> read(String key) async {
+    // Simulate self-healing deletion on corrupted read (as on Android).
+    _present = false;
+    throw const SecureStorageException(
+      SecureStorageError.corrupted,
+      'Stored credential was corrupted and cleared.',
+    );
+  }
+
+  @override
+  Future<void> write(String key, String value) async {
+    _present = true;
+  }
+}
+
 void main() {
   Widget buildApp({
     required Widget home,
@@ -191,6 +226,80 @@ void main() {
       expect(
         find.text(
           'Could not reach api.anthropic.com. Check your network connection.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets(
+      'reconciles hasApiKey to false when stored key fails with corrupted read',
+      (WidgetTester tester) async {
+        final _CorruptingSecureStorage storage = _CorruptingSecureStorage();
+        final AiController controller = AiController(
+          secureStorage: storage,
+          transport: _StubTransport(
+            () async => throw StateError('Transport should not be called'),
+          ),
+        );
+        await controller.load();
+        expect(controller.hasApiKey, isTrue);
+
+        await tester.pumpWidget(
+          buildApp(home: const AiSettingsPage(), aiController: controller),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Saved in device secure storage'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('ai-settings-delete-button')),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('ai-settings-test-button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(controller.hasApiKey, isFalse);
+        expect(find.text('Not configured'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('ai-settings-delete-button')),
+          findsNothing,
+        );
+      },
+    );
+
+    testWidgets('shows modelUnavailable feedback on HTTP 404 not_found_error', (
+      WidgetTester tester,
+    ) async {
+      final MemorySecureStorage storage = MemorySecureStorage();
+      await storage.write(SecureStorageKeys.claudeApiKey, 'sk-ant-ok');
+      final AiController controller = AiController(
+        secureStorage: storage,
+        transport: _StubTransport(
+          () async => const ClaudeHttpResponse(
+            statusCode: 404,
+            headers: <String, String>{},
+            body: '{"error":{"type":"not_found_error","message":"model retired"}}',
+          ),
+        ),
+      );
+      await controller.load();
+
+      await tester.pumpWidget(
+        buildApp(home: const AiSettingsPage(), aiController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('ai-settings-test-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'The Claude model this version uses is no longer available. '
+          'Please update Star Note.',
         ),
         findsOneWidget,
       );

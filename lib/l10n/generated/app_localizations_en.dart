@@ -3897,6 +3897,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Connection timed out. Try again when the network is steady.';
 
   @override
+  String get aiSettingsFeedbackModelUnavailable =>
+      'The Claude model this version uses is no longer available. Please update Star Note.';
+
+  @override
   String get aiSettingsFeedbackServerError =>
       'Anthropic returned a service error. Try again later.';
 

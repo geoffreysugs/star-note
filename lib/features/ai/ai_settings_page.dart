@@ -87,6 +87,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
       AiFeedbackKind.overloaded => l10n.aiSettingsFeedbackOverloaded,
       AiFeedbackKind.offline => l10n.aiSettingsFeedbackOffline,
       AiFeedbackKind.timeout => l10n.aiSettingsFeedbackTimeout,
+      AiFeedbackKind.modelUnavailable =>
+        l10n.aiSettingsFeedbackModelUnavailable,
       AiFeedbackKind.serverError => l10n.aiSettingsFeedbackServerError,
       AiFeedbackKind.storageUnavailable => l10n.aiSettingsStatusUnsupported,
       AiFeedbackKind.storageError => l10n.aiSettingsFeedbackStorageError,

@@ -133,36 +133,86 @@ void main() {
       },
     );
 
-    test('ensureSafetyReminder appends reminder only when missing', () {
-      final String appendedZh = SolarPromptGuard.ensureSafetyReminder(
-        '今天太陽在 12:00 達到最高仰角。',
-        language: AiPromptLanguage.zhTw,
-        isSolarTopic: true,
+    test('isSolarRelated detects H-alpha, Hα, eclipse, and zh solar terms', () {
+      expect(
+        SolarPromptGuard.isSolarRelated('Can I use my H-alpha filter today?'),
+        isTrue,
       );
-      expect(appendedZh, contains('安全提醒'));
-      expect(appendedZh, contains('太陽濾鏡'));
-
-      final String alreadySafeZh = SolarPromptGuard.ensureSafetyReminder(
-        '觀測太陽請務必加裝合格太陽濾鏡。',
-        language: AiPromptLanguage.zhTw,
-        isSolarTopic: true,
+      expect(
+        SolarPromptGuard.isSolarRelated('Can I use my Hα filter today?'),
+        isTrue,
       );
-      expect(alreadySafeZh, '觀測太陽請務必加裝合格太陽濾鏡。');
-
-      final String appendedEn = SolarPromptGuard.ensureSafetyReminder(
-        'The Sun reaches maximum altitude at 12:00.',
-        language: AiPromptLanguage.en,
-        isSolarTopic: true,
+      expect(
+        SolarPromptGuard.isSolarRelated('What time is the eclipse?'),
+        isTrue,
       );
-      expect(appendedEn, contains('Safety reminder:'));
-      expect(appendedEn, contains('certified objective-side solar filter'));
-
-      final String nonSolar = SolarPromptGuard.ensureSafetyReminder(
-        'M42 transits at 22:40.',
-        language: AiPromptLanguage.en,
-        isSolarTopic: false,
-      );
-      expect(nonSolar, 'M42 transits at 22:40.');
+      expect(SolarPromptGuard.isSolarRelated('今天日面活動多嗎'), isTrue);
+      expect(SolarPromptGuard.isSolarRelated('白光濾鏡可以拿來目視嗎'), isTrue);
+      expect(SolarPromptGuard.isSolarRelated('日食眼鏡要去哪裡買'), isTrue);
+      expect(SolarPromptGuard.isSolarRelated('今晚適合拍 M42 嗎？'), isFalse);
     });
+
+    test(
+      'ensureSafetyReminder always appends fixed reminder and is idempotent',
+      () {
+        final String appendedZh = SolarPromptGuard.ensureSafetyReminder(
+          '今天太陽在 12:00 達到最高仰角。',
+          language: AiPromptLanguage.zhTw,
+          isSolarTopic: true,
+        );
+        expect(appendedZh, contains('安全提醒'));
+        expect(appendedZh, contains('ISO 12312-2'));
+        expect(appendedZh, contains('日食眼鏡'));
+        expect(appendedZh, contains('物鏡前端'));
+
+        // Even when the model mentions solar filters, the fixed reminder is
+        // still appended deterministically.
+        final String alreadyMentionedZh = SolarPromptGuard.ensureSafetyReminder(
+          '觀測太陽請務必加裝合格太陽濾鏡。',
+          language: AiPromptLanguage.zhTw,
+          isSolarTopic: true,
+        );
+        expect(alreadyMentionedZh, endsWith(SolarPromptGuard.reminderZhTw));
+
+        // Dangerous negation mentioning "太陽濾鏡" cannot bypass the reminder.
+        final String dangerousZh = SolarPromptGuard.ensureSafetyReminder(
+          '這次觀測不需要太陽濾鏡。',
+          language: AiPromptLanguage.zhTw,
+          isSolarTopic: true,
+        );
+        expect(dangerousZh, endsWith(SolarPromptGuard.reminderZhTw));
+
+        // Calling twice on the same text does not duplicate the reminder.
+        final String calledTwiceZh = SolarPromptGuard.ensureSafetyReminder(
+          dangerousZh,
+          language: AiPromptLanguage.zhTw,
+          isSolarTopic: true,
+        );
+        expect(calledTwiceZh, equals(dangerousZh));
+
+        final String appendedEn = SolarPromptGuard.ensureSafetyReminder(
+          'Remove the solar filter first to check focus.',
+          language: AiPromptLanguage.en,
+          isSolarTopic: true,
+        );
+        expect(appendedEn, contains('Safety reminder:'));
+        expect(appendedEn, contains('ISO 12312-2'));
+        expect(appendedEn, endsWith(SolarPromptGuard.reminderEn));
+
+        final String calledTwiceEn = SolarPromptGuard.ensureSafetyReminder(
+          appendedEn,
+          language: AiPromptLanguage.en,
+          isSolarTopic: true,
+        );
+        expect(calledTwiceEn, equals(appendedEn));
+
+        final String nonSolar = SolarPromptGuard.ensureSafetyReminder(
+          'M42 transits at 22:40.',
+          language: AiPromptLanguage.en,
+          isSolarTopic: false,
+        );
+        expect(nonSolar, 'M42 transits at 22:40.');
+      },
+    );
   });
 }

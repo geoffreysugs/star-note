@@ -15,6 +15,7 @@ enum AiFeedbackKind {
   overloaded,
   offline,
   timeout,
+  modelUnavailable,
   serverError,
   storageUnavailable,
   storageError,
@@ -208,6 +209,14 @@ class AiController extends ChangeNotifier {
           model: result.model ?? ClaudeModels.fastModel,
         );
       } else {
+        if (override == null &&
+            result.errorKind == ClaudeErrorKind.missingApiKey) {
+          try {
+            _hasApiKey = await client.hasApiKey();
+          } on Object {
+            _hasApiKey = false;
+          }
+        }
         _feedback = _feedbackForClaudeError(
           result.errorKind ?? ClaudeErrorKind.serverError,
           retryAfter: result.retryAfter,
@@ -252,6 +261,10 @@ class AiController extends ChangeNotifier {
     ),
     ClaudeErrorKind.timeout => const AiSettingsFeedback(
       kind: AiFeedbackKind.timeout,
+      isError: true,
+    ),
+    ClaudeErrorKind.modelUnavailable => const AiSettingsFeedback(
+      kind: AiFeedbackKind.modelUnavailable,
       isError: true,
     ),
     ClaudeErrorKind.invalidRequest ||
