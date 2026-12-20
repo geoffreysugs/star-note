@@ -11,22 +11,29 @@ import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/equipment/equipment_presets.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/horizon_profile.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/sensors/sensors.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/core/solar/solar_activity.dart';
 import 'package:star_note/core/solar/solar_safety.dart';
+import 'package:star_note/features/ai/ai_guide_page.dart';
+import 'package:star_note/features/ai/ai_settings_page.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/equipment/equipment_page.dart';
 import 'package:star_note/features/equipment/setup_wizard_page.dart';
 import 'package:star_note/features/journal/journal_achievements_page.dart';
 import 'package:star_note/features/journal/journal_page.dart';
+import 'package:star_note/features/location/horizon_editor_page.dart';
+import 'package:star_note/features/location/horizon_scanner_page.dart';
 import 'package:star_note/features/location/locations_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/location/site_editor_page.dart';
 import 'package:star_note/features/notify/reminder_center_page.dart';
+import 'package:star_note/features/pointer/sky_pointer_page.dart';
 import 'package:star_note/features/privacy/privacy_page.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/display_page.dart';
@@ -36,6 +43,7 @@ import 'package:star_note/features/solar/solar_controller.dart';
 import 'package:star_note/features/solar/solar_page.dart';
 import 'package:star_note/features/spectrum/spectrum_controller.dart';
 import 'package:star_note/features/spectrum/spectrum_page.dart';
+import 'package:star_note/features/tonight/recommendations_page.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
@@ -140,6 +148,29 @@ final ObservingSite _taipei = ObservingSite(
 );
 
 final DateTime _fixedNow = DateTime.utc(2026, 12, 14, 13);
+
+HorizonProfile _sampleHorizon() {
+  final List<double> alts = List<double>.generate(
+    HorizonProfile.binCount,
+    (int i) => (i >= 10 && i <= 24)
+        ? 18.0
+        : (i >= 44 && i <= 54)
+        ? 12.0
+        : 4.0,
+  );
+  return HorizonProfile(alts);
+}
+
+TonightPlan _buildSamplePlan(
+  SiteController sites,
+  EquipmentController equipment,
+) => TonightPlanner.build(
+  site: sites.value.selected!,
+  eveningDate: const LocalDate(2026, 12, 14),
+  instrument: equipment.value.selected!.toInstrument(),
+  darkSky: SkyBrightness.fromBortle(3),
+  candidates: _sampleCandidates(),
+);
 
 Future<
   ({
@@ -641,14 +672,85 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });
+
+      testWidgets(
+        'P4 AiSettings, AiGuide, Recommendations, HorizonEditor, SkyPointer '
+        'and HorizonScanner at ${cfg.label}',
+        (WidgetTester tester) async {
+          tester.view.physicalSize = cfg.size;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          final ({
+            SiteController sites,
+            EquipmentController equipment,
+            TonightController tonight,
+          })
+          c = await _buildControllers();
+          final TonightPlan plan = _buildSamplePlan(c.sites, c.equipment);
+          final LocaleController localeCtrl = LocaleController(cfg.locale);
+          addTearDown(() {
+            c.sites.dispose();
+            c.equipment.dispose();
+            c.tonight.dispose();
+            localeCtrl.dispose();
+          });
+
+          for (final Widget page in <Widget>[
+            const AiSettingsPage(),
+            AiGuidePage(plan: plan, contentReader: _diskReader),
+            RecommendationsPage(plan: plan),
+            HorizonEditorPage(
+              initialProfile: _sampleHorizon(),
+              siteName: _hehuanshan.name,
+              latitudeDeg: _hehuanshan.latitudeDeg,
+              longitudeDeg: _hehuanshan.longitudeDeg,
+              elevationM: _hehuanshan.elevationM,
+              sensor: const UnsupportedOrientationSensor(),
+            ),
+            SkyPointerPage(
+              target: plan.targets.first,
+              plan: plan,
+              sensor: const UnsupportedOrientationSensor(),
+              now: _fixedNow,
+              liveClock: false,
+            ),
+            HorizonScannerPage(
+              initialProfile: _sampleHorizon(),
+              siteName: _hehuanshan.name,
+              latitudeDeg: _hehuanshan.latitudeDeg,
+              longitudeDeg: _hehuanshan.longitudeDeg,
+              elevationM: _hehuanshan.elevationM,
+              sensor: const UnsupportedOrientationSensor(),
+            ),
+          ]) {
+            await tester.pumpWidget(
+              StarNoteApp(
+                key: UniqueKey(),
+                localeController: localeCtrl,
+                siteController: c.sites,
+                equipmentController: c.equipment,
+                contentReader: _diskReader,
+                home: page,
+              ),
+            );
+            await tester.pumpAndSettle();
+          }
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   });
 
-  group('DESIGN.md red-light pixel purity across P1, P2 & P3 screens', () {
+  group('DESIGN.md red-light pixel purity across P1, P2, P3 & P4 screens', () {
     testWidgets(
       'AppShell, Tonight, Solar, Spectrum, Tutorials, Display, Locations, '
-      'Equipment, SetupWizard, Journal, JournalAchievements, Privacy and '
-      'ReminderCenter emit zero G/B',
+      'Equipment, SetupWizard, Journal, JournalAchievements, Privacy, '
+      'ReminderCenter, AiSettings, AiGuide, Recommendations, HorizonEditor, '
+      'SkyPointer and HorizonScanner emit zero G/B',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(960, 800);
         tester.view.devicePixelRatio = 1.0;
@@ -663,6 +765,7 @@ void main() {
           TonightController tonight,
         })
         c = await _buildControllers();
+        final TonightPlan plan = _buildSamplePlan(c.sites, c.equipment);
         final AppearanceController appearance = AppearanceController(
           Appearance.red,
         );
@@ -738,6 +841,47 @@ void main() {
               (
                 name: 'ReminderCenterPage',
                 page: ReminderCenterPage(now: _fixedNow),
+              ),
+              (name: 'AiSettingsPage', page: const AiSettingsPage()),
+              (
+                name: 'AiGuidePage',
+                page: AiGuidePage(plan: plan, contentReader: _diskReader),
+              ),
+              (
+                name: 'RecommendationsPage',
+                page: RecommendationsPage(plan: plan),
+              ),
+              (
+                name: 'HorizonEditorPage',
+                page: HorizonEditorPage(
+                  initialProfile: _sampleHorizon(),
+                  siteName: _hehuanshan.name,
+                  latitudeDeg: _hehuanshan.latitudeDeg,
+                  longitudeDeg: _hehuanshan.longitudeDeg,
+                  elevationM: _hehuanshan.elevationM,
+                  sensor: const UnsupportedOrientationSensor(),
+                ),
+              ),
+              (
+                name: 'SkyPointerPage',
+                page: SkyPointerPage(
+                  target: plan.targets.first,
+                  plan: plan,
+                  sensor: const UnsupportedOrientationSensor(),
+                  now: _fixedNow,
+                  liveClock: false,
+                ),
+              ),
+              (
+                name: 'HorizonScannerPage',
+                page: HorizonScannerPage(
+                  initialProfile: _sampleHorizon(),
+                  siteName: _hehuanshan.name,
+                  latitudeDeg: _hehuanshan.latitudeDeg,
+                  longitudeDeg: _hehuanshan.longitudeDeg,
+                  elevationM: _hehuanshan.elevationM,
+                  sensor: const UnsupportedOrientationSensor(),
+                ),
               ),
             ];
 

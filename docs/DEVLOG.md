@@ -2,6 +2,24 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.11 P4 UI 審美全面檢查（DESIGN.md 清單）與截圖
+- **自動化審美與紅光像素純淨度擴充（`test/ui/design_audit_test.dart`）**：
+  - 將 360dp 手機／1440px 桌機中英響應式佈局檢查擴充涵蓋 P4 全部 6 個新增頁面：`AiSettingsPage`、`AiGuidePage`、`RecommendationsPage`、`HorizonEditorPage`、`SkyPointerPage`、`HorizonScannerPage`。
+  - 將紅光模式逐像素純淨度檢查（嚴格驗證每個像素 G=0、B=0）由 13 頁擴充至 19 頁。
+- **Windows 實機真實字體截圖（`integration_test/p4_screenshots_test.dart`、`test_driver/p4_screenshots.dart`、`docs/screenshots/p4/`）**：
+  - 擷取 18 張截圖存於 `docs/screenshots/p4/` 並附 `README.md`，涵蓋 `TonightPage`（含自然語言輸入列）、`AiSettingsPage`、`AiGuidePage`、`RecommendationsPage`、`HorizonEditorPage`（夜／日／紅）、`SkyPointerPage`、`HorizonScannerPage`（中／英／紅），涵蓋 1440×900 與 360×800。
+  - 6 張紅光截圖於 Windows 實機引擎同步完成逐像素 G=0、B=0 驗證。
+- **DESIGN.md §8 審美檢查清單**：
+  - [x] 拿掉顏色只看灰階，層次清楚（襯線標題、muted 說明、等寬數據、1px 細線分隔與黃銅選取框）
+  - [x] 單一強調色（僅黃銅色 `Palette.accent`，警告用訊號色 `signal`）
+  - [x] 無純裝飾元素（地平線輪廓、羅盤覆蓋率表盤、指天準星與評分皆對應真實資料）
+  - [x] 數字對齊且等寬（`IBM Plex Mono`）
+  - [x] 辨識度一致（天文台觀測手帖／黃銅儀器風格，與 P1–P3 一致）
+  - [x] 紅光模式零非紅像素（`design_audit_test.dart` 19 頁 + 6 張實機紅光截圖全過）
+  - [x] 手機（360dp）與 Windows（1440px）皆已目視驗收
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test test/ui/design_audit_test.dart` 26 項全過、`flutter drive`（Windows）18 張截圖擷取與紅光像素驗證全過。
+- **待注意**：P4 主線任務已全數完成（`T4.6`、`T4.7` 屬 `〔支線:content〕`），下一個主線任務為 `T5.1` 特殊天象核心。
+
 ## 2026-12-21 — 處理審查 8ee172f（T4.10 地平線掃描：限定缺口內插寬度、不可靠羅盤停用單點記錄與缺座標磁北警示）
 - **問題 1（中）全新掃描僅內插 ≤ 30°（6 格）之小缺口**：
   - `lib/core/sensors/horizon_scanner.dart`：新增 `defaultMaxGapFillBins = 6` 與 `maxGapFillBins` 參數；`buildProfile()` 不再呼叫 `HorizonProfile.fromPoints`（避免只錄 1 點或局部扇區時整圈被內插成高遮蔽而誤殺目標），改為掃描環狀連續 `unscanned` 區段，僅對兩側皆已覆蓋且寬度 ≤ `maxGapFillBins`（預設 6 格 = 30°）的缺口做線性內插，較寬缺口與單點掃描其餘方位皆維持 `0°`（無遮蔽）。
