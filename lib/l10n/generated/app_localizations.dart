@@ -6395,6 +6395,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Images'**
   String get journalPhotoFilterImages;
+
+  /// Title of the in-app reminder center screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// Navigation entry for the reminder center.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersMenuAction;
+
+  /// Section heading for due, undismissed reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Active reminders'**
+  String get remindersSectionActive;
+
+  /// Section heading for future scheduled reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get remindersSectionUpcoming;
+
+  /// Section heading for dismissed reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get remindersSectionDismissed;
+
+  /// Section heading for reminder rule toggles.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get remindersSectionRules;
+
+  /// Empty state body in the reminder center.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders match right now. Clear dark nights, approaching events, and clearing forecasts will appear here.'**
+  String get remindersEmpty;
+
+  /// Banner shown when reminder settings cannot be persisted across restarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage is unavailable. Reminder settings and dismissed items apply only for this session.'**
+  String get remindersSessionOnlyBanner;
+
+  /// Banner shown when saving reminder settings fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save reminder settings. Try again later.'**
+  String get remindersSaveFailedBanner;
+
+  /// Notice when no observing site is selected in the reminder center.
+  ///
+  /// In en, this message translates to:
+  /// **'No observing site selected. Only site-independent event reminders are shown.'**
+  String get remindersNoSiteNote;
+
+  /// Plain-language privacy and scope note in the reminder center.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.'**
+  String get remindersLocalOnlyNote;
+
+  /// Button to dismiss a reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get remindersDismissAction;
+
+  /// Button to restore a dismissed reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get remindersRestoreAction;
+
+  /// Title for a clear sky + new moon reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear new-moon night'**
+  String get remindersClearNewMoonTitle;
+
+  /// Summary metrics for a clear new-moon night reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud {cloud}% · Moon {moon}% · ~{hours} h clear'**
+  String remindersClearNewMoonSummary(String cloud, String moon, String hours);
+
+  /// Title for a weather-improving reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast clearing'**
+  String get remindersWeatherImprovingTitle;
+
+  /// Summary metrics for a weather-improving reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud cover dropped from {prev}% to {curr}%'**
+  String remindersWeatherImprovingSummary(String prev, String curr);
+
+  /// Title for a solar eclipse reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar eclipse ({kind})'**
+  String remindersEventSolarEclipse(String kind);
+
+  /// Title for a Mercury transit reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercury transit'**
+  String get remindersEventTransitMercury;
+
+  /// Title for a Venus transit reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Venus transit'**
+  String get remindersEventTransitVenus;
+
+  /// Fallback title for a generic astronomical event reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomical event'**
+  String get remindersEventOther;
+
+  /// Event start timestamp line in a reminder row.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts: {time}'**
+  String remindersEventStartsAt(String time);
+
+  /// Scheduled notification time line in a reminder row.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled: {time}'**
+  String remindersScheduledAt(String time);
+
+  /// Total solar eclipse label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get remindersEclipseKindTotal;
+
+  /// Annular solar eclipse label.
+  ///
+  /// In en, this message translates to:
+  /// **'Annular'**
+  String get remindersEclipseKindAnnular;
+
+  /// Partial solar eclipse label.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get remindersEclipseKindPartial;
+
+  /// Hybrid solar eclipse label.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get remindersEclipseKindHybrid;
+
+  /// Toggle label for the clear new-moon rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear night near new moon'**
+  String get remindersRuleClearNewMoon;
+
+  /// Threshold hint for the clear new-moon rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud ≤ {cloud}%, moon ≤ {moon}%'**
+  String remindersRuleClearNewMoonHint(String cloud, String moon);
+
+  /// Toggle label for the event-starting rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Before astronomical events'**
+  String get remindersRuleEventStarting;
+
+  /// Threshold hint for the event-starting rule.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h before start (next 7 days)'**
+  String remindersRuleEventStartingHint(String hours);
+
+  /// Toggle label for the weather-improving rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast improving'**
+  String get remindersRuleWeatherImproving;
+
+  /// Threshold hint for the weather-improving rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop ≥ {drop}%, ending ≤ {max}% cloud'**
+  String remindersRuleWeatherImprovingHint(String drop, String max);
 }
 
 class _AppLocalizationsDelegate

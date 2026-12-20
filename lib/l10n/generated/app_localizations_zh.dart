@@ -3453,6 +3453,121 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalPhotoFilterImages => '圖片';
+
+  @override
+  String get remindersTitle => '提醒中心';
+
+  @override
+  String get remindersMenuAction => '提醒中心';
+
+  @override
+  String get remindersSectionActive => '目前提醒';
+
+  @override
+  String get remindersSectionUpcoming => '即將到來';
+
+  @override
+  String get remindersSectionDismissed => '已略過';
+
+  @override
+  String get remindersSectionRules => '提醒規則';
+
+  @override
+  String get remindersEmpty => '目前沒有符合條件的提醒。條件轉好或有天象接近時，會列在這裡。';
+
+  @override
+  String get remindersSessionOnlyBanner => '無法寫入本機設定，本次提醒設定與略過紀錄僅在關閉 App 前保留。';
+
+  @override
+  String get remindersSaveFailedBanner => '無法儲存提醒設定，請稍後再試。';
+
+  @override
+  String get remindersNoSiteNote => '尚未選擇觀測地點，僅顯示不需要地點的天象提醒。';
+
+  @override
+  String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
+
+  @override
+  String get remindersDismissAction => '略過';
+
+  @override
+  String get remindersRestoreAction => '恢復';
+
+  @override
+  String get remindersClearNewMoonTitle => '晴朗新月夜';
+
+  @override
+  String remindersClearNewMoonSummary(String cloud, String moon, String hours) {
+    return '雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看';
+  }
+
+  @override
+  String get remindersWeatherImprovingTitle => '天氣預報轉好';
+
+  @override
+  String remindersWeatherImprovingSummary(String prev, String curr) {
+    return '預估雲量由 $prev% 降至 $curr%';
+  }
+
+  @override
+  String remindersEventSolarEclipse(String kind) {
+    return '日食（$kind）';
+  }
+
+  @override
+  String get remindersEventTransitMercury => '水星凌日';
+
+  @override
+  String get remindersEventTransitVenus => '金星凌日';
+
+  @override
+  String get remindersEventOther => '天文事件';
+
+  @override
+  String remindersEventStartsAt(String time) {
+    return '開始時間：$time';
+  }
+
+  @override
+  String remindersScheduledAt(String time) {
+    return '提醒時間：$time';
+  }
+
+  @override
+  String get remindersEclipseKindTotal => '全食';
+
+  @override
+  String get remindersEclipseKindAnnular => '環食';
+
+  @override
+  String get remindersEclipseKindPartial => '偏食';
+
+  @override
+  String get remindersEclipseKindHybrid => '全環食';
+
+  @override
+  String get remindersRuleClearNewMoon => '明晚晴朗且接近新月';
+
+  @override
+  String remindersRuleClearNewMoonHint(String cloud, String moon) {
+    return '雲量 ≤ $cloud%、月照度 ≤ $moon%';
+  }
+
+  @override
+  String get remindersRuleEventStarting => '天象開始前提醒';
+
+  @override
+  String remindersRuleEventStartingHint(String hours) {
+    return '提前 $hours 小時提示（未來 7 天內）';
+  }
+
+  @override
+  String get remindersRuleWeatherImproving => '天氣明顯轉好';
+
+  @override
+  String remindersRuleWeatherImprovingHint(String drop, String max) {
+    return '雲量減少 ≥ $drop% 且低於 $max%';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6903,4 +7018,119 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get journalPhotoFilterImages => '圖片';
+
+  @override
+  String get remindersTitle => '提醒中心';
+
+  @override
+  String get remindersMenuAction => '提醒中心';
+
+  @override
+  String get remindersSectionActive => '目前提醒';
+
+  @override
+  String get remindersSectionUpcoming => '即將到來';
+
+  @override
+  String get remindersSectionDismissed => '已略過';
+
+  @override
+  String get remindersSectionRules => '提醒規則';
+
+  @override
+  String get remindersEmpty => '目前沒有符合條件的提醒。條件轉好或有天象接近時，會列在這裡。';
+
+  @override
+  String get remindersSessionOnlyBanner => '無法寫入本機設定，本次提醒設定與略過紀錄僅在關閉 App 前保留。';
+
+  @override
+  String get remindersSaveFailedBanner => '無法儲存提醒設定，請稍後再試。';
+
+  @override
+  String get remindersNoSiteNote => '尚未選擇觀測地點，僅顯示不需要地點的天象提醒。';
+
+  @override
+  String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
+
+  @override
+  String get remindersDismissAction => '略過';
+
+  @override
+  String get remindersRestoreAction => '恢復';
+
+  @override
+  String get remindersClearNewMoonTitle => '晴朗新月夜';
+
+  @override
+  String remindersClearNewMoonSummary(String cloud, String moon, String hours) {
+    return '雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看';
+  }
+
+  @override
+  String get remindersWeatherImprovingTitle => '天氣預報轉好';
+
+  @override
+  String remindersWeatherImprovingSummary(String prev, String curr) {
+    return '預估雲量由 $prev% 降至 $curr%';
+  }
+
+  @override
+  String remindersEventSolarEclipse(String kind) {
+    return '日食（$kind）';
+  }
+
+  @override
+  String get remindersEventTransitMercury => '水星凌日';
+
+  @override
+  String get remindersEventTransitVenus => '金星凌日';
+
+  @override
+  String get remindersEventOther => '天文事件';
+
+  @override
+  String remindersEventStartsAt(String time) {
+    return '開始時間：$time';
+  }
+
+  @override
+  String remindersScheduledAt(String time) {
+    return '提醒時間：$time';
+  }
+
+  @override
+  String get remindersEclipseKindTotal => '全食';
+
+  @override
+  String get remindersEclipseKindAnnular => '環食';
+
+  @override
+  String get remindersEclipseKindPartial => '偏食';
+
+  @override
+  String get remindersEclipseKindHybrid => '全環食';
+
+  @override
+  String get remindersRuleClearNewMoon => '明晚晴朗且接近新月';
+
+  @override
+  String remindersRuleClearNewMoonHint(String cloud, String moon) {
+    return '雲量 ≤ $cloud%、月照度 ≤ $moon%';
+  }
+
+  @override
+  String get remindersRuleEventStarting => '天象開始前提醒';
+
+  @override
+  String remindersRuleEventStartingHint(String hours) {
+    return '提前 $hours 小時提示（未來 7 天內）';
+  }
+
+  @override
+  String get remindersRuleWeatherImproving => '天氣明顯轉好';
+
+  @override
+  String remindersRuleWeatherImprovingHint(String drop, String max) {
+    return '雲量減少 ≥ $drop% 且低於 $max%';
+  }
 }

@@ -2,6 +2,26 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.9〔簡單〕提醒規則與 App 內提醒中心
+- 核心模組（`lib/core/notify/`，純 Dart，不含 Flutter UI）：
+  - `reminder_models.dart`：定義 `ReminderRuleKind`（`clearNewMoon`／`eventStarting`／`weatherImproving`）、`ReminderEventKind`、`ReminderRuleSettings`（含 JSON 讀寫與邊界夾限）、`UpcomingEventInput`、`ReminderEvaluationInput`、`ReminderItem`（確定性去重 ID）與 `ReminderSchedule`。
+  - `reminder_engine.dart`：`ReminderEngine.evaluate` 評估三條規則（明晚晴朗＋接近新月且可看時數達標；天象於 `eventLookahead` 內且 `startsAt - leadTime` 夾限至 `nowUtc`；前後預報雲量下降達標且降至可觀測範圍內），`ReminderEngine.partition` 依時間切分目前／即將到來／已略過，`eventsFromSolar` 轉接 `SolarSpecialEvents`。
+  - `reminder_store.dart`：透過 `PreferenceStore` 將規則與已略過 ID（上限 200 筆）存於 `local.notify.*` 本機鍵，避免誤上傳同步；損壞 JSON 自動退回預設值。
+- 介面與接線（`lib/features/notify/`、`lib/app.dart`、`lib/main.dart`、`lib/features/shell/app_shell.dart`）：
+  - 新增 `ReminderController`、`ReminderScope` 與 `ReminderCenterPage`（目前／即將到來／已略過分區、略過／恢復操作、三規則開關、無地點與本機限定提示、依觀測地點 IANA 時區格式化時間）。
+  - 於 `AppShell` 左側欄與行動版選單新增「提醒中心」入口。
+- 多語系（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`）：新增 32 組 `reminders*` 鍵並重跑 `flutter gen-l10n`。
+- 測試（`test/core/notify/reminder_engine_test.dart`、`test/features/notify/reminder_center_page_test.dart`）：新增 15 項測試（規則觸發與邊界／禁用／已略過、排程切分、JSON 夾限與壞檔回退、空狀態與僅本機提醒橫幅、略過／恢復／開關切換、360dp 145%／1440px 雙語無溢位、紅光零綠藍逐像素）。
+- DESIGN.md 審美檢查：
+  - 灰階層次清楚（細線分區、左側 3px 狀態條區隔目前／即將／已略過，不單靠顏色）。
+  - 僅使用單一強調色（黃銅色標示目前提醒）。
+  - 無純裝飾元素、無 emoji／驚嘆號／漸層／大圓角卡片陰影。
+  - 時間與指標使用 `IBM Plex Mono` 與 tabular figures 對齊。
+  - 紅光模式像素級驗證零綠藍像素。
+  - 360dp（145% 字級）與 1440px 中英文皆無溢位。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 934 項全過、`flutter build windows --debug` 成功。
+- 待注意：`ReminderController.evaluate(...)` 已準備好資料輸入介面，後續可於 T3.10（Windows 系統通知）與 T5.1（特殊天象）接上即時背景評估與系統推播；下一未阻擋主線任務為 `T3.11〔簡單〕`（無障礙）。
+
 ## 2026-12-20 — 處理審查 d5e04c5（原生選檔器在地化標籤、型別化超限例外、Windows 路徑測試與 Android MIME 放寬）
 - 問題 1（`windows/runner/flutter_window.cpp`、`lib/features/privacy/share_list_picker.dart`、`lib/features/privacy/share_list_dialog.dart`、`lib/features/journal/journal_media.dart`、`lib/features/journal/journal_controller.dart`、`lib/features/journal/journal_editor_page.dart`、`lib/l10n/`）：
   - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）新增 `importListFilterLists`、`importListFilterAll` 與 `journalPhotoFilterImages`，重跑 `flutter gen-l10n`。

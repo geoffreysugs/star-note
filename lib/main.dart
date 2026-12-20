@@ -22,6 +22,7 @@ import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
+import 'features/notify/reminder_controller.dart';
 import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/update_controller.dart';
@@ -71,6 +72,9 @@ Future<void> main() async {
             );
           },
         );
+  final ReminderController reminders = userDb == null
+      ? ReminderController(sessionOnly: true)
+      : ReminderController(preferences: DatabasePreferenceStore(userDb));
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));
@@ -147,6 +151,11 @@ Future<void> main() async {
     debugPrint('Saved privacy settings not loaded: $e');
   }
   try {
+    await reminders.load();
+  } on Object catch (e) {
+    debugPrint('Saved reminder settings not loaded: $e');
+  }
+  try {
     await update.load();
   } on Object catch (e) {
     debugPrint('Saved update settings not loaded: $e');
@@ -163,6 +172,7 @@ Future<void> main() async {
       updateController: update,
       journalController: journal,
       privacyController: privacy,
+      reminderController: reminders,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

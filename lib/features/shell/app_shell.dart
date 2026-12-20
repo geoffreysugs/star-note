@@ -11,6 +11,8 @@ import '../equipment/equipment_page.dart';
 import '../equipment/setup_wizard_page.dart';
 import '../journal/journal_page.dart';
 import '../location/locations_page.dart';
+import '../notify/reminder_center_page.dart';
+import '../notify/reminder_controller.dart';
 import '../privacy/privacy_controller.dart';
 import '../privacy/privacy_page.dart';
 import '../settings/display_page.dart';
@@ -169,6 +171,12 @@ class _AppShellState extends State<AppShell> {
                           onSelect: _selectSection,
                           onOpenJournal: () =>
                               _pushUtilityPage(const JournalPage()),
+                          onOpenReminders:
+                              ReminderScope.maybeOf(context) == null
+                              ? null
+                              : () => _pushUtilityPage(
+                                  const ReminderCenterPage(),
+                                ),
                           onOpenLocations: () =>
                               _pushUtilityPage(const LocationsPage()),
                           onOpenEquipment: () =>
@@ -225,6 +233,7 @@ class AppShellUtilityMenu extends StatelessWidget {
       onSelected: (_UtilityAction action) {
         final Widget target = switch (action) {
           _UtilityAction.journal => const JournalPage(),
+          _UtilityAction.reminders => const ReminderCenterPage(),
           _UtilityAction.locations => const LocationsPage(),
           _UtilityAction.equipment => const EquipmentPage(),
           _UtilityAction.display => const DisplayPage(),
@@ -242,6 +251,12 @@ class AppShellUtilityMenu extends StatelessWidget {
             value: _UtilityAction.journal,
             child: Text(l10n.journalTitle),
           ),
+          if (ReminderScope.maybeOf(context) != null)
+            PopupMenuItem<_UtilityAction>(
+              key: const ValueKey<String>('shell-menu-reminders'),
+              value: _UtilityAction.reminders,
+              child: Text(l10n.remindersMenuAction),
+            ),
           const PopupMenuDivider(),
           PopupMenuItem<_UtilityAction>(
             value: _UtilityAction.locations,
@@ -278,6 +293,7 @@ class AppShellUtilityMenu extends StatelessWidget {
 
 enum _UtilityAction {
   journal,
+  reminders,
   locations,
   equipment,
   display,
@@ -304,12 +320,14 @@ class _ObservatoryRail extends StatelessWidget {
     required this.onOpenDisplay,
     required this.onOpenWizard,
     required this.onOpenEphemeris,
+    this.onOpenReminders,
     this.onOpenPrivacy,
   });
 
   final AppSection active;
   final ValueChanged<AppSection> onSelect;
   final VoidCallback onOpenJournal;
+  final VoidCallback? onOpenReminders;
   final VoidCallback onOpenLocations;
   final VoidCallback onOpenEquipment;
   final VoidCallback onOpenDisplay;
@@ -375,6 +393,12 @@ class _ObservatoryRail extends StatelessWidget {
                 label: l10n.journalTitle,
                 onTap: onOpenJournal,
               ),
+              if (onOpenReminders != null)
+                _RailUtilityTile(
+                  key: const ValueKey<String>('shell-rail-reminders'),
+                  label: l10n.remindersMenuAction,
+                  onTap: onOpenReminders!,
+                ),
               _RailUtilityTile(
                 key: const ValueKey<String>('shell-rail-locations'),
                 label: l10n.locationsTitle,

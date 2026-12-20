@@ -119,7 +119,7 @@
 - [x] T3.6b〔簡單〕 分享清單原生選檔匯入（比照 T3.3 `io.starnote/media`，在 Android `MainActivity.kt` 以 `ACTION_OPEN_DOCUMENT`（`application/json`／`text/csv`／`text/comma-separated-values`／`text/plain`）讀回位元組並拒絕超過 `SharedObservingList.maxImportBytes` 之檔案，Windows 以 `GetOpenFileNameW` 選檔；`lib/features/privacy/share_list_picker.dart` 封裝 `NativeSharedListFilePicker`；`showImportSharedListDialog` 於有原生選檔器時顯示「選擇檔案」按鈕取代手打路徑；中英三份 ARB 補齊與 4 項通道／元件測試；對應審查 ef24d08 問題 4，實機驗證見 BLOCKERS B20）
 - [!] T3.7 Firebase 帳號（`lib/core/account/`：Email 登入與 Google 登入，走 Identity Toolkit REST 與系統瀏覽器 OAuth loopback，不用 FlutterFire 外掛；權杖存安全儲存；登出清除本機權杖；設定讀不進 git 的設定檔；完成時把 `privacyNoticeKeysBody` 改回現在式）[important]（等 B5 Firebase 專案）
 - [!] T3.8 Firestore 同步實作（`lib/core/sync/` 的 Firestore REST 遠端：每使用者一個文件樹、安全規則草稿 `firebase/firestore.rules`、用量警示說明；整合 T3.5 引擎與帳號）[important]（等 B5，且需 T3.5、T3.7）
-- [ ] T3.9〔簡單〕 提醒規則（`lib/core/notify/`：明晚晴朗＋新月、天象開始前、天氣好轉等規則與排程計算，純 Dart 可測；App 內提醒中心顯示）
+- [x] T3.9〔簡單〕 提醒規則（`lib/core/notify/`：`reminder_models.dart`、`reminder_engine.dart`、`reminder_store.dart` 實作純 Dart 明晚晴朗＋新月、天象開始前、天氣明顯轉好三規則與排程切分、`local.*` 本機偏好與已略過紀錄；`lib/features/notify/`：`ReminderController`/`ReminderScope`/`ReminderCenterPage` 顯示目前／即將到來／已略過提醒與規則開關，接線 `app.dart`/`main.dart`/`app_shell.dart`；中英三份 ARB 補齊與 15 項單元／元件／360dp 145%／1440px／紅光零綠藍逐像素測試）
 - [!] T3.10 Windows 系統通知（把 T3.9 的提醒送到 Windows 通知中心；需要外掛或 WinRT，等 B15 開發人員模式或找到純 FFI 做法）
 - [ ] T3.11〔簡單〕 無障礙（鍵盤操作與焦點順序（Windows）、螢幕閱讀器語意標籤、色盲友善檢查（評分與狀態不只靠顏色）、字級在 145% 下所有畫面不溢位；自動化測試）
 - [ ] T3.12〔簡單〕 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`

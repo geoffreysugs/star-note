@@ -3654,4 +3654,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalPhotoFilterImages => 'Images';
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersMenuAction => 'Reminders';
+
+  @override
+  String get remindersSectionActive => 'Active reminders';
+
+  @override
+  String get remindersSectionUpcoming => 'Upcoming';
+
+  @override
+  String get remindersSectionDismissed => 'Dismissed';
+
+  @override
+  String get remindersSectionRules => 'Rules';
+
+  @override
+  String get remindersEmpty =>
+      'No reminders match right now. Clear dark nights, approaching events, and clearing forecasts will appear here.';
+
+  @override
+  String get remindersSessionOnlyBanner =>
+      'Local storage is unavailable. Reminder settings and dismissed items apply only for this session.';
+
+  @override
+  String get remindersSaveFailedBanner =>
+      'Could not save reminder settings. Try again later.';
+
+  @override
+  String get remindersNoSiteNote =>
+      'No observing site selected. Only site-independent event reminders are shown.';
+
+  @override
+  String get remindersLocalOnlyNote =>
+      'Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.';
+
+  @override
+  String get remindersDismissAction => 'Dismiss';
+
+  @override
+  String get remindersRestoreAction => 'Restore';
+
+  @override
+  String get remindersClearNewMoonTitle => 'Clear new-moon night';
+
+  @override
+  String remindersClearNewMoonSummary(String cloud, String moon, String hours) {
+    return 'Cloud $cloud% · Moon $moon% · ~$hours h clear';
+  }
+
+  @override
+  String get remindersWeatherImprovingTitle => 'Forecast clearing';
+
+  @override
+  String remindersWeatherImprovingSummary(String prev, String curr) {
+    return 'Cloud cover dropped from $prev% to $curr%';
+  }
+
+  @override
+  String remindersEventSolarEclipse(String kind) {
+    return 'Solar eclipse ($kind)';
+  }
+
+  @override
+  String get remindersEventTransitMercury => 'Mercury transit';
+
+  @override
+  String get remindersEventTransitVenus => 'Venus transit';
+
+  @override
+  String get remindersEventOther => 'Astronomical event';
+
+  @override
+  String remindersEventStartsAt(String time) {
+    return 'Starts: $time';
+  }
+
+  @override
+  String remindersScheduledAt(String time) {
+    return 'Scheduled: $time';
+  }
+
+  @override
+  String get remindersEclipseKindTotal => 'Total';
+
+  @override
+  String get remindersEclipseKindAnnular => 'Annular';
+
+  @override
+  String get remindersEclipseKindPartial => 'Partial';
+
+  @override
+  String get remindersEclipseKindHybrid => 'Hybrid';
+
+  @override
+  String get remindersRuleClearNewMoon => 'Clear night near new moon';
+
+  @override
+  String remindersRuleClearNewMoonHint(String cloud, String moon) {
+    return 'Cloud ≤ $cloud%, moon ≤ $moon%';
+  }
+
+  @override
+  String get remindersRuleEventStarting => 'Before astronomical events';
+
+  @override
+  String remindersRuleEventStartingHint(String hours) {
+    return '$hours h before start (next 7 days)';
+  }
+
+  @override
+  String get remindersRuleWeatherImproving => 'Forecast improving';
+
+  @override
+  String remindersRuleWeatherImprovingHint(String drop, String max) {
+    return 'Drop ≥ $drop%, ending ≤ $max% cloud';
+  }
 }

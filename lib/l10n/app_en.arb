@@ -4961,5 +4961,166 @@
   "journalPhotoFilterImages": "Images",
   "@journalPhotoFilterImages": {
     "description": "File type filter label for images in the Windows open-file dialog when adding a journal photo."
+  },
+  "remindersTitle": "Reminders",
+  "@remindersTitle": {
+    "description": "Title of the in-app reminder center screen."
+  },
+  "remindersMenuAction": "Reminders",
+  "@remindersMenuAction": {
+    "description": "Navigation entry for the reminder center."
+  },
+  "remindersSectionActive": "Active reminders",
+  "@remindersSectionActive": {
+    "description": "Section heading for due, undismissed reminders."
+  },
+  "remindersSectionUpcoming": "Upcoming",
+  "@remindersSectionUpcoming": {
+    "description": "Section heading for future scheduled reminders."
+  },
+  "remindersSectionDismissed": "Dismissed",
+  "@remindersSectionDismissed": {
+    "description": "Section heading for dismissed reminders."
+  },
+  "remindersSectionRules": "Rules",
+  "@remindersSectionRules": {
+    "description": "Section heading for reminder rule toggles."
+  },
+  "remindersEmpty": "No reminders match right now. Clear dark nights, approaching events, and clearing forecasts will appear here.",
+  "@remindersEmpty": {
+    "description": "Empty state body in the reminder center."
+  },
+  "remindersSessionOnlyBanner": "Local storage is unavailable. Reminder settings and dismissed items apply only for this session.",
+  "@remindersSessionOnlyBanner": {
+    "description": "Banner shown when reminder settings cannot be persisted across restarts."
+  },
+  "remindersSaveFailedBanner": "Could not save reminder settings. Try again later.",
+  "@remindersSaveFailedBanner": {
+    "description": "Banner shown when saving reminder settings fails."
+  },
+  "remindersNoSiteNote": "No observing site selected. Only site-independent event reminders are shown.",
+  "@remindersNoSiteNote": {
+    "description": "Notice when no observing site is selected in the reminder center."
+  },
+  "remindersLocalOnlyNote": "Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.",
+  "@remindersLocalOnlyNote": {
+    "description": "Plain-language privacy and scope note in the reminder center."
+  },
+  "remindersDismissAction": "Dismiss",
+  "@remindersDismissAction": {
+    "description": "Button to dismiss a reminder."
+  },
+  "remindersRestoreAction": "Restore",
+  "@remindersRestoreAction": {
+    "description": "Button to restore a dismissed reminder."
+  },
+  "remindersClearNewMoonTitle": "Clear new-moon night",
+  "@remindersClearNewMoonTitle": {
+    "description": "Title for a clear sky + new moon reminder."
+  },
+  "remindersClearNewMoonSummary": "Cloud {cloud}% · Moon {moon}% · ~{hours} h clear",
+  "@remindersClearNewMoonSummary": {
+    "description": "Summary metrics for a clear new-moon night reminder.",
+    "placeholders": {
+      "cloud": { "type": "String" },
+      "moon": { "type": "String" },
+      "hours": { "type": "String" }
+    }
+  },
+  "remindersWeatherImprovingTitle": "Forecast clearing",
+  "@remindersWeatherImprovingTitle": {
+    "description": "Title for a weather-improving reminder."
+  },
+  "remindersWeatherImprovingSummary": "Cloud cover dropped from {prev}% to {curr}%",
+  "@remindersWeatherImprovingSummary": {
+    "description": "Summary metrics for a weather-improving reminder.",
+    "placeholders": {
+      "prev": { "type": "String" },
+      "curr": { "type": "String" }
+    }
+  },
+  "remindersEventSolarEclipse": "Solar eclipse ({kind})",
+  "@remindersEventSolarEclipse": {
+    "description": "Title for a solar eclipse reminder.",
+    "placeholders": {
+      "kind": { "type": "String" }
+    }
+  },
+  "remindersEventTransitMercury": "Mercury transit",
+  "@remindersEventTransitMercury": {
+    "description": "Title for a Mercury transit reminder."
+  },
+  "remindersEventTransitVenus": "Venus transit",
+  "@remindersEventTransitVenus": {
+    "description": "Title for a Venus transit reminder."
+  },
+  "remindersEventOther": "Astronomical event",
+  "@remindersEventOther": {
+    "description": "Fallback title for a generic astronomical event reminder."
+  },
+  "remindersEventStartsAt": "Starts: {time}",
+  "@remindersEventStartsAt": {
+    "description": "Event start timestamp line in a reminder row.",
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "remindersScheduledAt": "Scheduled: {time}",
+  "@remindersScheduledAt": {
+    "description": "Scheduled notification time line in a reminder row.",
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "remindersEclipseKindTotal": "Total",
+  "@remindersEclipseKindTotal": {
+    "description": "Total solar eclipse label."
+  },
+  "remindersEclipseKindAnnular": "Annular",
+  "@remindersEclipseKindAnnular": {
+    "description": "Annular solar eclipse label."
+  },
+  "remindersEclipseKindPartial": "Partial",
+  "@remindersEclipseKindPartial": {
+    "description": "Partial solar eclipse label."
+  },
+  "remindersEclipseKindHybrid": "Hybrid",
+  "@remindersEclipseKindHybrid": {
+    "description": "Hybrid solar eclipse label."
+  },
+  "remindersRuleClearNewMoon": "Clear night near new moon",
+  "@remindersRuleClearNewMoon": {
+    "description": "Toggle label for the clear new-moon rule."
+  },
+  "remindersRuleClearNewMoonHint": "Cloud ≤ {cloud}%, moon ≤ {moon}%",
+  "@remindersRuleClearNewMoonHint": {
+    "description": "Threshold hint for the clear new-moon rule.",
+    "placeholders": {
+      "cloud": { "type": "String" },
+      "moon": { "type": "String" }
+    }
+  },
+  "remindersRuleEventStarting": "Before astronomical events",
+  "@remindersRuleEventStarting": {
+    "description": "Toggle label for the event-starting rule."
+  },
+  "remindersRuleEventStartingHint": "{hours} h before start (next 7 days)",
+  "@remindersRuleEventStartingHint": {
+    "description": "Threshold hint for the event-starting rule.",
+    "placeholders": {
+      "hours": { "type": "String" }
+    }
+  },
+  "remindersRuleWeatherImproving": "Forecast improving",
+  "@remindersRuleWeatherImproving": {
+    "description": "Toggle label for the weather-improving rule."
+  },
+  "remindersRuleWeatherImprovingHint": "Drop ≥ {drop}%, ending ≤ {max}% cloud",
+  "@remindersRuleWeatherImprovingHint": {
+    "description": "Threshold hint for the weather-improving rule.",
+    "placeholders": {
+      "drop": { "type": "String" },
+      "max": { "type": "String" }
+    }
   }
 }
