@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 4f5d3fb（縮小地平線下關鍵詞範圍、子句斷點補冒號）
+- **高度語境比對修正（`lib/core/ai/ai_response_verifier.dart`）**：
+  - `_belowHorizonRe` 改為僅比對明確指地平線下之用語（`地平線下|地平線以下|低於地平線|\bbelow\s+(?:the\s+)?horizon\b`），避免「以下是今晚的建議：…」或「Below are tonight's picks: …」的開頭遮蔽後續錯誤高度。
+  - `_clauseBreakRe` 補上全形與半形冒號（`：`、`:`），同時保留緊接在角度前的標籤冒號（如「M42 最高仰角：78°」、「Peak altitude: 79°」）使其不致截斷高度語境詞。
+  - 於 `test/core/ai/ai_response_verifier_test.dart` 新增測試驗證中英「以下／Below」開頭與標籤冒號皆會標出錯誤高度，且「太陽在地平線下 18° 時天文黃昏結束」仍維持 `checkedCount == 0`。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1033 項全過（新增 1 項）、`flutter build windows --debug` 成功。
+- **待注意**：尚有審查 `eb42965`（`status: open`）待下一輪處理。
+
 ## 2026-12-21 — T4.4〔簡單〕個人化推薦
 - **規則式推薦核心（`lib/core/plan/recommendations.dart`）**：
   - 新增 `RecommendationPreferences`、`RecommendationReasonKind`、`TargetRecommendation` 與 `TargetRecommender`。

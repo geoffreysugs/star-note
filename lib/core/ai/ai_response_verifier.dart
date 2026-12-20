@@ -85,11 +85,11 @@ abstract final class AiResponseVerifier {
   // Below-horizon cues (e.g. "地平線下 18°", "18° below the horizon") should
   // not be treated as target altitudes.
   static final RegExp _belowHorizonRe = RegExp(
-    r'地平線下|以下|低於|\bbelow\b',
+    r'地平線下|地平線以下|低於地平線|\bbelow\s+(?:the\s+)?horizon\b',
     caseSensitive: false,
   );
 
-  static final RegExp _clauseBreakRe = RegExp(r'[。！？!?\n;；，,]');
+  static final RegExp _clauseBreakRe = RegExp(r'[。！？!?\n;；，,：:]');
   static const int _altitudeContextWindow = 20;
 
   // Magnitude: `mag 4.2`, `4.2 mag`, `星等 4.2`, `4.2 等` (excluding `mag/arcsec²`
@@ -390,11 +390,20 @@ abstract final class AiResponseVerifier {
         : text.length;
 
     String before = text.substring(beforeStart, start);
-    final Iterable<RegExpMatch> beforeBreaks = _clauseBreakRe.allMatches(
-      before,
-    );
-    if (beforeBreaks.isNotEmpty) {
-      before = before.substring(beforeBreaks.last.end);
+    final List<RegExpMatch> beforeBreaks = _clauseBreakRe
+        .allMatches(before)
+        .toList();
+    for (int i = beforeBreaks.length - 1; i >= 0; i--) {
+      final RegExpMatch br = beforeBreaks[i];
+      final String ch = br.group(0)!;
+      final String tail = before.substring(br.end);
+      // Keep a label colon directly preceding the angle (e.g. "仰角：78°" or
+      // "Altitude: 78°") so the cue before the colon stays in context.
+      if ((ch == ':' || ch == '：') && tail.trim().isEmpty) {
+        continue;
+      }
+      before = tail;
+      break;
     }
 
     String after = text.substring(end, afterEnd);

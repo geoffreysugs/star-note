@@ -117,6 +117,46 @@ void main() {
       expect(altReport.discrepancies.single.claimedText, '78°');
       expect(altReport.discrepancies.single.nearestEngineText, '52.0°');
     });
+
+    test('does not let introductory 以下/below hide mismatched altitudes while still ignoring below-horizon angles', () {
+      const EngineFactsIndex altFacts = EngineFactsIndex(
+        altitudesDeg: <double>[52.0],
+      );
+
+      final AiVerificationReport zhIntro = AiResponseVerifier.verify(
+        '以下是今晚的建議：M42 仰角 78°',
+        altFacts,
+      );
+      expect(zhIntro.checkedCount, 1);
+      expect(zhIntro.hasDiscrepancies, isTrue);
+      expect(zhIntro.discrepancies.single.kind, AiNumericKind.altitude);
+      expect(zhIntro.discrepancies.single.claimedText, '78°');
+
+      final AiVerificationReport enIntro = AiResponseVerifier.verify(
+        "Below are tonight's picks: M42 altitude 78°",
+        altFacts,
+      );
+      expect(enIntro.checkedCount, 1);
+      expect(enIntro.hasDiscrepancies, isTrue);
+      expect(enIntro.discrepancies.single.kind, AiNumericKind.altitude);
+      expect(enIntro.discrepancies.single.claimedText, '78°');
+
+      // Label colons directly before the angle still keep the altitude cue.
+      final AiVerificationReport colonLabel = AiResponseVerifier.verify(
+        'M42 最高仰角：78°；Peak altitude: 79°',
+        altFacts,
+      );
+      expect(colonLabel.checkedCount, 2);
+      expect(colonLabel.discrepancies.length, 2);
+
+      // Explicit below-horizon depression remains excluded.
+      final AiVerificationReport twilight = AiResponseVerifier.verify(
+        '太陽在地平線下 18° 時天文黃昏結束',
+        altFacts,
+      );
+      expect(twilight.checkedCount, 0);
+      expect(twilight.hasDiscrepancies, isFalse);
+    });
   });
 
   group('AiTutorialCitationParser', () {
