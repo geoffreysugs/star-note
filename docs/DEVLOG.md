@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 c1ce5a5（換地點時不將舊地點今晚計畫快取為新地點提醒）
+- 問題 1（`lib/features/tonight/tonight_page.dart`）：`_syncReminders` 寫入 `_reminderPlan` 前補上 `currentPlan.site.id == site.id` 檢查，避免切換地點後新計畫尚未算完（或計算失敗／切至其他日期）期間，舊地點的 `state.plan` 因 `eveningDate == tonight` 被誤存成新地點的今晚計畫。
+- 測試（`test/features/notify/reminder_center_page_test.dart`）：`_FakeTonightDataSource` 支援 `Completer<void>` 閘門，新增 `switching site does not cache previous site plan as new site tonight reminder` 驗證從地點 A 切到地點 B、B 計畫尚未完成前開啟提醒中心不會出現 `clear-new-moon:<B>:…` 或 `<A>:…`，且 B 計畫完成後正確出現 `<B>` 提醒。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 952 項全過、`flutter build windows --debug` 成功。
+- 待注意：目前無待處理 open 審查，下一主線任務為 `T3.12〔簡單〕`（P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`）。
+
 ## 2026-12-20 — 處理審查 da7be39（補回語意點擊動作、前三推薦晶片語意 l10n 與無障礙測試強化）
 - 問題 1（`lib/features/shell/app_shell.dart`、`lib/features/tonight/tonight_summary_card.dart`）：`_RailUtilityTile` 與 `_TopPickChip` 的外層 `Semantics` 皆補上 `onTap: onTap`，避免 `excludeSemantics: true` 一併排除 `InkWell` 的 `SemanticsAction.tap`，讓螢幕閱讀器可正常雙擊啟動；`_TopPickChip` 補上 `ValueKey('tonight-top-pick-<id>')` 供語意測試定位。
 - 問題 2（`lib/l10n/app_en.arb`、`lib/l10n/app_zh.arb`、`lib/l10n/app_zh_TW.arb`、`lib/l10n/generated/`、`lib/features/tonight/tonight_summary_card.dart`）：新增 `tonightTopPickSemantics`（含 `designation`、`name`、`time`、`score` 參數），`_TopPickChip` 朗讀改走 l10n（`name` 與 `designation` 相同時傳空字串），重跑 `flutter gen-l10n`。

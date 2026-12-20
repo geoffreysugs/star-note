@@ -198,7 +198,9 @@ class _TonightPageState extends State<TonightPage> {
       _reminderPlanSiteId = site.id;
     }
     final TonightPlan? currentPlan = state.plan;
-    if (currentPlan != null && currentPlan.eveningDate == tonight) {
+    if (currentPlan != null &&
+        currentPlan.site.id == site.id &&
+        currentPlan.eveningDate == tonight) {
       _reminderPlan = currentPlan;
       _reminderPlanSiteId = site.id;
     }

@@ -1,3 +1,4 @@
+import 'dart:async' show Completer;
 import 'dart:convert' show jsonEncode;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -31,10 +32,16 @@ import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 class _FakeTonightDataSource implements TonightDataSource {
+  Completer<void>? loadGate;
+
   @override
-  Future<List<CatalogCandidate>> loadCandidates() async => <CatalogCandidate>[
-    CatalogCandidate.fromBody(Body.jupiter),
-  ];
+  Future<List<CatalogCandidate>> loadCandidates() async {
+    final Completer<void>? gate = loadGate;
+    if (gate != null && !gate.isCompleted) {
+      await gate.future;
+    }
+    return <CatalogCandidate>[CatalogCandidate.fromBody(Body.jupiter)];
+  }
 
   @override
   Future<({SkyBrightness brightness, bool covered})> darkSkyAt(
@@ -552,6 +559,135 @@ void main() {
 
       expect(find.byType(ReminderCenterPage), findsNothing);
       expect(find.byType(SolarPage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'switching site does not cache previous site plan as new site tonight reminder',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
+      final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
+      final ObservingSite taipei = ObservingSite(
+        id: 'taipei',
+        name: 'Taipei',
+        latitudeDeg: 25.033,
+        longitudeDeg: 121.565,
+        elevationM: 20,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final ObservingSite kaohsiung = ObservingSite(
+        id: 'kaohsiung',
+        name: 'Kaohsiung',
+        latitudeDeg: 22.627,
+        longitudeDeg: 120.301,
+        elevationM: 10,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(
+            sites: <ObservingSite>[taipei, kaohsiung],
+            selectedId: taipei.id,
+          ),
+        ),
+      );
+      await sites.load();
+      final EquipmentController equipment = EquipmentController(
+        MemoryEquipmentStore(EquipmentBook()),
+      );
+      await equipment.load();
+      final OpenMeteoService weatherService = OpenMeteoService(
+        cacheStore: MemoryWeatherCacheStore(),
+        clock: () => newMoonNow,
+        get: (Uri _, Map<String, String> _) async =>
+            (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
+      );
+      final _FakeTonightDataSource dataSource = _FakeTonightDataSource();
+      final TonightController tonight = TonightController(
+        dataSource: dataSource,
+        weatherService: weatherService,
+        clock: () => newMoonNow,
+        useIsolate: false,
+      );
+      addTearDown(tonight.dispose);
+      final ReminderController reminders = ReminderController(
+        clock: () => newMoonNow,
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: sites,
+          equipmentController: equipment,
+          tonightController: tonight,
+          weatherService: weatherService,
+          reminderController: reminders,
+          home: AppShell(
+            tonightController: tonight,
+            weatherService: weatherService,
+            now: newMoonNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Site A's tonight plan is computed and its clear-new-moon reminder is active.
+      expect(
+        reminders.schedule.active.any(
+          (ReminderItem r) => r.id == 'clear-new-moon:taipei:2026-12-09',
+        ),
+        isTrue,
+      );
+
+      // Gate Site B's plan computation before switching sites so Site A's
+      // TonightPlan stays in TonightState.plan while Site B is loading.
+      final Completer<void> siteBGate = Completer<void>();
+      dataSource.loadGate = siteBGate;
+      await sites.select(kaohsiung.id);
+      await tester.pump();
+      await tester.pump();
+
+      // Open Reminder Center while Site B's plan is still pending.
+      await tester.tap(find.text('Reminders'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(ReminderCenterPage), findsOneWidget);
+
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-row-clear-new-moon:kaohsiung:2026-12-09',
+          ),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-row-clear-new-moon:taipei:2026-12-09',
+          ),
+        ),
+        findsNothing,
+      );
+
+      // Release Site B's plan computation and verify Site B's own reminder appears.
+      siteBGate.complete();
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(
+          const ValueKey<String>(
+            'reminder-row-clear-new-moon:kaohsiung:2026-12-09',
+          ),
+        ),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );
