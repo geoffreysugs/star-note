@@ -104,3 +104,4 @@
 - [x] 2bcb30c 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈） [important] → 2026-12-20-2bcb30c.md
 - [x] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW） → 2026-12-20-d5e04c5.md
 - [ ] 559223c 處理審查 d5e04c5（Windows 選檔濾鏡在地化、SharedListTooLargeException、Windows 路徑測試、Android SAF MIME 放寬）
+- [ ] 12d52da T3.9 提醒規則與 App 內提醒中心（lib/core/notify/、lib/features/notify/、app.dart、main.dart、app_shell.dart、l10n、15 項單元／元件測試）
