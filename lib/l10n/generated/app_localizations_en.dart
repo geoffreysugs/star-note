@@ -3466,14 +3466,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
 
   @override
   String get privacyNoticeKeysTitle => 'Account and keys';
 
   @override
   String get privacyNoticeKeysBody =>
-      'This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system\'s secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.';
+      'This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.';
 
   @override
   String get privacyImportedHeading => 'Imported shared lists';
@@ -3917,7 +3917,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).';
+      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (coordinates rounded to 0.01°, date, equipment, and target list).';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -4030,6 +4030,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get aiGuideIncompleteNote =>
+      'This answer was cut off and may be incomplete.';
 
   @override
   String get aiGuideInputHint =>

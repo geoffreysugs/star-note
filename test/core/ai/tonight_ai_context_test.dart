@@ -82,10 +82,13 @@ void main() {
           context: bundle.context,
         );
 
-        // Privacy: coordinates rounded to 0.01° rather than raw 6 decimals.
-        expect(systemPrompt, contains('24.14, 121.28'));
+        // Privacy: coordinates rounded to 0.01° and site name omitted.
+        expect(
+          systemPrompt,
+          contains('Site: (24.14, 121.28, elevation 3275 m, TZ Asia/Taipei)'),
+        );
         expect(systemPrompt, isNot(contains('24.142678')));
-        expect(systemPrompt, contains('Hehuanshan'));
+        expect(systemPrompt, isNot(contains('Hehuanshan')));
         expect(systemPrompt, contains('2026-12-14'));
         expect(systemPrompt, contains('Bortle 3'));
         expect(systemPrompt, contains('8" Dobsonian'));
@@ -156,6 +159,35 @@ void main() {
 
       expect(req.system, contains('GATE STATUS: BLOCKED'));
       expect(req.system, contains('CRITICAL WARNING'));
+    });
+
+    test('never leaks user-defined site name into system prompt', () {
+      final ObservingSite privateSite = ObservingSite(
+        id: 'home',
+        name: 'Home 12 Secret Rd',
+        latitudeDeg: 25.033964,
+        longitudeDeg: 121.564468,
+        elevationM: 25,
+        timeZoneId: 'Asia/Taipei',
+      );
+      final TonightPlan plan = TonightPlanner.build(
+        site: privateSite,
+        eveningDate: const LocalDate(2026, 12, 14),
+        darkSky: SkyBrightness.fromBortle(7),
+        instrument: Instrument.telescope(apertureMm: 100),
+        candidates: <CatalogCandidate>[CatalogCandidate.fromBody(Body.jupiter)],
+      );
+
+      final TonightAiContextBundle bundle = TonightAiContextBuilder.build(
+        plan: plan,
+        language: AiPromptLanguage.zhTw,
+      );
+      final String systemPrompt = AiPromptBuilder.buildSystemPrompt(
+        context: bundle.context,
+      );
+
+      expect(systemPrompt, isNot(contains('Home 12 Secret Rd')));
+      expect(systemPrompt, contains('25.03, 121.56'));
     });
   });
 }

@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 96532f8（隱私說明與地點名稱移除、高度語境比對、未完成串流回覆與重試處理）
+- **問題 1（隱私說明同步與不送出地點名稱，`lib/core/ai/tonight_ai_context.dart`、`lib/l10n/`）**：
+  - `TonightAiContextBuilder` 的 `siteLine` 移除使用者自訂 `plan.site.name`，改為只送出取至 `0.01°` 的座標、海拔與時區（`Site: (lat, lon, elevation ... m, TZ ...)`），避免「家」或住址類名稱外洩。
+  - 同步更新三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）的 `aiSettingsNoteBilling`（移除地點名稱）、`privacyNoticeNetworkBody`（補上選用 Claude AI 導覽 `api.anthropic.com` 與外送摘要說明）與 `privacyNoticeKeysBody`（反映 T4.2 起選用 Anthropic API 金鑰存於系統安全儲存區），並重新執行 `flutter gen-l10n`。
+  - 於 `test/core/ai/tonight_ai_context_test.dart` 驗證自訂地點名稱（如 `'Home 12 Secret Rd'`）絕不出現在系統提示詞中。
+- **問題 2（高度角度語境限定，`lib/core/ai/ai_response_verifier.dart`）**：
+  - `AiResponseVerifier.verify` 檢查角度（`°`/`度`/`deg`）時，改為僅在同子句局部視窗出現高度語境詞（中文 `高度|仰角|地平線上|升到|爬到`、英文 `altitude|alt.|peaks?|high|above the horizon|elevation`）且未出現地平線下語境（`地平線下|以下|低於|below`）時才視為高度核對；天文黃昏地平線下 18°、視野 1.2°、角徑與角距不再計入 `checkedCount` 或誤報差異。
+  - 於 `test/core/ai/ai_response_verifier_test.dart` 補齊非高度角度不誤報與錯誤最高仰角仍標出之測試。
+- **問題 3（未完成串流回覆標記、重試替換與歷史排除，`lib/features/ai/ai_guide_session.dart`、`ai_guide_page.dart`、`lib/l10n/`）**：
+  - `AiGuideTurn` 新增 `isIncomplete` 欄位；串流中途出錯保留部分文字或使用者中途按下停止時標為 `isIncomplete: true`，於畫面內文下方顯示 muted 提示（新增 `aiGuideIncompleteNote` 三份 ARB）。
+  - `AiGuideSession.retryLast` 先移除尾部未完成助理回覆及其前導提問再重送，避免同題重複顯示；`send` 組裝對話歷史時跳過所有 `isIncomplete` 助理回覆及其緊鄰的前一則使用者訊息，不把半截內容送回 API。
+  - 於 `test/features/ai/ai_guide_page_test.dart` 新增元件與單元測試驗證 `protocolError` 截斷回覆標記、重試替換不重複且不帶半截文字，以及後續新提問略過未完成對話。
+- **驗證**：`dart format` 0 變更、`flutter analyze` 0 問題、`flutter test` 1017 項全過（新增 4 項測試）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.4`〔簡單〕個人化推薦。
+
 ## 2026-12-21 — T4.3 AI 今晚導覽與問答
 - **引擎數據組裝與事實索引（`lib/core/ai/tonight_ai_context.dart`）**：
   - 新增 `TonightAiContextBuilder` 與 `EngineFactsIndex`，從 `TonightPlan`、選用聚焦目標 `PlannedTarget`、設備檔、`SolarSafetyAssessment` 與離線 `TutorialLibrary` 產出 `[ENGINE_DATA]` 提示與對應的決定性數值事實索引（當地時刻、仰角、星等與天光 SQM、評分、Bortle、月照／雲量／濕度百分比）。

@@ -4728,7 +4728,7 @@
   "@privacyNoticeNetworkTitle": {
     "description": "Privacy notice item title: external network requests."
   },
-  "privacyNoticeNetworkBody": "Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.",
+  "privacyNoticeNetworkBody": "Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight's summary with coordinates rounded to 0.01° and no site name).",
   "@privacyNoticeNetworkBody": {
     "description": "Privacy notice item body: external network requests."
   },
@@ -4736,7 +4736,7 @@
   "@privacyNoticeKeysTitle": {
     "description": "Privacy notice item title: keys and credentials."
   },
-  "privacyNoticeKeysBody": "This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system's secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.",
+  "privacyNoticeKeysBody": "This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system's secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.",
   "@privacyNoticeKeysBody": {
     "description": "Privacy notice item body: keys and credentials."
   },
@@ -5296,7 +5296,7 @@
   "@aiSettingsNoteStorage": {
     "description": "Privacy note explaining local-only secure storage of the Claude API key."
   },
-  "aiSettingsNoteBilling": "Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight's observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).",
+  "aiSettingsNoteBilling": "Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight's observing summary (coordinates rounded to 0.01°, date, equipment, and target list).",
   "@aiSettingsNoteBilling": {
     "description": "Note explaining direct Anthropic API calls and user billing."
   },
@@ -5448,6 +5448,10 @@
         "type": "int"
       }
     }
+  },
+  "aiGuideIncompleteNote": "This answer was cut off and may be incomplete.",
+  "@aiGuideIncompleteNote": {
+    "description": "Muted notice shown beneath an assistant reply that was interrupted by a stream error or stopped early."
   },
   "aiGuideInputHint": "Ask about tonight's list, equipment, or observing order...",
   "@aiGuideInputHint": {

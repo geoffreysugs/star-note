@@ -6098,7 +6098,7 @@ abstract class AppLocalizations {
   /// Privacy notice item body: external network requests.
   ///
   /// In en, this message translates to:
-  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.'**
+  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBody;
 
   /// Privacy notice item title: keys and credentials.
@@ -6110,7 +6110,7 @@ abstract class AppLocalizations {
   /// Privacy notice item body: keys and credentials.
   ///
   /// In en, this message translates to:
-  /// **'This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system\'s secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.'**
+  /// **'This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.'**
   String get privacyNoticeKeysBody;
 
   /// Section heading for locally imported shared observing lists.
@@ -6830,7 +6830,7 @@ abstract class AppLocalizations {
   /// Note explaining direct Anthropic API calls and user billing.
   ///
   /// In en, this message translates to:
-  /// **'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).'**
+  /// **'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (coordinates rounded to 0.01°, date, equipment, and target list).'**
   String get aiSettingsNoteBilling;
 
   /// Note explaining that astronomical data is computed locally and solar safety rules always apply.
@@ -7006,6 +7006,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Checked 1 figure against engine data} other{Checked {count} figures against engine data}}'**
   String aiGuideVerifiedFigures(int count);
+
+  /// Muted notice shown beneath an assistant reply that was interrupted by a stream error or stopped early.
+  ///
+  /// In en, this message translates to:
+  /// **'This answer was cut off and may be incomplete.'**
+  String get aiGuideIncompleteNote;
 
   /// Hint text for the AI Q&A text input field.
   ///

@@ -14,6 +14,7 @@ class AiGuideTurn {
     required this.role,
     required this.text,
     this.isStreaming = false,
+    this.isIncomplete = false,
     this.isSolarTopic = false,
     this.verification = AiVerificationReport.empty,
     this.citedTutorialIds = const <String>[],
@@ -22,6 +23,7 @@ class AiGuideTurn {
   final ClaudeRole role;
   final String text;
   final bool isStreaming;
+  final bool isIncomplete;
   final bool isSolarTopic;
   final AiVerificationReport verification;
   final List<String> citedTutorialIds;
@@ -29,6 +31,7 @@ class AiGuideTurn {
   AiGuideTurn copyWith({
     String? text,
     bool? isStreaming,
+    bool? isIncomplete,
     bool? isSolarTopic,
     AiVerificationReport? verification,
     List<String>? citedTutorialIds,
@@ -36,6 +39,7 @@ class AiGuideTurn {
     role: role,
     text: text ?? this.text,
     isStreaming: isStreaming ?? this.isStreaming,
+    isIncomplete: isIncomplete ?? this.isIncomplete,
     isSolarTopic: isSolarTopic ?? this.isSolarTopic,
     verification: verification ?? this.verification,
     citedTutorialIds: citedTutorialIds ?? this.citedTutorialIds,
@@ -120,13 +124,24 @@ class AiGuideSession extends ChangeNotifier {
     );
     _activeBundle = bundle;
 
-    // Build prior conversation history (only completed non-empty turns)
-    // before appending the new user turn.
-    final List<ClaudeMessage> history = <ClaudeMessage>[
-      for (final AiGuideTurn t in _turns)
-        if (t.text.trim().isNotEmpty) ClaudeMessage(role: t.role, text: t.text),
-      ClaudeMessage.user(trimmed),
-    ];
+    // Build prior conversation history (skip incomplete assistant turns and
+    // their preceding user turns so cut-off replies are never sent back to
+    // the API) before appending the new user turn.
+    final List<ClaudeMessage> history = <ClaudeMessage>[];
+    for (int i = 0; i < _turns.length; i++) {
+      final AiGuideTurn t = _turns[i];
+      if (t.text.trim().isEmpty || t.isIncomplete) {
+        continue;
+      }
+      if (t.role == ClaudeRole.user &&
+          i + 1 < _turns.length &&
+          _turns[i + 1].role == ClaudeRole.assistant &&
+          _turns[i + 1].isIncomplete) {
+        continue;
+      }
+      history.add(ClaudeMessage(role: t.role, text: t.text));
+    }
+    history.add(ClaudeMessage.user(trimmed));
 
     final bool solarTopic = SolarPromptGuard.requiresSolarSafety(
       bundle.context,
@@ -225,7 +240,7 @@ class AiGuideSession extends ChangeNotifier {
       _sending = false;
       _notify();
     } else {
-      _finalizeAssistant(partial);
+      _finalizeAssistant(partial, isIncomplete: true);
     }
   }
 
@@ -243,7 +258,13 @@ class AiGuideSession extends ChangeNotifier {
     if (prompt == null || _sending || _disposed) {
       return;
     }
-    // Remove the trailing failed user turn if no assistant reply followed it.
+    // Remove a trailing incomplete assistant reply and its preceding user turn
+    // so retrying replaces the failed exchange instead of duplicating it.
+    if (_turns.isNotEmpty &&
+        _turns.last.role == ClaudeRole.assistant &&
+        _turns.last.isIncomplete) {
+      _turns.removeLast();
+    }
     if (_turns.isNotEmpty && _turns.last.role == ClaudeRole.user) {
       _turns.removeLast();
     }
@@ -282,7 +303,7 @@ class AiGuideSession extends ChangeNotifier {
     _notify();
   }
 
-  void _finalizeAssistant(String rawText) {
+  void _finalizeAssistant(String rawText, {bool isIncomplete = false}) {
     _subscription = null;
     _sending = false;
     if (_turns.isEmpty || _turns.last.role != ClaudeRole.assistant) {
@@ -308,6 +329,7 @@ class AiGuideSession extends ChangeNotifier {
     _turns[_turns.length - 1] = _turns.last.copyWith(
       text: guarded,
       isStreaming: false,
+      isIncomplete: isIncomplete,
       isSolarTopic: _activeSolarTopic,
       verification: report,
       citedTutorialIds: citedIds,
@@ -326,7 +348,7 @@ class AiGuideSession extends ChangeNotifier {
       if (partialText.trim().isEmpty) {
         _turns.removeLast();
       } else {
-        _finalizeAssistant(partialText);
+        _finalizeAssistant(partialText, isIncomplete: true);
         return;
       }
     }

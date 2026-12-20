@@ -3293,14 +3293,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
 
   @override
   String get privacyNoticeKeysBody =>
-      '目前版本不需要登入，也不需要你輸入任何 API 金鑰。之後加入帳號同步時，登入權杖會存在系統的安全儲存區（Windows 認證管理員、Android Keystore），不會寫進一般設定檔或紀錄檔。';
+      '目前版本不需要登入。若你選擇啟用 AI 觀測導覽，自己的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。之後加入帳號同步時，登入權杖也會用同樣方式保存。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';
@@ -3699,7 +3699,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（地點名稱、取至 0.01° 的約略座標、日期、設備與目標清單）。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -3802,6 +3802,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String aiGuideVerifiedFigures(int count) {
     return '已核對 $count 項數字，與引擎資料一致';
   }
+
+  @override
+  String get aiGuideIncompleteNote => '回答未完成，內容可能缺漏。';
 
   @override
   String get aiGuideInputHint => '輸入關於今晚清單、器材或觀測順序的問題…';
@@ -7101,14 +7104,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
 
   @override
   String get privacyNoticeKeysBody =>
-      '目前版本不需要登入，也不需要你輸入任何 API 金鑰。之後加入帳號同步時，登入權杖會存在系統的安全儲存區（Windows 認證管理員、Android Keystore），不會寫進一般設定檔或紀錄檔。';
+      '目前版本不需要登入。若你選擇啟用 AI 觀測導覽，自己的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。之後加入帳號同步時，登入權杖也會用同樣方式保存。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';
@@ -7507,7 +7510,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（地點名稱、取至 0.01° 的約略座標、日期、設備與目標清單）。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -7610,6 +7613,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String aiGuideVerifiedFigures(int count) {
     return '已核對 $count 項數字，與引擎資料一致';
   }
+
+  @override
+  String get aiGuideIncompleteNote => '回答未完成，內容可能缺漏。';
 
   @override
   String get aiGuideInputHint => '輸入關於今晚清單、器材或觀測順序的問題…';

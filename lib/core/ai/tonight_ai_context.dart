@@ -119,10 +119,9 @@ abstract final class TonightAiContextBuilder {
       }
     }
 
-    // 1. Site & night conditions.
+    // 1. Site & night conditions (omit user-defined site name for privacy).
     final String siteLine =
-        'Site: ${plan.site.name} '
-        '(${_roundCoord(plan.site.latitudeDeg)}, '
+        'Site: (${_roundCoord(plan.site.latitudeDeg)}, '
         '${_roundCoord(plan.site.longitudeDeg)}, '
         'elevation ${plan.site.elevationM.round()} m, TZ $tz)';
     final List<String> nightLines = <String>[

@@ -88,6 +88,35 @@ void main() {
       expect(report.checkedCount, 0);
       expect(report.hasDiscrepancies, isFalse);
     });
+
+    test('ignores non-altitude angles (twilight depression, FOV, angular size) while still flagging mismatched altitudes', () {
+      const EngineFactsIndex altFacts = EngineFactsIndex(
+        altitudesDeg: <double>[52.0],
+      );
+
+      const String nonAltitudeReply =
+          '太陽在地平線下 18° 時天文黃昏結束，此時望遠鏡視野約 1.2°，'
+          'M31 角徑約 3°，與鄰星相距 5°。'
+          'With a field of view about 1.2°, astronomical twilight ends when '
+          'the Sun is 18° below the horizon.';
+      final AiVerificationReport nonAltReport = AiResponseVerifier.verify(
+        nonAltitudeReply,
+        altFacts,
+      );
+      expect(nonAltReport.checkedCount, 0);
+      expect(nonAltReport.hasDiscrepancies, isFalse);
+
+      const String mismatchedAltReply = 'M42 最高仰角 78°。';
+      final AiVerificationReport altReport = AiResponseVerifier.verify(
+        mismatchedAltReply,
+        altFacts,
+      );
+      expect(altReport.checkedCount, 1);
+      expect(altReport.hasDiscrepancies, isTrue);
+      expect(altReport.discrepancies.single.kind, AiNumericKind.altitude);
+      expect(altReport.discrepancies.single.claimedText, '78°');
+      expect(altReport.discrepancies.single.nearestEngineText, '52.0°');
+    });
   });
 
   group('AiTutorialCitationParser', () {

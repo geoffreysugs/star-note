@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:convert' show jsonEncode, utf8;
+import 'dart:convert' show jsonDecode, jsonEncode, utf8;
 import 'dart:io' show File, SocketException;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -21,6 +21,7 @@ import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/features/ai/ai_controller.dart';
 import 'package:star_note/features/ai/ai_guide_page.dart';
+import 'package:star_note/features/ai/ai_guide_session.dart';
 import 'package:star_note/features/ai/ai_settings_page.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
@@ -465,6 +466,165 @@ void main() {
       expect(
         find.byKey(const ValueKey<String>('ai-guide-verified-note')),
         findsOneWidget,
+      );
+    });
+
+    testWidgets(
+      'marks partial reply incomplete on stream protocolError, replaces it on retry, and omits it from history',
+      (WidgetTester tester) async {
+        final TonightPlan plan = _buildPlan();
+        int attempts = 0;
+        final _SseTransport transport = _SseTransport((_) async {
+          attempts++;
+          if (attempts == 1) {
+            // Emit one delta then end without message_stop -> ClaudeClient
+            // throws ClaudeException(ClaudeErrorKind.protocolError).
+            final String truncatedSse =
+                'event: message_start\n'
+                'data: ${jsonEncode(<String, Object?>{
+                  'type': 'message_start',
+                  'message': <String, Object?>{'id': 'msg_cut', 'model': ClaudeModels.defaultModel},
+                })}\n\n'
+                'event: content_block_delta\n'
+                'data: ${jsonEncode(<String, Object?>{
+                  'type': 'content_block_delta',
+                  'delta': <String, Object?>{'type': 'text_delta', 'text': 'Partial truncated reply...'},
+                })}\n\n';
+            return ClaudeHttpStreamResponse(
+              statusCode: 200,
+              headers: const <String, String>{
+                'content-type': 'text/event-stream',
+              },
+              byteStream: Stream<List<int>>.value(utf8.encode(truncatedSse)),
+              onClose: () async {},
+            );
+          }
+          return _sseResponse('Bortle 3 sky is steady tonight.');
+        });
+
+        final AiController ai = await _buildAiController(
+          withKey: true,
+          transport: transport,
+        );
+        final AiGuideSession session = AiGuideSession(client: ai.client);
+        addTearDown(session.dispose);
+
+        await tester.pumpWidget(
+          StarNoteApp(
+            localeController: LocaleController(const Locale('en')),
+            aiController: ai,
+            contentReader: _readAssetFile,
+            home: AiGuidePage(
+              plan: plan,
+              contentReader: _readAssetFile,
+              session: session,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('ai-guide-generate-button')),
+        );
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pumpAndSettle();
+
+        expect(session.turns, hasLength(2));
+        expect(session.turns.last.isIncomplete, isTrue);
+        expect(
+          find.byKey(const ValueKey<String>('ai-guide-incomplete-note')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('ai-guide-error-banner')),
+          findsOneWidget,
+        );
+
+        // Retrying removes the incomplete exchange and sends a clean request.
+        await tester.tap(
+          find.byKey(const ValueKey<String>('ai-guide-retry-button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(attempts, 2);
+        expect(session.turns, hasLength(2));
+        expect(session.turns.last.isIncomplete, isFalse);
+        expect(
+          find.byKey(const ValueKey<String>('ai-guide-incomplete-note')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('ai-guide-error-banner')),
+          findsNothing,
+        );
+
+        final Map<String, Object?> secondBody =
+            jsonDecode(transport.capturedBodies[1]) as Map<String, Object?>;
+        final List<Object?> messages = secondBody['messages']! as List<Object?>;
+        expect(messages, hasLength(1));
+        expect(
+          transport.capturedBodies[1],
+          isNot(contains('Partial truncated reply...')),
+        );
+      },
+    );
+
+    test('AiGuideSession omits incomplete turns and their preceding user turn when sending a new follow-up', () async {
+      final TonightPlan plan = _buildPlan();
+      int attempts = 0;
+      final _SseTransport transport = _SseTransport((_) async {
+        attempts++;
+        if (attempts == 1) {
+          final String truncatedSse =
+              'event: content_block_delta\n'
+              'data: ${jsonEncode(<String, Object?>{
+                'type': 'content_block_delta',
+                'delta': <String, Object?>{'type': 'text_delta', 'text': 'Half-finished answer'},
+              })}\n\n';
+          return ClaudeHttpStreamResponse(
+            statusCode: 200,
+            headers: const <String, String>{
+              'content-type': 'text/event-stream',
+            },
+            byteStream: Stream<List<int>>.value(utf8.encode(truncatedSse)),
+            onClose: () async {},
+          );
+        }
+        return _sseResponse('Fresh answer under Bortle 3.');
+      });
+      final AiController ai = await _buildAiController(
+        withKey: true,
+        transport: transport,
+      );
+      final AiGuideSession session = AiGuideSession(client: ai.client);
+      addTearDown(session.dispose);
+
+      await session.send(
+        promptText: 'First question that cuts off',
+        plan: plan,
+        language: AiPromptLanguage.en,
+      );
+      expect(session.turns.last.isIncomplete, isTrue);
+
+      await session.send(
+        promptText: 'Second independent question',
+        plan: plan,
+        language: AiPromptLanguage.en,
+      );
+
+      final Map<String, Object?> secondBody =
+          jsonDecode(transport.capturedBodies[1]) as Map<String, Object?>;
+      final List<Object?> messages = secondBody['messages']! as List<Object?>;
+      expect(messages, hasLength(1));
+      expect(
+        transport.capturedBodies[1],
+        isNot(contains('Half-finished answer')),
+      );
+      expect(
+        transport.capturedBodies[1],
+        isNot(contains('First question that cuts off')),
       );
     });
 

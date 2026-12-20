@@ -75,6 +75,23 @@ abstract final class AiResponseVerifier {
     caseSensitive: false,
   );
 
+  // Local context cues that indicate an angle refers to target altitude rather
+  // than FOV, angular size, separation, or twilight depression.
+  static final RegExp _altitudeCueRe = RegExp(
+    r'高度|仰角|地平線上|升到|爬到|\b(?:altitude|alt\.?|peaks?|high|above\s+the\s+horizon|elevation)\b',
+    caseSensitive: false,
+  );
+
+  // Below-horizon cues (e.g. "地平線下 18°", "18° below the horizon") should
+  // not be treated as target altitudes.
+  static final RegExp _belowHorizonRe = RegExp(
+    r'地平線下|以下|低於|\bbelow\b',
+    caseSensitive: false,
+  );
+
+  static final RegExp _clauseBreakRe = RegExp(r'[。！？!?\n;；，,]');
+  static const int _altitudeContextWindow = 20;
+
   // Magnitude: `mag 4.2`, `4.2 mag`, `星等 4.2`, `4.2 等` (excluding `mag/arcsec²`
   // which is matched separately as sky brightness magnitude).
   static final RegExp _sqmRe = RegExp(
@@ -196,7 +213,7 @@ abstract final class AiResponseVerifier {
       }
     }
 
-    // 3. Altitudes / angles.
+    // 3. Altitudes (only when local context indicates altitude, not FOV/size/depression).
     if (facts.altitudesDeg.isNotEmpty) {
       for (final RegExpMatch m in _altitudeRe.allMatches(text)) {
         if (overlaps(m.start, m.end)) {
@@ -209,6 +226,9 @@ abstract final class AiResponseVerifier {
         // Skip compass azimuths > 90° since we check altitudes here;
         // altitudes are in [-90, 90].
         if (value > 90) {
+          continue;
+        }
+        if (!_hasAltitudeContext(text, m.start, m.end)) {
           continue;
         }
         recordSpan(m.start, m.end);
@@ -359,6 +379,34 @@ abstract final class AiResponseVerifier {
       checkedCount: checked,
       discrepancies: List<AiNumericDiscrepancy>.unmodifiable(discrepancies),
     );
+  }
+
+  static bool _hasAltitudeContext(String text, int start, int end) {
+    final int beforeStart = start > _altitudeContextWindow
+        ? start - _altitudeContextWindow
+        : 0;
+    final int afterEnd = end + _altitudeContextWindow < text.length
+        ? end + _altitudeContextWindow
+        : text.length;
+
+    String before = text.substring(beforeStart, start);
+    final Iterable<RegExpMatch> beforeBreaks = _clauseBreakRe.allMatches(
+      before,
+    );
+    if (beforeBreaks.isNotEmpty) {
+      before = before.substring(beforeBreaks.last.end);
+    }
+
+    String after = text.substring(end, afterEnd);
+    final RegExpMatch? afterBreak = _clauseBreakRe.firstMatch(after);
+    if (afterBreak != null) {
+      after = after.substring(0, afterBreak.start);
+    }
+
+    if (_belowHorizonRe.hasMatch(before) || _belowHorizonRe.hasMatch(after)) {
+      return false;
+    }
+    return _altitudeCueRe.hasMatch(before) || _altitudeCueRe.hasMatch(after);
   }
 
   static int _circularMinuteDiff(int a, int b) {

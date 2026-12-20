@@ -769,6 +769,15 @@ class _TurnCard extends StatelessWidget {
               onOpenTutorial: onOpenTutorial,
             ),
 
+          if (!isUser && !turn.isStreaming && turn.isIncomplete) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              l10n.aiGuideIncompleteNote,
+              key: const ValueKey<String>('ai-guide-incomplete-note'),
+              style: tt.bodySmall?.copyWith(color: p.muted),
+            ),
+          ],
+
           // Referenced tutorials bar.
           if (!isUser &&
               !turn.isStreaming &&
