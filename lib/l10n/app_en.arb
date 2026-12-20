@@ -5464,5 +5464,86 @@
   "aiGuideStopAction": "Stop",
   "@aiGuideStopAction": {
     "description": "Button to cancel an in-flight streaming response."
+  },
+  "recommendationsTitle": "Personalised picks",
+  "@recommendationsTitle": {
+    "description": "AppBar title and entry label for the personalised recommendations page."
+  },
+  "recommendationsAction": "Picks",
+  "@recommendationsAction": {
+    "description": "Short button label on Tonight page to open personalised recommendations."
+  },
+  "recommendationsSubtitle": "Ranked from your observing log, category preferences, and tonight's sky conditions.",
+  "@recommendationsSubtitle": {
+    "description": "Subtitle explaining how personalised recommendations are computed."
+  },
+  "recommendationsSubtitleNoJournal": "No journal entries yet. Showing top targets for tonight; log observations to tailor future picks.",
+  "@recommendationsSubtitleNoJournal": {
+    "description": "Subtitle when the user has not logged any observations yet."
+  },
+  "recommendationsExcludeObserved": "Exclude already observed",
+  "@recommendationsExcludeObserved": {
+    "description": "Toggle switch label to hide targets that already appear in the observing journal."
+  },
+  "recommendationsPreferredCategories": "Preferred categories",
+  "@recommendationsPreferredCategories": {
+    "description": "Heading for optional target category preference chips."
+  },
+  "recommendationsWriteReasonsAi": "Write reasons with AI",
+  "@recommendationsWriteReasonsAi": {
+    "description": "Button shown only when an API key is configured to ask AI for concise observing rationales."
+  },
+  "recommendationsGeneratingAi": "Writing reasons…",
+  "@recommendationsGeneratingAi": {
+    "description": "Loading label while requesting AI rationales for recommendations."
+  },
+  "recommendationsAiFailed": "Could not load AI reasons. Showing rule-based notes instead.",
+  "@recommendationsAiFailed": {
+    "description": "Inline notice shown when AI rationale generation fails."
+  },
+  "recommendationsAiLabel": "AI note",
+  "@recommendationsAiLabel": {
+    "description": "Small label above an AI-generated rationale paragraph."
+  },
+  "recommendationsEmpty": "No targets match the current filter. Try turning off the observed filter or choosing another category.",
+  "@recommendationsEmpty": {
+    "description": "Empty state shown when no recommendations match the active filters."
+  },
+  "recommendationsObservedCount": "Logged {count}×",
+  "@recommendationsObservedCount": {
+    "description": "Badge showing how many times a recommended target was previously logged.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendationsReasonUnobserved": "Not yet observed",
+  "@recommendationsReasonUnobserved": {
+    "description": "Rule reason: target is not in the observing journal."
+  },
+  "recommendationsReasonMessier": "Advances Messier",
+  "@recommendationsReasonMessier": {
+    "description": "Rule reason: unobserved target in the Messier 110 collection."
+  },
+  "recommendationsReasonCaldwell": "Advances Caldwell",
+  "@recommendationsReasonCaldwell": {
+    "description": "Rule reason: unobserved target in the Caldwell 109 collection."
+  },
+  "recommendationsReasonFavoriteCategory": "Matches your preference",
+  "@recommendationsReasonFavoriteCategory": {
+    "description": "Rule reason: matches user-selected or frequently logged category."
+  },
+  "recommendationsReasonHighScore": "Strong score tonight",
+  "@recommendationsReasonHighScore": {
+    "description": "Rule reason: high observability score tonight."
+  },
+  "recommendationsReasonOptimalAltitude": "High altitude",
+  "@recommendationsReasonOptimalAltitude": {
+    "description": "Rule reason: target peaks above 50 degrees altitude."
+  },
+  "recommendationsReasonRevisit": "Worth revisiting",
+  "@recommendationsReasonRevisit": {
+    "description": "Rule reason: previously observed target with strong conditions tonight."
   }
 }

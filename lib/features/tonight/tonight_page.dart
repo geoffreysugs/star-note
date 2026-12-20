@@ -42,6 +42,7 @@ import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
 import '../tutorials/tutorials_page.dart';
 import 'export_dialog.dart';
+import 'recommendations_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
@@ -899,6 +900,12 @@ class _TonightBody extends StatelessWidget {
                         pdfFontsLoader: pdfFontsLoader,
                       ),
                     ),
+                    onOpenRecommendations: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext _) =>
+                            RecommendationsPage(plan: plan),
+                      ),
+                    ),
                     onOpenAiGuide: hasAiKey
                         ? () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -1132,6 +1139,7 @@ class _FilterSortBar extends StatelessWidget {
     required this.onSortChanged,
     required this.onExport,
     required this.onShare,
+    this.onOpenRecommendations,
     this.onOpenAiGuide,
   });
 
@@ -1144,6 +1152,7 @@ class _FilterSortBar extends StatelessWidget {
   final ValueChanged<TonightSort> onSortChanged;
   final VoidCallback onExport;
   final VoidCallback onShare;
+  final VoidCallback? onOpenRecommendations;
   final VoidCallback? onOpenAiGuide;
 
   static const List<TargetCategory?> _categories = <TargetCategory?>[
@@ -1261,6 +1270,23 @@ class _FilterSortBar extends StatelessWidget {
                   l10n.tonightTargetCount(count),
                   style: sn.figures(size: 12, muted: true),
                 ),
+                if (onOpenRecommendations != null)
+                  OutlinedButton(
+                    key: const ValueKey<String>(
+                      'tonight-recommendations-button',
+                    ),
+                    onPressed: onOpenRecommendations,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: p.rule),
+                      foregroundColor: p.text,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 32),
+                    ),
+                    child: Text(l10n.recommendationsAction),
+                  ),
                 if (onOpenAiGuide != null)
                   OutlinedButton(
                     key: const ValueKey<String>('tonight-ai-guide-button'),

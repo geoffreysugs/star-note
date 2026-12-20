@@ -4044,4 +4044,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiGuideStopAction => 'Stop';
+
+  @override
+  String get recommendationsTitle => 'Personalised picks';
+
+  @override
+  String get recommendationsAction => 'Picks';
+
+  @override
+  String get recommendationsSubtitle =>
+      'Ranked from your observing log, category preferences, and tonight\'s sky conditions.';
+
+  @override
+  String get recommendationsSubtitleNoJournal =>
+      'No journal entries yet. Showing top targets for tonight; log observations to tailor future picks.';
+
+  @override
+  String get recommendationsExcludeObserved => 'Exclude already observed';
+
+  @override
+  String get recommendationsPreferredCategories => 'Preferred categories';
+
+  @override
+  String get recommendationsWriteReasonsAi => 'Write reasons with AI';
+
+  @override
+  String get recommendationsGeneratingAi => 'Writing reasons…';
+
+  @override
+  String get recommendationsAiFailed =>
+      'Could not load AI reasons. Showing rule-based notes instead.';
+
+  @override
+  String get recommendationsAiLabel => 'AI note';
+
+  @override
+  String get recommendationsEmpty =>
+      'No targets match the current filter. Try turning off the observed filter or choosing another category.';
+
+  @override
+  String recommendationsObservedCount(int count) {
+    return 'Logged $count×';
+  }
+
+  @override
+  String get recommendationsReasonUnobserved => 'Not yet observed';
+
+  @override
+  String get recommendationsReasonMessier => 'Advances Messier';
+
+  @override
+  String get recommendationsReasonCaldwell => 'Advances Caldwell';
+
+  @override
+  String get recommendationsReasonFavoriteCategory => 'Matches your preference';
+
+  @override
+  String get recommendationsReasonHighScore => 'Strong score tonight';
+
+  @override
+  String get recommendationsReasonOptimalAltitude => 'High altitude';
+
+  @override
+  String get recommendationsReasonRevisit => 'Worth revisiting';
 }

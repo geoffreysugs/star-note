@@ -7030,6 +7030,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get aiGuideStopAction;
+
+  /// AppBar title and entry label for the personalised recommendations page.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised picks'**
+  String get recommendationsTitle;
+
+  /// Short button label on Tonight page to open personalised recommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Picks'**
+  String get recommendationsAction;
+
+  /// Subtitle explaining how personalised recommendations are computed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranked from your observing log, category preferences, and tonight\'s sky conditions.'**
+  String get recommendationsSubtitle;
+
+  /// Subtitle when the user has not logged any observations yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No journal entries yet. Showing top targets for tonight; log observations to tailor future picks.'**
+  String get recommendationsSubtitleNoJournal;
+
+  /// Toggle switch label to hide targets that already appear in the observing journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude already observed'**
+  String get recommendationsExcludeObserved;
+
+  /// Heading for optional target category preference chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred categories'**
+  String get recommendationsPreferredCategories;
+
+  /// Button shown only when an API key is configured to ask AI for concise observing rationales.
+  ///
+  /// In en, this message translates to:
+  /// **'Write reasons with AI'**
+  String get recommendationsWriteReasonsAi;
+
+  /// Loading label while requesting AI rationales for recommendations.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing reasons…'**
+  String get recommendationsGeneratingAi;
+
+  /// Inline notice shown when AI rationale generation fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load AI reasons. Showing rule-based notes instead.'**
+  String get recommendationsAiFailed;
+
+  /// Small label above an AI-generated rationale paragraph.
+  ///
+  /// In en, this message translates to:
+  /// **'AI note'**
+  String get recommendationsAiLabel;
+
+  /// Empty state shown when no recommendations match the active filters.
+  ///
+  /// In en, this message translates to:
+  /// **'No targets match the current filter. Try turning off the observed filter or choosing another category.'**
+  String get recommendationsEmpty;
+
+  /// Badge showing how many times a recommended target was previously logged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {count}×'**
+  String recommendationsObservedCount(int count);
+
+  /// Rule reason: target is not in the observing journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet observed'**
+  String get recommendationsReasonUnobserved;
+
+  /// Rule reason: unobserved target in the Messier 110 collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances Messier'**
+  String get recommendationsReasonMessier;
+
+  /// Rule reason: unobserved target in the Caldwell 109 collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances Caldwell'**
+  String get recommendationsReasonCaldwell;
+
+  /// Rule reason: matches user-selected or frequently logged category.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches your preference'**
+  String get recommendationsReasonFavoriteCategory;
+
+  /// Rule reason: high observability score tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong score tonight'**
+  String get recommendationsReasonHighScore;
+
+  /// Rule reason: target peaks above 50 degrees altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'High altitude'**
+  String get recommendationsReasonOptimalAltitude;
+
+  /// Rule reason: previously observed target with strong conditions tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth revisiting'**
+  String get recommendationsReasonRevisit;
 }
 
 class _AppLocalizationsDelegate

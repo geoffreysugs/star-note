@@ -2,6 +2,31 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.4〔簡單〕個人化推薦
+- **規則式推薦核心（`lib/core/plan/recommendations.dart`）**：
+  - 新增 `RecommendationPreferences`、`RecommendationReasonKind`、`TargetRecommendation` 與 `TargetRecommender`。
+  - 結合 `TonightPlan` 評分、仰角、觀測日誌已看過次數（重用 `AchievementMatcher`，支援手打 `M 31`、`C 20` 等編號比對）、手動分類偏好（或從日誌自動推算偏好加權）與梅西耶／考德威爾收集進度進行決定性排序；提供 `excludeObserved` 排除已觀測目標。無 API 金鑰也能完全離線運作。
+- **選用 AI 推薦理由（`lib/core/ai/recommendation_ai.dart`、`lib/core/ai/ai.dart`）**：
+  - 新增 `RecommendationAiService`，以 `[ENGINE_DATA]` 封裝夜況與推薦清單（移除地點名稱、座標取至 `0.01°`），要求 Claude 回傳 JSON 物件對應每個目標 ID 的一句平實筆記式理由（無驚嘆號與 emoji）。
+  - 寬容剝除 markdown code fence 或外圍文字並過濾未知 ID；JSON 無效時回傳空 Map，呼叫失敗由介面保留規則式說明。
+- **推薦頁與入口（`lib/features/tonight/recommendations_page.dart`、`tonight_page.dart`、`lib/l10n/`）**：
+  - 新增 `RecommendationsPage`：提供「排除已看過的目標」開關、偏好分類篩選晶片、排名／襯線名稱／等寬數據與規則理由標籤；僅在設定 AI 金鑰時顯示「用 AI 寫推薦理由」按鈕，點擊後於目標列下顯示 AI 筆記；點擊目標列可直開 `TargetDetailPage`。
+  - 於 `TonightPage` 的 `_FilterSortBar` 新增「推薦」入口按鈕（自動換行，不影響窄螢幕排版）。
+  - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 19 組鍵並執行 `flutter gen-l10n`。
+- **測試**：
+  - 新增 `test/core/plan/recommendations_test.dart`（6 項：空日誌排序、已看過降權、排除已看過含手打編號、分類偏好、梅西耶／考德威爾加成、`maxCount`）。
+  - 新增 `test/core/ai/recommendation_ai_test.dart`（5 項：JSON／fence 解析、過濾未知 ID、無地點名稱與座標取整、缺金鑰例外）。
+  - 新增 `test/features/tonight/recommendations_page_test.dart`（4 項：無金鑰隱藏 AI 按鈕與排除開關、有金鑰呼叫 mock API 顯示理由、360dp 145% 中英無溢位、紅光零綠藍逐像素純淨）。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階下層次清楚（細線邊框、編號＋襯線標題＋等寬數據列）。
+  - [x] 單一強調色黃銅色（score 與 AI 筆記左側細線）。
+  - [x] 無純裝飾元素、無漸層或陰影、無 emoji 或驚嘆號。
+  - [x] 數字皆使用 `StarNoteTheme.figures` 等寬對齊。
+  - [x] 紅光模式逐像素驗證零綠／藍通道。
+  - [x] 360dp 寬度 × 145% 字級中英雙語皆無溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1032 項全過（新增 15 項）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.5` 自然語言輸入。
+
 ## 2026-12-21 — 處理審查 96532f8（隱私說明與地點名稱移除、高度語境比對、未完成串流回覆與重試處理）
 - **問題 1（隱私說明同步與不送出地點名稱，`lib/core/ai/tonight_ai_context.dart`、`lib/l10n/`）**：
   - `TonightAiContextBuilder` 的 `siteLine` 移除使用者自訂 `plan.site.name`，改為只送出取至 `0.01°` 的座標、海拔與時區（`Site: (lat, lon, elevation ... m, TZ ...)`），避免「家」或住址類名稱外洩。

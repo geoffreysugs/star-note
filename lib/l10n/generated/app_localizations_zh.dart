@@ -3814,6 +3814,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiGuideStopAction => '停止';
+
+  @override
+  String get recommendationsTitle => '個人化推薦';
+
+  @override
+  String get recommendationsAction => '推薦';
+
+  @override
+  String get recommendationsSubtitle => '依觀測日誌、分類偏好與今晚天況排序。';
+
+  @override
+  String get recommendationsSubtitleNoJournal =>
+      '目前尚無觀測日誌，先列出今晚條件最佳的目標；開始記錄後會自動調整排序。';
+
+  @override
+  String get recommendationsExcludeObserved => '排除已看過的目標';
+
+  @override
+  String get recommendationsPreferredCategories => '偏好分類';
+
+  @override
+  String get recommendationsWriteReasonsAi => '用 AI 寫推薦理由';
+
+  @override
+  String get recommendationsGeneratingAi => '撰寫理由中…';
+
+  @override
+  String get recommendationsAiFailed => '無法取得 AI 理由，先保留規則式說明。';
+
+  @override
+  String get recommendationsAiLabel => 'AI 筆記';
+
+  @override
+  String get recommendationsEmpty => '沒有符合目前條件的目標，試著取消「排除已看過的目標」或切換分類。';
+
+  @override
+  String recommendationsObservedCount(int count) {
+    return '已記錄 $count 次';
+  }
+
+  @override
+  String get recommendationsReasonUnobserved => '尚未觀測';
+
+  @override
+  String get recommendationsReasonMessier => '推進梅西耶進度';
+
+  @override
+  String get recommendationsReasonCaldwell => '推進考德威爾進度';
+
+  @override
+  String get recommendationsReasonFavoriteCategory => '符合偏好分類';
+
+  @override
+  String get recommendationsReasonHighScore => '今晚評分高';
+
+  @override
+  String get recommendationsReasonOptimalAltitude => '仰角理想';
+
+  @override
+  String get recommendationsReasonRevisit => '適合重看';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7625,4 +7685,64 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiGuideStopAction => '停止';
+
+  @override
+  String get recommendationsTitle => '個人化推薦';
+
+  @override
+  String get recommendationsAction => '推薦';
+
+  @override
+  String get recommendationsSubtitle => '依觀測日誌、分類偏好與今晚天況排序。';
+
+  @override
+  String get recommendationsSubtitleNoJournal =>
+      '目前尚無觀測日誌，先列出今晚條件最佳的目標；開始記錄後會自動調整排序。';
+
+  @override
+  String get recommendationsExcludeObserved => '排除已看過的目標';
+
+  @override
+  String get recommendationsPreferredCategories => '偏好分類';
+
+  @override
+  String get recommendationsWriteReasonsAi => '用 AI 寫推薦理由';
+
+  @override
+  String get recommendationsGeneratingAi => '撰寫理由中…';
+
+  @override
+  String get recommendationsAiFailed => '無法取得 AI 理由，先保留規則式說明。';
+
+  @override
+  String get recommendationsAiLabel => 'AI 筆記';
+
+  @override
+  String get recommendationsEmpty => '沒有符合目前條件的目標，試著取消「排除已看過的目標」或切換分類。';
+
+  @override
+  String recommendationsObservedCount(int count) {
+    return '已記錄 $count 次';
+  }
+
+  @override
+  String get recommendationsReasonUnobserved => '尚未觀測';
+
+  @override
+  String get recommendationsReasonMessier => '推進梅西耶進度';
+
+  @override
+  String get recommendationsReasonCaldwell => '推進考德威爾進度';
+
+  @override
+  String get recommendationsReasonFavoriteCategory => '符合偏好分類';
+
+  @override
+  String get recommendationsReasonHighScore => '今晚評分高';
+
+  @override
+  String get recommendationsReasonOptimalAltitude => '仰角理想';
+
+  @override
+  String get recommendationsReasonRevisit => '適合重看';
 }
