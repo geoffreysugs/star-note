@@ -116,3 +116,4 @@
 - [x] 81cc30c 處理審查 c243f44（Android 安全儲存排除自動備份、無法解密時自癒刪除、Windows Credential Manager FFI 加 isLeaf: true） [important] → 2026-12-21-81cc30c.md
 - [x] f60d6d9 T4.2 Claude API 客戶端（BYOK 安全儲存、dart:io Messages API 與 SSE 串流、錯誤分類、引擎數據錨定與太陽安全提示組裝、設定頁金鑰管理與 mock HTTP／元件測試） [important] → 2026-12-21-f60d6d9.md
 - [ ] aea8051 處理審查 f60d6d9（太陽安全固定提醒與關鍵字、SSE message_stop 檢查、安全儲存例外轉型與狀態同步、Claude 5.5 預設模型與 404 modelUnavailable） [important]
+- [ ] 96532f8 T4.3 AI 今晚導覽與問答（TonightAiContextBuilder 座標取至 0.01° 與引擎事實索引、AiResponseVerifier 數字核對與差異標示、AiTutorialCitationParser 離線教學連結、AiGuideSession／AiGuidePage 串流導覽與太陽安全補齊、無金鑰隱藏入口與啟用說明、更新外送摘要隱私文案、中英 l10n 與 14 項測試） [important]
