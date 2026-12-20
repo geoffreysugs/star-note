@@ -88,9 +88,11 @@ class HorizonScanner {
     this.windowSize = defaultWindowSize,
     this.maxBridgeDeg = defaultMaxBridgeDeg,
     this.maxBridgeGapMs = defaultMaxBridgeGapMs,
+    this.maxGapFillBins = defaultMaxGapFillBins,
   }) : assert(windowSize >= 1),
        assert(maxBridgeDeg >= 0),
        assert(maxBridgeGapMs >= 0),
+       assert(maxGapFillBins >= 0),
        _altitudes = List<double>.of(
          (baseProfile ?? HorizonProfile.clear()).altitudesDeg,
        ),
@@ -114,6 +116,11 @@ class HorizonScanner {
   /// still be treated as one continuous sweep.
   static const int defaultMaxBridgeGapMs = 1500;
 
+  /// Maximum width (in 5° bins) of an unscanned gap on a fresh scan that will
+  /// be linearly interpolated between its two covered neighbours (6 bins = 30°).
+  /// Wider gaps remain at `0°` (clear horizon).
+  static const int defaultMaxGapFillBins = 6;
+
   /// Optional existing profile used as the fallback for unscanned bins.
   final HorizonProfile? baseProfile;
 
@@ -125,6 +132,9 @@ class HorizonScanner {
 
   /// Maximum time gap (milliseconds) bridged between consecutive samples.
   final int maxBridgeGapMs;
+
+  /// Maximum unscanned gap width (in 5° bins) filled by [buildProfile].
+  final int maxGapFillBins;
 
   final List<double> _altitudes;
   final List<HorizonBinStatus> _statuses;
@@ -254,37 +264,76 @@ class HorizonScanner {
   /// - If [baseProfile] has existing obstructions, covered bins overwrite the
   ///   corresponding bins of [baseProfile] while unscanned bins keep their
   ///   existing values.
-  /// - Otherwise, when [interpolateGaps] is true (default), any remaining
-  ///   unscanned gaps are linearly interpolated around the 360° circle; when
-  ///   false, unscanned bins remain at `0°`.
+  /// - Otherwise (fresh scan), when [interpolateGaps] is true (default), only
+  ///   contiguous unscanned gaps bounded by covered bins on both sides and at
+  ///   most [maxGapFillBins] wide (default 6 bins = 30°) are linearly
+  ///   interpolated around the 360° circle; wider gaps remain at `0°` (clear).
+  ///   When only a single bin is covered or [interpolateGaps] is false, all
+  ///   unscanned bins remain at `0°`.
   HorizonProfile buildProfile({bool interpolateGaps = true}) {
-    final List<({double azimuthDeg, double altitudeDeg})> covered =
-        <({double azimuthDeg, double altitudeDeg})>[];
-    for (int i = 0; i < HorizonProfile.binCount; i++) {
+    const int n = HorizonProfile.binCount;
+    int firstCovered = -1;
+    int coveredCount = 0;
+    for (int i = 0; i < n; i++) {
       if (_statuses[i] != HorizonBinStatus.unscanned) {
-        covered.add((
-          azimuthDeg: i * HorizonProfile.stepDeg,
-          altitudeDeg: _altitudes[i],
-        ));
+        if (firstCovered == -1) {
+          firstCovered = i;
+        }
+        coveredCount++;
       }
     }
-    if (covered.isEmpty) {
+    if (coveredCount == 0) {
       return baseProfile ?? HorizonProfile.clear();
     }
     final HorizonProfile? base = baseProfile;
     if (base != null && base.hasObstructions) {
       final List<double> merged = List<double>.of(base.altitudesDeg);
-      for (int i = 0; i < HorizonProfile.binCount; i++) {
+      for (int i = 0; i < n; i++) {
         if (_statuses[i] != HorizonBinStatus.unscanned) {
           merged[i] = _altitudes[i];
         }
       }
       return HorizonProfile(merged);
     }
-    if (!interpolateGaps || covered.length == HorizonProfile.binCount) {
-      return HorizonProfile(_altitudes);
+
+    final List<double> result = List<double>.filled(n, 0.0);
+    for (int i = 0; i < n; i++) {
+      if (_statuses[i] != HorizonBinStatus.unscanned) {
+        result[i] = _altitudes[i];
+      }
     }
-    return HorizonProfile.fromPoints(covered);
+    if (!interpolateGaps || coveredCount <= 1 || coveredCount == n) {
+      return HorizonProfile(result);
+    }
+
+    int offset = 0;
+    while (offset < n) {
+      final int idx = (firstCovered + offset) % n;
+      if (_statuses[idx] != HorizonBinStatus.unscanned) {
+        offset++;
+        continue;
+      }
+      final int leftIdx = (idx - 1 + n) % n;
+      int gapLen = 0;
+      while (offset + gapLen < n &&
+          _statuses[(firstCovered + offset + gapLen) % n] ==
+              HorizonBinStatus.unscanned) {
+        gapLen++;
+      }
+      final int rightIdx = (firstCovered + offset + gapLen) % n;
+      if (gapLen <= maxGapFillBins) {
+        final double leftAlt = result[leftIdx];
+        final double rightAlt = result[rightIdx];
+        for (int k = 1; k <= gapLen; k++) {
+          final double t = k / (gapLen + 1);
+          result[(leftIdx + k) % n] = _roundTenth(
+            leftAlt + (rightAlt - leftAlt) * t,
+          );
+        }
+      }
+      offset += gapLen;
+    }
+    return HorizonProfile(result);
   }
 
   /// Returns an immutable [HorizonScanSnapshot] of the current state.

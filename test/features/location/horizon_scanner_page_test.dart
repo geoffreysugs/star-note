@@ -159,34 +159,78 @@ void main() {
     expect(result!.altitudeAt(0), greaterThanOrEqualTo(15.0));
   });
 
-  testWidgets('unreliable compass shows warning and skips recording', (
-    WidgetTester tester,
-  ) async {
-    final _FakeOrientationSensor sensor = _FakeOrientationSensor();
-    addTearDown(sensor.dispose);
+  testWidgets(
+    'unreliable compass shows warning, disables point record, and skips scan',
+    (WidgetTester tester) async {
+      final _FakeOrientationSensor sensor = _FakeOrientationSensor();
+      addTearDown(sensor.dispose);
 
-    await tester.pumpWidget(_wrap(child: HorizonScannerPage(sensor: sensor)));
+      await tester.pumpWidget(_wrap(child: HorizonScannerPage(sensor: sensor)));
 
-    sensor.emit(
-      OrientationReading.fromAim(
-        azimuthDeg: 45,
-        altitudeDeg: 30,
-        accuracy: OrientationAccuracy.unreliable,
-      ),
-    );
-    await tester.pumpAndSettle();
+      sensor.emit(
+        OrientationReading.fromAim(
+          azimuthDeg: 45,
+          altitudeDeg: 30,
+          accuracy: OrientationAccuracy.unreliable,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      find.byKey(const ValueKey<String>('horizon-scan-unreliable')),
-      findsOneWidget,
-    );
+      expect(
+        find.byKey(const ValueKey<String>('horizon-scan-unreliable')),
+        findsOneWidget,
+      );
 
-    // Start scan while unreliable -> coverage stays 0.
-    await tester.tap(find.byKey(const ValueKey<String>('horizonScanToggle')));
-    await tester.pumpAndSettle();
+      // Single-point record button must be disabled while compass is unreliable.
+      final TextButton recordPointButton = tester.widget<TextButton>(
+        find.byKey(const ValueKey<String>('horizonScanRecordPoint')),
+      );
+      expect(recordPointButton.onPressed, isNull);
 
-    expect(find.text('0 / 72 sectors · 0%'), findsOneWidget);
-  });
+      // Start scan while unreliable -> coverage stays 0.
+      await tester.tap(find.byKey(const ValueKey<String>('horizonScanToggle')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('0 / 72 sectors · 0%'), findsOneWidget);
+      final FilledButton applyButton = tester.widget<FilledButton>(
+        find.byKey(const ValueKey<String>('horizonScanApply')),
+      );
+      expect(applyButton.onPressed, isNull);
+    },
+  );
+
+  testWidgets(
+    'missing site coordinates shows magnetic-north warning only when absent',
+    (WidgetTester tester) async {
+      final _FakeOrientationSensor sensor = _FakeOrientationSensor();
+      addTearDown(sensor.dispose);
+
+      await tester.pumpWidget(_wrap(child: HorizonScannerPage(sensor: sensor)));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('horizon-scan-no-declination')),
+        findsOneWidget,
+      );
+
+      // With coordinates provided, the missing-declination warning disappears.
+      await tester.pumpWidget(
+        _wrap(
+          child: HorizonScannerPage(
+            latitudeDeg: 25.033,
+            longitudeDeg: 121.565,
+            sensor: sensor,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('horizon-scan-no-declination')),
+        findsNothing,
+      );
+    },
+  );
 
   testWidgets('unsupported sensor allows manual point recording and apply', (
     WidgetTester tester,

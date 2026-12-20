@@ -7646,7 +7646,7 @@ abstract class AppLocalizations {
   /// Note shown when applying an incomplete fresh horizon scan.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.'**
+  /// **'{percent}% of the horizon is unscanned; gaps up to 30° are filled from neighbouring heights, wider gaps are treated as clear.'**
   String horizonScanPartialNote(int percent);
 
   /// Note shown when re-scanning part of an existing horizon profile.
@@ -7714,6 +7714,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recorded peak'**
   String get horizonScanRecordedPeak;
+
+  /// Warning shown in the horizon scanner ledger when site coordinates are missing so magnetic declination cannot be applied.
+  ///
+  /// In en, this message translates to:
+  /// **'No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.'**
+  String get horizonScanNoDeclination;
 }
 
 class _AppLocalizationsDelegate

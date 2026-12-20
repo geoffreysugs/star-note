@@ -4414,7 +4414,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String horizonScanPartialNote(int percent) {
-    return '$percent% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.';
+    return '$percent% of the horizon is unscanned; gaps up to 30° are filled from neighbouring heights, wider gaps are treated as clear.';
   }
 
   @override
@@ -4457,4 +4457,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get horizonScanRecordedPeak => 'Recorded peak';
+
+  @override
+  String get horizonScanNoDeclination =>
+      'No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.';
 }

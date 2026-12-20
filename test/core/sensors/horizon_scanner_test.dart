@@ -191,20 +191,57 @@ void main() {
       expect(snap.statuses[2], HorizonBinStatus.unscanned);
     });
 
-    test('buildProfile interpolates fresh gaps or merges over existing base', () {
-      // Fresh partial scan: 0° = 20°, 180° = 40° -> 90° and 270° interpolate to 30°.
+    test('buildProfile fills only narrow fresh gaps (<= 30°) or merges over base', () {
+      // Single recorded point must NOT inflate the whole circle.
+      final HorizonScanner single = HorizonScanner();
+      single.recordSample(azimuthDeg: 90, altitudeDeg: 40, allowBridge: false);
+      final HorizonProfile singleProfile = single.buildProfile();
+      expect(singleProfile.altitudeAt(90), 40.0);
+      expect(singleProfile.altitudeAt(270), 0.0);
+      expect(singleProfile.altitudeAt(0), 0.0);
+
+      // Narrow gap (0° -> 20°, 3 unscanned bins <= 6) interpolates; opposite
+      // wide gap stays clear (0°).
+      final HorizonScanner narrow = HorizonScanner();
+      narrow.recordSample(azimuthDeg: 0, altitudeDeg: 20, allowBridge: false);
+      narrow.recordSample(azimuthDeg: 20, altitudeDeg: 40, allowBridge: false);
+      final HorizonProfile narrowProfile = narrow.buildProfile();
+      expect(narrowProfile.altitudeAt(10), closeTo(30.0, 0.2));
+      expect(narrowProfile.altitudeAt(180), 0.0);
+
+      // Exact boundary: 6 unscanned bins (0° -> 35°) fills; 7 unscanned bins
+      // (0° -> 40°) stays 0°.
+      final HorizonScanner maxFill = HorizonScanner();
+      maxFill.recordSample(azimuthDeg: 0, altitudeDeg: 10, allowBridge: false);
+      maxFill.recordSample(azimuthDeg: 35, altitudeDeg: 45, allowBridge: false);
+      expect(maxFill.buildProfile().altitudeAt(15), closeTo(25.0, 0.2));
+
+      final HorizonScanner tooWide = HorizonScanner();
+      tooWide.recordSample(azimuthDeg: 0, altitudeDeg: 10, allowBridge: false);
+      tooWide.recordSample(azimuthDeg: 40, altitudeDeg: 50, allowBridge: false);
+      expect(tooWide.buildProfile().altitudeAt(20), 0.0);
+
+      // Narrow gap wrapping across north (350° -> 10°, 3 unscanned bins).
+      final HorizonScanner wrap = HorizonScanner();
+      wrap.recordSample(azimuthDeg: 350, altitudeDeg: 10, allowBridge: false);
+      wrap.recordSample(azimuthDeg: 10, altitudeDeg: 30, allowBridge: false);
+      final HorizonProfile wrapProfile = wrap.buildProfile();
+      expect(wrapProfile.altitudeAt(0), closeTo(20.0, 0.2));
+      expect(wrapProfile.altitudeAt(180), 0.0);
+
+      // Wide fresh scan gaps (0° = 20°, 180° = 40°) stay 0° at 90° and 270°.
       final HorizonScanner fresh = HorizonScanner();
       fresh.recordSample(azimuthDeg: 0, altitudeDeg: 20, allowBridge: false);
       fresh.recordSample(azimuthDeg: 180, altitudeDeg: 40, allowBridge: false);
 
       final HorizonProfile interp = fresh.buildProfile();
       expect(interp.altitudeAt(0), 20.0);
-      expect(interp.altitudeAt(90), closeTo(30.0, 0.2));
+      expect(interp.altitudeAt(90), 0.0);
       expect(interp.altitudeAt(180), 40.0);
-      expect(interp.altitudeAt(270), closeTo(30.0, 0.2));
+      expect(interp.altitudeAt(270), 0.0);
 
-      final HorizonProfile raw = fresh.buildProfile(interpolateGaps: false);
-      expect(raw.altitudeAt(90), 0.0);
+      final HorizonProfile raw = narrow.buildProfile(interpolateGaps: false);
+      expect(raw.altitudeAt(10), 0.0);
 
       // Re-scanning part of an existing base profile preserves unscanned bins.
       final HorizonProfile base = HorizonProfile.uniform(12);

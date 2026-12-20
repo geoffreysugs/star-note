@@ -5994,7 +5994,7 @@
   "@horizonScanComplete": {
     "description": "Status note when all 72 azimuth sectors have been covered."
   },
-  "horizonScanPartialNote": "{percent}% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.",
+  "horizonScanPartialNote": "{percent}% of the horizon is unscanned; gaps up to 30° are filled from neighbouring heights, wider gaps are treated as clear.",
   "@horizonScanPartialNote": {
     "description": "Note shown when applying an incomplete fresh horizon scan.",
     "placeholders": {
@@ -6056,5 +6056,9 @@
   "horizonScanRecordedPeak": "Recorded peak",
   "@horizonScanRecordedPeak": {
     "description": "Ledger label for the highest recorded obstruction altitude so far."
+  },
+  "horizonScanNoDeclination": "No site coordinates yet, so headings use magnetic north and may be off by over ten degrees. Enter latitude and longitude first.",
+  "@horizonScanNoDeclination": {
+    "description": "Warning shown in the horizon scanner ledger when site coordinates are missing so magnetic declination cannot be applied."
   }
 }

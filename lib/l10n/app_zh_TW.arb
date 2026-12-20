@@ -1254,7 +1254,7 @@
   "horizonScanApply": "套用",
   "horizonScanCoverage": "已掃描 {covered} / {total} 區段 · {percent}%",
   "horizonScanComplete": "已完成 360° 掃描。確認輪廓無誤後即可套用。",
-  "horizonScanPartialNote": "尚有 {percent}% 方位未掃描，套用時將以相鄰高度內插補齊。",
+  "horizonScanPartialNote": "尚有 {percent}% 方位未掃描；30° 以內的小缺口會以相鄰高度補齊，其餘未掃描方位視為無遮蔽。",
   "horizonScanPartialMergeNote": "尚有 {percent}% 方位未重掃，套用時將保留原有遮蔽輪廓。",
   "horizonScanStatusIdle": "準備就緒",
   "horizonScanStatusRecording": "掃描中，請緩慢轉身",
@@ -1265,5 +1265,6 @@
   "horizonScanDialSemantics": "360 度地平線掃描羅盤，已完成 {percent}%",
   "horizonScanPanoramaSemantics": "即時地平線掃描輪廓圖，方位角 0 到 360 度",
   "horizonScanCurrentAim": "目前指向",
-  "horizonScanRecordedPeak": "已記錄最高"
+  "horizonScanRecordedPeak": "已記錄最高",
+  "horizonScanNoDeclination": "尚未設定地點座標，方位以磁北記錄，可能偏差十幾度；建議先填經緯度再掃描。"
 }

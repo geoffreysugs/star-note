@@ -149,7 +149,7 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
           allowBridge: false,
         );
       } else {
-        _scanner.recordReading(current, ignoreUnreliable: false);
+        _scanner.recordReading(current);
         _scanner.breakContinuity();
       }
     });
@@ -218,6 +218,10 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
         !_sensorUnavailable &&
         reading != null &&
         reading.accuracy == OrientationAccuracy.unreliable;
+    final bool missingCoordsForDeclination =
+        _sensor.isSupported &&
+        !_sensorUnavailable &&
+        (widget.latitudeDeg == null || widget.longitudeDeg == null);
 
     final String statusText = _recording
         ? l10n.horizonScanStatusRecording
@@ -450,7 +454,9 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
                     else
                       TextButton(
                         key: const ValueKey<String>('horizonScanRecordPoint'),
-                        onPressed: reading == null ? null : _recordSinglePoint,
+                        onPressed: reading == null || unreliableActive
+                            ? null
+                            : _recordSinglePoint,
                         child: Text(l10n.horizonScanRecordPoint),
                       ),
                     TextButton(
@@ -525,6 +531,7 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
                     borderRadius: BorderRadius.circular(AppTheme.radius),
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       _LedgerRow(
                         label: l10n.horizonScanCurrentAim,
@@ -569,6 +576,22 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
                             mono: sn.figures(size: 13),
                           ),
                         ],
+                      ],
+                      if (missingCoordsForDeclination) ...<Widget>[
+                        Divider(height: 1, thickness: 1, color: p.rule),
+                        Padding(
+                          key: const ValueKey<String>(
+                            'horizon-scan-no-declination',
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          child: Text(
+                            l10n.horizonScanNoDeclination,
+                            style: text.bodySmall?.copyWith(color: p.signal),
+                          ),
+                        ),
                       ],
                     ],
                   ),

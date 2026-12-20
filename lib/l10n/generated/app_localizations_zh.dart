@@ -4168,7 +4168,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String horizonScanPartialNote(int percent) {
-    return '尚有 $percent% 方位未掃描，套用時將以相鄰高度內插補齊。';
+    return '尚有 $percent% 方位未掃描；30° 以內的小缺口會以相鄰高度補齊，其餘未掃描方位視為無遮蔽。';
   }
 
   @override
@@ -4208,6 +4208,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get horizonScanRecordedPeak => '已記錄最高';
+
+  @override
+  String get horizonScanNoDeclination => '尚未設定地點座標，方位以磁北記錄，可能偏差十幾度；建議先填經緯度再掃描。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8373,7 +8376,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String horizonScanPartialNote(int percent) {
-    return '尚有 $percent% 方位未掃描，套用時將以相鄰高度內插補齊。';
+    return '尚有 $percent% 方位未掃描；30° 以內的小缺口會以相鄰高度補齊，其餘未掃描方位視為無遮蔽。';
   }
 
   @override
@@ -8413,4 +8416,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get horizonScanRecordedPeak => '已記錄最高';
+
+  @override
+  String get horizonScanNoDeclination => '尚未設定地點座標，方位以磁北記錄，可能偏差十幾度；建議先填經緯度再掃描。';
 }

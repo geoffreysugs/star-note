@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8ee172f（T4.10 地平線掃描：限定缺口內插寬度、不可靠羅盤停用單點記錄與缺座標磁北警示）
+- **問題 1（中）全新掃描僅內插 ≤ 30°（6 格）之小缺口**：
+  - `lib/core/sensors/horizon_scanner.dart`：新增 `defaultMaxGapFillBins = 6` 與 `maxGapFillBins` 參數；`buildProfile()` 不再呼叫 `HorizonProfile.fromPoints`（避免只錄 1 點或局部扇區時整圈被內插成高遮蔽而誤殺目標），改為掃描環狀連續 `unscanned` 區段，僅對兩側皆已覆蓋且寬度 ≤ `maxGapFillBins`（預設 6 格 = 30°）的缺口做線性內插，較寬缺口與單點掃描其餘方位皆維持 `0°`（無遮蔽）。
+  - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）更新 `horizonScanPartialNote` 文案並重新執行 `flutter gen-l10n`。
+  - `test/core/sensors/horizon_scanner_test.dart`：補齊單點 `(90°, 40°)`、窄缺口 `(0°, 20°)→(20°, 40°)`、邊界 6 格／7 格、跨北 `(350°, 10°)→(10°, 30°)` 與寬缺口 `(0°, 20°)→(180°, 40°)` 維持 `0°` 等測試。
+- **問題 2（低）羅盤不可靠時停用單點「記錄此方向」**：
+  - `lib/features/location/horizon_scanner_page.dart`：`_recordSinglePoint` 於即時感測器模式改用預設 `ignoreUnreliable: true`，且在 `unreliableActive` 為 true 時停用 `horizonScanRecordPoint` 按鈕，使畫面警語與實際行為一致。
+  - `test/features/location/horizon_scanner_page_test.dart`：驗證不可靠羅盤下單點記錄按鈕為停用且覆蓋數維持 0、套用按鈕維持停用。
+- **問題 3（低）未填地點座標時於帳本區顯示磁北警示**：
+  - `lib/features/location/horizon_scanner_page.dart`：當 `_sensor.isSupported` 且非降級模式、且 `latitudeDeg` 或 `longitudeDeg` 為 null 時，在帳本區以 `signal` 色顯示 `horizonScanNoDeclination`（補齊三份 ARB）。
+  - `test/features/location/horizon_scanner_page_test.dart`：新增測試驗證缺座標時顯示警示、填入經緯度後消失（並於既有紅光逐像素測試中一併驗證純紅輸出）。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1114 項全過、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.11` P4 UI 審美全面檢查與截圖 `docs/screenshots/p4/`。
+
 ## 2026-12-21 — T4.10 地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
 - **純 Dart 地平線掃描累積引擎（`lib/core/sensors/horizon_scanner.dart`、`sensors.dart`）**：
   - `HorizonScanner` 接收 `OrientationReading`（已由 `AndroidOrientationSensor` 依地點座標套用當地磁偏角換算真北）並寫入 72 格 5° `HorizonProfile`。
