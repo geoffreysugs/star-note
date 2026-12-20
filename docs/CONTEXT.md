@@ -79,16 +79,16 @@ agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（�
 - 使用者可見字串一律進 l10n（中英兩份）；太陽相關功能必須經過濾鏡安全檢查；UI 遵守 DESIGN.md。
 
 ## 7. 目前狀態（每次對話結束時更新這一節）
-更新時間：2026-12-20（agy 處理審查 eebf9b1，commit `b407390`）
+更新時間：2026-12-20（agy 處理審查 ef24d08，commit `a901117`）
 
-- **進度**：P0、P1、P2 v1.0（T2.1～T2.13）與 P3 `T3.1`（使用者資料庫）、`T3.2`（觀測日誌核心）、`T3.3`（日誌介面）、`T3.4a`（成就與統計核心）、`T3.4b`（成就與統計頁）、`T3.5`（同步引擎，審查 `eebf9b1` 已於 `b407390` 修正）、`T3.6`（隱私與分享：`lib/core/privacy/`、`lib/features/privacy/`）皆已完成。
-- **下一個任務**：先處理 `docs/reviews/2026-12-20-ef24d08.md`（`status: open`），再做主線 `T3.9`〔簡單〕提醒規則（`T3.7`／`T3.8` 等 B5 Firebase）。
-- **待處理審查（status: open）**：`docs/reviews/2026-12-20-ef24d08.md`。
-- **待審 commit**：`b407390`（`[important]`，見 `docs/reviews/QUEUE.md`）。
+- **進度**：P0、P1、P2 v1.0（T2.1～T2.13）與 P3 `T3.1`（使用者資料庫）、`T3.2`（觀測日誌核心）、`T3.3`（日誌介面）、`T3.4a`（成就與統計核心）、`T3.4b`（成就與統計頁）、`T3.5`（同步引擎，審查 `eebf9b1` 已於 `b407390` 修正）、`T3.6`（隱私與分享，審查 `ef24d08` 已於 `a901117` 修正並拆出 `T3.6b`）皆已完成。
+- **下一個任務**：主線 `T3.6b`〔簡單〕分享清單原生選檔匯入，接著 `T3.9`〔簡單〕提醒規則（`T3.7`／`T3.8` 等 B5 Firebase）。
+- **待處理審查（status: open）**：無。
+- **待審 commit**：`b407390`、`a901117`（皆為 `[important]`，見 `docs/reviews/QUEUE.md`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：`dart format`、`flutter analyze` 無問題、`flutter test` 908 項全過、`flutter build windows --debug` 成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
+- **最近一次驗證**：`dart format`、`flutter gen-l10n`、`flutter analyze` 無問題、`flutter test` 911 項全過、`flutter build windows --debug` 成功（APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證）。
 - **已知問題**：夜空頁 360dp／字級 145% 時 `_TopPickChip` 溢位（T3.3 之前就有），留給 T3.11。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
-- **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）、B17 Android SAF 匯出實機驗證（發布前，對應審查 2c4e3c2）、B18 日誌附照片實機驗證（對應 T3.3）、B19 核對 Herschel 400 官方清單全文（不擋開發，對應審查 12eebe8）。
+- **使用者待辦**：B6 正式簽章金鑰備份（發布前）、B5 Firebase（P3）、B14 發布網址、B15 開發人員模式（需要外掛時）、B16 Windows Inno Setup 安裝程式實測（發布前，對應 T2.11）、B17 Android SAF 匯出實機驗證（發布前，對應審查 2c4e3c2）、B18 日誌附照片實機驗證（對應 T3.3）、B19 核對 Herschel 400 官方清單全文（不擋開發，對應審查 12eebe8）、B20 分享清單原生選檔匯入實機驗證（對應 T3.6b）。
 - **git stash**：`stash@{0}` 是 2026-12-13 15:41 測試啟動腳本時被中斷的 agy 半成品（處理 7609962）；審查 7609962 已於 `ad8c11c` 完整實作並驗證，使用者確認後可決定是否刪除該 stash。
 - **自動接力**：由外部腳本管理。

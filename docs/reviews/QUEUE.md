@@ -100,3 +100,4 @@
 - [x] eebf9b1 T3.5 同步引擎（lib/core/sync/：SyncRemote 介面、MemorySyncRemote、五資料表變更追蹤與 local.* 隔離、決定性 per-record LWW 衝突處理、推拉分頁／分批、離線佇列合併與指數退避重試、照片預設不同步與可選縮圖、SyncPayloadTransform 擴充點與 18 項單元測試含雙裝置交錯離線一致收斂） [important] → 2026-12-20-eebf9b1.md
 - [x] ef24d08 T3.6 隱私與分享（lib/core/privacy/ 座標模糊化 CoordinateFuzzer、預設私密設定 PrivacySettingsStore、SyncPayloadTransform 實作 PrivacySyncTransform、SharedObservingList JSON + 可讀 CSV 編解碼與匯入儲存；lib/core/export/ 新增 ExportFormat.json；lib/features/privacy/ 隱私說明與設定頁、分享與匯入對話框、分享清單檢視頁與導覽／夜空頁接線；中英 l10n 與 17 項單元／元件／360dp 145%／紅光逐像素測試） [important] → 2026-12-20-ef24d08.md
 - [ ] b407390 處理審查 eebf9b1（同步引擎防重入與未知例外捕捉，lib/core/sync/sync_engine.dart 與測試） [important]
+- [ ] a901117 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正與拆出 T3.6b） [important]
