@@ -134,3 +134,4 @@
 - [x] 8668ffa T4.11 P4 UI 審美全面檢查（`test/ui/design_audit_test.dart` 擴充 6 個 P4 頁面響應式與 19 頁紅光零綠藍逐像素檢查、`integration_test/p4_screenshots_test.dart`、`test_driver/p4_screenshots.dart` 與 `docs/screenshots/p4/` 18 張實機截圖與 README） → 2026-12-21-8668ffa.md
 - [x] 760d669 處理審查 8668ffa（補齊 AI 導覽已回覆／AI 設定已設金鑰／指天地平線上與以下實機截圖與 README；Android `io.starnote/screen` `FLAG_KEEP_SCREEN_ON` 與 `ScreenKeepAwake` 整合至 `SkyPointerPage`／`HorizonScannerPage` 及 3 項元件測試） → 2026-12-21-760d669.md
 - [x] 1fdcd13 T5.1 特殊天象核心（`sn_astro.c`／`AstroEngine` v3 新增最大距角／相對黃經／太陽黃經／月食／站心 J2000 天測位置 FFI；`lib/core/events/` 實作 IMO 流星雨與月光影響、站心合月與行星合相、外行星衝日、水金最大距角、44 顆亮黃道星月掩亮星、月食與 `CelestialEventsService`；Skyfield + DE421 對照測試與單元測試 20 項、`docs/data/EVENTS.md`） [important] → 2026-12-21-1fdcd13.md
+- [ ] 14fde31 處理審查 1fdcd13（流星雨 J2000 太陽黃經歲差換算、月掩亮星 HYG 4.1 自行、`forNight` 白天極值視窗與 `separationAtNightDeg`、近太陽合相／大距 `needsSunSafetyWarning` 旗標、Skyfield 參考夾具重建與測試補齊） [important]
