@@ -122,3 +122,4 @@
 - [x] d360be2 處理審查 4f5d3fb（縮小地平線下關鍵詞範圍、子句斷點補冒號並保留標籤冒號，補單元測試） → 2026-12-21-d360be2.md
 - [x] 34aede9 處理審查 eb42965（AI 推薦理由數字核對、移除不可見目標回退與不實高分標籤，補中英空狀態與測試） → 2026-12-21-34aede9.md
 - [ ] 5be2c2e T4.5 自然語言輸入（`lib/core/nlp/` 規則解析＋選用 AI 回退＋Nominatim 地名與時區查詢、首頁 `NaturalQueryBar`、中英 ARB 與 25 項單元／mock HTTP／元件／紅光測試）
+- [ ] 8985101 T4.8 Windows 地平線遮蔽編輯（`HorizonProfile` 72 格 5° 模型、`UserDatabase` v2→v3 遷移 `horizon_json` 與同步、`ObservabilityModel`／`TonightPlanner`／`SpectrumPlanner` 排除遮蔽時段、`HorizonEditorPage` 互動畫布與 `SiteEditorPage` 整合、中英 ARB 與 15 項測試） [important]
