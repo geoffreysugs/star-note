@@ -3791,4 +3791,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersOpenSolarAction => 'Solar page';
+
+  @override
+  String get aiSettingsTitle => 'AI assistant (Claude API)';
+
+  @override
+  String get aiSettingsEntryDesc =>
+      'Bring your own Claude API key for observing guides and Q&A.';
+
+  @override
+  String get aiSettingsStatusHeading => 'API key status';
+
+  @override
+  String get aiSettingsStatusSaved => 'Saved in device secure storage';
+
+  @override
+  String get aiSettingsStatusNotSet => 'Not configured';
+
+  @override
+  String get aiSettingsStatusUnsupported =>
+      'Secure storage is unavailable on this platform. Keys are not stored in plain text.';
+
+  @override
+  String get aiSettingsKeyHeading => 'Anthropic API key';
+
+  @override
+  String get aiSettingsKeyLabel => 'Claude API key';
+
+  @override
+  String get aiSettingsKeyHint => 'sk-ant-...';
+
+  @override
+  String get aiSettingsKeyReplaceHint =>
+      'Enter a new key to replace the saved key.';
+
+  @override
+  String get aiSettingsKeyShow => 'Show';
+
+  @override
+  String get aiSettingsKeyHide => 'Hide';
+
+  @override
+  String get aiSettingsSaveAction => 'Save key';
+
+  @override
+  String get aiSettingsTestAction => 'Test connection';
+
+  @override
+  String get aiSettingsTestingAction => 'Testing…';
+
+  @override
+  String get aiSettingsDeleteAction => 'Delete key';
+
+  @override
+  String get aiSettingsDeleteDialogTitle => 'Delete Claude API key';
+
+  @override
+  String get aiSettingsDeleteDialogBody =>
+      'This removes the key from this device\'s secure storage. AI features will stay off until you enter another key.';
+
+  @override
+  String get aiSettingsDeleteConfirm => 'Delete';
+
+  @override
+  String get aiSettingsFeedbackSaved => 'Key saved to device secure storage.';
+
+  @override
+  String get aiSettingsFeedbackDeleted => 'Saved key deleted.';
+
+  @override
+  String aiSettingsFeedbackTestOk(String model) {
+    return 'Connection verified ($model).';
+  }
+
+  @override
+  String get aiSettingsFeedbackMissingKey => 'Enter an API key first.';
+
+  @override
+  String get aiSettingsFeedbackInvalidKey =>
+      'The API key is invalid or was rejected by Anthropic.';
+
+  @override
+  String get aiSettingsFeedbackQuotaExceeded =>
+      'Anthropic account credit or billing quota is exhausted.';
+
+  @override
+  String get aiSettingsFeedbackRateLimited =>
+      'Rate limit reached. Try again shortly.';
+
+  @override
+  String aiSettingsFeedbackRateLimitedRetry(String seconds) {
+    return 'Rate limit reached. Try again in $seconds s.';
+  }
+
+  @override
+  String get aiSettingsFeedbackOverloaded =>
+      'Anthropic\'s service is temporarily busy. Try again later.';
+
+  @override
+  String get aiSettingsFeedbackOffline =>
+      'Could not reach api.anthropic.com. Check your network connection.';
+
+  @override
+  String get aiSettingsFeedbackTimeout =>
+      'Connection timed out. Try again when the network is steady.';
+
+  @override
+  String get aiSettingsFeedbackServerError =>
+      'Anthropic returned a service error. Try again later.';
+
+  @override
+  String get aiSettingsFeedbackStorageError =>
+      'Could not access device secure storage.';
+
+  @override
+  String get aiSettingsNotesHeading => 'How your key and data are handled';
+
+  @override
+  String get aiSettingsNoteStorage =>
+      'Stored only in this device\'s secure storage (Windows Credential Manager or Android Keystore). Never synced or sent to Star Note.';
+
+  @override
+  String get aiSettingsNoteBilling =>
+      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.';
+
+  @override
+  String get aiSettingsNoteGrounding =>
+      'Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.';
 }

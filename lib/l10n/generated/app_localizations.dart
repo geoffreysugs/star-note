@@ -6616,6 +6616,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Solar page'**
   String get remindersOpenSolarAction;
+
+  /// Title of the AI assistant and Claude API key settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant (Claude API)'**
+  String get aiSettingsTitle;
+
+  /// Short subtitle shown on the settings entry row that opens the AI settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own Claude API key for observing guides and Q&A.'**
+  String get aiSettingsEntryDesc;
+
+  /// Section heading for the current API key status.
+  ///
+  /// In en, this message translates to:
+  /// **'API key status'**
+  String get aiSettingsStatusHeading;
+
+  /// Status text shown when a Claude API key is saved in OS secure storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in device secure storage'**
+  String get aiSettingsStatusSaved;
+
+  /// Status text shown when no Claude API key is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get aiSettingsStatusNotSet;
+
+  /// Notice shown when the platform has no supported OS secure storage backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure storage is unavailable on this platform. Keys are not stored in plain text.'**
+  String get aiSettingsStatusUnsupported;
+
+  /// Section heading for entering or replacing the Anthropic Claude API key.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic API key'**
+  String get aiSettingsKeyHeading;
+
+  /// Label of the API key text input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude API key'**
+  String get aiSettingsKeyLabel;
+
+  /// Placeholder hint inside the API key text input field.
+  ///
+  /// In en, this message translates to:
+  /// **'sk-ant-...'**
+  String get aiSettingsKeyHint;
+
+  /// Helper text shown below the input field when a key is already saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new key to replace the saved key.'**
+  String get aiSettingsKeyReplaceHint;
+
+  /// Toggle button label to reveal the API key currently typed in the input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get aiSettingsKeyShow;
+
+  /// Toggle button label to mask the API key currently typed in the input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get aiSettingsKeyHide;
+
+  /// Primary button to save the entered API key into OS secure storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save key'**
+  String get aiSettingsSaveAction;
+
+  /// Button to verify the entered or saved API key against Anthropic's Messages API.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get aiSettingsTestAction;
+
+  /// Button label shown while a connection test is in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get aiSettingsTestingAction;
+
+  /// Button to delete the saved API key from OS secure storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete key'**
+  String get aiSettingsDeleteAction;
+
+  /// Title of the confirmation dialog before deleting the stored Claude API key.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Claude API key'**
+  String get aiSettingsDeleteDialogTitle;
+
+  /// Explanation inside the delete API key confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the key from this device\'s secure storage. AI features will stay off until you enter another key.'**
+  String get aiSettingsDeleteDialogBody;
+
+  /// Confirm button in the delete API key dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get aiSettingsDeleteConfirm;
+
+  /// Feedback banner shown after the API key is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved to device secure storage.'**
+  String get aiSettingsFeedbackSaved;
+
+  /// Feedback banner shown after the API key is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved key deleted.'**
+  String get aiSettingsFeedbackDeleted;
+
+  /// Feedback banner shown when the Claude API connection test succeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection verified ({model}).'**
+  String aiSettingsFeedbackTestOk(String model);
+
+  /// Feedback banner shown when saving or testing without a key.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an API key first.'**
+  String get aiSettingsFeedbackMissingKey;
+
+  /// Feedback banner shown when key format is invalid or HTTP 401/403 is returned.
+  ///
+  /// In en, this message translates to:
+  /// **'The API key is invalid or was rejected by Anthropic.'**
+  String get aiSettingsFeedbackInvalidKey;
+
+  /// Feedback banner shown when the Anthropic account has insufficient credits or billing quota.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic account credit or billing quota is exhausted.'**
+  String get aiSettingsFeedbackQuotaExceeded;
+
+  /// Feedback banner shown on HTTP 429 rate limit without a Retry-After duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate limit reached. Try again shortly.'**
+  String get aiSettingsFeedbackRateLimited;
+
+  /// Feedback banner shown on HTTP 429 rate limit with a Retry-After duration in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate limit reached. Try again in {seconds} s.'**
+  String aiSettingsFeedbackRateLimitedRetry(String seconds);
+
+  /// Feedback banner shown on HTTP 529/503 overload.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic\'s service is temporarily busy. Try again later.'**
+  String get aiSettingsFeedbackOverloaded;
+
+  /// Feedback banner shown when the device is offline or TLS/DNS fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach api.anthropic.com. Check your network connection.'**
+  String get aiSettingsFeedbackOffline;
+
+  /// Feedback banner shown when the request times out.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out. Try again when the network is steady.'**
+  String get aiSettingsFeedbackTimeout;
+
+  /// Feedback banner shown on HTTP 5xx or unexpected protocol error.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic returned a service error. Try again later.'**
+  String get aiSettingsFeedbackServerError;
+
+  /// Feedback banner shown when OS secure storage throws an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access device secure storage.'**
+  String get aiSettingsFeedbackStorageError;
+
+  /// Section heading for privacy and data grounding notes on the AI settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'How your key and data are handled'**
+  String get aiSettingsNotesHeading;
+
+  /// Privacy note explaining local-only secure storage of the Claude API key.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored only in this device\'s secure storage (Windows Credential Manager or Android Keystore). Never synced or sent to Star Note.'**
+  String get aiSettingsNoteStorage;
+
+  /// Note explaining direct Anthropic API calls and user billing.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.'**
+  String get aiSettingsNoteBilling;
+
+  /// Note explaining that astronomical data is computed locally and solar safety rules always apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.'**
+  String get aiSettingsNoteGrounding;
 }
 
 class _AppLocalizationsDelegate

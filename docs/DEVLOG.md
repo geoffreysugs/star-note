@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.2 Claude API 客戶端與金鑰設定頁
+- **核心客戶端與傳輸層**（`lib/core/ai/claude_models.dart`、`claude_transport.dart`、`claude_client.dart`、`ai.dart`）：
+  - 以純 Dart `dart:io` `HttpClient` 實作 `DartIoClaudeTransport` 呼叫 Anthropic Messages API（`https://api.anthropic.com/v1/messages`、`anthropic-version: 2023-06-01`），強制 `https://`、停用重新導向（`followRedirects = false`，防止 `x-api-key` 外洩至第三方）、設定連線／請求／串流閒置逾時與 2 MiB 回應大小上限；抽離 `ClaudeHttpTransport` 介面讓測試完全不連網。
+  - `ClaudeClient` 僅經 `SecureStorage`（`SecureStorageKeys.claudeApiKey`）存取使用者自帶金鑰，實作金鑰格式驗證（去空白、僅允許可視 ASCII、上限對齊 `SecureStorageLimits.maxValueUtf8Bytes`）、非串流 `sendMessage`、SSE 串流 `streamMessage`（支援跨 chunk UTF-8、`\r\n`、`ping`、`message_start`／`content_block_delta`／`message_delta`／`message_stop` 與串流內嵌 `error` 事件、提早取消即時關閉連線）與輕量 `testConnection`。
+  - 型別化錯誤分類 `ClaudeErrorKind`：`missingApiKey`、`invalidApiKey`（401/403）、`quotaExceeded`（餘額／帳單額度不足）、`rateLimited`（429 並解析 `Retry-After`）、`overloaded`（529/503）、`offline`（`SocketException`/`TlsException`）、`timeout`、`invalidRequest`、`serverError`、`cancelled`、`protocolError`；所有例外訊息皆經 `_scrubSecret` 脫敏，絕不含金鑰。
+- **引擎數據錨定與太陽安全提示組裝**（`lib/core/ai/prompt_builder.dart`）：
+  - `AiPromptBuilder` 將計算引擎數據序列化至 `[ENGINE_DATA]` 區塊，系統提示明確要求僅使用該區塊數據、嚴禁自行推算或編造座標／高度／升落中天時間／星等／天象時刻，並依語系（`zh-TW`/`en`）與新手／進階模式調整口吻。
+  - `SolarPromptGuard` 於 `AiTopic.solar` 或使用者訊息出現太陽／日食／黑子／日珥／太陽濾鏡等關鍵字時，自動加入強制太陽安全規則並整合 `SolarSafetyAssessment` 閘門狀態（未設合格太陽濾鏡時明確禁止給予望遠鏡觀測建議；僅有夜間深空 Hα 時附加嚴重警示；Ca-K 標註僅供拍攝），並提供 `ensureSafetyReminder` 決定性補齊安全提醒。
+- **金鑰設定頁與 App 接線**（`lib/features/ai/ai_controller.dart`、`ai_settings_page.dart`、`lib/features/settings/display_page.dart`、`lib/app.dart`、`lib/main.dart`、`lib/l10n/`）：
+  - 新增 `AiController`／`AiScope` 與 `AiSettingsPage`：顯示本機安全儲存狀態、支援隱藏／顯示切換的輸入欄（儲存後立即清空輸入框）、儲存金鑰、測試連線（支援測試未儲存草稿或已儲存金鑰）與二次確認刪除金鑰，並附金鑰儲存／直連計費／引擎數據與太陽安全說明；不支援安全儲存的平台停用儲存且絕不降級明文。
+  - 於 `DisplayPage` 新增「AI 觀測助手（Claude API）」入口，並於 `main.dart` 接線 `createPlatformSecureStorage()`；中英三份 ARB 補齊 36 組鍵。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，層次清楚（標題、1px 細線框、狀態列、按鈕與說明分隔明確）
+  - [x] 僅單一黃銅強調色（主要儲存按鈕），錯誤與刪除採訊號色、成功採低飽和綠
+  - [x] 無純裝飾元素、無陰影、無 emoji、無驚嘆號
+  - [x] 金鑰欄位與模型名稱使用等寬字體（`sn.figures`）
+  - [x] 紅光模式逐像素測試確認全畫面零綠藍像素（`nonRedPixels == 0`）
+  - [x] 手機 360dp（145% 特大字級中英）與桌機 1440px 測試皆零溢位
+- **驗證**：
+  - `dart format` 0 變更、`flutter analyze` 0 問題、`flutter test` 993 項全過（含新增 23 項 AI 核心／提示安全／元件／響應式／紅光測試）、`flutter build windows --debug` 成功。
+- **待注意**：APK 建置由 autopilot 健康檢查在 `C:\star` 自動驗證；下一個主線任務為 `T4.3`（AI 今晚導覽與問答）。
+
 ## 2026-12-21 — 處理審查 c243f44（Android 安全儲存備份排除與損毀自癒、Windows FFI `isLeaf: true`）
 - **問題 1（Android 自動備份排除與讀取失敗自癒）**：
   - 新增 `android/app/src/main/res/xml/data_extraction_rules.xml`（API 31+，同時於 `<cloud-backup>` 與 `<device-transfer>` 排除 `starnote_secure_v1.xml`）與 `android/app/src/main/res/xml/backup_rules.xml`（API 23–30 排除 `starnote_secure_v1.xml`），並於 `android/app/src/main/AndroidManifest.xml` `<application>` 掛載 `android:dataExtractionRules` 與 `android:fullBackupContent`（維持 `allowBackup` 預設啟用，不影響日誌與地點備份）。

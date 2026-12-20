@@ -12,6 +12,7 @@ import 'core/geo/place_search.dart';
 import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
 import 'core/weather/weather.dart';
+import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/location/site_controller.dart';
@@ -49,6 +50,7 @@ class StarNoteApp extends StatefulWidget {
     this.journalController,
     this.privacyController,
     this.reminderController,
+    this.aiController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -103,6 +105,10 @@ class StarNoteApp extends StatefulWidget {
   /// In-app reminder rules and schedule; in memory when omitted. main.dart
   /// passes one backed by `user.sqlite`.
   final ReminderController? reminderController;
+
+  /// Bring-your-own-key Claude AI controller; backed by memory secure storage
+  /// when omitted. main.dart passes one backed by OS secure storage.
+  final AiController? aiController;
 
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
@@ -161,6 +167,7 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.privacyController ?? (PrivacyController()..load());
   late final ReminderController _reminders =
       widget.reminderController ?? (ReminderController()..load());
+  late final AiController _ai = widget.aiController ?? (AiController()..load());
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -212,6 +219,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.reminderController == null) {
       _reminders.dispose();
+    }
+    if (widget.aiController == null) {
+      _ai.dispose();
     }
     super.dispose();
   }
@@ -277,7 +287,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                                 controller: _privacy,
                                 child: ReminderScope(
                                   controller: _reminders,
-                                  child: child ?? const SizedBox.shrink(),
+                                  child: AiScope(
+                                    controller: _ai,
+                                    child: child ?? const SizedBox.shrink(),
+                                  ),
                                 ),
                               ),
                             ),

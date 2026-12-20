@@ -3585,6 +3585,121 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get remindersOpenSolarAction => '太陽觀測頁';
+
+  @override
+  String get aiSettingsTitle => 'AI 觀測助手（Claude API）';
+
+  @override
+  String get aiSettingsEntryDesc => '自帶 Claude API 金鑰以啟用今晚導覽與問答。';
+
+  @override
+  String get aiSettingsStatusHeading => '金鑰狀態';
+
+  @override
+  String get aiSettingsStatusSaved => '已存於本機安全儲存';
+
+  @override
+  String get aiSettingsStatusNotSet => '尚未設定';
+
+  @override
+  String get aiSettingsStatusUnsupported => '此平台不支援系統安全儲存，本 App 不會以明文保存金鑰。';
+
+  @override
+  String get aiSettingsKeyHeading => 'Anthropic API 金鑰';
+
+  @override
+  String get aiSettingsKeyLabel => 'Claude API 金鑰';
+
+  @override
+  String get aiSettingsKeyHint => 'sk-ant-...';
+
+  @override
+  String get aiSettingsKeyReplaceHint => '輸入新金鑰即可取代目前已儲存的金鑰。';
+
+  @override
+  String get aiSettingsKeyShow => '顯示';
+
+  @override
+  String get aiSettingsKeyHide => '隱藏';
+
+  @override
+  String get aiSettingsSaveAction => '儲存金鑰';
+
+  @override
+  String get aiSettingsTestAction => '測試連線';
+
+  @override
+  String get aiSettingsTestingAction => '測試中…';
+
+  @override
+  String get aiSettingsDeleteAction => '刪除金鑰';
+
+  @override
+  String get aiSettingsDeleteDialogTitle => '刪除 Claude API 金鑰';
+
+  @override
+  String get aiSettingsDeleteDialogBody => '這會從本機安全儲存移除金鑰；重新輸入前，AI 功能會保持關閉。';
+
+  @override
+  String get aiSettingsDeleteConfirm => '刪除';
+
+  @override
+  String get aiSettingsFeedbackSaved => '金鑰已存至本機安全儲存。';
+
+  @override
+  String get aiSettingsFeedbackDeleted => '已刪除儲存的金鑰。';
+
+  @override
+  String aiSettingsFeedbackTestOk(String model) {
+    return '連線成功（$model）。';
+  }
+
+  @override
+  String get aiSettingsFeedbackMissingKey => '請先輸入 API 金鑰。';
+
+  @override
+  String get aiSettingsFeedbackInvalidKey => 'API 金鑰格式不正確或遭 Anthropic 拒絕。';
+
+  @override
+  String get aiSettingsFeedbackQuotaExceeded => 'Anthropic 帳號額度或餘額不足，請檢查帳單設定。';
+
+  @override
+  String get aiSettingsFeedbackRateLimited => '已達請求頻率上限，請稍後再試。';
+
+  @override
+  String aiSettingsFeedbackRateLimitedRetry(String seconds) {
+    return '已達請求頻率上限，請於 $seconds 秒後再試。';
+  }
+
+  @override
+  String get aiSettingsFeedbackOverloaded => 'Anthropic 服務暫時忙碌，請稍後再試。';
+
+  @override
+  String get aiSettingsFeedbackOffline => '無法連線至 api.anthropic.com，請檢查網路狀態。';
+
+  @override
+  String get aiSettingsFeedbackTimeout => '連線逾時，請在網路穩定時再試。';
+
+  @override
+  String get aiSettingsFeedbackServerError => 'Anthropic 伺服器回傳錯誤，請稍後再試。';
+
+  @override
+  String get aiSettingsFeedbackStorageError => '無法存取本機安全儲存。';
+
+  @override
+  String get aiSettingsNotesHeading => '金鑰與資料處理說明';
+
+  @override
+  String get aiSettingsNoteStorage =>
+      '金鑰只存在本機系統安全儲存（Windows 認證管理員或 Android Keystore），不會同步也不會上傳至 Star Note。';
+
+  @override
+  String get aiSettingsNoteBilling =>
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費。';
+
+  @override
+  String get aiSettingsNoteGrounding =>
+      '天體位置、時間與評分一律由本機計算引擎產生；AI 僅負責解讀數據，且不會繞過太陽濾鏡安全檢查。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7167,4 +7282,119 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get remindersOpenSolarAction => '太陽觀測頁';
+
+  @override
+  String get aiSettingsTitle => 'AI 觀測助手（Claude API）';
+
+  @override
+  String get aiSettingsEntryDesc => '自帶 Claude API 金鑰以啟用今晚導覽與問答。';
+
+  @override
+  String get aiSettingsStatusHeading => '金鑰狀態';
+
+  @override
+  String get aiSettingsStatusSaved => '已存於本機安全儲存';
+
+  @override
+  String get aiSettingsStatusNotSet => '尚未設定';
+
+  @override
+  String get aiSettingsStatusUnsupported => '此平台不支援系統安全儲存，本 App 不會以明文保存金鑰。';
+
+  @override
+  String get aiSettingsKeyHeading => 'Anthropic API 金鑰';
+
+  @override
+  String get aiSettingsKeyLabel => 'Claude API 金鑰';
+
+  @override
+  String get aiSettingsKeyHint => 'sk-ant-...';
+
+  @override
+  String get aiSettingsKeyReplaceHint => '輸入新金鑰即可取代目前已儲存的金鑰。';
+
+  @override
+  String get aiSettingsKeyShow => '顯示';
+
+  @override
+  String get aiSettingsKeyHide => '隱藏';
+
+  @override
+  String get aiSettingsSaveAction => '儲存金鑰';
+
+  @override
+  String get aiSettingsTestAction => '測試連線';
+
+  @override
+  String get aiSettingsTestingAction => '測試中…';
+
+  @override
+  String get aiSettingsDeleteAction => '刪除金鑰';
+
+  @override
+  String get aiSettingsDeleteDialogTitle => '刪除 Claude API 金鑰';
+
+  @override
+  String get aiSettingsDeleteDialogBody => '這會從本機安全儲存移除金鑰；重新輸入前，AI 功能會保持關閉。';
+
+  @override
+  String get aiSettingsDeleteConfirm => '刪除';
+
+  @override
+  String get aiSettingsFeedbackSaved => '金鑰已存至本機安全儲存。';
+
+  @override
+  String get aiSettingsFeedbackDeleted => '已刪除儲存的金鑰。';
+
+  @override
+  String aiSettingsFeedbackTestOk(String model) {
+    return '連線成功（$model）。';
+  }
+
+  @override
+  String get aiSettingsFeedbackMissingKey => '請先輸入 API 金鑰。';
+
+  @override
+  String get aiSettingsFeedbackInvalidKey => 'API 金鑰格式不正確或遭 Anthropic 拒絕。';
+
+  @override
+  String get aiSettingsFeedbackQuotaExceeded => 'Anthropic 帳號額度或餘額不足，請檢查帳單設定。';
+
+  @override
+  String get aiSettingsFeedbackRateLimited => '已達請求頻率上限，請稍後再試。';
+
+  @override
+  String aiSettingsFeedbackRateLimitedRetry(String seconds) {
+    return '已達請求頻率上限，請於 $seconds 秒後再試。';
+  }
+
+  @override
+  String get aiSettingsFeedbackOverloaded => 'Anthropic 服務暫時忙碌，請稍後再試。';
+
+  @override
+  String get aiSettingsFeedbackOffline => '無法連線至 api.anthropic.com，請檢查網路狀態。';
+
+  @override
+  String get aiSettingsFeedbackTimeout => '連線逾時，請在網路穩定時再試。';
+
+  @override
+  String get aiSettingsFeedbackServerError => 'Anthropic 伺服器回傳錯誤，請稍後再試。';
+
+  @override
+  String get aiSettingsFeedbackStorageError => '無法存取本機安全儲存。';
+
+  @override
+  String get aiSettingsNotesHeading => '金鑰與資料處理說明';
+
+  @override
+  String get aiSettingsNoteStorage =>
+      '金鑰只存在本機系統安全儲存（Windows 認證管理員或 Android Keystore），不會同步也不會上傳至 Star Note。';
+
+  @override
+  String get aiSettingsNoteBilling =>
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費。';
+
+  @override
+  String get aiSettingsNoteGrounding =>
+      '天體位置、時間與評分一律由本機計算引擎產生；AI 僅負責解讀數據，且不會繞過太陽濾鏡安全檢查。';
 }

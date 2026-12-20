@@ -5149,5 +5149,155 @@
   "remindersOpenSolarAction": "Solar page",
   "@remindersOpenSolarAction": {
     "description": "Action button on a solar reminder row that opens the Solar observing section."
+  },
+  "aiSettingsTitle": "AI assistant (Claude API)",
+  "@aiSettingsTitle": {
+    "description": "Title of the AI assistant and Claude API key settings screen."
+  },
+  "aiSettingsEntryDesc": "Bring your own Claude API key for observing guides and Q&A.",
+  "@aiSettingsEntryDesc": {
+    "description": "Short subtitle shown on the settings entry row that opens the AI settings screen."
+  },
+  "aiSettingsStatusHeading": "API key status",
+  "@aiSettingsStatusHeading": {
+    "description": "Section heading for the current API key status."
+  },
+  "aiSettingsStatusSaved": "Saved in device secure storage",
+  "@aiSettingsStatusSaved": {
+    "description": "Status text shown when a Claude API key is saved in OS secure storage."
+  },
+  "aiSettingsStatusNotSet": "Not configured",
+  "@aiSettingsStatusNotSet": {
+    "description": "Status text shown when no Claude API key is saved."
+  },
+  "aiSettingsStatusUnsupported": "Secure storage is unavailable on this platform. Keys are not stored in plain text.",
+  "@aiSettingsStatusUnsupported": {
+    "description": "Notice shown when the platform has no supported OS secure storage backend."
+  },
+  "aiSettingsKeyHeading": "Anthropic API key",
+  "@aiSettingsKeyHeading": {
+    "description": "Section heading for entering or replacing the Anthropic Claude API key."
+  },
+  "aiSettingsKeyLabel": "Claude API key",
+  "@aiSettingsKeyLabel": {
+    "description": "Label of the API key text input field."
+  },
+  "aiSettingsKeyHint": "sk-ant-...",
+  "@aiSettingsKeyHint": {
+    "description": "Placeholder hint inside the API key text input field."
+  },
+  "aiSettingsKeyReplaceHint": "Enter a new key to replace the saved key.",
+  "@aiSettingsKeyReplaceHint": {
+    "description": "Helper text shown below the input field when a key is already saved."
+  },
+  "aiSettingsKeyShow": "Show",
+  "@aiSettingsKeyShow": {
+    "description": "Toggle button label to reveal the API key currently typed in the input field."
+  },
+  "aiSettingsKeyHide": "Hide",
+  "@aiSettingsKeyHide": {
+    "description": "Toggle button label to mask the API key currently typed in the input field."
+  },
+  "aiSettingsSaveAction": "Save key",
+  "@aiSettingsSaveAction": {
+    "description": "Primary button to save the entered API key into OS secure storage."
+  },
+  "aiSettingsTestAction": "Test connection",
+  "@aiSettingsTestAction": {
+    "description": "Button to verify the entered or saved API key against Anthropic's Messages API."
+  },
+  "aiSettingsTestingAction": "Testing…",
+  "@aiSettingsTestingAction": {
+    "description": "Button label shown while a connection test is in progress."
+  },
+  "aiSettingsDeleteAction": "Delete key",
+  "@aiSettingsDeleteAction": {
+    "description": "Button to delete the saved API key from OS secure storage."
+  },
+  "aiSettingsDeleteDialogTitle": "Delete Claude API key",
+  "@aiSettingsDeleteDialogTitle": {
+    "description": "Title of the confirmation dialog before deleting the stored Claude API key."
+  },
+  "aiSettingsDeleteDialogBody": "This removes the key from this device's secure storage. AI features will stay off until you enter another key.",
+  "@aiSettingsDeleteDialogBody": {
+    "description": "Explanation inside the delete API key confirmation dialog."
+  },
+  "aiSettingsDeleteConfirm": "Delete",
+  "@aiSettingsDeleteConfirm": {
+    "description": "Confirm button in the delete API key dialog."
+  },
+  "aiSettingsFeedbackSaved": "Key saved to device secure storage.",
+  "@aiSettingsFeedbackSaved": {
+    "description": "Feedback banner shown after the API key is saved."
+  },
+  "aiSettingsFeedbackDeleted": "Saved key deleted.",
+  "@aiSettingsFeedbackDeleted": {
+    "description": "Feedback banner shown after the API key is deleted."
+  },
+  "aiSettingsFeedbackTestOk": "Connection verified ({model}).",
+  "@aiSettingsFeedbackTestOk": {
+    "description": "Feedback banner shown when the Claude API connection test succeeds.",
+    "placeholders": {
+      "model": { "type": "String" }
+    }
+  },
+  "aiSettingsFeedbackMissingKey": "Enter an API key first.",
+  "@aiSettingsFeedbackMissingKey": {
+    "description": "Feedback banner shown when saving or testing without a key."
+  },
+  "aiSettingsFeedbackInvalidKey": "The API key is invalid or was rejected by Anthropic.",
+  "@aiSettingsFeedbackInvalidKey": {
+    "description": "Feedback banner shown when key format is invalid or HTTP 401/403 is returned."
+  },
+  "aiSettingsFeedbackQuotaExceeded": "Anthropic account credit or billing quota is exhausted.",
+  "@aiSettingsFeedbackQuotaExceeded": {
+    "description": "Feedback banner shown when the Anthropic account has insufficient credits or billing quota."
+  },
+  "aiSettingsFeedbackRateLimited": "Rate limit reached. Try again shortly.",
+  "@aiSettingsFeedbackRateLimited": {
+    "description": "Feedback banner shown on HTTP 429 rate limit without a Retry-After duration."
+  },
+  "aiSettingsFeedbackRateLimitedRetry": "Rate limit reached. Try again in {seconds} s.",
+  "@aiSettingsFeedbackRateLimitedRetry": {
+    "description": "Feedback banner shown on HTTP 429 rate limit with a Retry-After duration in seconds.",
+    "placeholders": {
+      "seconds": { "type": "String" }
+    }
+  },
+  "aiSettingsFeedbackOverloaded": "Anthropic's service is temporarily busy. Try again later.",
+  "@aiSettingsFeedbackOverloaded": {
+    "description": "Feedback banner shown on HTTP 529/503 overload."
+  },
+  "aiSettingsFeedbackOffline": "Could not reach api.anthropic.com. Check your network connection.",
+  "@aiSettingsFeedbackOffline": {
+    "description": "Feedback banner shown when the device is offline or TLS/DNS fails."
+  },
+  "aiSettingsFeedbackTimeout": "Connection timed out. Try again when the network is steady.",
+  "@aiSettingsFeedbackTimeout": {
+    "description": "Feedback banner shown when the request times out."
+  },
+  "aiSettingsFeedbackServerError": "Anthropic returned a service error. Try again later.",
+  "@aiSettingsFeedbackServerError": {
+    "description": "Feedback banner shown on HTTP 5xx or unexpected protocol error."
+  },
+  "aiSettingsFeedbackStorageError": "Could not access device secure storage.",
+  "@aiSettingsFeedbackStorageError": {
+    "description": "Feedback banner shown when OS secure storage throws an error."
+  },
+  "aiSettingsNotesHeading": "How your key and data are handled",
+  "@aiSettingsNotesHeading": {
+    "description": "Section heading for privacy and data grounding notes on the AI settings screen."
+  },
+  "aiSettingsNoteStorage": "Stored only in this device's secure storage (Windows Credential Manager or Android Keystore). Never synced or sent to Star Note.",
+  "@aiSettingsNoteStorage": {
+    "description": "Privacy note explaining local-only secure storage of the Claude API key."
+  },
+  "aiSettingsNoteBilling": "Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.",
+  "@aiSettingsNoteBilling": {
+    "description": "Note explaining direct Anthropic API calls and user billing."
+  },
+  "aiSettingsNoteGrounding": "Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.",
+  "@aiSettingsNoteGrounding": {
+    "description": "Note explaining that astronomical data is computed locally and solar safety rules always apply."
   }
 }

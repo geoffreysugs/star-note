@@ -9,6 +9,7 @@ import 'app.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
+import 'core/secure/secure.dart';
 import 'core/settings/display_settings.dart';
 import 'core/settings/display_store.dart';
 import 'core/solar/solar_activity.dart';
@@ -17,6 +18,7 @@ import 'core/store/store.dart';
 import 'core/sync/local_sync_adapter.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
+import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
@@ -78,6 +80,9 @@ Future<void> main() async {
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));
+  final AiController ai = AiController(
+    secureStorage: createPlatformSecureStorage(),
+  );
   final Directory? solarCacheDir = tileCacheDir != null
       ? Directory(
           '${tileCacheDir.parent.path}${Platform.pathSeparator}solar_cache',
@@ -160,6 +165,11 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved update settings not loaded: $e');
   }
+  try {
+    await ai.load();
+  } on Object catch (e) {
+    debugPrint('Saved AI key status not loaded: $e');
+  }
   // Silent, throttled startup check; does nothing when unconfigured or offline.
   unawaited(update.checkOnStartup());
   runApp(
@@ -173,6 +183,7 @@ Future<void> main() async {
       journalController: journal,
       privacyController: privacy,
       reminderController: reminders,
+      aiController: ai,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),
