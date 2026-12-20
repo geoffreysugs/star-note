@@ -126,3 +126,4 @@
 - [x] 789ed76 處理審查 5be2c2e（T4.5 無介系詞地名誤判防護、Nominatim 結果改手動確認、輸入列下方 OpenStreetMap Nominatim 隱私說明、英文 lunar eclipse／transit 區分與凌晨 0–6 點白天查詢改用當地日曆日） → 2026-12-21-789ed76.md
 - [ ] f39a15b 處理審查 8985101（T4.8 光譜頁 _sameSite 比對 horizon、地平線畫布改 EagerGestureRecognizer+Listener 防 ListView 搶觸控與重複復原、LocalSyncAdapter 驗證遠端 horizonJson 保留本機輪廓且不回推覆蓋） [important] → 2026-12-21-f39a15b.md
 - [ ] 319898f 處理審查 789ed76（T4.5 自然語言介系詞與無介系詞地名過濾分層，避免誤擋都蘭／和平區與重抓「在我家」）
+- [ ] f3e7218 T4.9〔簡單〕手機指天（`lib/core/sensors/` ENU 旋轉矩陣無萬向節鎖指向計算、`TargetPositionInterpolator` 球面插值、`MainActivity.kt` `io.starnote/orientation` 原生 `SensorManager` EventChannel、`SkyPointerReticle`／`SkyPointerPage` 即時導引與桌面手動預覽、接線 `TargetDetailPage`、中英三份 ARB 與 12 項測試）
