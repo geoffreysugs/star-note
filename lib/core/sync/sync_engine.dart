@@ -119,24 +119,6 @@ class SyncEngine {
       );
     }
 
-    final SyncRetryState retryState = await _adapter.readRetryState();
-    if (!force && retryState.nextRetryAtMs != null) {
-      final int nowMs = startUtc.millisecondsSinceEpoch;
-      if (nowMs < retryState.nextRetryAtMs!) {
-        final List<SyncRecord> dirty = await pendingLocalChanges();
-        return SyncResult(
-          status: SyncStatus.backoff,
-          completedAtUtc: startUtc,
-          pendingCount: dirty.length,
-          nextRetryAtUtc: DateTime.fromMillisecondsSinceEpoch(
-            retryState.nextRetryAtMs!,
-            isUtc: true,
-          ),
-          errorMessage: retryState.lastErrorMessage,
-        );
-      }
-    }
-
     _running = true;
     int pulledCount = 0;
     int pushedCount = 0;
@@ -144,12 +126,30 @@ class SyncEngine {
     int thumbnailsUploaded = 0;
     int thumbnailsDownloaded = 0;
     final List<SyncConflict> conflicts = <SyncConflict>[];
-
-    final Map<SyncRecordKey, SyncedRecordEntry> syncedState = await _adapter
-        .readSyncedState();
-    Set<SyncRecordKey> pendingQueue = await _adapter.readPendingQueue();
+    SyncRetryState retryState = const SyncRetryState();
+    Map<SyncRecordKey, SyncedRecordEntry>? syncedState;
 
     try {
+      retryState = await _adapter.readRetryState();
+      if (!force && retryState.nextRetryAtMs != null) {
+        final int nowMs = startUtc.millisecondsSinceEpoch;
+        if (nowMs < retryState.nextRetryAtMs!) {
+          final List<SyncRecord> dirty = await pendingLocalChanges();
+          return SyncResult(
+            status: SyncStatus.backoff,
+            completedAtUtc: startUtc,
+            pendingCount: dirty.length,
+            nextRetryAtUtc: DateTime.fromMillisecondsSinceEpoch(
+              retryState.nextRetryAtMs!,
+              isUtc: true,
+            ),
+            errorMessage: retryState.lastErrorMessage,
+          );
+        }
+      }
+
+      syncedState = await _adapter.readSyncedState();
+      Set<SyncRecordKey> pendingQueue = await _adapter.readPendingQueue();
       final String localDeviceId = await _adapter.getOrCreateDeviceId();
 
       // -----------------------------------------------------------------------
@@ -400,7 +400,9 @@ class SyncEngine {
         pendingCount: pendingQueue.length,
       );
     } on SyncRemoteException catch (e) {
-      await _adapter.writeSyncedState(syncedState);
+      if (syncedState != null) {
+        await _adapter.writeSyncedState(syncedState);
+      }
       return _handleFailure(
         kind: e.kind,
         message: e.message,
@@ -414,7 +416,9 @@ class SyncEngine {
         thumbnailsDownloaded: thumbnailsDownloaded,
       );
     } on SocketException catch (e) {
-      await _adapter.writeSyncedState(syncedState);
+      if (syncedState != null) {
+        await _adapter.writeSyncedState(syncedState);
+      }
       return _handleFailure(
         kind: SyncErrorKind.offline,
         message: e.message,
@@ -427,10 +431,27 @@ class SyncEngine {
         thumbnailsDownloaded: thumbnailsDownloaded,
       );
     } on TimeoutException catch (e) {
-      await _adapter.writeSyncedState(syncedState);
+      if (syncedState != null) {
+        await _adapter.writeSyncedState(syncedState);
+      }
       return _handleFailure(
         kind: SyncErrorKind.timeout,
         message: e.message ?? 'sync request timed out',
+        previousRetry: retryState,
+        pulledCount: pulledCount,
+        pushedCount: pushedCount,
+        skippedCount: skippedCount,
+        conflicts: conflicts,
+        thumbnailsUploaded: thumbnailsUploaded,
+        thumbnailsDownloaded: thumbnailsDownloaded,
+      );
+    } on Object catch (e) {
+      if (syncedState != null) {
+        await _adapter.writeSyncedState(syncedState);
+      }
+      return _handleFailure(
+        kind: SyncErrorKind.unknown,
+        message: e.runtimeType.toString(),
         previousRetry: retryState,
         pulledCount: pulledCount,
         pushedCount: pushedCount,

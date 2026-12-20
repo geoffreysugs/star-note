@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 eebf9b1（同步引擎防重入與未知例外捕捉）
+- 問題 1（`lib/core/sync/sync_engine.dart`）：將 `_running = true` 移到 `sync()` 第一個 `await` 之前，並將 `readRetryState()`、backoff 早退、`readSyncedState()` 與 `readPendingQueue()` 全部納入 `try / finally`，確保同步連續呼叫兩次 `sync()` 時第二次立刻回 `SyncStatus.alreadyRunning`、早退或讀取例外後仍會清除 `_running`，且 `syncedState` 未讀出前發生例外不會以空表覆寫持久化狀態。
+- 問題 2（`lib/core/sync/sync_engine.dart`）：於 `sync()` 的三個具名 `on` 區塊後補上 `on Object catch (e)`，改以 `SyncErrorKind.unknown` 與 `message: e.runtimeType.toString()` 走 `_handleFailure`（避免將可能含路徑或權杖的 `e.toString()` 寫入偏好），履行不對呼叫端拋出未捕捉例外的契約。
+- 測試（`test/core/sync/sync_engine_test.dart`）：新增兩項單元測試，分別驗證不等待連續呼叫兩次 `sync()` 時一次回 `alreadyRunning` 且遠端 `pull` 只呼叫一次，以及遠端 `pull` 拋出含敏感字串的 `StateError` 時回傳 `SyncStatus.unknown`、不外洩例外訊息、寫入重試狀態且不卡死 `_running`。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 908 項全過、`flutter build windows --debug` 成功。
+- 待注意：此修復屬同步引擎（`[important]`），已加入審查佇列；尚有一份 `status: open` 審查 `2026-12-20-ef24d08.md` 待下一輪處理。
+
 ## 2026-12-20 — T3.6 隱私與分享（`lib/core/privacy/`、`lib/features/privacy/`）
 - 新增 `lib/core/privacy/`（純 Dart）：
   - `coordinate_fuzz.dart`：`CoordinatePrecision`（`exact`／`approx1km` 0.01°／`approx10km` 0.1°／`approx50km` 0.5°）與 `CoordinateFuzzer`，以決定性格網取整緯經度與海拔（50／100／200 m），處理南北西半球、極區／換日線邊界與 `-0.0` 正規化。

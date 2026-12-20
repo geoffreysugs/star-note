@@ -71,6 +71,18 @@ class _SlowSyncRemote extends MemorySyncRemote {
   }
 }
 
+class _ThrowingPullRemote extends MemorySyncRemote {
+  Object? errorToThrow;
+
+  @override
+  Future<SyncPullPage> pull({required int limit, String? cursor}) async {
+    if (errorToThrow != null) {
+      throw errorToThrow!;
+    }
+    return super.pull(limit: limit, cursor: cursor);
+  }
+}
+
 class _ScriptedPushRemote implements SyncRemote {
   _ScriptedPushRemote(this._inner, {required this.onPush});
 
@@ -864,6 +876,77 @@ void main() {
       remote.pullGate.complete();
       final SyncResult firstResult = await first;
       expect(firstResult.isSuccess, isTrue);
+      expect(remote.pullCalls, 1);
+    });
+
+    test(
+      'prevents back-to-back synchronous sync() calls from overlapping',
+      () async {
+        final MemorySyncRemote remote = MemorySyncRemote();
+        final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 20, 20, 5));
+        final _DeviceHarness devA = _DeviceHarness(
+          deviceId: 'dev-a',
+          clock: clock,
+          remote: remote,
+        );
+        addTearDown(devA.close);
+
+        await devA.sites.save(
+          SiteBook(sites: <ObservingSite>[_site('s1', 'Sync Site')]),
+        );
+
+        final Future<SyncResult> a = devA.engine.sync();
+        final Future<SyncResult> b = devA.engine.sync();
+        final List<SyncResult> results = await Future.wait<SyncResult>(
+          <Future<SyncResult>>[a, b],
+        );
+
+        expect(
+          results.where(
+            (SyncResult r) => r.status == SyncStatus.alreadyRunning,
+          ),
+          hasLength(1),
+        );
+        expect(
+          results.where((SyncResult r) => r.status == SyncStatus.success),
+          hasLength(1),
+        );
+        expect(remote.pullCalls, 1);
+      },
+    );
+
+    test('catches unexpected remote exceptions as SyncStatus.unknown without leaking details', () async {
+      final _ThrowingPullRemote remote = _ThrowingPullRemote()
+        ..errorToThrow = StateError('Bearer secret-token-12345');
+      final _FakeClock clock = _FakeClock(DateTime.utc(2026, 12, 20, 20, 10));
+      final _DeviceHarness devA = _DeviceHarness(
+        deviceId: 'dev-a',
+        clock: clock,
+        remote: remote,
+      );
+      addTearDown(devA.close);
+
+      await devA.sites.save(
+        SiteBook(sites: <ObservingSite>[_site('s1', 'Pending Site')]),
+      );
+
+      final SyncResult res = await devA.engine.sync();
+      expect(res.status, SyncStatus.unknown);
+      expect(res.errorMessage, 'StateError');
+      expect(res.errorMessage, isNot(contains('secret-token')));
+      expect(res.pendingCount, 2);
+      expect(res.nextRetryAtUtc, isNull);
+
+      final SyncStateSnapshot snap = await devA.engine.inspectState();
+      expect(snap.attemptCount, 1);
+      expect(snap.lastErrorKind, SyncErrorKind.unknown);
+      expect(snap.lastErrorMessage, 'StateError');
+
+      // Engine is not stuck in _running and recovers once remote succeeds.
+      remote.errorToThrow = null;
+      final SyncResult recovered = await devA.engine.sync();
+      expect(recovered.isSuccess, isTrue);
+      expect(recovered.pushedCount, 2);
     });
   });
 
