@@ -115,3 +115,4 @@
 - [x] c243f44 T4.1 安全儲存（lib/core/secure/：Windows Credential Manager via advapi32.dll FFI、Android Keystore AES-256-GCM MethodChannel、MemorySecureStorage 假實作、15 項單元測試與 Windows 實機整合測試） [important] → 2026-12-21-c243f44.md
 - [x] 81cc30c 處理審查 c243f44（Android 安全儲存排除自動備份、無法解密時自癒刪除、Windows Credential Manager FFI 加 isLeaf: true） [important] → 2026-12-21-81cc30c.md
 - [x] f60d6d9 T4.2 Claude API 客戶端（BYOK 安全儲存、dart:io Messages API 與 SSE 串流、錯誤分類、引擎數據錨定與太陽安全提示組裝、設定頁金鑰管理與 mock HTTP／元件測試） [important] → 2026-12-21-f60d6d9.md
+- [ ] aea8051 處理審查 f60d6d9（太陽安全固定提醒與關鍵字、SSE message_stop 檢查、安全儲存例外轉型與狀態同步、Claude 5.5 預設模型與 404 modelUnavailable） [important]
