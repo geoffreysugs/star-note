@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 789ed76（T4.5 自然語言地名過濾分層）
+- **問題 1（中）開頭黑名單誤擋介系詞地名並被無介系詞規則帶介系詞重抓**：
+  - `lib/core/nlp/rule_parser.dart`：將 `_isPlausiblePlace` 拆成共用基本檢查（`rejected` 與疑問／器材／同伴關鍵字）加上兩層路徑：
+    - `_isPlausiblePrepositionPlace` 供 `_extractPrepositionPlace` 使用，保留真實地名（如「都蘭」「和平區」），僅排除中文人稱代名詞開頭（`我|你|您|他|她|它`，如「在我家」）。
+    - `_isPlausibleBareChinesePlace` 供 `_extractBareChinesePlace` 使用，維持完整開頭黑名單；同時 `_extractBareChinesePlace` 的正則加上 `(?![在去到於于])` 排除介系詞開頭，避免介系詞路徑拒絕「在我家」後被無介系詞路徑誤抓成「在我家」。
+  - `test/core/nlp/rule_parser_test.dart`：補齊回歸測試驗證「去都蘭看星星」→ `都蘭`、「在和平區拍星雲」→ `和平區`＋`nebula`、「在我家看星星」／「今晚在我家看月亮」→ `placeName == null`，且既有「今晚可以看什麼」「我想拍星雲」「今晚用望遠鏡看木星」「帶小孩看月亮」皆維持 `placeName == null`。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1085 項全過、`flutter build windows --debug` 成功。
+- **待注意**：所有 open 審查皆已處理；下一個主線任務為 `T4.9`〔簡單〕手機指天。
+
 ## 2026-12-21 — 處理審查 8985101（T4.8 地平線遮蔽編輯 3 項問題）
 - **問題 1（中）改了地平線光譜頁未重算**：
   - `lib/features/spectrum/spectrum_controller.dart`：`_sameSite` 補上 `&& a.horizon == b.horizon`，確保只變更地點遮蔽輪廓並存檔時 `syncInputs` 會立即重算光譜計畫。

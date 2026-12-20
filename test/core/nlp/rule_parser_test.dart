@@ -272,6 +272,38 @@ void main() {
       },
     );
 
+    test('keeps real place names after prepositions and does not re-capture '
+        'rejected preposition phrases as bare places', () {
+      final ParsedObservingQuery dulan = ObservingQueryRuleParser.parse(
+        '去都蘭看星星',
+        referenceDate: wed,
+      );
+      expect(dulan.placeName, '都蘭');
+
+      final ParsedObservingQuery heping = ObservingQueryRuleParser.parse(
+        '在和平區拍星雲',
+        referenceDate: wed,
+      );
+      expect(heping.placeName, '和平區');
+      expect(heping.category, TargetCategory.nebula);
+      expect(heping.module, ObservingModuleIntent.nightSky);
+      expect(heping.needsAiFallback, isFalse);
+
+      final ParsedObservingQuery myHome = ObservingQueryRuleParser.parse(
+        '在我家看星星',
+        referenceDate: wed,
+      );
+      expect(myHome.placeName, isNull);
+
+      final ParsedObservingQuery tonightMyHome = ObservingQueryRuleParser.parse(
+        '今晚在我家看月亮',
+        referenceDate: wed,
+      );
+      expect(tonightMyHome.placeName, isNull);
+      expect(tonightMyHome.date, wed);
+      expect(tonightMyHome.targetHint, 'Moon');
+    });
+
     test('uses local calendar date for daytime/solar queries after midnight (02:00)', () {
       // 02:00 on 2026-12-17: observing evening is still 2026-12-16, while
       // local calendar date is 2026-12-17.

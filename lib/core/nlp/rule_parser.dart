@@ -878,7 +878,7 @@ class ObservingQueryRuleParser {
     final RegExpMatch? zhMatch = zhPlace.firstMatch(working);
     if (zhMatch != null) {
       final String candidate = zhMatch.group(1)!.trim();
-      if (_isPlausiblePlace(candidate)) {
+      if (_isPlausiblePrepositionPlace(candidate)) {
         return _MatchExtraction(
           value: candidate,
           working: _blankSpan(working, zhMatch.start, zhMatch.end),
@@ -904,7 +904,7 @@ class ObservingQueryRuleParser {
           .group(1)!
           .trim()
           .replaceAll(RegExp(r'\s+'), ' ');
-      if (_isPlausiblePlace(candidate)) {
+      if (_isPlausiblePrepositionPlace(candidate)) {
         return _MatchExtraction(
           value: candidate,
           working: _blankSpan(working, enMatch.start, enMatch.end),
@@ -918,15 +918,17 @@ class ObservingQueryRuleParser {
   static _MatchExtraction _extractBareChinesePlace(String working) {
     // Handles compact Chinese queries without preposition like "今晚合歡山拍星雲"
     // after "今晚" and "星雲" have been blanked out → "  合歡山拍  ".
-    // Anchor to leading whitespace so only tokens at the start of the query or
-    // directly after a stripped date/time phrase are considered.
+    // Anchor to leading whitespace and exclude place prepositions so a rejected
+    // preposition phrase (e.g. "在我家") is never re-captured with its leading
+    // preposition attached.
     final RegExp bare = RegExp(
-      r'^\s*([\u4E00-\u9FFF]{2,10})(?=\s*(?:拍攝|拍摄|拍|觀測|观测|觀察|观察|看|賞|赏))',
+      r'^\s*(?![在去到於于])([\u4E00-\u9FFF]{2,10})'
+      r'(?=\s*(?:拍攝|拍摄|拍|觀測|观测|觀察|观察|看|賞|赏))',
     );
     final RegExpMatch? m = bare.firstMatch(working);
     if (m != null) {
       final String candidate = m.group(1)!.trim();
-      if (_isPlausiblePlace(candidate)) {
+      if (_isPlausibleBareChinesePlace(candidate)) {
         return _MatchExtraction(
           value: candidate,
           working: _blankSpan(working, m.start, m.end),
@@ -936,6 +938,8 @@ class ObservingQueryRuleParser {
     return _MatchExtraction(value: null, working: working);
   }
 
+  /// Shared plausibility checks for both preposition-introduced and bare place
+  /// candidates.
   static bool _isPlausiblePlace(String s) {
     if (s.length < 2) {
       return false;
@@ -973,16 +977,6 @@ class ObservingQueryRuleParser {
     if (rejected.contains(lower)) {
       return false;
     }
-    // Reject Chinese candidates starting with pronouns, auxiliaries,
-    // prepositions, or action verbs (e.g. "可以", "我想", "用望遠鏡", "帶小孩").
-    if (RegExp(
-      r'^(?:我|你|您|他|她|它|們|想|要|可以|能夠|能(?!高)|會|会|用|使用|拿|'
-      r'帶|带|跟|和|與|与|一起|再|還|还|先|應該|应该|準備|准备|幫|帮|請|请|'
-      r'給|给|讓|让|試|试|找|查|不要|別|别|沒|没|不|很|最|都|也|就|只|才|'
-      r'比較|比较|大概|可能|如果|要是)',
-    ).hasMatch(s)) {
-      return false;
-    }
     // Reject Chinese question/modifier/equipment/companion phrases that are
     // not place names.
     if (RegExp(
@@ -990,6 +984,38 @@ class ObservingQueryRuleParser {
       r'新手|入門|入门|天氣|天气|滿月|满月|新月|流星雨|'
       r'望遠鏡|望远镜|雙筒|双筒|相機|相机|赤道儀|赤道仪|濾鏡|滤镜|腳架|脚架|'
       r'小孩|朋友|家人|肉眼',
+    ).hasMatch(s)) {
+      return false;
+    }
+    return true;
+  }
+
+  /// Plausibility check for places introduced by an explicit preposition
+  /// (e.g. "在和平區", "去都蘭"). Keeps real place names that start with
+  /// characters like 和 or 都, while still rejecting personal-pronoun phrases
+  /// such as "在我家".
+  static bool _isPlausiblePrepositionPlace(String s) {
+    if (!_isPlausiblePlace(s)) {
+      return false;
+    }
+    if (RegExp(r'^(?:我|你|您|他|她|它)').hasMatch(s)) {
+      return false;
+    }
+    return true;
+  }
+
+  /// Stricter plausibility check for bare Chinese place candidates without a
+  /// leading preposition (e.g. "今晚合歡山拍星雲"), filtering out pronouns,
+  /// auxiliaries, prepositions, and action verbs like "可以", "我想", "用望遠鏡".
+  static bool _isPlausibleBareChinesePlace(String s) {
+    if (!_isPlausiblePlace(s)) {
+      return false;
+    }
+    if (RegExp(
+      r'^(?:我|你|您|他|她|它|們|想|要|可以|能夠|能(?!高)|會|会|用|使用|拿|'
+      r'帶|带|跟|和|與|与|一起|再|還|还|先|應該|应该|準備|准备|幫|帮|請|请|'
+      r'給|给|讓|让|試|试|找|查|不要|別|别|沒|没|不|很|最|都|也|就|只|才|'
+      r'比較|比较|大概|可能|如果|要是|在|去|到|於|于)',
     ).hasMatch(s)) {
       return false;
     }
