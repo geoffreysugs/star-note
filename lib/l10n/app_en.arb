@@ -4463,9 +4463,9 @@
   "@journalStreakNightLongest": {
     "description": "Metric label for longest run of consecutive observing evenings."
   },
-  "journalStreakDays": "{days} d",
+  "journalStreakDays": "{days, plural, =1{1 day} other{{days} days}}",
   "@journalStreakDays": {
-    "description": "Compact streak length in days.",
+    "description": "Streak length in days.",
     "placeholders": {
       "days": {
         "type": "int"
@@ -4488,7 +4488,7 @@
   "@journalStreakMilestones": {
     "description": "Label for solar streak milestone markers."
   },
-  "journalStreakMilestoneItem": "{days} d",
+  "journalStreakMilestoneItem": "{days, plural, =1{1 day} other{{days} days}}",
   "@journalStreakMilestoneItem": {
     "description": "Single milestone marker label in days.",
     "placeholders": {
@@ -4586,9 +4586,9 @@
   "@journalStatsMostObservedHeading": {
     "description": "Subheading for the most frequently observed targets."
   },
-  "journalStatsTargetCount": "{nights} n · {entries} log",
+  "journalStatsTargetCount": "{nights, plural, =1{1 night} other{{nights} nights}} · {entries, plural, =1{1 entry} other{{entries} entries}}",
   "@journalStatsTargetCount": {
-    "description": "Compact nights and entry count for a most-observed target row.",
+    "description": "Nights and entry count for a most-observed target row.",
     "placeholders": {
       "nights": {
         "type": "int"
@@ -4602,9 +4602,9 @@
   "@journalStatsMonthlyHeading": {
     "description": "Subheading for entries and nights per month."
   },
-  "journalStatsMonthSummary": "{entries} · {nights} n",
+  "journalStatsMonthSummary": "{entries, plural, =1{1 entry} other{{entries} entries}} · {nights, plural, =1{1 night} other{{nights} nights}}",
   "@journalStatsMonthSummary": {
-    "description": "Compact entry and night count in a monthly activity row.",
+    "description": "Entry and night count in a monthly activity row.",
     "placeholders": {
       "entries": {
         "type": "int"

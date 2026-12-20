@@ -26,6 +26,8 @@ Future<void> _pumpAchievements(
   WidgetTester tester, {
   required Widget home,
   List<JournalEntry> entries = const <JournalEntry>[],
+  ObservingSite? site,
+  DateTime? nowUtc,
   Appearance appearance = Appearance.night,
   Locale locale = const Locale('en'),
   Size size = const Size(1440, 900),
@@ -37,9 +39,10 @@ Future<void> _pumpAchievements(
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
 
+  final ObservingSite activeSite = site ?? journalSite;
   final SiteController sites = SiteController(
     MemorySiteStore(
-      SiteBook(sites: <ObservingSite>[journalSite], selectedId: 'hehuan'),
+      SiteBook(sites: <ObservingSite>[activeSite], selectedId: activeSite.id),
     ),
   );
   await sites.load();
@@ -62,7 +65,7 @@ Future<void> _pumpAchievements(
   await equipment.load();
   final JournalController journal = JournalController(
     store: MemoryJournalStore(entries),
-    clock: () => journalNow,
+    clock: () => nowUtc ?? journalNow,
   );
   await journal.load();
   final AppearanceController appCtrl = AppearanceController(appearance);
@@ -314,8 +317,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(missingFinder, findsNothing);
 
-    // Solar streak milestones: 3 d reached, next is 7 consecutive days.
+    // Solar streak milestones: 3 days reached, next is 7 consecutive days.
     expect(find.text('Next milestone: 7 consecutive days'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-streak-current')),
+        matching: find.text('3 days'),
+      ),
+      findsOneWidget,
+    );
 
     // Statistics section is present with monthly activity and most observed.
     await tester.scrollUntilVisible(
@@ -325,8 +335,162 @@ void main() {
     expect(find.text('2026-12'), findsOneWidget);
     expect(find.text('2026-11'), findsOneWidget);
     expect(find.text('Orion Nebula'), findsOneWidget);
+    expect(find.text('2 nights · 2 entries'), findsOneWidget);
+    expect(find.text('1 entry · 1 night'), findsOneWidget);
     expect(find.text('21.6 mag/arcsec²'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('current solar streak uses site local date across UTC midnight', (
+    WidgetTester tester,
+  ) async {
+    final ObservingSite taipei = ObservingSite(
+      id: 'taipei',
+      name: 'Taipei',
+      latitudeDeg: 25.033,
+      longitudeDeg: 121.565,
+      elevationM: 20,
+      timeZoneId: 'Asia/Taipei',
+    );
+    // 2026-12-20 12:00 CST (04:00 UTC) and 2026-12-21 07:00 CST (12-20 23:00 UTC).
+    // Clock is 2026-12-21 07:30 CST (12-20 23:30 UTC): UTC date is still 12-20,
+    // while local date is 12-21.
+    final List<JournalEntry> taipeiEntries = <JournalEntry>[
+      JournalEntry(
+        id: 'sun-taipei-1',
+        observedAtUtc: DateTime.utc(2026, 12, 20, 4),
+        target: JournalTarget(
+          id: 'body:sun',
+          designation: 'Sun',
+          englishName: 'Sun',
+          observationKind: JournalObservationKind.solar,
+        ),
+        site: JournalSiteSnapshot.fromSite(taipei),
+        equipment: JournalEquipmentSnapshot(
+          name: 'White light',
+          opticsKind: OpticsKind.telescope,
+          apertureMm: 80,
+        ),
+        moon: JournalMoonSnapshot(
+          phaseAngleDeg: 90,
+          illuminatedFraction: 0.3,
+          isWaxing: false,
+        ),
+      ),
+      JournalEntry(
+        id: 'sun-taipei-2',
+        observedAtUtc: DateTime.utc(2026, 12, 20, 23),
+        target: JournalTarget(
+          id: 'body:sun',
+          designation: 'Sun',
+          englishName: 'Sun',
+          observationKind: JournalObservationKind.solar,
+        ),
+        site: JournalSiteSnapshot.fromSite(taipei),
+        equipment: JournalEquipmentSnapshot(
+          name: 'White light',
+          opticsKind: OpticsKind.telescope,
+          apertureMm: 80,
+        ),
+        moon: JournalMoonSnapshot(
+          phaseAngleDeg: 90,
+          illuminatedFraction: 0.3,
+          isWaxing: false,
+        ),
+      ),
+    ];
+
+    await _pumpAchievements(
+      tester,
+      site: taipei,
+      entries: taipeiEntries,
+      nowUtc: DateTime.utc(2026, 12, 20, 23, 30),
+      locale: const Locale('zh', 'TW'),
+      home: const JournalAchievementsPage(),
+    );
+
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-streak-current')),
+        matching: find.text('2 天'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('current solar streak stays alive before local day ends (UTC-)', (
+    WidgetTester tester,
+  ) async {
+    // Negative UTC offset (New York UTC-5): observations on 12-19 and 12-20,
+    // checked on 12-21 20:00 EST (12-22 01:00 UTC) -> streak is still alive.
+    final ObservingSite nyc = ObservingSite(
+      id: 'nyc',
+      name: 'New York',
+      latitudeDeg: 40.713,
+      longitudeDeg: -74.006,
+      elevationM: 10,
+      timeZoneId: 'America/New_York',
+    );
+    final List<JournalEntry> nycEntries = <JournalEntry>[
+      JournalEntry(
+        id: 'sun-nyc-1',
+        observedAtUtc: DateTime.utc(2026, 12, 19, 17),
+        target: JournalTarget(
+          id: 'body:sun',
+          designation: 'Sun',
+          englishName: 'Sun',
+          observationKind: JournalObservationKind.solar,
+        ),
+        site: JournalSiteSnapshot.fromSite(nyc),
+        equipment: JournalEquipmentSnapshot(
+          name: 'White light',
+          opticsKind: OpticsKind.telescope,
+          apertureMm: 80,
+        ),
+        moon: JournalMoonSnapshot(
+          phaseAngleDeg: 90,
+          illuminatedFraction: 0.3,
+          isWaxing: false,
+        ),
+      ),
+      JournalEntry(
+        id: 'sun-nyc-2',
+        observedAtUtc: DateTime.utc(2026, 12, 20, 17),
+        target: JournalTarget(
+          id: 'body:sun',
+          designation: 'Sun',
+          englishName: 'Sun',
+          observationKind: JournalObservationKind.solar,
+        ),
+        site: JournalSiteSnapshot.fromSite(nyc),
+        equipment: JournalEquipmentSnapshot(
+          name: 'White light',
+          opticsKind: OpticsKind.telescope,
+          apertureMm: 80,
+        ),
+        moon: JournalMoonSnapshot(
+          phaseAngleDeg: 90,
+          illuminatedFraction: 0.3,
+          isWaxing: false,
+        ),
+      ),
+    ];
+
+    await _pumpAchievements(
+      tester,
+      site: nyc,
+      entries: nycEntries,
+      nowUtc: DateTime.utc(2026, 12, 22, 1),
+      home: const JournalAchievementsPage(),
+    );
+
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('journal-streak-current')),
+        matching: find.text('2 days'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('JournalPage opens JournalAchievementsPage', (
@@ -395,8 +559,7 @@ void main() {
     final RenderRepaintBoundary boundary =
         boundaryKey.currentContext!.findRenderObject()!
             as RenderRepaintBoundary;
-    final ui.Image image =
-        (await tester.runAsync<ui.Image>(boundary.toImage))!;
+    final ui.Image image = (await tester.runAsync<ui.Image>(boundary.toImage))!;
     final ByteData? bytes = await tester.runAsync<ByteData?>(image.toByteData);
     expect(bytes, isNotNull);
     final Uint8List pixels = bytes!.buffer.asUint8List();

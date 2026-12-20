@@ -2,6 +2,8 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/geo/observing_site.dart';
+import '../../core/geo/time_zone_rules.dart';
 import '../../core/journal/achievements.dart';
 import '../../core/journal/journal_entry.dart';
 import '../../core/journal/journal_statistics.dart';
@@ -9,6 +11,7 @@ import '../../core/plan/tonight_plan.dart' show LocalDate, TargetCategory;
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart' show RedLightToggleIcon;
 import '../tonight/tonight_format.dart';
@@ -35,21 +38,52 @@ class _JournalAchievementsPageState extends State<JournalAchievementsPage> {
     });
   }
 
+  /// Local calendar date for [utc] matching [AchievementMatcher.solarDate]:
+  /// uses the site's IANA time zone (no 06:00 night cut-off), falling back to
+  /// mean solar time from longitude when the zone is unknown, or UTC when no
+  /// site is available.
+  static LocalDate _localCalendarDate(
+    DateTime utc, {
+    required String? timeZoneId,
+    double? longitudeDeg,
+  }) {
+    final DateTime u = utc.toUtc();
+    final Duration offset;
+    if (timeZoneId != null && TimeZoneRules.isKnown(timeZoneId)) {
+      offset = TimeZoneRules.offsetAt(timeZoneId, u);
+    } else if (longitudeDeg != null) {
+      offset = Duration(minutes: (longitudeDeg * 4).round());
+    } else {
+      offset = Duration.zero;
+    }
+    final DateTime local = u.add(offset);
+    return LocalDate(local.year, local.month, local.day);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final JournalController journal = JournalScope.of(context);
+    final SiteController? sites = LocationScope.maybeOf(context)?.sites;
     final DisplayController? display = DisplayScope.maybeOf(context);
     final bool isRedLight = display?.value.isRedLight ?? false;
+    final Listenable listenable = sites == null
+        ? journal
+        : Listenable.merge(<Listenable>[journal, sites]);
 
     return ListenableBuilder(
-      listenable: journal,
+      listenable: listenable,
       builder: (BuildContext context, Widget? _) {
         final DateTime nowUtc = journal.nowUtc;
-        final LocalDate today = LocalDate(
-          nowUtc.year,
-          nowUtc.month,
-          nowUtc.day,
+        final ObservingSite? selectedSite = sites?.value.selected;
+        final JournalSiteSnapshot? latestEntrySite = journal.entries.isNotEmpty
+            ? journal.entries.first.site
+            : null;
+        final LocalDate today = _localCalendarDate(
+          nowUtc,
+          timeZoneId: selectedSite?.timeZoneId ?? latestEntrySite?.timeZoneId,
+          longitudeDeg:
+              selectedSite?.longitudeDeg ?? latestEntrySite?.longitudeDeg,
         );
         final AchievementReport report = AchievementReport.compute(
           journal.entries,
@@ -368,13 +402,15 @@ class _StreakSection extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _FigureGrid(
-            items: <({String label, String value, String? detail})>[
+            items: <({Key? key, String label, String value, String? detail})>[
               (
+                key: const ValueKey<String>('journal-streak-current'),
                 label: l10n.journalStreakCurrent,
                 value: l10n.journalStreakDays(solar.currentDays),
                 detail: null,
               ),
               (
+                key: null,
                 label: l10n.journalStreakLongest,
                 value: l10n.journalStreakDays(solar.longestDays),
                 detail: solar.longestStart != null && solar.longestEnd != null
@@ -385,11 +421,13 @@ class _StreakSection extends StatelessWidget {
                     : null,
               ),
               (
+                key: null,
                 label: l10n.journalStreakTotalDays,
                 value: l10n.journalStreakDays(solar.totalDays),
                 detail: null,
               ),
               (
+                key: null,
                 label: l10n.journalStreakNightLongest,
                 value: l10n.journalStreakDays(longestNightStreak),
                 detail: null,
@@ -489,34 +527,40 @@ class _StatisticsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         _FigureGrid(
-          items: <({String label, String value, String? detail})>[
+          items: <({Key? key, String label, String value, String? detail})>[
             (
+              key: null,
               label: l10n.journalStatsEntries,
               value: '${stats.totalEntries}',
               detail: null,
             ),
             (
+              key: null,
               label: l10n.journalStatsTargets,
               value: '${stats.distinctTargets}',
               detail: null,
             ),
             (
+              key: null,
               label: l10n.journalStatsNights,
               value: '${stats.observingNights}',
               detail: null,
             ),
             (
+              key: null,
               label: l10n.journalStatsSites,
               value: '${stats.distinctSites}',
               detail: null,
             ),
             (
+              key: null,
               label: l10n.journalStatsPhotos,
               value: '${stats.entriesWithPhotos}',
               detail: null,
             ),
             if (stats.firstNight != null && stats.lastNight != null)
               (
+                key: null,
                 label: l10n.journalStatsSpan,
                 value: stats.firstNight == stats.lastNight
                     ? stats.firstNight!.iso
@@ -531,21 +575,24 @@ class _StatisticsSection extends StatelessWidget {
         if (hasConditions) ...<Widget>[
           _SubHeading(text: l10n.journalStatsConditionsHeading),
           _FigureGrid(
-            items: <({String label, String value, String? detail})>[
+            items: <({Key? key, String label, String value, String? detail})>[
               if (stats.averageSeeing != null)
                 (
+                  key: null,
                   label: l10n.journalStatsAvgSeeing,
                   value: '${stats.averageSeeing!.toStringAsFixed(1)} / 5',
                   detail: null,
                 ),
               if (stats.averageTransparency != null)
                 (
+                  key: null,
                   label: l10n.journalStatsAvgTransparency,
                   value: '${stats.averageTransparency!.toStringAsFixed(1)} / 5',
                   detail: null,
                 ),
               if (stats.darkestSkyMpsas != null)
                 (
+                  key: null,
                   label: l10n.journalStatsDarkestSky,
                   value: l10n.journalSkyValue(
                     stats.darkestSkyMpsas!.toStringAsFixed(1),
@@ -682,7 +729,7 @@ class _ProportionRow extends StatelessWidget {
 class _FigureGrid extends StatelessWidget {
   const _FigureGrid({required this.items});
 
-  final List<({String label, String value, String? detail})> items;
+  final List<({Key? key, String label, String value, String? detail})> items;
 
   @override
   Widget build(BuildContext context) {
@@ -699,11 +746,13 @@ class _FigureGrid extends StatelessWidget {
           spacing: spacing,
           runSpacing: spacing,
           children: <Widget>[
-            for (final ({String label, String value, String? detail}) item
+            for (final ({Key? key, String label, String value, String? detail})
+                item
                 in items)
               SizedBox(
                 width: cellWidth,
                 child: Container(
+                  key: item.key,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     border: Border.all(color: p.rule),

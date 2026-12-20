@@ -3247,7 +3247,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalStreakDays(int days) {
-    return '$days d';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3260,7 +3266,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalStreakMilestoneItem(int days) {
-    return '$days d';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3332,7 +3344,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalStatsTargetCount(int nights, int entries) {
-    return '$nights n · $entries log';
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights',
+      one: '1 night',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries entries',
+      one: '1 entry',
+    );
+    return '$_temp0 · $_temp1';
   }
 
   @override
@@ -3340,6 +3364,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalStatsMonthSummary(int entries, int nights) {
-    return '$entries · $nights n';
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries entries',
+      one: '1 entry',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights nights',
+      one: '1 night',
+    );
+    return '$_temp0 · $_temp1';
   }
 }

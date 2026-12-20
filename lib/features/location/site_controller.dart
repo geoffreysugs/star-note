@@ -246,9 +246,11 @@ class LocationScope extends InheritedWidget {
   /// On-demand device GPS service (supported on Android only).
   final DeviceLocationService deviceLocation;
 
+  static LocationScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<LocationScope>();
+
   static LocationScope of(BuildContext context) {
-    final LocationScope? scope = context
-        .dependOnInheritedWidgetOfExactType<LocationScope>();
+    final LocationScope? scope = maybeOf(context);
     assert(scope != null, 'No LocationScope above this widget');
     return scope!;
   }

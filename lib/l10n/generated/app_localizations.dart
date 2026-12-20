@@ -5784,10 +5784,10 @@ abstract class AppLocalizations {
   /// **'Longest night streak'**
   String get journalStreakNightLongest;
 
-  /// Compact streak length in days.
+  /// Streak length in days.
   ///
   /// In en, this message translates to:
-  /// **'{days} d'**
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
   String journalStreakDays(int days);
 
   /// Date range of the longest solar streak.
@@ -5805,7 +5805,7 @@ abstract class AppLocalizations {
   /// Single milestone marker label in days.
   ///
   /// In en, this message translates to:
-  /// **'{days} d'**
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
   String journalStreakMilestoneItem(int days);
 
   /// Shows the next solar streak milestone target.
@@ -5934,10 +5934,10 @@ abstract class AppLocalizations {
   /// **'Most observed'**
   String get journalStatsMostObservedHeading;
 
-  /// Compact nights and entry count for a most-observed target row.
+  /// Nights and entry count for a most-observed target row.
   ///
   /// In en, this message translates to:
-  /// **'{nights} n · {entries} log'**
+  /// **'{nights, plural, =1{1 night} other{{nights} nights}} · {entries, plural, =1{1 entry} other{{entries} entries}}'**
   String journalStatsTargetCount(int nights, int entries);
 
   /// Subheading for entries and nights per month.
@@ -5946,10 +5946,10 @@ abstract class AppLocalizations {
   /// **'Monthly activity'**
   String get journalStatsMonthlyHeading;
 
-  /// Compact entry and night count in a monthly activity row.
+  /// Entry and night count in a monthly activity row.
   ///
   /// In en, this message translates to:
-  /// **'{entries} · {nights} n'**
+  /// **'{entries, plural, =1{1 entry} other{{entries} entries}} · {nights, plural, =1{1 night} other{{nights} nights}}'**
   String journalStatsMonthSummary(int entries, int nights);
 }
 
