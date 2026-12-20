@@ -4130,6 +4130,84 @@ class AppLocalizationsZh extends AppLocalizations {
   String skyPointerReticleSemantics(String deg) {
     return '指天準星，目標角距 $deg 度';
   }
+
+  @override
+  String get horizonScanOpen => '手機掃描';
+
+  @override
+  String get horizonScanTitle => '掃描地平線';
+
+  @override
+  String get horizonScanHint => '直握手機，將背面沿著樹梢、建築或山脊邊緣慢慢轉一圈，自動記錄各方位遮蔽高度。';
+
+  @override
+  String get horizonScanStart => '開始掃描';
+
+  @override
+  String get horizonScanPause => '暫停掃描';
+
+  @override
+  String get horizonScanResume => '繼續掃描';
+
+  @override
+  String get horizonScanRecordPoint => '記錄此方向';
+
+  @override
+  String get horizonScanReset => '重設';
+
+  @override
+  String get horizonScanApply => '套用';
+
+  @override
+  String horizonScanCoverage(int covered, int total, int percent) {
+    return '已掃描 $covered / $total 區段 · $percent%';
+  }
+
+  @override
+  String get horizonScanComplete => '已完成 360° 掃描。確認輪廓無誤後即可套用。';
+
+  @override
+  String horizonScanPartialNote(int percent) {
+    return '尚有 $percent% 方位未掃描，套用時將以相鄰高度內插補齊。';
+  }
+
+  @override
+  String horizonScanPartialMergeNote(int percent) {
+    return '尚有 $percent% 方位未重掃，套用時將保留原有遮蔽輪廓。';
+  }
+
+  @override
+  String get horizonScanStatusIdle => '準備就緒';
+
+  @override
+  String get horizonScanStatusRecording => '掃描中，請緩慢轉身';
+
+  @override
+  String get horizonScanStatusPaused => '已暫停';
+
+  @override
+  String get horizonScanStatusUnreliable => '電子羅盤精度不足，已暫停寫入以免記錄偏差；請先畫 8 字校正。';
+
+  @override
+  String get horizonScanUnsupportedTitle => '即時掃描需要手機方向感測器';
+
+  @override
+  String get horizonScanUnsupportedBody =>
+      '此裝置沒有陀螺儀與電子羅盤，無法直接舉機掃描。可使用下方手動拉桿記錄測試點，或回到編輯器直接繪製輪廓。';
+
+  @override
+  String horizonScanDialSemantics(int percent) {
+    return '360 度地平線掃描羅盤，已完成 $percent%';
+  }
+
+  @override
+  String get horizonScanPanoramaSemantics => '即時地平線掃描輪廓圖，方位角 0 到 360 度';
+
+  @override
+  String get horizonScanCurrentAim => '目前指向';
+
+  @override
+  String get horizonScanRecordedPeak => '已記錄最高';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8257,4 +8335,82 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String skyPointerReticleSemantics(String deg) {
     return '指天準星，目標角距 $deg 度';
   }
+
+  @override
+  String get horizonScanOpen => '手機掃描';
+
+  @override
+  String get horizonScanTitle => '掃描地平線';
+
+  @override
+  String get horizonScanHint => '直握手機，將背面沿著樹梢、建築或山脊邊緣慢慢轉一圈，自動記錄各方位遮蔽高度。';
+
+  @override
+  String get horizonScanStart => '開始掃描';
+
+  @override
+  String get horizonScanPause => '暫停掃描';
+
+  @override
+  String get horizonScanResume => '繼續掃描';
+
+  @override
+  String get horizonScanRecordPoint => '記錄此方向';
+
+  @override
+  String get horizonScanReset => '重設';
+
+  @override
+  String get horizonScanApply => '套用';
+
+  @override
+  String horizonScanCoverage(int covered, int total, int percent) {
+    return '已掃描 $covered / $total 區段 · $percent%';
+  }
+
+  @override
+  String get horizonScanComplete => '已完成 360° 掃描。確認輪廓無誤後即可套用。';
+
+  @override
+  String horizonScanPartialNote(int percent) {
+    return '尚有 $percent% 方位未掃描，套用時將以相鄰高度內插補齊。';
+  }
+
+  @override
+  String horizonScanPartialMergeNote(int percent) {
+    return '尚有 $percent% 方位未重掃，套用時將保留原有遮蔽輪廓。';
+  }
+
+  @override
+  String get horizonScanStatusIdle => '準備就緒';
+
+  @override
+  String get horizonScanStatusRecording => '掃描中，請緩慢轉身';
+
+  @override
+  String get horizonScanStatusPaused => '已暫停';
+
+  @override
+  String get horizonScanStatusUnreliable => '電子羅盤精度不足，已暫停寫入以免記錄偏差；請先畫 8 字校正。';
+
+  @override
+  String get horizonScanUnsupportedTitle => '即時掃描需要手機方向感測器';
+
+  @override
+  String get horizonScanUnsupportedBody =>
+      '此裝置沒有陀螺儀與電子羅盤，無法直接舉機掃描。可使用下方手動拉桿記錄測試點，或回到編輯器直接繪製輪廓。';
+
+  @override
+  String horizonScanDialSemantics(int percent) {
+    return '360 度地平線掃描羅盤，已完成 $percent%';
+  }
+
+  @override
+  String get horizonScanPanoramaSemantics => '即時地平線掃描輪廓圖，方位角 0 到 360 度';
+
+  @override
+  String get horizonScanCurrentAim => '目前指向';
+
+  @override
+  String get horizonScanRecordedPeak => '已記錄最高';
 }

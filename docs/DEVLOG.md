@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.10 地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
+- **純 Dart 地平線掃描累積引擎（`lib/core/sensors/horizon_scanner.dart`、`sensors.dart`）**：
+  - `HorizonScanner` 接收 `OrientationReading`（已由 `AndroidOrientationSensor` 依地點座標套用當地磁偏角換算真北）並寫入 72 格 5° `HorizonProfile`。
+  - 每格保留最近 7 筆高度滑動視窗取中位數以抗手震，重掃同一區段時可自然覆寫舊值；高度夾在 `0°..90°` 並拒絕非有限數值。
+  - 連續掃描時對短角距（`<= 25°`）與短間隔（`<= 1500 ms`）跳過的中間格做線性內插補齊（支援順／逆時針跨越 `355° → 0°` 正北），且絕不覆蓋已有直接實測的格子；暫停（`breakContinuity`）、大角度跳躍、超時或遇到 `OrientationAccuracy.unreliable` 時中斷連續性並略過不可靠讀數。
+  - `buildProfile()`：全新掃描支援對未掃描缺口做 360° 環狀線性內插；若由既有遮蔽輪廓啟動局部重掃，未重掃方位保留原輪廓、已掃區段直接覆寫。
+- **地平線掃描介面與接線（`lib/features/location/horizon_scanner_page.dart`、`horizon_editor_page.dart`、`site_editor_page.dart`）**：
+  - `HorizonScannerPage`：360° 羅盤覆蓋率表盤（72 區段狀態＋極座標輪廓＋即時指向針）與即時 `0°–360° × 0°–90°` 全景遮蔽輪廓條（含既有基準參考線與底部覆蓋進度條）；提供開始／暫停／繼續掃描、單點「記錄此方向」、重設與 AppBar「套用」。
+  - 顯示不可靠羅盤暫停寫入警示、低精度 8 字形校正提示、磁偏角已校正列與缺口內插／保留原輪廓說明；無感測器裝置（如 Windows 桌面）降級為手動方位／仰角拉桿搭配單點記錄。
+  - 接線 `HorizonEditorPage`（工具列新增「手機掃描」，套用後寫入歷史紀錄可一鍵 Undo）與 `SiteEditorPage`（地平線區塊新增「手機掃描」按鈕並將地點經緯度與海拔傳入以啟用真北磁偏角校正）。
+- **多語系**：三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 `horizonScan*` 23 組鍵並執行 `flutter gen-l10n`。
+- **測試**：新增 `test/core/sensors/horizon_scanner_test.dart`（9 項）與 `test/features/location/horizon_scanner_page_test.dart`（6 項，含即時串流掃描、不可靠羅盤防護、桌面手動降級、`HorizonEditorPage` 串接與 Undo、360dp／1440px 中英 145% 字級無溢位與紅光零綠藍逐像素測試）。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階下羅盤刻度、覆蓋區段、輪廓線與數據帳本層次清楚。
+  - [x] 單一黃銅強調色（`good` 用於 100% 掃描完成、`signal` 用於羅盤不可靠／校正警示）。
+  - [x] 無純裝飾元素、無漸層、無陰影、無 emoji。
+  - [x] 仰角、方位角、覆蓋率與最高遮蔽皆採等寬表格數字（`StarNoteTheme.figures`）。
+  - [x] 紅光模式零綠藍逐像素通過（`impure == 0`）。
+  - [x] 手機 360dp 與桌機 1440px（含 145% 字級、中英雙語）零溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1113 項全過、`flutter build windows --debug` 成功。
+- **待注意**：Android 實機舉機掃描 360° 手感與磁偏角表現待實機確認；下一個主線任務為 `T4.11` P4 UI 審美全面檢查與截圖 `docs/screenshots/p4/`。
+
 ## 2026-12-21 — 〔除錯:Claude〕修正 Android APK 建置失敗（MainActivity.kt 重複 import）
 - **原因**：f737c55 在 `MainActivity.kt` 加入 `import android.hardware.GeomagneticField` 時插了 4 次（夾在其他 `android.hardware.*` import 之間），Kotlin 報 `Conflicting import: imported name 'GeomagneticField' is ambiguous`，`:app:compileDebugKotlin` 失敗（`logs/autopilot/health-apk-20261221-054053.log`）。
 - **修正**：只保留一行 `GeomagneticField` import；已確認檔內沒有其他重複 import，`GeomagneticField` 用法本身正確。只動 Kotlin，Dart 端 analyze／test 不受影響。

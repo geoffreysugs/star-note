@@ -7576,6 +7576,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sky pointer reticle, target separation {deg} degrees'**
   String skyPointerReticleSemantics(String deg);
+
+  /// Button label to launch the phone horizon scanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with phone'**
+  String get horizonScanOpen;
+
+  /// AppBar title of the phone horizon scanner page.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizon scan'**
+  String get horizonScanTitle;
+
+  /// Brief instructions at the top of the horizon scanner page.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone upright and aim the back along the top edge of trees, buildings, or hills as you turn a full circle.'**
+  String get horizonScanHint;
+
+  /// Primary button to begin recording the horizon sweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scan'**
+  String get horizonScanStart;
+
+  /// Primary button to pause an active horizon sweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get horizonScanPause;
+
+  /// Primary button to resume a paused horizon sweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume scan'**
+  String get horizonScanResume;
+
+  /// Button to capture one horizon altitude point at the current aim.
+  ///
+  /// In en, this message translates to:
+  /// **'Record direction'**
+  String get horizonScanRecordPoint;
+
+  /// Button to clear all scanned horizon samples in the current session.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get horizonScanReset;
+
+  /// AppBar button to accept the scanned horizon profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get horizonScanApply;
+
+  /// Progress readout showing covered 5-degree azimuth bins and percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{covered} / {total} sectors · {percent}%'**
+  String horizonScanCoverage(int covered, int total, int percent);
+
+  /// Status note when all 72 azimuth sectors have been covered.
+  ///
+  /// In en, this message translates to:
+  /// **'Full 360° horizon recorded. Review the silhouette and tap Apply.'**
+  String get horizonScanComplete;
+
+  /// Note shown when applying an incomplete fresh horizon scan.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.'**
+  String horizonScanPartialNote(int percent);
+
+  /// Note shown when re-scanning part of an existing horizon profile.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the horizon was not re-scanned and will keep the existing profile.'**
+  String horizonScanPartialMergeNote(int percent);
+
+  /// Scanner state label before recording starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to scan'**
+  String get horizonScanStatusIdle;
+
+  /// Scanner state label while actively sweeping.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording skyline — turn slowly'**
+  String get horizonScanStatusRecording;
+
+  /// Scanner state label while paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get horizonScanStatusPaused;
+
+  /// Banner shown when unreliable compass readings are skipped during scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass accuracy is unreliable; recording is paused until calibrated.'**
+  String get horizonScanStatusUnreliable;
+
+  /// Heading shown on devices without gyroscope/compass sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Live horizon scan requires phone sensors'**
+  String get horizonScanUnsupportedTitle;
+
+  /// Explanation shown when live orientation sensors are unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device lacks a gyroscope and compass for live scanning. Use the manual sliders below to record sample points, or draw the skyline in the editor.'**
+  String get horizonScanUnsupportedBody;
+
+  /// Accessibility label for the circular horizon scan coverage dial.
+  ///
+  /// In en, this message translates to:
+  /// **'360-degree horizon scan compass dial, {percent} percent covered'**
+  String horizonScanDialSemantics(int percent);
+
+  /// Accessibility label for the panoramic silhouette strip on the scanner page.
+  ///
+  /// In en, this message translates to:
+  /// **'Live scanned horizon silhouette from 0 to 360 degrees azimuth'**
+  String get horizonScanPanoramaSemantics;
+
+  /// Ledger label for the phone's current azimuth and altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Current aim'**
+  String get horizonScanCurrentAim;
+
+  /// Ledger label for the highest recorded obstruction altitude so far.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded peak'**
+  String get horizonScanRecordedPeak;
 }
 
 class _AppLocalizationsDelegate

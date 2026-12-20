@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/horizon_profile.dart';
+import '../../core/sensors/orientation_sensor.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'horizon_scanner_page.dart';
 
 /// Interactive panoramic editor for a site's local horizon obstruction profile
 /// (azimuth `0°..360°` → obstruction altitude `0°..90°`).
@@ -13,10 +15,24 @@ import '../../ui/theme/palette.dart';
 /// Pops with a [HorizonProfile] when the user taps Apply (an all-zero profile
 /// represents a clear horizon), or `null` if cancelled via Back.
 class HorizonEditorPage extends StatefulWidget {
-  const HorizonEditorPage({super.key, this.initialProfile, this.siteName});
+  const HorizonEditorPage({
+    super.key,
+    this.initialProfile,
+    this.siteName,
+    this.latitudeDeg,
+    this.longitudeDeg,
+    this.elevationM = 0.0,
+    this.sensor,
+  });
 
   final HorizonProfile? initialProfile;
   final String? siteName;
+  final double? latitudeDeg;
+  final double? longitudeDeg;
+  final double elevationM;
+
+  /// Optional orientation sensor override forwarded to [HorizonScannerPage].
+  final OrientationSensor? sensor;
 
   @override
   State<HorizonEditorPage> createState() => _HorizonEditorPageState();
@@ -62,6 +78,27 @@ class _HorizonEditorPageState extends State<HorizonEditorPage> {
     }
     _pushHistory();
     setState(() => _profile = preset);
+  }
+
+  Future<void> _openScanner() async {
+    final HorizonProfile? scanned = await Navigator.of(context)
+        .push<HorizonProfile>(
+          MaterialPageRoute<HorizonProfile>(
+            builder: (BuildContext _) => HorizonScannerPage(
+              initialProfile: _profile.hasObstructions ? _profile : null,
+              siteName: widget.siteName,
+              latitudeDeg: widget.latitudeDeg,
+              longitudeDeg: widget.longitudeDeg,
+              elevationM: widget.elevationM,
+              sensor: widget.sensor,
+            ),
+          ),
+        );
+    if (scanned == null || !mounted || scanned == _profile) {
+      return;
+    }
+    _pushHistory();
+    setState(() => _profile = scanned);
   }
 
   void _adjustSector(int sectorIndex, double deltaDeg) {
@@ -206,6 +243,11 @@ class _HorizonEditorPageState extends State<HorizonEditorPage> {
                 spacing: 8,
                 runSpacing: 4,
                 children: <Widget>[
+                  TextButton(
+                    key: const ValueKey<String>('horizonOpenScanner'),
+                    onPressed: _openScanner,
+                    child: Text(l10n.horizonScanOpen),
+                  ),
                   TextButton(
                     key: const ValueKey<String>('horizonUndo'),
                     onPressed: _history.isEmpty ? null : _undo,

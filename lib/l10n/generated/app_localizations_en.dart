@@ -4374,4 +4374,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String skyPointerReticleSemantics(String deg) {
     return 'Sky pointer reticle, target separation $deg degrees';
   }
+
+  @override
+  String get horizonScanOpen => 'Scan with phone';
+
+  @override
+  String get horizonScanTitle => 'Horizon scan';
+
+  @override
+  String get horizonScanHint =>
+      'Hold the phone upright and aim the back along the top edge of trees, buildings, or hills as you turn a full circle.';
+
+  @override
+  String get horizonScanStart => 'Start scan';
+
+  @override
+  String get horizonScanPause => 'Pause';
+
+  @override
+  String get horizonScanResume => 'Resume scan';
+
+  @override
+  String get horizonScanRecordPoint => 'Record direction';
+
+  @override
+  String get horizonScanReset => 'Reset';
+
+  @override
+  String get horizonScanApply => 'Apply';
+
+  @override
+  String horizonScanCoverage(int covered, int total, int percent) {
+    return '$covered / $total sectors · $percent%';
+  }
+
+  @override
+  String get horizonScanComplete =>
+      'Full 360° horizon recorded. Review the silhouette and tap Apply.';
+
+  @override
+  String horizonScanPartialNote(int percent) {
+    return '$percent% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.';
+  }
+
+  @override
+  String horizonScanPartialMergeNote(int percent) {
+    return '$percent% of the horizon was not re-scanned and will keep the existing profile.';
+  }
+
+  @override
+  String get horizonScanStatusIdle => 'Ready to scan';
+
+  @override
+  String get horizonScanStatusRecording => 'Recording skyline — turn slowly';
+
+  @override
+  String get horizonScanStatusPaused => 'Paused';
+
+  @override
+  String get horizonScanStatusUnreliable =>
+      'Compass accuracy is unreliable; recording is paused until calibrated.';
+
+  @override
+  String get horizonScanUnsupportedTitle =>
+      'Live horizon scan requires phone sensors';
+
+  @override
+  String get horizonScanUnsupportedBody =>
+      'This device lacks a gyroscope and compass for live scanning. Use the manual sliders below to record sample points, or draw the skyline in the editor.';
+
+  @override
+  String horizonScanDialSemantics(int percent) {
+    return '360-degree horizon scan compass dial, $percent percent covered';
+  }
+
+  @override
+  String get horizonScanPanoramaSemantics =>
+      'Live scanned horizon silhouette from 0 to 360 degrees azimuth';
+
+  @override
+  String get horizonScanCurrentAim => 'Current aim';
+
+  @override
+  String get horizonScanRecordedPeak => 'Recorded peak';
 }

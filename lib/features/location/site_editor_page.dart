@@ -15,6 +15,7 @@ import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'horizon_editor_page.dart';
+import 'horizon_scanner_page.dart';
 import 'map_picker_page.dart';
 import 'place_search_page.dart';
 import 'site_controller.dart';
@@ -208,6 +209,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
             builder: (BuildContext _) => HorizonEditorPage(
               initialProfile: _horizon,
               siteName: _name.text.trim(),
+              latitudeDeg: _latValue,
+              longitudeDeg: _lonValue,
+              elevationM: CoordinateInput.elevation(_elev.text) ?? 0.0,
             ),
           ),
         );
@@ -216,6 +220,28 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     }
     setState(() {
       _horizon = edited.hasObstructions ? edited : null;
+    });
+  }
+
+  /// Opens the guided 360° phone horizon scanner.
+  Future<void> _scanHorizon() async {
+    final HorizonProfile? scanned = await Navigator.of(context)
+        .push<HorizonProfile>(
+          MaterialPageRoute<HorizonProfile>(
+            builder: (BuildContext _) => HorizonScannerPage(
+              initialProfile: _horizon,
+              siteName: _name.text.trim(),
+              latitudeDeg: _latValue,
+              longitudeDeg: _lonValue,
+              elevationM: CoordinateInput.elevation(_elev.text) ?? 0.0,
+            ),
+          ),
+        );
+    if (scanned == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _horizon = scanned.hasObstructions ? scanned : null;
     });
   }
 
@@ -610,33 +636,39 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
               const SizedBox(height: 16),
               Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
               const SizedBox(height: 16),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(l10n.siteHorizonTitle, style: text.labelMedium),
-                        const SizedBox(height: 2),
-                        Text(
-                          _horizon == null
-                              ? l10n.siteHorizonClear
-                              : l10n.siteHorizonSummary(
-                                  _horizon!.maxObstructionDeg.round(),
-                                  _horizon!.meanObstructionDeg.round(),
-                                ),
-                          key: const ValueKey<String>('siteHorizonSummary'),
-                          style: _horizon == null
-                              ? text.bodySmall
-                              : sn.figures(size: 12).copyWith(color: p.accent),
-                        ),
-                      ],
-                    ),
+                  Text(l10n.siteHorizonTitle, style: text.labelMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    _horizon == null
+                        ? l10n.siteHorizonClear
+                        : l10n.siteHorizonSummary(
+                            _horizon!.maxObstructionDeg.round(),
+                            _horizon!.meanObstructionDeg.round(),
+                          ),
+                    key: const ValueKey<String>('siteHorizonSummary'),
+                    style: _horizon == null
+                        ? text.bodySmall
+                        : sn.figures(size: 12).copyWith(color: p.accent),
                   ),
-                  TextButton(
-                    key: const ValueKey<String>('editHorizon'),
-                    onPressed: _editHorizon,
-                    child: Text(l10n.siteHorizonEdit),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: <Widget>[
+                      TextButton(
+                        key: const ValueKey<String>('editHorizon'),
+                        onPressed: _editHorizon,
+                        child: Text(l10n.siteHorizonEdit),
+                      ),
+                      TextButton(
+                        key: const ValueKey<String>('scanHorizon'),
+                        onPressed: _scanHorizon,
+                        child: Text(l10n.horizonScanOpen),
+                      ),
+                    ],
                   ),
                 ],
               ),

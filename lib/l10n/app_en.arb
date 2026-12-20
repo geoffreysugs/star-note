@@ -5938,5 +5938,123 @@
         "type": "String"
       }
     }
+  },
+  "horizonScanOpen": "Scan with phone",
+  "@horizonScanOpen": {
+    "description": "Button label to launch the phone horizon scanner."
+  },
+  "horizonScanTitle": "Horizon scan",
+  "@horizonScanTitle": {
+    "description": "AppBar title of the phone horizon scanner page."
+  },
+  "horizonScanHint": "Hold the phone upright and aim the back along the top edge of trees, buildings, or hills as you turn a full circle.",
+  "@horizonScanHint": {
+    "description": "Brief instructions at the top of the horizon scanner page."
+  },
+  "horizonScanStart": "Start scan",
+  "@horizonScanStart": {
+    "description": "Primary button to begin recording the horizon sweep."
+  },
+  "horizonScanPause": "Pause",
+  "@horizonScanPause": {
+    "description": "Primary button to pause an active horizon sweep."
+  },
+  "horizonScanResume": "Resume scan",
+  "@horizonScanResume": {
+    "description": "Primary button to resume a paused horizon sweep."
+  },
+  "horizonScanRecordPoint": "Record direction",
+  "@horizonScanRecordPoint": {
+    "description": "Button to capture one horizon altitude point at the current aim."
+  },
+  "horizonScanReset": "Reset",
+  "@horizonScanReset": {
+    "description": "Button to clear all scanned horizon samples in the current session."
+  },
+  "horizonScanApply": "Apply",
+  "@horizonScanApply": {
+    "description": "AppBar button to accept the scanned horizon profile."
+  },
+  "horizonScanCoverage": "{covered} / {total} sectors · {percent}%",
+  "@horizonScanCoverage": {
+    "description": "Progress readout showing covered 5-degree azimuth bins and percentage.",
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonScanComplete": "Full 360° horizon recorded. Review the silhouette and tap Apply.",
+  "@horizonScanComplete": {
+    "description": "Status note when all 72 azimuth sectors have been covered."
+  },
+  "horizonScanPartialNote": "{percent}% of the horizon is still unscanned. Remaining gaps will be interpolated smoothly on apply.",
+  "@horizonScanPartialNote": {
+    "description": "Note shown when applying an incomplete fresh horizon scan.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonScanPartialMergeNote": "{percent}% of the horizon was not re-scanned and will keep the existing profile.",
+  "@horizonScanPartialMergeNote": {
+    "description": "Note shown when re-scanning part of an existing horizon profile.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonScanStatusIdle": "Ready to scan",
+  "@horizonScanStatusIdle": {
+    "description": "Scanner state label before recording starts."
+  },
+  "horizonScanStatusRecording": "Recording skyline — turn slowly",
+  "@horizonScanStatusRecording": {
+    "description": "Scanner state label while actively sweeping."
+  },
+  "horizonScanStatusPaused": "Paused",
+  "@horizonScanStatusPaused": {
+    "description": "Scanner state label while paused."
+  },
+  "horizonScanStatusUnreliable": "Compass accuracy is unreliable; recording is paused until calibrated.",
+  "@horizonScanStatusUnreliable": {
+    "description": "Banner shown when unreliable compass readings are skipped during scanning."
+  },
+  "horizonScanUnsupportedTitle": "Live horizon scan requires phone sensors",
+  "@horizonScanUnsupportedTitle": {
+    "description": "Heading shown on devices without gyroscope/compass sensors."
+  },
+  "horizonScanUnsupportedBody": "This device lacks a gyroscope and compass for live scanning. Use the manual sliders below to record sample points, or draw the skyline in the editor.",
+  "@horizonScanUnsupportedBody": {
+    "description": "Explanation shown when live orientation sensors are unavailable."
+  },
+  "horizonScanDialSemantics": "360-degree horizon scan compass dial, {percent} percent covered",
+  "@horizonScanDialSemantics": {
+    "description": "Accessibility label for the circular horizon scan coverage dial.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonScanPanoramaSemantics": "Live scanned horizon silhouette from 0 to 360 degrees azimuth",
+  "@horizonScanPanoramaSemantics": {
+    "description": "Accessibility label for the panoramic silhouette strip on the scanner page."
+  },
+  "horizonScanCurrentAim": "Current aim",
+  "@horizonScanCurrentAim": {
+    "description": "Ledger label for the phone's current azimuth and altitude."
+  },
+  "horizonScanRecordedPeak": "Recorded peak",
+  "@horizonScanRecordedPeak": {
+    "description": "Ledger label for the highest recorded obstruction altitude so far."
   }
 }
