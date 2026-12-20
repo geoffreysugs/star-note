@@ -103,3 +103,4 @@
 - [x] a901117 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正與拆出 T3.6b） [important] → 2026-12-20-a901117.md
 - [x] 2bcb30c 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈） [important] → 2026-12-20-2bcb30c.md
 - [x] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW） → 2026-12-20-d5e04c5.md
+- [ ] 559223c 處理審查 d5e04c5（Windows 選檔濾鏡在地化、SharedListTooLargeException、Windows 路徑測試、Android SAF MIME 放寬）
