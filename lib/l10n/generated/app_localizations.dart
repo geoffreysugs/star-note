@@ -7228,6 +7228,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss notice'**
   String get nlpQueryDismiss;
+
+  /// Short limiting-factor label when a target is behind the site's local horizon obstruction profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by horizon'**
+  String get tonightLimitingHorizon;
+
+  /// Explanation on the target detail page when the dominant limiting factor is the site's horizon obstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by the local horizon profile recorded for this site during this window.'**
+  String get targetLimitExplainHorizon;
+
+  /// Section title for the local horizon obstruction profile in the site editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizon obstruction'**
+  String get siteHorizonTitle;
+
+  /// Summary shown when a site has no horizon obstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear horizon (0°)'**
+  String get siteHorizonClear;
+
+  /// Compact summary of a site's horizon obstruction profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {maxDeg}° · Mean {meanDeg}°'**
+  String siteHorizonSummary(int maxDeg, int meanDeg);
+
+  /// Button label opening the horizon obstruction editor from the site editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit horizon'**
+  String get siteHorizonEdit;
+
+  /// Short tag on a site row in the locations list indicating a custom horizon profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizon ≤{maxDeg}°'**
+  String siteHorizonTag(int maxDeg);
+
+  /// AppBar title for the horizon profile editor page.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizon obstruction'**
+  String get horizonEditorTitle;
+
+  /// Plain-language instructions above the interactive horizon profile canvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart to trace buildings, trees, or ridges. Targets below the line are excluded from scoring and scheduling.'**
+  String get horizonEditorHint;
+
+  /// Primary action button in the horizon editor to keep the edited profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get horizonEditorApply;
+
+  /// Button to undo the last stroke or preset change in the horizon editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get horizonEditorUndo;
+
+  /// Button to reset the horizon profile to 0° all around.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear (0°)'**
+  String get horizonEditorClear;
+
+  /// Preset button setting a uniform horizon obstruction altitude all around.
+  ///
+  /// In en, this message translates to:
+  /// **'Uniform {deg}°'**
+  String horizonEditorPresetFlat(int deg);
+
+  /// Live pointer readout showing azimuth, compass direction, and obstruction altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Azimuth {azDeg}° ({dir}) · Obstruction {altDeg}°'**
+  String horizonEditorReadout(int azDeg, String dir, int altDeg);
+
+  /// Summary statistics for the current horizon profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {maxDeg}° · Mean {meanDeg}° · Obstructed {percent}%'**
+  String horizonEditorSummary(int maxDeg, int meanDeg, int percent);
+
+  /// Heading for the 8-direction numeric sector adjustment controls.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass sector adjustments (45°)'**
+  String get horizonEditorSectorsTitle;
+
+  /// Accessibility label for the interactive horizon drawing canvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive horizon profile chart from 0 to 360 degrees azimuth and 0 to 90 degrees altitude'**
+  String get horizonEditorChartSemantics;
+
+  /// Tooltip/semantic label for decreasing a compass sector's obstruction by 5 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower {dir} by 5 degrees'**
+  String horizonEditorDecreaseSector(String dir);
+
+  /// Tooltip/semantic label for increasing a compass sector's obstruction by 5 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise {dir} by 5 degrees'**
+  String horizonEditorIncreaseSector(String dir);
 }
 
 class _AppLocalizationsDelegate

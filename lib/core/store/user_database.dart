@@ -68,6 +68,10 @@ class UserSites extends Table {
   BoolColumn get timeZoneManual =>
       boolean().withDefault(const Constant<bool>(false))();
   TextColumn get unknownTimeZoneId => text().nullable()();
+
+  /// Optional JSON-encoded [HorizonProfile] (azimuth → obstruction altitude).
+  TextColumn get horizonJson => text().nullable()();
+
   IntColumn get sortOrder => integer().withDefault(const Constant<int>(0))();
 
   /// Last modification timestamp in UTC epoch milliseconds.
@@ -267,7 +271,7 @@ class UserDatabase extends _$UserDatabase {
   static const String fileName = 'user.sqlite';
 
   /// Current schema version stored in `PRAGMA user_version`.
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   /// Primary key of the singleton display settings record.
   static const String defaultDisplayId = 'default';
@@ -300,8 +304,13 @@ class UserDatabase extends _$UserDatabase {
       }
       if (from < 1) {
         await m.createAll();
-      } else if (from < 2) {
-        await m.createTable(userJournalEntries);
+      } else {
+        if (from < 2) {
+          await m.createTable(userJournalEntries);
+        }
+        if (from < 3) {
+          await m.addColumn(userSites, userSites.horizonJson);
+        }
       }
       if (from < 2) {
         await _createJournalIndexes();

@@ -4159,4 +4159,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nlpQueryDismiss => 'Dismiss notice';
+
+  @override
+  String get tonightLimitingHorizon => 'Blocked by horizon';
+
+  @override
+  String get targetLimitExplainHorizon =>
+      'Blocked by the local horizon profile recorded for this site during this window.';
+
+  @override
+  String get siteHorizonTitle => 'Horizon obstruction';
+
+  @override
+  String get siteHorizonClear => 'Clear horizon (0°)';
+
+  @override
+  String siteHorizonSummary(int maxDeg, int meanDeg) {
+    return 'Max $maxDeg° · Mean $meanDeg°';
+  }
+
+  @override
+  String get siteHorizonEdit => 'Edit horizon';
+
+  @override
+  String siteHorizonTag(int maxDeg) {
+    return 'Horizon ≤$maxDeg°';
+  }
+
+  @override
+  String get horizonEditorTitle => 'Horizon obstruction';
+
+  @override
+  String get horizonEditorHint =>
+      'Drag across the chart to trace buildings, trees, or ridges. Targets below the line are excluded from scoring and scheduling.';
+
+  @override
+  String get horizonEditorApply => 'Apply';
+
+  @override
+  String get horizonEditorUndo => 'Undo';
+
+  @override
+  String get horizonEditorClear => 'Clear (0°)';
+
+  @override
+  String horizonEditorPresetFlat(int deg) {
+    return 'Uniform $deg°';
+  }
+
+  @override
+  String horizonEditorReadout(int azDeg, String dir, int altDeg) {
+    return 'Azimuth $azDeg° ($dir) · Obstruction $altDeg°';
+  }
+
+  @override
+  String horizonEditorSummary(int maxDeg, int meanDeg, int percent) {
+    return 'Max $maxDeg° · Mean $meanDeg° · Obstructed $percent%';
+  }
+
+  @override
+  String get horizonEditorSectorsTitle => 'Compass sector adjustments (45°)';
+
+  @override
+  String get horizonEditorChartSemantics =>
+      'Interactive horizon profile chart from 0 to 360 degrees azimuth and 0 to 90 degrees altitude';
+
+  @override
+  String horizonEditorDecreaseSector(String dir) {
+    return 'Lower $dir by 5 degrees';
+  }
+
+  @override
+  String horizonEditorIncreaseSector(String dir) {
+    return 'Raise $dir by 5 degrees';
+  }
 }

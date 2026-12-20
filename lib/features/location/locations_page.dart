@@ -200,6 +200,13 @@ class _SiteRow extends StatelessWidget {
                                 color: p.accent,
                               ),
                             ),
+                          if (site.hasHorizon)
+                            Text(
+                              l10n.siteHorizonTag(
+                                site.horizon!.maxObstructionDeg.round(),
+                              ),
+                              style: sn.figures(size: 11, muted: true),
+                            ),
                         ],
                       ),
                       const SizedBox(height: 4),

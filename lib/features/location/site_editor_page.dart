@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/geo/coordinate_input.dart';
 import '../../core/geo/device_location.dart';
+import '../../core/geo/horizon_profile.dart';
 import '../../core/geo/map_tiles.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
@@ -13,6 +14,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'horizon_editor_page.dart';
 import 'map_picker_page.dart';
 import 'place_search_page.dart';
 import 'site_controller.dart';
@@ -39,7 +41,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
   late final TextEditingController _lon;
   late final TextEditingController _elev;
   late final TextEditingController _zone;
+  late final ScrollController _scroll;
   late bool _manual;
+  HorizonProfile? _horizon;
 
   TimeZoneGrid? _grid;
   bool _gridRequested = false;
@@ -65,7 +69,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       text: s == null ? '' : s.elevationM.round().toString(),
     );
     _zone = TextEditingController(text: s?.timeZoneId ?? '');
+    _scroll = ScrollController();
     _manual = s?.timeZoneManual ?? false;
+    _horizon = s?.horizon;
   }
 
   @override
@@ -94,6 +100,7 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     ]) {
       c.dispose();
     }
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -191,6 +198,25 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       _lon.text = CoordinateInput.plain(picked.longitudeDeg);
     });
     messenger.showSnackBar(SnackBar(content: Text(l10n.mapPicked)));
+  }
+
+  /// Opens the interactive panoramic horizon obstruction editor.
+  Future<void> _editHorizon() async {
+    final HorizonProfile? edited = await Navigator.of(context)
+        .push<HorizonProfile>(
+          MaterialPageRoute<HorizonProfile>(
+            builder: (BuildContext _) => HorizonEditorPage(
+              initialProfile: _horizon,
+              siteName: _name.text.trim(),
+            ),
+          ),
+        );
+    if (edited == null || !mounted) {
+      return;
+    }
+    setState(() {
+      _horizon = edited.hasObstructions ? edited : null;
+    });
   }
 
   /// Reads one on-demand GPS fix after explaining why location is needed.
@@ -314,7 +340,12 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     final NavigatorState nav = Navigator.of(context);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _showErrors = true);
-    if (_errors(l10n).isNotEmpty) {
+    final Map<SiteField, String> errors = _errors(l10n);
+    if (errors.isNotEmpty) {
+      if (_scroll.hasClients &&
+          errors.keys.any((SiteField f) => f != SiteField.timeZone)) {
+        _scroll.jumpTo(0);
+      }
       return;
     }
     setState(() => _saving = true);
@@ -333,6 +364,7 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       elevationM: CoordinateInput.elevation(_elev.text)!,
       timeZoneId: _zoneValue!,
       timeZoneManual: _manual,
+      horizon: _horizon,
     );
     try {
       await sites.put(site);
@@ -446,6 +478,7 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: ListView(
+            controller: _scroll,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
             children: <Widget>[
               Wrap(
@@ -575,6 +608,46 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
                 field(SiteField.timeZone, _zone, l10n.siteTimeZoneField),
               ],
               const SizedBox(height: 16),
+              Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
+              const SizedBox(height: 16),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(l10n.siteHorizonTitle, style: text.labelMedium),
+                        const SizedBox(height: 2),
+                        Text(
+                          _horizon == null
+                              ? l10n.siteHorizonClear
+                              : l10n.siteHorizonSummary(
+                                  _horizon!.maxObstructionDeg.round(),
+                                  _horizon!.meanObstructionDeg.round(),
+                                ),
+                          key: const ValueKey<String>('siteHorizonSummary'),
+                          style: _horizon == null
+                              ? text.bodySmall
+                              : sn.figures(size: 12).copyWith(color: p.accent),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    key: const ValueKey<String>('editHorizon'),
+                    onPressed: _editHorizon,
+                    child: Text(l10n.siteHorizonEdit),
+                  ),
+                ],
+              ),
+              if (_horizon != null) ...<Widget>[
+                const SizedBox(height: 8),
+                HorizonProfilePreview(
+                  key: const ValueKey<String>('siteHorizonPreview'),
+                  profile: _horizon!,
+                ),
+              ],
+              const SizedBox(height: 20),
               Align(
                 alignment: Alignment.centerLeft,
                 child: FilledButton(

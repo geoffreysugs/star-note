@@ -98,6 +98,17 @@ class $UserSitesTable extends UserSites
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _horizonJsonMeta = const VerificationMeta(
+    'horizonJson',
+  );
+  @override
+  late final GeneratedColumn<String> horizonJson = GeneratedColumn<String>(
+    'horizon_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sortOrderMeta = const VerificationMeta(
     'sortOrder',
   );
@@ -142,6 +153,7 @@ class $UserSitesTable extends UserSites
     timeZoneId,
     timeZoneManual,
     unknownTimeZoneId,
+    horizonJson,
     sortOrder,
     updatedAt,
     deletedAt,
@@ -230,6 +242,15 @@ class $UserSitesTable extends UserSites
         ),
       );
     }
+    if (data.containsKey('horizon_json')) {
+      context.handle(
+        _horizonJsonMeta,
+        horizonJson.isAcceptableOrUnknown(
+          data['horizon_json']!,
+          _horizonJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('sort_order')) {
       context.handle(
         _sortOrderMeta,
@@ -291,6 +312,10 @@ class $UserSitesTable extends UserSites
         DriftSqlType.string,
         data['${effectivePrefix}unknown_time_zone_id'],
       ),
+      horizonJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}horizon_json'],
+      ),
       sortOrder: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
@@ -321,6 +346,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
   final String timeZoneId;
   final bool timeZoneManual;
   final String? unknownTimeZoneId;
+
+  /// Optional JSON-encoded [HorizonProfile] (azimuth → obstruction altitude).
+  final String? horizonJson;
   final int sortOrder;
 
   /// Last modification timestamp in UTC epoch milliseconds.
@@ -337,6 +365,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     required this.timeZoneId,
     required this.timeZoneManual,
     this.unknownTimeZoneId,
+    this.horizonJson,
     required this.sortOrder,
     required this.updatedAt,
     this.deletedAt,
@@ -353,6 +382,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     map['time_zone_manual'] = Variable<bool>(timeZoneManual);
     if (!nullToAbsent || unknownTimeZoneId != null) {
       map['unknown_time_zone_id'] = Variable<String>(unknownTimeZoneId);
+    }
+    if (!nullToAbsent || horizonJson != null) {
+      map['horizon_json'] = Variable<String>(horizonJson);
     }
     map['sort_order'] = Variable<int>(sortOrder);
     map['updated_at'] = Variable<int>(updatedAt);
@@ -374,6 +406,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       unknownTimeZoneId: unknownTimeZoneId == null && nullToAbsent
           ? const Value.absent()
           : Value(unknownTimeZoneId),
+      horizonJson: horizonJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(horizonJson),
       sortOrder: Value(sortOrder),
       updatedAt: Value(updatedAt),
       deletedAt: deletedAt == null && nullToAbsent
@@ -398,6 +433,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       unknownTimeZoneId: serializer.fromJson<String?>(
         json['unknownTimeZoneId'],
       ),
+      horizonJson: serializer.fromJson<String?>(json['horizonJson']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
@@ -415,6 +451,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       'timeZoneId': serializer.toJson<String>(timeZoneId),
       'timeZoneManual': serializer.toJson<bool>(timeZoneManual),
       'unknownTimeZoneId': serializer.toJson<String?>(unknownTimeZoneId),
+      'horizonJson': serializer.toJson<String?>(horizonJson),
       'sortOrder': serializer.toJson<int>(sortOrder),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'deletedAt': serializer.toJson<int?>(deletedAt),
@@ -430,6 +467,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     String? timeZoneId,
     bool? timeZoneManual,
     Value<String?> unknownTimeZoneId = const Value.absent(),
+    Value<String?> horizonJson = const Value.absent(),
     int? sortOrder,
     int? updatedAt,
     Value<int?> deletedAt = const Value.absent(),
@@ -444,6 +482,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     unknownTimeZoneId: unknownTimeZoneId.present
         ? unknownTimeZoneId.value
         : this.unknownTimeZoneId,
+    horizonJson: horizonJson.present ? horizonJson.value : this.horizonJson,
     sortOrder: sortOrder ?? this.sortOrder,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -470,6 +509,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       unknownTimeZoneId: data.unknownTimeZoneId.present
           ? data.unknownTimeZoneId.value
           : this.unknownTimeZoneId,
+      horizonJson: data.horizonJson.present
+          ? data.horizonJson.value
+          : this.horizonJson,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
@@ -487,6 +529,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
           ..write('timeZoneId: $timeZoneId, ')
           ..write('timeZoneManual: $timeZoneManual, ')
           ..write('unknownTimeZoneId: $unknownTimeZoneId, ')
+          ..write('horizonJson: $horizonJson, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt')
@@ -504,6 +547,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     timeZoneId,
     timeZoneManual,
     unknownTimeZoneId,
+    horizonJson,
     sortOrder,
     updatedAt,
     deletedAt,
@@ -520,6 +564,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
           other.timeZoneId == this.timeZoneId &&
           other.timeZoneManual == this.timeZoneManual &&
           other.unknownTimeZoneId == this.unknownTimeZoneId &&
+          other.horizonJson == this.horizonJson &&
           other.sortOrder == this.sortOrder &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt);
@@ -534,6 +579,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
   final Value<String> timeZoneId;
   final Value<bool> timeZoneManual;
   final Value<String?> unknownTimeZoneId;
+  final Value<String?> horizonJson;
   final Value<int> sortOrder;
   final Value<int> updatedAt;
   final Value<int?> deletedAt;
@@ -547,6 +593,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     this.timeZoneId = const Value.absent(),
     this.timeZoneManual = const Value.absent(),
     this.unknownTimeZoneId = const Value.absent(),
+    this.horizonJson = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
@@ -561,6 +608,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     required String timeZoneId,
     this.timeZoneManual = const Value.absent(),
     this.unknownTimeZoneId = const Value.absent(),
+    this.horizonJson = const Value.absent(),
     this.sortOrder = const Value.absent(),
     required int updatedAt,
     this.deletedAt = const Value.absent(),
@@ -581,6 +629,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     Expression<String>? timeZoneId,
     Expression<bool>? timeZoneManual,
     Expression<String>? unknownTimeZoneId,
+    Expression<String>? horizonJson,
     Expression<int>? sortOrder,
     Expression<int>? updatedAt,
     Expression<int>? deletedAt,
@@ -595,6 +644,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
       if (timeZoneId != null) 'time_zone_id': timeZoneId,
       if (timeZoneManual != null) 'time_zone_manual': timeZoneManual,
       if (unknownTimeZoneId != null) 'unknown_time_zone_id': unknownTimeZoneId,
+      if (horizonJson != null) 'horizon_json': horizonJson,
       if (sortOrder != null) 'sort_order': sortOrder,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
@@ -611,6 +661,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     Value<String>? timeZoneId,
     Value<bool>? timeZoneManual,
     Value<String?>? unknownTimeZoneId,
+    Value<String?>? horizonJson,
     Value<int>? sortOrder,
     Value<int>? updatedAt,
     Value<int?>? deletedAt,
@@ -625,6 +676,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
       timeZoneId: timeZoneId ?? this.timeZoneId,
       timeZoneManual: timeZoneManual ?? this.timeZoneManual,
       unknownTimeZoneId: unknownTimeZoneId ?? this.unknownTimeZoneId,
+      horizonJson: horizonJson ?? this.horizonJson,
       sortOrder: sortOrder ?? this.sortOrder,
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
@@ -659,6 +711,9 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     if (unknownTimeZoneId.present) {
       map['unknown_time_zone_id'] = Variable<String>(unknownTimeZoneId.value);
     }
+    if (horizonJson.present) {
+      map['horizon_json'] = Variable<String>(horizonJson.value);
+    }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
@@ -685,6 +740,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
           ..write('timeZoneId: $timeZoneId, ')
           ..write('timeZoneManual: $timeZoneManual, ')
           ..write('unknownTimeZoneId: $unknownTimeZoneId, ')
+          ..write('horizonJson: $horizonJson, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
@@ -4628,6 +4684,7 @@ typedef $$UserSitesTableCreateCompanionBuilder = UserSitesCompanion Function({
   required String timeZoneId,
   Value<bool> timeZoneManual,
   Value<String?> unknownTimeZoneId,
+  Value<String?> horizonJson,
   Value<int> sortOrder,
   required int updatedAt,
   Value<int?> deletedAt,
@@ -4642,6 +4699,7 @@ typedef $$UserSitesTableUpdateCompanionBuilder = UserSitesCompanion Function({
   Value<String> timeZoneId,
   Value<bool> timeZoneManual,
   Value<String?> unknownTimeZoneId,
+  Value<String?> horizonJson,
   Value<int> sortOrder,
   Value<int> updatedAt,
   Value<int?> deletedAt,
@@ -4694,6 +4752,11 @@ class $$UserSitesTableFilterComposer
 
   ColumnFilters<String> get unknownTimeZoneId => $composableBuilder(
     column: $table.unknownTimeZoneId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get horizonJson => $composableBuilder(
+    column: $table.horizonJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4762,6 +4825,11 @@ class $$UserSitesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get horizonJson => $composableBuilder(
+    column: $table.horizonJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
@@ -4823,6 +4891,11 @@ class $$UserSitesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get horizonJson => $composableBuilder(
+    column: $table.horizonJson,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
@@ -4872,6 +4945,7 @@ class $$UserSitesTableTableManager
                 Value<String> timeZoneId = const Value.absent(),
                 Value<bool> timeZoneManual = const Value.absent(),
                 Value<String?> unknownTimeZoneId = const Value.absent(),
+                Value<String?> horizonJson = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
@@ -4885,6 +4959,7 @@ class $$UserSitesTableTableManager
                 timeZoneId: timeZoneId,
                 timeZoneManual: timeZoneManual,
                 unknownTimeZoneId: unknownTimeZoneId,
+                horizonJson: horizonJson,
                 sortOrder: sortOrder,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
@@ -4900,6 +4975,7 @@ class $$UserSitesTableTableManager
                 required String timeZoneId,
                 Value<bool> timeZoneManual = const Value.absent(),
                 Value<String?> unknownTimeZoneId = const Value.absent(),
+                Value<String?> horizonJson = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 required int updatedAt,
                 Value<int?> deletedAt = const Value.absent(),
@@ -4913,6 +4989,7 @@ class $$UserSitesTableTableManager
                 timeZoneId: timeZoneId,
                 timeZoneManual: timeZoneManual,
                 unknownTimeZoneId: unknownTimeZoneId,
+                horizonJson: horizonJson,
                 sortOrder: sortOrder,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,

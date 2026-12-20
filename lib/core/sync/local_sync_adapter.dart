@@ -503,6 +503,7 @@ class LocalSyncAdapter {
             unknownTimeZoneId: Value<String?>(
               _optString(p, 'unknownTimeZoneId'),
             ),
+            horizonJson: Value<String?>(_optString(p, 'horizonJson')),
             sortOrder: Value<int>(_optInt(p, 'sortOrder') ?? 0),
             updatedAt: Value<int>(record.updatedAtMs),
             deletedAt: const Value<int?>(null),
@@ -807,6 +808,7 @@ class LocalSyncAdapter {
                 'timeZoneManual': row.timeZoneManual,
                 if (row.unknownTimeZoneId != null)
                   'unknownTimeZoneId': row.unknownTimeZoneId,
+                if (row.horizonJson != null) 'horizonJson': row.horizonJson,
                 'sortOrder': row.sortOrder,
               },
       );

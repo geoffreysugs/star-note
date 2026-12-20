@@ -172,6 +172,7 @@ abstract final class TonightFormat {
   ) => switch (factor) {
     LimitingFactor.none => null,
     LimitingFactor.altitude => l10n.tonightLimitingAltitude,
+    LimitingFactor.horizon => l10n.tonightLimitingHorizon,
     LimitingFactor.twilight => l10n.tonightLimitingTwilight,
     LimitingFactor.moonlight => l10n.tonightLimitingMoonlight,
     LimitingFactor.skyBrightness => l10n.tonightLimitingSky,
@@ -589,6 +590,7 @@ abstract final class TonightFormat {
   ) => switch (factor) {
     LimitingFactor.none => null,
     LimitingFactor.altitude => l10n.targetLimitExplainAltitude,
+    LimitingFactor.horizon => l10n.targetLimitExplainHorizon,
     LimitingFactor.twilight => l10n.targetLimitExplainTwilight,
     LimitingFactor.moonlight => l10n.targetLimitExplainMoonlight,
     LimitingFactor.skyBrightness => l10n.targetLimitExplainSky,

@@ -3923,6 +3923,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nlpQueryDismiss => '關閉提示';
+
+  @override
+  String get tonightLimitingHorizon => '地平線遮蔽';
+
+  @override
+  String get targetLimitExplainHorizon => '這段時間落在這個地點設定的地平線遮蔽輪廓後方，需等目標升高避開遮蔽物。';
+
+  @override
+  String get siteHorizonTitle => '地平線遮蔽';
+
+  @override
+  String get siteHorizonClear => '無遮蔽（0°）';
+
+  @override
+  String siteHorizonSummary(int maxDeg, int meanDeg) {
+    return '最高 $maxDeg° · 平均 $meanDeg°';
+  }
+
+  @override
+  String get siteHorizonEdit => '編輯地平線輪廓';
+
+  @override
+  String siteHorizonTag(int maxDeg) {
+    return '遮蔽 ≤$maxDeg°';
+  }
+
+  @override
+  String get horizonEditorTitle => '地平線遮蔽編輯';
+
+  @override
+  String get horizonEditorHint => '在圖上拖曳畫出建築、樹木或山脊的高度。落在輪廓線下方的時段會自動從評分與排程中排除。';
+
+  @override
+  String get horizonEditorApply => '套用';
+
+  @override
+  String get horizonEditorUndo => '復原';
+
+  @override
+  String get horizonEditorClear => '清除 (0°)';
+
+  @override
+  String horizonEditorPresetFlat(int deg) {
+    return '全周 $deg°';
+  }
+
+  @override
+  String horizonEditorReadout(int azDeg, String dir, int altDeg) {
+    return '方位 $azDeg°（$dir）· 遮蔽高度 $altDeg°';
+  }
+
+  @override
+  String horizonEditorSummary(int maxDeg, int meanDeg, int percent) {
+    return '最高 $maxDeg° · 平均 $meanDeg° · 遮蔽範圍 $percent%';
+  }
+
+  @override
+  String get horizonEditorSectorsTitle => '八方位快速微調（各 45°）';
+
+  @override
+  String get horizonEditorChartSemantics =>
+      '互動式地平線輪廓圖，方位角 0 到 360 度、遮蔽高度 0 到 90 度';
+
+  @override
+  String horizonEditorDecreaseSector(String dir) {
+    return '$dir方遮蔽降低 5 度';
+  }
+
+  @override
+  String horizonEditorIncreaseSector(String dir) {
+    return '$dir方遮蔽提高 5 度';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7843,4 +7915,76 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get nlpQueryDismiss => '關閉提示';
+
+  @override
+  String get tonightLimitingHorizon => '地平線遮蔽';
+
+  @override
+  String get targetLimitExplainHorizon => '這段時間落在這個地點設定的地平線遮蔽輪廓後方，需等目標升高避開遮蔽物。';
+
+  @override
+  String get siteHorizonTitle => '地平線遮蔽';
+
+  @override
+  String get siteHorizonClear => '無遮蔽（0°）';
+
+  @override
+  String siteHorizonSummary(int maxDeg, int meanDeg) {
+    return '最高 $maxDeg° · 平均 $meanDeg°';
+  }
+
+  @override
+  String get siteHorizonEdit => '編輯地平線輪廓';
+
+  @override
+  String siteHorizonTag(int maxDeg) {
+    return '遮蔽 ≤$maxDeg°';
+  }
+
+  @override
+  String get horizonEditorTitle => '地平線遮蔽編輯';
+
+  @override
+  String get horizonEditorHint => '在圖上拖曳畫出建築、樹木或山脊的高度。落在輪廓線下方的時段會自動從評分與排程中排除。';
+
+  @override
+  String get horizonEditorApply => '套用';
+
+  @override
+  String get horizonEditorUndo => '復原';
+
+  @override
+  String get horizonEditorClear => '清除 (0°)';
+
+  @override
+  String horizonEditorPresetFlat(int deg) {
+    return '全周 $deg°';
+  }
+
+  @override
+  String horizonEditorReadout(int azDeg, String dir, int altDeg) {
+    return '方位 $azDeg°（$dir）· 遮蔽高度 $altDeg°';
+  }
+
+  @override
+  String horizonEditorSummary(int maxDeg, int meanDeg, int percent) {
+    return '最高 $maxDeg° · 平均 $meanDeg° · 遮蔽範圍 $percent%';
+  }
+
+  @override
+  String get horizonEditorSectorsTitle => '八方位快速微調（各 45°）';
+
+  @override
+  String get horizonEditorChartSemantics =>
+      '互動式地平線輪廓圖，方位角 0 到 360 度、遮蔽高度 0 到 90 度';
+
+  @override
+  String horizonEditorDecreaseSector(String dir) {
+    return '$dir方遮蔽降低 5 度';
+  }
+
+  @override
+  String horizonEditorIncreaseSector(String dir) {
+    return '$dir方遮蔽提高 5 度';
+  }
 }

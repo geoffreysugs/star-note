@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.8〔簡單〕Windows 地平線遮蔽編輯
+- **地平線資料模型與持久化（`lib/core/geo/horizon_profile.dart`、`observing_site.dart`、`lib/core/store/`、`lib/core/sync/`）**：
+  - 新增 `HorizonProfile`（72 格每 5° 方位角取樣、`0°..90°` 遮蔽高度、線性內插並無縫跨 355°→0°、全景筆畫段繪製 `withPanoramicSegment`、八方位 45° 快速設定 `withCompassSector`、`fromPoints` 與嚴格版本化 JSON 序列化）。
+  - `ObservingSite` 新增選用 `horizon` 欄位（全 0° 自動正規化為 `null` 維持既有 JSON 相容性與同步指紋穩定）；`UserDatabase` 升級 `schemaVersion = 3` 並補齊 v2→v3 遷移新增 `user_sites.horizon_json` 欄位，`DatabaseSiteStore` 與 `LocalSyncAdapter` 完整讀寫與同步。
+- **評分與排程排除遮蔽時段（`lib/core/sky/observability.dart`、`lib/core/plan/tonight_plan.dart`、`lib/core/spectrum/spectrum_plan.dart`、`lib/features/tonight/tonight_format.dart`）**：
+  - `ObservabilityModel.score` 新增可選 `horizonAltitudeDeg` 參數與 `LimitingFactor.horizon`；目標仰角低於或等於該方位遮蔽高度時評分為 0、限制因素標記為 `LimitingFactor.horizon`。
+  - `TonightPlanner.build`（太陽系與深空／亮星）與 `SpectrumPlanner.build` 依 `site.horizon` 逐時刻查詢遮蔽高度，自動從可見時段與 `NightScheduler` 整晚排程中排除被遮蔽時段。
+- **互動式地平線遮蔽編輯頁與地點整合（`lib/features/location/horizon_editor_page.dart`、`site_editor_page.dart`、`locations_page.dart`、`lib/l10n/`）**：
+  - 新增 `HorizonEditorPage`：全景 `0°–360° × 0°–90°` 細線座標格網畫布，支援滑鼠／觸控直接拖曳或點擊繪製遮蔽輪廓、即時方位／仰角讀數、最多 25 步復原、清除 (0°)、全周 15°／30° 預設與八方位 ±5° 微調（兼顧鍵盤與無障礙操作）。
+  - `SiteEditorPage` 加入「地平線遮蔽」區塊與即時縮圖預覽 `HorizonProfilePreview`（並於頂部欄位驗證失敗時捲回頂部顯示錯誤）；`LocationsPage` 於有設定遮蔽之地點列顯示精簡遮蔽標籤。
+  - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 19 組鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階層次清楚（細線格網、`p.surface` 底色、`p.muted` 透明剪影填色，無漸層陰影）。
+  - [x] 僅單一黃銅強調色（地平線輪廓線、套用按鈕與非零遮蔽數值）。
+  - [x] 無純裝飾元素，畫布與縮圖完全對應真實 72 格方位角數據。
+  - [x] 方位角、遮蔽度數與百分比全數使用等寬字體（`StarNoteTheme.figures`）。
+  - [x] 風格似天文台儀器刻度表，不似 AI 套版。
+  - [x] 紅光模式零綠藍逐像素驗證通過（`horizon_editor_page_test.dart`）。
+  - [x] 360dp／145% 字級（中英雙語）與 1440px 桌機皆通過無溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1077 項全過（新增 15 項：`horizon_profile_test.dart` 12 項、`horizon_editor_page_test.dart` 3 項）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.9`〔簡單〕手機指天（`T4.6`／`T4.7` 屬 `〔支線:content〕`）。
+
 ## 2026-12-21 — T4.5 自然語言輸入
 - **自然語言解析核心（`lib/core/nlp/`）**：
   - `nlp_models.dart` 定義 `ObservingModuleIntent`（`nightSky`／`solar`／`spectrum`）、`TimeOfDayIntent`、`ParseSource`、`ParseConfidence`、`ParsedObservingQuery`、`PlaceResolutionSource`、`QueryResolutionStatus` 與 `ResolvedObservingQuery`。

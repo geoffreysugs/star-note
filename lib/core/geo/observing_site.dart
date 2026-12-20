@@ -1,5 +1,6 @@
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
+import 'horizon_profile.dart';
 import 'time_zone_grid.dart';
 import 'time_zone_rules.dart';
 
@@ -23,10 +24,12 @@ class ObservingSite {
     required this.timeZoneId,
     this.timeZoneManual = false,
     String? unknownTimeZoneId,
+    HorizonProfile? horizon,
   }) : unknownTimeZoneId =
            (unknownTimeZoneId == null || unknownTimeZoneId.isEmpty)
            ? null
-           : unknownTimeZoneId {
+           : unknownTimeZoneId,
+       horizon = (horizon != null && horizon.hasObstructions) ? horizon : null {
     final SiteProblem? problem = validate(
       name: name,
       latitudeDeg: latitudeDeg,
@@ -70,6 +73,10 @@ class ObservingSite {
         'site field "unknownTimeZone" is missing or mistyped',
       );
     }
+    final Object? rawHorizon = json['horizon'];
+    final HorizonProfile? horizon = rawHorizon == null
+        ? null
+        : HorizonProfile.fromJson(rawHorizon);
     return fromStoredFields(
       id: id,
       name: name,
@@ -79,6 +86,7 @@ class ObservingSite {
       timeZoneId: storedZone,
       timeZoneManual: manual,
       unknownTimeZoneId: rawUnknown as String?,
+      horizon: horizon,
       onZoneReplaced: onZoneReplaced,
     );
   }
@@ -97,6 +105,7 @@ class ObservingSite {
     required String timeZoneId,
     required bool timeZoneManual,
     String? unknownTimeZoneId,
+    HorizonProfile? horizon,
     ZoneReplaced? onZoneReplaced,
   }) {
     final String storedZone = timeZoneId;
@@ -137,6 +146,7 @@ class ObservingSite {
       timeZoneId: zone,
       timeZoneManual: zoneKnown && unverifiedUnknown == null && timeZoneManual,
       unknownTimeZoneId: unverifiedUnknown,
+      horizon: horizon,
     );
     if (unverifiedUnknown != null) {
       onZoneReplaced?.call(site, unverifiedUnknown);
@@ -181,6 +191,13 @@ class ObservingSite {
   /// a later tz update knows it).
   final String? unknownTimeZoneId;
 
+  /// Optional local horizon obstruction profile (azimuth → altitude).
+  /// `null` means a clear 0° horizon all around.
+  final HorizonProfile? horizon;
+
+  /// True when this site defines a non-zero horizon obstruction profile.
+  bool get hasHorizon => horizon != null && horizon!.hasObstructions;
+
   /// The first problem with these values, or null if a site can be built.
   static SiteProblem? validate({
     required String name,
@@ -220,6 +237,7 @@ class ObservingSite {
     String? timeZoneId,
     bool? timeZoneManual,
     Object? unknownTimeZoneId = _keep,
+    Object? horizon = _keep,
   }) => ObservingSite(
     id: id,
     name: name ?? this.name,
@@ -231,6 +249,9 @@ class ObservingSite {
     unknownTimeZoneId: identical(unknownTimeZoneId, _keep)
         ? this.unknownTimeZoneId
         : unknownTimeZoneId as String?,
+    horizon: identical(horizon, _keep)
+        ? this.horizon
+        : horizon as HorizonProfile?,
   );
 
   Map<String, Object> toJson() => <String, Object>{
@@ -242,6 +263,8 @@ class ObservingSite {
     'timeZone': timeZoneId,
     'timeZoneManual': timeZoneManual,
     'unknownTimeZone': ?unknownTimeZoneId,
+    if (horizon != null && horizon!.hasObstructions)
+      'horizon': horizon!.toJson(),
   };
 
   @override
@@ -254,7 +277,8 @@ class ObservingSite {
       other.elevationM == elevationM &&
       other.timeZoneId == timeZoneId &&
       other.timeZoneManual == timeZoneManual &&
-      other.unknownTimeZoneId == unknownTimeZoneId;
+      other.unknownTimeZoneId == unknownTimeZoneId &&
+      other.horizon == horizon;
 
   @override
   int get hashCode => Object.hash(
@@ -266,6 +290,7 @@ class ObservingSite {
     timeZoneId,
     timeZoneManual,
     unknownTimeZoneId,
+    horizon,
   );
 
   @override

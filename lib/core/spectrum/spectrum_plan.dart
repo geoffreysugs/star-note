@@ -16,6 +16,7 @@ import '../astro/twilight_phases.dart';
 import '../astro/types.dart';
 import '../data/catalog_database.dart';
 import '../equipment/equipment_profile.dart';
+import '../geo/horizon_profile.dart';
 import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
 import '../plan/night_schedule.dart' show NightGrid;
@@ -374,6 +375,7 @@ abstract final class SpectrumPlanner {
         isDark: isDark,
         limits: limits,
         minAltitudeDeg: minAltitudeDeg,
+        horizon: site.horizon,
         preferCleanSpectrum: true,
       );
       final List<PlannedSpectrumTarget> feasible = <PlannedSpectrumTarget>[
@@ -405,6 +407,7 @@ abstract final class SpectrumPlanner {
       isDark: isDark,
       limits: limits,
       minAltitudeDeg: minAltitudeDeg,
+      horizon: site.horizon,
       preferCleanSpectrum: false,
     );
     int filteredOut = 0;
@@ -440,6 +443,7 @@ abstract final class SpectrumPlanner {
       isDark: isDark,
       limits: limits,
       minAltitudeDeg: minAltitudeDeg,
+      horizon: site.horizon,
       preferCleanSpectrum: false,
     );
     final List<PlannedSpectrumTarget> selectedEmission =
@@ -490,6 +494,7 @@ abstract final class SpectrumPlanner {
     required SpectralLimits limits,
     required double minAltitudeDeg,
     required bool preferCleanSpectrum,
+    HorizonProfile? horizon,
   }) {
     if (targets.isEmpty) {
       return const <PlannedSpectrumTarget>[];
@@ -524,6 +529,7 @@ abstract final class SpectrumPlanner {
 
       double peakDarkAlt = -90;
       int peakDarkIdx = -1;
+      bool anyClearAboveMin = false;
       int bestIdx = 0;
       double bestScore = -1;
       double bestLimit = double.negativeInfinity;
@@ -538,6 +544,15 @@ abstract final class SpectrumPlanner {
         if (alt > peakDarkAlt) {
           peakDarkAlt = alt;
           peakDarkIdx = i;
+        }
+        final bool blocked =
+            horizon != null && horizon.isObstructed(azByStep[i][k], alt);
+        if (blocked) {
+          feasibilitySignal[i] = -1.0;
+          continue;
+        }
+        if (alt >= minAltitudeDeg) {
+          anyClearAboveMin = true;
         }
         final double limit = limits.limitAtAltitude(
           altitudeDeg: alt,
@@ -600,7 +615,7 @@ abstract final class SpectrumPlanner {
         altitudes[bestIdx],
       );
       final SpectrumInfeasibleReason reason;
-      if (peakDarkAlt < minAltitudeDeg) {
+      if (peakDarkAlt < minAltitudeDeg || !anyClearAboveMin) {
         reason = SpectrumInfeasibleReason.belowMinAltitude;
       } else if (tooExtended) {
         reason = SpectrumInfeasibleReason.tooExtendedForSlitless;

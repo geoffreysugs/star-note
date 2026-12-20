@@ -638,6 +638,8 @@ abstract final class TonightPlanner {
           instrument: instrument,
           moon: moonGeom,
           minAltitudeDeg: minAltitudeDeg,
+          horizonAltitudeDeg:
+              site.horizon?.altitudeAt(pos.horizontal.azimuthDeg) ?? 0,
           weather: weatherByStep[i],
           weatherSensitivity: WeatherSensitivity.planetary,
         );
@@ -746,6 +748,7 @@ abstract final class TonightPlanner {
             instrument: instrument,
             moon: _moonGeometry(moonStates[i], eq),
             minAltitudeDeg: minAltitudeDeg,
+            horizonAltitudeDeg: site.horizon?.altitudeAt(az) ?? 0,
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
           );

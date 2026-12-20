@@ -153,6 +153,9 @@ enum LimitingFactor {
   /// Below the horizon or below the minimum altitude.
   altitude,
 
+  /// Blocked by a local horizon obstruction (buildings, trees, terrain).
+  horizon,
+
   /// Daylight or twilight dominates the sky.
   twilight,
 
@@ -251,6 +254,7 @@ abstract final class ObservabilityModel {
     required Instrument instrument,
     MoonGeometry? moon,
     double minAltitudeDeg = 10,
+    double horizonAltitudeDeg = 0,
     double extinctionK = defaultExtinctionK,
     WeatherCondition? weather,
     WeatherSensitivity weatherSensitivity = WeatherSensitivity.deepSky,
@@ -263,6 +267,16 @@ abstract final class ObservabilityModel {
         sky: null,
         limitingMagnitude: null,
         limitingFactor: LimitingFactor.altitude,
+      );
+    }
+    if (horizonAltitudeDeg > 0 && altitudeDeg <= horizonAltitudeDeg) {
+      return Observability(
+        score: 0,
+        altitudeDeg: altitudeDeg,
+        marginMag: null,
+        sky: null,
+        limitingMagnitude: null,
+        limitingFactor: LimitingFactor.horizon,
       );
     }
     final SkyAtTarget sky = SkyModel.atTarget(

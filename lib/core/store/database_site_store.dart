@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 
+import '../geo/horizon_profile.dart';
 import '../geo/observing_site.dart';
 import '../geo/site_store.dart';
 import 'user_database.dart';
@@ -156,6 +157,7 @@ class DatabaseSiteStore implements SiteStore {
               timeZoneId: Value<String>(site.timeZoneId),
               timeZoneManual: Value<bool>(site.timeZoneManual),
               unknownTimeZoneId: Value<String?>(site.unknownTimeZoneId),
+              horizonJson: Value<String?>(_encodeHorizon(site.horizon)),
               sortOrder: Value<int>(i),
               updatedAt: Value<int>(now),
               deletedAt: const Value<int?>(null),
@@ -197,7 +199,13 @@ class DatabaseSiteStore implements SiteStore {
       row.timeZoneId == site.timeZoneId &&
       row.timeZoneManual == site.timeZoneManual &&
       row.unknownTimeZoneId == site.unknownTimeZoneId &&
+      row.horizonJson == _encodeHorizon(site.horizon) &&
       row.sortOrder == sortOrder;
+
+  static String? _encodeHorizon(HorizonProfile? horizon) =>
+      (horizon != null && horizon.hasObstructions)
+      ? horizon.toJsonString()
+      : null;
 
   static ObservingSite _rowToSite(
     UserSiteRow row, {
@@ -211,6 +219,9 @@ class DatabaseSiteStore implements SiteStore {
     timeZoneId: row.timeZoneId,
     timeZoneManual: row.timeZoneManual,
     unknownTimeZoneId: row.unknownTimeZoneId,
+    horizon: row.horizonJson == null
+        ? null
+        : HorizonProfile.parseJsonString(row.horizonJson!),
     onZoneReplaced: onZoneReplaced,
   );
 }

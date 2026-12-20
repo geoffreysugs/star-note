@@ -5616,5 +5616,131 @@
   "nlpQueryDismiss": "Dismiss notice",
   "@nlpQueryDismiss": {
     "description": "Tooltip for dismissing the natural-language query feedback banner."
+  },
+  "tonightLimitingHorizon": "Blocked by horizon",
+  "@tonightLimitingHorizon": {
+    "description": "Short limiting-factor label when a target is behind the site's local horizon obstruction profile."
+  },
+  "targetLimitExplainHorizon": "Blocked by the local horizon profile recorded for this site during this window.",
+  "@targetLimitExplainHorizon": {
+    "description": "Explanation on the target detail page when the dominant limiting factor is the site's horizon obstruction."
+  },
+  "siteHorizonTitle": "Horizon obstruction",
+  "@siteHorizonTitle": {
+    "description": "Section title for the local horizon obstruction profile in the site editor."
+  },
+  "siteHorizonClear": "Clear horizon (0°)",
+  "@siteHorizonClear": {
+    "description": "Summary shown when a site has no horizon obstructions."
+  },
+  "siteHorizonSummary": "Max {maxDeg}° · Mean {meanDeg}°",
+  "@siteHorizonSummary": {
+    "description": "Compact summary of a site's horizon obstruction profile.",
+    "placeholders": {
+      "maxDeg": {
+        "type": "int"
+      },
+      "meanDeg": {
+        "type": "int"
+      }
+    }
+  },
+  "siteHorizonEdit": "Edit horizon",
+  "@siteHorizonEdit": {
+    "description": "Button label opening the horizon obstruction editor from the site editor."
+  },
+  "siteHorizonTag": "Horizon ≤{maxDeg}°",
+  "@siteHorizonTag": {
+    "description": "Short tag on a site row in the locations list indicating a custom horizon profile.",
+    "placeholders": {
+      "maxDeg": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonEditorTitle": "Horizon obstruction",
+  "@horizonEditorTitle": {
+    "description": "AppBar title for the horizon profile editor page."
+  },
+  "horizonEditorHint": "Drag across the chart to trace buildings, trees, or ridges. Targets below the line are excluded from scoring and scheduling.",
+  "@horizonEditorHint": {
+    "description": "Plain-language instructions above the interactive horizon profile canvas."
+  },
+  "horizonEditorApply": "Apply",
+  "@horizonEditorApply": {
+    "description": "Primary action button in the horizon editor to keep the edited profile."
+  },
+  "horizonEditorUndo": "Undo",
+  "@horizonEditorUndo": {
+    "description": "Button to undo the last stroke or preset change in the horizon editor."
+  },
+  "horizonEditorClear": "Clear (0°)",
+  "@horizonEditorClear": {
+    "description": "Button to reset the horizon profile to 0° all around."
+  },
+  "horizonEditorPresetFlat": "Uniform {deg}°",
+  "@horizonEditorPresetFlat": {
+    "description": "Preset button setting a uniform horizon obstruction altitude all around.",
+    "placeholders": {
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonEditorReadout": "Azimuth {azDeg}° ({dir}) · Obstruction {altDeg}°",
+  "@horizonEditorReadout": {
+    "description": "Live pointer readout showing azimuth, compass direction, and obstruction altitude.",
+    "placeholders": {
+      "azDeg": {
+        "type": "int"
+      },
+      "dir": {
+        "type": "String"
+      },
+      "altDeg": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonEditorSummary": "Max {maxDeg}° · Mean {meanDeg}° · Obstructed {percent}%",
+  "@horizonEditorSummary": {
+    "description": "Summary statistics for the current horizon profile.",
+    "placeholders": {
+      "maxDeg": {
+        "type": "int"
+      },
+      "meanDeg": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "horizonEditorSectorsTitle": "Compass sector adjustments (45°)",
+  "@horizonEditorSectorsTitle": {
+    "description": "Heading for the 8-direction numeric sector adjustment controls."
+  },
+  "horizonEditorChartSemantics": "Interactive horizon profile chart from 0 to 360 degrees azimuth and 0 to 90 degrees altitude",
+  "@horizonEditorChartSemantics": {
+    "description": "Accessibility label for the interactive horizon drawing canvas."
+  },
+  "horizonEditorDecreaseSector": "Lower {dir} by 5 degrees",
+  "@horizonEditorDecreaseSector": {
+    "description": "Tooltip/semantic label for decreasing a compass sector's obstruction by 5 degrees.",
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "horizonEditorIncreaseSector": "Raise {dir} by 5 degrees",
+  "@horizonEditorIncreaseSector": {
+    "description": "Tooltip/semantic label for increasing a compass sector's obstruction by 5 degrees.",
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
   }
 }

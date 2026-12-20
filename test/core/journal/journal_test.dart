@@ -813,7 +813,7 @@ void main() {
         final int version =
             (await migrated.customSelect('PRAGMA user_version').getSingle())
                 .read<int>('user_version');
-        expect(version, 2);
+        expect(version, UserDatabase.currentSchemaVersion);
 
         // Verify journal indexes were created and entries can be persisted.
         final List<QueryRow> indexes = await migrated

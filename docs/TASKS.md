@@ -134,7 +134,7 @@
 - [x] T4.5 自然語言輸入（`lib/core/nlp/`：`nlp_models.dart`、`rule_parser.dart` 離線規則解析中英雙語相對／週末／星期／明確日期、白天太陽／光譜／夜空模組、五大目標分類與星表編號、已儲存地點與介系詞／精簡中文地名並標記需 AI 回退之殘餘語句；`ai_query_parser.dart` 於規則無法完整解析且有金鑰時透過既有 `ClaudeClient` 以僅含參考日期之 `[ENGINE_DATA]`（不送已儲存地點與座標）解析 JSON；`observing_query_service.dart` 優先比對已儲存地點再走既有 `NominatimPlaceSearch` 與時區格網；`lib/features/tonight/natural_query_bar.dart` 與 `tonight_page.dart` 於首頁加入細線自然語言輸入列，依解析結果切換日期／地點（含 `© OpenStreetMap` 標示）／目標分類／太陽（維持 `SolarSafetyGate`）或光譜模組；中英三份 ARB 補齊 13 組鍵與 25 項中英句型／mock HTTP／元件／360dp 145%／紅光零綠藍逐像素測試）
 - [ ] T4.6〔支線:content〕〔簡單〕教學中心第二批（DeepSkyStacker、ImPPG 太陽影像處理、RSpec、Stellarium 與本 App 清單互通；格式照 docs/CONTENT_GUIDE.md，原創、附官方連結與適用版本、截圖待補標記）
 - [ ] T4.7〔支線:content〕〔簡單〕新手學習區（天文名詞小辭典（點名詞就有解釋，中英）、「第一次觀測」教學：架設、對焦、暗適應、安全；辭典資料格式與驗證測試）
-- [ ] T4.8〔簡單〕 Windows 地平線遮蔽編輯（手動畫出地平線輪廓（方位 → 遮蔽高度），存到地點；評分與排程排除被遮住的時段；測試）
+- [x] T4.8〔簡單〕 Windows 地平線遮蔽編輯（`lib/core/geo/horizon_profile.dart` 定義 72 格 5° 方位角線性跨 355°→0° 內插 `HorizonProfile`、全景筆畫段繪製、八方位 45° 快速微調與嚴格 JSON 序列化；整合至 `ObservingSite`、`UserDatabase` v2→v3 遷移新增 `user_sites.horizon_json`、`DatabaseSiteStore` 與 `LocalSyncAdapter`；`ObservabilityModel.score` 新增 `horizonAltitudeDeg` 與 `LimitingFactor.horizon` 排除遮蔽時段，`TonightPlanner`／`NightScheduler` 與 `SpectrumPlanner` 全面套用；`lib/features/location/horizon_editor_page.dart` 實作互動式 0°–360° × 0°–90° 地平線繪製畫布、即時方位／仰角讀數、復原／清除／全周 15°／30° 預設與八方位 ±5° 調整，並於 `SiteEditorPage` 加入縮圖預覽與 `LocationsPage` 遮蔽標籤；中英三份 ARB 補齊 19 組鍵與 15 項單元／遷移／同步／評分排程／元件／360dp 145%／1440px／紅光零綠藍逐像素測試）
 - [ ] T4.9〔簡單〕 手機指天（陀螺儀＋指南針顯示目標方向箭頭）
 - [ ] T4.10 地平線掃描（手機沿地平線掃一圈自動記錄遮蔽）
 - [ ] T4.11〔簡單〕 P4 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p4/`
