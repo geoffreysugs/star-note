@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 909041e（`utcForNightClock` 上午紀錄錨點與未改時間保護）
+- 問題 1：
+  - `lib/features/journal/journal_format.dart`：`utcForNightClock` 新增可選參數 `DateTime? anchorUtc`。對夜空與光譜紀錄，若 `anchorUtc` 換算至當地時間正好落在 `night` 當天上午（`hour < 12`），將分界由 12:00 降回 06:00，避免上午紀錄在編輯時間時被推到隔天；原窗內（如傍晚 16:30）紀錄維持 12:00 分界不退步。
+  - `lib/features/journal/journal_editor_page.dart`：`_changeTime` 傳入 `anchorUtc: original.observedAtUtc`（固定使用原始紀錄時間，連續編輯不漂移），並於 `picked == initialTime` 時直接返回不重算。
+  - `test/features/journal/journal_logic_test.dart` 與 `journal_pages_test.dart`：補齊台北 09:00 錨點（09:30／02:00／23:00）、奧斯陸 12/21 上午錨點（07:10／07:30）、柏林 16:30 錨點（05:00）單元測試，以及奧斯陸 12/21 07:10 紀錄進編輯頁點時間按 OK 儲存維持 `2026-12-21T06:10Z` 之元件測試。
+- 審查檔 `docs/reviews/2026-12-20-909041e.md` 標記為 `resolved`（commit `4a4970f`）。
+- 驗證：`dart format`、`flutter analyze` 0 問題、`flutter test` 869 項全過。
+- 待注意：`docs/reviews/` 尚有 `2026-12-20-cbe626c.md`（`status: open`）待下一輪處理。
+
 ## 2026-12-20 — T3.4b 成就與統計頁
 - 做了什麼：
   - 新增 `lib/features/journal/journal_achievements_page.dart`（`JournalAchievementsPage`）：顯示梅西耶 110、考德威爾 109、赫歇爾 400、光譜型 OBAFGKM 四項收集進度（細線進度條、等寬數字、完成日與可展開未完成清單）、太陽連續觀測與 3/7/14/30 天里程碑及最長連續觀測夜，以及日誌統計（紀錄數、目標數、夜數、地點數、含照片、紀錄範圍、平均視寧度／透明度、最暗天空、依模組、依目標分類、最常觀測與每月活動細線長條）。空日誌時顯示平實說明並保留 0/N 收集進度。
