@@ -90,6 +90,6 @@
 - [x] 5840694 處理審查 64f2913、adcc801（user.sqlite 讀不懂的列跳過且不標墓碑、未知經驗等級退回、ObservingSite.fromStoredFields 共用時區規則、日誌時間截到毫秒、日誌壞列跳過與覆寫；Claude Code 代開發） [important] → 2026-12-18-5840694.md
 - [x] f2d8931 T3.3 日誌介面（lib/features/journal/、夜空清單「記錄」打勾、日誌列表與月曆、編輯頁、本機照片原生通道 io.starnote/media（windows/runner/flutter_window.cpp、MainActivity.kt）、app_shell／tonight_page 入口、l10n、test/features/journal/；Claude Code 代開發） → 2026-12-18-f2d8931.md
 - [x] 12eebe8 T3.4a 成就與統計核心（lib/core/journal/achievements.dart、herschel_400.dart（請核對第 400 列 NGC 1750＋7814 與 7 個 OpenNGC Dup 對應）、journal_statistics.dart、test/core/journal/achievements_test.dart；Claude Code 代開發） → 2026-12-18-12eebe8.md
-- [ ] 210897f 處理審查 5840694（lib/core/journal/journal_entry.dart 將 _toUtcMillis 移至 deriveObservingDate 文件註解上方）
-- [ ] b257f58 處理審查 f2d8931（utcForNightClock 選較近日曆日、quickLog 防連點、journal 測試時區改 Europe/Berlin；scripts/autopilot.ps1 $AgyArg 允許多段相連參數） [debug]
-- [ ] ca31647 處理審查 12eebe8（herschel_400.dart 檔頭如實註明 Wikipedia 缺列尚未核對 AL 清單，並於 BLOCKERS 新增 B19）
+- [x] 210897f 處理審查 5840694（lib/core/journal/journal_entry.dart 將 _toUtcMillis 移至 deriveObservingDate 文件註解上方） → 2026-12-20-210897f.md
+- [x] b257f58 處理審查 f2d8931（utcForNightClock 選較近日曆日、quickLog 防連點、journal 測試時區改 Europe/Berlin；scripts/autopilot.ps1 $AgyArg 允許多段相連參數） [debug] → 2026-12-20-b257f58.md
+- [x] ca31647 處理審查 12eebe8（herschel_400.dart 檔頭如實註明 Wikipedia 缺列尚未核對 AL 清單，並於 BLOCKERS 新增 B19） → 2026-12-20-ca31647.md
