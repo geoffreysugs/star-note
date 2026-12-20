@@ -128,3 +128,4 @@
 - [x] 319898f 處理審查 789ed76（T4.5 自然語言介系詞與無介系詞地名過濾分層，避免誤擋都蘭／和平區與重抓「在我家」） → 2026-12-21-319898f.md
 - [x] f3e7218 T4.9〔簡單〕手機指天（`lib/core/sensors/` ENU 旋轉矩陣無萬向節鎖指向計算、`TargetPositionInterpolator` 球面插值、`MainActivity.kt` `io.starnote/orientation` 原生 `SensorManager` EventChannel、`SkyPointerReticle`／`SkyPointerPage` 即時導引與桌面手動預覽、接線 `TargetDetailPage`、中英三份 ARB 與 12 項測試） → 2026-12-21-f3e7218.md
 - [ ] f737c55 處理審查 f3e7218（T4.9 手機指天：`MainActivity.kt` `GeomagneticField` 當地磁偏角＋`onSensorChanged` 更新 `event.accuracy`、`lib/core/sensors/orientation_sensor.dart` 繞 Up 軸換算真北與 `readings` 傳入地點、`SkyPointerPage` 顯示磁偏角校正列、中英三份 ARB 與單元／元件測試）
+- [ ] 5bc20e1 除錯：移除 `MainActivity.kt` 重複 4 次的 `GeomagneticField` import（f737c55 造成 Kotlin 編譯失敗、APK 建置中斷） [debug]
