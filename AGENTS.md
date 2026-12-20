@@ -45,7 +45,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 14. **手機版（Android）恢復開發**（使用者 2026-12-14 決定，取代 12-13 的暫緩）：Windows 與 Android 都要做、都要驗證。
     專案路徑含中文，**不能在這裡建 APK**；APK 由腳本在 `C:\star`（純英文路徑的 worktree）建置驗證：每次 commit 後的健康檢查會把它切到 HEAD 跑 `flutter build apk --debug`，
     結果在 `logs/autopilot/health-apk-*.log`，失敗會改派除錯。Android 專屬程式照常寫並寫測試；需要實機或使用者操作的步驟記進 BLOCKERS。
-15. **〔簡單〕標記**：範圍小、照既有模式就能做完、不碰演算法與資料結構的任務可在編號後標〔簡單〕，腳本會改用較輕快的 Gemini Helium 開發（使用者 2026-12-19 決定，詳見 COLLABORATION.md）；[important] 任務不可標。拿不準就不標。
+15. **〔簡單〕標記**：範圍小、照既有模式就能做完、不碰演算法與資料結構的任務可在編號後標〔簡單〕，腳本會改用較輕快的 Gemini Helium 開發（使用者 2026-12-19 決定，詳見 COLLABORATION.md）；[important] 任務不可標。使用者 2026-12-20 要求能省就省：只有演算法核心、資料結構、跨多個模組的大改留給 Neon，其餘都標。
     被指定做〔簡單〕任務時若發現做不了或比預期複雜很多，不要改做別的，回報 `SKIP <任務編號>`，下一輪會改用 Neon。
 16. **任務與架構可以調整**：到 P5 的任務已列在 `docs/TASKS.md`，開發架構在 `docs/ARCHITECTURE.md`。實作中發現更好的做法時可以拆分、合併、重排、新增任務或改架構，
     但要在 DEVLOG 加一段標題含「〔調整〕」說明原因；產品決策、階段範圍、安全與隱私規則不能自己改（詳見 ARCHITECTURE.md §5）。
