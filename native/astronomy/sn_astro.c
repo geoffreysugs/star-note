@@ -34,7 +34,7 @@ static int valid_body(int body) {
 }
 
 /* Library version marker so Dart can verify it loaded the expected build. */
-SN_API int sn_version(void) { return 2; }
+SN_API int sn_version(void) { return 3; }
 
 /*
  * Topocentric position of a solar-system body.
@@ -304,5 +304,103 @@ SN_API int sn_search_transit(int body, double ut_start, int next, double *out) {
   out[1] = tr.peak.ut;
   out[2] = tr.finish.ut;
   out[3] = tr.separation;
+  return 0;
+}
+
+/*
+ * Next maximum elongation of Mercury (0) or Venus (1) after ut_start.
+ * out[0] time.ut
+ * out[1] visibility (0 morning / western, 1 evening / eastern)
+ * out[2] elongation (deg)
+ * out[3] ecliptic_separation (deg)
+ */
+SN_API int sn_search_max_elongation(int body, double ut_start, double *out) {
+  if ((body != BODY_MERCURY && body != BODY_VENUS) || out == 0)
+    return SN_ERR_BAD_ARGUMENT;
+  astro_elongation_t r = Astronomy_SearchMaxElongation(
+      (astro_body_t)body, Astronomy_TimeFromDays(ut_start));
+  if (r.status != ASTRO_SUCCESS) return (int)r.status;
+  out[0] = r.time.ut;
+  out[1] = (r.visibility == VISIBLE_EVENING) ? 1.0 : 0.0;
+  out[2] = r.elongation;
+  out[3] = r.ecliptic_separation;
+  return 0;
+}
+
+/*
+ * Next time the heliocentric ecliptic longitude of `body` relative to Earth
+ * reaches `target_rel_lon` (deg in [0, 360)). For superior planets (Mars..
+ * Pluto), target_rel_lon = 0 is opposition and 180 is conjunction.
+ */
+SN_API int sn_search_relative_longitude(int body, double target_rel_lon,
+                                        double ut_start, double *out_ut) {
+  if (body < BODY_MERCURY || body > BODY_PLUTO || body == BODY_EARTH ||
+      out_ut == 0)
+    return SN_ERR_BAD_ARGUMENT;
+  astro_search_result_t r = Astronomy_SearchRelativeLongitude(
+      (astro_body_t)body, target_rel_lon, Astronomy_TimeFromDays(ut_start));
+  if (r.status != ASTRO_SUCCESS) return (int)r.status;
+  *out_ut = r.time.ut;
+  return 0;
+}
+
+/*
+ * Next time the Sun's apparent ecliptic longitude reaches `target_lon` (deg)
+ * within `limit_days` from `ut_start`.
+ */
+SN_API int sn_search_sun_longitude(double target_lon, double ut_start,
+                                   double limit_days, double *out_ut) {
+  if (out_ut == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_search_result_t r = Astronomy_SearchSunLongitude(
+      target_lon, Astronomy_TimeFromDays(ut_start), limit_days);
+  if (r.status != ASTRO_SUCCESS) return (int)r.status;
+  *out_ut = r.time.ut;
+  return 0;
+}
+
+/*
+ * Next lunar eclipse starting from ut_start.
+ * When `next` != 0, calls Astronomy_NextLunarEclipse (pass previous peak ut).
+ * out[0] kind (1 penumbral, 2 partial, 4 total)
+ * out[1] obscuration (0..1, 0 for penumbral)
+ * out[2] peak.ut
+ * out[3] sd_penum (minutes)
+ * out[4] sd_partial (minutes, 0 if penumbral)
+ * out[5] sd_total (minutes, 0 if not total)
+ */
+SN_API int sn_search_lunar_eclipse(double ut_start, int next, double *out) {
+  if (out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut_start);
+  astro_lunar_eclipse_t e = next ? Astronomy_NextLunarEclipse(t)
+                                 : Astronomy_SearchLunarEclipse(t);
+  if (e.status != ASTRO_SUCCESS) return (int)e.status;
+  out[0] = (double)e.kind;
+  out[1] = e.obscuration;
+  out[2] = e.peak.ut;
+  out[3] = e.sd_penum;
+  out[4] = e.sd_partial;
+  out[5] = e.sd_total;
+  return 0;
+}
+
+/*
+ * Topocentric astrometric J2000 coordinates (no annual aberration) and
+ * topocentric distance (AU) for a solar-system body. Directly comparable with
+ * J2000 star catalogue coordinates for lunar occultation geometry.
+ * out[0] right ascension J2000 (h)
+ * out[1] declination J2000 (deg)
+ * out[2] topocentric distance (AU)
+ */
+SN_API int sn_body_j2000_astrometric(int body, double ut, double lat,
+                                     double lon, double elev, double *out) {
+  if (!valid_body(body) || out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut);
+  astro_observer_t obs = make_observer(lat, lon, elev);
+  astro_equatorial_t equ = Astronomy_Equator(
+      (astro_body_t)body, &t, obs, EQUATOR_J2000, NO_ABERRATION);
+  if (equ.status != ASTRO_SUCCESS) return (int)equ.status;
+  out[0] = equ.ra;
+  out[1] = equ.dec;
+  out[2] = equ.dist;
   return 0;
 }

@@ -269,3 +269,108 @@ class PlanetaryTransit {
   /// arcminutes.
   final double separationArcmin;
 }
+
+/// Which side of the Sun an inferior planet (Mercury or Venus) reaches maximum
+/// elongation on.
+enum ElongationSide {
+  /// Greatest eastern elongation: planet trails the Sun, visible in the evening
+  /// sky after sunset.
+  eastern,
+
+  /// Greatest western elongation: planet leads the Sun, visible in the morning
+  /// sky before sunrise.
+  western,
+}
+
+/// A greatest elongation event for Mercury or Venus.
+class MaxElongation {
+  const MaxElongation({
+    required this.body,
+    required this.time,
+    required this.side,
+    required this.elongationDeg,
+    required this.eclipticSeparationDeg,
+  });
+
+  final Body body;
+  final DateTime time;
+  final ElongationSide side;
+
+  /// Geocentric angular separation between the planet and Sun, in degrees.
+  final double elongationDeg;
+
+  /// Difference in ecliptic longitude between the planet and Sun, in degrees.
+  final double eclipticSeparationDeg;
+}
+
+/// Classification of a lunar eclipse.
+enum LunarEclipseKind { penumbral, partial, total }
+
+/// A lunar eclipse event (geocentric timing; local visibility depends on the
+/// Moon's altitude at the observer).
+class LunarEclipse {
+  const LunarEclipse({
+    required this.kind,
+    required this.obscuration,
+    required this.peak,
+    required this.penumbralSemiDurationMin,
+    required this.partialSemiDurationMin,
+    required this.totalSemiDurationMin,
+  });
+
+  final LunarEclipseKind kind;
+
+  /// Fraction (0..1) of the Moon's apparent disc area covered by Earth's umbra
+  /// at peak (0 for penumbral, 1 for total).
+  final double obscuration;
+
+  final DateTime peak;
+
+  /// Half-duration of the penumbral phase in minutes.
+  final double penumbralSemiDurationMin;
+
+  /// Half-duration of the partial umbral phase in minutes (0 if penumbral).
+  final double partialSemiDurationMin;
+
+  /// Half-duration of totality in minutes (0 if not total).
+  final double totalSemiDurationMin;
+
+  DateTime get penumbralBegin => peak.subtract(
+    Duration(milliseconds: (penumbralSemiDurationMin * 60000).round()),
+  );
+
+  DateTime get penumbralEnd => peak.add(
+    Duration(milliseconds: (penumbralSemiDurationMin * 60000).round()),
+  );
+
+  DateTime? get partialBegin => partialSemiDurationMin > 0
+      ? peak.subtract(
+          Duration(milliseconds: (partialSemiDurationMin * 60000).round()),
+        )
+      : null;
+
+  DateTime? get partialEnd => partialSemiDurationMin > 0
+      ? peak.add(
+          Duration(milliseconds: (partialSemiDurationMin * 60000).round()),
+        )
+      : null;
+
+  DateTime? get totalBegin => totalSemiDurationMin > 0
+      ? peak.subtract(
+          Duration(milliseconds: (totalSemiDurationMin * 60000).round()),
+        )
+      : null;
+
+  DateTime? get totalEnd => totalSemiDurationMin > 0
+      ? peak.add(Duration(milliseconds: (totalSemiDurationMin * 60000).round()))
+      : null;
+}
+
+/// Topocentric astrometric J2000 coordinates (no annual aberration) and
+/// topocentric distance in AU.
+class AstrometricPosition {
+  const AstrometricPosition({required this.j2000, required this.distanceAu});
+
+  final Equatorial j2000;
+  final double distanceAu;
+}

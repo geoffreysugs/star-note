@@ -1,0 +1,403 @@
+{
+ "generator": "skyfield + DE421 (tool/astro_reference/generate_events.py)",
+ "sites": {
+  "taipei": {
+   "lat": 25.033,
+   "lon": 121.5654,
+   "elev": 10.0
+  },
+  "sydney": {
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "elev": 30.0
+  },
+  "new_york": {
+   "lat": 40.7128,
+   "lon": -74.006,
+   "elev": 10.0
+  }
+ },
+ "oppositions": [
+  {
+   "body": "jupiter",
+   "time": "2026-01-10T08:42:09Z",
+   "distance_au": 4.23185
+  },
+  {
+   "body": "neptune",
+   "time": "2026-09-26T01:36:20Z",
+   "distance_au": 28.87577
+  },
+  {
+   "body": "saturn",
+   "time": "2026-10-04T12:29:13Z",
+   "distance_au": 8.43425
+  },
+  {
+   "body": "uranus",
+   "time": "2026-11-25T22:41:20Z",
+   "distance_au": 18.4441
+  },
+  {
+   "body": "jupiter",
+   "time": "2027-02-11T00:28:48Z",
+   "distance_au": 4.36114
+  },
+  {
+   "body": "mars",
+   "time": "2027-02-19T15:50:55Z",
+   "distance_au": 0.67793
+  },
+  {
+   "body": "neptune",
+   "time": "2027-09-28T14:18:49Z",
+   "distance_au": 28.86809
+  },
+  {
+   "body": "saturn",
+   "time": "2027-10-18T00:35:33Z",
+   "distance_au": 8.326
+  },
+  {
+   "body": "uranus",
+   "time": "2027-11-30T09:21:56Z",
+   "distance_au": 18.37679
+  }
+ ],
+ "max_elongations": [
+  {
+   "body": "mercury",
+   "time": "2026-02-19T17:41:08Z",
+   "side": "eastern",
+   "elongation_deg": 18.1227
+  },
+  {
+   "body": "mercury",
+   "time": "2026-04-03T22:33:34Z",
+   "side": "western",
+   "elongation_deg": 27.8195
+  },
+  {
+   "body": "mercury",
+   "time": "2026-06-15T19:59:51Z",
+   "side": "eastern",
+   "elongation_deg": 24.5169
+  },
+  {
+   "body": "mercury",
+   "time": "2026-08-02T08:07:28Z",
+   "side": "western",
+   "elongation_deg": 19.468
+  },
+  {
+   "body": "venus",
+   "time": "2026-08-15T06:31:34Z",
+   "side": "eastern",
+   "elongation_deg": 45.8923
+  },
+  {
+   "body": "mercury",
+   "time": "2026-10-12T10:03:18Z",
+   "side": "eastern",
+   "elongation_deg": 25.1607
+  },
+  {
+   "body": "mercury",
+   "time": "2026-11-20T23:31:17Z",
+   "side": "western",
+   "elongation_deg": 19.6217
+  },
+  {
+   "body": "venus",
+   "time": "2027-01-03T17:58:00Z",
+   "side": "western",
+   "elongation_deg": 46.9502
+  },
+  {
+   "body": "mercury",
+   "time": "2027-02-03T06:14:46Z",
+   "side": "eastern",
+   "elongation_deg": 18.3154
+  },
+  {
+   "body": "mercury",
+   "time": "2027-03-17T06:49:59Z",
+   "side": "western",
+   "elongation_deg": 27.6301
+  },
+  {
+   "body": "mercury",
+   "time": "2027-05-28T09:57:32Z",
+   "side": "eastern",
+   "elongation_deg": 22.919
+  }
+ ],
+ "solar_longitudes": [
+  {
+   "code": "QUA",
+   "solar_longitude_deg": 283.15,
+   "time": "2026-01-03T12:48:25Z"
+  },
+  {
+   "code": "LYR",
+   "solar_longitude_deg": 32.32,
+   "time": "2026-04-22T10:40:55Z"
+  },
+  {
+   "code": "PER",
+   "solar_longitude_deg": 140.0,
+   "time": "2026-08-12T16:47:23Z"
+  },
+  {
+   "code": "ORI",
+   "solar_longitude_deg": 208.0,
+   "time": "2026-10-21T09:22:17Z"
+  },
+  {
+   "code": "LEO",
+   "solar_longitude_deg": 235.27,
+   "time": "2026-11-17T14:52:08Z"
+  },
+  {
+   "code": "GEM",
+   "solar_longitude_deg": 262.2,
+   "time": "2026-12-14T04:52:32Z"
+  }
+ ],
+ "conjunctions": [
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "jupiter",
+   "time": "2026-01-04T00:37:20Z",
+   "separation_deg": 2.8887
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "venus",
+   "time": "2026-01-19T01:33:27Z",
+   "separation_deg": 2.7918
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "saturn",
+   "time": "2026-01-23T07:21:04Z",
+   "separation_deg": 3.6145
+  },
+  {
+   "kind": "planetary",
+   "site": "taipei",
+   "primary": "mercury",
+   "secondary": "venus",
+   "time": "2026-01-29T13:55:23Z",
+   "separation_deg": 0.6818
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "jupiter",
+   "time": "2026-01-31T02:55:20Z",
+   "separation_deg": 3.0573
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "venus",
+   "time": "2026-02-18T08:59:46Z",
+   "separation_deg": 1.5257
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "saturn",
+   "time": "2026-02-19T20:24:37Z",
+   "separation_deg": 3.4763
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "jupiter",
+   "time": "2026-02-27T05:00:44Z",
+   "separation_deg": 3.5797
+  },
+  {
+   "kind": "planetary",
+   "site": "taipei",
+   "primary": "venus",
+   "secondary": "saturn",
+   "time": "2026-03-08T13:19:22Z",
+   "separation_deg": 0.9114
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "saturn",
+   "time": "2026-03-19T12:29:03Z",
+   "separation_deg": 4.3175
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "venus",
+   "time": "2026-03-20T11:12:57Z",
+   "separation_deg": 4.1722
+  },
+  {
+   "kind": "lunar",
+   "site": "taipei",
+   "primary": "moon",
+   "secondary": "jupiter",
+   "time": "2026-03-26T15:52:58Z",
+   "separation_deg": 3.4668
+  },
+  {
+   "kind": "planetary",
+   "site": "taipei",
+   "primary": "mars",
+   "secondary": "saturn",
+   "time": "2026-04-19T22:09:22Z",
+   "separation_deg": 1.1938
+  },
+  {
+   "kind": "planetary",
+   "site": "taipei",
+   "primary": "venus",
+   "secondary": "jupiter",
+   "time": "2026-06-09T19:40:45Z",
+   "separation_deg": 1.607
+  }
+ ],
+ "lunar_occultations": [
+  {
+   "site": "sydney",
+   "hip": 80763,
+   "star": "Antares",
+   "immersion": "2026-01-14T18:18:41Z",
+   "closest_approach": "2026-01-14T18:43:00Z",
+   "emersion": "2026-01-14T19:08:31Z",
+   "closest_separation_arcmin": 10.403,
+   "moon_semidiameter_arcmin": 14.892
+  },
+  {
+   "site": "sydney",
+   "hip": 92855,
+   "star": "Nunki",
+   "immersion": "2026-05-06T21:54:50Z",
+   "closest_approach": "2026-05-06T22:18:48Z",
+   "emersion": "2026-05-06T22:41:42Z",
+   "closest_separation_arcmin": 10.69,
+   "moon_semidiameter_arcmin": 14.918
+  },
+  {
+   "site": "taipei",
+   "hip": 49669,
+   "star": "Regulus",
+   "immersion": "2026-05-23T05:13:51Z",
+   "closest_approach": "2026-05-23T05:47:55Z",
+   "emersion": "2026-05-23T06:24:03Z",
+   "closest_separation_arcmin": 1.051,
+   "moon_semidiameter_arcmin": 15.857
+  },
+  {
+   "site": "sydney",
+   "hip": 80763,
+   "star": "Antares",
+   "immersion": "2026-05-31T07:30:38Z",
+   "closest_approach": "2026-05-31T07:51:57Z",
+   "emersion": "2026-05-31T08:14:03Z",
+   "closest_separation_arcmin": 9.727,
+   "moon_semidiameter_arcmin": 14.766
+  },
+  {
+   "site": "sydney",
+   "hip": 25428,
+   "star": "Elnath",
+   "immersion": "2026-06-15T00:13:50Z",
+   "closest_approach": "2026-06-15T00:40:03Z",
+   "emersion": "2026-06-15T01:06:54Z",
+   "closest_separation_arcmin": 12.561,
+   "moon_semidiameter_arcmin": 16.852
+  },
+  {
+   "site": "sydney",
+   "hip": 80763,
+   "star": "Antares",
+   "immersion": "2026-06-27T16:27:27Z",
+   "closest_approach": "2026-06-27T16:45:30Z",
+   "emersion": "2026-06-27T17:02:50Z",
+   "closest_separation_arcmin": 12.774,
+   "moon_semidiameter_arcmin": 14.823
+  },
+  {
+   "site": "sydney",
+   "hip": 92855,
+   "star": "Nunki",
+   "immersion": "2026-06-30T07:01:57Z",
+   "closest_approach": "2026-06-30T07:28:26Z",
+   "emersion": "2026-06-30T07:56:05Z",
+   "closest_separation_arcmin": 3.128,
+   "moon_semidiameter_arcmin": 14.774
+  },
+  {
+   "site": "sydney",
+   "hip": 25428,
+   "star": "Elnath",
+   "immersion": "2026-08-08T18:42:55Z",
+   "closest_approach": "2026-08-08T19:05:30Z",
+   "emersion": "2026-08-08T19:29:01Z",
+   "closest_separation_arcmin": 12.422,
+   "moon_semidiameter_arcmin": 16.429
+  },
+  {
+   "site": "sydney",
+   "hip": 80763,
+   "star": "Antares",
+   "immersion": "2026-08-21T03:04:14Z",
+   "closest_approach": "2026-08-21T03:26:53Z",
+   "emersion": "2026-08-21T03:50:32Z",
+   "closest_separation_arcmin": 10.167,
+   "moon_semidiameter_arcmin": 14.896
+  },
+  {
+   "site": "sydney",
+   "hip": 25428,
+   "star": "Elnath",
+   "immersion": "2026-10-29T12:54:56Z",
+   "closest_approach": "2026-10-29T13:24:11Z",
+   "emersion": "2026-10-29T13:54:53Z",
+   "closest_separation_arcmin": 7.655,
+   "moon_semidiameter_arcmin": 16.429
+  },
+  {
+   "site": "sydney",
+   "hip": 80763,
+   "star": "Antares",
+   "immersion": "2026-11-11T05:01:02Z",
+   "closest_approach": "2026-11-11T05:37:37Z",
+   "emersion": "2026-11-11T06:12:09Z",
+   "closest_separation_arcmin": 8.798,
+   "moon_semidiameter_arcmin": 15.028
+  },
+  {
+   "site": "sydney",
+   "hip": 25428,
+   "star": "Elnath",
+   "immersion": "2026-12-23T09:43:20Z",
+   "closest_approach": "2026-12-23T09:52:50Z",
+   "emersion": "2026-12-23T10:02:34Z",
+   "closest_separation_arcmin": 16.045,
+   "moon_semidiameter_arcmin": 16.767
+  }
+ ]
+}

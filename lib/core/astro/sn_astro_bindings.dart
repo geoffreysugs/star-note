@@ -172,3 +172,58 @@ external int snSearchTransit(
   int next,
   Pointer<Double> out,
 );
+
+@Native<Int32 Function(Int32, Double, Pointer<Double>)>(
+  symbol: 'sn_search_max_elongation',
+  isLeaf: true,
+)
+external int snSearchMaxElongation(
+  int body,
+  double utStart,
+  Pointer<Double> out,
+);
+
+@Native<Int32 Function(Int32, Double, Double, Pointer<Double>)>(
+  symbol: 'sn_search_relative_longitude',
+  isLeaf: true,
+)
+external int snSearchRelativeLongitude(
+  int body,
+  double targetRelLon,
+  double utStart,
+  Pointer<Double> outUt,
+);
+
+@Native<Int32 Function(Double, Double, Double, Pointer<Double>)>(
+  symbol: 'sn_search_sun_longitude',
+  isLeaf: true,
+)
+external int snSearchSunLongitude(
+  double targetLon,
+  double utStart,
+  double limitDays,
+  Pointer<Double> outUt,
+);
+
+@Native<Int32 Function(Double, Int32, Pointer<Double>)>(
+  symbol: 'sn_search_lunar_eclipse',
+  isLeaf: true,
+)
+external int snSearchLunarEclipse(
+  double utStart,
+  int next,
+  Pointer<Double> out,
+);
+
+@Native<Int32 Function(Int32, Double, Double, Double, Double, Pointer<Double>)>(
+  symbol: 'sn_body_j2000_astrometric',
+  isLeaf: true,
+)
+external int snBodyJ2000Astrometric(
+  int body,
+  double ut,
+  double lat,
+  double lon,
+  double elev,
+  Pointer<Double> out,
+);

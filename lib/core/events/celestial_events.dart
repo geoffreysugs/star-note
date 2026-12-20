@@ -1,0 +1,335 @@
+// Unified celestial events aggregator for upcoming event lists and single-night
+// observing summaries.
+
+import '../astro/night.dart';
+import '../astro/types.dart';
+import '../sky/sky_brightness.dart';
+import 'conjunctions.dart';
+import 'elongations.dart';
+import 'lunar_eclipses.dart';
+import 'lunar_occultations.dart';
+import 'meteor_showers.dart';
+import 'oppositions.dart';
+
+/// Category of a special celestial event.
+enum CelestialEventKind {
+  meteorShower,
+  lunarConjunction,
+  planetaryConjunction,
+  opposition,
+  maxElongation,
+  lunarOccultation,
+  lunarEclipse,
+}
+
+/// Polymorphic wrapper around any special celestial event for chronological
+/// listing, filtering, and reminder integration.
+sealed class CelestialEventItem {
+  CelestialEventItem({
+    required this.id,
+    required this.kind,
+    required DateTime peakUtc,
+    DateTime? startUtc,
+    DateTime? endUtc,
+  }) : peakUtc = peakUtc.toUtc(),
+       startUtc = (startUtc ?? peakUtc).toUtc(),
+       endUtc = (endUtc ?? peakUtc).toUtc();
+
+  /// Stable deterministic identifier for deduplication and reminders.
+  final String id;
+  final CelestialEventKind kind;
+  final DateTime peakUtc;
+  final DateTime startUtc;
+  final DateTime endUtc;
+}
+
+final class MeteorShowerEventItem extends CelestialEventItem {
+  MeteorShowerEventItem(this.event)
+    : super(
+        id: 'meteor:${event.shower.code}:${event.peakUtc.year}',
+        kind: CelestialEventKind.meteorShower,
+        peakUtc: event.peakUtc,
+        startUtc: event.activeStartUtc,
+        endUtc: event.activeEndUtc,
+      );
+
+  final MeteorShowerEvent event;
+}
+
+final class ConjunctionEventItem extends CelestialEventItem {
+  ConjunctionEventItem(this.event)
+    : super(
+        id:
+            'conj:${event.primary.name}-${event.secondary.name}:'
+            '${_dayKey(event.closestApproachUtc)}',
+        kind: event.kind == ConjunctionKind.lunar
+            ? CelestialEventKind.lunarConjunction
+            : CelestialEventKind.planetaryConjunction,
+        peakUtc: event.closestApproachUtc,
+      );
+
+  final ConjunctionEvent event;
+}
+
+final class OppositionEventItem extends CelestialEventItem {
+  OppositionEventItem(this.event)
+    : super(
+        id: 'opp:${event.body.name}:${_dayKey(event.timeUtc)}',
+        kind: CelestialEventKind.opposition,
+        peakUtc: event.timeUtc,
+      );
+
+  final OppositionEvent event;
+}
+
+final class MaxElongationEventItem extends CelestialEventItem {
+  MaxElongationEventItem(this.event)
+    : super(
+        id:
+            'elong:${event.body.name}:${event.side.name}:'
+            '${_dayKey(event.timeUtc)}',
+        kind: CelestialEventKind.maxElongation,
+        peakUtc: event.timeUtc,
+      );
+
+  final MaxElongationEvent event;
+}
+
+final class LunarOccultationEventItem extends CelestialEventItem {
+  LunarOccultationEventItem(this.event)
+    : super(
+        id:
+            'occ:HIP${event.star.hip}:'
+            '${_dayKey(event.closestApproachUtc)}',
+        kind: CelestialEventKind.lunarOccultation,
+        peakUtc: event.closestApproachUtc,
+        startUtc: event.immersionUtc,
+        endUtc: event.emersionUtc,
+      );
+
+  final LunarOccultationEvent event;
+}
+
+final class LunarEclipseEventItem extends CelestialEventItem {
+  LunarEclipseEventItem(this.event)
+    : super(
+        id: 'lecl:${event.eclipse.kind.name}:${_dayKey(event.eclipse.peak)}',
+        kind: CelestialEventKind.lunarEclipse,
+        peakUtc: event.eclipse.peak,
+        startUtc: event.eclipse.penumbralBegin,
+        endUtc: event.eclipse.penumbralEnd,
+      );
+
+  final LunarEclipseEvent event;
+}
+
+String _dayKey(DateTime utc) {
+  final DateTime u = utc.toUtc();
+  final String y = u.year.toString().padLeft(4, '0');
+  final String m = u.month.toString().padLeft(2, '0');
+  final String d = u.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
+/// Complete collection of special celestial events over a time window.
+class CelestialEventsBundle {
+  CelestialEventsBundle({
+    required this.observer,
+    required DateTime fromUtc,
+    required DateTime toUtc,
+    required List<MeteorShowerEvent> meteorShowers,
+    required List<ConjunctionEvent> lunarConjunctions,
+    required List<ConjunctionEvent> planetaryConjunctions,
+    required List<OppositionEvent> oppositions,
+    required List<MaxElongationEvent> maxElongations,
+    required List<LunarOccultationEvent> lunarOccultations,
+    required List<LunarEclipseEvent> lunarEclipses,
+  }) : fromUtc = fromUtc.toUtc(),
+       toUtc = toUtc.toUtc(),
+       meteorShowers = List<MeteorShowerEvent>.unmodifiable(meteorShowers),
+       lunarConjunctions = List<ConjunctionEvent>.unmodifiable(
+         lunarConjunctions,
+       ),
+       planetaryConjunctions = List<ConjunctionEvent>.unmodifiable(
+         planetaryConjunctions,
+       ),
+       oppositions = List<OppositionEvent>.unmodifiable(oppositions),
+       maxElongations = List<MaxElongationEvent>.unmodifiable(maxElongations),
+       lunarOccultations = List<LunarOccultationEvent>.unmodifiable(
+         lunarOccultations,
+       ),
+       lunarEclipses = List<LunarEclipseEvent>.unmodifiable(lunarEclipses),
+       allChronological = List<CelestialEventItem>.unmodifiable(
+         _mergeChronological(
+           meteorShowers: meteorShowers,
+           lunarConjunctions: lunarConjunctions,
+           planetaryConjunctions: planetaryConjunctions,
+           oppositions: oppositions,
+           maxElongations: maxElongations,
+           lunarOccultations: lunarOccultations,
+           lunarEclipses: lunarEclipses,
+         ),
+       );
+
+  final Observer observer;
+  final DateTime fromUtc;
+  final DateTime toUtc;
+
+  final List<MeteorShowerEvent> meteorShowers;
+  final List<ConjunctionEvent> lunarConjunctions;
+  final List<ConjunctionEvent> planetaryConjunctions;
+  final List<OppositionEvent> oppositions;
+  final List<MaxElongationEvent> maxElongations;
+  final List<LunarOccultationEvent> lunarOccultations;
+  final List<LunarEclipseEvent> lunarEclipses;
+
+  /// All events merged and sorted chronologically by [CelestialEventItem.peakUtc].
+  final List<CelestialEventItem> allChronological;
+
+  bool get isEmpty => allChronological.isEmpty;
+
+  static List<CelestialEventItem> _mergeChronological({
+    required List<MeteorShowerEvent> meteorShowers,
+    required List<ConjunctionEvent> lunarConjunctions,
+    required List<ConjunctionEvent> planetaryConjunctions,
+    required List<OppositionEvent> oppositions,
+    required List<MaxElongationEvent> maxElongations,
+    required List<LunarOccultationEvent> lunarOccultations,
+    required List<LunarEclipseEvent> lunarEclipses,
+  }) {
+    final List<CelestialEventItem> items = <CelestialEventItem>[
+      for (final MeteorShowerEvent e in meteorShowers) MeteorShowerEventItem(e),
+      for (final ConjunctionEvent e in lunarConjunctions)
+        ConjunctionEventItem(e),
+      for (final ConjunctionEvent e in planetaryConjunctions)
+        ConjunctionEventItem(e),
+      for (final OppositionEvent e in oppositions) OppositionEventItem(e),
+      for (final MaxElongationEvent e in maxElongations)
+        MaxElongationEventItem(e),
+      for (final LunarOccultationEvent e in lunarOccultations)
+        LunarOccultationEventItem(e),
+      for (final LunarEclipseEvent e in lunarEclipses) LunarEclipseEventItem(e),
+    ];
+    items.sort((CelestialEventItem a, CelestialEventItem b) {
+      final int cmp = a.peakUtc.compareTo(b.peakUtc);
+      return cmp != 0 ? cmp : a.id.compareTo(b.id);
+    });
+    return items;
+  }
+}
+
+/// High-level entry point for computing upcoming special celestial events.
+///
+/// Pure Dart + synchronous FFI: safe to run inside a background isolate.
+abstract final class CelestialEventsService {
+  /// Computes all special celestial events for [observer] from [fromUtc] over
+  /// [horizon] (default 90 days).
+  static CelestialEventsBundle upcoming(
+    Observer observer,
+    DateTime fromUtc, {
+    Duration horizon = const Duration(days: 90),
+    SkyBrightness? darkSky,
+    double maxLunarConjunctionDeg = 6.0,
+    double maxPlanetaryConjunctionDeg = 3.0,
+    double minSunElongationDeg = 10.0,
+    bool requireOccultationAboveHorizon = true,
+    bool requireLunarEclipseVisible = false,
+  }) {
+    final DateTime start = fromUtc.toUtc();
+    final DateTime end = start.add(horizon);
+    return CelestialEventsBundle(
+      observer: observer,
+      fromUtc: start,
+      toUtc: end,
+      meteorShowers: MeteorShowerCalculator.search(
+        observer,
+        start,
+        end,
+        darkSky: darkSky,
+      ),
+      lunarConjunctions: ConjunctionCalculator.searchLunar(
+        observer,
+        start,
+        end,
+        maxSeparationDeg: maxLunarConjunctionDeg,
+        minSunElongationDeg: minSunElongationDeg,
+      ),
+      planetaryConjunctions: ConjunctionCalculator.searchPlanetary(
+        observer,
+        start,
+        end,
+        maxSeparationDeg: maxPlanetaryConjunctionDeg,
+        minSunElongationDeg: minSunElongationDeg,
+      ),
+      oppositions: OppositionCalculator.search(start, end),
+      maxElongations: MaxElongationCalculator.search(observer, start, end),
+      lunarOccultations: LunarOccultationCalculator.search(
+        observer,
+        start,
+        end,
+        requireAboveHorizon: requireOccultationAboveHorizon,
+      ),
+      lunarEclipses: LunarEclipseCalculator.search(
+        observer,
+        start,
+        end,
+        requireVisible: requireLunarEclipseVisible,
+      ),
+    );
+  }
+
+  /// Computes special celestial events relevant to a single observing [night]:
+  /// - Meteor showers currently active on that night (including near-peak
+  ///   showers).
+  /// - Conjunctions, oppositions, greatest elongations, lunar occultations, and
+  ///   visible lunar eclipses occurring during `[night.start, night.end]`.
+  static CelestialEventsBundle forNight(
+    Observer observer,
+    NightWindow night, {
+    SkyBrightness? darkSky,
+    double maxLunarConjunctionDeg = 6.0,
+    double maxPlanetaryConjunctionDeg = 3.0,
+    double minSunElongationDeg = 10.0,
+  }) {
+    final DateTime start = night.start.toUtc();
+    final DateTime end = night.end.toUtc();
+    return CelestialEventsBundle(
+      observer: observer,
+      fromUtc: start,
+      toUtc: end,
+      meteorShowers: MeteorShowerCalculator.activeDuring(
+        observer,
+        start,
+        end,
+        darkSky: darkSky,
+      ),
+      lunarConjunctions: ConjunctionCalculator.searchLunar(
+        observer,
+        start,
+        end,
+        maxSeparationDeg: maxLunarConjunctionDeg,
+        minSunElongationDeg: minSunElongationDeg,
+      ),
+      planetaryConjunctions: ConjunctionCalculator.searchPlanetary(
+        observer,
+        start,
+        end,
+        maxSeparationDeg: maxPlanetaryConjunctionDeg,
+        minSunElongationDeg: minSunElongationDeg,
+      ),
+      oppositions: OppositionCalculator.search(start, end),
+      maxElongations: MaxElongationCalculator.search(observer, start, end),
+      lunarOccultations: LunarOccultationCalculator.search(
+        observer,
+        start,
+        end,
+      ),
+      lunarEclipses: LunarEclipseCalculator.search(
+        observer,
+        start,
+        end,
+        requireVisible: true,
+      ),
+    );
+  }
+}

@@ -27,7 +27,7 @@ class AstroException implements Exception {
 /// an isolate for bulk work. Times go in and come out as UTC [DateTime]s.
 abstract final class AstroEngine {
   /// Version of the native shim; bump together with sn_astro.c.
-  static const int expectedNativeVersion = 2;
+  static const int expectedNativeVersion = 3;
 
   static int get nativeVersion => snVersion();
 
@@ -422,6 +422,159 @@ abstract final class AstroEngine {
     4 => SolarEclipseKind.total,
     _ => throw AstroException('solarEclipseKind', raw),
   };
+
+  static LunarEclipseKind _lunarEclipseKind(int raw) => switch (raw) {
+    1 => LunarEclipseKind.penumbral,
+    2 => LunarEclipseKind.partial,
+    4 => LunarEclipseKind.total,
+    _ => throw AstroException('lunarEclipseKind', raw),
+  };
+
+  /// Next greatest elongation of [body] ([Body.mercury] or [Body.venus]) after
+  /// [from].
+  static MaxElongation searchMaxElongation(Body body, DateTime from) {
+    if (body != Body.mercury && body != Body.venus) {
+      throw ArgumentError.value(
+        body,
+        'body',
+        'maximum elongation only applies to Mercury and Venus',
+      );
+    }
+    final Pointer<Double> out = malloc<Double>(4);
+    try {
+      _check(
+        'searchMaxElongation',
+        snSearchMaxElongation(body.id, utFromDateTime(from), out),
+      );
+      return MaxElongation(
+        body: body,
+        time: dateTimeFromUt(out[0]),
+        side: out[1] >= 0.5 ? ElongationSide.eastern : ElongationSide.western,
+        elongationDeg: out[2],
+        eclipticSeparationDeg: out[3],
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// Next time the heliocentric ecliptic longitude of [body] relative to Earth
+  /// reaches [targetRelLonDeg] (in `[0, 360)`).
+  ///
+  /// For superior planets (Mars through Pluto), `0` is opposition and `180` is
+  /// conjunction.
+  static DateTime searchRelativeLongitude(
+    Body body,
+    double targetRelLonDeg,
+    DateTime from,
+  ) {
+    if (body == Body.sun || body == Body.moon) {
+      throw ArgumentError.value(
+        body,
+        'body',
+        'relative longitude search applies to planets only',
+      );
+    }
+    final Pointer<Double> out = malloc<Double>();
+    try {
+      _check(
+        'searchRelativeLongitude',
+        snSearchRelativeLongitude(
+          body.id,
+          targetRelLonDeg,
+          utFromDateTime(from),
+          out,
+        ),
+      );
+      return dateTimeFromUt(out.value);
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// Next time the Sun's apparent ecliptic longitude reaches [targetLonDeg]
+  /// within [limitDays] after [from], or `null` if it does not occur in that
+  /// window.
+  static DateTime? searchSunLongitude(
+    double targetLonDeg,
+    DateTime from, {
+    double limitDays = 370,
+  }) {
+    final Pointer<Double> out = malloc<Double>();
+    try {
+      final int status = snSearchSunLongitude(
+        targetLonDeg % 360,
+        utFromDateTime(from),
+        limitDays,
+        out,
+      );
+      if (status == _searchFailure) {
+        return null;
+      }
+      _check('searchSunLongitude', status);
+      return dateTimeFromUt(out.value);
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// First lunar eclipse after [from].
+  static LunarEclipse searchLunarEclipse(DateTime from) =>
+      _lunarEclipse(from, next: false);
+
+  /// Next lunar eclipse following a previous eclipse's [previousPeak].
+  static LunarEclipse nextLunarEclipse(DateTime previousPeak) =>
+      _lunarEclipse(previousPeak, next: true);
+
+  static LunarEclipse _lunarEclipse(DateTime from, {required bool next}) {
+    final Pointer<Double> out = malloc<Double>(6);
+    try {
+      _check(
+        next ? 'nextLunarEclipse' : 'searchLunarEclipse',
+        snSearchLunarEclipse(utFromDateTime(from), next ? 1 : 0, out),
+      );
+      return LunarEclipse(
+        kind: _lunarEclipseKind(out[0].round()),
+        obscuration: out[1],
+        peak: dateTimeFromUt(out[2]),
+        penumbralSemiDurationMin: out[3],
+        partialSemiDurationMin: out[4],
+        totalSemiDurationMin: out[5],
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// Topocentric astrometric J2000 coordinates (no annual aberration) and
+  /// topocentric distance in AU for [body]. Directly comparable with J2000
+  /// catalogue star positions for lunar occultations.
+  static AstrometricPosition j2000Astrometric(
+    Body body,
+    DateTime time,
+    Observer observer,
+  ) {
+    final Pointer<Double> out = malloc<Double>(3);
+    try {
+      _check(
+        'j2000Astrometric',
+        snBodyJ2000Astrometric(
+          body.id,
+          utFromDateTime(time),
+          observer.latitudeDeg,
+          observer.longitudeDeg,
+          observer.elevationM,
+          out,
+        ),
+      );
+      return AstrometricPosition(
+        j2000: Equatorial(out[0], out[1]),
+        distanceAu: out[2],
+      );
+    } finally {
+      malloc.free(out);
+    }
+  }
 
   static void _check(String op, int status) {
     if (status != 0) {

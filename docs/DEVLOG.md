@@ -2,6 +2,25 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.1 特殊天象核心（流星雨、合月／行星合相、衝日、最大距角、月掩亮星、月食）
+- **天文計算原生層擴充（`native/astronomy/sn_astro.c`、`lib/core/astro/`，native version 2 → 3）**：
+  - 封裝 Astronomy Engine 內建求解函式：`sn_search_max_elongation`、`sn_search_relative_longitude`、`sn_search_sun_longitude`、`sn_search_lunar_eclipse` 與 `sn_body_j2000_astrometric`（站心 J2000 天測位置 `NO_ABERRATION`，與 J2000 星表比對時周年光行差完全抵銷，提升月掩星幾何精度）。
+  - 於 `lib/core/astro/types.dart`、`sn_astro_bindings.dart`、`astro_engine.dart` 補齊對應型別與安全 FFI 介面。
+- **特殊天象核心（`lib/core/events/`，純 Dart + FFI，支援背景 isolate）**：
+  - `meteor_showers.dart`：內建 12 場 IMO 主要年度流星雨（QUA/LYR/ETA/SDA/PER/DRA/ORI/STA/NTA/LEO/GEM/URS），以太陽黃經求極大期與活躍區間，結合 `NightWindow`、`SkyModel`（月光散射）與輻射點仰角計算當地有效每時流星數與月光干擾等級（`minimal`/`moderate`/`severe`）；處理極晝與永不升起輻射點。
+  - `conjunctions.dart`：站心合月（預設 ≤6°）與行星合相（預設 ≤3°），以粗掃描三點夾逼＋黃金分割精算至 <5 秒，附太陽距角眩光過濾與夜間可見標記。
+  - `oppositions.dart`：火星至海王星衝日，附距離、星等與 IAU 赤道半徑視直徑（角秒）。
+  - `elongations.dart`：水星與金星東大距（傍晚）／西大距（清晨），附當地最近日落／日出仰角。
+  - `lunar_occultations.dart`：由 `assets/data/stars.json` 擷取 44 顆亮黃道星（V≤3.8、|β|≤6.5°），以 4 小時粗掃描三點夾逼＋黃金分割＋二分法精算站心月掩亮星之掩入、最接近、復出、持續時間、掠掩（>90% 半徑）與暗緣掩入判斷。
+  - `lunar_eclipses.dart`：月食接觸時刻與當地月亮仰角可見性判斷。
+  - `celestial_events.dart`：`CelestialEventsService.upcoming` 與 `forNight` 聚合所有天象、依時間排序並產出決定性 ID，供 `T5.2` 與提醒規則直接串接。
+- **對照測試與文件**：
+  - 新增 `tool/astro_reference/generate_events.py` 以 Skyfield + JPL DE421 獨立產生 `test/fixtures/events_reference.json`（9 筆衝日、11 筆最大距角、6 筆流星雨太陽黃經極大、14 筆合月／行星合相、12 筆台北／雪梨站心月掩亮星）。
+  - 新增 `test/core/events/events_reference_test.dart`（含 NASA/Espenak 2026 年兩次月食核對）與 `test/core/events/events_unit_test.dart` 共 20 項測試，實作期間即藉 Skyfield 對照抓出掩星區間邊界去重誤差並修正為三點局部最小夾逼。
+  - 新增演算法與誤差說明 `docs/data/EVENTS.md`。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1141 項全過、`flutter build windows --debug` 成功。
+- **待注意**：本次變動含原生 C 介面（v3）與天文演算法核心，於 `docs/reviews/QUEUE.md` 標註 `[important]`；Android APK 建置將由 autopilot 健康檢查於 `C:\star` 自動驗證；下一個主線任務為 `T5.2` 天象頁與清單整合。
+
 ## 2026-12-21 — 處理審查 8668ffa（補齊 P4 關鍵互動狀態截圖與 Android 螢幕常亮）
 - **問題 1（低）補齊 P4 關鍵狀態截圖與 README 說明**：
   - `integration_test/p4_screenshots_test.dart`：
