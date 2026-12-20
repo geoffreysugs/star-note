@@ -238,7 +238,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
         picked.hour,
         picked.minute,
         original.site.timeZoneId,
-        nearUtc: _observedAtUtc,
+        kind: original.target.observationKind,
       );
     });
   }

@@ -212,29 +212,16 @@ void main() {
       const Locale('zh', 'TW'),
     );
 
-    test('utcForNightClock maps evening, after-midnight and high-latitude '
-        'post-06:00 clocks', () {
+    test('utcForNightClock maps evening, after-midnight, high-latitude '
+        'post-06:00 and solar clocks', () {
       const LocalDate night = LocalDate(2026, 12, 14);
-      final DateTime eveningUtc = DateTime.utc(2026, 12, 14, 14, 30);
       expect(
-        JournalFormat.utcForNightClock(
-          night,
-          22,
-          30,
-          'Asia/Taipei',
-          nearUtc: eveningUtc,
-        ),
+        JournalFormat.utcForNightClock(night, 22, 30, 'Asia/Taipei'),
         DateTime.utc(2026, 12, 14, 14, 30),
       );
       // 01:15 belongs to the same observing night, next calendar day.
       expect(
-        JournalFormat.utcForNightClock(
-          night,
-          1,
-          15,
-          'Asia/Taipei',
-          nearUtc: eveningUtc,
-        ),
+        JournalFormat.utcForNightClock(night, 1, 15, 'Asia/Taipei'),
         DateTime.utc(2026, 12, 14, 17, 15),
       );
       // Summer time in New York (UTC-4).
@@ -244,7 +231,6 @@ void main() {
           23,
           0,
           'America/New_York',
-          nearUtc: DateTime.utc(2026, 7, 5, 2),
         ),
         DateTime.utc(2026, 7, 5, 3),
       );
@@ -254,7 +240,6 @@ void main() {
         3,
         40,
         'Asia/Taipei',
-        nearUtc: eveningUtc,
       );
       expect(LocalDate.forObservingInstant(utc, 'Asia/Taipei'), night);
 
@@ -263,27 +248,66 @@ void main() {
       // tz database has no 'Europe/Oslo' link; the app's zone grid maps
       // Norway to the canonical 'Europe/Berlin'.
       const LocalDate osloNight = LocalDate(2026, 12, 20);
-      final DateTime osloMorningUtc = DateTime.utc(2026, 12, 21, 6, 10);
+      expect(
+        JournalFormat.utcForNightClock(osloNight, 7, 10, 'Europe/Berlin'),
+        DateTime.utc(2026, 12, 21, 6, 10),
+      );
+      // Same night: 02:00 and 05:00 land on Dec 21 regardless of prior time.
+      expect(
+        JournalFormat.utcForNightClock(osloNight, 2, 0, 'Europe/Berlin'),
+        DateTime.utc(2026, 12, 21, 1),
+      );
+      expect(
+        JournalFormat.utcForNightClock(osloNight, 5, 0, 'Europe/Berlin'),
+        DateTime.utc(2026, 12, 21, 4),
+      );
+      // Early winter dusk at 16:30 stays on Dec 20.
+      expect(
+        JournalFormat.utcForNightClock(osloNight, 16, 30, 'Europe/Berlin'),
+        DateTime.utc(2026, 12, 20, 15, 30),
+      );
+      // Spectrum sessions share the noon-to-noon night cutoff.
       expect(
         JournalFormat.utcForNightClock(
           osloNight,
           7,
           10,
           'Europe/Berlin',
-          nearUtc: osloMorningUtc,
+          kind: JournalObservationKind.spectrum,
         ),
-        osloMorningUtc,
+        DateTime.utc(2026, 12, 21, 6, 10),
       );
-      // Same night, evening anchor edited to 02:00 still lands on Dec 21.
+      // Solar entries use the 06:00 cutoff so morning sessions stay on the
+      // same calendar day.
       expect(
         JournalFormat.utcForNightClock(
           osloNight,
-          2,
-          0,
-          'Europe/Berlin',
-          nearUtc: DateTime.utc(2026, 12, 20, 20),
+          10,
+          30,
+          'Asia/Taipei',
+          kind: JournalObservationKind.solar,
         ),
-        DateTime.utc(2026, 12, 21, 1),
+        DateTime.utc(2026, 12, 20, 2, 30),
+      );
+      expect(
+        JournalFormat.utcForNightClock(
+          osloNight,
+          6,
+          0,
+          'Asia/Taipei',
+          kind: JournalObservationKind.solar,
+        ),
+        DateTime.utc(2026, 12, 19, 22),
+      );
+      expect(
+        JournalFormat.utcForNightClock(
+          osloNight,
+          5,
+          30,
+          'Asia/Taipei',
+          kind: JournalObservationKind.solar,
+        ),
+        DateTime.utc(2026, 12, 20, 21, 30),
       );
     });
 

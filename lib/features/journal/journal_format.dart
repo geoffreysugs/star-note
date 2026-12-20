@@ -70,39 +70,35 @@ abstract final class JournalFormat {
     );
   }
 
-  /// UTC instant for local [hour]:[minute] on either [night] or the next
-  /// calendar day, picking whichever is closer to [nearUtc].
+  /// UTC instant for local [hour]:[minute] on [night] (or the following
+  /// calendar day).
   ///
-  /// Choosing by proximity handles both ordinary evening-to-after-midnight
-  /// edits and high-latitude winter mornings where astronomical twilight
-  /// falls after 06:00 local time while the entry still belongs to [night].
+  /// Night and spectrum sessions run from noon on [night] to noon the next
+  /// day, so times before 12:00 map to `night + 1 day` (which also covers
+  /// high-latitude winter mornings after 06:00 before sunrise). Solar entries
+  /// follow the 06:00 cutoff used by [LocalDate.forObservingInstant].
   static DateTime utcForNightClock(
     LocalDate night,
     int hour,
     int minute,
     String timeZoneId, {
-    required DateTime nearUtc,
+    JournalObservationKind kind = JournalObservationKind.night,
   }) {
-    DateTime convert(LocalDate calendar) {
-      final DateTime wall = DateTime.utc(
-        calendar.year,
-        calendar.month,
-        calendar.day,
-        hour,
-        minute,
-      );
-      // Two passes settle the offset across a DST change.
-      Duration offset = TimeZoneRules.offsetAt(timeZoneId, wall);
-      DateTime utc = wall.subtract(offset);
-      offset = TimeZoneRules.offsetAt(timeZoneId, utc);
-      utc = wall.subtract(offset);
-      return utc;
-    }
-
-    final DateTime ref = nearUtc.toUtc();
-    final DateTime a = convert(night);
-    final DateTime b = convert(night.addDays(1));
-    return a.difference(ref).abs() <= b.difference(ref).abs() ? a : b;
+    final int cutoff = kind == JournalObservationKind.solar ? 6 : 12;
+    final LocalDate calendar = hour < cutoff ? night.addDays(1) : night;
+    final DateTime wall = DateTime.utc(
+      calendar.year,
+      calendar.month,
+      calendar.day,
+      hour,
+      minute,
+    );
+    // Two passes settle the offset across a DST change.
+    Duration offset = TimeZoneRules.offsetAt(timeZoneId, wall);
+    DateTime utc = wall.subtract(offset);
+    offset = TimeZoneRules.offsetAt(timeZoneId, utc);
+    utc = wall.subtract(offset);
+    return utc;
   }
 
   static String equipmentLabel(
