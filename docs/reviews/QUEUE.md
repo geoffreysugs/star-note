@@ -105,3 +105,4 @@
 - [x] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW） → 2026-12-20-d5e04c5.md
 - [x] 559223c 處理審查 d5e04c5（Windows 選檔濾鏡在地化、SharedListTooLargeException、Windows 路徑測試、Android SAF MIME 放寬） → 2026-12-20-559223c.md
 - [x] 12d52da T3.9 提醒規則與 App 內提醒中心（lib/core/notify/、lib/features/notify/、app.dart、main.dart、app_shell.dart、l10n、15 項單元／元件測試） → 2026-12-20-12d52da.md
+- [ ] 4ca6a13 處理審查 12d52da（接線提醒評估、太陽事件安全警語與文案修正，9 項單元／元件測試） [important]
