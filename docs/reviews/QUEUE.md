@@ -130,5 +130,5 @@
 - [x] f737c55 處理審查 f3e7218（T4.9 手機指天：`MainActivity.kt` `GeomagneticField` 當地磁偏角＋`onSensorChanged` 更新 `event.accuracy`、`lib/core/sensors/orientation_sensor.dart` 繞 Up 軸換算真北與 `readings` 傳入地點、`SkyPointerPage` 顯示磁偏角校正列、中英三份 ARB 與單元／元件測試） → 2026-12-21-f737c55.md
 - [x] 5bc20e1 除錯：移除 `MainActivity.kt` 重複 4 次的 `GeomagneticField` import（f737c55 造成 Kotlin 編譯失敗、APK 建置中斷） [debug] → 2026-12-21-5bc20e1.md
 - [x] 8ee172f T4.10 地平線掃描（`lib/core/sensors/horizon_scanner.dart` 72 格中位數滑動視窗／跨北連續內插／不可靠羅盤過濾、`lib/features/location/horizon_scanner_page.dart` 360° 覆蓋表盤與即時全景輪廓＋無感測器桌面手動降級、接線 `HorizonEditorPage`（含 Undo）與 `SiteEditorPage`、中英三份 ARB 與 15 項單元／元件／360dp 145%／紅光逐像素測試） → 2026-12-21-8ee172f.md
-- [ ] fbf1fe6 處理審查 8ee172f（`HorizonScanner.buildProfile` 限定僅內插 ≤30°／6 格小缺口、`HorizonScannerPage` 羅盤不可靠時停用單點記錄、缺地點座標於帳本顯示磁北警示、三份 ARB 與單元／元件測試）
-- [ ] 8668ffa T4.11 P4 UI 審美全面檢查（`test/ui/design_audit_test.dart` 擴充 6 個 P4 頁面響應式與 19 頁紅光零綠藍逐像素檢查、`integration_test/p4_screenshots_test.dart`、`test_driver/p4_screenshots.dart` 與 `docs/screenshots/p4/` 18 張實機截圖與 README）
+- [x] fbf1fe6 處理審查 8ee172f（`HorizonScanner.buildProfile` 限定僅內插 ≤30°／6 格小缺口、`HorizonScannerPage` 羅盤不可靠時停用單點記錄、缺地點座標於帳本顯示磁北警示、三份 ARB 與單元／元件測試） → 2026-12-21-fbf1fe6.md
+- [x] 8668ffa T4.11 P4 UI 審美全面檢查（`test/ui/design_audit_test.dart` 擴充 6 個 P4 頁面響應式與 19 頁紅光零綠藍逐像素檢查、`integration_test/p4_screenshots_test.dart`、`test_driver/p4_screenshots.dart` 與 `docs/screenshots/p4/` 18 張實機截圖與 README） → 2026-12-21-8668ffa.md
