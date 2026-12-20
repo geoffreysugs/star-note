@@ -15,6 +15,7 @@ import '../ai/ai_controller.dart';
 import '../ai/ai_guide_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
+import '../pointer/sky_pointer_page.dart';
 import '../tutorials/target_how_to_image_panel.dart';
 import 'tonight_format.dart';
 
@@ -212,32 +213,58 @@ class _TargetDetailBody extends StatelessWidget {
                 ),
               const SizedBox(height: 20),
               TargetHowToImagePanel(candidate: target.candidate),
-              if (hasAiKey) ...<Widget>[
-                const SizedBox(height: 12),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: OutlinedButton(
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: <Widget>[
+                  OutlinedButton(
                     key: const ValueKey<String>(
-                      'target-detail-ai-guide-button',
+                      'target-detail-sky-pointer-button',
                     ),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (BuildContext _) =>
-                            AiGuidePage(plan: plan, focusedTarget: target),
+                        builder: (BuildContext _) => SkyPointerPage(
+                          target: target,
+                          plan: plan,
+                          now: now,
+                          liveClock: liveNow,
+                        ),
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: p.accent),
-                      foregroundColor: p.accent,
+                      side: BorderSide(color: p.rule),
+                      foregroundColor: p.text,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 8,
                       ),
                     ),
-                    child: Text(l10n.aiGuideTargetButton),
+                    child: Text(l10n.skyPointerButton),
                   ),
-                ),
-              ],
+                  if (hasAiKey)
+                    OutlinedButton(
+                      key: const ValueKey<String>(
+                        'target-detail-ai-guide-button',
+                      ),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) =>
+                              AiGuidePage(plan: plan, focusedTarget: target),
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: p.accent),
+                        foregroundColor: p.accent,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                      ),
+                      child: Text(l10n.aiGuideTargetButton),
+                    ),
+                ],
+              ),
               if (samples.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 20),
                 _HourlyEphemerisTable(

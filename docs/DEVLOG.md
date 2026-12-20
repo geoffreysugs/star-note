@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.9〔簡單〕手機指天（陀螺儀＋指南針方向箭頭）
+- **純 Dart 感測器抽象與球面幾何（`lib/core/sensors/`）**：
+  - `orientation_sensor.dart`：定義 `EnuVector`、`OrientationReading`（3×3 ENU 旋轉矩陣，手機 `-Z` 背面軸對準夜空以避免天頂萬向節鎖）、`OrientationAccuracy`、`OrientationSensorSource`、`SkyPointerMath`（最短方位角差、大圓角距、螢幕平面箭頭角度、對準閾值 5°、背面目標判斷與向量平滑濾波）、`OrientationSensor`／`UnsupportedOrientationSensor` 與 `AndroidOrientationSensor`（解析 `io.starnote/orientation` EventChannel，對畸形或 NaN 事件靜默略過）。
+  - `target_position_interpolator.dart`：依 `TonightPlan.grid`（`start`/`step`/`count`）對 `target.track.positions` 做 ENU 球面線性插值（正確處理 359°→1° 跨北極），超出夜間網格時退回 `effectivePosition` 並標記 `isLiveInWindow = false`。
+- **Android 原生感測器串流（`MainActivity.kt`）**：
+  - 新增 `EventChannel("io.starnote/orientation")`，免外掛直接呼叫 `SensorManager`：優先 `TYPE_ROTATION_VECTOR`，依序回退 `TYPE_GEOMAGNETIC_ROTATION_VECTOR`、`TYPE_ACCELEROMETER` + `TYPE_MAGNETIC_FIELD`，依 `display.rotation` 呼叫 `remapCoordinateSystem`，33 ms 節流，並於 `onCancel` 與 `onDestroy` 取消註冊。
+- **介面與接線（`lib/features/pointer/`、`lib/features/tonight/target_detail_page.dart`）**：
+  - `SkyPointerReticle`：以 `CustomPainter` 繪製細線圓環、15°/90° 刻度、中央十字準星、30° 內逼近標記與螢幕平面方向箭頭（目標在背後改以空心箭號顯示）。
+  - `SkyPointerPage`：顯示目標名稱／即時（或計畫）座標、32px 等寬角距與轉向提示、感測器精度與來源、低精度 8 字形校正提示、磁北磁偏角說明、地平線以下與時段外警示；無方向感測器裝置（如 Windows 桌面）顯示說明與手動方位／仰角預覽拉桿。
+  - `TargetDetailPage`：於「怎麼拍這個」下方新增「指天尋星」按鈕（與選用 AI 導覽按鈕並排 `Wrap`）。
+- **多語系**：三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）補齊 `skyPointer*` 31 組鍵並執行 `flutter gen-l10n`。
+- **測試**：新增 `test/core/sensors/orientation_sensor_test.dart`（7 項）與 `test/features/pointer/sky_pointer_page_test.dart`（5 項，含即時串流鎖定、校正提示、背後／地平線下警示、無感測器桌面降級、360dp／1440px 中英 145% 字級無溢位與紅光零綠藍逐像素測試）。
+- **途中修正**：測試抓出 `Horizontal(azimuthDeg, altitudeDeg)` 位置參數順序誤反，已於 `target_position_interpolator.dart` 與兩份測試修正；紅光測試的 `_wrap` 補齊 `debugShowCheckedModeBanner: false`（移除右上角非純紅 DEBUG 橫幅）後通過零綠藍檢查。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階下圓環／刻度／數字／提示層次清楚。
+  - [x] 單一黃銅強調色（`good` 用於對準鎖定、`signal` 用於背面／校正／地平線下警示）。
+  - [x] 無純裝飾元素、無漸層、無陰影、無 emoji。
+  - [x] 座標與角距全用等寬數字（`StarNoteTheme.figures`）。
+  - [x] 紅光模式零綠藍逐像素通過（`impure == 0`）。
+  - [x] 手機 360dp 與桌機 1440px（含 145% 字級、中英雙語）零溢位。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1097 項全過、`flutter build windows --debug` 成功。
+- **待注意**：Android 實機方向感測器與磁偏角／手感待 APK 健康檢查與實機確認；下一個主線任務為 `T4.10` 地平線掃描。
+
 ## 2026-12-21 — 處理審查 789ed76（T4.5 自然語言地名過濾分層）
 - **問題 1（中）開頭黑名單誤擋介系詞地名並被無介系詞規則帶介系詞重抓**：
   - `lib/core/nlp/rule_parser.dart`：將 `_isPlausiblePlace` 拆成共用基本檢查（`rejected` 與疑問／器材／同伴關鍵字）加上兩層路徑：

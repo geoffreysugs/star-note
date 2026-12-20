@@ -4009,6 +4009,119 @@ class AppLocalizationsZh extends AppLocalizations {
   String horizonEditorIncreaseSector(String dir) {
     return '$dir方遮蔽提高 5 度';
   }
+
+  @override
+  String get skyPointerButton => '指天尋星';
+
+  @override
+  String get skyPointerTitle => '指天尋星';
+
+  @override
+  String get skyPointerHint => '將手機背面朝向夜空，依箭頭旋轉至目標方向。';
+
+  @override
+  String get skyPointerTargetLabel => '目標';
+
+  @override
+  String get skyPointerAimLabel => '目前指向';
+
+  @override
+  String get skyPointerSeparationLabel => '角距';
+
+  @override
+  String get skyPointerOnTarget => '已對準目標';
+
+  @override
+  String get skyPointerBehindNote => '目標在手機背面另一側，請轉身。';
+
+  @override
+  String skyPointerTurnLeft(String deg) {
+    return '向左轉 $deg°';
+  }
+
+  @override
+  String skyPointerTurnRight(String deg) {
+    return '向右轉 $deg°';
+  }
+
+  @override
+  String skyPointerRaise(String deg) {
+    return '抬高 $deg°';
+  }
+
+  @override
+  String skyPointerLower(String deg) {
+    return '放低 $deg°';
+  }
+
+  @override
+  String get skyPointerAligned => '方向一致';
+
+  @override
+  String get skyPointerBelowHorizon => '目標目前位於地平線以下，暫時無法直接指天觀測。';
+
+  @override
+  String get skyPointerOutsideWindow => '目前時間不在本晚計算時段內，改用計畫建議時刻位置。';
+
+  @override
+  String get skyPointerAccuracyLabel => '感測器精度';
+
+  @override
+  String get skyPointerAccuracyHigh => '高';
+
+  @override
+  String get skyPointerAccuracyMedium => '中';
+
+  @override
+  String get skyPointerAccuracyLow => '低';
+
+  @override
+  String get skyPointerAccuracyUnreliable => '不可靠';
+
+  @override
+  String get skyPointerAccuracyUnknown => '未知';
+
+  @override
+  String get skyPointerCalibrationHint => '請將手機在空中緩慢畫出 8 字形，以校正電子羅盤。';
+
+  @override
+  String get skyPointerMagneticNote => '指南針採用磁北，各地磁偏角可能使方位誤差數度。';
+
+  @override
+  String get skyPointerSourceRotationVector => '陀螺儀＋指南針融合';
+
+  @override
+  String get skyPointerSourceGeomagnetic => '加速度＋磁力計';
+
+  @override
+  String get skyPointerSourceAccelMag => '基礎磁力計';
+
+  @override
+  String get skyPointerSourceSimulated => '手動預覽';
+
+  @override
+  String get skyPointerWaitingSensor => '正在等待方向感測器資料…';
+
+  @override
+  String get skyPointerUnsupportedTitle => '此裝置無方向感測器';
+
+  @override
+  String get skyPointerUnsupportedBody =>
+      '電腦或部分裝置缺乏陀螺儀與電子羅盤，無法即時指天。可改用下方手動拉桿預覽方位箭頭。';
+
+  @override
+  String get skyPointerPreviewHeading => '手動方向預覽';
+
+  @override
+  String get skyPointerPreviewAzimuth => '方位角';
+
+  @override
+  String get skyPointerPreviewAltitude => '仰角';
+
+  @override
+  String skyPointerReticleSemantics(String deg) {
+    return '指天準星，目標角距 $deg 度';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8014,5 +8127,118 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String horizonEditorIncreaseSector(String dir) {
     return '$dir方遮蔽提高 5 度';
+  }
+
+  @override
+  String get skyPointerButton => '指天尋星';
+
+  @override
+  String get skyPointerTitle => '指天尋星';
+
+  @override
+  String get skyPointerHint => '將手機背面朝向夜空，依箭頭旋轉至目標方向。';
+
+  @override
+  String get skyPointerTargetLabel => '目標';
+
+  @override
+  String get skyPointerAimLabel => '目前指向';
+
+  @override
+  String get skyPointerSeparationLabel => '角距';
+
+  @override
+  String get skyPointerOnTarget => '已對準目標';
+
+  @override
+  String get skyPointerBehindNote => '目標在手機背面另一側，請轉身。';
+
+  @override
+  String skyPointerTurnLeft(String deg) {
+    return '向左轉 $deg°';
+  }
+
+  @override
+  String skyPointerTurnRight(String deg) {
+    return '向右轉 $deg°';
+  }
+
+  @override
+  String skyPointerRaise(String deg) {
+    return '抬高 $deg°';
+  }
+
+  @override
+  String skyPointerLower(String deg) {
+    return '放低 $deg°';
+  }
+
+  @override
+  String get skyPointerAligned => '方向一致';
+
+  @override
+  String get skyPointerBelowHorizon => '目標目前位於地平線以下，暫時無法直接指天觀測。';
+
+  @override
+  String get skyPointerOutsideWindow => '目前時間不在本晚計算時段內，改用計畫建議時刻位置。';
+
+  @override
+  String get skyPointerAccuracyLabel => '感測器精度';
+
+  @override
+  String get skyPointerAccuracyHigh => '高';
+
+  @override
+  String get skyPointerAccuracyMedium => '中';
+
+  @override
+  String get skyPointerAccuracyLow => '低';
+
+  @override
+  String get skyPointerAccuracyUnreliable => '不可靠';
+
+  @override
+  String get skyPointerAccuracyUnknown => '未知';
+
+  @override
+  String get skyPointerCalibrationHint => '請將手機在空中緩慢畫出 8 字形，以校正電子羅盤。';
+
+  @override
+  String get skyPointerMagneticNote => '指南針採用磁北，各地磁偏角可能使方位誤差數度。';
+
+  @override
+  String get skyPointerSourceRotationVector => '陀螺儀＋指南針融合';
+
+  @override
+  String get skyPointerSourceGeomagnetic => '加速度＋磁力計';
+
+  @override
+  String get skyPointerSourceAccelMag => '基礎磁力計';
+
+  @override
+  String get skyPointerSourceSimulated => '手動預覽';
+
+  @override
+  String get skyPointerWaitingSensor => '正在等待方向感測器資料…';
+
+  @override
+  String get skyPointerUnsupportedTitle => '此裝置無方向感測器';
+
+  @override
+  String get skyPointerUnsupportedBody =>
+      '電腦或部分裝置缺乏陀螺儀與電子羅盤，無法即時指天。可改用下方手動拉桿預覽方位箭頭。';
+
+  @override
+  String get skyPointerPreviewHeading => '手動方向預覽';
+
+  @override
+  String get skyPointerPreviewAzimuth => '方位角';
+
+  @override
+  String get skyPointerPreviewAltitude => '仰角';
+
+  @override
+  String skyPointerReticleSemantics(String deg) {
+    return '指天準星，目標角距 $deg 度';
   }
 }

@@ -4247,4 +4247,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String horizonEditorIncreaseSector(String dir) {
     return 'Raise $dir by 5 degrees';
   }
+
+  @override
+  String get skyPointerButton => 'Point to sky';
+
+  @override
+  String get skyPointerTitle => 'Sky pointer';
+
+  @override
+  String get skyPointerHint =>
+      'Aim the back of the phone at the sky and follow the arrow toward the target.';
+
+  @override
+  String get skyPointerTargetLabel => 'Target';
+
+  @override
+  String get skyPointerAimLabel => 'Aiming';
+
+  @override
+  String get skyPointerSeparationLabel => 'Separation';
+
+  @override
+  String get skyPointerOnTarget => 'On target';
+
+  @override
+  String get skyPointerBehindNote => 'Target is behind you. Turn around.';
+
+  @override
+  String skyPointerTurnLeft(String deg) {
+    return 'Turn left $deg°';
+  }
+
+  @override
+  String skyPointerTurnRight(String deg) {
+    return 'Turn right $deg°';
+  }
+
+  @override
+  String skyPointerRaise(String deg) {
+    return 'Raise $deg°';
+  }
+
+  @override
+  String skyPointerLower(String deg) {
+    return 'Lower $deg°';
+  }
+
+  @override
+  String get skyPointerAligned => 'Aligned';
+
+  @override
+  String get skyPointerBelowHorizon =>
+      'Target is currently below the horizon and cannot be pointed to directly.';
+
+  @override
+  String get skyPointerOutsideWindow =>
+      'Current time is outside this night\'s grid; showing the planned time position.';
+
+  @override
+  String get skyPointerAccuracyLabel => 'Sensor accuracy';
+
+  @override
+  String get skyPointerAccuracyHigh => 'High';
+
+  @override
+  String get skyPointerAccuracyMedium => 'Medium';
+
+  @override
+  String get skyPointerAccuracyLow => 'Low';
+
+  @override
+  String get skyPointerAccuracyUnreliable => 'Unreliable';
+
+  @override
+  String get skyPointerAccuracyUnknown => 'Unknown';
+
+  @override
+  String get skyPointerCalibrationHint =>
+      'Move the phone slowly in a figure-8 to calibrate the compass.';
+
+  @override
+  String get skyPointerMagneticNote =>
+      'Compass headings use magnetic north; local declination may shift azimuth by a few degrees.';
+
+  @override
+  String get skyPointerSourceRotationVector => 'Gyro + compass fusion';
+
+  @override
+  String get skyPointerSourceGeomagnetic => 'Accelerometer + magnetometer';
+
+  @override
+  String get skyPointerSourceAccelMag => 'Basic magnetometer';
+
+  @override
+  String get skyPointerSourceSimulated => 'Manual preview';
+
+  @override
+  String get skyPointerWaitingSensor =>
+      'Waiting for orientation sensor readings…';
+
+  @override
+  String get skyPointerUnsupportedTitle => 'Orientation sensor unavailable';
+
+  @override
+  String get skyPointerUnsupportedBody =>
+      'This device does not provide gyroscope and compass data for live sky pointing. Use the manual sliders below to preview the reticle.';
+
+  @override
+  String get skyPointerPreviewHeading => 'Manual orientation preview';
+
+  @override
+  String get skyPointerPreviewAzimuth => 'Azimuth';
+
+  @override
+  String get skyPointerPreviewAltitude => 'Altitude';
+
+  @override
+  String skyPointerReticleSemantics(String deg) {
+    return 'Sky pointer reticle, target separation $deg degrees';
+  }
 }

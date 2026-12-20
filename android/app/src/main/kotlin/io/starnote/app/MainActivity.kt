@@ -6,6 +6,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -14,14 +18,18 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import android.view.Surface
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.security.KeyStore
 import java.util.Arrays
@@ -78,6 +86,18 @@ class MainActivity : FlutterActivity() {
     private var pendingPickResult: MethodChannel.Result? = null
     private var pendingSharedListResult: MethodChannel.Result? = null
     private var pendingSharedListMaxBytes: Long = MAX_SHARED_LIST_BYTES
+    private var orientationSensorManager: SensorManager? = null
+    private var orientationListener: SensorEventListener? = null
+    private var orientationSink: EventChannel.EventSink? = null
+    private val rawRotationMatrix = FloatArray(9)
+    private val remappedRotationMatrix = FloatArray(9)
+    private val lastAccelValues = FloatArray(3)
+    private val lastMagValues = FloatArray(3)
+    private var hasAccelValues = false
+    private var hasMagValues = false
+    private var lastAccelAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
+    private var lastMagAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
+    private var lastOrientationEmitMs = 0L
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -177,6 +197,169 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        // Device orientation sensor stream (gyroscope + compass fused) for sky
+        // pointing (lib/core/sensors/orientation_sensor.dart).
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/orientation")
+            .setStreamHandler(object : EventChannel.StreamHandler {
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                    stopOrientationUpdates()
+                    if (events == null) return
+                    startOrientationUpdates(events)
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    stopOrientationUpdates()
+                }
+            })
+    }
+
+    private fun startOrientationUpdates(events: EventChannel.EventSink) {
+        val manager = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        if (manager == null) {
+            events.error("unavailable", "SensorManager unavailable", null)
+            return
+        }
+        orientationSensorManager = manager
+        orientationSink = events
+        lastOrientationEmitMs = 0L
+        hasAccelValues = false
+        hasMagValues = false
+
+        val rotationVector = manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+        if (rotationVector != null) {
+            val listener = createRotationVectorListener("rotation_vector")
+            orientationListener = listener
+            manager.registerListener(listener, rotationVector, SensorManager.SENSOR_DELAY_UI)
+            return
+        }
+
+        val geoRotationVector = manager.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)
+        if (geoRotationVector != null) {
+            val listener = createRotationVectorListener("geomagnetic_rotation_vector")
+            orientationListener = listener
+            manager.registerListener(listener, geoRotationVector, SensorManager.SENSOR_DELAY_UI)
+            return
+        }
+
+        val accel = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        val mag = manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
+        if (accel != null && mag != null) {
+            val listener = object : SensorEventListener {
+                override fun onSensorChanged(event: SensorEvent) {
+                    when (event.sensor.type) {
+                        Sensor.TYPE_ACCELEROMETER -> {
+                            System.arraycopy(event.values, 0, lastAccelValues, 0, 3)
+                            hasAccelValues = true
+                        }
+                        Sensor.TYPE_MAGNETIC_FIELD -> {
+                            System.arraycopy(event.values, 0, lastMagValues, 0, 3)
+                            hasMagValues = true
+                        }
+                    }
+                    if (!hasAccelValues || !hasMagValues) return
+                    val ok = SensorManager.getRotationMatrix(
+                        rawRotationMatrix,
+                        null,
+                        lastAccelValues,
+                        lastMagValues,
+                    )
+                    if (!ok) return
+                    val accuracy = minOf(lastAccelAccuracy, lastMagAccuracy)
+                    emitRemappedOrientation(accuracy, "accel_magnetometer")
+                }
+
+                override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
+                    when (sensor.type) {
+                        Sensor.TYPE_ACCELEROMETER -> lastAccelAccuracy = accuracy
+                        Sensor.TYPE_MAGNETIC_FIELD -> lastMagAccuracy = accuracy
+                    }
+                }
+            }
+            orientationListener = listener
+            manager.registerListener(listener, accel, SensorManager.SENSOR_DELAY_UI)
+            manager.registerListener(listener, mag, SensorManager.SENSOR_DELAY_UI)
+            return
+        }
+
+        orientationSink = null
+        events.error("unavailable", "No orientation sensor available", null)
+    }
+
+    private fun createRotationVectorListener(sourceName: String): SensorEventListener {
+        var currentAccuracy = SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM
+        return object : SensorEventListener {
+            override fun onSensorChanged(event: SensorEvent) {
+                SensorManager.getRotationMatrixFromVector(rawRotationMatrix, event.values)
+                emitRemappedOrientation(currentAccuracy, sourceName)
+            }
+
+            override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
+                currentAccuracy = accuracy
+            }
+        }
+    }
+
+    private fun emitRemappedOrientation(accuracy: Int, sourceName: String) {
+        val nowMs = SystemClock.elapsedRealtime()
+        if (nowMs - lastOrientationEmitMs < 33L) return
+        val sink = orientationSink ?: return
+
+        val rotation = currentDisplayRotation()
+        val (axisX, axisY) = when (rotation) {
+            Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
+            Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
+            Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
+            else -> SensorManager.AXIS_X to SensorManager.AXIS_Y
+        }
+        val remapped = if (axisX == SensorManager.AXIS_X && axisY == SensorManager.AXIS_Y) {
+            rawRotationMatrix
+        } else {
+            SensorManager.remapCoordinateSystem(
+                rawRotationMatrix,
+                axisX,
+                axisY,
+                remappedRotationMatrix,
+            )
+            remappedRotationMatrix
+        }
+
+        lastOrientationEmitMs = nowMs
+        val list = ArrayList<Double>(9)
+        for (i in 0 until 9) {
+            list.add(remapped[i].toDouble())
+        }
+        sink.success(
+            mapOf(
+                "matrix" to list,
+                "accuracy" to accuracy,
+                "source" to sourceName,
+                "timestampMs" to System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    @Suppress("DEPRECATION")
+    private fun currentDisplayRotation(): Int {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                display?.rotation ?: Surface.ROTATION_0
+            } else {
+                val wm = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
+                wm?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+            }
+        } catch (_: Exception) {
+            Surface.ROTATION_0
+        }
+    }
+
+    private fun stopOrientationUpdates() {
+        val listener = orientationListener
+        if (listener != null) {
+            orientationSensorManager?.unregisterListener(listener)
+        }
+        orientationListener = null
+        orientationSink = null
     }
 
     private fun handlePickSharedList(maxBytes: Long, result: MethodChannel.Result) {
@@ -358,6 +541,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        stopOrientationUpdates()
         activeLocationCancel?.invoke()
         activeLocationCancel = null
         pendingPermissionResult = null

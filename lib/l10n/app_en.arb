@@ -5764,5 +5764,166 @@
         "type": "String"
       }
     }
+  },
+  "skyPointerButton": "Point to sky",
+  "@skyPointerButton": {
+    "description": "Button label on the target detail page to open the live sky pointer."
+  },
+  "skyPointerTitle": "Sky pointer",
+  "@skyPointerTitle": {
+    "description": "App bar title of the sky pointer page."
+  },
+  "skyPointerHint": "Aim the back of the phone at the sky and follow the arrow toward the target.",
+  "@skyPointerHint": {
+    "description": "Brief instruction below the header of the sky pointer page."
+  },
+  "skyPointerTargetLabel": "Target",
+  "@skyPointerTargetLabel": {
+    "description": "Label for the target horizontal coordinate readout."
+  },
+  "skyPointerAimLabel": "Aiming",
+  "@skyPointerAimLabel": {
+    "description": "Label for the phone's current horizontal aiming coordinate readout."
+  },
+  "skyPointerSeparationLabel": "Separation",
+  "@skyPointerSeparationLabel": {
+    "description": "Label for the angular separation between phone aim and target."
+  },
+  "skyPointerOnTarget": "On target",
+  "@skyPointerOnTarget": {
+    "description": "Shown when the phone is aligned within the lock-on tolerance."
+  },
+  "skyPointerBehindNote": "Target is behind you. Turn around.",
+  "@skyPointerBehindNote": {
+    "description": "Guidance note when the target is more than 90 degrees away."
+  },
+  "skyPointerTurnLeft": "Turn left {deg}°",
+  "@skyPointerTurnLeft": {
+    "description": "Horizontal turn cue to the left.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyPointerTurnRight": "Turn right {deg}°",
+  "@skyPointerTurnRight": {
+    "description": "Horizontal turn cue to the right.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyPointerRaise": "Raise {deg}°",
+  "@skyPointerRaise": {
+    "description": "Vertical tilt cue upward.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyPointerLower": "Lower {deg}°",
+  "@skyPointerLower": {
+    "description": "Vertical tilt cue downward.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
+  },
+  "skyPointerAligned": "Aligned",
+  "@skyPointerAligned": {
+    "description": "Shown when both azimuth and altitude deltas are small."
+  },
+  "skyPointerBelowHorizon": "Target is currently below the horizon and cannot be pointed to directly.",
+  "@skyPointerBelowHorizon": {
+    "description": "Warning shown when target altitude is negative."
+  },
+  "skyPointerOutsideWindow": "Current time is outside this night's grid; showing the planned time position.",
+  "@skyPointerOutsideWindow": {
+    "description": "Notice shown when falling back to the target's planned position."
+  },
+  "skyPointerAccuracyLabel": "Sensor accuracy",
+  "@skyPointerAccuracyLabel": {
+    "description": "Ledger label for compass/orientation accuracy."
+  },
+  "skyPointerAccuracyHigh": "High",
+  "@skyPointerAccuracyHigh": {
+    "description": "High sensor accuracy label."
+  },
+  "skyPointerAccuracyMedium": "Medium",
+  "@skyPointerAccuracyMedium": {
+    "description": "Medium sensor accuracy label."
+  },
+  "skyPointerAccuracyLow": "Low",
+  "@skyPointerAccuracyLow": {
+    "description": "Low sensor accuracy label."
+  },
+  "skyPointerAccuracyUnreliable": "Unreliable",
+  "@skyPointerAccuracyUnreliable": {
+    "description": "Unreliable sensor accuracy label."
+  },
+  "skyPointerAccuracyUnknown": "Unknown",
+  "@skyPointerAccuracyUnknown": {
+    "description": "Unknown sensor accuracy label."
+  },
+  "skyPointerCalibrationHint": "Move the phone slowly in a figure-8 to calibrate the compass.",
+  "@skyPointerCalibrationHint": {
+    "description": "Calibration guidance shown when sensor accuracy is low or unreliable."
+  },
+  "skyPointerMagneticNote": "Compass headings use magnetic north; local declination may shift azimuth by a few degrees.",
+  "@skyPointerMagneticNote": {
+    "description": "Disclosure about magnetic vs true north."
+  },
+  "skyPointerSourceRotationVector": "Gyro + compass fusion",
+  "@skyPointerSourceRotationVector": {
+    "description": "Label for Android TYPE_ROTATION_VECTOR source."
+  },
+  "skyPointerSourceGeomagnetic": "Accelerometer + magnetometer",
+  "@skyPointerSourceGeomagnetic": {
+    "description": "Label for Android TYPE_GEOMAGNETIC_ROTATION_VECTOR source."
+  },
+  "skyPointerSourceAccelMag": "Basic magnetometer",
+  "@skyPointerSourceAccelMag": {
+    "description": "Label for Android accel + mag fallback source."
+  },
+  "skyPointerSourceSimulated": "Manual preview",
+  "@skyPointerSourceSimulated": {
+    "description": "Label for manual desktop preview source."
+  },
+  "skyPointerWaitingSensor": "Waiting for orientation sensor readings…",
+  "@skyPointerWaitingSensor": {
+    "description": "Shown while waiting for the first sensor event."
+  },
+  "skyPointerUnsupportedTitle": "Orientation sensor unavailable",
+  "@skyPointerUnsupportedTitle": {
+    "description": "Heading shown when the device lacks gyro/compass sensors."
+  },
+  "skyPointerUnsupportedBody": "This device does not provide gyroscope and compass data for live sky pointing. Use the manual sliders below to preview the reticle.",
+  "@skyPointerUnsupportedBody": {
+    "description": "Explanation shown when live sensors are unavailable."
+  },
+  "skyPointerPreviewHeading": "Manual orientation preview",
+  "@skyPointerPreviewHeading": {
+    "description": "Heading for the manual aim sliders on devices without sensors."
+  },
+  "skyPointerPreviewAzimuth": "Azimuth",
+  "@skyPointerPreviewAzimuth": {
+    "description": "Slider label for manual azimuth."
+  },
+  "skyPointerPreviewAltitude": "Altitude",
+  "@skyPointerPreviewAltitude": {
+    "description": "Slider label for manual altitude."
+  },
+  "skyPointerReticleSemantics": "Sky pointer reticle, target separation {deg} degrees",
+  "@skyPointerReticleSemantics": {
+    "description": "Accessibility label for the reticle canvas.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
   }
 }

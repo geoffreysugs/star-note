@@ -7360,6 +7360,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Raise {dir} by 5 degrees'**
   String horizonEditorIncreaseSector(String dir);
+
+  /// Button label on the target detail page to open the live sky pointer.
+  ///
+  /// In en, this message translates to:
+  /// **'Point to sky'**
+  String get skyPointerButton;
+
+  /// App bar title of the sky pointer page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky pointer'**
+  String get skyPointerTitle;
+
+  /// Brief instruction below the header of the sky pointer page.
+  ///
+  /// In en, this message translates to:
+  /// **'Aim the back of the phone at the sky and follow the arrow toward the target.'**
+  String get skyPointerHint;
+
+  /// Label for the target horizontal coordinate readout.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get skyPointerTargetLabel;
+
+  /// Label for the phone's current horizontal aiming coordinate readout.
+  ///
+  /// In en, this message translates to:
+  /// **'Aiming'**
+  String get skyPointerAimLabel;
+
+  /// Label for the angular separation between phone aim and target.
+  ///
+  /// In en, this message translates to:
+  /// **'Separation'**
+  String get skyPointerSeparationLabel;
+
+  /// Shown when the phone is aligned within the lock-on tolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'On target'**
+  String get skyPointerOnTarget;
+
+  /// Guidance note when the target is more than 90 degrees away.
+  ///
+  /// In en, this message translates to:
+  /// **'Target is behind you. Turn around.'**
+  String get skyPointerBehindNote;
+
+  /// Horizontal turn cue to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left {deg}°'**
+  String skyPointerTurnLeft(String deg);
+
+  /// Horizontal turn cue to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right {deg}°'**
+  String skyPointerTurnRight(String deg);
+
+  /// Vertical tilt cue upward.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise {deg}°'**
+  String skyPointerRaise(String deg);
+
+  /// Vertical tilt cue downward.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower {deg}°'**
+  String skyPointerLower(String deg);
+
+  /// Shown when both azimuth and altitude deltas are small.
+  ///
+  /// In en, this message translates to:
+  /// **'Aligned'**
+  String get skyPointerAligned;
+
+  /// Warning shown when target altitude is negative.
+  ///
+  /// In en, this message translates to:
+  /// **'Target is currently below the horizon and cannot be pointed to directly.'**
+  String get skyPointerBelowHorizon;
+
+  /// Notice shown when falling back to the target's planned position.
+  ///
+  /// In en, this message translates to:
+  /// **'Current time is outside this night\'s grid; showing the planned time position.'**
+  String get skyPointerOutsideWindow;
+
+  /// Ledger label for compass/orientation accuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor accuracy'**
+  String get skyPointerAccuracyLabel;
+
+  /// High sensor accuracy label.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get skyPointerAccuracyHigh;
+
+  /// Medium sensor accuracy label.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get skyPointerAccuracyMedium;
+
+  /// Low sensor accuracy label.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get skyPointerAccuracyLow;
+
+  /// Unreliable sensor accuracy label.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreliable'**
+  String get skyPointerAccuracyUnreliable;
+
+  /// Unknown sensor accuracy label.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get skyPointerAccuracyUnknown;
+
+  /// Calibration guidance shown when sensor accuracy is low or unreliable.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the phone slowly in a figure-8 to calibrate the compass.'**
+  String get skyPointerCalibrationHint;
+
+  /// Disclosure about magnetic vs true north.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass headings use magnetic north; local declination may shift azimuth by a few degrees.'**
+  String get skyPointerMagneticNote;
+
+  /// Label for Android TYPE_ROTATION_VECTOR source.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyro + compass fusion'**
+  String get skyPointerSourceRotationVector;
+
+  /// Label for Android TYPE_GEOMAGNETIC_ROTATION_VECTOR source.
+  ///
+  /// In en, this message translates to:
+  /// **'Accelerometer + magnetometer'**
+  String get skyPointerSourceGeomagnetic;
+
+  /// Label for Android accel + mag fallback source.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic magnetometer'**
+  String get skyPointerSourceAccelMag;
+
+  /// Label for manual desktop preview source.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual preview'**
+  String get skyPointerSourceSimulated;
+
+  /// Shown while waiting for the first sensor event.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for orientation sensor readings…'**
+  String get skyPointerWaitingSensor;
+
+  /// Heading shown when the device lacks gyro/compass sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Orientation sensor unavailable'**
+  String get skyPointerUnsupportedTitle;
+
+  /// Explanation shown when live sensors are unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device does not provide gyroscope and compass data for live sky pointing. Use the manual sliders below to preview the reticle.'**
+  String get skyPointerUnsupportedBody;
+
+  /// Heading for the manual aim sliders on devices without sensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual orientation preview'**
+  String get skyPointerPreviewHeading;
+
+  /// Slider label for manual azimuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Azimuth'**
+  String get skyPointerPreviewAzimuth;
+
+  /// Slider label for manual altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude'**
+  String get skyPointerPreviewAltitude;
+
+  /// Accessibility label for the reticle canvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky pointer reticle, target separation {deg} degrees'**
+  String skyPointerReticleSemantics(String deg);
 }
 
 class _AppLocalizationsDelegate
