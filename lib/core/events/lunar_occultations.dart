@@ -11,7 +11,8 @@ import 'dart:typed_data';
 import '../astro/astro_engine.dart';
 import '../astro/types.dart';
 
-/// A candidate star for lunar occultation search (J2000 catalogue coordinates).
+/// A candidate star for lunar occultation search (epoch J2000.0 catalogue
+/// coordinates with proper motion).
 class OccultationStar {
   const OccultationStar({
     required this.hip,
@@ -19,8 +20,12 @@ class OccultationStar {
     required this.bayer,
     required this.j2000,
     required this.magnitude,
+    this.pmRaMasPerYr = 0.0,
+    this.pmDecMasPerYr = 0.0,
     this.nameZh,
   });
+
+  static final DateTime _j2000Utc = DateTime.utc(2000, 1, 1, 12);
 
   /// Hipparcos catalogue number.
   final int hip;
@@ -31,17 +36,46 @@ class OccultationStar {
   /// Bayer / constellation designation (e.g. `Alp Tau`).
   final String bayer;
 
-  /// J2000 equatorial coordinates.
+  /// J2000.0 (epoch 2000.0) equatorial coordinates.
   final Equatorial j2000;
 
   /// Visual magnitude (V).
   final double magnitude;
+
+  /// Proper motion in right ascension (`μα* = μα·cos δ`), in mas/yr (HYG 4.1).
+  final double pmRaMasPerYr;
+
+  /// Proper motion in declination (`μδ`), in mas/yr (HYG 4.1).
+  final double pmDecMasPerYr;
 
   /// Optional Traditional Chinese star name, if present in Star Note's catalog.
   final String? nameZh;
 
   /// Stable identifier (e.g. `HIP 21421`).
   String get id => 'HIP $hip';
+
+  /// Propagates [j2000] to the epoch of [utc] in the J2000.0 ICRS frame using
+  /// linear proper motion.
+  Equatorial positionAtEpoch(DateTime utc) {
+    if (pmRaMasPerYr == 0.0 && pmDecMasPerYr == 0.0) {
+      return j2000;
+    }
+    final double years =
+        (utc.toUtc().millisecondsSinceEpoch -
+            _j2000Utc.millisecondsSinceEpoch) /
+        (365.25 * Duration.millisecondsPerDay);
+    final double decDeg = (j2000.decDeg + pmDecMasPerYr * years / 3.6e6).clamp(
+      -90.0,
+      90.0,
+    );
+    final double cosDec = math.cos(decDeg * math.pi / 180.0);
+    final double dRaHours = cosDec.abs() < 1e-6
+        ? 0.0
+        : (pmRaMasPerYr * years / 3.6e6) / cosDec / 15.0;
+    final double rawRa = (j2000.raHours + dRaHours) % 24.0;
+    final double raHours = rawRa < 0 ? rawRa + 24.0 : rawRa;
+    return Equatorial(raHours, decDeg);
+  }
 }
 
 /// Curated bright zodiacal stars (V <= 3.8, |ecliptic latitude| <= 6.5°)
@@ -54,6 +88,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Alp Tau',
       j2000: Equatorial(4.5986773, 16.5093),
       magnitude: 0.87,
+      pmRaMasPerYr: 62.78,
+      pmDecMasPerYr: -189.36,
       nameZh: '畢宿五',
     ),
     OccultationStar(
@@ -62,6 +98,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Alp Vir',
       j2000: Equatorial(13.4198833, -11.16132),
       magnitude: 0.98,
+      pmRaMasPerYr: -42.5,
+      pmDecMasPerYr: -31.73,
       nameZh: '角宿一',
     ),
     OccultationStar(
@@ -70,6 +108,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Alp Sco',
       j2000: Equatorial(16.490128, -26.432),
       magnitude: 1.06,
+      pmRaMasPerYr: -10.16,
+      pmDecMasPerYr: -23.21,
       nameZh: '心宿二',
     ),
     OccultationStar(
@@ -78,6 +118,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Alp Leo',
       j2000: Equatorial(10.139532, 11.96721),
       magnitude: 1.36,
+      pmRaMasPerYr: -249.4,
+      pmDecMasPerYr: 4.91,
       nameZh: '軒轅十四',
     ),
     OccultationStar(
@@ -86,6 +128,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Bet Tau',
       j2000: Equatorial(5.438198, 28.60745),
       magnitude: 1.65,
+      pmRaMasPerYr: 23.28,
+      pmDecMasPerYr: -174.22,
       nameZh: '五車五',
     ),
     OccultationStar(
@@ -94,6 +138,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Sig Sgr',
       j2000: Equatorial(18.92109, -26.29672),
       magnitude: 2.05,
+      pmRaMasPerYr: 13.87,
+      pmDecMasPerYr: -52.65,
       nameZh: '斗宿四',
     ),
     OccultationStar(
@@ -102,6 +148,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Del Sco',
       j2000: Equatorial(16.0055567, -22.62171),
       magnitude: 2.29,
+      pmRaMasPerYr: -8.67,
+      pmDecMasPerYr: -36.9,
     ),
     OccultationStar(
       hip: 78820,
@@ -109,6 +157,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Bet-1 Sco',
       j2000: Equatorial(16.09062, -19.80545),
       magnitude: 2.56,
+      pmRaMasPerYr: -6.75,
+      pmDecMasPerYr: -24.89,
     ),
     OccultationStar(
       hip: 89931,
@@ -116,6 +166,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Del Sgr',
       j2000: Equatorial(18.3499, -29.8281),
       magnitude: 2.72,
+      pmRaMasPerYr: 29.96,
+      pmDecMasPerYr: -26.38,
     ),
     OccultationStar(
       hip: 61941,
@@ -123,6 +175,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Gam Vir',
       j2000: Equatorial(12.6943453, -1.44938),
       magnitude: 2.74,
+      pmRaMasPerYr: -616.66,
+      pmDecMasPerYr: 60.66,
     ),
     OccultationStar(
       hip: 72622,
@@ -130,6 +184,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Alp-2 Lib',
       j2000: Equatorial(14.8479767, -16.04178),
       magnitude: 2.75,
+      pmRaMasPerYr: -105.69,
+      pmDecMasPerYr: -69.0,
       nameZh: '氐宿一',
     ),
     OccultationStar(
@@ -138,6 +194,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Tau Sco',
       j2000: Equatorial(16.5980433, -28.21602),
       magnitude: 2.82,
+      pmRaMasPerYr: -8.59,
+      pmDecMasPerYr: -22.5,
     ),
     OccultationStar(
       hip: 90496,
@@ -145,6 +203,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Lam Sgr',
       j2000: Equatorial(18.4661787, -25.4217),
       magnitude: 2.82,
+      pmRaMasPerYr: -44.81,
+      pmDecMasPerYr: -186.29,
     ),
     OccultationStar(
       hip: 17702,
@@ -152,6 +212,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eta Tau',
       j2000: Equatorial(3.79141, 24.10514),
       magnitude: 2.85,
+      pmRaMasPerYr: 19.35,
+      pmDecMasPerYr: -43.11,
     ),
     OccultationStar(
       hip: 107556,
@@ -159,6 +221,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Del Cap',
       j2000: Equatorial(21.7840107, -16.12729),
       magnitude: 2.85,
+      pmRaMasPerYr: 263.26,
+      pmDecMasPerYr: -296.23,
     ),
     OccultationStar(
       hip: 30343,
@@ -166,6 +230,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Mu Gem',
       j2000: Equatorial(6.3826727, 22.51359),
       magnitude: 2.87,
+      pmRaMasPerYr: 56.84,
+      pmDecMasPerYr: -108.79,
     ),
     OccultationStar(
       hip: 94141,
@@ -173,6 +239,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Pi Sgr',
       j2000: Equatorial(19.1627313, -21.02361),
       magnitude: 2.88,
+      pmRaMasPerYr: -1.17,
+      pmDecMasPerYr: -36.83,
     ),
     OccultationStar(
       hip: 78265,
@@ -180,6 +248,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Pi Sco',
       j2000: Equatorial(15.9808653, -26.1141),
       magnitude: 2.89,
+      pmRaMasPerYr: -12.0,
+      pmDecMasPerYr: -25.71,
     ),
     OccultationStar(
       hip: 80112,
@@ -187,6 +257,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Sig Sco',
       j2000: Equatorial(16.3531433, -25.5928),
       magnitude: 2.9,
+      pmRaMasPerYr: -10.03,
+      pmDecMasPerYr: -18.03,
     ),
     OccultationStar(
       hip: 26451,
@@ -194,6 +266,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Zet Tau',
       j2000: Equatorial(5.6274127, 21.14255),
       magnitude: 2.97,
+      pmRaMasPerYr: 2.39,
+      pmDecMasPerYr: -18.04,
     ),
     OccultationStar(
       hip: 100345,
@@ -201,6 +275,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Bet Cap',
       j2000: Equatorial(20.3501867, -14.78137),
       magnitude: 3.05,
+      pmRaMasPerYr: 48.42,
+      pmDecMasPerYr: 14.0,
     ),
     OccultationStar(
       hip: 32246,
@@ -208,6 +284,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eps Gem',
       j2000: Equatorial(6.732202, 25.13112),
       magnitude: 3.06,
+      pmRaMasPerYr: -5.93,
+      pmDecMasPerYr: -12.81,
     ),
     OccultationStar(
       hip: 92041,
@@ -215,6 +293,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Phi Sgr',
       j2000: Equatorial(18.76094, -26.99078),
       magnitude: 3.17,
+      pmRaMasPerYr: 51.15,
+      pmDecMasPerYr: 0.45,
     ),
     OccultationStar(
       hip: 84970,
@@ -222,6 +302,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'The Oph',
       j2000: Equatorial(17.3668273, -24.99955),
       magnitude: 3.27,
+      pmRaMasPerYr: -8.84,
+      pmDecMasPerYr: -23.64,
     ),
     OccultationStar(
       hip: 29655,
@@ -229,6 +311,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eta Gem',
       j2000: Equatorial(6.2479607, 22.5068),
       magnitude: 3.31,
+      pmRaMasPerYr: -62.53,
+      pmDecMasPerYr: -10.24,
     ),
     OccultationStar(
       hip: 93864,
@@ -236,6 +320,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Tau Sgr',
       j2000: Equatorial(19.11567, -27.67042),
       magnitude: 3.32,
+      pmRaMasPerYr: -50.79,
+      pmDecMasPerYr: -250.51,
     ),
     OccultationStar(
       hip: 20894,
@@ -243,6 +329,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'The-2 Tau',
       j2000: Equatorial(4.4777053, 15.87088),
       magnitude: 3.4,
+      pmRaMasPerYr: 108.66,
+      pmDecMasPerYr: -26.39,
     ),
     OccultationStar(
       hip: 49583,
@@ -250,6 +338,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eta Leo',
       j2000: Equatorial(10.1222087, 16.76266),
       magnitude: 3.48,
+      pmRaMasPerYr: -1.94,
+      pmDecMasPerYr: -0.53,
     ),
     OccultationStar(
       hip: 35550,
@@ -257,6 +347,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Del Gem',
       j2000: Equatorial(7.3353827, 21.98232),
       magnitude: 3.5,
+      pmRaMasPerYr: -18.72,
+      pmDecMasPerYr: -7.76,
     ),
     OccultationStar(
       hip: 47508,
@@ -264,6 +356,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Omi Leo',
       j2000: Equatorial(9.6858427, 9.89231),
       magnitude: 3.52,
+      pmRaMasPerYr: -143.67,
+      pmDecMasPerYr: -37.45,
     ),
     OccultationStar(
       hip: 93085,
@@ -271,6 +365,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Xi-2 Sgr',
       j2000: Equatorial(18.9621667, -21.10665),
       magnitude: 3.52,
+      pmRaMasPerYr: 34.91,
+      pmDecMasPerYr: -12.33,
     ),
     OccultationStar(
       hip: 20889,
@@ -278,6 +374,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eps Tau',
       j2000: Equatorial(4.4769427, 19.18043),
       magnitude: 3.53,
+      pmRaMasPerYr: 107.23,
+      pmDecMasPerYr: -36.77,
     ),
     OccultationStar(
       hip: 37740,
@@ -285,6 +383,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Kap Gem',
       j2000: Equatorial(7.7407933, 24.39799),
       magnitude: 3.57,
+      pmRaMasPerYr: -22.45,
+      pmDecMasPerYr: -56.24,
     ),
     OccultationStar(
       hip: 35350,
@@ -292,6 +392,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Lam Gem',
       j2000: Equatorial(7.30155, 16.54038),
       magnitude: 3.58,
+      pmRaMasPerYr: -46.09,
+      pmDecMasPerYr: -37.9,
     ),
     OccultationStar(
       hip: 57757,
@@ -299,6 +401,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Bet Vir',
       j2000: Equatorial(11.844922, 1.76472),
       magnitude: 3.59,
+      pmRaMasPerYr: 740.96,
+      pmDecMasPerYr: -271.18,
     ),
     OccultationStar(
       hip: 7097,
@@ -306,6 +410,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Eta Psc',
       j2000: Equatorial(1.5247253, 15.34582),
       magnitude: 3.62,
+      pmRaMasPerYr: 25.73,
+      pmDecMasPerYr: -3.29,
     ),
     OccultationStar(
       hip: 17847,
@@ -313,6 +419,8 @@ abstract final class BrightZodiacalStars {
       bayer: '27 Tau',
       j2000: Equatorial(3.8193733, 24.05342),
       magnitude: 3.62,
+      pmRaMasPerYr: 17.77,
+      pmDecMasPerYr: -44.7,
     ),
     OccultationStar(
       hip: 20205,
@@ -320,6 +428,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Gam Tau',
       j2000: Equatorial(4.3298893, 15.62764),
       magnitude: 3.65,
+      pmRaMasPerYr: 115.29,
+      pmDecMasPerYr: -23.86,
     ),
     OccultationStar(
       hip: 106985,
@@ -327,6 +437,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Gam Cap',
       j2000: Equatorial(21.6681813, -16.66231),
       magnitude: 3.69,
+      pmRaMasPerYr: 187.39,
+      pmDecMasPerYr: -22.33,
     ),
     OccultationStar(
       hip: 17499,
@@ -334,6 +446,8 @@ abstract final class BrightZodiacalStars {
       bayer: '17 Tau',
       j2000: Equatorial(3.7479267, 24.11334),
       magnitude: 3.72,
+      pmRaMasPerYr: 21.55,
+      pmDecMasPerYr: -44.92,
     ),
     OccultationStar(
       hip: 112961,
@@ -341,6 +455,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Lam Aqr',
       j2000: Equatorial(22.87691, -7.5796),
       magnitude: 3.73,
+      pmRaMasPerYr: 19.51,
+      pmDecMasPerYr: 32.71,
     ),
     OccultationStar(
       hip: 93683,
@@ -348,6 +464,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Omi Sgr',
       j2000: Equatorial(19.07805, -21.7415),
       magnitude: 3.76,
+      pmRaMasPerYr: 76.26,
+      pmDecMasPerYr: -58.08,
     ),
     OccultationStar(
       hip: 20455,
@@ -355,6 +473,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Del-1 Tau',
       j2000: Equatorial(4.3822467, 17.54251),
       magnitude: 3.77,
+      pmRaMasPerYr: 107.75,
+      pmDecMasPerYr: -28.84,
     ),
     OccultationStar(
       hip: 36046,
@@ -362,6 +482,8 @@ abstract final class BrightZodiacalStars {
       bayer: 'Iot Gem',
       j2000: Equatorial(7.4287787, 27.79808),
       magnitude: 3.78,
+      pmRaMasPerYr: -121.28,
+      pmDecMasPerYr: -84.43,
     ),
   ];
 
@@ -488,12 +610,19 @@ abstract final class LunarOccultationCalculator {
       moonJ2000.add(AstroEngine.j2000Astrometric(Body.moon, t, observer).j2000);
     }
 
+    final DateTime epochMid = DateTime.fromMillisecondsSinceEpoch(
+      ((start.millisecondsSinceEpoch + end.millisecondsSinceEpoch) / 2).round(),
+      isUtc: true,
+    );
+
     final List<LunarOccultationEvent> events = <LunarOccultationEvent>[];
 
     for (final OccultationStar star in stars) {
+      // Propagate epoch J2000.0 catalogue coordinates to the search window
+      // midpoint (proper motion change over a single year is < 1").
+      final Equatorial starPos = star.positionAtEpoch(epochMid);
       final List<double> seps = <double>[
-        for (final Equatorial m in moonJ2000)
-          angularSeparationDeg(m, star.j2000),
+        for (final Equatorial m in moonJ2000) angularSeparationDeg(m, starPos),
       ];
 
       ({double sepDeg, double sdDeg}) evalAt(DateTime t) {
@@ -503,7 +632,7 @@ abstract final class LunarOccultationCalculator {
           observer,
         );
         return (
-          sepDeg: angularSeparationDeg(pos.j2000, star.j2000),
+          sepDeg: angularSeparationDeg(pos.j2000, starPos),
           sdDeg: moonSemiDiameterDeg(pos.distanceAu),
         );
       }
@@ -553,10 +682,10 @@ abstract final class LunarOccultationCalculator {
         }
 
         final Float64List raArr = Float64List.fromList(<double>[
-          star.j2000.raHours,
+          starPos.raHours,
         ]);
         final Float64List decArr = Float64List.fromList(<double>[
-          star.j2000.decDeg,
+          starPos.decDeg,
         ]);
         final double altImm = AstroEngine.fixedHorizon(
           raArr,

@@ -40,13 +40,14 @@ class MeteorShower {
   /// Standard 3-letter IAU/IMO shower code (e.g. `PER`, `GEM`, `QUA`).
   final String code;
 
-  /// Apparent solar ecliptic longitude (degrees, 0..360) at shower maximum.
+  /// Solar ecliptic longitude (degrees, 0..360, equinox J2000.0) at shower
+  /// maximum, per the IMO Working List.
   final double peakSolarLongitudeDeg;
 
-  /// Apparent solar longitude where activity begins.
+  /// Solar longitude (equinox J2000.0) where activity begins.
   final double activeStartSolarLongitudeDeg;
 
-  /// Apparent solar longitude where activity ends.
+  /// Solar longitude (equinox J2000.0) where activity ends.
   final double activeEndSolarLongitudeDeg;
 
   /// Zenithal Hourly Rate at maximum under dark skies (LM = 6.5, radiant at
@@ -303,13 +304,17 @@ abstract final class MeteorShowerCalculator {
         final double remainingDays =
             end.difference(cursor).inMilliseconds / Duration.millisecondsPerDay;
         final double limit = math.min(370.0, remainingDays + 1.0);
-        final DateTime? peak = AstroEngine.searchSunLongitude(
+        final DateTime? peak = _searchSunLongitudeJ2000(
           shower.peakSolarLongitudeDeg,
           cursor,
           limitDays: limit,
         );
         if (peak == null || peak.isAfter(end)) {
           break;
+        }
+        if (peak.isBefore(start)) {
+          cursor = peak.add(const Duration(days: 1));
+          continue;
         }
         events.add(_buildEvent(shower, peak, observer, sky));
         // Advance past this peak so the next iteration finds the following year.
@@ -482,14 +487,14 @@ abstract final class MeteorShowerCalculator {
       shower.activeEndSolarLongitudeDeg,
     );
     final DateTime activeStart =
-        AstroEngine.searchSunLongitude(
+        _searchSunLongitudeJ2000(
           shower.activeStartSolarLongitudeDeg,
           peak.subtract(Duration(days: startOffsetDeg.ceil() + 5)),
           limitDays: startOffsetDeg + 15,
         ) ??
         peak.subtract(Duration(hours: (startOffsetDeg * 24).round()));
     final DateTime activeEnd =
-        AstroEngine.searchSunLongitude(
+        _searchSunLongitudeJ2000(
           shower.activeEndSolarLongitudeDeg,
           peak.subtract(const Duration(days: 1)),
           limitDays: endOffsetDeg + 15,
@@ -547,6 +552,48 @@ abstract final class MeteorShowerCalculator {
           )
         : DateTime.utc(localSolar.year, localSolar.month, localSolar.day, 12);
     return noonDay.subtract(Duration(minutes: offsetMinutes));
+  }
+
+  /// Converts a solar ecliptic longitude from equinox J2000.0 (IMO convention)
+  /// to equinox of date near [approxUtc] using IAU general precession in
+  /// longitude:
+  /// `λ_date ≈ λ_J2000 + 1.3969713°·T + 0.0003086°·T²`, where
+  /// `T = (JD − 2451545.0) / 36525.0`.
+  static double _j2000ToOfDateLon(double lonJ2000, DateTime approxUtc) {
+    final double jd =
+        approxUtc.toUtc().millisecondsSinceEpoch / Duration.millisecondsPerDay +
+        2440587.5;
+    final double t = (jd - 2451545.0) / 36525.0;
+    final double raw = (lonJ2000 + 1.3969713 * t + 0.0003086 * t * t) % 360.0;
+    return raw < 0 ? raw + 360.0 : raw;
+  }
+
+  /// Searches for the UTC instant when the Sun's J2000.0 ecliptic longitude
+  /// reaches [lonJ2000] within [limitDays] after [startUtc].
+  ///
+  /// Performs a two-pass search: first with precession evaluated at [startUtc],
+  /// then refined with precession re-evaluated at the preliminary instant.
+  static DateTime? _searchSunLongitudeJ2000(
+    double lonJ2000,
+    DateTime startUtc, {
+    required double limitDays,
+  }) {
+    final double lon1 = _j2000ToOfDateLon(lonJ2000, startUtc);
+    final DateTime? first = AstroEngine.searchSunLongitude(
+      lon1,
+      startUtc,
+      limitDays: limitDays,
+    );
+    if (first == null) {
+      return null;
+    }
+    final double lon2 = _j2000ToOfDateLon(lonJ2000, first);
+    return AstroEngine.searchSunLongitude(
+          lon2,
+          first.subtract(const Duration(days: 1)),
+          limitDays: 3.0,
+        ) ??
+        first;
   }
 
   static double _backwardSpanDeg(double startLon, double peakLon) {

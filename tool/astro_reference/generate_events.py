@@ -12,21 +12,29 @@ Usage (from repo root):
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import math
 import pathlib
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
 from skyfield import almanac
 from skyfield.api import Loader, Star, wgs84
-from skyfield.framelib import ecliptic_frame
+from skyfield.framelib import ecliptic_J2000_frame, ecliptic_frame
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CACHE = ROOT / "tool" / ".cache"
+CATALOG_CACHE = CACHE / "catalog"
 STARS_JSON = ROOT / "assets" / "data" / "stars.json"
 OUT = ROOT / "test" / "fixtures" / "events_reference.json"
+
+HYG_COMMIT = "c7f7f883fe678cc7680169a50ccd7dcc49b060ce"
+HYG_URL = f"https://raw.githubusercontent.com/astronexus/HYG-Database/{HYG_COMMIT}/hyg/CURRENT/hygdata_v41.csv"
+HYG_SHA256 = "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd"
 
 MOON_RADIUS_KM = 1737.4
 AU_KM = 149597870.7
@@ -63,6 +71,39 @@ def iso_dt(d: datetime) -> str:
     return d.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def fetch_hyg_csv() -> pathlib.Path:
+    CATALOG_CACHE.mkdir(parents=True, exist_ok=True)
+    path = CATALOG_CACHE / "hygdata_v41.csv"
+    if not path.exists():
+        print(f"downloading {HYG_URL}", file=sys.stderr)
+        tmp = path.with_suffix(".part")
+        with urllib.request.urlopen(HYG_URL, timeout=120) as resp:
+            tmp.write_bytes(resp.read())
+        tmp.replace(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != HYG_SHA256:
+        sys.exit(f"hygdata_v41.csv: sha256 {digest} != pinned {HYG_SHA256}")
+    return path
+
+
+def load_hyg_proper_motions(hips: set[int]) -> dict[int, tuple[float, float]]:
+    path = fetch_hyg_csv()
+    pm: dict[int, tuple[float, float]] = {}
+    with path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            hip_str = (row.get("hip") or "").strip()
+            if not hip_str:
+                continue
+            hip = int(float(hip_str))
+            if hip not in hips:
+                continue
+            pmra = float((row.get("pmra") or "0").strip() or "0")
+            pmdec = float((row.get("pmdec") or "0").strip() or "0")
+            pm[hip] = (round(pmra, 2), round(pmdec, 2))
+    return pm
+
+
 def load_zodiac_stars(mag_limit: float = 3.8, max_lat_deg: float = 6.5) -> list[dict]:
     data = json.loads(STARS_JSON.read_text(encoding="utf-8"))
     # Mean obliquity of the ecliptic at J2000 (deg)
@@ -89,6 +130,11 @@ def load_zodiac_stars(mag_limit: float = 3.8, max_lat_deg: float = 6.5) -> list[
                 "ecliptic_lat_deg": round(beta_deg, 3),
                 "zh": s.get("zh"),
             })
+    pm_map = load_hyg_proper_motions({s["hip"] for s in out})
+    for s in out:
+        pmra, pmdec = pm_map.get(s["hip"], (0.0, 0.0))
+        s["pmra"] = pmra
+        s["pmdec"] = pmdec
     out.sort(key=lambda x: x["mag"])
     return out
 
@@ -206,7 +252,7 @@ def compute_solar_longitudes() -> list[dict]:
     for code, target_lon, approx_start in showers:
         def lon_err(dt: datetime) -> float:
             t = ts.from_datetime(dt)
-            _, slon, _ = earth.at(t).observe(sun).apparent().frame_latlon(ecliptic_frame)
+            _, slon, _ = earth.at(t).observe(sun).frame_latlon(ecliptic_J2000_frame)
             return ((slon.degrees - target_lon + 540.0) % 360.0) - 180.0
 
         t_hit = bisect_root(
@@ -306,13 +352,17 @@ def compute_conjunctions() -> list[dict]:
 
 
 def compute_occultations(zodiac_stars: list[dict]) -> list[dict]:
-    # Find real topocentric lunar occultations of top 15 brightest zodiacal stars
-    # across 2026 at Taipei & Sydney.
-    stars = zodiac_stars[:15]
+    # Find real topocentric lunar occultations across all 44 zodiacal stars in
+    # 2026 at Taipei & Sydney, ensuring at least one high-proper-motion star
+    # (Zavijava HIP 57757 or Porrima HIP 61941) is included.
+    high_pm_hips = {57757, 61941}
+    ordered_stars = [s for s in zodiac_stars if s["hip"] in high_pm_hips] + [
+        s for s in zodiac_stars if s["hip"] not in high_pm_hips
+    ]
     results = []
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     end = datetime(2027, 1, 1, tzinfo=timezone.utc)
-    for site_name in ("taipei", "sydney"):
+    for site_name in ("taipei", "sydney", "new_york"):
         lat, lon, elev = SITES[site_name]
         site = earth + wgs84.latlon(lat, lon, elevation_m=elev)
         # Coarse 4-hour sampling of Moon astrometric J2000
@@ -328,7 +378,9 @@ def compute_occultations(zodiac_stars: list[dict]) -> list[dict]:
         my = np.cos(m_dec_rad) * np.sin(m_ra_rad)
         mz = np.sin(m_dec_rad)
 
-        for st in stars:
+        site_count = 0
+        max_per_site = 5 if site_name != "new_york" else 3
+        for st in ordered_stars:
             s_ra = math.radians(st["ra_hours"] * 15.0)
             s_dec = math.radians(st["dec_deg"])
             sx = math.cos(s_dec) * math.cos(s_ra)
@@ -336,7 +388,13 @@ def compute_occultations(zodiac_stars: list[dict]) -> list[dict]:
             sz = math.sin(s_dec)
             dots = np.clip(mx * sx + my * sy + mz * sz, -1.0, 1.0)
             seps = np.degrees(np.arccos(dots))
-            star_obj = Star(ra_hours=st["ra_hours"], dec_degrees=st["dec_deg"])
+            star_obj = Star(
+                ra_hours=st["ra_hours"],
+                dec_degrees=st["dec_deg"],
+                ra_mas_per_year=st["pmra"],
+                dec_mas_per_year=st["pmdec"],
+                epoch=ts.J2000,
+            )
 
             for i in range(1, len(seps) - 1):
                 if seps[i] > seps[i - 1] or seps[i] > seps[i + 1] or seps[i] > 4.0:
@@ -398,9 +456,10 @@ def compute_occultations(zodiac_stars: list[dict]) -> list[dict]:
                     "closest_separation_arcmin": round(s_min * 60.0, 3),
                     "moon_semidiameter_arcmin": round(sd_min * 60.0, 3),
                 })
-                if len(results) >= 12:
+                site_count += 1
+                if site_count >= max_per_site:
                     break
-            if len(results) >= 12:
+            if site_count >= max_per_site:
                 break
 
     results.sort(key=lambda x: x["closest_approach"])

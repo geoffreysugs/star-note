@@ -1,6 +1,7 @@
 // Unified celestial events aggregator for upcoming event lists and single-night
 // observing summaries.
 
+import '../astro/astro_engine.dart';
 import '../astro/night.dart';
 import '../astro/types.dart';
 import '../sky/sky_brightness.dart';
@@ -281,8 +282,15 @@ abstract final class CelestialEventsService {
   /// Computes special celestial events relevant to a single observing [night]:
   /// - Meteor showers currently active on that night (including near-peak
   ///   showers).
-  /// - Conjunctions, oppositions, greatest elongations, lunar occultations, and
-  ///   visible lunar eclipses occurring during `[night.start, night.end]`.
+  /// - Conjunctions whose closest approach falls within
+  ///   `[night.start - 12h, night.end + 12h]` and whose separation at the
+  ///   night's darkest midpoint is still within the separation threshold
+  ///   (populated on [ConjunctionEvent.separationAtNightDeg]).
+  /// - Oppositions and greatest elongations within
+  ///   `[night.start - 12h, night.end + 12h]` that are closer to this night's
+  ///   midpoint than to the previous or next night's midpoint.
+  /// - Lunar occultations and visible lunar eclipses occurring during
+  ///   `[night.start, night.end]`.
   static CelestialEventsBundle forNight(
     Observer observer,
     NightWindow night, {
@@ -293,6 +301,47 @@ abstract final class CelestialEventsService {
   }) {
     final DateTime start = night.start.toUtc();
     final DateTime end = night.end.toUtc();
+    final DateTime paddedStart = start.subtract(const Duration(hours: 12));
+    final DateTime paddedEnd = end.add(const Duration(hours: 12));
+    final ({DateTime from, DateTime to})? dark = night.darkestPeriod;
+    final DateTime nightMid = dark != null
+        ? _midpoint(dark.from.toUtc(), dark.to.toUtc())
+        : _midpoint(start, end);
+
+    List<ConjunctionEvent> filterForNight(
+      List<ConjunctionEvent> candidates,
+      double maxSepDeg,
+    ) {
+      final List<ConjunctionEvent> kept = <ConjunctionEvent>[];
+      for (final ConjunctionEvent e in candidates) {
+        final BodyPosition p1 = AstroEngine.position(
+          e.primary,
+          nightMid,
+          observer,
+        );
+        final BodyPosition p2 = AstroEngine.position(
+          e.secondary,
+          nightMid,
+          observer,
+        );
+        final double sepAtNight = angularSeparationDeg(p1.ofDate, p2.ofDate);
+        if (sepAtNight <= maxSepDeg) {
+          kept.add(e.withSeparationAtNight(sepAtNight));
+        }
+      }
+      return kept;
+    }
+
+    // Half-open [-12h, +12h) around nightMid assigns every instant to exactly
+    // one observing night (closer to this night's midpoint than to +/- 24h).
+    bool belongsToNight(DateTime eventUtc) {
+      final int diffMs =
+          eventUtc.toUtc().millisecondsSinceEpoch -
+          nightMid.millisecondsSinceEpoch;
+      const int halfDayMs = 12 * Duration.millisecondsPerHour;
+      return diffMs >= -halfDayMs && diffMs < halfDayMs;
+    }
+
     return CelestialEventsBundle(
       observer: observer,
       fromUtc: start,
@@ -303,22 +352,35 @@ abstract final class CelestialEventsService {
         end,
         darkSky: darkSky,
       ),
-      lunarConjunctions: ConjunctionCalculator.searchLunar(
-        observer,
-        start,
-        end,
-        maxSeparationDeg: maxLunarConjunctionDeg,
-        minSunElongationDeg: minSunElongationDeg,
+      lunarConjunctions: filterForNight(
+        ConjunctionCalculator.searchLunar(
+          observer,
+          paddedStart,
+          paddedEnd,
+          maxSeparationDeg: maxLunarConjunctionDeg,
+          minSunElongationDeg: minSunElongationDeg,
+        ),
+        maxLunarConjunctionDeg,
       ),
-      planetaryConjunctions: ConjunctionCalculator.searchPlanetary(
-        observer,
-        start,
-        end,
-        maxSeparationDeg: maxPlanetaryConjunctionDeg,
-        minSunElongationDeg: minSunElongationDeg,
+      planetaryConjunctions: filterForNight(
+        ConjunctionCalculator.searchPlanetary(
+          observer,
+          paddedStart,
+          paddedEnd,
+          maxSeparationDeg: maxPlanetaryConjunctionDeg,
+          minSunElongationDeg: minSunElongationDeg,
+        ),
+        maxPlanetaryConjunctionDeg,
       ),
-      oppositions: OppositionCalculator.search(start, end),
-      maxElongations: MaxElongationCalculator.search(observer, start, end),
+      oppositions: OppositionCalculator.search(
+        paddedStart,
+        paddedEnd,
+      ).where((OppositionEvent e) => belongsToNight(e.timeUtc)).toList(),
+      maxElongations: MaxElongationCalculator.search(
+        observer,
+        paddedStart,
+        paddedEnd,
+      ).where((MaxElongationEvent e) => belongsToNight(e.timeUtc)).toList(),
       lunarOccultations: LunarOccultationCalculator.search(
         observer,
         start,
@@ -332,4 +394,10 @@ abstract final class CelestialEventsService {
       ),
     );
   }
+
+  static DateTime _midpoint(DateTime a, DateTime b) =>
+      DateTime.fromMillisecondsSinceEpoch(
+        ((a.millisecondsSinceEpoch + b.millisecondsSinceEpoch) / 2).round(),
+        isUtc: true,
+      );
 }

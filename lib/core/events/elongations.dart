@@ -38,10 +38,20 @@ class MaxElongationEvent {
   /// Illuminated disc fraction (0..1) at greatest elongation.
   final double illuminatedFraction;
 
+  /// Solar elongation threshold (degrees) below which a greatest elongation
+  /// (typically tight Mercury elongations) occurs close enough to the Sun that
+  /// UI must display a solar-safety warning.
+  static const double sunSafetyWarningThresholdDeg = 20.0;
+
   /// Apparent altitude (degrees) of the planet at local sunset (for eastern)
   /// or local sunrise (for western) on the day of greatest elongation; `null`
   /// during polar day/night when the Sun does not rise/set.
   final double? altitudeAtTwilightDeg;
+
+  /// True when the planet stays close enough to the Sun (`< 20°`) that UI must
+  /// display a solar-safety warning and link to the `solar-safety` tutorial.
+  bool get needsSunSafetyWarning =>
+      elongationDeg < sunSafetyWarningThresholdDeg;
 }
 
 /// Searches for greatest elongations of Mercury and Venus.

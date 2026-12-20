@@ -1,6 +1,7 @@
 import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/astro/astro_engine.dart';
 import 'package:star_note/core/astro/night.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/events/events.dart';
@@ -110,6 +111,24 @@ void main() {
         contains('PER'),
       );
     });
+
+    test('2026 Perseids peak accounts for J2000->of-date precession (8-10 h later)', () {
+      final List<MeteorShowerEvent> per = MeteorShowerCalculator.search(
+        taipei,
+        DateTime.utc(2026, 8),
+        DateTime.utc(2026, 8, 20),
+        showers: <MeteorShower>[MeteorShowerCatalog.byCode('PER')!],
+      );
+      expect(per.length, 1);
+      final DateTime? rawOfDate = AstroEngine.searchSunLongitude(
+        140.0,
+        DateTime.utc(2026, 8),
+      );
+      expect(rawOfDate, isNotNull);
+      final double diffHours =
+          per.first.peakUtc.difference(rawOfDate!).inMinutes / 60.0;
+      expect(diffHours, inInclusiveRange(8.0, 10.0));
+    });
   });
 
   group('ConjunctionCalculator', () {
@@ -146,6 +165,27 @@ void main() {
       );
       expect(filtered.length, lessThanOrEqualTo(unfiltered.length));
     });
+
+    test(
+      'needsSunSafetyWarning flags conjunctions closer than 15 deg to Sun',
+      () {
+        ConjunctionEvent make(double sunElong) => ConjunctionEvent(
+          kind: ConjunctionKind.planetary,
+          primary: Body.mercury,
+          secondary: Body.venus,
+          closestApproachUtc: DateTime.utc(2026, 2, 1, 10),
+          separationDeg: 1.0,
+          primaryAltitudeDeg: 5.0,
+          secondaryAltitudeDeg: 5.5,
+          sunAltitudeDeg: -5.0,
+          sunElongationDeg: sunElong,
+        );
+        expect(make(10.0).needsSunSafetyWarning, isTrue);
+        expect(make(14.9).needsSunSafetyWarning, isTrue);
+        expect(make(15.0).needsSunSafetyWarning, isFalse);
+        expect(make(45.0).needsSunSafetyWarning, isFalse);
+      },
+    );
   });
 
   group('OppositionCalculator & MaxElongationCalculator', () {
@@ -205,6 +245,31 @@ void main() {
         expect(arcticElongs.first.altitudeAtTwilightDeg, isNull);
       },
     );
+
+    test('MaxElongationEvent.needsSunSafetyWarning flags tight (< 20 deg) elongations', () {
+      // 2026-02-19 Mercury eastern (~18.1 deg) -> needs warning
+      // 2026-04-03 Mercury western (~27.8 deg) -> safe
+      // 2026-08-15 Venus eastern (~45.9 deg) -> safe
+      final List<MaxElongationEvent> events = MaxElongationCalculator.search(
+        taipei,
+        DateTime.utc(2026, 2),
+        DateTime.utc(2026, 9),
+      );
+      final MaxElongationEvent tightMercury = events.firstWhere(
+        (MaxElongationEvent e) =>
+            e.body == Body.mercury && e.timeUtc.month == 2,
+      );
+      final MaxElongationEvent wideMercury = events.firstWhere(
+        (MaxElongationEvent e) =>
+            e.body == Body.mercury && e.timeUtc.month == 4,
+      );
+      final MaxElongationEvent venus = events.firstWhere(
+        (MaxElongationEvent e) => e.body == Body.venus,
+      );
+      expect(tightMercury.needsSunSafetyWarning, isTrue);
+      expect(wideMercury.needsSunSafetyWarning, isFalse);
+      expect(venus.needsSunSafetyWarning, isFalse);
+    });
   });
 
   group('LunarOccultationCalculator', () {
@@ -252,6 +317,47 @@ void main() {
         expect(e.isAboveHorizon, isTrue);
         expect(e.isDarkLimbImmersion, e.moonPhaseAngleDeg < 180.0);
       }
+    });
+
+    test('applies proper motion to high-PM zodiacal stars and shifts occultation timing', () {
+      final OccultationStar zavijava = BrightZodiacalStars.byHip(57757)!;
+      final Equatorial z2026 = zavijava.positionAtEpoch(DateTime.utc(2026, 7));
+      final double shiftArcsec =
+          angularSeparationDeg(zavijava.j2000, z2026) * 3600.0;
+      // ~0.79"/yr * 26.5 yr ≈ 20.9"
+      expect(shiftArcsec, inInclusiveRange(19.0, 23.0));
+
+      // Regulus (HIP 49669, pmRA = -249.4 mas/yr) is occulted at Taipei on
+      // 2026-05-23. Proper motion (~6.5") shifts limb contacts by > 5 s.
+      final OccultationStar regulus = BrightZodiacalStars.byHip(49669)!;
+      final OccultationStar regulusNoPm = OccultationStar(
+        hip: regulus.hip,
+        name: regulus.name,
+        bayer: regulus.bayer,
+        j2000: regulus.j2000,
+        magnitude: regulus.magnitude,
+      );
+      final List<LunarOccultationEvent> withPm =
+          LunarOccultationCalculator.search(
+            taipei,
+            DateTime.utc(2026, 5, 22),
+            DateTime.utc(2026, 5, 24),
+            stars: <OccultationStar>[regulus],
+          );
+      final List<LunarOccultationEvent> withoutPm =
+          LunarOccultationCalculator.search(
+            taipei,
+            DateTime.utc(2026, 5, 22),
+            DateTime.utc(2026, 5, 24),
+            stars: <OccultationStar>[regulusNoPm],
+          );
+      expect(withPm.length, 1);
+      expect(withoutPm.length, 1);
+      final int immShiftSec = withPm.first.immersionUtc
+          .difference(withoutPm.first.immersionUtc)
+          .abs()
+          .inSeconds;
+      expect(immShiftSec, greaterThan(5));
     });
   });
 
@@ -304,6 +410,86 @@ void main() {
       expect(
         bundle.meteorShowers.map((MeteorShowerEvent e) => e.shower.code),
         contains('PER'),
+      );
+    });
+
+    test('forNight includes daytime-peak lunar conjunction on the visible night only', () {
+      // Moon-Jupiter closest approach: 2026-01-04T00:37Z (08:37 CST in
+      // Taipei, daytime, sep 2.89 deg). During the preceding night
+      // (Jan 3 -> Jan 4, Taipei midnight 2026-01-03T16:00Z) they are still
+      // within 6 deg; the nights before and after are > 6 deg apart.
+      final NightWindow prevNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 2, 4),
+      );
+      final NightWindow visibleNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 3, 4),
+      );
+      final NightWindow nextNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 4, 4),
+      );
+
+      bool hasMoonJupiter(CelestialEventsBundle b) => b.lunarConjunctions.any(
+        (ConjunctionEvent e) =>
+            e.primary == Body.moon && e.secondary == Body.jupiter,
+      );
+
+      final CelestialEventsBundle bPrev = CelestialEventsService.forNight(
+        taipei,
+        prevNight,
+      );
+      final CelestialEventsBundle bVis = CelestialEventsService.forNight(
+        taipei,
+        visibleNight,
+      );
+      final CelestialEventsBundle bNext = CelestialEventsService.forNight(
+        taipei,
+        nextNight,
+      );
+
+      expect(hasMoonJupiter(bPrev), isFalse);
+      expect(hasMoonJupiter(bVis), isTrue);
+      expect(hasMoonJupiter(bNext), isFalse);
+
+      final ConjunctionEvent conj = bVis.lunarConjunctions.firstWhere(
+        (ConjunctionEvent e) => e.secondary == Body.jupiter,
+      );
+      expect(conj.separationAtNightDeg, isNotNull);
+      expect(conj.separationAtNightDeg!, lessThanOrEqualTo(6.0));
+    });
+
+    test('forNight assigns daytime opposition to the single nearest observing night', () {
+      // Jupiter opposition: 2026-01-10T08:42Z (16:42 CST in Taipei, daytime).
+      // Nearest night midpoint is Jan 10 -> Jan 11 (2026-01-10T16:00Z).
+      final NightWindow prevNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 9, 4),
+      );
+      final NightWindow targetNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 10, 4),
+      );
+      final NightWindow nextNight = NightWindow.compute(
+        taipei,
+        DateTime.utc(2026, 1, 11, 4),
+      );
+
+      bool hasJupiterOpp(CelestialEventsBundle b) =>
+          b.oppositions.any((OppositionEvent e) => e.body == Body.jupiter);
+
+      expect(
+        hasJupiterOpp(CelestialEventsService.forNight(taipei, prevNight)),
+        isFalse,
+      );
+      expect(
+        hasJupiterOpp(CelestialEventsService.forNight(taipei, targetNight)),
+        isTrue,
+      );
+      expect(
+        hasJupiterOpp(CelestialEventsService.forNight(taipei, nextNight)),
+        isFalse,
       );
     });
   });

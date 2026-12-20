@@ -22,7 +22,12 @@ class ConjunctionEvent {
     required this.secondaryAltitudeDeg,
     required this.sunAltitudeDeg,
     required this.sunElongationDeg,
+    this.separationAtNightDeg,
   }) : closestApproachUtc = closestApproachUtc.toUtc();
+
+  /// Solar elongation threshold (degrees) below which optical observation
+  /// carries a daytime / twilight solar-safety risk.
+  static const double sunSafetyWarningThresholdDeg = 15.0;
 
   final ConjunctionKind kind;
 
@@ -50,11 +55,37 @@ class ConjunctionEvent {
   /// in degrees. Very small values (< 10°) indicate solar glare.
   final double sunElongationDeg;
 
+  /// Topocentric angular separation (degrees) evaluated at the observing
+  /// night's darkest midpoint when returned by
+  /// `CelestialEventsService.forNight`; `null` for general upcoming searches.
+  final double? separationAtNightDeg;
+
   /// Both bodies above the horizon at closest approach.
   bool get isAboveHorizon => primaryAltitudeDeg > 0 && secondaryAltitudeDeg > 0;
 
   /// Both bodies above the horizon and Sun at least in civil twilight or deeper.
   bool get isObservableAtNight => isAboveHorizon && sunAltitudeDeg <= -6.0;
+
+  /// True when the conjunction occurs close enough to the Sun
+  /// (`< 15°`) that UI must display a solar-safety warning and link to the
+  /// `solar-safety` tutorial.
+  bool get needsSunSafetyWarning =>
+      sunElongationDeg < sunSafetyWarningThresholdDeg;
+
+  /// Returns a copy with [separationAtNightDeg] populated.
+  ConjunctionEvent withSeparationAtNight(double separationAtNightDeg) =>
+      ConjunctionEvent(
+        kind: kind,
+        primary: primary,
+        secondary: secondary,
+        closestApproachUtc: closestApproachUtc,
+        separationDeg: separationDeg,
+        primaryAltitudeDeg: primaryAltitudeDeg,
+        secondaryAltitudeDeg: secondaryAltitudeDeg,
+        sunAltitudeDeg: sunAltitudeDeg,
+        sunElongationDeg: sunElongationDeg,
+        separationAtNightDeg: separationAtNightDeg,
+      );
 }
 
 /// Searches for Moon-planet and planet-planet close approaches.

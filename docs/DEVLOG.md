@@ -2,6 +2,25 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 1fdcd13（T5.1 特殊天象核心四項修正：J2000 太陽黃經歲差、月掩星自行、`forNight` 白天極值視窗與太陽安全旗標）
+- **問題 1（中）流星雨太陽黃經 J2000.0 → 當日分點換算**：
+  - `lib/core/events/meteor_showers.dart`：新增 `_j2000ToOfDateLon`（`λ_date ≈ λ_J2000 + 1.3969713°·T + 0.0003086°·T²`）與兩階段精算 `_searchSunLongitudeJ2000`，套用於極大期、活躍起點與活躍終點三處，修正 2026 年極大時刻提早約 9 小時的問題。
+  - `tool/astro_reference/generate_events.py`：`compute_solar_longitudes` 改用 Skyfield `ecliptic_J2000_frame` 與 `earth.at(t).observe(sun)`（J2000 天測位置，不含章動），重新產生 `test/fixtures/events_reference.json`。
+  - `test/core/events/events_unit_test.dart` 新增回歸測試驗證 2026 英仙座流星雨 `peakUtc` 較未換算之當日分點搜尋結果晚 8–10 小時；`events_reference_test.dart` 驗證 6 場主要流星雨均與 Skyfield J2000 參考值在 15 分鐘內（涵蓋太陽周年光行差與章動差異，遠小於 ~9 小時歲差偏移）。
+- **問題 2（中）月掩亮星套用 HYG 4.1 自行（proper motion）**：
+  - `lib/core/events/lunar_occultations.dart`：`OccultationStar` 新增 `pmRaMasPerYr`（`μα*`）與 `pmDecMasPerYr`（`μδ`）及 `positionAtEpoch(DateTime)`，由 HYG 4.1（SHA256 鎖定）補齊全部 44 顆亮黃道星之自行；`LunarOccultationCalculator.search` 於搜尋區間中點將星表 J2000 座標推進至當期後再比對與計算高度。
+  - `tool/astro_reference/generate_events.py`：由 `hygdata_v41.csv` 讀入自行並在 `Star(..., ra_mas_per_year=..., dec_mas_per_year=..., epoch=ts.J2000)` 套用，涵蓋全部 44 顆星與三地點（台北／雪梨／紐約，含 Regulus HIP 49669 與 Tau Sgr HIP 93864 等高自行星）重新產生 `events_reference.json`。
+  - `events_reference_test.dart` 改以全部 44 顆星驗證並確認含高自行星；`events_unit_test.dart` 新增 Zavijava（HIP 57757）2026 自行位移量與 Regulus（HIP 49669）掩星時刻偏移測試。
+- **問題 3（中）`CelestialEventsService.forNight` 納入白天極值但當晚可見之合相、衝日與大距**：
+  - `lib/core/events/conjunctions.dart`：`ConjunctionEvent` 新增可選欄位 `separationAtNightDeg` 與 `withSeparationAtNight`。
+  - `lib/core/events/celestial_events.dart`：`forNight` 將合月／行星合相搜尋範圍擴大至 `[night.start - 12h, night.end + 12h]`，改以當晚最暗時段中點之分離角 `<= 門檻` 篩選並填入 `separationAtNightDeg`；衝日與最大距角同以 `±12h` 搜尋並採半開區間 `[-12h, +12h)` 歸屬至唯一最接近的觀測夜；月掩星與月食維持 `[night.start, night.end]`。
+  - `events_unit_test.dart` 新增台北白天極值合月（2026-01-04 Moon–Jupiter）與白天衝日（2026-01-10 Jupiter）三夜邊界測試，確認僅歸屬正確當晚。
+- **問題 4（低）靠近太陽之合相與大距安全旗標**：
+  - `ConjunctionEvent` 新增 `needsSunSafetyWarning`（`sunElongationDeg < 15°`），`MaxElongationEvent` 新增 `needsSunSafetyWarning`（`elongationDeg < 20°`），並於 `events_unit_test.dart` 補齊邊界測試。
+- **文件**：更新 `docs/data/EVENTS.md`（補記 J2000.0 太陽黃經換算、HYG 4.1 自行與實際精度 `±90 s`/`±120 s`、`forNight` 夜間分離角與 §7 太陽安全規則）。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1147 項全過（含 `test/core/events/` 26 項）、`flutter build windows --debug` 成功。
+- **待注意**：本次修訂涉及天文演算法與太陽安全旗標，於 `docs/reviews/QUEUE.md` 標註 `[important]`；下一個主線任務為 `T5.2` 天象頁與清單整合。
+
 ## 2026-12-21 — T5.1 特殊天象核心（流星雨、合月／行星合相、衝日、最大距角、月掩亮星、月食）
 - **天文計算原生層擴充（`native/astronomy/sn_astro.c`、`lib/core/astro/`，native version 2 → 3）**：
   - 封裝 Astronomy Engine 內建求解函式：`sn_search_max_elongation`、`sn_search_relative_longitude`、`sn_search_sun_longitude`、`sn_search_lunar_eclipse` 與 `sn_body_j2000_astrometric`（站心 J2000 天測位置 `NO_ABERRATION`，與 J2000 星表比對時周年光行差完全抵銷，提升月掩星幾何精度）。

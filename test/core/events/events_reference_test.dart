@@ -110,7 +110,7 @@ void main() {
     },
   );
 
-  test('meteor shower peak solar longitude times match Skyfield + DE421 within 2 min', () {
+  test('meteor shower peak solar longitude times match Skyfield + DE421 within 15 min', () {
     final List<dynamic> refs = fixture['solar_longitudes'] as List<dynamic>;
     expect(refs, isNotEmpty);
 
@@ -128,11 +128,16 @@ void main() {
       final MeteorShowerEvent match = computed.firstWhere(
         (MeteorShowerEvent e) => e.shower.code == code,
       );
+      // Astronomy_SearchSunLongitude solves apparent solar longitude of true
+      // equinox of date (annual aberration ~20.5" + nutation up to +/-17.2"),
+      // whereas Skyfield's astrometric J2000 reference omits both (~15 min
+      // worst-case spread; missing the J2000->of-date precession shift would
+      // cause a ~9 hour error).
       final double dtSec =
           match.peakUtc.difference(refTime).abs().inMilliseconds / 1000.0;
       expect(
         dtSec,
-        lessThan(120.0),
+        lessThan(900.0),
         reason: '$code peak solar longitude diff ${dtSec}s',
       );
     }
@@ -205,6 +210,17 @@ void main() {
     () {
       final List<dynamic> refs = fixture['lunar_occultations'] as List<dynamic>;
       expect(refs, isNotEmpty);
+      // Ensure high-proper-motion stars (e.g. Regulus HIP 49669, Tau Sgr HIP
+      // 93864) are covered by the reference fixture.
+      expect(
+        refs.any((dynamic r) {
+          final int hip = ((r as Map<String, dynamic>)['hip'] as num).toInt();
+          final OccultationStar? s = BrightZodiacalStars.byHip(hip);
+          return s != null &&
+              (s.pmRaMasPerYr.abs() >= 200.0 || s.pmDecMasPerYr.abs() >= 200.0);
+        }),
+        isTrue,
+      );
 
       final Map<String, List<LunarOccultationEvent>> bySite =
           <String, List<LunarOccultationEvent>>{};
@@ -227,7 +243,6 @@ void main() {
             sites[siteName]!,
             DateTime.utc(2026),
             DateTime.utc(2027),
-            stars: BrightZodiacalStars.all.take(15).toList(),
           ),
         );
 
