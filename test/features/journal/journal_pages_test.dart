@@ -406,6 +406,70 @@ void main() {
     expect((await store.findById('oslo-1'))!.observedAtUtc, morningUtc);
   });
 
+  testWidgets(
+    'Editor keeps morning entry time on OK when observingDate rolled over',
+    (WidgetTester tester) async {
+      final ObservingSite oslo = ObservingSite(
+        id: 'oslo',
+        name: 'Oslo',
+        latitudeDeg: 59.9139,
+        longitudeDeg: 10.7522,
+        elevationM: 20,
+        timeZoneId: 'Europe/Berlin',
+      );
+      final DateTime morningUtc = DateTime.utc(2026, 12, 21, 6, 10);
+      final TonightPlan plan = TonightPlanner.build(
+        site: oslo,
+        eveningDate: const LocalDate(2026, 12, 21),
+        instrument: Instrument.telescope(apertureMm: 150),
+        darkSky: SkyBrightness.fromBortle(4),
+        candidates: journalCandidates(),
+      );
+      final PlannedTarget m42 = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == 'NGC1976',
+      );
+      // Built with morningUtc: LocalDate.forObservingInstant rolls over at
+      // 06:00 local, so observingDate is 2026-12-21 while observedAtUtc is
+      // 07:10 on 2026-12-21.
+      final JournalEntry logged = JournalEntryBuilder.fromTonightTarget(
+        id: 'oslo-rolled-1',
+        plan: plan,
+        target: m42,
+        observedAtUtc: morningUtc,
+      );
+      expect(logged.observingDate, const LocalDate(2026, 12, 21));
+      expect(logged.observedAtUtc, morningUtc);
+
+      final MemoryJournalStore store = MemoryJournalStore();
+      await store.save(logged);
+
+      final _Harness h = await _pump(
+        tester,
+        home: const JournalEditorPage(entryId: 'oslo-rolled-1'),
+        journalStore: store,
+      );
+
+      expect(find.text('2026-12-21  07:10'), findsOneWidget);
+      await tester.tap(
+        find.byKey(const ValueKey<String>('journal-change-time')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      final Finder save = find.byKey(const ValueKey<String>('journal-save'));
+      await _show(tester, save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+
+      expect(h.journal.byId('oslo-rolled-1')!.observedAtUtc, morningUtc);
+      expect(
+        (await store.findById('oslo-rolled-1'))!.observedAtUtc,
+        morningUtc,
+      );
+    },
+  );
+
   testWidgets('Journal list groups nights and follows the experience level', (
     WidgetTester tester,
   ) async {

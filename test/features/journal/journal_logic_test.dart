@@ -309,6 +309,79 @@ void main() {
         ),
         DateTime.utc(2026, 12, 20, 21, 30),
       );
+
+      // Anchor on the morning of `night` itself (e.g. logged after 06:00 when
+      // TonightPage already rolled over to the new observing date) keeps the
+      // 06:00 cutoff so morning edits stay on `night` instead of jumping +1d.
+      const LocalDate dec21 = LocalDate(2026, 12, 21);
+      final DateTime taipeiMorningAnchor = DateTime.utc(2026, 12, 21, 1);
+      expect(
+        JournalFormat.utcForNightClock(
+          dec21,
+          9,
+          30,
+          'Asia/Taipei',
+          anchorUtc: taipeiMorningAnchor,
+        ),
+        DateTime.utc(2026, 12, 21, 1, 30),
+      );
+      expect(
+        JournalFormat.utcForNightClock(
+          dec21,
+          2,
+          0,
+          'Asia/Taipei',
+          anchorUtc: taipeiMorningAnchor,
+        ),
+        DateTime.utc(2026, 12, 21, 18),
+      );
+      expect(
+        JournalFormat.utcForNightClock(
+          dec21,
+          23,
+          0,
+          'Asia/Taipei',
+          anchorUtc: taipeiMorningAnchor,
+        ),
+        DateTime.utc(2026, 12, 21, 15),
+      );
+
+      // Oslo morning logged under the rolled-over eveningDate (12/21) stays on
+      // 12/21 when edited.
+      final DateTime osloMorningAnchor = DateTime.utc(2026, 12, 21, 6, 10);
+      expect(
+        JournalFormat.utcForNightClock(
+          dec21,
+          7,
+          10,
+          'Europe/Berlin',
+          anchorUtc: osloMorningAnchor,
+        ),
+        DateTime.utc(2026, 12, 21, 6, 10),
+      );
+      expect(
+        JournalFormat.utcForNightClock(
+          dec21,
+          7,
+          30,
+          'Europe/Berlin',
+          anchorUtc: osloMorningAnchor,
+        ),
+        DateTime.utc(2026, 12, 21, 6, 30),
+      );
+
+      // Anchor inside the normal noon-to-noon window (16:30 on 12/20) keeps
+      // the 12:00 cutoff so 05:00 still maps to 12/21.
+      expect(
+        JournalFormat.utcForNightClock(
+          osloNight,
+          5,
+          0,
+          'Europe/Berlin',
+          anchorUtc: DateTime.utc(2026, 12, 20, 15, 30),
+        ),
+        DateTime.utc(2026, 12, 21, 4),
+      );
     });
 
     test('displayName prefers locale name and maps planets', () {

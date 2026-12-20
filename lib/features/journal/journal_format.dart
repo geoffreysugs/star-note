@@ -77,14 +77,29 @@ abstract final class JournalFormat {
   /// day, so times before 12:00 map to `night + 1 day` (which also covers
   /// high-latitude winter mornings after 06:00 before sunrise). Solar entries
   /// follow the 06:00 cutoff used by [LocalDate.forObservingInstant].
+  ///
+  /// When [anchorUtc] is provided for a night/spectrum entry whose original
+  /// observation fell on the morning of [night] itself (for example, logged
+  /// from the Tonight page between 06:00 and 11:59 after
+  /// [LocalDate.forObservingInstant] rolled over), the 06:00 cutoff is kept so
+  /// morning edits stay on [night] instead of jumping a full day ahead.
   static DateTime utcForNightClock(
     LocalDate night,
     int hour,
     int minute,
     String timeZoneId, {
     JournalObservationKind kind = JournalObservationKind.night,
+    DateTime? anchorUtc,
   }) {
-    final int cutoff = kind == JournalObservationKind.solar ? 6 : 12;
+    int cutoff = kind == JournalObservationKind.solar ? 6 : 12;
+    if (cutoff == 12 && anchorUtc != null) {
+      final DateTime a = anchorUtc.toUtc();
+      final DateTime local = a.add(TimeZoneRules.offsetAt(timeZoneId, a));
+      if (LocalDate(local.year, local.month, local.day) == night &&
+          local.hour < 12) {
+        cutoff = 6;
+      }
+    }
     final LocalDate calendar = hour < cutoff ? night.addDays(1) : night;
     final DateTime wall = DateTime.utc(
       calendar.year,

@@ -221,15 +221,19 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     final DateTime local = JournalFormat.localDateTime(
       original.copyWith(observedAtUtc: _observedAtUtc),
     );
+    final TimeOfDay initialTime = TimeOfDay(
+      hour: local.hour,
+      minute: local.minute,
+    );
     final TimeOfDay? picked = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay(hour: local.hour, minute: local.minute),
+      initialTime: initialTime,
       builder: (BuildContext ctx, Widget? child) => MediaQuery(
         data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true),
         child: child!,
       ),
     );
-    if (picked == null || !mounted) {
+    if (picked == null || picked == initialTime || !mounted) {
       return;
     }
     setState(() {
@@ -239,6 +243,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
         picked.minute,
         original.site.timeZoneId,
         kind: original.target.observationKind,
+        anchorUtc: original.observedAtUtc,
       );
     });
   }
