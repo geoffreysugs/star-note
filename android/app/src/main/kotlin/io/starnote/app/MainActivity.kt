@@ -8,11 +8,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.GeomagneticField
 import android.hardware.Sensor
-import android.hardware.GeomagneticField
 import android.hardware.SensorEvent
-import android.hardware.GeomagneticField
 import android.hardware.SensorEventListener
-import android.hardware.GeomagneticField
 import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener

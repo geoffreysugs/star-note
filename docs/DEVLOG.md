@@ -2,6 +2,11 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 〔除錯:Claude〕修正 Android APK 建置失敗（MainActivity.kt 重複 import）
+- **原因**：f737c55 在 `MainActivity.kt` 加入 `import android.hardware.GeomagneticField` 時插了 4 次（夾在其他 `android.hardware.*` import 之間），Kotlin 報 `Conflicting import: imported name 'GeomagneticField' is ambiguous`，`:app:compileDebugKotlin` 失敗（`logs/autopilot/health-apk-20261221-054053.log`）。
+- **修正**：只保留一行 `GeomagneticField` import；已確認檔內沒有其他重複 import，`GeomagneticField` 用法本身正確。只動 Kotlin，Dart 端 analyze／test 不受影響。
+- **待注意**：APK 由下一次健康檢查在 `C:\star` 重建驗證。agy 以後在 Kotlin 檔加 import 前先搜尋是否已存在。
+
 ## 2026-12-21 — 處理審查 f3e7218（T4.9 手機指天：磁偏角真北校正與感測器精度即時更新）
 - **問題 1（中）方位由磁北換算成真北**：
   - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`：`io.starnote/orientation` `onListen(arguments)` 讀取 Dart 端傳入的 `latitudeDeg`／`longitudeDeg`／`elevationM`，以 Android 內建 `android.hardware.GeomagneticField` 計算當地磁偏角（東偏為正，度），在每筆事件帶上 `declinationDeg`，並於 `stopOrientationUpdates` 清除。
