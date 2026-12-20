@@ -122,7 +122,7 @@
 - [x] T3.9〔簡單〕 提醒規則（`lib/core/notify/`：`reminder_models.dart`、`reminder_engine.dart`、`reminder_store.dart` 實作純 Dart 明晚晴朗＋新月、天象開始前、天氣明顯轉好三規則與排程切分、`local.*` 本機偏好與已略過紀錄；`lib/features/notify/`：`ReminderController`/`ReminderScope`/`ReminderCenterPage` 顯示目前／即將到來／已略過提醒與規則開關，接線 `app.dart`/`main.dart`/`app_shell.dart`；中英三份 ARB 補齊與 15 項單元／元件／360dp 145%／1440px／紅光零綠藍逐像素測試）
 - [!] T3.10 Windows 系統通知（把 T3.9 的提醒送到 Windows 通知中心；需要外掛或 WinRT，等 B15 開發人員模式或找到純 FFI 做法）
 - [x] T3.11〔簡單〕 無障礙（`lib/features/tonight/tonight_summary_card.dart` 修正 `_TopPickChip` 在 360dp／145% 字級溢位並補齊語意標籤、`lib/features/solar/solar_page.dart` 日期列改 `Wrap` 與白天狀態文字加 `Flexible`、`lib/features/equipment/equipment_editor_page.dart` 「從常用清單填入」移出 AppBar 至表單頂部且儀器類型改 `Wrap`、`lib/features/shell/app_shell.dart` 左右導覽與工具列補 `FocusTraversalGroup` 與語意標籤、`lib/ui/theme/app_theme.dart` `focusColor` 改用單色調低透明度 `p.accent` 兼顧鍵盤焦點可見與紅光純淨；新增 `test/ui/accessibility_test.dart` 7 項自動化測試驗證 17 畫面 × 360dp／1440px 中英 145% 字級零溢位、Windows 鍵盤 Tab 焦點走訪、語意標籤與非純色彩評分）
-- [ ] T3.12〔簡單〕 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`
+- [x] T3.12〔簡單〕 P3 UI 審美全面檢查（DESIGN.md 清單）與截圖 `docs/screenshots/p3/`（新增 `integration_test/p3_screenshots_test.dart` 與 `test_driver/p3_screenshots.dart` 於 Windows 實機以真實打包字體擷取 14 張截圖存 `docs/screenshots/p3/` 附 `README.md`，涵蓋日誌列表／月曆／編輯器、成就與統計、隱私與分享、提醒中心之 1440×900／360×800、夜間／白天／紅光及中英介面並逐張目視驗收；擴充 `test/ui/design_audit_test.dart` 將紅光零綠藍逐像素檢查自 9 頁擴增至 13 頁）
 
 ## P4 v1.2 AI 與手機強化
 自帶金鑰 AI、自然語言輸入、教學中心第二批、手機指天與地平線掃描。

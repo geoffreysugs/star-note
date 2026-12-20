@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — T3.12〔簡單〕P3 UI 審美全面檢查與截圖 `docs/screenshots/p3/`
+- **截圖與實機驗收**（`integration_test/p3_screenshots_test.dart`、`test_driver/p3_screenshots.dart`、`docs/screenshots/p3/`）：
+  - 以 Windows 實機引擎與真實打包字體擷取 14 張 P3 畫面截圖（`journal-night-1440/360`、`journal-calendar-1440`、`journal-red-1440`、`journal-editor-1440`、`journal-achievements-1440/360`、`privacy-night/day/red-1440`、`reminders-night-1440/360`、`reminders-en-1440`、`reminders-red-1440`），並附 `docs/screenshots/p3/README.md`。
+  - 3 張紅光模式截圖均於實機逐像素驗證 G=0、B=0 通過。
+- **自動化審美測試擴充**（`test/ui/design_audit_test.dart`）：
+  - 將紅光模式零綠藍逐像素純淨度測試自 9 頁擴充至 13 頁，新增 `JournalPage`、`JournalAchievementsPage`、`PrivacyPage`、`ReminderCenterPage`。
+- **DESIGN.md §8 審美檢查清單結果**：
+  - 灰階層次清楚、單一黃銅強調色（太陽安全警語用訊號色）、無純裝飾元素、所有數據等寬對齊、帳本式視覺辨識度一致、紅光零非紅像素、360dp 手機與 1440px Windows 皆已目視驗收通過。
+- **目視觀察（非阻塞小點）**：`journal-achievements-1440.png` 中「太陽連續觀測」4 張統計格在 1440px 寬下排成 3+1，360dp 下為 2×2；無溢位、可讀性佳，之後可視需要調整為對稱排列。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 952 項全過、`flutter drive -d windows`（含 Windows debug 建置）全過。
+- **待注意**：P3 可獨立開發之任務至此已全數完成（`T3.7`／`T3.8` 等 B5 Firebase，`T3.10` 等 B15 開發人員模式）。
+
 ## 2026-12-20 — 處理審查 c1ce5a5（換地點時不將舊地點今晚計畫快取為新地點提醒）
 - 問題 1（`lib/features/tonight/tonight_page.dart`）：`_syncReminders` 寫入 `_reminderPlan` 前補上 `currentPlan.site.id == site.id` 檢查，避免切換地點後新計畫尚未算完（或計算失敗／切至其他日期）期間，舊地點的 `state.plan` 因 `eveningDate == tonight` 被誤存成新地點的今晚計畫。
 - 測試（`test/features/notify/reminder_center_page_test.dart`）：`_FakeTonightDataSource` 支援 `Completer<void>` 閘門，新增 `switching site does not cache previous site plan as new site tonight reminder` 驗證從地點 A 切到地點 B、B 計畫尚未完成前開啟提醒中心不會出現 `clear-new-moon:<B>:…` 或 `<A>:…`，且 B 計畫完成後正確出現 `<B>` 提醒。

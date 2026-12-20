@@ -21,9 +21,13 @@ import 'package:star_note/core/solar/solar_safety.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/equipment/equipment_page.dart';
 import 'package:star_note/features/equipment/setup_wizard_page.dart';
+import 'package:star_note/features/journal/journal_achievements_page.dart';
+import 'package:star_note/features/journal/journal_page.dart';
 import 'package:star_note/features/location/locations_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/location/site_editor_page.dart';
+import 'package:star_note/features/notify/reminder_center_page.dart';
+import 'package:star_note/features/privacy/privacy_page.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/display_page.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
@@ -640,10 +644,11 @@ void main() {
     }
   });
 
-  group('DESIGN.md red-light pixel purity across P1 & P2 screens', () {
+  group('DESIGN.md red-light pixel purity across P1, P2 & P3 screens', () {
     testWidgets(
       'AppShell, Tonight, Solar, Spectrum, Tutorials, Display, Locations, '
-      'Equipment and SetupWizard emit zero G/B',
+      'Equipment, SetupWizard, Journal, JournalAchievements, Privacy and '
+      'ReminderCenter emit zero G/B',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(960, 800);
         tester.view.devicePixelRatio = 1.0;
@@ -724,6 +729,16 @@ void main() {
               (name: 'LocationsPage', page: LocationsPage(now: _fixedNow)),
               (name: 'EquipmentPage', page: const EquipmentPage()),
               (name: 'SetupWizardPage', page: const SetupWizardPage()),
+              (name: 'JournalPage', page: const JournalPage()),
+              (
+                name: 'JournalAchievementsPage',
+                page: const JournalAchievementsPage(),
+              ),
+              (name: 'PrivacyPage', page: const PrivacyPage()),
+              (
+                name: 'ReminderCenterPage',
+                page: ReminderCenterPage(now: _fixedNow),
+              ),
             ];
 
         for (final ({String name, Widget page}) entry in pages) {
