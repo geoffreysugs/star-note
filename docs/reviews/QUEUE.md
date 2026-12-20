@@ -118,3 +118,4 @@
 - [x] aea8051 處理審查 f60d6d9（太陽安全固定提醒與關鍵字、SSE message_stop 檢查、安全儲存例外轉型與狀態同步、Claude 5.5 預設模型與 404 modelUnavailable） [important] → 2026-12-21-aea8051.md
 - [x] 96532f8 T4.3 AI 今晚導覽與問答（TonightAiContextBuilder 座標取至 0.01° 與引擎事實索引、AiResponseVerifier 數字核對與差異標示、AiTutorialCitationParser 離線教學連結、AiGuideSession／AiGuidePage 串流導覽與太陽安全補齊、無金鑰隱藏入口與啟用說明、更新外送摘要隱私文案、中英 l10n 與 14 項測試） [important] → 2026-12-21-96532f8.md
 - [ ] 4f5d3fb 處理審查 96532f8（移除 AI 外送地點名稱並同步隱私說明頁、限定高度角度語境核對、標記未完成串流回覆與重試替換並排除歷史） [important]
+- [ ] eb42965 T4.4〔簡單〕個人化推薦（TargetRecommender 規則式推薦與排除已看過選項含手打編號比對、RecommendationAiService 選用 AI 理由與座標取整隱私保護、RecommendationsPage 與 TonightPage 入口、中英三份 ARB 與 15 項測試）
