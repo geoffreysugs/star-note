@@ -97,3 +97,4 @@
 - [x] cbe626c T3.4b 成就與統計頁 UI（journal_achievements_page.dart、日誌頁入口、中英 ARB、6 項測試含 360dp 145% 與紅光逐像素） → 2026-12-20-cbe626c.md
 - [x] 4a4970f 處理審查 909041e（utcForNightClock 依原始紀錄上午錨點切換 06:00 分界、時間選擇器未變更直接返回、單元與元件測試） → 2026-12-20-4a4970f.md
 - [x] 91e9009 處理審查 cbe626c（成就頁目前太陽連續改以地點當地日曆日計算、英文統計與天數改 ICU 複數、跨 UTC 換日測試） → 2026-12-20-91e9009.md
+- [ ] eebf9b1 T3.5 同步引擎（lib/core/sync/：SyncRemote 介面、MemorySyncRemote、五資料表變更追蹤與 local.* 隔離、決定性 per-record LWW 衝突處理、推拉分頁／分批、離線佇列合併與指數退避重試、照片預設不同步與可選縮圖、SyncPayloadTransform 擴充點與 18 項單元測試含雙裝置交錯離線一致收斂） [important]
