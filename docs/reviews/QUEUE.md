@@ -129,3 +129,4 @@
 - [x] f3e7218 T4.9〔簡單〕手機指天（`lib/core/sensors/` ENU 旋轉矩陣無萬向節鎖指向計算、`TargetPositionInterpolator` 球面插值、`MainActivity.kt` `io.starnote/orientation` 原生 `SensorManager` EventChannel、`SkyPointerReticle`／`SkyPointerPage` 即時導引與桌面手動預覽、接線 `TargetDetailPage`、中英三份 ARB 與 12 項測試） → 2026-12-21-f3e7218.md
 - [ ] f737c55 處理審查 f3e7218（T4.9 手機指天：`MainActivity.kt` `GeomagneticField` 當地磁偏角＋`onSensorChanged` 更新 `event.accuracy`、`lib/core/sensors/orientation_sensor.dart` 繞 Up 軸換算真北與 `readings` 傳入地點、`SkyPointerPage` 顯示磁偏角校正列、中英三份 ARB 與單元／元件測試）
 - [ ] 5bc20e1 除錯：移除 `MainActivity.kt` 重複 4 次的 `GeomagneticField` import（f737c55 造成 Kotlin 編譯失敗、APK 建置中斷） [debug]
+- [ ] 8ee172f T4.10 地平線掃描（`lib/core/sensors/horizon_scanner.dart` 72 格中位數滑動視窗／跨北連續內插／不可靠羅盤過濾、`lib/features/location/horizon_scanner_page.dart` 360° 覆蓋表盤與即時全景輪廓＋無感測器桌面手動降級、接線 `HorizonEditorPage`（含 Undo）與 `SiteEditorPage`、中英三份 ARB 與 15 項單元／元件／360dp 145%／紅光逐像素測試）
