@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 12eebe8（Herschel 400 檔頭說明修正與 B19 追蹤）
+- 問題 1：
+  - 更新 `lib/core/journal/herschel_400.dart` 檔頭註解，如實記載目前清單為 Wikipedia 399 列（已含 NGC 7814）加上 AL 手冊版 NGC 1750；由於 AL 手冊版 NGC 1750 與網站版 NGC 7814 是同一列的兩個版本，Wikipedia 實際漏掉的另 1 列尚未對照 AL 官方清單確認。
+  - 於 `docs/BLOCKERS.md` 新增 `B19`（不擋開發），請使用者提供 AL 官方 Herschel 400 清單至 `docs/data/herschel400_al.txt`，取得後再補上 `test/core/journal/achievements_test.dart` 對照測試並修正 `herschel_400.dart`。
+- 審查檔 `docs/reviews/2026-12-18-12eebe8.md` 標記為 `resolved`（commit `ca31647`）。
+- 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 862 項全過。
+- 待注意：目前 `docs/reviews/` 已無 `status: open` 審查，下一輪可接著進行 `T3.4b`（成就與統計頁 UI）。
+
 ## 2026-12-20 — 完成 agy 未提交的審查 f2d8931 修正、放寬 agy 指令參數規則〔除錯:Claude〕
 - 起因：agy 連續 3 輪失敗或沒有 commit。兩個原因：
   1. 12-19 23:17 與 12-20 00:30 兩輪都因 `Select-String -Path "lib\**\*.dart","test\**\*.dart" -Pattern ...` 被權限規則拒絕而中止。`scripts/autopilot.ps1` 的 `$AgyArg` 要求每個參數是「一整段」引號字串或未加引號字，PowerShell 陣列寫法 `"a","b"`（兩段相連）因此不符。
