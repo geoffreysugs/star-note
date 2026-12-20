@@ -565,7 +565,7 @@ abstract final class SharedListJsonCodec {
 
   static SharedObservingList decodeBytes(Uint8List bytes) {
     if (bytes.length > SharedObservingList.maxImportBytes) {
-      throw const FormatException('shared list file exceeds maximum size');
+      throw const SharedListTooLargeException();
     }
     String text;
     try {
@@ -736,7 +736,7 @@ abstract final class SharedListCsvCodec {
     DateTime? nowUtc,
   }) {
     if (bytes.length > SharedObservingList.maxImportBytes) {
-      throw const FormatException('shared list file exceeds maximum size');
+      throw const SharedListTooLargeException();
     }
     String text;
     try {
@@ -930,6 +930,13 @@ enum _CsvColumn {
   note,
 }
 
+/// Thrown when a shared observing list file exceeds
+/// [SharedObservingList.maxImportBytes].
+class SharedListTooLargeException extends FormatException {
+  const SharedListTooLargeException()
+    : super('shared list file exceeds maximum size');
+}
+
 /// Auto-detecting codec that accepts either Star Note JSON or readable CSV.
 abstract final class SharedListCodec {
   static SharedObservingList decodeAutoString(
@@ -961,7 +968,7 @@ abstract final class SharedListCodec {
     DateTime? nowUtc,
   }) {
     if (bytes.length > SharedObservingList.maxImportBytes) {
-      throw const FormatException('shared list file exceeds maximum size');
+      throw const SharedListTooLargeException();
     }
     String text;
     try {
@@ -990,7 +997,7 @@ class LocalSharedListFileReader implements SharedListFileReader {
     }
     final int length = file.lengthSync();
     if (length > SharedObservingList.maxImportBytes) {
-      throw const FormatException('shared list file exceeds maximum size');
+      throw const SharedListTooLargeException();
     }
     return file.readAsBytes();
   }

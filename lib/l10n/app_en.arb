@@ -4949,5 +4949,17 @@
   "sharedListEmptyItems": "This shared list has no targets.",
   "@sharedListEmptyItems": {
     "description": "Shown when an imported shared list contains zero targets."
+  },
+  "importListFilterLists": "Star Note lists",
+  "@importListFilterLists": {
+    "description": "File type filter label for Star Note JSON/CSV lists in the Windows open-file dialog."
+  },
+  "importListFilterAll": "All files",
+  "@importListFilterAll": {
+    "description": "All-files filter label in the Windows open-file dialog."
+  },
+  "journalPhotoFilterImages": "Images",
+  "@journalPhotoFilterImages": {
+    "description": "File type filter label for images in the Windows open-file dialog when adding a journal photo."
   }
 }

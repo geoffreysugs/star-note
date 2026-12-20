@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 d5e04c5（原生選檔器在地化標籤、型別化超限例外、Windows 路徑測試與 Android MIME 放寬）
+- 問題 1（`windows/runner/flutter_window.cpp`、`lib/features/privacy/share_list_picker.dart`、`lib/features/privacy/share_list_dialog.dart`、`lib/features/journal/journal_media.dart`、`lib/features/journal/journal_controller.dart`、`lib/features/journal/journal_editor_page.dart`、`lib/l10n/`）：
+  - 三份 ARB（`app_en.arb`、`app_zh.arb`、`app_zh_TW.arb`）新增 `importListFilterLists`、`importListFilterAll` 與 `journalPhotoFilterImages`，重跑 `flutter gen-l10n`。
+  - `SharedListFilePicker.pickFile` 新增 `filterLabel`／`allFilesLabel` 參數，`JournalPhotoPicker.pickImage`／`JournalController.pickPhoto` 新增 `filterLabel` 參數，透過 `io.starnote/media` 傳入在地化標籤。
+  - Windows runner 以 `Utf8ToWide` 讀取 `filterLabel`／`allFilesLabel`（未傳時退回英文）動態組出雙 NUL 結尾 `std::wstring` 給 `OPENFILENAMEW.lpstrFilter`，同時修正 `pickSharedList` 與 `pickImage`。
+- 問題 2（`lib/core/privacy/shared_list.dart`、`lib/features/privacy/share_list_dialog.dart`）：
+  - 新增 `SharedListTooLargeException extends FormatException`，將 `shared_list.dart` 四處大小上限例外改拋 `SharedListTooLargeException`。
+  - 匯入對話框 `_import()` 改為在 `on FormatException` 之前明確捕捉 `on SharedListTooLargeException`，移除對英文訊息 `contains('maximum size')` 的脆弱比對。
+- 問題 3（`test/features/privacy/privacy_page_test.dart`）：
+  - 補測 `NativeSharedListFilePicker` 傳遞 `filterLabel`／`allFilesLabel` 通道參數，並新增 Windows 路徑選檔匯入流程元件測試（`PickedSharedListFile(path: ...)` → `SharedListFileReader.readBytes` 讀 CSV 匯入成功，以及 reader 拋出 `SharedListTooLargeException` 顯示 4 MB 錯誤）。
+- 問題 4（`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`、`docs/BLOCKERS.md`）：
+  - `SHARED_LIST_MIME_TYPES` 補上 `text/x-csv`、`application/csv`、`application/octet-stream`，避免通訊軟體或瀏覽器下載的 `.json`／`.csv` 在 SAF 清單反灰無法點選；於 `docs/BLOCKERS.md` B20 補上實機驗證條目。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 919 項全過、`flutter build windows --debug` 成功。
+- 待注意：下一未阻擋主線任務為 `T3.9〔簡單〕`（提醒規則）。
+
 ## 2026-12-20 — T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW）
 - 原生通道（重用 `io.starnote/media`，新增 `pickSharedList` 方法）：
   - Android（`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：以 `ACTION_OPEN_DOCUMENT`（`CATEGORY_OPENABLE`、`type = "*/*"`、`EXTRA_MIME_TYPES` 含 `application/json`、`text/csv`、`text/comma-separated-values`、`text/plain`）在背景執行緒串流讀回位元組，超過 `SharedObservingList.maxImportBytes`（4 MiB）立即拒絕並回傳 `too_large`，成功回傳 `{"name", "bytes"}`，於 `onDestroy` 清理 pending result。

@@ -1,5 +1,6 @@
 import 'dart:async' show unawaited;
 import 'dart:convert' show utf8;
+import 'dart:io' show FileSystemException;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -468,9 +469,18 @@ void main() {
 
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (MethodCall call) async {
+              final Map<Object?, Object?> args =
+                  call.arguments as Map<Object?, Object?>;
+              expect(args['title'], 'Import shared list');
+              expect(args['filterLabel'], 'Star Note lists');
+              expect(args['allFilesLabel'], 'All files');
               return <String, Object?>{'path': r'C:\lists\orion.csv'};
             });
-        final PickedSharedListFile? winFile = await picker.pickFile();
+        final PickedSharedListFile? winFile = await picker.pickFile(
+          title: 'Import shared list',
+          filterLabel: 'Star Note lists',
+          allFilesLabel: 'All files',
+        );
         expect(winFile, isNotNull);
         expect(winFile!.displayName, 'orion.csv');
         expect(winFile.path, r'C:\lists\orion.csv');
@@ -605,13 +615,118 @@ void main() {
       expect(find.textContaining('4 MB'), findsWidgets);
     },
   );
+
+  testWidgets(
+    'Import dialog reads Windows path picker result and handles too-large reader error',
+    (WidgetTester tester) async {
+      final SharedObservingList sample = sampleSharedList();
+      final Uint8List csvBytes = SharedListCsvCodec.encodeBytes(sample);
+      const String okPath = r'C:\lists\weekend.csv';
+      const String hugePath = r'C:\lists\huge.csv';
+      final _FakeSharedListFileReader reader = _FakeSharedListFileReader(
+        files: <String, Uint8List>{okPath: csvBytes},
+        tooLargePaths: <String>{hugePath},
+      );
+      final _FakeSharedListFilePicker picker = _FakeSharedListFilePicker(
+        const PickedSharedListFile(path: okPath),
+      );
+      final PrivacyController privacy = PrivacyController();
+      await privacy.load();
+
+      await tester.pumpWidget(
+        wrapApp(
+          home: PrivacyPage(filePicker: picker, fileReader: reader),
+          privacyController: privacy,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-pick-file-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(picker.lastFilterLabel, 'Star Note lists');
+      expect(picker.lastAllFilesLabel, 'All files');
+      expect(find.textContaining('weekend.csv'), findsOneWidget);
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-confirm-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(privacy.importedLists, hasLength(1));
+      expect(privacy.importedLists.single.sourceName, 'weekend.csv');
+      expect(find.text('weekend'), findsWidgets);
+
+      // Navigate back to PrivacyPage and test SharedListTooLargeException from reader.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      picker.result = const PickedSharedListFile(path: hugePath);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('privacy-import-button')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-pick-file-button')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey<String>('import-confirm-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('import-error-text')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('4 MB'), findsWidgets);
+    },
+  );
+}
+
+class _FakeSharedListFileReader implements SharedListFileReader {
+  _FakeSharedListFileReader({
+    required this.files,
+    this.tooLargePaths = const <String>{},
+  });
+
+  final Map<String, Uint8List> files;
+  final Set<String> tooLargePaths;
+
+  @override
+  Future<Uint8List> readBytes(String path) async {
+    final String key = path.trim();
+    if (tooLargePaths.contains(key)) {
+      throw const SharedListTooLargeException();
+    }
+    final Uint8List? bytes = files[key];
+    if (bytes == null) {
+      throw FileSystemException('File not found', path);
+    }
+    return Uint8List.fromList(bytes);
+  }
 }
 
 class _FakeSharedListFilePicker implements SharedListFilePicker {
   _FakeSharedListFilePicker(this.result, {this.error});
 
-  final PickedSharedListFile? result;
+  PickedSharedListFile? result;
   final SharedListPickException? error;
+  String? lastFilterLabel;
+  String? lastAllFilesLabel;
 
   @override
   bool get isSupported => true;
@@ -619,8 +734,12 @@ class _FakeSharedListFilePicker implements SharedListFilePicker {
   @override
   Future<PickedSharedListFile?> pickFile({
     String? title,
+    String? filterLabel,
+    String? allFilesLabel,
     int maxBytes = SharedObservingList.maxImportBytes,
   }) async {
+    lastFilterLabel = filterLabel;
+    lastAllFilesLabel = allFilesLabel;
     if (error != null) {
       throw error!;
     }

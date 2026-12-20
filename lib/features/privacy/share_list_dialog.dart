@@ -606,6 +606,8 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
     try {
       final PickedSharedListFile? picked = await picker.pickFile(
         title: l10n.importListDialogTitle,
+        filterLabel: l10n.importListFilterLists,
+        allFilesLabel: l10n.importListFilterAll,
       );
       if (!mounted) {
         return;
@@ -737,15 +739,21 @@ class _ImportSharedListDialogState extends State<_ImportSharedListDialog> {
         _importing = false;
         _error = l10n.importListErrorNotFound;
       });
-    } on FormatException catch (e) {
+    } on SharedListTooLargeException {
       if (!mounted) {
         return;
       }
       setState(() {
         _importing = false;
-        _error = e.message.contains('maximum size')
-            ? l10n.importListErrorTooLarge
-            : l10n.importListErrorFormat;
+        _error = l10n.importListErrorTooLarge;
+      });
+    } on FormatException {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _importing = false;
+        _error = l10n.importListErrorFormat;
       });
     } on Object {
       if (!mounted) {

@@ -258,6 +258,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     try {
       final JournalAttachment? added = await _journal!.pickPhoto(
         pickerTitle: l10n.journalPickerTitle,
+        filterLabel: l10n.journalPhotoFilterImages,
       );
       if (added != null) {
         _addedPaths.add(added.localPath);

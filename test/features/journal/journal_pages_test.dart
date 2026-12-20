@@ -66,7 +66,7 @@ class _FakePicker implements JournalPhotoPicker {
   JournalMediaException? error;
 
   @override
-  Future<PickedImage?> pickImage({String? title}) async {
+  Future<PickedImage?> pickImage({String? title, String? filterLabel}) async {
     if (error != null) {
       throw error!;
     }

@@ -3444,6 +3444,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sharedListEmptyItems => '這份分享清單沒有目標。';
+
+  @override
+  String get importListFilterLists => 'Star Note 清單';
+
+  @override
+  String get importListFilterAll => '所有檔案';
+
+  @override
+  String get journalPhotoFilterImages => '圖片';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6885,4 +6894,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sharedListEmptyItems => '這份分享清單沒有目標。';
+
+  @override
+  String get importListFilterLists => 'Star Note 清單';
+
+  @override
+  String get importListFilterAll => '所有檔案';
+
+  @override
+  String get journalPhotoFilterImages => '圖片';
 }

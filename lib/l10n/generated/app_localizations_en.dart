@@ -3645,4 +3645,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedListEmptyItems => 'This shared list has no targets.';
+
+  @override
+  String get importListFilterLists => 'Star Note lists';
+
+  @override
+  String get importListFilterAll => 'All files';
+
+  @override
+  String get journalPhotoFilterImages => 'Images';
 }

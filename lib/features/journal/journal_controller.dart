@@ -281,12 +281,18 @@ class JournalController extends ChangeNotifier {
   /// Lets the user pick a photo and copies it into the app folder. Returns
   /// the attachment to add to an entry, or `null` when cancelled. Throws
   /// [JournalMediaException] on failure.
-  Future<JournalAttachment?> pickPhoto({String? pickerTitle}) async {
+  Future<JournalAttachment?> pickPhoto({
+    String? pickerTitle,
+    String? filterLabel,
+  }) async {
     final JournalMediaStore? store = media;
     if (store == null) {
       throw const JournalMediaException(JournalMediaError.unavailable);
     }
-    final PickedImage? picked = await picker.pickImage(title: pickerTitle);
+    final PickedImage? picked = await picker.pickImage(
+      title: pickerTitle,
+      filterLabel: filterLabel,
+    );
     if (picked == null) {
       return null;
     }

@@ -1043,5 +1043,8 @@
   "sharedListLocationOmitted": "未含地點（私密）",
   "sharedListLocationApprox": "約略地點（約 {km} km）：{coords}",
   "sharedListLocationExact": "地點：{coords}",
-  "sharedListEmptyItems": "這份分享清單沒有目標。"
+  "sharedListEmptyItems": "這份分享清單沒有目標。",
+  "importListFilterLists": "Star Note 清單",
+  "importListFilterAll": "所有檔案",
+  "journalPhotoFilterImages": "圖片"
 }

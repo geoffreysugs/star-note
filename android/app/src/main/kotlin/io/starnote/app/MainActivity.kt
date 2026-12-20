@@ -35,7 +35,10 @@ class MainActivity : FlutterActivity() {
             "application/json",
             "text/csv",
             "text/comma-separated-values",
+            "text/x-csv",
+            "application/csv",
             "text/plain",
+            "application/octet-stream",
         )
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp")
         private const val PREFS_LOCATION = "starnote_location"

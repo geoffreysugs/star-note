@@ -75,6 +75,8 @@ abstract interface class SharedListFilePicker {
   /// Prompts the user to pick one file, enforcing [maxBytes].
   Future<PickedSharedListFile?> pickFile({
     String? title,
+    String? filterLabel,
+    String? allFilesLabel,
     int maxBytes = SharedObservingList.maxImportBytes,
   });
 }
@@ -93,13 +95,20 @@ class NativeSharedListFilePicker implements SharedListFilePicker {
   @override
   Future<PickedSharedListFile?> pickFile({
     String? title,
+    String? filterLabel,
+    String? allFilesLabel,
     int maxBytes = SharedObservingList.maxImportBytes,
   }) async {
     final Object? raw;
     try {
       raw = await _channel.invokeMethod<Object?>(
         'pickSharedList',
-        <String, Object?>{'title': ?title, 'maxBytes': maxBytes},
+        <String, Object?>{
+          'title': ?title,
+          'filterLabel': ?filterLabel,
+          'allFilesLabel': ?allFilesLabel,
+          'maxBytes': maxBytes,
+        },
       );
     } on MissingPluginException {
       throw const SharedListPickException(SharedListPickError.unavailable);

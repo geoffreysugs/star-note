@@ -48,7 +48,7 @@ class PickedImage {
 /// Lets the user choose one local image. Returns `null` when cancelled.
 abstract interface class JournalPhotoPicker {
   /// Throws [JournalMediaException] when no picker is available.
-  Future<PickedImage?> pickImage({String? title});
+  Future<PickedImage?> pickImage({String? title, String? filterLabel});
 }
 
 /// [JournalPhotoPicker] backed by the `io.starnote/media` channel:
@@ -60,11 +60,12 @@ class NativeJournalPhotoPicker implements JournalPhotoPicker {
   static const MethodChannel _channel = MethodChannel('io.starnote/media');
 
   @override
-  Future<PickedImage?> pickImage({String? title}) async {
+  Future<PickedImage?> pickImage({String? title, String? filterLabel}) async {
     final Object? raw;
     try {
       raw = await _channel.invokeMethod<Object?>('pickImage', <String, Object?>{
         'title': ?title,
+        'filterLabel': ?filterLabel,
       });
     } on MissingPluginException {
       throw const JournalMediaException(JournalMediaError.unavailable);

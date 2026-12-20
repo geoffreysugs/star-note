@@ -6377,6 +6377,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This shared list has no targets.'**
   String get sharedListEmptyItems;
+
+  /// File type filter label for Star Note JSON/CSV lists in the Windows open-file dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note lists'**
+  String get importListFilterLists;
+
+  /// All-files filter label in the Windows open-file dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'All files'**
+  String get importListFilterAll;
+
+  /// File type filter label for images in the Windows open-file dialog when adding a journal photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get journalPhotoFilterImages;
 }
 
 class _AppLocalizationsDelegate

@@ -47,4 +47,5 @@
   - 拿到檔案後，開發者會在 `test/core/journal/achievements_test.dart` 新增對照測試（比對 `Herschel400.objects` 主號集合與 `herschel400_al.txt`，差集應只剩已知的 1750／7814 那一對）並據此修正 `lib/core/journal/herschel_400.dart`。
 - [ ] B20 實機驗證分享清單原生選檔匯入（對應審查 ef24d08 問題 4／T3.6b，v1.1 發布前；不擋開發）：
   1. Android（`C:\star` 建置的 APK）：在隱私與分享頁點「匯入清單」→「選擇檔案」，透過系統文件選擇器從下載資料夾挑選分享的 `.json` 與 `.csv` 檔，確認能正確匯入並打開清單詳情；挑選超過 4 MiB 的檔案時顯示白話錯誤；取消選擇器時畫面平靜不報錯。
-  2. Windows：同一步驟由系統「開啟」對話框挑選 `.json`／`.csv` 檔，確認匯入與取消皆正常。
+  2. Android：從通訊軟體（如 LINE、Telegram）或瀏覽器下載的 `.json` 檔（常被標成 `application/octet-stream`）能在系統文件選擇器中被點選並正確匯入。
+  3. Windows：同一步驟由系統「開啟」對話框挑選 `.json`／`.csv` 檔，確認檔案類型下拉選單顯示在地化標籤，且匯入與取消皆正常。

@@ -211,32 +211,55 @@ bool FlutterWindow::OnCreate() {
           return;
         }
         std::wstring title = L"Star Note";
+        std::wstring filter_label =
+            is_image ? L"Images" : L"Star Note lists";
+        std::wstring all_files_label = L"All files";
         if (const auto* map =
                 std::get_if<flutter::EncodableMap>(call.arguments())) {
-          auto it = map->find(flutter::EncodableValue("title"));
-          if (it != map->end()) {
-            if (const auto* val = std::get_if<std::string>(&it->second)) {
-              std::wstring wide = Utf8ToWide(*val);
-              if (!wide.empty()) {
-                title = wide;
+          auto read_wide = [&](const char* key, std::wstring& dest) {
+            auto it = map->find(flutter::EncodableValue(key));
+            if (it != map->end()) {
+              if (const auto* val = std::get_if<std::string>(&it->second)) {
+                std::wstring wide = Utf8ToWide(*val);
+                if (!wide.empty()) {
+                  dest = std::move(wide);
+                }
               }
             }
-          }
+          };
+          read_wide("title", title);
+          read_wide("filterLabel", filter_label);
+          read_wide("allFilesLabel", all_files_label);
+        }
+        // Build double-null-terminated lpstrFilter owned by this scope until
+        // GetOpenFileNameW returns.
+        std::wstring filter;
+        if (is_image) {
+          filter.append(filter_label);
+          filter.append(L" (*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp)");
+          filter.push_back(L'\0');
+          filter.append(L"*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp");
+          filter.push_back(L'\0');
+          filter.push_back(L'\0');
+        } else {
+          filter.append(filter_label);
+          filter.append(L" (*.json;*.csv)");
+          filter.push_back(L'\0');
+          filter.append(L"*.json;*.csv");
+          filter.push_back(L'\0');
+          filter.append(all_files_label);
+          filter.append(L" (*.*)");
+          filter.push_back(L'\0');
+          filter.append(L"*.*");
+          filter.push_back(L'\0');
+          filter.push_back(L'\0');
         }
         // 32K wide chars covers long (\\?\) paths.
         std::wstring buffer(32768, L'\0');
         OPENFILENAMEW ofn = {};
         ofn.lStructSize = sizeof(ofn);
         ofn.hwndOwner = GetHandle();
-        if (is_image) {
-          ofn.lpstrFilter =
-              L"Images (*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp)\0"
-              L"*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp\0\0";
-        } else {
-          ofn.lpstrFilter =
-              L"Star Note lists (*.json;*.csv)\0*.json;*.csv\0"
-              L"All files (*.*)\0*.*\0\0";
-        }
+        ofn.lpstrFilter = filter.c_str();
         ofn.nFilterIndex = 1;
         ofn.lpstrFile = buffer.data();
         ofn.nMaxFile = static_cast<DWORD>(buffer.size());

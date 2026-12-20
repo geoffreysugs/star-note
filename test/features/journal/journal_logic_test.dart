@@ -20,7 +20,7 @@ class _FakePicker implements JournalPhotoPicker {
   int calls = 0;
 
   @override
-  Future<PickedImage?> pickImage({String? title}) async {
+  Future<PickedImage?> pickImage({String? title, String? filterLabel}) async {
     calls++;
     return result;
   }
