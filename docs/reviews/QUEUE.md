@@ -101,5 +101,5 @@
 - [x] ef24d08 T3.6 隱私與分享（lib/core/privacy/ 座標模糊化 CoordinateFuzzer、預設私密設定 PrivacySettingsStore、SyncPayloadTransform 實作 PrivacySyncTransform、SharedObservingList JSON + 可讀 CSV 編解碼與匯入儲存；lib/core/export/ 新增 ExportFormat.json；lib/features/privacy/ 隱私說明與設定頁、分享與匯入對話框、分享清單檢視頁與導覽／夜空頁接線；中英 l10n 與 17 項單元／元件／360dp 145%／紅光逐像素測試） [important] → 2026-12-20-ef24d08.md
 - [x] b407390 處理審查 eebf9b1（同步引擎防重入與未知例外捕捉，lib/core/sync/sync_engine.dart 與測試） [important] → 2026-12-20-b407390.md
 - [x] a901117 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正與拆出 T3.6b） [important] → 2026-12-20-a901117.md
-- [ ] 2bcb30c 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈） [important]
-- [ ] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW）
+- [x] 2bcb30c 處理審查 a901117（同步模糊化還原支援跨精度與多段取整鏈） [important] → 2026-12-20-2bcb30c.md
+- [x] d5e04c5 T3.6b 分享清單原生選檔匯入（Android SAF / Windows GetOpenFileNameW） → 2026-12-20-d5e04c5.md
