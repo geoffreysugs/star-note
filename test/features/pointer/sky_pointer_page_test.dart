@@ -1,8 +1,10 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/core/astro/night.dart';
@@ -382,5 +384,89 @@ void main() {
     }
     image.dispose();
     expect(impure, 0, reason: 'Red-light mode must emit zero G/B pixels');
+  });
+
+  testWidgets('keeps screen awake on Android and releases on dispose', (
+    WidgetTester tester,
+  ) async {
+    final f = _fixture();
+    final _FakeOrientationSensor sensor = _FakeOrientationSensor();
+    addTearDown(sensor.dispose);
+    ScreenKeepAwake.resetForTesting();
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(ScreenKeepAwake.channel, (
+          MethodCall call,
+        ) async {
+          calls.add(call);
+          return null;
+        });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ScreenKeepAwake.channel, null);
+      ScreenKeepAwake.resetForTesting();
+    });
+
+    await tester.pumpWidget(
+      _wrap(
+        child: SkyPointerPage(
+          target: f.target,
+          plan: f.plan,
+          sensor: sensor,
+          now: f.now,
+          liveClock: false,
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(calls, hasLength(1));
+    expect(calls.first.method, 'keepScreenOn');
+    expect(calls.first.arguments, <String, Object>{'enabled': true});
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    expect(calls, hasLength(2));
+    expect(calls.last.method, 'keepScreenOn');
+    expect(calls.last.arguments, <String, Object>{'enabled': false});
+  });
+
+  testWidgets('does not invoke keepScreenOn channel on Windows', (
+    WidgetTester tester,
+  ) async {
+    final f = _fixture();
+    final _FakeOrientationSensor sensor = _FakeOrientationSensor();
+    addTearDown(sensor.dispose);
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    ScreenKeepAwake.resetForTesting();
+    final List<MethodCall> calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(ScreenKeepAwake.channel, (
+          MethodCall call,
+        ) async {
+          calls.add(call);
+          return null;
+        });
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ScreenKeepAwake.channel, null);
+      ScreenKeepAwake.resetForTesting();
+    });
+
+    await tester.pumpWidget(
+      _wrap(
+        child: SkyPointerPage(
+          target: f.target,
+          plan: f.plan,
+          sensor: sensor,
+          now: f.now,
+          liveClock: false,
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    expect(calls, isEmpty);
   });
 }

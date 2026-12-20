@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8668ffa（補齊 P4 關鍵互動狀態截圖與 Android 螢幕常亮）
+- **問題 1（低）補齊 P4 關鍵狀態截圖與 README 說明**：
+  - `integration_test/p4_screenshots_test.dart`：
+    - 為 `AiGuidePage` 新增假 SSE 傳輸層＋記憶體測試金鑰的已回覆狀態截圖 `ai-guide-answer-night-1440`、`ai-guide-answer-night-360` 與 `ai-guide-answer-red-1440`（實機逐像素 G=0、B=0 驗證），回覆同時包含 `[今晚拍 M42](tutorial:m42-tonight)` 教學連結與會觸發 `AiResponseVerifier` 橫幅的錯誤仰角數字（`12°`）。
+    - 為 `AiSettingsPage` 新增已設定測試金鑰狀態截圖 `ai-settings-configured-night-1440`。
+    - `SkyPointerPage` 正常導引截圖（`sky-pointer-night-1440`、`sky-pointer-night-360`、`sky-pointer-red-1440`）改選 `fixedNow` 時仰角 > 10° 的地平線上目標（土星，+51.9°），並另保留地平線以下警示截圖 `sky-pointer-below-horizon-night-360`（木星）。
+  - 全部 23 張 Windows 實機截圖皆重新擷取並逐張目視驗收，更新 `docs/screenshots/p4/README.md` 表格與實際涵蓋狀態說明。
+- **問題 2（低）指天與地平線掃描頁 Android 保持螢幕常亮**：
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`：註冊 `io.starnote/screen` MethodChannel（`keepScreenOn(enabled)` 切換 `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON`），並於 `onDestroy()` 清除旗標。
+  - `lib/core/sensors/screen_keep_awake.dart`（匯出於 `sensors.dart`）：實作引用計數之 `ScreenKeepAwake.acquire()`／`release()`，僅於 Android 送出通道呼叫，桌面端為無操作。
+  - `lib/features/pointer/sky_pointer_page.dart` 與 `lib/features/location/horizon_scanner_page.dart`：於 `initState` 呼叫 `acquire()`、`dispose` 呼叫 `release()`。
+  - `test/features/pointer/sky_pointer_page_test.dart` 與 `test/features/location/horizon_scanner_page_test.dart`：新增 3 項元件測試，以 `TestDefaultBinaryMessengerBinding` 驗證 Android 進頁送 `enabled: true`、離頁送 `enabled: false`，以及 Windows 桌機不送出任何通道呼叫。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1121 項全過、`flutter drive`（Windows）23 張截圖與 7 張紅光逐像素 G=0/B=0 驗證全過、`flutter build windows --debug` 成功。
+- **待注意**：Android APK 建置將由 autopilot 健康檢查於 `C:\star` 自動驗證；下一個主線任務為 `T5.1` 特殊天象核心。
+
 ## 2026-12-21 — T4.11 P4 UI 審美全面檢查（DESIGN.md 清單）與截圖
 - **自動化審美與紅光像素純淨度擴充（`test/ui/design_audit_test.dart`）**：
   - 將 360dp 手機／1440px 桌機中英響應式佈局檢查擴充涵蓋 P4 全部 6 個新增頁面：`AiSettingsPage`、`AiGuidePage`、`RecommendationsPage`、`HorizonEditorPage`、`SkyPointerPage`、`HorizonScannerPage`。

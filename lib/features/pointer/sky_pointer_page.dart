@@ -61,6 +61,7 @@ class _SkyPointerPageState extends State<SkyPointerPage> {
   @override
   void initState() {
     super.initState();
+    ScreenKeepAwake.acquire();
     _sensor = widget.sensor ?? AndroidOrientationSensor();
     _referenceTimeUtc = (widget.now ?? DateTime.now()).toUtc();
 
@@ -117,6 +118,7 @@ class _SkyPointerPageState extends State<SkyPointerPage> {
 
   @override
   void dispose() {
+    ScreenKeepAwake.release();
     unawaited(_subscription?.cancel());
     _clockTimer?.cancel();
     super.dispose();

@@ -214,6 +214,24 @@ class MainActivity : FlutterActivity() {
                     stopOrientationUpdates()
                 }
             })
+
+        // Keep the screen awake while actively aiming at the sky or scanning
+        // the horizon (lib/core/sensors/screen_keep_awake.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/screen")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "keepScreenOn" -> {
+                        val enabled = call.argument<Boolean>("enabled") ?: false
+                        if (enabled) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
     }
 
     private fun computeDeclinationDeg(arguments: Any?): Double? {
@@ -569,6 +587,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         stopOrientationUpdates()
         activeLocationCancel?.invoke()
         activeLocationCancel = null

@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/ai/ai.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/equipment/equipment_presets.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
@@ -22,9 +23,11 @@ import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/journal/journal.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/secure/secure.dart';
 import 'package:star_note/core/sensors/sensors.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/features/ai/ai_controller.dart';
 import 'package:star_note/features/ai/ai_guide_page.dart';
 import 'package:star_note/features/ai/ai_settings_page.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
@@ -56,6 +59,51 @@ class _SampleDataSource implements TonightDataSource {
 
   @override
   Future<void> dispose() async {}
+}
+
+class _FakeSseTransport implements ClaudeHttpTransport {
+  const _FakeSseTransport(this.replyText);
+
+  final String replyText;
+
+  @override
+  Future<ClaudeHttpResponse> post({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+    required int maxResponseBytes,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<ClaudeHttpStreamResponse> postStream({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+  }) async {
+    final String sse =
+        'event: message_start\n'
+        'data: ${jsonEncode(<String, Object?>{
+          'type': 'message_start',
+          'message': <String, Object?>{'id': 'msg_p4_audit', 'model': ClaudeModels.defaultModel},
+        })}\n\n'
+        'event: content_block_delta\n'
+        'data: ${jsonEncode(<String, Object?>{
+          'type': 'content_block_delta',
+          'delta': <String, Object?>{'type': 'text_delta', 'text': replyText},
+        })}\n\n'
+        'event: message_stop\n'
+        'data: {"type":"message_stop"}\n\n';
+    return ClaudeHttpStreamResponse(
+      statusCode: 200,
+      headers: const <String, String>{'content-type': 'text/event-stream'},
+      byteStream: Stream<List<int>>.value(utf8.encode(sse)),
+      onClose: () async {},
+    );
+  }
 }
 
 List<CatalogCandidate> _sampleCandidates() => <CatalogCandidate>[
@@ -191,6 +239,7 @@ void main() {
     required SiteController sites,
     required EquipmentController equipment,
     required JournalController journal,
+    AiController? ai,
     Appearance appearance = Appearance.night,
     Locale locale = const Locale('zh', 'TW'),
   }) async {
@@ -222,6 +271,7 @@ void main() {
               siteController: sites,
               equipmentController: equipment,
               journalController: journal,
+              aiController: ai,
               home: home,
             ),
           ),
@@ -308,11 +358,51 @@ void main() {
       useIsolate: false,
     );
 
+    final MemorySecureStorage configuredKeyStorage = MemorySecureStorage();
+    await configuredKeyStorage.write(
+      SecureStorageKeys.claudeApiKey,
+      'sk-ant-test',
+    );
+    final AiController configuredAi = AiController(
+      secureStorage: configuredKeyStorage,
+      transport: const _FakeSseTransport(
+        '今晚合歡山昆陽在 Bortle 3 暗空下透明度佳，建議依序觀察：\n\n'
+        '1. M31 仙女座大星系（3.4 等）：入夜即處高仰角，150 mm 反射鏡低倍即可辨識核心與伴星系。\n'
+        '2. M42 獵戶座大星雲（4.0 等）：後半夜仰角可達 12°，適合作為主要深空目標；'
+        '拍攝流程可參考 [今晚拍 M42](tutorial:m42-tonight)。\n'
+        '3. M45 昴宿星團（1.6 等）：寬視野目標，適合在切換深空前暖身。',
+      ),
+    );
+    await configuredAi.load();
+
+    final PlannedTarget aboveHorizonTarget = plan.targets.firstWhere(
+      (PlannedTarget t) =>
+          TargetPositionInterpolator.at(
+            target: t,
+            plan: plan,
+            utcTime: fixedNow,
+          ).position.altitudeDeg >
+          10.0,
+      orElse: () => plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.designation == 'M31',
+      ),
+    );
+    final PlannedTarget belowHorizonTarget = plan.targets.firstWhere(
+      (PlannedTarget t) =>
+          TargetPositionInterpolator.at(
+            target: t,
+            plan: plan,
+            utcTime: fixedNow,
+          ).position.altitudeDeg <
+          0.0,
+    );
+
     addTearDown(() {
       sites.dispose();
       equipment.dispose();
       journal.dispose();
       tonight.dispose();
+      configuredAi.dispose();
     });
 
     // 1. TonightPage with NaturalQueryBar (1440×900, Night, zh-TW).
@@ -326,7 +416,7 @@ void main() {
     );
     await capture(tester, 'tonight-nlp-night-1440');
 
-    // 2. AiSettingsPage (1440×900, Night, zh-TW).
+    // 2. AiSettingsPage (1440×900, Night, zh-TW — unconfigured).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -337,7 +427,19 @@ void main() {
     );
     await capture(tester, 'ai-settings-night-1440');
 
-    // 3. AiSettingsPage (1440×900, Red-light, zh-TW).
+    // 3. AiSettingsPage (1440×900, Night, zh-TW — configured with dummy key).
+    await pumpFrame(
+      tester,
+      size: const Size(1440, 900),
+      sites: sites,
+      equipment: equipment,
+      journal: journal,
+      ai: configuredAi,
+      home: const AiSettingsPage(),
+    );
+    await capture(tester, 'ai-settings-configured-night-1440');
+
+    // 4. AiSettingsPage (1440×900, Red-light, zh-TW).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -349,7 +451,7 @@ void main() {
     );
     await capture(tester, 'ai-settings-red-1440', verifyPureRed: true);
 
-    // 4. AiGuidePage (1440×900, Night, zh-TW — disabled key guidance state).
+    // 5. AiGuidePage (1440×900, Night, zh-TW — disabled key guidance state).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -360,7 +462,7 @@ void main() {
     );
     await capture(tester, 'ai-guide-night-1440');
 
-    // 5. AiGuidePage (360×800, Night, zh-TW).
+    // 6. AiGuidePage (360×800, Night, zh-TW — disabled key guidance state).
     await pumpFrame(
       tester,
       size: const Size(360, 800),
@@ -371,7 +473,7 @@ void main() {
     );
     await capture(tester, 'ai-guide-night-360');
 
-    // 6. AiGuidePage (1440×900, Red-light, zh-TW).
+    // 7. AiGuidePage (1440×900, Red-light, zh-TW — disabled key guidance state).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -382,6 +484,78 @@ void main() {
       home: AiGuidePage(plan: plan),
     );
     await capture(tester, 'ai-guide-red-1440', verifyPureRed: true);
+
+    // 8. AiGuidePage (1440×900, Night, zh-TW — configured + streamed answer
+    //    with tutorial link and verifier discrepancy banner).
+    await pumpFrame(
+      tester,
+      size: const Size(1440, 900),
+      sites: sites,
+      equipment: equipment,
+      journal: journal,
+      ai: configuredAi,
+      home: AiGuidePage(plan: plan),
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('ai-guide-generate-button')),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('ai-guide-assistant-turn')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('ai-guide-discrepancy-banner')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('ai-guide-tutorial-m42-tonight')),
+      findsOneWidget,
+    );
+    await capture(tester, 'ai-guide-answer-night-1440');
+
+    // 9. AiGuidePage (360×800, Night, zh-TW — configured + streamed answer).
+    await pumpFrame(
+      tester,
+      size: const Size(360, 800),
+      sites: sites,
+      equipment: equipment,
+      journal: journal,
+      ai: configuredAi,
+      home: AiGuidePage(plan: plan),
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('ai-guide-generate-button')),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('ai-guide-assistant-turn')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('ai-guide-discrepancy-banner')),
+      findsOneWidget,
+    );
+    await capture(tester, 'ai-guide-answer-night-360');
+
+    // 10. AiGuidePage (1440×900, Red-light, zh-TW — configured + answer).
+    await pumpFrame(
+      tester,
+      size: const Size(1440, 900),
+      appearance: Appearance.red,
+      sites: sites,
+      equipment: equipment,
+      journal: journal,
+      ai: configuredAi,
+      home: AiGuidePage(plan: plan),
+    );
+    await tester.tap(
+      find.byKey(const ValueKey<String>('ai-guide-generate-button')),
+    );
+    await tester.pumpAndSettle();
+    await capture(tester, 'ai-guide-answer-red-1440', verifyPureRed: true);
 
     // 7. RecommendationsPage (1440×900, Night, zh-TW).
     await pumpFrame(
@@ -473,7 +647,7 @@ void main() {
     );
     await capture(tester, 'horizon-editor-red-1440', verifyPureRed: true);
 
-    // 13. SkyPointerPage (1440×900, Night, zh-TW).
+    // 17. SkyPointerPage (1440×900, Night, zh-TW — target above horizon).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -481,7 +655,7 @@ void main() {
       equipment: equipment,
       journal: journal,
       home: SkyPointerPage(
-        target: plan.targets.first,
+        target: aboveHorizonTarget,
         plan: plan,
         sensor: const UnsupportedOrientationSensor(),
         now: fixedNow,
@@ -490,7 +664,7 @@ void main() {
     );
     await capture(tester, 'sky-pointer-night-1440');
 
-    // 14. SkyPointerPage (360×800, Night, zh-TW).
+    // 18. SkyPointerPage (360×800, Night, zh-TW — target above horizon).
     await pumpFrame(
       tester,
       size: const Size(360, 800),
@@ -498,7 +672,7 @@ void main() {
       equipment: equipment,
       journal: journal,
       home: SkyPointerPage(
-        target: plan.targets.first,
+        target: aboveHorizonTarget,
         plan: plan,
         sensor: const UnsupportedOrientationSensor(),
         now: fixedNow,
@@ -507,7 +681,24 @@ void main() {
     );
     await capture(tester, 'sky-pointer-night-360');
 
-    // 15. SkyPointerPage (1440×900, Red-light, zh-TW).
+    // 19. SkyPointerPage (360×800, Night, zh-TW — below-horizon warning state).
+    await pumpFrame(
+      tester,
+      size: const Size(360, 800),
+      sites: sites,
+      equipment: equipment,
+      journal: journal,
+      home: SkyPointerPage(
+        target: belowHorizonTarget,
+        plan: plan,
+        sensor: const UnsupportedOrientationSensor(),
+        now: fixedNow,
+        liveClock: false,
+      ),
+    );
+    await capture(tester, 'sky-pointer-below-horizon-night-360');
+
+    // 20. SkyPointerPage (1440×900, Red-light, zh-TW — target above horizon).
     await pumpFrame(
       tester,
       size: const Size(1440, 900),
@@ -516,7 +707,7 @@ void main() {
       equipment: equipment,
       journal: journal,
       home: SkyPointerPage(
-        target: plan.targets.first,
+        target: aboveHorizonTarget,
         plan: plan,
         sensor: const UnsupportedOrientationSensor(),
         now: fixedNow,

@@ -60,6 +60,7 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
   @override
   void initState() {
     super.initState();
+    ScreenKeepAwake.acquire();
     _sensor = widget.sensor ?? AndroidOrientationSensor();
     _scanner = HorizonScanner(baseProfile: widget.initialProfile);
 
@@ -107,6 +108,7 @@ class _HorizonScannerPageState extends State<HorizonScannerPage> {
 
   @override
   void dispose() {
+    ScreenKeepAwake.release();
     unawaited(_subscription?.cancel());
     super.dispose();
   }
