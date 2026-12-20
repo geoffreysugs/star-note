@@ -1163,6 +1163,7 @@
   "recommendationsAiFailed": "無法取得 AI 理由，先保留規則式說明。",
   "recommendationsAiLabel": "AI 筆記",
   "recommendationsEmpty": "沒有符合目前條件的目標，試著取消「排除已看過的目標」或切換分類。",
+  "recommendationsNoneVisible": "今晚沒有條件夠好的目標，可以換一晚或調整器材後再看。",
   "recommendationsObservedCount": "已記錄 {count} 次",
   "recommendationsReasonUnobserved": "尚未觀測",
   "recommendationsReasonMessier": "推進梅西耶進度",

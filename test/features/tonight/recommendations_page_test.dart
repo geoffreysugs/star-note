@@ -271,6 +271,49 @@ void main() {
     );
   });
 
+  testWidgets('shows none-visible message when no target clears threshold', (
+    WidgetTester tester,
+  ) async {
+    final TonightPlan basePlan = _buildPlan();
+    final PlannedTarget invisible = _target(
+      id: 'NGC9999',
+      designation: 'NGC 9999',
+      zh: '暗淡星系',
+      en: 'Faint Galaxy',
+      category: TargetCategory.galaxy,
+      score: TonightPlanner.visibleThreshold - 5,
+    );
+    final TonightPlan noneVisiblePlan = TonightPlan(
+      site: basePlan.site,
+      eveningDate: basePlan.eveningDate,
+      night: basePlan.night,
+      viewport: basePlan.viewport,
+      grid: basePlan.grid,
+      darkSky: basePlan.darkSky,
+      skyGlowCovered: basePlan.skyGlowCovered,
+      instrument: basePlan.instrument,
+      moon: basePlan.moon,
+      suitabilityScore: 15,
+      suitability: NightSuitability.poor,
+      schedule: basePlan.schedule,
+      targets: <PlannedTarget>[invisible],
+      topRecommendations: const <PlannedTarget>[],
+      visibleCount: 0,
+    );
+
+    await tester.pumpWidget(
+      await _wrap(
+        child: RecommendationsPage(
+          plan: noneVisiblePlan,
+          journalEntriesOverride: const <JournalEntry>[],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('今晚沒有條件夠好的目標，可以換一晚或調整器材後再看。'), findsOneWidget);
+  });
+
   testWidgets('generates AI rationales when API key is configured', (
     WidgetTester tester,
   ) async {

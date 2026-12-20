@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 eb42965（AI 推薦理由數字核對、移除不可見目標回退與不實高分標籤）
+- **問題 1（AI 推薦理由數字核對，`lib/core/ai/recommendation_ai.dart`）**：
+  - 新增 `RecommendationAiService.buildFacts` 由同批推薦與 `TonightPlan` 建出 `EngineFactsIndex`（各目標最高仰角、星等與 SQM、目標評分與整晚評分、月照百分比、Bortle 等級與各目標最佳當地時刻）。
+  - `generateRationales` 解析 JSON 後逐句執行 `AiResponseVerifier.verify(text, facts)`，若 `hasDiscrepancies` 為真直接丟棄該句不回傳，讓該列維持顯示規則式理由。
+  - 於 `test/core/ai/recommendation_ai_test.dart` 新增測試，驗證與引擎一致的句子保留、捏造仰角的句子被過濾。
+- **問題 2（移除不可見目標回退與強制補 `highScore`，`lib/core/plan/recommendations.dart`、`lib/features/tonight/recommendations_page.dart`、`lib/l10n/`）**：
+  - `TargetRecommender.recommend` 僅從 `t.isVisible` 候選計算，無可見目標時直接回傳空清單；移除「理由為空時強制補 `highScore`／`worthRevisiting`」的回退邏輯，允許 `reasons` 為空並於頁面上省略空理由區塊。
+  - 新增三份 ARB 鍵 `recommendationsNoneVisible`（中英並執行 `flutter gen-l10n`）；`RecommendationsPage` 空狀態區分「今晚沒有條件夠好的目標」與「篩選後無符合目標」。
+  - 於 `test/core/plan/recommendations_test.dart` 新增 2 項測試（全不可見回傳空清單、無日誌低於 75 分／50° 目標不附加 `highScore`）及 `test/features/tonight/recommendations_page_test.dart` 新增 1 項無可見目標空狀態測試。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1037 項全過（新增 4 項）、`flutter build windows --debug` 成功。
+- **待注意**：所有 `status: open` 審查已處理完畢，下一個主線任務為 `T4.5` 自然語言輸入。
+
 ## 2026-12-21 — 處理審查 4f5d3fb（縮小地平線下關鍵詞範圍、子句斷點補冒號）
 - **高度語境比對修正（`lib/core/ai/ai_response_verifier.dart`）**：
   - `_belowHorizonRe` 改為僅比對明確指地平線下之用語（`地平線下|地平線以下|低於地平線|\bbelow\s+(?:the\s+)?horizon\b`），避免「以下是今晚的建議：…」或「Below are tonight's picks: …」的開頭遮蔽後續錯誤高度。

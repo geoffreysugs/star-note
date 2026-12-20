@@ -189,14 +189,13 @@ abstract final class TargetRecommender {
       }
     }
 
-    // Prefer targets that are observable tonight; if none pass the threshold,
-    // fall back to all targets so the view is never needlessly blank.
-    final List<PlannedTarget> pool = plan.targets
+    // Only recommend targets that clear tonight's visibility threshold.
+    final List<PlannedTarget> candidates = plan.targets
         .where((PlannedTarget t) => t.isVisible)
         .toList(growable: false);
-    final List<PlannedTarget> candidates = pool.isNotEmpty
-        ? pool
-        : plan.targets;
+    if (candidates.isEmpty) {
+      return const <TargetRecommendation>[];
+    }
 
     final List<TargetRecommendation> scored = <TargetRecommendation>[];
     for (final PlannedTarget target in candidates) {
@@ -260,15 +259,6 @@ abstract final class TargetRecommender {
 
       if (isObserved && target.bestScore >= _highScoreThreshold) {
         reasons.add(RecommendationReasonKind.worthRevisiting);
-      }
-
-      // Ensure at least one concrete reason is attached.
-      if (reasons.isEmpty) {
-        reasons.add(
-          isObserved
-              ? RecommendationReasonKind.worthRevisiting
-              : RecommendationReasonKind.highScore,
-        );
       }
 
       scored.add(

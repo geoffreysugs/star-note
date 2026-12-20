@@ -266,7 +266,9 @@ class _RecommendationsPageState extends State<RecommendationsPage> {
                     borderRadius: BorderRadius.circular(3),
                   ),
                   child: Text(
-                    l10n.recommendationsEmpty,
+                    widget.plan.targets.every((PlannedTarget t) => !t.isVisible)
+                        ? l10n.recommendationsNoneVisible
+                        : l10n.recommendationsEmpty,
                     style: text.bodyMedium?.copyWith(color: p.muted),
                   ),
                 )
@@ -393,29 +395,31 @@ class _RecommendationRow extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: <Widget>[
-                for (final RecommendationReasonKind reason
-                    in recommendation.reasons)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
+            if (recommendation.reasons.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: <Widget>[
+                  for (final RecommendationReasonKind reason
+                      in recommendation.reasons)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: p.rule),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                      child: Text(
+                        _reasonLabel(reason, l10n),
+                        style: text.labelSmall?.copyWith(color: p.text),
+                      ),
                     ),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: p.rule),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                    child: Text(
-                      _reasonLabel(reason, l10n),
-                      style: text.labelSmall?.copyWith(color: p.text),
-                    ),
-                  ),
-              ],
-            ),
+                ],
+              ),
+            ],
             if (recommendation.aiRationale != null &&
                 recommendation.aiRationale!.isNotEmpty) ...<Widget>[
               const SizedBox(height: 8),

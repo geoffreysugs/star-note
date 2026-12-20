@@ -5509,6 +5509,10 @@
   "@recommendationsEmpty": {
     "description": "Empty state shown when no recommendations match the active filters."
   },
+  "recommendationsNoneVisible": "Nothing clears tonight's visibility threshold. Try another night or different equipment.",
+  "@recommendationsNoneVisible": {
+    "description": "Empty state shown when no targets clear tonight's visibility threshold."
+  },
   "recommendationsObservedCount": "Logged {count}×",
   "@recommendationsObservedCount": {
     "description": "Badge showing how many times a recommended target was previously logged.",

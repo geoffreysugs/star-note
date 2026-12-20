@@ -4083,6 +4083,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'No targets match the current filter. Try turning off the observed filter or choosing another category.';
 
   @override
+  String get recommendationsNoneVisible =>
+      'Nothing clears tonight\'s visibility threshold. Try another night or different equipment.';
+
+  @override
   String recommendationsObservedCount(int count) {
     return 'Logged $count×';
   }

@@ -215,6 +215,107 @@ void main() {
       },
     );
 
+    test('discards rationales whose numbers contradict engine facts', () async {
+      final MemorySecureStorage storage = MemorySecureStorage();
+      await storage.write(SecureStorageKeys.claudeApiKey, 'sk-ant-test-key');
+
+      final DateTime start = DateTime.utc(2026, 12, 20, 10);
+      final DateTime end = DateTime.utc(2026, 12, 20, 22);
+      final DateTime best = DateTime.utc(2026, 12, 20, 14);
+      final TonightPlan basePlan = _samplePlan();
+      final PlannedTarget secondTarget = PlannedTarget(
+        candidate: const CatalogCandidate(
+          id: 'NGC0224',
+          designation: 'M31',
+          englishName: 'Andromeda Galaxy',
+          chineseName: '仙女座星系',
+          category: TargetCategory.galaxy,
+          messierNumber: 31,
+        ),
+        raHours: 0.71,
+        decDeg: 41.27,
+        magnitude: 3.4,
+        bestScore: 84,
+        bestTime: best,
+        bestPosition: const Horizontal(52, 300),
+        bestLimitingFactor: LimitingFactor.none,
+        peakAltitudeDeg: 52,
+        peakTime: best,
+        visibleSpans: <TimeSpan>[TimeSpan(start, end)],
+        track: TargetTrack(
+          id: 'NGC0224',
+          positions: const <Horizontal>[
+            Horizontal(52, 300),
+            Horizontal(52, 300),
+          ],
+          scores: const <double>[84, 84],
+        ),
+      );
+      final TonightPlan twoTargetPlan = TonightPlan(
+        site: basePlan.site,
+        eveningDate: basePlan.eveningDate,
+        night: basePlan.night,
+        viewport: basePlan.viewport,
+        grid: basePlan.grid,
+        darkSky: basePlan.darkSky,
+        skyGlowCovered: basePlan.skyGlowCovered,
+        instrument: basePlan.instrument,
+        moon: basePlan.moon,
+        suitabilityScore: basePlan.suitabilityScore,
+        suitability: basePlan.suitability,
+        schedule: basePlan.schedule,
+        targets: <PlannedTarget>[basePlan.targets.single, secondTarget],
+        topRecommendations: <PlannedTarget>[
+          basePlan.targets.single,
+          secondTarget,
+        ],
+        visibleCount: 2,
+      );
+
+      final _FakeTransport transport = _FakeTransport(
+        (String body) async => ClaudeHttpResponse(
+          statusCode: 200,
+          headers: const <String, String>{},
+          body: jsonEncode(<String, Object?>{
+            'id': 'msg_2',
+            'model': ClaudeModels.fastModel,
+            'content': <Map<String, Object?>>[
+              <String, Object?>{
+                'type': 'text',
+                'text': jsonEncode(<String, String>{
+                  'NGC1976': 'M42 在 22:00 附近升到仰角 60°，條件穩定。',
+                  'NGC0224': 'M31 今晚升到仰角 89°，值得優先看。',
+                }),
+              },
+            ],
+            'usage': <String, Object?>{'input_tokens': 60, 'output_tokens': 30},
+          }),
+        ),
+      );
+
+      final ClaudeClient client = ClaudeClient(
+        secureStorage: storage,
+        transport: transport,
+      );
+      final List<TargetRecommendation> recs = TargetRecommender.recommend(
+        plan: twoTargetPlan,
+        journalEntries: const <JournalEntry>[],
+      );
+
+      const RecommendationAiService service = RecommendationAiService();
+      final Map<String, String> result = await service.generateRationales(
+        client: client,
+        plan: twoTargetPlan,
+        recommendations: recs,
+        language: AiPromptLanguage.zhTw,
+      );
+
+      expect(result, <String, String>{
+        'NGC1976': 'M42 在 22:00 附近升到仰角 60°，條件穩定。',
+      });
+      expect(result.containsKey('NGC0224'), isFalse);
+    });
+
     test('surfaces ClaudeException when API key is missing', () async {
       final ClaudeClient client = ClaudeClient(
         secureStorage: MemorySecureStorage(),

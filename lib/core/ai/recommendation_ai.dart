@@ -3,9 +3,11 @@ import 'dart:convert' show jsonDecode;
 import '../geo/time_zone_rules.dart';
 import '../plan/recommendations.dart';
 import '../plan/tonight_plan.dart';
+import 'ai_response_verifier.dart';
 import 'claude_client.dart';
 import 'claude_models.dart';
 import 'prompt_builder.dart';
+import 'tonight_ai_context.dart';
 
 /// Generates concise, grounded AI rationales for rule-based
 /// [TargetRecommendation] items using the user's configured [ClaudeClient].
@@ -68,7 +70,88 @@ class RecommendationAiService {
 
     final ClaudeResponse response = await client.sendMessage(request);
 
-    return parseRationalesJson(response.text, allowedIds: allowedIds);
+    final Map<String, String> parsed = parseRationalesJson(
+      response.text,
+      allowedIds: allowedIds,
+    );
+    if (parsed.isEmpty) {
+      return parsed;
+    }
+
+    final EngineFactsIndex facts = buildFacts(
+      plan: plan,
+      recommendations: recommendations,
+    );
+    final Map<String, String> verified = <String, String>{};
+    for (final MapEntry<String, String> entry in parsed.entries) {
+      final AiVerificationReport report = AiResponseVerifier.verify(
+        entry.value,
+        facts,
+      );
+      if (!report.hasDiscrepancies) {
+        verified[entry.key] = entry.value;
+      }
+    }
+    return Map<String, String>.unmodifiable(verified);
+  }
+
+  /// Builds the deterministic [EngineFactsIndex] corresponding to [plan] and
+  /// [recommendations], used to cross-check numeric claims in AI rationales.
+  static EngineFactsIndex buildFacts({
+    required TonightPlan plan,
+    required List<TargetRecommendation> recommendations,
+  }) {
+    final String tz = TimeZoneRules.isKnown(plan.site.timeZoneId)
+        ? plan.site.timeZoneId
+        : 'Etc/UTC';
+
+    final List<EngineClockFact> times = <EngineClockFact>[];
+    final Set<int> seenMinutes = <int>{};
+    final List<double> altitudes = <double>[];
+    final List<double> magnitudes = <double>[];
+    final List<double> scores = <double>[plan.suitabilityScore.toDouble()];
+    final List<double> percentages = <double>[
+      (plan.moon.illuminatedFraction * 100).roundToDouble(),
+    ];
+
+    if (plan.darkSky.mpsas.isFinite) {
+      magnitudes.add(plan.darkSky.mpsas);
+    }
+
+    for (final TargetRecommendation rec in recommendations) {
+      final PlannedTarget t = rec.target;
+      if (t.peakAltitudeDeg.isFinite) {
+        altitudes.add(t.peakAltitudeDeg);
+      }
+      if (t.magnitude.isFinite) {
+        magnitudes.add(t.magnitude);
+      }
+      if (t.bestScore.isFinite) {
+        scores.add(t.bestScore);
+      }
+      final DateTime utc = t.bestTime.toUtc();
+      final DateTime local = utc.add(TimeZoneRules.offsetAt(tz, utc));
+      final int minutes = local.hour * 60 + local.minute;
+      if (seenMinutes.add(minutes)) {
+        times.add(
+          EngineClockFact(
+            minutesOfDay: minutes,
+            label:
+                '${local.hour.toString().padLeft(2, '0')}:'
+                '${local.minute.toString().padLeft(2, '0')}',
+          ),
+        );
+      }
+    }
+
+    return EngineFactsIndex(
+      times: List<EngineClockFact>.unmodifiable(times),
+      altitudesDeg: List<double>.unmodifiable(altitudes),
+      magnitudes: List<double>.unmodifiable(magnitudes),
+      scores: List<double>.unmodifiable(scores),
+      percentages: List<double>.unmodifiable(percentages),
+      bortle: plan.darkSky.bortle,
+    );
   }
 
   /// Builds the privacy-safe `[ENGINE_DATA]` prompt context for

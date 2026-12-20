@@ -7097,6 +7097,12 @@ abstract class AppLocalizations {
   /// **'No targets match the current filter. Try turning off the observed filter or choosing another category.'**
   String get recommendationsEmpty;
 
+  /// Empty state shown when no targets clear tonight's visibility threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing clears tonight\'s visibility threshold. Try another night or different equipment.'**
+  String get recommendationsNoneVisible;
+
   /// Badge showing how many times a recommended target was previously logged.
   ///
   /// In en, this message translates to:

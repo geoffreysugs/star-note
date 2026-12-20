@@ -381,5 +381,55 @@ void main() {
         isEmpty,
       );
     });
+
+    test('returns empty list when no targets clear visibility threshold', () {
+      final TonightPlan plan = _buildPlan(<PlannedTarget>[
+        _plannedTarget(
+          id: 'dim1',
+          designation: 'NGC 1001',
+          category: TargetCategory.galaxy,
+          bestScore: TonightPlanner.visibleThreshold - 5,
+          peakAltitudeDeg: 25,
+        ),
+        _plannedTarget(
+          id: 'dim2',
+          designation: 'NGC 1002',
+          category: TargetCategory.nebula,
+          bestScore: 10,
+          peakAltitudeDeg: 18,
+        ),
+      ]);
+
+      final List<TargetRecommendation> recs = TargetRecommender.recommend(
+        plan: plan,
+        journalEntries: const <JournalEntry>[],
+      );
+
+      expect(recs, isEmpty);
+    });
+
+    test('does not attach highScore reason to modest visible target without journal', () {
+      final TonightPlan plan = _buildPlan(<PlannedTarget>[
+        _plannedTarget(
+          id: 'modest',
+          designation: 'NGC 2000',
+          category: TargetCategory.cluster,
+          bestScore: 40,
+          peakAltitudeDeg: 30,
+        ),
+      ]);
+
+      final List<TargetRecommendation> recs = TargetRecommender.recommend(
+        plan: plan,
+        journalEntries: const <JournalEntry>[],
+      );
+
+      expect(recs.length, 1);
+      expect(
+        recs.single.reasons,
+        isNot(contains(RecommendationReasonKind.highScore)),
+      );
+      expect(recs.single.reasons, isEmpty);
+    });
   });
 }

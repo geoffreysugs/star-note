@@ -3850,6 +3850,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recommendationsEmpty => '沒有符合目前條件的目標，試著取消「排除已看過的目標」或切換分類。';
 
   @override
+  String get recommendationsNoneVisible => '今晚沒有條件夠好的目標，可以換一晚或調整器材後再看。';
+
+  @override
   String recommendationsObservedCount(int count) {
     return '已記錄 $count 次';
   }
@@ -7719,6 +7722,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get recommendationsEmpty => '沒有符合目前條件的目標，試著取消「排除已看過的目標」或切換分類。';
+
+  @override
+  String get recommendationsNoneVisible => '今晚沒有條件夠好的目標，可以換一晚或調整器材後再看。';
 
   @override
   String recommendationsObservedCount(int count) {
