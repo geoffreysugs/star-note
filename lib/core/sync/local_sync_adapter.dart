@@ -283,6 +283,43 @@ class LocalSyncAdapter {
     });
   }
 
+  /// Bumps `updated_at` (without modifying record contents) for every active
+  /// (non-deleted) observing site and journal entry so the next sync pass
+  /// re-uploads them and wins LWW conflict resolution on the remote.
+  ///
+  /// Returns the number of records touched.
+  Future<int> touchLocationRecords(int updatedAtMs) async {
+    int count = 0;
+    await db.transaction(() async {
+      final List<UserSiteRow> sites = await (db.select(
+        db.userSites,
+      )..where((UserSites t) => t.deletedAt.isNull())).get();
+      for (final UserSiteRow row in sites) {
+        final int nextTs = row.updatedAt >= updatedAtMs
+            ? row.updatedAt + 1
+            : updatedAtMs;
+        await (db.update(db.userSites)
+              ..where((UserSites t) => t.id.equals(row.id)))
+            .write(UserSitesCompanion(updatedAt: Value<int>(nextTs)));
+        count++;
+      }
+
+      final List<UserJournalEntryRow> entries = await (db.select(
+        db.userJournalEntries,
+      )..where((UserJournalEntries t) => t.deletedAt.isNull())).get();
+      for (final UserJournalEntryRow row in entries) {
+        final int nextTs = row.updatedAt >= updatedAtMs
+            ? row.updatedAt + 1
+            : updatedAtMs;
+        await (db.update(db.userJournalEntries)
+              ..where((UserJournalEntries t) => t.id.equals(row.id)))
+            .write(UserJournalEntriesCompanion(updatedAt: Value<int>(nextTs)));
+        count++;
+      }
+    });
+    return count;
+  }
+
   // ---------------------------------------------------------------------------
   // Reading local tables as SyncRecords
   // ---------------------------------------------------------------------------

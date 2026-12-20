@@ -3400,6 +3400,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacySyncPrecisionLabel => 'Sync coordinate precision';
 
   @override
+  String get privacySyncPrecisionReuploadHint =>
+      'After choosing a coarser precision, the next sync re-uploads existing sites and journal entries at the new precision.';
+
+  @override
   String get privacyShareDefaultLabel => 'Default location in shared lists';
 
   @override
@@ -3455,11 +3459,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, and optional update checks.';
 
   @override
-  String get privacyNoticeKeysTitle => 'Credentials and API keys';
+  String get privacyNoticeKeysTitle => 'Account and keys';
 
   @override
   String get privacyNoticeKeysBody =>
-      'User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.';
+      'This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system\'s secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.';
 
   @override
   String get privacyImportedHeading => 'Imported shared lists';

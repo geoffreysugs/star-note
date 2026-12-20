@@ -45,3 +45,6 @@
   - 現況：`lib/core/journal/herschel_400.dart` 目前以 Wikipedia 399 列（已含 NGC 7814）加上手冊版 NGC 1750 湊滿 400 列；但 AL 官方手冊版的 NGC 1750 與網站版的 NGC 7814 是同一列的兩種版本，Wikipedia 實際漏掉的另 1 列尚未對照 AL 官方清單確認。
   - 請你做：開啟 Astronomical League「Herschel 400 Observing Program」官方清單（網頁表格或 PDF），將全部 400 個 NGC 號碼複製成純文字存成 `docs/data/herschel400_al.txt`（一行一個號碼，例如 `NGC 40` 或 `40`）。
   - 拿到檔案後，開發者會在 `test/core/journal/achievements_test.dart` 新增對照測試（比對 `Herschel400.objects` 主號集合與 `herschel400_al.txt`，差集應只剩已知的 1750／7814 那一對）並據此修正 `lib/core/journal/herschel_400.dart`。
+- [ ] B20 實機驗證分享清單原生選檔匯入（對應審查 ef24d08 問題 4／T3.6b，v1.1 發布前；不擋開發）：
+  1. Android（`C:\star` 建置的 APK）：在隱私與分享頁點「匯入清單」→「選擇檔案」，透過系統文件選擇器從下載資料夾挑選分享的 `.json` 與 `.csv` 檔，確認能正確匯入並打開清單詳情；挑選超過 4 MiB 的檔案時顯示白話錯誤；取消選擇器時畫面平靜不報錯。
+  2. Windows：同一步驟由系統「開啟」對話框挑選 `.json`／`.csv` 檔，確認匯入與取消皆正常。

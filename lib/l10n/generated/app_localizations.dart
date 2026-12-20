@@ -5988,6 +5988,12 @@ abstract class AppLocalizations {
   /// **'Sync coordinate precision'**
   String get privacySyncPrecisionLabel;
 
+  /// Hint under sync coordinate precision explaining that tightening precision triggers a re-upload on next sync.
+  ///
+  /// In en, this message translates to:
+  /// **'After choosing a coarser precision, the next sync re-uploads existing sites and journal entries at the new precision.'**
+  String get privacySyncPrecisionReuploadHint;
+
   /// Subheading for default location privacy when sharing an observing list.
   ///
   /// In en, this message translates to:
@@ -6087,13 +6093,13 @@ abstract class AppLocalizations {
   /// Privacy notice item title: keys and credentials.
   ///
   /// In en, this message translates to:
-  /// **'Credentials and API keys'**
+  /// **'Account and keys'**
   String get privacyNoticeKeysTitle;
 
   /// Privacy notice item body: keys and credentials.
   ///
   /// In en, this message translates to:
-  /// **'User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.'**
+  /// **'This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system\'s secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.'**
   String get privacyNoticeKeysBody;
 
   /// Section heading for locally imported shared observing lists.

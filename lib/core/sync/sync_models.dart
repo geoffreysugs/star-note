@@ -450,6 +450,16 @@ class SyncOptions {
 abstract interface class SyncPayloadTransform {
   SyncRecord beforePush(SyncRecord record);
   SyncRecord afterPull(SyncRecord record);
+
+  /// Reconciles an incoming [remote] record against the existing [local]
+  /// record (if any) right before persisting [remote] into the local database.
+  ///
+  /// Implementations such as coordinate fuzzing can preserve exact local
+  /// coordinates when [remote] only carries the fuzzed form of [local].
+  SyncRecord reconcileIncoming({
+    required SyncRecord? local,
+    required SyncRecord remote,
+  });
 }
 
 /// Default no-op [SyncPayloadTransform].
@@ -461,6 +471,12 @@ class PassThroughSyncTransform implements SyncPayloadTransform {
 
   @override
   SyncRecord afterPull(SyncRecord record) => record;
+
+  @override
+  SyncRecord reconcileIncoming({
+    required SyncRecord? local,
+    required SyncRecord remote,
+  }) => remote;
 }
 
 Map<String, Object?> _deepFreezeMap(Map<String, Object?> input) =>

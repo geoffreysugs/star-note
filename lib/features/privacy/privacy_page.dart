@@ -130,6 +130,14 @@ class PrivacyPage extends StatelessWidget {
                                   ),
                               ],
                             ),
+                            const SizedBox(height: 8),
+                            Text(
+                              l10n.privacySyncPrecisionReuploadHint,
+                              key: const ValueKey<String>(
+                                'privacy-reupload-hint',
+                              ),
+                              style: tt.bodySmall?.copyWith(color: p.muted),
+                            ),
                           ],
                           const SizedBox(height: 10),
                           Text(

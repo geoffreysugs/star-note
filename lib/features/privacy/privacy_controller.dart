@@ -11,6 +11,7 @@ class PrivacyController extends ChangeNotifier {
     this.sessionOnly = false,
     DateTime Function()? clock,
     PrivacySettings initialSettings = const PrivacySettings(),
+    this.onSyncPrecisionTightened,
   }) : _settingsStore = PrivacySettingsStore(
          preferences ?? MemoryPreferenceStore(),
        ),
@@ -23,6 +24,11 @@ class PrivacyController extends ChangeNotifier {
   final PrivacySettingsStore _settingsStore;
   final SharedListStore _sharedListStore;
   final DateTime Function() _clock;
+
+  /// Optional hook invoked when [PrivacySettings.effectiveSyncPrecision]
+  /// becomes strictly coarser (more private), so already-synced sites and
+  /// journal entries can be re-queued for upload at the new precision.
+  final Future<void> Function()? onSyncPrecisionTightened;
 
   /// True when persistence fell back to memory for this session.
   final bool sessionOnly;
@@ -72,6 +78,9 @@ class PrivacyController extends ChangeNotifier {
     if (next == _settings) {
       return;
     }
+    final CoordinatePrecision previousPrecision =
+        _settings.effectiveSyncPrecision;
+    final CoordinatePrecision nextPrecision = next.effectiveSyncPrecision;
     _settings = next;
     _saveFailed = false;
     notifyListeners();
@@ -80,6 +89,14 @@ class PrivacyController extends ChangeNotifier {
     } on Object {
       _saveFailed = true;
       notifyListeners();
+    }
+    if (nextPrecision.isCoarserThan(previousPrecision) &&
+        onSyncPrecisionTightened != null) {
+      try {
+        await onSyncPrecisionTightened!();
+      } on Object {
+        // Best-effort requeue; updated privacy settings remain saved.
+      }
     }
   }
 

@@ -52,6 +52,121 @@ class PrivacySyncTransform implements SyncPayloadTransform {
   @override
   SyncRecord afterPull(SyncRecord record) => record;
 
+  @override
+  SyncRecord reconcileIncoming({
+    required SyncRecord? local,
+    required SyncRecord remote,
+  }) {
+    if (local == null ||
+        local.isDeleted ||
+        local.payload == null ||
+        remote.isDeleted ||
+        remote.payload == null ||
+        local.collection != remote.collection) {
+      return remote;
+    }
+    final CoordinatePrecision precision = readSettings().effectiveSyncPrecision;
+    if (!precision.isFuzzed) {
+      return remote;
+    }
+
+    return switch (remote.collection) {
+      SyncCollection.sites => _reconcilePayloadFields(
+        local: local,
+        remote: remote,
+        latKey: 'latitudeDeg',
+        lonKey: 'longitudeDeg',
+        elevKey: 'elevationM',
+        precision: precision,
+      ),
+      SyncCollection.journalEntries => _reconcilePayloadFields(
+        local: local,
+        remote: remote,
+        latKey: 'siteLatitudeDeg',
+        lonKey: 'siteLongitudeDeg',
+        elevKey: 'siteElevationM',
+        precision: precision,
+      ),
+      SyncCollection.equipment ||
+      SyncCollection.displaySettings ||
+      SyncCollection.preferences => remote,
+    };
+  }
+
+  static SyncRecord _reconcilePayloadFields({
+    required SyncRecord local,
+    required SyncRecord remote,
+    required String latKey,
+    required String lonKey,
+    required String elevKey,
+    required CoordinatePrecision precision,
+  }) {
+    final Map<String, Object?> localPayload = local.payload!;
+    final Map<String, Object?> remotePayload = remote.payload!;
+    final Object? rawLocalLat = localPayload[latKey];
+    final Object? rawLocalLon = localPayload[lonKey];
+    final Object? rawRemoteLat = remotePayload[latKey];
+    final Object? rawRemoteLon = remotePayload[lonKey];
+    if (rawLocalLat is! num ||
+        rawLocalLon is! num ||
+        rawRemoteLat is! num ||
+        rawRemoteLon is! num) {
+      return remote;
+    }
+    final double localLat = rawLocalLat.toDouble();
+    final double localLon = rawLocalLon.toDouble();
+    final double remoteLat = rawRemoteLat.toDouble();
+    final double remoteLon = rawRemoteLon.toDouble();
+    if (!localLat.isFinite ||
+        !localLon.isFinite ||
+        !remoteLat.isFinite ||
+        !remoteLon.isFinite) {
+      return remote;
+    }
+
+    final double expectedLat = CoordinateFuzzer.fuzzLatitude(
+      localLat,
+      precision,
+    );
+    final double expectedLon = CoordinateFuzzer.fuzzLongitude(
+      localLon,
+      precision,
+    );
+    if ((remoteLat - expectedLat).abs() > 1e-9 ||
+        (remoteLon - expectedLon).abs() > 1e-9) {
+      return remote;
+    }
+
+    final Object? rawLocalElev = localPayload[elevKey];
+    final Object? rawRemoteElev = remotePayload[elevKey];
+    double? preservedElev;
+    if (rawLocalElev is num && rawRemoteElev is num) {
+      final double localElev = rawLocalElev.toDouble();
+      final double remoteElev = rawRemoteElev.toDouble();
+      if (!localElev.isFinite || !remoteElev.isFinite) {
+        return remote;
+      }
+      final double expectedElev = CoordinateFuzzer.fuzzElevation(
+        localElev,
+        precision,
+      );
+      if ((remoteElev - expectedElev).abs() > 1e-6) {
+        return remote;
+      }
+      preservedElev = localElev;
+    } else if (rawLocalElev != null || rawRemoteElev != null) {
+      return remote;
+    }
+
+    final Map<String, Object?> next = Map<String, Object?>.of(remotePayload);
+    next[latKey] = localLat;
+    next[lonKey] = localLon;
+    if (preservedElev != null) {
+      next[elevKey] = preservedElev;
+    }
+    return remote.copyWith(payload: next);
+  }
+
   static SyncRecord _fuzzPayloadFields(
     SyncRecord record, {
     required String latKey,

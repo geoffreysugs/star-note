@@ -130,6 +130,12 @@ class _FuzzCoordinateTransform implements SyncPayloadTransform {
 
   @override
   SyncRecord afterPull(SyncRecord record) => record;
+
+  @override
+  SyncRecord reconcileIncoming({
+    required SyncRecord? local,
+    required SyncRecord remote,
+  }) => remote;
 }
 
 class _DeviceHarness {

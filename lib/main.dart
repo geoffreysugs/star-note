@@ -14,6 +14,7 @@ import 'core/settings/display_store.dart';
 import 'core/solar/solar_activity.dart';
 import 'core/solar/solar_safety.dart';
 import 'core/store/store.dart';
+import 'core/sync/local_sync_adapter.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/equipment/equipment_controller.dart';
@@ -62,7 +63,14 @@ Future<void> main() async {
         );
   final PrivacyController privacy = userDb == null
       ? PrivacyController(sessionOnly: true)
-      : PrivacyController(preferences: DatabasePreferenceStore(userDb));
+      : PrivacyController(
+          preferences: DatabasePreferenceStore(userDb),
+          onSyncPrecisionTightened: () async {
+            await LocalSyncAdapter(userDb).touchLocationRecords(
+              userDb.clock().toUtc().millisecondsSinceEpoch,
+            );
+          },
+        );
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));

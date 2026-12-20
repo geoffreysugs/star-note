@@ -3229,6 +3229,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacySyncPrecisionLabel => '同步座標精度';
 
   @override
+  String get privacySyncPrecisionReuploadHint =>
+      '改成較粗的精度後，下次同步會把已上傳的地點與日誌重新以新精度上傳。';
+
+  @override
   String get privacyShareDefaultLabel => '分享清單預設地點隱私';
 
   @override
@@ -3282,11 +3286,11 @@ class AppLocalizationsZh extends AppLocalizations {
       'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
 
   @override
-  String get privacyNoticeKeysTitle => '帳號權杖與 API 金鑰';
+  String get privacyNoticeKeysTitle => '帳號與金鑰';
 
   @override
   String get privacyNoticeKeysBody =>
-      '使用者自行提供的 API 金鑰與帳號權杖僅存於系統安全儲存區，不會寫入明文設定檔或紀錄檔。';
+      '目前版本不需要登入，也不需要你輸入任何 API 金鑰。之後加入帳號同步時，登入權杖會存在系統的安全儲存區（Windows 認證管理員、Android Keystore），不會寫進一般設定檔或紀錄檔。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';
@@ -6646,6 +6650,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get privacySyncPrecisionLabel => '同步座標精度';
 
   @override
+  String get privacySyncPrecisionReuploadHint =>
+      '改成較粗的精度後，下次同步會把已上傳的地點與日誌重新以新精度上傳。';
+
+  @override
   String get privacyShareDefaultLabel => '分享清單預設地點隱私';
 
   @override
@@ -6699,11 +6707,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料，以及可選的版本檢查。';
 
   @override
-  String get privacyNoticeKeysTitle => '帳號權杖與 API 金鑰';
+  String get privacyNoticeKeysTitle => '帳號與金鑰';
 
   @override
   String get privacyNoticeKeysBody =>
-      '使用者自行提供的 API 金鑰與帳號權杖僅存於系統安全儲存區，不會寫入明文設定檔或紀錄檔。';
+      '目前版本不需要登入，也不需要你輸入任何 API 金鑰。之後加入帳號同步時，登入權杖會存在系統的安全儲存區（Windows 認證管理員、Android Keystore），不會寫進一般設定檔或紀錄檔。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';

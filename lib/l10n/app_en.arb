@@ -4638,6 +4638,10 @@
   "@privacySyncPrecisionLabel": {
     "description": "Subheading for choosing sync coordinate fuzzing grid."
   },
+  "privacySyncPrecisionReuploadHint": "After choosing a coarser precision, the next sync re-uploads existing sites and journal entries at the new precision.",
+  "@privacySyncPrecisionReuploadHint": {
+    "description": "Hint under sync coordinate precision explaining that tightening precision triggers a re-upload on next sync."
+  },
   "privacyShareDefaultLabel": "Default location in shared lists",
   "@privacyShareDefaultLabel": {
     "description": "Subheading for default location privacy when sharing an observing list."
@@ -4710,11 +4714,11 @@
   "@privacyNoticeNetworkBody": {
     "description": "Privacy notice item body: external network requests."
   },
-  "privacyNoticeKeysTitle": "Credentials and API keys",
+  "privacyNoticeKeysTitle": "Account and keys",
   "@privacyNoticeKeysTitle": {
     "description": "Privacy notice item title: keys and credentials."
   },
-  "privacyNoticeKeysBody": "User-provided API keys and account tokens are kept in OS secure storage and are never written to plain configuration files or logs.",
+  "privacyNoticeKeysBody": "This version needs no sign-in and asks for no API keys. When account sync arrives, sign-in tokens will be kept in the system's secure storage (Windows Credential Manager, Android Keystore), never in plain settings or log files.",
   "@privacyNoticeKeysBody": {
     "description": "Privacy notice item body: keys and credentials."
   },

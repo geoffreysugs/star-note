@@ -149,8 +149,39 @@ void main() {
       // Persisted in PreferenceStore.
       final PrivacySettings reloaded = await PrivacySettingsStore(prefs).load();
       expect(reloaded.syncCoordinatePrecision, CoordinatePrecision.approx50km);
+      expect(
+        find.byKey(const ValueKey<String>('privacy-reupload-hint')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('needs no sign-in'), findsOneWidget);
     },
   );
+
+  test('PrivacyController invokes onSyncPrecisionTightened only when precision becomes coarser', () async {
+    int requeueCalls = 0;
+    final PrivacyController controller = PrivacyController(
+      initialSettings: const PrivacySettings(fuzzSyncCoordinates: false),
+      onSyncPrecisionTightened: () async {
+        requeueCalls++;
+      },
+    );
+
+    // exact -> approx10km (coarser): triggers callback.
+    await controller.setFuzzSyncCoordinates(true);
+    expect(requeueCalls, 1);
+
+    // approx10km -> approx50km (coarser): triggers callback.
+    await controller.setSyncCoordinatePrecision(CoordinatePrecision.approx50km);
+    expect(requeueCalls, 2);
+
+    // approx50km -> approx1km (finer): does NOT trigger callback.
+    await controller.setSyncCoordinatePrecision(CoordinatePrecision.approx1km);
+    expect(requeueCalls, 2);
+
+    // approx1km -> exact via toggle off (finer): does NOT trigger callback.
+    await controller.setFuzzSyncCoordinates(false);
+    expect(requeueCalls, 2);
+  });
 
   testWidgets(
     'PrivacyPage imports shared list from file, shows detail, and deletes',

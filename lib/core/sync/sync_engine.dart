@@ -150,7 +150,7 @@ class SyncEngine {
 
       syncedState = await _adapter.readSyncedState();
       Set<SyncRecordKey> pendingQueue = await _adapter.readPendingQueue();
-      final String localDeviceId = await _adapter.getOrCreateDeviceId();
+      await _adapter.getOrCreateDeviceId();
 
       // -----------------------------------------------------------------------
       // Phase 1: Pull incremental remote changes and merge with LWW
@@ -185,8 +185,12 @@ class SyncEngine {
               pendingQueue.remove(remoteRecord.key);
               continue;
             }
+            final SyncRecord toApply = transform.reconcileIncoming(
+              local: null,
+              remote: remoteRecord,
+            );
             final _ApplyOutcome outcome = await _applyRemoteWithThumbnails(
-              remoteRecord,
+              toApply,
             );
             if (outcome.applied) {
               pulledCount++;
@@ -196,7 +200,7 @@ class SyncEngine {
                 includeAttachmentMetadata: options.syncPhotoThumbnails,
               );
               syncedState[remoteRecord.key] = SyncedRecordEntry.fromRecord(
-                stored ?? remoteRecord,
+                stored ?? toApply,
               );
               pendingQueue.remove(remoteRecord.key);
             } else {
@@ -205,10 +209,10 @@ class SyncEngine {
             continue;
           }
 
-          // Detect our own push echoed back by the remote (including when
-          // `transform.beforePush` fuzzed fields like site coordinates).
-          if (rawRemote.sourceDeviceId == localDeviceId &&
-              rawRemote.updatedAtMs == localRecord.updatedAtMs &&
+          // Detect our own push echoed back by the remote, or a remote record
+          // whose fuzzed payload matches our exact local record at the same
+          // timestamp (e.g. after reconcileIncoming preserved exact coords).
+          if (rawRemote.updatedAtMs == localRecord.updatedAtMs &&
               rawRemote.isDeleted == localRecord.isDeleted &&
               transform.beforePush(localRecord).canonicalFingerprint() ==
                   rawRemote.canonicalFingerprint()) {
@@ -236,8 +240,12 @@ class SyncEngine {
 
           conflicts.add(resolution.conflict!);
           if (resolution.winner == SyncConflictWinner.remote) {
+            final SyncRecord toApply = transform.reconcileIncoming(
+              local: localRecord,
+              remote: remoteRecord,
+            );
             final _ApplyOutcome outcome = await _applyRemoteWithThumbnails(
-              remoteRecord,
+              toApply,
             );
             if (outcome.applied) {
               pulledCount++;
@@ -247,7 +255,7 @@ class SyncEngine {
                 includeAttachmentMetadata: options.syncPhotoThumbnails,
               );
               syncedState[remoteRecord.key] = SyncedRecordEntry.fromRecord(
-                stored ?? remoteRecord,
+                stored ?? toApply,
               );
               pendingQueue.remove(remoteRecord.key);
             } else {
@@ -359,8 +367,12 @@ class SyncEngine {
               conflicts.add(resolution.conflict!);
             }
             if (resolution.winner == SyncConflictWinner.remote) {
+              final SyncRecord toApply = transform.reconcileIncoming(
+                local: localOriginal,
+                remote: remoteRecord,
+              );
               final _ApplyOutcome applied = await _applyRemoteWithThumbnails(
-                remoteRecord,
+                toApply,
               );
               if (applied.applied) {
                 pulledCount++;
@@ -370,7 +382,7 @@ class SyncEngine {
                   includeAttachmentMetadata: options.syncPhotoThumbnails,
                 );
                 syncedState[remoteRecord.key] = SyncedRecordEntry.fromRecord(
-                  stored ?? remoteRecord,
+                  stored ?? toApply,
                 );
                 pendingQueue.remove(remoteRecord.key);
               } else {
@@ -463,6 +475,14 @@ class SyncEngine {
     } finally {
       _running = false;
     }
+  }
+
+  /// Marks all active (non-deleted) sites and journal entries with a fresh
+  /// timestamp (without changing their contents) so the next [sync] re-uploads
+  /// them at the current privacy precision and wins LWW on the remote.
+  Future<int> requeueLocationRecords() {
+    final int nowMs = _clock().toUtc().millisecondsSinceEpoch;
+    return _adapter.touchLocationRecords(nowMs);
   }
 
   /// Clears all persisted sync cursors, synced fingerprints, and retry queues

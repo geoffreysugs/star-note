@@ -42,6 +42,10 @@ enum CoordinatePrecision {
 
   bool get isFuzzed => this != CoordinatePrecision.exact;
 
+  /// Returns `true` when this precision is strictly coarser (more private)
+  /// than [other].
+  bool isCoarserThan(CoordinatePrecision other) => approxKm > other.approxKm;
+
   static CoordinatePrecision? tryParse(String? raw) {
     if (raw == null) {
       return null;

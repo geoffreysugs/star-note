@@ -242,6 +242,232 @@ void main() {
       expect(remoteSiteExact.payload!['longitudeDeg'], 121.5645);
       expect(remoteSiteExact.payload!['elevationM'], 45.0);
     });
+
+    test(
+      'preserves local exact coordinates when another device edits non-coordinate fields, '
+      'and adopts remote coordinates when another device moves the site',
+      () async {
+        int nowMs = DateTime.utc(2026, 12, 20, 12).millisecondsSinceEpoch;
+        DateTime clock() =>
+            DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true);
+
+        final UserDatabase dbA = UserDatabase.inMemory(clock: clock);
+        final UserDatabase dbB = UserDatabase.inMemory(clock: clock);
+        addTearDown(dbA.close);
+        addTearDown(dbB.close);
+
+        final DatabaseSiteStore sitesA = DatabaseSiteStore(dbA);
+        final DatabaseSiteStore sitesB = DatabaseSiteStore(dbB);
+        final DatabaseJournalStore journalA = DatabaseJournalStore(dbA);
+        final DatabaseJournalStore journalB = DatabaseJournalStore(dbB);
+
+        final ObservingSite homeA = ObservingSite(
+          id: 'site-home',
+          name: 'Home Roof',
+          latitudeDeg: 25.03712,
+          longitudeDeg: 121.56341,
+          elevationM: 42,
+          timeZoneId: 'Asia/Taipei',
+        );
+        await sitesA.save(SiteBook(sites: <ObservingSite>[homeA]));
+        await journalA.save(
+          JournalEntry(
+            id: 'j-1',
+            observedAtUtc: DateTime.utc(2026, 12, 20, 13, 30),
+            observingDate: const LocalDate(2026, 12, 20),
+            target: JournalTarget(
+              id: 'M42',
+              designation: 'M42',
+              englishName: 'Orion Nebula',
+            ),
+            site: JournalSiteSnapshot.fromSite(homeA),
+            equipment: JournalEquipmentSnapshot(name: '80mm ED'),
+            moon: JournalMoonSnapshot(
+              phaseAngleDeg: 10,
+              illuminatedFraction: 0.02,
+              isWaxing: true,
+            ),
+            notes: 'Original note.',
+          ),
+        );
+
+        final MemorySyncRemote remote = MemorySyncRemote();
+        final PrivacySyncTransform fuzzed10km = PrivacySyncTransform.fixed(
+          const PrivacySettings(),
+        );
+        final SyncEngine engineA = SyncEngine(
+          db: dbA,
+          remote: remote,
+          deviceId: 'dev-a',
+          clock: clock,
+          transform: fuzzed10km,
+        );
+        final SyncEngine engineB = SyncEngine(
+          db: dbB,
+          remote: remote,
+          deviceId: 'dev-b',
+          clock: clock,
+          transform: fuzzed10km,
+        );
+
+        // 1. A pushes exact site + journal -> remote stores fuzzed (25.0, 121.6, 0).
+        expect((await engineA.sync()).isSuccess, isTrue);
+
+        // 2. B pulls fuzzed records.
+        nowMs += 5000;
+        expect((await engineB.sync()).isSuccess, isTrue);
+        final ObservingSite siteOnB = (await sitesB.load()).sites.single;
+        expect(siteOnB.latitudeDeg, 25.0);
+        expect(siteOnB.longitudeDeg, 121.6);
+        expect(siteOnB.elevationM, 0.0);
+
+        // 3. B renames the site and updates journal notes, then pushes.
+        nowMs += 5000;
+        await sitesB.save(
+          SiteBook(
+            sites: <ObservingSite>[siteOnB.copyWith(name: 'Rooftop North')],
+          ),
+        );
+        final JournalEntry entryOnB = (await journalB.findById('j-1'))!;
+        await journalB.save(entryOnB.copyWith(notes: 'Updated on device B.'));
+        expect((await engineB.sync()).isSuccess, isTrue);
+
+        // 4. A pulls B's edits: name & notes update, exact coords stay intact.
+        nowMs += 5000;
+        final SyncResult pullOnA = await engineA.sync();
+        expect(pullOnA.isSuccess, isTrue);
+        expect(pullOnA.pulledCount, 2);
+        expect(pullOnA.pushedCount, 0);
+
+        final ObservingSite siteOnA = (await sitesA.load()).sites.single;
+        expect(siteOnA.name, 'Rooftop North');
+        expect(siteOnA.latitudeDeg, 25.03712);
+        expect(siteOnA.longitudeDeg, 121.56341);
+        expect(siteOnA.elevationM, 42.0);
+
+        final JournalEntry entryOnA = (await journalA.findById('j-1'))!;
+        expect(entryOnA.notes, 'Updated on device B.');
+        expect(entryOnA.site.latitudeDeg, 25.03712);
+        expect(entryOnA.site.longitudeDeg, 121.56341);
+        expect(entryOnA.site.elevationM, 42.0);
+
+        // Subsequent sync on A does not echo-push.
+        nowMs += 5000;
+        final SyncResult quietA = await engineA.sync();
+        expect(quietA.isSuccess, isTrue);
+        expect(quietA.pushedCount, 0);
+        expect(quietA.pulledCount, 0);
+
+        // 5. Counter-example: B moves the site to a different grid cell.
+        nowMs += 5000;
+        await sitesB.save(
+          SiteBook(
+            sites: <ObservingSite>[
+              siteOnB.copyWith(
+                name: 'Mountain Pass',
+                latitudeDeg: 24.142,
+                longitudeDeg: 121.275,
+                elevationM: 3275,
+              ),
+            ],
+          ),
+        );
+        expect((await engineB.sync()).isSuccess, isTrue);
+
+        nowMs += 5000;
+        expect((await engineA.sync()).isSuccess, isTrue);
+        final ObservingSite movedOnA = (await sitesA.load()).sites.single;
+        expect(movedOnA.name, 'Mountain Pass');
+        expect(movedOnA.latitudeDeg, 24.1);
+        expect(movedOnA.longitudeDeg, 121.3);
+        expect(movedOnA.elevationM, 3300.0);
+      },
+    );
+
+    test('requeueLocationRecords re-uploads existing sites and journal entries when precision is tightened', () async {
+      final int nowMs = DateTime.utc(2026, 12, 20, 12).millisecondsSinceEpoch;
+      DateTime clock() =>
+          DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true);
+
+      final UserDatabase db = UserDatabase.inMemory(clock: clock);
+      addTearDown(db.close);
+
+      final DatabaseSiteStore siteStore = DatabaseSiteStore(db);
+      final DatabaseJournalStore journalStore = DatabaseJournalStore(db);
+      final ObservingSite home = ObservingSite(
+        id: 'site-1',
+        name: 'Backyard',
+        latitudeDeg: 25.03712,
+        longitudeDeg: 121.56341,
+        elevationM: 42,
+        timeZoneId: 'Asia/Taipei',
+      );
+      await siteStore.save(SiteBook(sites: <ObservingSite>[home]));
+      await journalStore.save(
+        JournalEntry(
+          id: 'j-1',
+          observedAtUtc: DateTime.utc(2026, 12, 20, 14),
+          observingDate: const LocalDate(2026, 12, 20),
+          target: JournalTarget(id: 'M31', designation: 'M31'),
+          site: JournalSiteSnapshot.fromSite(home),
+          equipment: JournalEquipmentSnapshot(name: '10x50'),
+          moon: JournalMoonSnapshot(
+            phaseAngleDeg: 0,
+            illuminatedFraction: 0,
+            isWaxing: true,
+          ),
+        ),
+      );
+
+      final MemorySyncRemote remote = MemorySyncRemote();
+      PrivacySettings currentPrivacy = const PrivacySettings(
+        fuzzSyncCoordinates: false,
+      );
+      final SyncEngine engine = SyncEngine(
+        db: db,
+        remote: remote,
+        deviceId: 'dev-a',
+        clock: clock,
+        transform: PrivacySyncTransform(readSettings: () => currentPrivacy),
+      );
+
+      // Initial sync at exact precision uploads exact coordinates.
+      expect((await engine.sync()).isSuccess, isTrue);
+      final SyncRecord exactSite = remote
+          .storedRecords[const SyncRecordKey(SyncCollection.sites, 'site-1')]!;
+      expect(exactSite.payload!['latitudeDeg'], 25.03712);
+      expect(exactSite.payload!['longitudeDeg'], 121.56341);
+
+      // Tighten precision to ~10 km and requeue (even within the same ms).
+      currentPrivacy = const PrivacySettings();
+      final int touched = await engine.requeueLocationRecords();
+      expect(touched, 2);
+
+      final SyncResult resync = await engine.sync();
+      expect(resync.isSuccess, isTrue);
+      expect(resync.pushedCount, 2);
+
+      final SyncRecord fuzzedSite = remote
+          .storedRecords[const SyncRecordKey(SyncCollection.sites, 'site-1')]!;
+      expect(fuzzedSite.payload!['latitudeDeg'], 25.0);
+      expect(fuzzedSite.payload!['longitudeDeg'], 121.6);
+      expect(fuzzedSite.payload!['elevationM'], 0.0);
+
+      final SyncRecord fuzzedJournal =
+          remote.storedRecords[const SyncRecordKey(
+            SyncCollection.journalEntries,
+            'j-1',
+          )]!;
+      expect(fuzzedJournal.payload!['siteLatitudeDeg'], 25.0);
+      expect(fuzzedJournal.payload!['siteLongitudeDeg'], 121.6);
+      expect(fuzzedJournal.payload!['siteElevationM'], 0.0);
+
+      // Local DB still holds exact coordinates.
+      final ObservingSite localSite = (await siteStore.load()).sites.single;
+      expect(localSite.latitudeDeg, 25.03712);
+      expect(localSite.longitudeDeg, 121.56341);
+      expect(localSite.elevationM, 42.0);
+    });
   });
 
   group('SharedObservingList JSON & CSV codecs', () {

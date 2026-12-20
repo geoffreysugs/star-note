@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 處理審查 ef24d08（同步模糊化還原、精度收緊重推、隱私說明修正）〔調整〕
+- 問題 1（`lib/core/sync/sync_models.dart`、`lib/core/sync/sync_engine.dart`、`lib/core/privacy/privacy_sync_transform.dart`）：
+  - `SyncPayloadTransform` 新增 `reconcileIncoming({required SyncRecord? local, required SyncRecord remote})`（`PassThroughSyncTransform` 直接回傳 `remote`）；`SyncEngine` 於三處 `_applyRemoteWithThumbnails` 呼叫前先經 `transform.reconcileIncoming` 協調，並將同時間戳模糊指紋比對放寬為不限 `sourceDeviceId` 以避免還原精確座標後重複拉取觸發假衝突。
+  - `PrivacySyncTransform.reconcileIncoming` 針對 `sites` 與 `journalEntries`：當 `local` 存在且未刪除，且 `remote` 的緯經度與海拔等於 `fuzz(local, precision)` 時，保留 `local` 的精確座標與海拔並套用遠端的其他欄位更新；若遠端座標落在不同格點（別台真的移動地點），則採用遠端座標。
+- 問題 2（`lib/core/privacy/coordinate_fuzz.dart`、`lib/core/sync/local_sync_adapter.dart`、`lib/core/sync/sync_engine.dart`、`lib/features/privacy/privacy_controller.dart`、`lib/features/privacy/privacy_page.dart`、`lib/main.dart`）：
+  - `CoordinatePrecision` 新增 `isCoarserThan`；`LocalSyncAdapter` 新增 `touchLocationRecords(updatedAtMs)`（同毫秒或既有時間戳較新時以 `updatedAt + 1` 確保在 LWW 中必勝，不改動內容），`SyncEngine` 新增 `requeueLocationRecords()`。
+  - `PrivacyController` 新增 `onSyncPrecisionTightened` 回呼，僅於 `effectiveSyncPrecision` 變粗時觸發（放寬不觸發），並於 `lib/main.dart` 接線 `LocalSyncAdapter(userDb).touchLocationRecords`。
+  - `PrivacyPage` 於同步座標精度選項下新增中英提示 `privacySyncPrecisionReuploadHint`。
+- 問題 3（`lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb`、`docs/TASKS.md`）：將 `privacyNoticeKeysTitle`／`privacyNoticeKeysBody` 改為誠實描述現況（目前不需登入或輸入金鑰，未來帳號同步將使用系統安全儲存區），重跑 `flutter gen-l10n`，並於 `T3.7` 註記完成時改回現在式。
+- 問題 4〔調整〕：依審查建議將 Android SAF／Windows 原生選檔匯入拆為獨立任務 `T3.6b〔簡單〕` 列於 `docs/TASKS.md`，並將雙平台實機驗證步驟記進 `docs/BLOCKERS.md`（B20），讓本輪專注修完同步合約與隱私說明。
+- 測試：`test/core/privacy/privacy_test.dart` 新增雙裝置模糊化同步（改名保精確座標＋移位採新座標）與精度收緊 `requeueLocationRecords` 重推測試；`test/features/privacy/privacy_page_test.dart` 新增 `PrivacyController` 僅在變粗時觸發回呼測試與新提示／隱私說明斷言。
+- 驗證：`dart format`、`flutter gen-l10n`、`flutter analyze` 0 問題、`flutter test` 911 項全過、`flutter build windows --debug` 成功。
+- 待注意：本修復涉及同步與隱私合約（`[important]`），已加入審查佇列；下一未阻擋主線任務為 `T3.6b〔簡單〕`（分享清單原生選檔匯入）。
+
 ## 2026-12-20 — 處理審查 eebf9b1（同步引擎防重入與未知例外捕捉）
 - 問題 1（`lib/core/sync/sync_engine.dart`）：將 `_running = true` 移到 `sync()` 第一個 `await` 之前，並將 `readRetryState()`、backoff 早退、`readSyncedState()` 與 `readPendingQueue()` 全部納入 `try / finally`，確保同步連續呼叫兩次 `sync()` 時第二次立刻回 `SyncStatus.alreadyRunning`、早退或讀取例外後仍會清除 `_running`，且 `syncedState` 未讀出前發生例外不會以空表覆寫持久化狀態。
 - 問題 2（`lib/core/sync/sync_engine.dart`）：於 `sync()` 的三個具名 `on` 區塊後補上 `on Object catch (e)`，改以 `SyncErrorKind.unknown` 與 `message: e.runtimeType.toString()` 走 `_handleFailure`（避免將可能含路徑或權杖的 `e.toString()` 寫入偏好），履行不對呼叫端拋出未捕捉例外的契約。
