@@ -136,3 +136,4 @@
 - [x] 1fdcd13 T5.1 特殊天象核心（`sn_astro.c`／`AstroEngine` v3 新增最大距角／相對黃經／太陽黃經／月食／站心 J2000 天測位置 FFI；`lib/core/events/` 實作 IMO 流星雨與月光影響、站心合月與行星合相、外行星衝日、水金最大距角、44 顆亮黃道星月掩亮星、月食與 `CelestialEventsService`；Skyfield + DE421 對照測試與單元測試 20 項、`docs/data/EVENTS.md`） [important] → 2026-12-21-1fdcd13.md
 - [x] 14fde31 處理審查 1fdcd13（流星雨 J2000 太陽黃經歲差換算、月掩亮星 HYG 4.1 自行、`forNight` 白天極值視窗與 `separationAtNightDeg`、近太陽合相／大距 `needsSunSafetyWarning` 旗標、Skyfield 參考夾具重建與測試補齊） [important] → 2026-12-21-14fde31.md
 - [x] be63b3d T5.2〔簡單〕 天象頁與清單整合（`lib/features/events/` 近期天象頁／梅西耶馬拉松挑戰卡／太陽安全連結、`lib/features/tonight/tonight_events_strip.dart`、`app_shell.dart` 入口、三份 ARB 91 鍵與 13 項單元／元件／360dp 145%／紅光逐像素測試） → 2026-12-21-be63b3d.md
+- [ ] c6f2bcb 處理審查 be63b3d（T5.2 近太陽安全警語時機與尋星鏡提醒、衝日／月掩星專屬標題、月掩星掩入位置與在地化分鐘數及測試） [important]
