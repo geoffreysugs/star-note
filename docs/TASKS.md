@@ -127,7 +127,7 @@
 ## P4 v1.2 AI 與手機強化
 自帶金鑰 AI、自然語言輸入、教學中心第二批、手機指天與地平線掃描。
 
-- [ ] T4.1 安全儲存（`lib/core/secure/`：Windows Credential Manager，經 `advapi32` FFI（CredWriteW／CredReadW／CredDeleteW），不用外掛；存 Claude API 金鑰與帳號權杖；金鑰不寫入任何檔案或紀錄；測試以假實作，另有 Windows 實機整合測試）[important]
+- [x] T4.1 安全儲存（`lib/core/secure/`：`SecureStorage` 介面與 `SecureStorageKeys`／`SecureStorageLimits`（2560 UTF-8 bytes 與 `[A-Za-z0-9._-]` 鍵名驗證、例外訊息絕不含密文）、`MemorySecureStorage` 測試假實作與 `UnsupportedSecureStorage`（不降級明文）、`WindowsCredentialStorage` 以純 Dart FFI 呼叫 `advapi32.dll`（`CredWriteW`／`CredReadW`／`CredDeleteW`／`CredFree`）＋`kernel32.dll`（`GetLastError`）儲存 `CRED_TYPE_GENERIC`／`CRED_PERSIST_LOCAL_MACHINE` 憑證並於釋放前覆零原生與暫存位元組、`AndroidKeystoreStorage` 搭配 `MainActivity.kt` `io.starnote/secure_storage` 通道以 Android Keystore AES-256-GCM＋key AAD 加密存於私有 `SharedPreferences`（API 23+）；`test/core/secure/secure_storage_test.dart` 15 項假 FFI／mock 通道單元測試與 `integration_test/windows_secure_storage_test.dart` Windows 實機 Credential Manager 整合測試全過）[important]
 - [ ] T4.2 Claude API 客戶端（`lib/core/ai/`：使用者自帶金鑰、`dart:io` 呼叫 Messages API、串流、逾時與錯誤分類（金鑰無效、額度、離線）；提示組裝只放引擎算好的數據並要求不得自行產生位置與時間；太陽主題自動附安全提醒；設定頁輸入／測試／刪除金鑰；mock HTTP 測試）[important]
 - [ ] T4.3 AI 今晚導覽與問答（`lib/features/ai/`：以 TonightPlan 與目標資料為依據的導覽與問答，可引用教學中心內容並附連結；回答中的數字與引擎比對，不一致時標示；沒有金鑰時隱藏入口並說明怎麼啟用；中英 l10n 與測試）
 - [ ] T4.4〔簡單〕 個人化推薦（依日誌與偏好的規則式推薦（無金鑰也能用）；有金鑰時由 AI 寫推薦理由；排除已看過的目標選項；測試）

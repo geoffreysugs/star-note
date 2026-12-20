@@ -16,10 +16,21 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.OpenableColumns
 import android.provider.Settings
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
+import android.security.keystore.KeyProperties
+import android.util.Base64
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.security.KeyStore
+import java.util.Arrays
 import java.util.concurrent.atomic.AtomicBoolean
+import javax.crypto.AEADBadTagException
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
     companion object {
@@ -43,6 +54,14 @@ class MainActivity : FlutterActivity() {
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp")
         private const val PREFS_LOCATION = "starnote_location"
         private const val KEY_ASKED_BEFORE = "asked_before"
+        private const val PREFS_SECURE = "starnote_secure_v1"
+        private const val KEYSTORE_PROVIDER = "AndroidKeyStore"
+        private const val SECURE_KEY_ALIAS = "io.starnote.app.secure.v1"
+        private const val SECURE_CIPHER = "AES/GCM/NoPadding"
+        private const val SECURE_BLOB_VERSION: Byte = 1
+        private const val SECURE_GCM_TAG_BITS = 128
+        private const val MAX_SECURE_UTF8_BYTES = 2560
+        private val VALID_SECURE_KEY_REGEX = Regex("^[A-Za-z0-9._-]{1,128}$")
         private const val DEFAULT_TIMEOUT_MS = 15_000L
         private const val MIN_TIMEOUT_MS = 3_000L
         private const val MAX_TIMEOUT_MS = 30_000L
@@ -138,6 +157,23 @@ class MainActivity : FlutterActivity() {
                             ?: MAX_SHARED_LIST_BYTES).coerceIn(1L, MAX_SHARED_LIST_BYTES)
                         handlePickSharedList(maxBytes, result)
                     }
+                    else -> result.notImplemented()
+                }
+            }
+
+        // Encrypted key-value storage backed by Android Keystore (AES-256-GCM)
+        // for API keys and auth tokens (lib/core/secure/android_keystore_storage.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/secure_storage")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "write" -> handleSecureWrite(
+                        call.argument<String>("key"),
+                        call.argument<String>("value"),
+                        result,
+                    )
+                    "read" -> handleSecureRead(call.argument<String>("key"), result)
+                    "containsKey" -> handleSecureContainsKey(call.argument<String>("key"), result)
+                    "delete" -> handleSecureDelete(call.argument<String>("key"), result)
                     else -> result.notImplemented()
                 }
             }
@@ -758,5 +794,162 @@ class MainActivity : FlutterActivity() {
         } catch (_: Exception) {
             null
         }
+    }
+
+    private fun handleSecureWrite(key: String?, value: String?, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            result.error("unsupported", "Android Keystore AES-GCM requires API 23+", null)
+            return
+        }
+        if (key == null || !VALID_SECURE_KEY_REGEX.matches(key)) {
+            result.error("invalid_key", "Invalid secure storage key", null)
+            return
+        }
+        if (value == null) {
+            result.error("platform_error", "Missing value", null)
+            return
+        }
+        val plainBytes = value.toByteArray(Charsets.UTF_8)
+        if (plainBytes.size > MAX_SECURE_UTF8_BYTES) {
+            Arrays.fill(plainBytes, 0.toByte())
+            result.error("value_too_large", "Secret exceeds maximum byte length", null)
+            return
+        }
+        try {
+            val secretKey = getOrCreateSecureKey()
+            val cipher = Cipher.getInstance(SECURE_CIPHER)
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey)
+            cipher.updateAAD(key.toByteArray(Charsets.UTF_8))
+            val iv = cipher.iv
+            val ciphertext = cipher.doFinal(plainBytes)
+            val blob = ByteArray(2 + iv.size + ciphertext.size)
+            blob[0] = SECURE_BLOB_VERSION
+            blob[1] = iv.size.toByte()
+            System.arraycopy(iv, 0, blob, 2, iv.size)
+            System.arraycopy(ciphertext, 0, blob, 2 + iv.size, ciphertext.size)
+            val encoded = Base64.encodeToString(blob, Base64.NO_WRAP)
+            val prefs = getSharedPreferences(PREFS_SECURE, Context.MODE_PRIVATE)
+            val committed = prefs.edit().putString(key, encoded).commit()
+            if (!committed) {
+                result.error("platform_error", "Could not persist encrypted secret", null)
+            } else {
+                result.success(null)
+            }
+        } catch (_: SecurityException) {
+            result.error("access_denied", "Keystore access denied", null)
+        } catch (_: Exception) {
+            result.error("platform_error", "Failed to store secret", null)
+        } finally {
+            Arrays.fill(plainBytes, 0.toByte())
+        }
+    }
+
+    private fun handleSecureRead(key: String?, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            result.error("unsupported", "Android Keystore AES-GCM requires API 23+", null)
+            return
+        }
+        if (key == null || !VALID_SECURE_KEY_REGEX.matches(key)) {
+            result.error("invalid_key", "Invalid secure storage key", null)
+            return
+        }
+        val prefs = getSharedPreferences(PREFS_SECURE, Context.MODE_PRIVATE)
+        val encoded = prefs.getString(key, null)
+        if (encoded == null) {
+            result.success(null)
+            return
+        }
+        var plainBytes: ByteArray? = null
+        try {
+            val blob = Base64.decode(encoded, Base64.NO_WRAP)
+            if (blob.size < 3 || blob[0] != SECURE_BLOB_VERSION) {
+                result.error("corrupted", "Unsupported encrypted blob format", null)
+                return
+            }
+            val ivLen = blob[1].toInt() and 0xFF
+            if (ivLen <= 0 || blob.size < 2 + ivLen + 16) {
+                result.error("corrupted", "Truncated encrypted blob", null)
+                return
+            }
+            val iv = blob.copyOfRange(2, 2 + ivLen)
+            val ciphertext = blob.copyOfRange(2 + ivLen, blob.size)
+            val secretKey = getExistingSecureKey()
+            if (secretKey == null) {
+                result.error("corrupted", "Keystore key missing", null)
+                return
+            }
+            val cipher = Cipher.getInstance(SECURE_CIPHER)
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, GCMParameterSpec(SECURE_GCM_TAG_BITS, iv))
+            cipher.updateAAD(key.toByteArray(Charsets.UTF_8))
+            plainBytes = cipher.doFinal(ciphertext)
+            result.success(String(plainBytes, Charsets.UTF_8))
+        } catch (_: AEADBadTagException) {
+            result.error("corrupted", "Secret authentication failed", null)
+        } catch (_: KeyPermanentlyInvalidatedException) {
+            result.error("corrupted", "Keystore key invalidated", null)
+        } catch (_: IllegalArgumentException) {
+            result.error("corrupted", "Malformed encrypted blob", null)
+        } catch (_: SecurityException) {
+            result.error("access_denied", "Keystore access denied", null)
+        } catch (_: Exception) {
+            result.error("platform_error", "Failed to read secret", null)
+        } finally {
+            plainBytes?.let { Arrays.fill(it, 0.toByte()) }
+        }
+    }
+
+    private fun handleSecureContainsKey(key: String?, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            result.error("unsupported", "Android Keystore AES-GCM requires API 23+", null)
+            return
+        }
+        if (key == null || !VALID_SECURE_KEY_REGEX.matches(key)) {
+            result.error("invalid_key", "Invalid secure storage key", null)
+            return
+        }
+        val prefs = getSharedPreferences(PREFS_SECURE, Context.MODE_PRIVATE)
+        result.success(prefs.contains(key))
+    }
+
+    private fun handleSecureDelete(key: String?, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            result.error("unsupported", "Android Keystore AES-GCM requires API 23+", null)
+            return
+        }
+        if (key == null || !VALID_SECURE_KEY_REGEX.matches(key)) {
+            result.error("invalid_key", "Invalid secure storage key", null)
+            return
+        }
+        val prefs = getSharedPreferences(PREFS_SECURE, Context.MODE_PRIVATE)
+        val committed = prefs.edit().remove(key).commit()
+        if (!committed) {
+            result.error("platform_error", "Could not delete secret", null)
+        } else {
+            result.success(null)
+        }
+    }
+
+    @android.annotation.TargetApi(Build.VERSION_CODES.M)
+    private fun getExistingSecureKey(): SecretKey? {
+        val keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER)
+        keyStore.load(null)
+        return keyStore.getKey(SECURE_KEY_ALIAS, null) as? SecretKey
+    }
+
+    @android.annotation.TargetApi(Build.VERSION_CODES.M)
+    private fun getOrCreateSecureKey(): SecretKey {
+        getExistingSecureKey()?.let { return it }
+        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE_PROVIDER)
+        val spec = KeyGenParameterSpec.Builder(
+            SECURE_KEY_ALIAS,
+            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+        )
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+            .setKeySize(256)
+            .setRandomizedEncryptionRequired(true)
+            .build()
+        generator.init(spec)
+        return generator.generateKey()
     }
 }

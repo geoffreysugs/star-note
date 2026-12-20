@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.1 安全儲存（Windows Credential Manager FFI 與 Android Keystore）
+- **核心介面與安全不變量**（`lib/core/secure/secure_storage.dart`、`memory_secure_storage.dart`、`secure.dart`）：
+  - 定義 `SecureStorage` 介面、`SecureStorageKeys`（`claudeApiKey`、`accountIdToken`、`accountRefreshToken`）、`SecureStorageError` 與 `SecureStorageException`（例外訊息僅含錯誤類型、非機密鍵名與 OS 錯誤碼，絕不寫入密文）。
+  - 統一鍵名規則（`[A-Za-z0-9._-]`，1–128 字元，避免 Win32 萬用字元或路徑注入）與值上限 `2560` UTF-8 bytes（對齊 Windows `CRED_MAX_CREDENTIAL_BLOB_SIZE`）。
+  - 提供 `MemorySecureStorage`（供單元／元件測試，套用相同鍵與長度檢查）與 `UnsupportedSecureStorage`（不支援平台拒絕寫入，絕不退回明文檔），由 `createPlatformSecureStorage()` 依平台分派。
+- **Windows Credential Manager FFI**（`lib/core/secure/windows_credential_storage.dart`）：
+  - 透過 `dart:ffi` 直接綁定 `advapi32.dll`（`CredWriteW`、`CredReadW`、`CredDeleteW`、`CredFree`）與 `kernel32.dll`（`GetLastError`），零外掛、不寫任何檔案或紀錄。
+  - 採 `CRED_TYPE_GENERIC` 與 `CRED_PERSIST_LOCAL_MACHINE`（命名空間 `io.starnote.app:<key>`）；`write`/`read`/`containsKey` 於 `finally` 釋放前皆將 Dart 與原生位元組緩衝區覆零；`ERROR_NOT_FOUND` 在讀取時回傳 `null`、刪除時冪等成功。
+  - 抽離 `WinCredBindings` 介面，讓跨平台 CI 也能完整測試結構體序列化、錯誤碼映射、損毀 UTF-8 處理與記憶體釋放。
+- **Android Keystore 實作**（`lib/core/secure/android_keystore_storage.dart`、`android/app/src/main/kotlin/io/starnote/app/MainActivity.kt`）：
+  - 依 AGENTS.md 規則 14 一併補齊 Android 實作：免外掛新增 `io.starnote/secure_storage` `MethodChannel`，於 API 23+ 使用 `AndroidKeyStore` 256-bit `AES/GCM/NoPadding`（隨機 IV 並以 key 名稱作為 AAD 綁定密文），加密後以 Base64 存於 `MODE_PRIVATE` `SharedPreferences`；API < 23 回報 `unsupported` 不降級明文。
+- **測試與驗證**：
+  - `test/core/secure/secure_storage_test.dart`（15 項）：涵蓋鍵名／長度驗證、密文不外洩、`MemorySecureStorage`、`UnsupportedSecureStorage`、假 FFI `WindowsCredentialStorage`（含 64-bit `CREDENTIALW` 80-byte 結構體大小與原生緩衝區覆零／釋放驗證）及 mock `MethodChannel` `AndroidKeystoreStorage`。
+  - `integration_test/windows_secure_storage_test.dart`：於 Windows 實機執行檔實測 `advapi32.dll` 寫入、覆寫、空字串、繁中 Unicode、2560-byte 邊界、存在檢查、刪除與 `deleteAll`（使用獨立前綴並於 `tearDown` 清除）。
+  - `dart format`、`flutter analyze` 0 問題、`flutter test` 968 項全過、`flutter test integration_test/windows_secure_storage_test.dart -d windows` 通過、`flutter build windows --debug` 成功。
+- **待注意**：Android Keystore 端將於 autopilot 健康檢查於 `C:\star` 建置 APK 驗證編譯；實機加解密待後續 Android 實機驗收。下一個主線任務為 `T4.2`（Claude API 客戶端）`[important]`。
+
 ## 2026-12-21 — 處理審查 abf2ff0（觀測夜統計排除太陽紀錄、成就頁版面與提醒截圖太陽事件白天時間）
 - 問題 1（`lib/core/journal/journal_statistics.dart`、`lib/features/journal/journal_achievements_page.dart`）：
   - `JournalStatistics.compute` 新增只收非太陽紀錄的 `darkNights` 集合：`observingNights`、`longestNightStreak` 與 `_MonthTally.nights` 皆改為排除 `JournalObservationKind.solar`；`firstNight`／`lastNight` 維持涵蓋全部紀錄以避免純太陽日誌拋例外，並更新文件註解。
