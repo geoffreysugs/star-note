@@ -11,6 +11,8 @@ import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/timeline/timeline.dart';
+import '../ai/ai_controller.dart';
+import '../ai/ai_guide_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
 import '../tutorials/target_how_to_image_panel.dart';
@@ -163,6 +165,9 @@ class _TargetDetailBody extends StatelessWidget {
       target,
       plan.grid,
     );
+    final AiController? ai = AiScope.maybeOf(context);
+    final bool hasAiKey = ai != null && ai.hasApiKey;
+    final Palette p = StarNoteTheme.of(context).palette;
 
     return Center(
       child: ConstrainedBox(
@@ -207,6 +212,32 @@ class _TargetDetailBody extends StatelessWidget {
                 ),
               const SizedBox(height: 20),
               TargetHowToImagePanel(candidate: target.candidate),
+              if (hasAiKey) ...<Widget>[
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton(
+                    key: const ValueKey<String>(
+                      'target-detail-ai-guide-button',
+                    ),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext _) =>
+                            AiGuidePage(plan: plan, focusedTarget: target),
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: p.accent),
+                      foregroundColor: p.accent,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                    ),
+                    child: Text(l10n.aiGuideTargetButton),
+                  ),
+                ),
+              ],
               if (samples.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 20),
                 _HourlyEphemerisTable(

@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T4.3 AI 今晚導覽與問答
+- **引擎數據組裝與事實索引（`lib/core/ai/tonight_ai_context.dart`）**：
+  - 新增 `TonightAiContextBuilder` 與 `EngineFactsIndex`，從 `TonightPlan`、選用聚焦目標 `PlannedTarget`、設備檔、`SolarSafetyAssessment` 與離線 `TutorialLibrary` 產出 `[ENGINE_DATA]` 提示與對應的決定性數值事實索引（當地時刻、仰角、星等與天光 SQM、評分、Bortle、月照／雲量／濕度百分比）。
+  - 兼顧隱私：送往 Anthropic 的地點座標一律取至 `0.01°`（約 1 km），並同步更新 `aiSettingsNoteBilling`（三份 ARB）清楚告知外送內容包含提問與今晚觀測摘要。
+  - 內嵌離線教學目錄清單與引用語法 `[Title](tutorial:<id>)`，要求模型僅能引用清單內存在的教學 ID。
+- **回覆數字核對與教學連結解析（`lib/core/ai/ai_response_verifier.dart`）**：
+  - `AiResponseVerifier.verify` 擷取回覆中具明確單位的觀測數字（24 小時制時刻 `HH:MM` 含跨午夜比對、仰角 `°`/`度`/`deg`、星等與 `mag/arcsec²`、`/100` 評分、Bortle 等級與百分比），避開目錄編號（M42、NGC 1976）、ISO 12312-2、日期、口徑與清單序號誤判；與引擎事實超出容差時回傳 `AiNumericDiscrepancy` 並附最近引擎值。
+  - `AiTutorialCitationParser` 解析 `[Title](tutorial:<id>)` 並以離線 `TutorialIndex` 驗證，不存在的 ID 自動降級為純文字不產生壞連結。
+- **導覽與問答介面與入口隱藏（`lib/features/ai/ai_guide_session.dart`、`ai_guide_page.dart`、`lib/features/tonight/tonight_page.dart`、`target_detail_page.dart`、`lib/l10n/`）**：
+  - `AiGuideSession` 透過 `ClaudeClient.streamMessage` 實作多輪串流問答、停止串流、錯誤分類與重試；每輪結束（含提早停止之部分回覆）皆執行 `SolarPromptGuard.ensureSafetyReminder`、`AiResponseVerifier.verify` 與 `AiTutorialCitationParser.referencedTutorialIds`。
+  - `AiGuidePage` 提供一鍵「產生今晚導覽」／「產生此目標導覽」、常見問題按鈕、串流回覆內文可點教學連結與「相關教學」按鈕直開 `TutorialDetailPage`、數字不一致訊號色警語盒與已核對計數；未設定金鑰時顯示白話啟用說明與「前往金鑰設定」按鈕。
+  - `TonightPage` 與 `TargetDetailPage` 僅在 `AiController.hasApiKey == true` 時顯示導覽按鈕，無金鑰時完全隱藏入口。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，層次清楚（頂部環境列、1px 細線對話框、教學區分隔線、警語框對比明確）
+  - [x] 僅單一黃銅強調色（主要按鈕與教學連結），不一致警語與錯誤採訊號色
+  - [x] 無純裝飾元素、無陰影、無漸層、無 emoji、無驚嘆號
+  - [x] 日期、核對計數與差異數值全面使用等寬數字（`sn.figures`）
+  - [x] 紅光模式逐像素測試確認全畫面零綠藍像素（`nonRedPixels == 0`）
+  - [x] 手機 360dp（145% 特大字級中英）與桌機 1440px 測試皆零溢位
+- **驗證**：`dart format --output=none --set-exit-if-changed lib test` 0 變更、`flutter analyze` 0 問題、`flutter test` 1013 項全過（新增 14 項 AI 單元與元件測試）、`flutter build windows --debug` 成功。
+- **待注意**：下一個主線任務為 `T4.4`〔簡單〕個人化推薦。
+
 ## 2026-12-21 — 處理審查 f60d6d9（太陽安全固定提醒、SSE `message_stop` 嚴格檢查、安全儲存異常與 Claude 5.5／404 分類）
 - **問題 1（太陽安全提醒與關鍵字補齊，`lib/core/ai/prompt_builder.dart`）**：
   - 移除 `_alreadyHasReminderEn`／`_alreadyHasReminderZh` 啟發式判斷；`isSolarTopic` 為 `true` 時一律於回覆結尾決定性附上固定安全提醒，僅在文字已包含完整 `reminderZhTw` 或 `reminderEn` 字串時避免重複（防止模型寫出「不需要太陽濾鏡」等危險句型繞過提醒）。

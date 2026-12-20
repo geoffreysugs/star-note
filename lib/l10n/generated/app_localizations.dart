@@ -6830,7 +6830,7 @@ abstract class AppLocalizations {
   /// Note explaining direct Anthropic API calls and user billing.
   ///
   /// In en, this message translates to:
-  /// **'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.'**
+  /// **'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).'**
   String get aiSettingsNoteBilling;
 
   /// Note explaining that astronomical data is computed locally and solar safety rules always apply.
@@ -6838,6 +6838,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.'**
   String get aiSettingsNoteGrounding;
+
+  /// AppBar title for the Tonight AI observing guide and Q&A screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s guide and Q&A'**
+  String get aiGuideTitle;
+
+  /// AppBar title when the AI guide is scoped to a single target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target observing Q&A'**
+  String get aiGuideTargetTitle;
+
+  /// Button on the Tonight screen that opens the AI observing guide (hidden when no API key is configured).
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s guide'**
+  String get aiGuideTonightButton;
+
+  /// Button on the target detail screen that opens the AI guide for that target (hidden when no API key is configured).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this target'**
+  String get aiGuideTargetButton;
+
+  /// AppBar action to clear the current AI guide conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get aiGuideClearAction;
+
+  /// Heading shown when the AI guide page is opened without a saved Claude API key.
+  ///
+  /// In en, this message translates to:
+  /// **'AI observing guide is not enabled'**
+  String get aiGuideDisabledTitle;
+
+  /// Explanation of how to enable the optional AI observing guide with a user-supplied Claude API key.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is optional; all ephemeris calculations and observing lists work without a key. To enable tonight\'s guide and Q&A, open Display settings -> AI assistant (Claude API) and enter your own Anthropic API key (stored only on this device).'**
+  String get aiGuideDisabledBody;
+
+  /// Button that navigates to the AI API key settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open API key settings'**
+  String get aiGuideOpenSettings;
+
+  /// Introductory heading on the empty AI guide screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight\'s observing guide'**
+  String get aiGuideIntroHeading;
+
+  /// Introductory heading when the AI guide is focused on a specific target.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide for {target}'**
+  String aiGuideTargetHeading(String target);
+
+  /// Brief description of how the AI observing guide uses local engine data.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies are grounded in tonight\'s locally computed times, altitudes, moon phase, and sky conditions, and numbers in each reply are checked against engine data.'**
+  String get aiGuideIntroBody;
+
+  /// Primary button to request a structured briefing for tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate tonight\'s guide'**
+  String get aiGuideGenerateAction;
+
+  /// Primary button to request a structured briefing for the focused target.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate target guide'**
+  String get aiGuideGenerateTargetAction;
+
+  /// Section heading above suggested starter questions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick questions'**
+  String get aiGuideSuggestionsHeading;
+
+  /// Suggested starter question about tonight's observing sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'What order should I observe targets in tonight?'**
+  String get aiGuideSuggestOrder;
+
+  /// Suggested starter question about moon and weather impact.
+  ///
+  /// In en, this message translates to:
+  /// **'How much will moonlight and weather affect tonight?'**
+  String get aiGuideSuggestConditions;
+
+  /// Suggested starter question for beginners.
+  ///
+  /// In en, this message translates to:
+  /// **'As a beginner, which target is easiest to start with tonight?'**
+  String get aiGuideSuggestBeginnerStart;
+
+  /// Suggested question about best observing time for a focused target.
+  ///
+  /// In en, this message translates to:
+  /// **'When is the best time to observe {target} tonight?'**
+  String aiGuideSuggestTargetTiming(String target);
+
+  /// Suggested question asking for relevant tutorials for a focused target.
+  ///
+  /// In en, this message translates to:
+  /// **'Which tutorials help with photographing {target}?'**
+  String aiGuideSuggestTargetImaging(String target);
+
+  /// Label above a user turn in the AI guide conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question'**
+  String get aiGuideRoleUser;
+
+  /// Label above an assistant reply in the AI guide conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing guide'**
+  String get aiGuideRoleAssistant;
+
+  /// Subtle status text while the assistant reply is streaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing...'**
+  String get aiGuideStreaming;
+
+  /// Placeholder text while waiting for the first streamed token.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading tonight\'s engine data...'**
+  String get aiGuideThinking;
+
+  /// Heading above clickable tutorial links cited in an AI reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Referenced tutorials'**
+  String get aiGuideCitedTutorialsHeading;
+
+  /// Warning heading shown when numeric cross-checking finds a mismatch between an AI reply and engine data.
+  ///
+  /// In en, this message translates to:
+  /// **'Some figures do not match the local engine; rely on the star table:'**
+  String get aiGuideDiscrepancyTitle;
+
+  /// One discrepancy row showing the AI-claimed value alongside the closest engine value.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply stated {claimed} (nearest engine value: {nearest})'**
+  String aiGuideDiscrepancyItem(String claimed, String nearest);
+
+  /// Discrepancy row when no engine value of the same kind is available for comparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply stated {claimed} (not present in current engine data)'**
+  String aiGuideDiscrepancyItemNoNearest(String claimed);
+
+  /// Subtle confirmation footer when all extracted numeric claims match engine data.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Checked 1 figure against engine data} other{Checked {count} figures against engine data}}'**
+  String aiGuideVerifiedFigures(int count);
+
+  /// Hint text for the AI Q&A text input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about tonight\'s list, equipment, or observing order...'**
+  String get aiGuideInputHint;
+
+  /// Button to send a question to the AI observing assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiGuideSendAction;
+
+  /// Button to cancel an in-flight streaming response.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get aiGuideStopAction;
 }
 
 class _AppLocalizationsDelegate

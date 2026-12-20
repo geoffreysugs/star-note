@@ -17,6 +17,8 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../ai/ai_controller.dart';
+import '../ai/ai_guide_page.dart';
 import '../debug/ephemeris_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_page.dart';
@@ -780,6 +782,8 @@ class _TonightBody extends StatelessWidget {
     final LocalDate activeDate = state.eveningDate ?? todayLocal;
     final bool isTonight = activeDate == todayLocal;
     final JournalController? journal = JournalScope.maybeOf(context);
+    final AiController? ai = AiScope.maybeOf(context);
+    final bool hasAiKey = ai != null && ai.hasApiKey;
 
     return Center(
       child: ConstrainedBox(
@@ -895,6 +899,14 @@ class _TonightBody extends StatelessWidget {
                         pdfFontsLoader: pdfFontsLoader,
                       ),
                     ),
+                    onOpenAiGuide: hasAiKey
+                        ? () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  AiGuidePage(plan: plan),
+                            ),
+                          )
+                        : null,
                     onShare: () {
                       final List<PlannedTarget> allVisible = plan.query();
                       final List<PlannedTarget> scheduled = <PlannedTarget>[
@@ -1120,6 +1132,7 @@ class _FilterSortBar extends StatelessWidget {
     required this.onSortChanged,
     required this.onExport,
     required this.onShare,
+    this.onOpenAiGuide,
   });
 
   final TargetCategory? selectedCategory;
@@ -1131,6 +1144,7 @@ class _FilterSortBar extends StatelessWidget {
   final ValueChanged<TonightSort> onSortChanged;
   final VoidCallback onExport;
   final VoidCallback onShare;
+  final VoidCallback? onOpenAiGuide;
 
   static const List<TargetCategory?> _categories = <TargetCategory?>[
     null,
@@ -1247,6 +1261,21 @@ class _FilterSortBar extends StatelessWidget {
                   l10n.tonightTargetCount(count),
                   style: sn.figures(size: 12, muted: true),
                 ),
+                if (onOpenAiGuide != null)
+                  OutlinedButton(
+                    key: const ValueKey<String>('tonight-ai-guide-button'),
+                    onPressed: onOpenAiGuide,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: p.accent),
+                      foregroundColor: p.accent,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 32),
+                    ),
+                    child: Text(l10n.aiGuideTonightButton),
+                  ),
                 OutlinedButton(
                   key: const ValueKey<String>('tonight-export-button'),
                   onPressed: onExport,

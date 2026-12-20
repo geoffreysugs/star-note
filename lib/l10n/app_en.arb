@@ -5296,12 +5296,169 @@
   "@aiSettingsNoteStorage": {
     "description": "Privacy note explaining local-only secure storage of the Claude API key."
   },
-  "aiSettingsNoteBilling": "Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.",
+  "aiSettingsNoteBilling": "Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight's observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).",
   "@aiSettingsNoteBilling": {
     "description": "Note explaining direct Anthropic API calls and user billing."
   },
   "aiSettingsNoteGrounding": "Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.",
   "@aiSettingsNoteGrounding": {
     "description": "Note explaining that astronomical data is computed locally and solar safety rules always apply."
+  },
+  "aiGuideTitle": "Tonight's guide and Q&A",
+  "@aiGuideTitle": {
+    "description": "AppBar title for the Tonight AI observing guide and Q&A screen."
+  },
+  "aiGuideTargetTitle": "Target observing Q&A",
+  "@aiGuideTargetTitle": {
+    "description": "AppBar title when the AI guide is scoped to a single target."
+  },
+  "aiGuideTonightButton": "Tonight's guide",
+  "@aiGuideTonightButton": {
+    "description": "Button on the Tonight screen that opens the AI observing guide (hidden when no API key is configured)."
+  },
+  "aiGuideTargetButton": "Ask about this target",
+  "@aiGuideTargetButton": {
+    "description": "Button on the target detail screen that opens the AI guide for that target (hidden when no API key is configured)."
+  },
+  "aiGuideClearAction": "Clear",
+  "@aiGuideClearAction": {
+    "description": "AppBar action to clear the current AI guide conversation."
+  },
+  "aiGuideDisabledTitle": "AI observing guide is not enabled",
+  "@aiGuideDisabledTitle": {
+    "description": "Heading shown when the AI guide page is opened without a saved Claude API key."
+  },
+  "aiGuideDisabledBody": "This feature is optional; all ephemeris calculations and observing lists work without a key. To enable tonight's guide and Q&A, open Display settings -> AI assistant (Claude API) and enter your own Anthropic API key (stored only on this device).",
+  "@aiGuideDisabledBody": {
+    "description": "Explanation of how to enable the optional AI observing guide with a user-supplied Claude API key."
+  },
+  "aiGuideOpenSettings": "Open API key settings",
+  "@aiGuideOpenSettings": {
+    "description": "Button that navigates to the AI API key settings screen."
+  },
+  "aiGuideIntroHeading": "Tonight's observing guide",
+  "@aiGuideIntroHeading": {
+    "description": "Introductory heading on the empty AI guide screen."
+  },
+  "aiGuideTargetHeading": "Guide for {target}",
+  "@aiGuideTargetHeading": {
+    "description": "Introductory heading when the AI guide is focused on a specific target.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGuideIntroBody": "Replies are grounded in tonight's locally computed times, altitudes, moon phase, and sky conditions, and numbers in each reply are checked against engine data.",
+  "@aiGuideIntroBody": {
+    "description": "Brief description of how the AI observing guide uses local engine data."
+  },
+  "aiGuideGenerateAction": "Generate tonight's guide",
+  "@aiGuideGenerateAction": {
+    "description": "Primary button to request a structured briefing for tonight."
+  },
+  "aiGuideGenerateTargetAction": "Generate target guide",
+  "@aiGuideGenerateTargetAction": {
+    "description": "Primary button to request a structured briefing for the focused target."
+  },
+  "aiGuideSuggestionsHeading": "Quick questions",
+  "@aiGuideSuggestionsHeading": {
+    "description": "Section heading above suggested starter questions."
+  },
+  "aiGuideSuggestOrder": "What order should I observe targets in tonight?",
+  "@aiGuideSuggestOrder": {
+    "description": "Suggested starter question about tonight's observing sequence."
+  },
+  "aiGuideSuggestConditions": "How much will moonlight and weather affect tonight?",
+  "@aiGuideSuggestConditions": {
+    "description": "Suggested starter question about moon and weather impact."
+  },
+  "aiGuideSuggestBeginnerStart": "As a beginner, which target is easiest to start with tonight?",
+  "@aiGuideSuggestBeginnerStart": {
+    "description": "Suggested starter question for beginners."
+  },
+  "aiGuideSuggestTargetTiming": "When is the best time to observe {target} tonight?",
+  "@aiGuideSuggestTargetTiming": {
+    "description": "Suggested question about best observing time for a focused target.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGuideSuggestTargetImaging": "Which tutorials help with photographing {target}?",
+  "@aiGuideSuggestTargetImaging": {
+    "description": "Suggested question asking for relevant tutorials for a focused target.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGuideRoleUser": "Your question",
+  "@aiGuideRoleUser": {
+    "description": "Label above a user turn in the AI guide conversation."
+  },
+  "aiGuideRoleAssistant": "Observing guide",
+  "@aiGuideRoleAssistant": {
+    "description": "Label above an assistant reply in the AI guide conversation."
+  },
+  "aiGuideStreaming": "Writing...",
+  "@aiGuideStreaming": {
+    "description": "Subtle status text while the assistant reply is streaming."
+  },
+  "aiGuideThinking": "Reading tonight's engine data...",
+  "@aiGuideThinking": {
+    "description": "Placeholder text while waiting for the first streamed token."
+  },
+  "aiGuideCitedTutorialsHeading": "Referenced tutorials",
+  "@aiGuideCitedTutorialsHeading": {
+    "description": "Heading above clickable tutorial links cited in an AI reply."
+  },
+  "aiGuideDiscrepancyTitle": "Some figures do not match the local engine; rely on the star table:",
+  "@aiGuideDiscrepancyTitle": {
+    "description": "Warning heading shown when numeric cross-checking finds a mismatch between an AI reply and engine data."
+  },
+  "aiGuideDiscrepancyItem": "Reply stated {claimed} (nearest engine value: {nearest})",
+  "@aiGuideDiscrepancyItem": {
+    "description": "One discrepancy row showing the AI-claimed value alongside the closest engine value.",
+    "placeholders": {
+      "claimed": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGuideDiscrepancyItemNoNearest": "Reply stated {claimed} (not present in current engine data)",
+  "@aiGuideDiscrepancyItemNoNearest": {
+    "description": "Discrepancy row when no engine value of the same kind is available for comparison.",
+    "placeholders": {
+      "claimed": {
+        "type": "String"
+      }
+    }
+  },
+  "aiGuideVerifiedFigures": "{count, plural, =1{Checked 1 figure against engine data} other{Checked {count} figures against engine data}}",
+  "@aiGuideVerifiedFigures": {
+    "description": "Subtle confirmation footer when all extracted numeric claims match engine data.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiGuideInputHint": "Ask about tonight's list, equipment, or observing order...",
+  "@aiGuideInputHint": {
+    "description": "Hint text for the AI Q&A text input field."
+  },
+  "aiGuideSendAction": "Send",
+  "@aiGuideSendAction": {
+    "description": "Button to send a question to the AI observing assistant."
+  },
+  "aiGuideStopAction": "Stop",
+  "@aiGuideStopAction": {
+    "description": "Button to cancel an in-flight streaming response."
   }
 }

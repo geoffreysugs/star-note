@@ -3699,11 +3699,118 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（地點名稱、取至 0.01° 的約略座標、日期、設備與目標清單）。';
 
   @override
   String get aiSettingsNoteGrounding =>
       '天體位置、時間與評分一律由本機計算引擎產生；AI 僅負責解讀數據，且不會繞過太陽濾鏡安全檢查。';
+
+  @override
+  String get aiGuideTitle => '今晚導覽與問答';
+
+  @override
+  String get aiGuideTargetTitle => '目標觀測問答';
+
+  @override
+  String get aiGuideTonightButton => '今晚導覽';
+
+  @override
+  String get aiGuideTargetButton => '詢問此目標觀測建議';
+
+  @override
+  String get aiGuideClearAction => '清除對話';
+
+  @override
+  String get aiGuideDisabledTitle => '尚未啟用 AI 觀測導覽';
+
+  @override
+  String get aiGuideDisabledBody =>
+      '此功能為選用，不輸入金鑰也不影響星曆與清單計算。若要啟用今晚導覽與問答，請到「顯示設定 → AI 觀測助手（Claude API）」輸入你自己的 Anthropic API 金鑰（僅存於本機安全儲存）。';
+
+  @override
+  String get aiGuideOpenSettings => '前往金鑰設定';
+
+  @override
+  String get aiGuideIntroHeading => '今晚觀測導覽';
+
+  @override
+  String aiGuideTargetHeading(String target) {
+    return '目標導覽：$target';
+  }
+
+  @override
+  String get aiGuideIntroBody =>
+      '回答一律以今晚本機引擎算出的時間、高度、月相與天況為依據，並會自動核對回答中的數字是否與星表相符。';
+
+  @override
+  String get aiGuideGenerateAction => '產生今晚導覽';
+
+  @override
+  String get aiGuideGenerateTargetAction => '產生此目標導覽';
+
+  @override
+  String get aiGuideSuggestionsHeading => '常見問題';
+
+  @override
+  String get aiGuideSuggestOrder => '今晚應該照什麼順序看比較順？';
+
+  @override
+  String get aiGuideSuggestConditions => '月光和天氣對今晚影響大嗎？';
+
+  @override
+  String get aiGuideSuggestBeginnerStart => '我是新手，今晚從哪個目標開始最容易找到？';
+
+  @override
+  String aiGuideSuggestTargetTiming(String target) {
+    return '$target 今晚幾點看最合適？';
+  }
+
+  @override
+  String aiGuideSuggestTargetImaging(String target) {
+    return '想拍 $target 要參考哪幾篇教學？';
+  }
+
+  @override
+  String get aiGuideRoleUser => '你的提問';
+
+  @override
+  String get aiGuideRoleAssistant => '觀測導覽';
+
+  @override
+  String get aiGuideStreaming => '撰寫中…';
+
+  @override
+  String get aiGuideThinking => '正在整理今晚數據…';
+
+  @override
+  String get aiGuideCitedTutorialsHeading => '相關教學';
+
+  @override
+  String get aiGuideDiscrepancyTitle => '部分數字與本機計算引擎不符，請以星表數據為準：';
+
+  @override
+  String aiGuideDiscrepancyItem(String claimed, String nearest) {
+    return '回答寫 $claimed（引擎最近值 $nearest）';
+  }
+
+  @override
+  String aiGuideDiscrepancyItemNoNearest(String claimed) {
+    return '回答寫 $claimed（不在目前引擎資料內）';
+  }
+
+  @override
+  String aiGuideVerifiedFigures(int count) {
+    return '已核對 $count 項數字，與引擎資料一致';
+  }
+
+  @override
+  String get aiGuideInputHint => '輸入關於今晚清單、器材或觀測順序的問題…';
+
+  @override
+  String get aiGuideSendAction => '送出';
+
+  @override
+  String get aiGuideStopAction => '停止';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7400,9 +7507,116 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（地點名稱、取至 0.01° 的約略座標、日期、設備與目標清單）。';
 
   @override
   String get aiSettingsNoteGrounding =>
       '天體位置、時間與評分一律由本機計算引擎產生；AI 僅負責解讀數據，且不會繞過太陽濾鏡安全檢查。';
+
+  @override
+  String get aiGuideTitle => '今晚導覽與問答';
+
+  @override
+  String get aiGuideTargetTitle => '目標觀測問答';
+
+  @override
+  String get aiGuideTonightButton => '今晚導覽';
+
+  @override
+  String get aiGuideTargetButton => '詢問此目標觀測建議';
+
+  @override
+  String get aiGuideClearAction => '清除對話';
+
+  @override
+  String get aiGuideDisabledTitle => '尚未啟用 AI 觀測導覽';
+
+  @override
+  String get aiGuideDisabledBody =>
+      '此功能為選用，不輸入金鑰也不影響星曆與清單計算。若要啟用今晚導覽與問答，請到「顯示設定 → AI 觀測助手（Claude API）」輸入你自己的 Anthropic API 金鑰（僅存於本機安全儲存）。';
+
+  @override
+  String get aiGuideOpenSettings => '前往金鑰設定';
+
+  @override
+  String get aiGuideIntroHeading => '今晚觀測導覽';
+
+  @override
+  String aiGuideTargetHeading(String target) {
+    return '目標導覽：$target';
+  }
+
+  @override
+  String get aiGuideIntroBody =>
+      '回答一律以今晚本機引擎算出的時間、高度、月相與天況為依據，並會自動核對回答中的數字是否與星表相符。';
+
+  @override
+  String get aiGuideGenerateAction => '產生今晚導覽';
+
+  @override
+  String get aiGuideGenerateTargetAction => '產生此目標導覽';
+
+  @override
+  String get aiGuideSuggestionsHeading => '常見問題';
+
+  @override
+  String get aiGuideSuggestOrder => '今晚應該照什麼順序看比較順？';
+
+  @override
+  String get aiGuideSuggestConditions => '月光和天氣對今晚影響大嗎？';
+
+  @override
+  String get aiGuideSuggestBeginnerStart => '我是新手，今晚從哪個目標開始最容易找到？';
+
+  @override
+  String aiGuideSuggestTargetTiming(String target) {
+    return '$target 今晚幾點看最合適？';
+  }
+
+  @override
+  String aiGuideSuggestTargetImaging(String target) {
+    return '想拍 $target 要參考哪幾篇教學？';
+  }
+
+  @override
+  String get aiGuideRoleUser => '你的提問';
+
+  @override
+  String get aiGuideRoleAssistant => '觀測導覽';
+
+  @override
+  String get aiGuideStreaming => '撰寫中…';
+
+  @override
+  String get aiGuideThinking => '正在整理今晚數據…';
+
+  @override
+  String get aiGuideCitedTutorialsHeading => '相關教學';
+
+  @override
+  String get aiGuideDiscrepancyTitle => '部分數字與本機計算引擎不符，請以星表數據為準：';
+
+  @override
+  String aiGuideDiscrepancyItem(String claimed, String nearest) {
+    return '回答寫 $claimed（引擎最近值 $nearest）';
+  }
+
+  @override
+  String aiGuideDiscrepancyItemNoNearest(String claimed) {
+    return '回答寫 $claimed（不在目前引擎資料內）';
+  }
+
+  @override
+  String aiGuideVerifiedFigures(int count) {
+    return '已核對 $count 項數字，與引擎資料一致';
+  }
+
+  @override
+  String get aiGuideInputHint => '輸入關於今晚清單、器材或觀測順序的問題…';
+
+  @override
+  String get aiGuideSendAction => '送出';
+
+  @override
+  String get aiGuideStopAction => '停止';
 }

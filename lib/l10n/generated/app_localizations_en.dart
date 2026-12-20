@@ -3917,9 +3917,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account.';
+      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (site name, coordinates rounded to 0.01°, date, equipment, and target list).';
 
   @override
   String get aiSettingsNoteGrounding =>
       'Sky positions, times, and scores always come from the local calculation engine. AI only interprets those figures and never bypasses solar filter safety checks.';
+
+  @override
+  String get aiGuideTitle => 'Tonight\'s guide and Q&A';
+
+  @override
+  String get aiGuideTargetTitle => 'Target observing Q&A';
+
+  @override
+  String get aiGuideTonightButton => 'Tonight\'s guide';
+
+  @override
+  String get aiGuideTargetButton => 'Ask about this target';
+
+  @override
+  String get aiGuideClearAction => 'Clear';
+
+  @override
+  String get aiGuideDisabledTitle => 'AI observing guide is not enabled';
+
+  @override
+  String get aiGuideDisabledBody =>
+      'This feature is optional; all ephemeris calculations and observing lists work without a key. To enable tonight\'s guide and Q&A, open Display settings -> AI assistant (Claude API) and enter your own Anthropic API key (stored only on this device).';
+
+  @override
+  String get aiGuideOpenSettings => 'Open API key settings';
+
+  @override
+  String get aiGuideIntroHeading => 'Tonight\'s observing guide';
+
+  @override
+  String aiGuideTargetHeading(String target) {
+    return 'Guide for $target';
+  }
+
+  @override
+  String get aiGuideIntroBody =>
+      'Replies are grounded in tonight\'s locally computed times, altitudes, moon phase, and sky conditions, and numbers in each reply are checked against engine data.';
+
+  @override
+  String get aiGuideGenerateAction => 'Generate tonight\'s guide';
+
+  @override
+  String get aiGuideGenerateTargetAction => 'Generate target guide';
+
+  @override
+  String get aiGuideSuggestionsHeading => 'Quick questions';
+
+  @override
+  String get aiGuideSuggestOrder =>
+      'What order should I observe targets in tonight?';
+
+  @override
+  String get aiGuideSuggestConditions =>
+      'How much will moonlight and weather affect tonight?';
+
+  @override
+  String get aiGuideSuggestBeginnerStart =>
+      'As a beginner, which target is easiest to start with tonight?';
+
+  @override
+  String aiGuideSuggestTargetTiming(String target) {
+    return 'When is the best time to observe $target tonight?';
+  }
+
+  @override
+  String aiGuideSuggestTargetImaging(String target) {
+    return 'Which tutorials help with photographing $target?';
+  }
+
+  @override
+  String get aiGuideRoleUser => 'Your question';
+
+  @override
+  String get aiGuideRoleAssistant => 'Observing guide';
+
+  @override
+  String get aiGuideStreaming => 'Writing...';
+
+  @override
+  String get aiGuideThinking => 'Reading tonight\'s engine data...';
+
+  @override
+  String get aiGuideCitedTutorialsHeading => 'Referenced tutorials';
+
+  @override
+  String get aiGuideDiscrepancyTitle =>
+      'Some figures do not match the local engine; rely on the star table:';
+
+  @override
+  String aiGuideDiscrepancyItem(String claimed, String nearest) {
+    return 'Reply stated $claimed (nearest engine value: $nearest)';
+  }
+
+  @override
+  String aiGuideDiscrepancyItemNoNearest(String claimed) {
+    return 'Reply stated $claimed (not present in current engine data)';
+  }
+
+  @override
+  String aiGuideVerifiedFigures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Checked $count figures against engine data',
+      one: 'Checked 1 figure against engine data',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiGuideInputHint =>
+      'Ask about tonight\'s list, equipment, or observing order...';
+
+  @override
+  String get aiGuideSendAction => 'Send';
+
+  @override
+  String get aiGuideStopAction => 'Stop';
 }
