@@ -3,11 +3,13 @@
 ///
 /// Sources, checked 2026-12-18:
 /// - English and Italian Wikipedia tables "Herschel 400 Catalogue" /
-///   "Catalogo Herschel 400" (identical; 399 rows, including NGC 7814).
-/// - Astronomical League program page, which notes that the printed manual
-///   lists NGC 1750 where the website list has NGC 7814. The online tables
-///   above are one row short of 400, so NGC 1750 is kept as well: an observer
-///   working from either the manual or the website can complete the list.
+///   "Catalogo Herschel 400" (identical; 399 rows, already including NGC 7814).
+/// - NGC 1750 added from the printed Astronomical League manual. Note that the
+///   AL printed manual lists NGC 1750 in the same slot where the AL website
+///   list has NGC 7814 (each official list has 400 rows). Because the Wikipedia
+///   table already includes NGC 7814 and still has only 399 rows, whichever
+///   row Wikipedia dropped has NOT yet been confirmed against the official AL
+///   list (see docs/BLOCKERS.md B19 to cross-check against the full AL list).
 ///
 /// Three rows are double NGC entries for one object (NGC 650/651 = M76,
 /// NGC 2371/2372, NGC 4038/4039 the Antennae); observing either number

@@ -41,3 +41,7 @@
   1. Windows：日誌編輯頁按「加入照片」，確認跳出系統「開啟」對話框只列圖片，選一張 JPG 後縮圖出現；取消對話框時畫面無錯誤訊息。
   2. Android（`C:\star` 建置的 APK）：同一步驟改由系統文件選擇器選圖，確認縮圖出現；選超過 40 MB 或非圖片檔時顯示白話錯誤。
   3. 兩個平台都確認照片被複製到 App 資料夾的 `journal_media/`，刪除該筆紀錄後檔案一併移除，原始照片不受影響。
+- [ ] B19 核對 Herschel 400 官方清單全文（對應審查 12eebe8／T3.4a，不擋開發）：
+  - 現況：`lib/core/journal/herschel_400.dart` 目前以 Wikipedia 399 列（已含 NGC 7814）加上手冊版 NGC 1750 湊滿 400 列；但 AL 官方手冊版的 NGC 1750 與網站版的 NGC 7814 是同一列的兩種版本，Wikipedia 實際漏掉的另 1 列尚未對照 AL 官方清單確認。
+  - 請你做：開啟 Astronomical League「Herschel 400 Observing Program」官方清單（網頁表格或 PDF），將全部 400 個 NGC 號碼複製成純文字存成 `docs/data/herschel400_al.txt`（一行一個號碼，例如 `NGC 40` 或 `40`）。
+  - 拿到檔案後，開發者會在 `test/core/journal/achievements_test.dart` 新增對照測試（比對 `Herschel400.objects` 主號集合與 `herschel400_al.txt`，差集應只剩已知的 1750／7814 那一對）並據此修正 `lib/core/journal/herschel_400.dart`。
