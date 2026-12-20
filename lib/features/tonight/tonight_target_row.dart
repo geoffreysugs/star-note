@@ -28,6 +28,7 @@ class TonightTargetRow extends StatelessWidget {
     this.now,
     this.onTap,
     this.logged = false,
+    this.logBusy = false,
     this.onLog,
   });
 
@@ -43,6 +44,9 @@ class TonightTargetRow extends StatelessWidget {
 
   /// Whether this target already has a journal entry for the plan's night.
   final bool logged;
+
+  /// Whether a quick-log write for this target is currently in flight.
+  final bool logBusy;
 
   /// Logs the target in the journal (or opens its entry when [logged]);
   /// the button is hidden when `null`.
@@ -215,7 +219,7 @@ class TonightTargetRow extends StatelessWidget {
                 JournalLogButton(
                   key: ValueKey<String>('tonight-log-${c.id}'),
                   logged: logged,
-                  onPressed: onLog!,
+                  onPressed: logBusy ? null : onLog,
                 ),
               ],
             ],
@@ -244,7 +248,7 @@ class JournalLogButton extends StatelessWidget {
   });
 
   final bool logged;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {

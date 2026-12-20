@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -43,6 +44,21 @@ class _FailingStore extends MemoryJournalStore {
   Future<void> save(JournalEntry entry) async {
     if (failSave) {
       throw const FileSystemException('disk full');
+    }
+    return super.save(entry);
+  }
+}
+
+class _BlockingStore extends MemoryJournalStore {
+  Completer<void>? gate;
+  int saveCalls = 0;
+
+  @override
+  Future<void> save(JournalEntry entry) async {
+    saveCalls++;
+    final Completer<void>? g = gate;
+    if (g != null) {
+      await g.future;
     }
     return super.save(entry);
   }
@@ -196,15 +212,29 @@ void main() {
       const Locale('zh', 'TW'),
     );
 
-    test('utcForNightClock maps evening and after-midnight clocks', () {
+    test('utcForNightClock maps evening, after-midnight and high-latitude '
+        'post-06:00 clocks', () {
       const LocalDate night = LocalDate(2026, 12, 14);
+      final DateTime eveningUtc = DateTime.utc(2026, 12, 14, 14, 30);
       expect(
-        JournalFormat.utcForNightClock(night, 22, 30, 'Asia/Taipei'),
+        JournalFormat.utcForNightClock(
+          night,
+          22,
+          30,
+          'Asia/Taipei',
+          nearUtc: eveningUtc,
+        ),
         DateTime.utc(2026, 12, 14, 14, 30),
       );
       // 01:15 belongs to the same observing night, next calendar day.
       expect(
-        JournalFormat.utcForNightClock(night, 1, 15, 'Asia/Taipei'),
+        JournalFormat.utcForNightClock(
+          night,
+          1,
+          15,
+          'Asia/Taipei',
+          nearUtc: eveningUtc,
+        ),
         DateTime.utc(2026, 12, 14, 17, 15),
       );
       // Summer time in New York (UTC-4).
@@ -214,6 +244,7 @@ void main() {
           23,
           0,
           'America/New_York',
+          nearUtc: DateTime.utc(2026, 7, 5, 2),
         ),
         DateTime.utc(2026, 7, 5, 3),
       );
@@ -223,8 +254,37 @@ void main() {
         3,
         40,
         'Asia/Taipei',
+        nearUtc: eveningUtc,
       );
       expect(LocalDate.forObservingInstant(utc, 'Asia/Taipei'), night);
+
+      // High-latitude winter morning (Oslo, UTC+1): 07:10 before sunrise
+      // still belongs to the previous evening's observing night. The bundled
+      // tz database has no 'Europe/Oslo' link; the app's zone grid maps
+      // Norway to the canonical 'Europe/Berlin'.
+      const LocalDate osloNight = LocalDate(2026, 12, 20);
+      final DateTime osloMorningUtc = DateTime.utc(2026, 12, 21, 6, 10);
+      expect(
+        JournalFormat.utcForNightClock(
+          osloNight,
+          7,
+          10,
+          'Europe/Berlin',
+          nearUtc: osloMorningUtc,
+        ),
+        osloMorningUtc,
+      );
+      // Same night, evening anchor edited to 02:00 still lands on Dec 21.
+      expect(
+        JournalFormat.utcForNightClock(
+          osloNight,
+          2,
+          0,
+          'Europe/Berlin',
+          nearUtc: DateTime.utc(2026, 12, 20, 20),
+        ),
+        DateTime.utc(2026, 12, 21, 1),
+      );
     });
 
     test('displayName prefers locale name and maps planets', () {
@@ -399,6 +459,45 @@ void main() {
         );
         expect(e, isNotNull);
         expect(e!.moon.illuminatedFraction, plan.moon.illuminatedFraction);
+      },
+    );
+
+    test(
+      'concurrent quickLog calls for the same target save only once',
+      () async {
+        final TonightPlan plan = buildPlan();
+        final PlannedTarget m42 = plan.targets.firstWhere(
+          (PlannedTarget t) => t.candidate.id == 'NGC1976',
+        );
+        final _BlockingStore store = _BlockingStore()..gate = Completer<void>();
+        final JournalController c = JournalController(
+          store: store,
+          clock: () => plan.viewport.start.add(const Duration(hours: 2)),
+        );
+        addTearDown(c.dispose);
+        await c.load();
+
+        final Future<JournalEntry?> first = c.quickLog(plan: plan, target: m42);
+        expect(c.isLogging('NGC1976', plan.eveningDate), isTrue);
+
+        final Future<JournalEntry?> second = c.quickLog(
+          plan: plan,
+          target: m42,
+        );
+        expect(await second, isNull);
+        expect(store.saveCalls, 1);
+
+        store.gate!.complete();
+        final JournalEntry? saved = await first;
+        expect(saved, isNotNull);
+        expect(c.isLogging('NGC1976', plan.eveningDate), isFalse);
+        expect(c.entries, hasLength(1));
+        expect(store.saveCalls, 1);
+
+        // A subsequent call returns the existing entry without saving again.
+        final JournalEntry? again = await c.quickLog(plan: plan, target: m42);
+        expect(again?.id, saved!.id);
+        expect(store.saveCalls, 1);
       },
     );
 

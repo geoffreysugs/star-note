@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-20 — 完成 agy 未提交的審查 f2d8931 修正、放寬 agy 指令參數規則〔除錯:Claude〕
+- 起因：agy 連續 3 輪失敗或沒有 commit。兩個原因：
+  1. 12-19 23:17 與 12-20 00:30 兩輪都因 `Select-String -Path "lib\**\*.dart","test\**\*.dart" -Pattern ...` 被權限規則拒絕而中止。`scripts/autopilot.ps1` 的 `$AgyArg` 要求每個參數是「一整段」引號字串或未加引號字，PowerShell 陣列寫法 `"a","b"`（兩段相連）因此不符。
+  2. 12-20 02:47 那輪已寫完審查 f2d8931 的兩項修正，但新測試失敗、隨即用完額度，改動留在工作區未提交。失敗原因是測試用了 `Europe/Oslo`：`package:timezone` 內建資料庫（`latest.dart`）沒有這個連結名稱，App 的時區網格本來就把挪威對到正式名稱 `Europe/Berlin`（見 `test/core/geo/time_zone_grid_test.dart`）。程式本身沒問題。
+- 修正：
+  - `test/features/journal/journal_logic_test.dart`、`journal_pages_test.dart`：Oslo 座標不變，時區 id 改為 `Europe/Berlin`（同為 UTC+1），並註明原因。保留 agy 對 `utcForNightClock`（加 `nearUtc`、選較近的日曆日）、`quickLog` 防連點（`isLogging`、記錄中按鈕停用）的程式改動與測試，一併提交。
+  - `scripts/autopilot.ps1`：`$AgyArg` 允許一個參數由多段（引號字串／單一未加引號字元）相連；`$ ( ) { } ; > @` 與反引號仍一律不允許。以 Dart 腳本驗證：兩條被拒指令放行，`$(...)`、`(...)`、`$env:`、重導向、`@(...)`、`;` 串接 `Remove-Item` 仍擋；5000 字元的不符字串 9ms 內判定，沒有回溯爆炸。審查者的 `$RevLine` 共用同一參數規則。腳本啟動時才產生 agy 設定檔，**要等 autopilot 下次重新啟動才生效**。
+- 審查 `2026-12-18-f2d8931.md` 標 resolved。`2026-12-18-12eebe8.md`（Herschel 400 第 400 列）仍是 open，留給 agy。
+- 驗證：`flutter analyze` 0 問題、`flutter test` 862 項全過。
+
 ## 2026-12-19 — 處理審查 5840694（修正 `deriveObservingDate` 文件註解位置）
 - 問題 1：`lib/core/journal/journal_entry.dart` 將私有輔助函式 `_toUtcMillis`（連同其三行說明）移至 `deriveObservingDate` 文件註解上方（緊接在 `parse` 之後），讓 `deriveObservingDate` 的公開 API 文件註解重新直接貼在方法宣告前。純搬移，無行為變更。
 - 驗證：`dart format --output=none --set-exit-if-changed lib test` 無差異、`flutter analyze` 0 問題、`flutter test` 859 項全過。

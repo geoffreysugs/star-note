@@ -43,6 +43,7 @@ class JournalController extends ChangeNotifier {
   bool _disposed = false;
 
   List<JournalEntry> _entries = const <JournalEntry>[];
+  final Set<String> _quickLogging = <String>{};
   bool _loaded = false;
   bool _loadFailed = false;
   bool _saveFailed = false;
@@ -108,6 +109,14 @@ class JournalController extends ChangeNotifier {
     );
   }
 
+  static String _logKey(String targetId, LocalDate date) =>
+      '${targetId.toLowerCase()}|${date.iso}';
+
+  /// Whether a [quickLog] write for [targetId] on [date] is currently in
+  /// flight.
+  bool isLogging(String targetId, LocalDate date) =>
+      _quickLogging.contains(_logKey(targetId, date));
+
   /// The newest entry for [targetId] on observing night [date], if any.
   JournalEntry? entryForTarget(String targetId, LocalDate date) {
     final String id = targetId.toLowerCase();
@@ -156,41 +165,60 @@ class JournalController extends ChangeNotifier {
   }
 
   /// Builds and saves an entry for [target] with site, equipment, Moon,
-  /// weather and sky brightness filled in. Returns the saved entry, or `null`
-  /// when it could not be stored.
+  /// weather and sky brightness filled in. Returns the saved entry, the
+  /// existing entry if already logged on [plan.eveningDate], or `null` when
+  /// a write for the same target and night is already in flight or the store
+  /// failed.
   Future<JournalEntry?> quickLog({
     required TonightPlan plan,
     required PlannedTarget target,
     EquipmentProfile? equipment,
     WeatherForecast? weatherForecast,
   }) async {
-    final DateTime at = quickLogTime(plan, target);
-    // Exact Moon at the logged instant; if the ephemeris cannot give a valid
-    // sample the builder falls back to the plan's night summary.
-    MoonState? moon;
-    try {
-      final MoonState sample = _moonProvider(
-        at,
-        JournalSiteSnapshot.fromSite(plan.site).observer,
-      );
-      JournalMoonSnapshot.fromMoonState(sample);
-      moon = sample;
-    } on Object catch (e) {
-      debugPrint('Moon state at log time unavailable: $e');
+    final JournalEntry? existing = entryForTarget(
+      target.candidate.id,
+      plan.eveningDate,
+    );
+    if (existing != null) {
+      return existing;
     }
-    // The entry belongs to the night the user is looking at, even when "now"
-    // is past the 06:00 cutoff but still before sunrise at high latitude.
-    final JournalEntry entry = JournalEntryBuilder.fromTonightTarget(
-      id: newId(),
-      plan: plan,
-      target: target,
-      observedAtUtc: at,
-      equipment: equipment,
-      weatherForecast: weatherForecast,
-      moonState: moon,
-    ).copyWith(observingDate: plan.eveningDate);
-    final bool ok = await save(entry);
-    return ok ? entry : null;
+    final String key = _logKey(target.candidate.id, plan.eveningDate);
+    if (!_quickLogging.add(key)) {
+      return null;
+    }
+    _notify();
+    try {
+      final DateTime at = quickLogTime(plan, target);
+      // Exact Moon at the logged instant; if the ephemeris cannot give a valid
+      // sample the builder falls back to the plan's night summary.
+      MoonState? moon;
+      try {
+        final MoonState sample = _moonProvider(
+          at,
+          JournalSiteSnapshot.fromSite(plan.site).observer,
+        );
+        JournalMoonSnapshot.fromMoonState(sample);
+        moon = sample;
+      } on Object catch (e) {
+        debugPrint('Moon state at log time unavailable: $e');
+      }
+      // The entry belongs to the night the user is looking at, even when "now"
+      // is past the 06:00 cutoff but still before sunrise at high latitude.
+      final JournalEntry entry = JournalEntryBuilder.fromTonightTarget(
+        id: newId(),
+        plan: plan,
+        target: target,
+        observedAtUtc: at,
+        equipment: equipment,
+        weatherForecast: weatherForecast,
+        moonState: moon,
+      ).copyWith(observingDate: plan.eveningDate);
+      final bool ok = await save(entry);
+      return ok ? entry : null;
+    } finally {
+      _quickLogging.remove(key);
+      _notify();
+    }
   }
 
   /// Saves [entry]. Photos owned by the previous version and no longer

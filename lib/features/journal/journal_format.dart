@@ -70,29 +70,39 @@ abstract final class JournalFormat {
     );
   }
 
-  /// UTC instant for local [hour]:[minute] on the same observing night as
-  /// [night] at [timeZoneId] (hours before 06:00 fall on the next calendar
-  /// day, matching [LocalDate.forObservingInstant]).
+  /// UTC instant for local [hour]:[minute] on either [night] or the next
+  /// calendar day, picking whichever is closer to [nearUtc].
+  ///
+  /// Choosing by proximity handles both ordinary evening-to-after-midnight
+  /// edits and high-latitude winter mornings where astronomical twilight
+  /// falls after 06:00 local time while the entry still belongs to [night].
   static DateTime utcForNightClock(
     LocalDate night,
     int hour,
     int minute,
-    String timeZoneId,
-  ) {
-    final LocalDate calendar = hour < 6 ? night.addDays(1) : night;
-    final DateTime wall = DateTime.utc(
-      calendar.year,
-      calendar.month,
-      calendar.day,
-      hour,
-      minute,
-    );
-    // Two passes settle the offset across a DST change.
-    Duration offset = TimeZoneRules.offsetAt(timeZoneId, wall);
-    DateTime utc = wall.subtract(offset);
-    offset = TimeZoneRules.offsetAt(timeZoneId, utc);
-    utc = wall.subtract(offset);
-    return utc;
+    String timeZoneId, {
+    required DateTime nearUtc,
+  }) {
+    DateTime convert(LocalDate calendar) {
+      final DateTime wall = DateTime.utc(
+        calendar.year,
+        calendar.month,
+        calendar.day,
+        hour,
+        minute,
+      );
+      // Two passes settle the offset across a DST change.
+      Duration offset = TimeZoneRules.offsetAt(timeZoneId, wall);
+      DateTime utc = wall.subtract(offset);
+      offset = TimeZoneRules.offsetAt(timeZoneId, utc);
+      utc = wall.subtract(offset);
+      return utc;
+    }
+
+    final DateTime ref = nearUtc.toUtc();
+    final DateTime a = convert(night);
+    final DateTime b = convert(night.addDays(1));
+    return a.difference(ref).abs() <= b.difference(ref).abs() ? a : b;
   }
 
   static String equipmentLabel(

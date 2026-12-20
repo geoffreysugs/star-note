@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Directory;
 import 'dart:ui' as ui;
 
@@ -12,6 +13,7 @@ import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/journal/journal.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/journal/journal_controller.dart';
@@ -72,6 +74,23 @@ class _FakePicker implements JournalPhotoPicker {
   }
 }
 
+class _DelayedSaveStore extends MemoryJournalStore {
+  _DelayedSaveStore(super.initial);
+
+  Completer<void>? gate;
+  int saveCalls = 0;
+
+  @override
+  Future<void> save(JournalEntry entry) async {
+    saveCalls++;
+    final Completer<void>? g = gate;
+    if (g != null) {
+      await g.future;
+    }
+    return super.save(entry);
+  }
+}
+
 class _Harness {
   _Harness(this.journal, this.equipment, this.media);
 
@@ -84,6 +103,7 @@ Future<_Harness> _pump(
   WidgetTester tester, {
   required Widget home,
   List<JournalEntry> entries = const <JournalEntry>[],
+  JournalStore? journalStore,
   ExperienceLevel level = ExperienceLevel.beginner,
   Appearance appearance = Appearance.night,
   Locale locale = const Locale('en'),
@@ -124,7 +144,7 @@ Future<_Harness> _pump(
   final _FakeMedia media = _FakeMedia();
   int seq = 0;
   final JournalController journal = JournalController(
-    store: MemoryJournalStore(entries),
+    store: journalStore ?? MemoryJournalStore(entries),
     media: media,
     picker: picker ?? _FakePicker(),
     newId: () => 'new-${++seq}',
@@ -292,6 +312,98 @@ void main() {
     expect(h.journal.entries, hasLength(1));
 
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('Double-tapping Log button while saving records only one entry', (
+    WidgetTester tester,
+  ) async {
+    final _DelayedSaveStore store = _DelayedSaveStore(const <JournalEntry>[])
+      ..gate = Completer<void>();
+    final _Harness h = await _pump(
+      tester,
+      home: TonightPage(
+        controller: _tonight(),
+        now: journalNow,
+        liveNow: false,
+      ),
+      journalStore: store,
+    );
+
+    final Finder log = find.byKey(
+      const ValueKey<String>('tonight-log-NGC1976'),
+    );
+    await _show(tester, log);
+    // Tap twice before the async store write finishes.
+    await tester.tap(log);
+    await tester.tap(log);
+    store.gate!.complete();
+    await tester.pumpAndSettle();
+
+    expect(h.journal.entries, hasLength(1));
+    expect(store.saveCalls, 1);
+    expect(find.text('Could not save the entry.'), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('tonight-logged-snack')),
+      findsOneWidget,
+    );
+
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('Editor keeps high-latitude post-06:00 quickLog time on OK', (
+    WidgetTester tester,
+  ) async {
+    final ObservingSite oslo = ObservingSite(
+      id: 'oslo',
+      name: 'Oslo',
+      latitudeDeg: 59.9139,
+      longitudeDeg: 10.7522,
+      elevationM: 20,
+      // Norway's canonical zone in the bundled tz database / zone grid.
+      timeZoneId: 'Europe/Berlin',
+    );
+    final DateTime morningUtc = DateTime.utc(2026, 12, 21, 6, 10);
+    final TonightPlan plan = TonightPlanner.build(
+      site: oslo,
+      eveningDate: const LocalDate(2026, 12, 20),
+      instrument: Instrument.telescope(apertureMm: 150),
+      darkSky: SkyBrightness.fromBortle(4),
+      candidates: journalCandidates(),
+    );
+    final PlannedTarget m42 = plan.targets.firstWhere(
+      (PlannedTarget t) => t.candidate.id == 'NGC1976',
+    );
+    final MemoryJournalStore store = MemoryJournalStore();
+    final JournalController seeder = JournalController(
+      store: store,
+      newId: () => 'oslo-1',
+      clock: () => morningUtc,
+    );
+    addTearDown(seeder.dispose);
+    final JournalEntry? logged = await seeder.quickLog(plan: plan, target: m42);
+    expect(logged, isNotNull);
+    expect(logged!.observingDate, const LocalDate(2026, 12, 20));
+    expect(logged.observedAtUtc, morningUtc);
+
+    final _Harness h = await _pump(
+      tester,
+      home: const JournalEditorPage(entryId: 'oslo-1'),
+      journalStore: store,
+    );
+
+    expect(find.text('2026-12-20  07:10'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('journal-change-time')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    final Finder save = find.byKey(const ValueKey<String>('journal-save'));
+    await _show(tester, save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(h.journal.byId('oslo-1')!.observedAtUtc, morningUtc);
+    expect((await store.findById('oslo-1'))!.observedAtUtc, morningUtc);
   });
 
   testWidgets('Journal list groups nights and follows the experience level', (

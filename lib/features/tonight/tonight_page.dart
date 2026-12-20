@@ -581,6 +581,9 @@ class _TonightBody extends StatelessWidget {
       _openEntry(navigator, existing.id);
       return;
     }
+    if (journal.isLogging(target.candidate.id, plan.eveningDate)) {
+      return;
+    }
     final JournalEntry? saved = await journal.quickLog(
       plan: plan,
       target: target,
@@ -590,6 +593,10 @@ class _TonightBody extends StatelessWidget {
           : null,
     );
     if (!context.mounted) {
+      return;
+    }
+    if (saved == null &&
+        journal.isLogging(target.candidate.id, plan.eveningDate)) {
       return;
     }
     final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(
@@ -799,6 +806,12 @@ class _TonightBody extends StatelessWidget {
                               plan.eveningDate,
                             ) !=
                             null,
+                        logBusy:
+                            journal?.isLogging(
+                              target.candidate.id,
+                              plan.eveningDate,
+                            ) ??
+                            false,
                         onLog: journal == null
                             ? null
                             : () => unawaited(
