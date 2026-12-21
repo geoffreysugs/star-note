@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8107a46（背景權杖換發與登出／切換帳號之磁碟寫入競態修正）
+- **問題 1（中，隱私／帳號）背景換發進行中按登出或切換帳號，換發回應後到會覆寫磁碟權杖**：
+  - `lib/features/account/account_controller.dart`：新增私有 helper `_awaitPendingRefresh()`；於 `signOut()`、`signInWithEmail()`、`signUpWithEmail()`、`signInWithGoogle()` 設為 `_busy = true` 並通知 UI 後、呼叫 `_service` 寫入或清除工作階段前，先等待進行中的 `_pendingRefresh` 結束（`signInWithGoogle()` 並於等待後檢查取消狀態），確保 `sessionStore.clear()` 或新帳號寫入一律發生在舊背景換發之後；`ensureFreshSession()` 於 `_busy` 為真且無既有 `_pendingRefresh` 時拒絕啟動新換發以避免反向競態；各操作 `finally` 統一改用 `_safeNotify()`。
+  - 順手處理備註：`_runSessionRefresh()` 遇 `sessionExpired`／`userDisabled` 失敗時同步呼叫 `_service.signOut()` 立即清除磁碟上已撤銷的權杖，避免下次啟動再誤報過期。
+- **測試與驗證**：於 `test/features/account/account_page_test.dart` 新增 3 項測試（背景換發進行中登出後磁碟權杖為空且重啟 `restoreSession()` 回傳 `null`、背景換發進行中切換登入帳號 B 後記憶體與磁碟皆為帳號 B、背景換發遇 `TOKEN_EXPIRED` 立即清除磁碟權杖）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1395/1395）全過、`flutter build windows --debug` 成功。
+- **待注意**：所有 `status: open` 審查已處理完成；下一輪可進入 `T3.8b`（雲端同步控制介面與帳號整合）。
+
 ## 2026-12-21 — 修正 OAuth loopback 頁面測試的競態〔除錯:Claude〕
 - **症狀**：健康檢查 `flutter test` 1 個失敗：`pkce_and_oauth_test.dart` 的 `renders localized HTML loopback page with HTML escaping` 在 `expect(okRes, isNotNull)` 得到 null。
 - **根本原因**：測試競態，非產品程式錯誤。`LoopbackGoogleOAuthFlow` 在伺服器寫完回應後就完成 completer，`authenticate()` 隨即返回；但測試端的 HTTP client（`unawaited` 執行）可能還沒讀完回應、尚未指派 `okRes`，測試就開始檢查。

@@ -170,6 +170,17 @@ class AccountController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> _awaitPendingRefresh() async {
+    final Future<AccountResult<AuthSession>>? pending = _pendingRefresh;
+    if (pending != null) {
+      try {
+        await pending;
+      } on Object {
+        // Refresh failure does not block subsequent sign-out or sign-in.
+      }
+    }
+  }
+
   /// Signs in with an existing [email] and [password].
   ///
   /// Returns `true` when sign-in succeeds.
@@ -184,6 +195,10 @@ class AccountController extends ChangeNotifier {
     _feedback = null;
     notifyListeners();
     try {
+      await _awaitPendingRefresh();
+      if (_disposed) {
+        return false;
+      }
       final AccountResult<AuthSession> result = await _service.signInWithEmail(
         email: email,
         password: password,
@@ -199,7 +214,7 @@ class AccountController extends ChangeNotifier {
       }
     } finally {
       _busy = false;
-      notifyListeners();
+      _safeNotify();
     }
   }
 
@@ -219,6 +234,10 @@ class AccountController extends ChangeNotifier {
     _feedback = null;
     notifyListeners();
     try {
+      await _awaitPendingRefresh();
+      if (_disposed) {
+        return false;
+      }
       final AccountResult<AuthSession> result = await _service.signUpWithEmail(
         email: email,
         password: password,
@@ -235,7 +254,7 @@ class AccountController extends ChangeNotifier {
       }
     } finally {
       _busy = false;
-      notifyListeners();
+      _safeNotify();
     }
   }
 
@@ -254,6 +273,16 @@ class AccountController extends ChangeNotifier {
     _feedback = null;
     notifyListeners();
     try {
+      await _awaitPendingRefresh();
+      if (_disposed) {
+        return false;
+      }
+      if (cancelCompleter.isCompleted) {
+        _feedback = const AccountFeedback.error(
+          AccountError(AccountErrorCode.cancelled, debugCode: 'USER_CANCELLED'),
+        );
+        return false;
+      }
       final AccountResult<AuthSession> result = await _service.signInWithGoogle(
         cancelSignal: cancelCompleter.future,
       );
@@ -343,6 +372,13 @@ class AccountController extends ChangeNotifier {
     if (existing != null) {
       return existing;
     }
+    if (_busy) {
+      return Future<AccountResult<AuthSession>>.value(
+        const AccountFailure<AuthSession>(
+          AccountError(AccountErrorCode.cancelled, debugCode: 'AUTH_BUSY'),
+        ),
+      );
+    }
     late final Future<AccountResult<AuthSession>> pending;
     pending = _runSessionRefresh(current).whenComplete(() {
       if (identical(_pendingRefresh, pending)) {
@@ -374,6 +410,11 @@ class AccountController extends ChangeNotifier {
             error.code == AccountErrorCode.userDisabled) {
           _session = null;
           _feedback = AccountFeedback.error(error);
+          try {
+            await _service.signOut();
+          } on Object {
+            // Best-effort cleanup of revoked tokens on disk.
+          }
           _safeNotify();
         }
         return refreshed;
@@ -391,6 +432,7 @@ class AccountController extends ChangeNotifier {
     _feedback = null;
     notifyListeners();
     try {
+      await _awaitPendingRefresh();
       final AccountResult<void> result = await _service.signOut();
       _session = null;
       switch (result) {
@@ -403,7 +445,7 @@ class AccountController extends ChangeNotifier {
       }
     } finally {
       _busy = false;
-      notifyListeners();
+      _safeNotify();
     }
   }
 }

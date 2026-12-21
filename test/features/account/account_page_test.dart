@@ -487,6 +487,255 @@ void main() {
     );
 
     testWidgets(
+      'signing out while background refresh is in flight clears persisted tokens',
+      (WidgetTester tester) async {
+        final DateTime nowUtc = DateTime.utc(2026, 12, 21, 16, 30);
+        final AccountSessionStore sessionStore = AccountSessionStore(
+          secureStorage: MemorySecureStorage(),
+          preferences: MemoryPreferenceStore(),
+        );
+        await sessionStore.save(
+          AuthSession(
+            user: const AccountUser(
+              uid: 'uid-signout-race',
+              email: 'shared.pc@example.com',
+              displayName: 'Shared PC Observer',
+            ),
+            idToken: 'expired-id-token',
+            refreshToken: 'valid-refresh-token',
+            expiresAtUtc: nowUtc.subtract(const Duration(minutes: 30)),
+          ),
+        );
+
+        final Completer<AccountHttpResponse> secondCall =
+            Completer<AccountHttpResponse>();
+        final _RecoveringRefreshTransport transport =
+            _RecoveringRefreshTransport(secondCall.future);
+        const FirebaseConfig config = FirebaseConfig(
+          projectId: 'star-note-test',
+          webApiKey: 'AIzaSyRaceTestKey123456',
+        );
+        final FirebaseAuthClient service = FirebaseAuthClient(
+          config: config,
+          sessionStore: sessionStore,
+          transport: transport,
+          nowUtc: () => nowUtc,
+        );
+        final AccountController controller = AccountController(
+          service: service,
+          nowUtc: () => nowUtc,
+        );
+
+        // First refresh during load() fails offline.
+        await controller.load();
+        expect(transport.callCount, 1);
+        expect(controller.isSignedIn, isTrue);
+        expect(controller.isSessionRefreshPending, isTrue);
+
+        // Mount AccountPage -> triggers background refresh blocked on Completer.
+        await tester.pumpWidget(
+          buildApp(home: const AccountPage(), accountController: controller),
+        );
+        await tester.pump();
+        expect(transport.callCount, 2);
+
+        // User signs out while background refresh is still in flight.
+        final Future<bool> signOutFuture = controller.signOut();
+        await tester.pump();
+        expect(controller.isBusy, isTrue);
+
+        // Background refresh now responds 200 OK with fresh tokens.
+        secondCall.complete(
+          const AccountHttpResponse(
+            statusCode: 200,
+            body: '{"id_token":"fresh-id-token","refresh_token":"fresh-refresh-token","expires_in":"3600","user_id":"uid-signout-race"}',
+            headers: <String, String>{},
+          ),
+        );
+        final bool signedOut = await signOutFuture;
+        await tester.pumpAndSettle();
+
+        expect(signedOut, isTrue);
+        expect(controller.isSignedIn, isFalse);
+        expect(controller.isBusy, isFalse);
+
+        // Persisted tokens on disk must be cleared, not overwritten by refresh.
+        final AccountResult<AuthSession?> stored = await sessionStore.read();
+        expect(stored, isA<AccountSuccess<AuthSession?>>());
+        expect((stored as AccountSuccess<AuthSession?>).value, isNull);
+        final FirebaseAuthClient restarted = FirebaseAuthClient(
+          config: config,
+          sessionStore: sessionStore,
+          transport: const _OfflineAccountTransport(),
+          nowUtc: () => nowUtc,
+        );
+        final AccountResult<AuthSession?> restored = await restarted
+            .restoreSession();
+        expect(restored, isA<AccountSuccess<AuthSession?>>());
+        expect((restored as AccountSuccess<AuthSession?>).value, isNull);
+
+        controller.dispose();
+      },
+    );
+
+    test('signing in as another account while refresh is in flight persists the new account', () async {
+      final DateTime nowUtc = DateTime.utc(2026, 12, 21, 16, 45);
+      final AccountSessionStore sessionStore = AccountSessionStore(
+        secureStorage: MemorySecureStorage(),
+        preferences: MemoryPreferenceStore(),
+      );
+      await sessionStore.save(
+        AuthSession(
+          user: const AccountUser(
+            uid: 'uid-account-a',
+            email: 'observer.a@example.com',
+            displayName: 'Observer A',
+          ),
+          idToken: 'expired-token-a',
+          refreshToken: 'refresh-token-a',
+          expiresAtUtc: nowUtc.subtract(const Duration(minutes: 30)),
+        ),
+      );
+
+      final Completer<AccountHttpResponse> refreshCompleter =
+          Completer<AccountHttpResponse>();
+      final _ScriptedAccountTransport transport = _ScriptedAccountTransport(
+        <Future<AccountHttpResponse> Function(Uri uri)>[
+          (_) => Future<AccountHttpResponse>.error(
+            const SocketException('offline'),
+          ),
+          (_) => refreshCompleter.future,
+          (_) => Future<AccountHttpResponse>.value(
+            const AccountHttpResponse(
+              statusCode: 200,
+              body: '{"localId":"uid-account-b","email":"observer.b@example.com","displayName":"Observer B","idToken":"token-b","refreshToken":"refresh-b","expiresIn":"3600"}',
+              headers: <String, String>{},
+            ),
+          ),
+        ],
+      );
+      final FirebaseAuthClient service = FirebaseAuthClient(
+        config: const FirebaseConfig(
+          projectId: 'star-note-test',
+          webApiKey: 'AIzaSySwitchTestKey1234',
+        ),
+        sessionStore: sessionStore,
+        transport: transport,
+        nowUtc: () => nowUtc,
+      );
+      final AccountController controller = AccountController(
+        service: service,
+        nowUtc: () => nowUtc,
+      );
+
+      await controller.load();
+      expect(controller.user?.uid, 'uid-account-a');
+
+      // Start background refresh for Account A.
+      final Future<AccountResult<AuthSession>> refreshFuture = controller
+          .ensureFreshSession();
+
+      // While A's refresh is in flight, sign in as Account B.
+      final Future<bool> signInFuture = controller.signInWithEmail(
+        email: 'observer.b@example.com',
+        password: 'password-b-123',
+      );
+
+      // Complete Account A's refresh.
+      refreshCompleter.complete(
+        const AccountHttpResponse(
+          statusCode: 200,
+          body: '{"id_token":"fresh-token-a","refresh_token":"fresh-refresh-a","expires_in":"3600","user_id":"uid-account-a"}',
+          headers: <String, String>{},
+        ),
+      );
+
+      await refreshFuture;
+      final bool signedInB = await signInFuture;
+      expect(signedInB, isTrue);
+      expect(controller.user?.uid, 'uid-account-b');
+      expect(controller.session?.idToken, 'token-b');
+
+      // Disk must also hold Account B, not Account A's late refresh.
+      final AccountResult<AuthSession?> stored = await sessionStore.read();
+      expect(stored, isA<AccountSuccess<AuthSession?>>());
+      final AuthSession? persisted =
+          (stored as AccountSuccess<AuthSession?>).value;
+      expect(persisted, isNotNull);
+      expect(persisted!.user.uid, 'uid-account-b');
+      expect(persisted.idToken, 'token-b');
+
+      controller.dispose();
+    });
+
+    test(
+      'revoked background refresh clears persisted tokens on disk',
+      () async {
+        final DateTime nowUtc = DateTime.utc(2026, 12, 21, 16, 50);
+        final AccountSessionStore sessionStore = AccountSessionStore(
+          secureStorage: MemorySecureStorage(),
+          preferences: MemoryPreferenceStore(),
+        );
+        await sessionStore.save(
+          AuthSession(
+            user: const AccountUser(
+              uid: 'uid-revoked',
+              email: 'revoked@example.com',
+            ),
+            idToken: 'expired-id-token',
+            refreshToken: 'revoked-refresh-token',
+            expiresAtUtc: nowUtc.subtract(const Duration(minutes: 30)),
+          ),
+        );
+
+        final _ScriptedAccountTransport transport = _ScriptedAccountTransport(
+          <Future<AccountHttpResponse> Function(Uri uri)>[
+            (_) => Future<AccountHttpResponse>.error(
+              const SocketException('offline'),
+            ),
+            (_) => Future<AccountHttpResponse>.value(
+              const AccountHttpResponse(
+                statusCode: 400,
+                body: '{"error":{"message":"TOKEN_EXPIRED"}}',
+                headers: <String, String>{},
+              ),
+            ),
+          ],
+        );
+        final FirebaseAuthClient service = FirebaseAuthClient(
+          config: const FirebaseConfig(
+            projectId: 'star-note-test',
+            webApiKey: 'AIzaSyRevokeTestKey1234',
+          ),
+          sessionStore: sessionStore,
+          transport: transport,
+          nowUtc: () => nowUtc,
+        );
+        final AccountController controller = AccountController(
+          service: service,
+          nowUtc: () => nowUtc,
+        );
+
+        await controller.load();
+        expect(controller.isSignedIn, isTrue);
+
+        final AccountResult<AuthSession> refreshed = await controller
+            .ensureFreshSession();
+        expect(refreshed, isA<AccountFailure<AuthSession>>());
+        expect(controller.isSignedIn, isFalse);
+        expect(
+          controller.feedback?.error?.code,
+          AccountErrorCode.sessionExpired,
+        );
+        final AccountResult<AuthSession?> stored = await sessionStore.read();
+        expect(stored, isA<AccountSuccess<AuthSession?>>());
+        expect((stored as AccountSuccess<AuthSession?>).value, isNull);
+
+        controller.dispose();
+      },
+    );
+
+    testWidgets(
       'Google sign-in shows waiting state and can be cancelled by user',
       (WidgetTester tester) async {
         final FirebaseAuthClient service = FirebaseAuthClient(
@@ -806,6 +1055,28 @@ class _RecoveringRefreshTransport implements AccountHttpTransport {
       );
     }
     return _secondResponse;
+  }
+}
+
+class _ScriptedAccountTransport implements AccountHttpTransport {
+  _ScriptedAccountTransport(this._handlers);
+
+  final List<Future<AccountHttpResponse> Function(Uri uri)> _handlers;
+  int _index = 0;
+
+  @override
+  Future<AccountHttpResponse> post({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+    required int maxResponseBytes,
+  }) {
+    if (_index >= _handlers.length) {
+      throw StateError('Unexpected HTTP call #${_index + 1} to $uri');
+    }
+    return _handlers[_index++](uri);
   }
 }
 
