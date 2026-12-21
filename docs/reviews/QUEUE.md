@@ -156,3 +156,4 @@
 - [x] fe89f0d 處理審查 f926ed6（`MilkyWayCoreWindow.meanMoonlight` 與月光評等上限、三點拋物線中天內插、`MilkyWayPage` 方位在地化與 `SkyGlowAtlas` 非同步查詢、Skyfield DE421 台北／雪梨對照測試與元件測試） [important] → 2026-12-21-fe89f0d.md
 - [x] 64ed278 T5.11 匯出擴充（`StellariumExporter` `.sol`、`SkySafariExporter` `.skylist`、`NinaExporter`／`NinaCoordinates` XML 與 JSON、`ExportDialog` 緊湊 `ChoiceChip` 群組、l10n 與測試） → 2026-12-21-64ed278.md
 - [ ] 91b19a7 處理審查 64ed278（T5.11 匯出擴充：`ExportObjectKind` 語言無關分類、Stellarium v2.0 欄位與去座標、N.I.N.A. 進階序列器 JSON `ObservableCollection`/`NegativeDec` 修正與移除舊版 XML、對照夾具與 B21）
+- [ ] 16fe1aa T3.7a Firebase 帳號核心、設定範本與 Identity Toolkit REST 客戶端（`lib/core/account/`、`config/firebase.example.json`、`.gitignore`、`docs/FIREBASE_SETUP.md`、純 Dart SHA-256／PKCE `S256`、`127.0.0.1` loopback OAuth、`SecureStorage` 權杖保存與 34 項測試） [important]
