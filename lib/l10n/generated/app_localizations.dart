@@ -6518,7 +6518,7 @@ abstract class AppLocalizations {
   /// Plain-language privacy and scope note in the reminder center.
   ///
   /// In en, this message translates to:
-  /// **'Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.'**
+  /// **'Reminder rules, dismissed items, and delivered history stay on this device and are not synced.'**
   String get remindersLocalOnlyNote;
 
   /// Button to dismiss a reminder.
@@ -6664,6 +6664,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Solar page'**
   String get remindersOpenSolarAction;
+
+  /// Section heading for OS-level notification settings in the reminder center.
+  ///
+  /// In en, this message translates to:
+  /// **'System notifications'**
+  String get remindersSectionSystemNotifications;
+
+  /// Toggle label for enabling OS notifications for due reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Send system notifications'**
+  String get remindersSystemSwitchTitle;
+
+  /// Subtitle shown when system notification permission is granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission granted. Due reminders are sent once per ID.'**
+  String get remindersSystemPermissionGranted;
+
+  /// Subtitle shown when system notification permission has not been granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission not granted yet. Enable it to receive OS alerts.'**
+  String get remindersSystemPermissionDenied;
+
+  /// Banner text shown when notification permission is permanently denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked in system settings. Enable them there to receive alerts.'**
+  String get remindersSystemPermissionPermanentlyDenied;
+
+  /// Notice shown when the current platform has no wired notification backend.
+  ///
+  /// In en, this message translates to:
+  /// **'System notifications are not available on this platform yet. Reminders still appear in this list.'**
+  String get remindersSystemUnsupported;
+
+  /// Button label requesting OS notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission'**
+  String get remindersRequestPermissionAction;
+
+  /// Button label that dispatches a one-off test notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get remindersSendTestAction;
+
+  /// Title of the test notification payload.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note reminder test'**
+  String get remindersTestNotificationTitle;
+
+  /// Body of the test notification payload.
+  ///
+  /// In en, this message translates to:
+  /// **'System notifications are working for this device.'**
+  String get remindersTestNotificationBody;
+
+  /// Feedback text after a test notification is accepted by the OS.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent.'**
+  String get remindersTestNotificationSent;
+
+  /// Feedback text when a test notification fails or is denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send test notification. Check notification permission.'**
+  String get remindersTestNotificationFailed;
 
   /// Title of the AI assistant and Claude API key settings screen.
   ///

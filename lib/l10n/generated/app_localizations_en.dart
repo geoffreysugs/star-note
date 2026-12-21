@@ -3729,7 +3729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersLocalOnlyNote =>
-      'Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.';
+      'Reminder rules, dismissed items, and delivered history stay on this device and are not synced.';
 
   @override
   String get remindersDismissAction => 'Dismiss';
@@ -3819,6 +3819,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersOpenSolarAction => 'Solar page';
+
+  @override
+  String get remindersSectionSystemNotifications => 'System notifications';
+
+  @override
+  String get remindersSystemSwitchTitle => 'Send system notifications';
+
+  @override
+  String get remindersSystemPermissionGranted =>
+      'Permission granted. Due reminders are sent once per ID.';
+
+  @override
+  String get remindersSystemPermissionDenied =>
+      'Permission not granted yet. Enable it to receive OS alerts.';
+
+  @override
+  String get remindersSystemPermissionPermanentlyDenied =>
+      'Notifications are blocked in system settings. Enable them there to receive alerts.';
+
+  @override
+  String get remindersSystemUnsupported =>
+      'System notifications are not available on this platform yet. Reminders still appear in this list.';
+
+  @override
+  String get remindersRequestPermissionAction => 'Grant permission';
+
+  @override
+  String get remindersSendTestAction => 'Send test notification';
+
+  @override
+  String get remindersTestNotificationTitle => 'Star Note reminder test';
+
+  @override
+  String get remindersTestNotificationBody =>
+      'System notifications are working for this device.';
+
+  @override
+  String get remindersTestNotificationSent => 'Test notification sent.';
+
+  @override
+  String get remindersTestNotificationFailed =>
+      'Could not send test notification. Check notification permission.';
 
   @override
   String get aiSettingsTitle => 'AI assistant (Claude API)';

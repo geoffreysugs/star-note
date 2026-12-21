@@ -15,14 +15,17 @@ abstract final class ReminderPreferenceKeys {
       '${PreferenceKeys.localPrefix}notify.settings_v1';
   static const String dismissedIds =
       '${PreferenceKeys.localPrefix}notify.dismissed_v1';
+  static const String deliveredIds =
+      '${PreferenceKeys.localPrefix}notify.delivered_v1';
 }
 
-/// Persists [ReminderRuleSettings] and dismissed reminder IDs in a
-/// [PreferenceStore].
+/// Persists [ReminderRuleSettings], dismissed reminder IDs, and delivered
+/// system notification IDs in a [PreferenceStore].
 class ReminderStore {
   ReminderStore(this._preferences);
 
   static const int maxDismissedIds = 200;
+  static const int maxDeliveredIds = 300;
 
   final PreferenceStore _preferences;
 
@@ -47,10 +50,26 @@ class ReminderStore {
     );
   }
 
-  Future<Set<String>> loadDismissedIds() async {
-    final String? raw = await _preferences.getString(
-      ReminderPreferenceKeys.dismissedIds,
-    );
+  Future<Set<String>> loadDismissedIds() =>
+      _loadIdSet(ReminderPreferenceKeys.dismissedIds);
+
+  Future<void> saveDismissedIds(Iterable<String> ids) => _saveIdSet(
+    ReminderPreferenceKeys.dismissedIds,
+    ids,
+    maxCount: maxDismissedIds,
+  );
+
+  Future<Set<String>> loadDeliveredIds() =>
+      _loadIdSet(ReminderPreferenceKeys.deliveredIds);
+
+  Future<void> saveDeliveredIds(Iterable<String> ids) => _saveIdSet(
+    ReminderPreferenceKeys.deliveredIds,
+    ids,
+    maxCount: maxDeliveredIds,
+  );
+
+  Future<Set<String>> _loadIdSet(String key) async {
+    final String? raw = await _preferences.getString(key);
     if (raw == null || raw.isEmpty) {
       return <String>{};
     }
@@ -68,14 +87,15 @@ class ReminderStore {
     }
   }
 
-  Future<void> saveDismissedIds(Iterable<String> ids) async {
+  Future<void> _saveIdSet(
+    String key,
+    Iterable<String> ids, {
+    required int maxCount,
+  }) async {
     final List<String> list = ids.toList(growable: false);
-    final List<String> trimmed = list.length <= maxDismissedIds
+    final List<String> trimmed = list.length <= maxCount
         ? list
-        : list.sublist(list.length - maxDismissedIds);
-    await _preferences.setString(
-      ReminderPreferenceKeys.dismissedIds,
-      jsonEncode(trimmed),
-    );
+        : list.sublist(list.length - maxCount);
+    await _preferences.setString(key, jsonEncode(trimmed));
   }
 }

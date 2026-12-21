@@ -64,6 +64,7 @@ class ReminderRuleSettings {
     this.weatherImprovingEnabled = true,
     this.weatherMinCloudDropPct = 25.0,
     this.weatherImprovingMaxCloudPct = 45.0,
+    this.systemNotificationsEnabled = false,
   });
 
   factory ReminderRuleSettings.fromJson(Object? json) {
@@ -143,6 +144,7 @@ class ReminderRuleSettings {
         0.0,
         100.0,
       ),
+      systemNotificationsEnabled: optBool('systemNotificationsEnabled', false),
     );
   }
 
@@ -160,6 +162,9 @@ class ReminderRuleSettings {
   final double weatherMinCloudDropPct;
   final double weatherImprovingMaxCloudPct;
 
+  /// Whether eligible reminders should also be posted via OS notifications.
+  final bool systemNotificationsEnabled;
+
   ReminderRuleSettings copyWith({
     bool? clearNewMoonEnabled,
     double? clearNewMoonMaxCloudPct,
@@ -172,6 +177,7 @@ class ReminderRuleSettings {
     bool? weatherImprovingEnabled,
     double? weatherMinCloudDropPct,
     double? weatherImprovingMaxCloudPct,
+    bool? systemNotificationsEnabled,
   }) => ReminderRuleSettings(
     clearNewMoonEnabled: clearNewMoonEnabled ?? this.clearNewMoonEnabled,
     clearNewMoonMaxCloudPct:
@@ -190,6 +196,8 @@ class ReminderRuleSettings {
         weatherMinCloudDropPct ?? this.weatherMinCloudDropPct,
     weatherImprovingMaxCloudPct:
         weatherImprovingMaxCloudPct ?? this.weatherImprovingMaxCloudPct,
+    systemNotificationsEnabled:
+        systemNotificationsEnabled ?? this.systemNotificationsEnabled,
   );
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -205,6 +213,7 @@ class ReminderRuleSettings {
     'weatherImprovingEnabled': weatherImprovingEnabled,
     'weatherMinCloudDropPct': weatherMinCloudDropPct,
     'weatherImprovingMaxCloudPct': weatherImprovingMaxCloudPct,
+    'systemNotificationsEnabled': systemNotificationsEnabled,
   };
 
   @override
@@ -220,7 +229,8 @@ class ReminderRuleSettings {
       other.eventLookahead == eventLookahead &&
       other.weatherImprovingEnabled == weatherImprovingEnabled &&
       other.weatherMinCloudDropPct == weatherMinCloudDropPct &&
-      other.weatherImprovingMaxCloudPct == weatherImprovingMaxCloudPct;
+      other.weatherImprovingMaxCloudPct == weatherImprovingMaxCloudPct &&
+      other.systemNotificationsEnabled == systemNotificationsEnabled;
 
   @override
   int get hashCode => Object.hash(
@@ -235,6 +245,7 @@ class ReminderRuleSettings {
     weatherImprovingEnabled,
     weatherMinCloudDropPct,
     weatherImprovingMaxCloudPct,
+    systemNotificationsEnabled,
   );
 }
 

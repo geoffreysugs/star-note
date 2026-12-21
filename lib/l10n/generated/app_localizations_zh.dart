@@ -3521,7 +3521,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersNoSiteNote => '尚未選擇觀測地點，提醒需要地點才能計算。';
 
   @override
-  String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
+  String get remindersLocalOnlyNote => '提醒規則、略過紀錄與已送出通知紀錄只保存在這台裝置，不會上傳同步。';
 
   @override
   String get remindersDismissAction => '略過';
@@ -3611,6 +3611,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get remindersOpenSolarAction => '太陽觀測頁';
+
+  @override
+  String get remindersSectionSystemNotifications => '系統通知';
+
+  @override
+  String get remindersSystemSwitchTitle => '發送系統通知';
+
+  @override
+  String get remindersSystemPermissionGranted => '已允許通知，每筆到期提醒只會送出一次。';
+
+  @override
+  String get remindersSystemPermissionDenied => '尚未允許通知，開啟權限後才會收到系統提示。';
+
+  @override
+  String get remindersSystemPermissionPermanentlyDenied =>
+      '系統設定已封鎖通知，請至系統設定開啟後再試。';
+
+  @override
+  String get remindersSystemUnsupported => '此平台尚未接上系統通知，提醒仍會留在這裡顯示。';
+
+  @override
+  String get remindersRequestPermissionAction => '允許通知';
+
+  @override
+  String get remindersSendTestAction => '發送測試通知';
+
+  @override
+  String get remindersTestNotificationTitle => 'Star Note 提醒測試';
+
+  @override
+  String get remindersTestNotificationBody => '這台裝置的系統通知已可正常運作。';
+
+  @override
+  String get remindersTestNotificationSent => '已送出測試通知。';
+
+  @override
+  String get remindersTestNotificationFailed => '無法送出測試通知，請確認通知權限。';
 
   @override
   String get aiSettingsTitle => 'AI 觀測助手（Claude API）';
@@ -9092,7 +9129,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersNoSiteNote => '尚未選擇觀測地點，提醒需要地點才能計算。';
 
   @override
-  String get remindersLocalOnlyNote => '提醒規則與略過紀錄只保存在這台裝置，不會上傳同步。系統通知將於後續版本支援。';
+  String get remindersLocalOnlyNote => '提醒規則、略過紀錄與已送出通知紀錄只保存在這台裝置，不會上傳同步。';
 
   @override
   String get remindersDismissAction => '略過';
@@ -9182,6 +9219,43 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get remindersOpenSolarAction => '太陽觀測頁';
+
+  @override
+  String get remindersSectionSystemNotifications => '系統通知';
+
+  @override
+  String get remindersSystemSwitchTitle => '發送系統通知';
+
+  @override
+  String get remindersSystemPermissionGranted => '已允許通知，每筆到期提醒只會送出一次。';
+
+  @override
+  String get remindersSystemPermissionDenied => '尚未允許通知，開啟權限後才會收到系統提示。';
+
+  @override
+  String get remindersSystemPermissionPermanentlyDenied =>
+      '系統設定已封鎖通知，請至系統設定開啟後再試。';
+
+  @override
+  String get remindersSystemUnsupported => '此平台尚未接上系統通知，提醒仍會留在這裡顯示。';
+
+  @override
+  String get remindersRequestPermissionAction => '允許通知';
+
+  @override
+  String get remindersSendTestAction => '發送測試通知';
+
+  @override
+  String get remindersTestNotificationTitle => 'Star Note 提醒測試';
+
+  @override
+  String get remindersTestNotificationBody => '這台裝置的系統通知已可正常運作。';
+
+  @override
+  String get remindersTestNotificationSent => '已送出測試通知。';
+
+  @override
+  String get remindersTestNotificationFailed => '無法送出測試通知，請確認通知權限。';
 
   @override
   String get aiSettingsTitle => 'AI 觀測助手（Claude API）';

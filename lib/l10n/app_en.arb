@@ -5052,7 +5052,7 @@
   "@remindersNoSiteNote": {
     "description": "Notice when no observing site is selected in the reminder center."
   },
-  "remindersLocalOnlyNote": "Reminder rules and dismissed items stay on this device and are not synced. System notifications will arrive in a later release.",
+  "remindersLocalOnlyNote": "Reminder rules, dismissed items, and delivered history stay on this device and are not synced.",
   "@remindersLocalOnlyNote": {
     "description": "Plain-language privacy and scope note in the reminder center."
   },
@@ -5181,6 +5181,54 @@
   "remindersOpenSolarAction": "Solar page",
   "@remindersOpenSolarAction": {
     "description": "Action button on a solar reminder row that opens the Solar observing section."
+  },
+  "remindersSectionSystemNotifications": "System notifications",
+  "@remindersSectionSystemNotifications": {
+    "description": "Section heading for OS-level notification settings in the reminder center."
+  },
+  "remindersSystemSwitchTitle": "Send system notifications",
+  "@remindersSystemSwitchTitle": {
+    "description": "Toggle label for enabling OS notifications for due reminders."
+  },
+  "remindersSystemPermissionGranted": "Permission granted. Due reminders are sent once per ID.",
+  "@remindersSystemPermissionGranted": {
+    "description": "Subtitle shown when system notification permission is granted."
+  },
+  "remindersSystemPermissionDenied": "Permission not granted yet. Enable it to receive OS alerts.",
+  "@remindersSystemPermissionDenied": {
+    "description": "Subtitle shown when system notification permission has not been granted."
+  },
+  "remindersSystemPermissionPermanentlyDenied": "Notifications are blocked in system settings. Enable them there to receive alerts.",
+  "@remindersSystemPermissionPermanentlyDenied": {
+    "description": "Banner text shown when notification permission is permanently denied."
+  },
+  "remindersSystemUnsupported": "System notifications are not available on this platform yet. Reminders still appear in this list.",
+  "@remindersSystemUnsupported": {
+    "description": "Notice shown when the current platform has no wired notification backend."
+  },
+  "remindersRequestPermissionAction": "Grant permission",
+  "@remindersRequestPermissionAction": {
+    "description": "Button label requesting OS notification permission."
+  },
+  "remindersSendTestAction": "Send test notification",
+  "@remindersSendTestAction": {
+    "description": "Button label that dispatches a one-off test notification."
+  },
+  "remindersTestNotificationTitle": "Star Note reminder test",
+  "@remindersTestNotificationTitle": {
+    "description": "Title of the test notification payload."
+  },
+  "remindersTestNotificationBody": "System notifications are working for this device.",
+  "@remindersTestNotificationBody": {
+    "description": "Body of the test notification payload."
+  },
+  "remindersTestNotificationSent": "Test notification sent.",
+  "@remindersTestNotificationSent": {
+    "description": "Feedback text after a test notification is accepted by the OS."
+  },
+  "remindersTestNotificationFailed": "Could not send test notification. Check notification permission.",
+  "@remindersTestNotificationFailed": {
+    "description": "Feedback text when a test notification fails or is denied."
   },
   "aiSettingsTitle": "AI assistant (Claude API)",
   "@aiSettingsTitle": {

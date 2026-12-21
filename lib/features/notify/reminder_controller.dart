@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/notify/notify.dart';
@@ -9,20 +11,36 @@ import '../../core/weather/weather_models.dart';
 ///
 /// The controller stays decoupled from network calls and platform notification
 /// plugins so it can be unit/widget tested deterministically and reused by
-/// T3.10 (Windows system notifications).
+/// T3.10b (Android) and T3.10 (Windows) system notification backends.
 class ReminderController extends ChangeNotifier {
   ReminderController({
     PreferenceStore? preferences,
+    SystemNotificationDispatcher? notificationDispatcher,
     this.sessionOnly = false,
     DateTime Function()? clock,
     ReminderRuleSettings initialSettings = const ReminderRuleSettings(),
     Set<String> initialDismissedIds = const <String>{},
   }) : _store = ReminderStore(preferences ?? MemoryPreferenceStore()),
+       _dispatcher =
+           notificationDispatcher ?? const UnsupportedNotificationDispatcher(),
        _clock = clock ?? DateTime.now,
        _settings = initialSettings,
-       _dismissedIds = Set<String>.of(initialDismissedIds);
+       _dismissedIds = Set<String>.of(initialDismissedIds) {
+    _bridge = ReminderNotificationBridge(
+      dispatcher: _dispatcher,
+      store: _store,
+    );
+    _notificationPermission = _dispatcher.isSupported
+        ? NotificationPermissionStatus.denied
+        : NotificationPermissionStatus.unsupported;
+  }
+
+  /// Stable notification ID used for user-triggered test notifications.
+  static const String testNotificationId = 'starnote-test-notification';
 
   final ReminderStore _store;
+  final SystemNotificationDispatcher _dispatcher;
+  late final ReminderNotificationBridge _bridge;
   final DateTime Function() _clock;
 
   /// True when persistence fell back to memory for this session.
@@ -35,15 +53,24 @@ class ReminderController extends ChangeNotifier {
   String? _forecastSiteKey;
   WeatherForecast? _currentForecast;
   WeatherForecast? _previousForecast;
+  NotificationPermissionStatus _notificationPermission =
+      NotificationPermissionStatus.unsupported;
+  NotificationDispatchResult? _lastDispatchResult;
   bool _loaded = false;
   bool _saveFailed = false;
 
   ReminderRuleSettings get settings => _settings;
   Set<String> get dismissedIds => Set<String>.unmodifiable(_dismissedIds);
+  Set<String> get deliveredIds => _bridge.deliveredIds;
   List<ReminderItem> get items => _items;
   String? get forecastSiteKey => _forecastSiteKey;
   WeatherForecast? get currentForecast => _currentForecast;
   WeatherForecast? get previousForecast => _previousForecast;
+  bool get systemNotificationsSupported => _dispatcher.isSupported;
+  bool get systemNotificationsEnabled => _settings.systemNotificationsEnabled;
+  NotificationPermissionStatus get notificationPermission =>
+      _notificationPermission;
+  NotificationDispatchResult? get lastDispatchResult => _lastDispatchResult;
   bool get loaded => _loaded;
   bool get saveFailed => _saveFailed;
 
@@ -61,6 +88,8 @@ class ReminderController extends ChangeNotifier {
     try {
       _settings = await _store.loadSettings();
       _dismissedIds = await _store.loadDismissedIds();
+      await _bridge.load();
+      await _refreshPermission();
       _loaded = true;
       _saveFailed = false;
       _recompute();
@@ -68,6 +97,113 @@ class ReminderController extends ChangeNotifier {
       _loaded = true;
     }
     notifyListeners();
+  }
+
+  /// Refreshes OS notification permission status without prompting the user.
+  Future<NotificationPermissionStatus> checkNotificationPermission() async {
+    await _refreshPermission();
+    notifyListeners();
+    return _notificationPermission;
+  }
+
+  /// Prompts the user for OS notification permission when supported.
+  Future<NotificationPermissionStatus> requestNotificationPermission() async {
+    if (!_dispatcher.isSupported) {
+      _notificationPermission = NotificationPermissionStatus.unsupported;
+      notifyListeners();
+      return _notificationPermission;
+    }
+    try {
+      _notificationPermission = await _dispatcher.requestPermission();
+    } on Object {
+      _notificationPermission = NotificationPermissionStatus.denied;
+    }
+    notifyListeners();
+    return _notificationPermission;
+  }
+
+  /// Enables or disables system notifications, requesting permission when
+  /// enabling on a supported platform.
+  ///
+  /// Returns `true` if the resulting state matches [enabled].
+  Future<bool> setSystemNotificationsEnabled(bool enabled) async {
+    if (!enabled) {
+      await _updateSettings(
+        _settings.copyWith(systemNotificationsEnabled: false),
+      );
+      return true;
+    }
+    if (!_dispatcher.isSupported) {
+      _notificationPermission = NotificationPermissionStatus.unsupported;
+      notifyListeners();
+      return false;
+    }
+    NotificationPermissionStatus permission = await _dispatcher
+        .checkPermission();
+    if (permission == NotificationPermissionStatus.denied) {
+      permission = await _dispatcher.requestPermission();
+    }
+    _notificationPermission = permission;
+    if (permission != NotificationPermissionStatus.granted) {
+      notifyListeners();
+      return false;
+    }
+    await _updateSettings(_settings.copyWith(systemNotificationsEnabled: true));
+    return true;
+  }
+
+  /// Dispatches due, non-dismissed, not-yet-delivered reminders through the
+  /// configured [SystemNotificationDispatcher].
+  Future<NotificationDispatchResult> dispatchDueNotifications({
+    required NotificationPayloadBuilder payloadBuilder,
+    DateTime? nowUtc,
+  }) async {
+    final NotificationDispatchResult result = await _bridge.dispatchDue(
+      items: _items,
+      nowUtc: nowUtc ?? _lastInput?.nowUtc ?? _clock().toUtc(),
+      payloadBuilder: payloadBuilder,
+      enabled: _settings.systemNotificationsEnabled,
+    );
+    _lastDispatchResult = result;
+    _notificationPermission = result.permission;
+    notifyListeners();
+    return result;
+  }
+
+  /// Posts a one-off test notification if supported and permitted.
+  Future<bool> sendTestNotification({
+    required String title,
+    required String body,
+  }) async {
+    if (!_dispatcher.isSupported) {
+      _notificationPermission = NotificationPermissionStatus.unsupported;
+      notifyListeners();
+      return false;
+    }
+    await _refreshPermission();
+    if (_notificationPermission != NotificationPermissionStatus.granted) {
+      notifyListeners();
+      return false;
+    }
+    try {
+      return await _dispatcher.show(
+        NotificationPayload(id: testNotificationId, title: title, body: body),
+      );
+    } on Object {
+      return false;
+    }
+  }
+
+  Future<void> _refreshPermission() async {
+    if (!_dispatcher.isSupported) {
+      _notificationPermission = NotificationPermissionStatus.unsupported;
+      return;
+    }
+    try {
+      _notificationPermission = await _dispatcher.checkPermission();
+    } on Object {
+      _notificationPermission = NotificationPermissionStatus.denied;
+    }
   }
 
   /// Records a weather forecast for [siteKey] in memory so the
@@ -118,6 +254,7 @@ class ReminderController extends ChangeNotifier {
     _saveFailed = false;
     _recompute();
     notifyListeners();
+    unawaited(_bridge.cancelForReminder(reminderId));
     try {
       await _store.saveDismissedIds(_dismissedIds);
     } on Object {

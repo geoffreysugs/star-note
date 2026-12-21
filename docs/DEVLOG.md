@@ -2,6 +2,27 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 完成 T3.10a：系統通知抽象層、提醒派送橋接與排程去重
+- **系統通知抽象層與去重橋接**（`lib/core/notify/`）：
+  - 新增 `system_notification_dispatcher.dart`：定義 `NotificationPermissionStatus`、`NotificationPayload`（含 `isSolarSafety` 旗標與 JSON 編解碼）、`SystemNotificationDispatcher` 介面、`UnsupportedNotificationDispatcher`（不支援平台平順 no-op）與 `MemoryNotificationDispatcher`（測試用假實作）。
+  - 新增 `reminder_notification_bridge.dart`：實作 `ReminderNotificationBridge` 與 `NotificationDispatchResult`，只派送到期且未略過之提醒，將已送出 ID 存進 `local.notify.delivered_v1`（本機專屬不同步、上限 300 筆）防止重複通知或重啟後重複跳出；`cancelForReminder` 取消系統通知時保留已送出紀錄避免還原時重複洗版。
+  - `reminder_models.dart` / `reminder_store.dart`：`ReminderRuleSettings` 新增 `systemNotificationsEnabled`（預設 `false` 並相容缺少此欄位的舊 JSON）；`ReminderStore` 抽出共用 `_loadIdSet` / `_saveIdSet` 支援 `deliveredIds`。
+  - `notify.dart` 匯出新增模組。
+- **提醒控制器與提醒中心介面**（`lib/features/notify/`）：
+  - `ReminderController` 支援注入 `SystemNotificationDispatcher`（預設 `UnsupportedNotificationDispatcher`），整合 `load()` 載入已送出紀錄與查詢權限、`setSystemNotificationsEnabled()`（啟用時自動檢查並在 `denied` 時申請權限；`permanentlyDenied`／`unsupported` 保持關閉）、`dispatchDueNotifications()`、`sendTestNotification()` 與 `dismiss()` 連動取消通知。
+  - `ReminderCenterPage` 新增「系統通知」區塊：不支援平台顯示平實降級提示；支援平台顯示開關與權限狀態說明、`permanentlyDenied` 時顯示訊號色警示橫幅、`Wrap` 操作列（`denied` 時顯示「允許通知」、另附「發送測試通知」與 SnackBar 回饋）。新增 `ReminderCenterPage.buildPayload()` 並對日食／凌日自動附加太陽觀測安全警語與 `isSolarSafety: true`。
+- **多語系**：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊 12 組 `remindersSectionSystemNotifications`／`remindersSystem*`／`remindersTestNotification*` 鍵並更新 `remindersLocalOnlyNote`，執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，區塊標題／細線／開關／警示橫幅層次清楚
+  - [x] 僅使用單一黃銅強調色（`p.accent`），`p.signal` 僅用於權限被封鎖與太陽安全警示
+  - [x] 無純裝飾元素、無 emoji、無漸層與陰影，延續細線帳本版面
+  - [x] 既有數字與時間欄位維持 `IBM Plex Mono` 等寬對齊
+  - [x] 文案平實具體、無驚嘆號
+  - [x] 紅光模式逐像素驗證通過（`reminder_system_notifications_page_test.dart` 零綠藍像素）
+  - [x] 360dp 寬度 145% 字級（中英雙語）零溢位
+- **測試與驗證**：新增 `test/core/notify/reminder_notification_bridge_test.dart`（13 項）與 `test/features/notify/reminder_system_notifications_page_test.dart`（6 項）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1425/1425）全過、`flutter build windows --debug` 成功。
+- **待注意**：Android 原生通知通道將由 `T3.10b〔簡單〕` 實作並接線 `lib/main.dart`；Windows 通知中心實作維持 `[!]`（`T3.10`，待 B15 決定）。
+
 ## 2026-12-21 — 完成 T3.8b：雲端同步控制介面與帳號整合
 - **雲端同步控制層與帳號整合**（`lib/features/account/sync_controller.dart`、`account_controller.dart`）：
   - 新增 `SyncController` 與 `SyncScope`，串接 `AccountController`、`PrivacyController`（即時套用 T3.6 `PrivacySyncTransform` 座標模糊化）、`UserDatabase` 與 `SyncRemote`（未設定 Firebase 或記憶體階段時維持離線不啟用）。

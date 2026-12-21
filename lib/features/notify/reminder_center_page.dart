@@ -33,6 +33,54 @@ class ReminderCenterPage extends StatelessWidget {
   /// a solar eclipse or planetary transit reminder.
   final VoidCallback? onOpenSolar;
 
+  /// Builds a localized [NotificationPayload] for [item], always appending
+  /// the solar eye-safety warning on solar eclipse and transit reminders.
+  static NotificationPayload buildPayload(
+    AppLocalizations l10n,
+    ReminderItem item,
+    ObservingSite? site,
+  ) {
+    final String title = _titleFor(l10n, item);
+    final String? summary = _summaryFor(l10n, item, site);
+    final ReminderEventKind? eventKind = item.event?.kind;
+    final bool isSolarSafety =
+        eventKind == ReminderEventKind.solarEclipse ||
+        eventKind == ReminderEventKind.planetaryTransit;
+    final List<String> lines = <String>[
+      ?summary,
+      if (isSolarSafety) l10n.remindersSolarSafetyLine,
+    ];
+    return NotificationPayload(
+      id: item.id,
+      title: title,
+      body: lines.join('\n'),
+      isSolarSafety: isSolarSafety,
+    );
+  }
+
+  Future<void> _sendTest(
+    BuildContext context,
+    ReminderController ctrl,
+    AppLocalizations l10n,
+  ) async {
+    final bool ok = await ctrl.sendTestNotification(
+      title: l10n.remindersTestNotificationTitle,
+      body: l10n.remindersTestNotificationBody,
+    );
+    if (!context.mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? l10n.remindersTestNotificationSent
+              : l10n.remindersTestNotificationFailed,
+        ),
+      ),
+    );
+  }
+
   void _openSolar(BuildContext context) {
     final VoidCallback? callback = onOpenSolar;
     if (callback != null) {
@@ -191,6 +239,71 @@ class ReminderCenterPage extends StatelessWidget {
                     onChanged: (bool v) =>
                         unawaited(ctrl.setWeatherImprovingEnabled(v)),
                   ),
+                  const SizedBox(height: 20),
+                  _SectionHeading(
+                    label: l10n.remindersSectionSystemNotifications,
+                  ),
+                  const SizedBox(height: 8),
+                  if (!ctrl.systemNotificationsSupported)
+                    _Banner(
+                      key: const ValueKey<String>(
+                        'reminder-system-unsupported',
+                      ),
+                      text: l10n.remindersSystemUnsupported,
+                      color: p.muted,
+                    )
+                  else ...<Widget>[
+                    if (ctrl.notificationPermission ==
+                        NotificationPermissionStatus.permanentlyDenied)
+                      _Banner(
+                        key: const ValueKey<String>(
+                          'reminder-permission-blocked',
+                        ),
+                        text: l10n.remindersSystemPermissionPermanentlyDenied,
+                        color: p.signal,
+                      ),
+                    _RuleSwitchRow(
+                      key: const ValueKey<String>(
+                        'reminder-system-notifications-switch',
+                      ),
+                      title: l10n.remindersSystemSwitchTitle,
+                      subtitle: _permissionSubtitle(
+                        l10n,
+                        ctrl.notificationPermission,
+                      ),
+                      value: ctrl.systemNotificationsEnabled,
+                      onChanged: (bool v) =>
+                          unawaited(ctrl.setSystemNotificationsEnabled(v)),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: <Widget>[
+                          if (ctrl.notificationPermission ==
+                              NotificationPermissionStatus.denied)
+                            TextButton(
+                              key: const ValueKey<String>(
+                                'reminder-request-permission',
+                              ),
+                              onPressed: () => unawaited(
+                                ctrl.requestNotificationPermission(),
+                              ),
+                              child: Text(
+                                l10n.remindersRequestPermissionAction,
+                              ),
+                            ),
+                          TextButton(
+                            key: const ValueKey<String>('reminder-send-test'),
+                            onPressed: () =>
+                                unawaited(_sendTest(context, ctrl, l10n)),
+                            child: Text(l10n.remindersSendTestAction),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   Text(
                     l10n.remindersLocalOnlyNote,
@@ -207,7 +320,7 @@ class ReminderCenterPage extends StatelessWidget {
 }
 
 class _Banner extends StatelessWidget {
-  const _Banner({required this.text, required this.color});
+  const _Banner({required this.text, required this.color, super.key});
 
   final String text;
   final Color color;
@@ -467,6 +580,17 @@ class _RuleSwitchRow extends StatelessWidget {
     );
   }
 }
+
+String _permissionSubtitle(
+  AppLocalizations l10n,
+  NotificationPermissionStatus status,
+) => switch (status) {
+  NotificationPermissionStatus.granted => l10n.remindersSystemPermissionGranted,
+  NotificationPermissionStatus.denied => l10n.remindersSystemPermissionDenied,
+  NotificationPermissionStatus.permanentlyDenied =>
+    l10n.remindersSystemPermissionPermanentlyDenied,
+  NotificationPermissionStatus.unsupported => l10n.remindersSystemUnsupported,
+};
 
 String _titleFor(AppLocalizations l10n, ReminderItem item) =>
     switch (item.kind) {
