@@ -144,5 +144,5 @@
 - [x] 07efa84 處理審查 3944809（釘選彗星與小行星之近太陽安全警語、彗髮延伸天體評分與 minorBody 分類） [important] → 2026-12-21-07efa84.md
 - [x] 2ad784a 處理審查 07efa84（今晚清單近太陽安全警語補齊清晨日出前停止提醒與 360dp 145% 測試） [important] → 2026-12-21-2ad784a.md
 - [x] 6c039d8 T5.6 最佳夜晚日曆：BestNightsCalendar 月相暗夜＋天氣評分、14 天 Open-Meteo 預報設定、BestNightsPage 日曆畫面與 TonightPage 跳轉接線、中英 l10n 與測試 → 2026-12-21-6c039d8.md
-- [ ] 0ae35de 處理審查 6c039d8：最佳夜晚日曆天氣 80% 涵蓋率門檻、bestOf 優先有天氣夜晚、預報天數遞減權重（65/50/35%）與日曆格語意標籤 [important]
-- [ ] c01bc1b T5.7〔簡單〕 攝影計算核心（lib/core/imaging/：FieldOfView 視野與取樣率評估、NpfResult 完整／簡化 NPF 與 500 法則、ExposureRecommendation 曝光建議、ImagingCalculator 連動 EquipmentProfile 與 15 項單元測試）
+- [x] 0ae35de 處理審查 6c039d8：最佳夜晚日曆天氣 80% 涵蓋率門檻、bestOf 優先有天氣夜晚、預報天數遞減權重（65/50/35%）與日曆格語意標籤 [important] → 2026-12-21-0ae35de.md
+- [x] c01bc1b T5.7〔簡單〕 攝影計算核心（lib/core/imaging/：FieldOfView 視野與取樣率評估、NpfResult 完整／簡化 NPF 與 500 法則、ExposureRecommendation 曝光建議、ImagingCalculator 連動 EquipmentProfile 與 15 項單元測試） → 2026-12-21-c01bc1b.md
