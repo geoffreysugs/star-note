@@ -10182,7 +10182,7 @@ abstract class AppLocalizations {
   /// Helper text showing when server cooldown clears before the next manual sync.
   ///
   /// In en, this message translates to:
-  /// **'The server asked us to wait. You can sync again after about {time}.'**
+  /// **'Will retry automatically around {time}, or tap Sync now.'**
   String accountSyncRetryHint(String time);
 
   /// Privacy warning shown before uploading local data left by a different account.

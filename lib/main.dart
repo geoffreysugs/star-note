@@ -215,6 +215,13 @@ Future<void> main() async {
     thumbnailStore: storageDir == null
         ? null
         : FileSyncThumbnailStore(JournalMediaStore(storageDir)),
+    localChangeSources: <Listenable>[
+      sites,
+      equipment,
+      display,
+      journal,
+      minorBodies,
+    ],
     onRemoteDataApplied: () async {
       await Future.wait<void>(<Future<void>>[
         sites.load(),
@@ -296,17 +303,19 @@ Future<void> main() async {
     debugPrint('Saved account session not loaded: $e');
   }
   try {
-    await sync.load();
-  } on Object catch (e) {
-    debugPrint('Saved sync state not loaded: $e');
-  }
-  try {
     await minorBodies.loadPinned();
   } on Object catch (e) {
     debugPrint('Saved pinned minor bodies not loaded: $e');
   }
+  try {
+    await sync.load();
+  } on Object catch (e) {
+    debugPrint('Saved sync state not loaded: $e');
+  }
   // Silent, throttled startup check; does nothing when unconfigured or offline.
   unawaited(update.checkOnStartup());
+  // Automatic startup sync (respects backoff and cross-account merge check).
+  unawaited(sync.syncOnStartup());
   runApp(
     StarNoteApp(
       displayController: display,

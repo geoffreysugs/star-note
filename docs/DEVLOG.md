@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 完成 T3.8c：自動同步（啟動、回前景、本機變更 30 秒 debounce、退避到期自動重試）
+- **自動同步排程與安全邊界**（`lib/features/account/sync_controller.dart`）：
+  - 抽出共用 `_runSync({required bool force, required bool confirmAccountMerge})`：`syncNow()` 維持 `force: true`；新增 `syncAuto()` 以 `force: false` 呼叫 `SyncEngine.sync(force: false)`，遵守退避視窗且絕不繞過跨帳號合併確認（亦不在背景觸發時重新彈出使用者已按「先不要」之提示），遇 `SyncErrorKind.unauthorized` 時停止自動重試直到重新登入或手動同步。
+  - 新增 `syncOnStartup()`（每個工作階段僅執行一次；若重啟時仍在持久化退避視窗內，不打網路並立即排程 `nextRetryAtUtc` 到期重試）、`onAppResumed()`、`notifyLocalDataChanged()`（預設 30 秒 debounce，連續編輯重置計時器、到期前先檢查 `pendingLocalChanges()` 若無實際待推送變更則跳過網路呼叫、`_applyingRemoteData` 期間抑制拉取重載回聲）與 `_scheduleRetryTimerIfNeeded()`（同步失敗取得 `nextRetryAtUtc` 時自動排程到期重試，於登出／換帳號／`dispose`／手動同步時取消所有計時器；支援注入 `SyncTimerFactory` 供確定性測試）。
+  - 開啟縮圖同步（`setSyncPhotoThumbnails(true)`）或隱私精度變更（`_onPrivacyChanged`）時亦觸發 `notifyLocalDataChanged()`。
+- **App 生命週期與啟動接線**（`lib/app.dart`、`lib/main.dart`）：
+  - `_StarNoteAppState` 實作 `WidgetsBindingObserver`，於 `AppLifecycleState.resumed` 呼叫 `unawaited(_sync.onAppResumed())`。
+  - `main.dart` 將 `sites`、`equipment`、`display`、`journal`、`minorBodies` 傳入 `SyncController.localChangeSources`，調整 `minorBodies.loadPinned()` 至 `sync.load()` 之前，並於啟動收尾呼叫 `unawaited(sync.syncOnStartup())`。
+- **多語系**：更新 `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 之 `accountSyncRetryHint` 以反映 `nextRetryAt` 自動重試，並執行 `flutter gen-l10n`。
+- **測試與驗證**：於 `test/features/account/sync_controller_test.dart` 新增 4 項自動同步與生命週期測試（啟動單次執行＋跨重啟退避視窗不打網路並到期自動恢復、本機變更 30 秒 debounce 重置／無變更略過／拉取重載不回聲／退避期間編輯自動恢復、跨帳號合併保護／`unauthorized` 停試／登出取消計時器、以及 `StarNoteApp` `AppLifecycleState.resumed` 與真實計時器 30 秒 debounce 元件測試）。`dart format`、`flutter analyze` 0 問題、`flutter test` 1436/1436 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 處理審查 9961af6（同步前即記錄擁有者 UID，防止首次同步中途失敗跨帳號洩漏）
 - **問題 1（同步開始前先記錄 `local.sync.owner_uid_v1`）**：
   - `SyncController.syncNow()`（`lib/features/account/sync_controller.dart`）將 `_ownerUid` 更新與 `local.sync.owner_uid_v1` 持久化移至通過跨帳號合併確認檢查之後、`engine.sync(force: true)` 呼叫之前，且先設 `_syncing = true` 並於非同步讀寫後檢查 `_disposed`／`_pendingResetAfterSync`／帳號切換防止競態。

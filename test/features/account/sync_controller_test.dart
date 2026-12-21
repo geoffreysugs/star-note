@@ -1,4 +1,4 @@
-import 'dart:async' show Completer;
+import 'dart:async' show Completer, Timer;
 import 'dart:convert' show ascii;
 import 'dart:io';
 import 'dart:typed_data';
@@ -1411,6 +1411,473 @@ void main() {
       },
     );
   });
+
+  group('SyncController auto-sync and lifecycle tests (T3.8c)', () {
+    test('syncOnStartup runs once, respects backoff, and arms retry timer until nextRetryAt', () async {
+      DateTime now = DateTime.utc(2026, 12, 21, 10);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_sampleSite()]));
+
+      final _CountingSyncRemote remote = _CountingSyncRemote()
+        ..inner.pullError = const SyncRemoteException(
+          SyncErrorKind.offline,
+          'offline',
+        )
+        ..inner.failCallsRemaining = 1;
+
+      final AccountController account = AccountController(
+        service: MemoryAccountService(nowUtc: () => now),
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      await account.load();
+      await privacy.load();
+      await account.signUpWithEmail(
+        email: 'startup@example.com',
+        password: 'password123',
+      );
+
+      // First session: sync fails offline and persists nextRetryAt.
+      final List<_FakeTimer> firstTimers = <_FakeTimer>[];
+      final SyncController firstSession = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+        timerFactory: (Duration d, void Function() cb) {
+          final _FakeTimer t = _FakeTimer(d, cb);
+          firstTimers.add(t);
+          return t;
+        },
+      );
+      await firstSession.load();
+      final SyncResult? failed = await firstSession.syncOnStartup();
+      expect(failed?.status, SyncStatus.offline);
+      expect(firstSession.hasScheduledRetry, isTrue);
+      expect(firstTimers, hasLength(1));
+      final DateTime retryAt = firstSession.nextRetryAtUtc!;
+      expect(firstTimers.single.duration, retryAt.difference(now));
+      // Second call in the same session is a no-op.
+      expect(await firstSession.syncOnStartup(), isNull);
+      expect(remote.pullCalls, 1);
+      firstSession.dispose();
+      expect(firstTimers.single.isActive, isFalse);
+
+      // Restarted session while still inside the backoff window:
+      // syncOnStartup must NOT hit remote and must arm a retry timer for
+      // the remaining window.
+      now = now.add(const Duration(seconds: 1));
+      expect(now.isBefore(retryAt), isTrue);
+      final List<_FakeTimer> secondTimers = <_FakeTimer>[];
+      final SyncController secondSession = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+        timerFactory: (Duration d, void Function() cb) {
+          final _FakeTimer t = _FakeTimer(d, cb);
+          secondTimers.add(t);
+          return t;
+        },
+      );
+      await secondSession.load();
+      final SyncResult? backedOff = await secondSession.syncOnStartup();
+      expect(backedOff?.status, SyncStatus.backoff);
+      expect(remote.pullCalls, 1);
+      expect(secondSession.hasScheduledRetry, isTrue);
+      expect(secondTimers, hasLength(1));
+      expect(secondTimers.single.duration, retryAt.difference(now));
+
+      // Advance clock to nextRetryAt and fire the retry timer -> recovers!
+      now = retryAt;
+      secondTimers.single.fire();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(remote.pullCalls, 2);
+      expect(secondSession.uiStatus, SyncUiStatus.synced);
+      expect(secondSession.pendingCount, 0);
+      expect(secondSession.hasScheduledRetry, isFalse);
+
+      secondSession.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
+    test('local data changes debounce 30s, reset on rapid edits, skip clean notifies, and ignore remote-apply reloads', () async {
+      DateTime now = DateTime.utc(2026, 12, 21, 11);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      final _CountingSyncRemote remote = _CountingSyncRemote();
+      final AccountController account = AccountController(
+        service: MemoryAccountService(nowUtc: () => now),
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      final _ManualChangeSource localSource = _ManualChangeSource();
+      final List<_FakeTimer> timers = <_FakeTimer>[];
+
+      final SyncController sync = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+        localChangeSources: <Listenable>[localSource],
+        onRemoteDataApplied: () async {
+          // Simulate feature controllers notifying listeners during reload.
+          localSource.ping();
+        },
+        timerFactory: (Duration d, void Function() cb) {
+          final _FakeTimer t = _FakeTimer(d, cb);
+          timers.add(t);
+          return t;
+        },
+      );
+      await account.load();
+      await privacy.load();
+      await account.signUpWithEmail(
+        email: 'debounce@example.com',
+        password: 'password123',
+      );
+      await sync.load();
+
+      // Seed remote record and pull -> onRemoteDataApplied pings localSource,
+      // which MUST NOT schedule an echo debounce timer.
+      await remote.inner.push(<SyncRecord>[
+        SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'remote-1',
+          updatedAtMs: now.millisecondsSinceEpoch,
+          payload: <String, Object?>{
+            'name': 'Remote Peak',
+            'latitudeDeg': 24.0,
+            'longitudeDeg': 121.0,
+            'elevationM': 3000.0,
+            'timeZoneId': 'Asia/Taipei',
+            'timeZoneManual': false,
+            'unknownTimeZoneId': null,
+            'horizonJson': null,
+            'sortOrder': 0,
+          },
+        ),
+      ]);
+      await sync.syncNow();
+      expect(sync.hasPendingLocalChangeSync, isFalse);
+      expect(timers, isEmpty);
+      final int pullsAfterInitial = remote.pullCalls;
+
+      // Non-synced notification (DB has zero pending changes): timer fires
+      // after 30s but skips network call.
+      localSource.ping();
+      expect(timers, hasLength(1));
+      expect(timers.last.duration, const Duration(seconds: 30));
+      timers.last.fire();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(remote.pullCalls, pullsAfterInitial);
+
+      // Two rapid local edits: first timer is cancelled and replaced by a
+      // fresh 30s timer; only one sync runs when it fires.
+      now = now.add(const Duration(seconds: 5));
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_sampleSite(id: 'local-1')]));
+      localSource.ping();
+      final _FakeTimer firstDebounce = timers.last;
+      expect(firstDebounce.isActive, isTrue);
+
+      now = now.add(const Duration(seconds: 10));
+      await DatabaseSiteStore(db).save(
+        SiteBook(
+          sites: <ObservingSite>[
+            _sampleSite(id: 'local-1', name: 'Updated Peak'),
+          ],
+        ),
+      );
+      localSource.ping();
+      final _FakeTimer secondDebounce = timers.last;
+      expect(firstDebounce.isActive, isFalse);
+      expect(secondDebounce.isActive, isTrue);
+      expect(secondDebounce.duration, const Duration(seconds: 30));
+
+      now = now.add(const Duration(seconds: 30));
+      secondDebounce.fire();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(remote.pullCalls, pullsAfterInitial + 1);
+      expect(sync.pendingCount, 0);
+      expect(sync.uiStatus, SyncUiStatus.synced);
+
+      // Local change during an active backoff window: debounce fires
+      // syncAuto (force: false), respects backoff without calling remote,
+      // and preserves the retry timer until nextRetryAt.
+      remote.inner
+        ..pullError = const SyncRemoteException(
+          SyncErrorKind.rateLimited,
+          'slow down',
+          retryAfter: Duration(minutes: 2),
+        )
+        ..failCallsRemaining = 1;
+      await sync.syncNow();
+      expect(sync.uiStatus, SyncUiStatus.backoff);
+      expect(sync.hasScheduledRetry, isTrue);
+      final int pullsBeforeBackoffEdit = remote.pullCalls;
+      final DateTime backoffUntil = sync.nextRetryAtUtc!;
+
+      now = now.add(const Duration(seconds: 15));
+      await DatabaseSiteStore(db).save(
+        SiteBook(
+          sites: <ObservingSite>[
+            _sampleSite(id: 'local-1', name: 'Edited During Backoff'),
+          ],
+        ),
+      );
+      localSource.ping();
+      final _FakeTimer backoffDebounce = timers.last;
+      now = now.add(const Duration(seconds: 30));
+      expect(now.isBefore(backoffUntil), isTrue);
+      backoffDebounce.fire();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(remote.pullCalls, pullsBeforeBackoffEdit);
+      expect(sync.hasScheduledRetry, isTrue);
+
+      // Advance to backoffUntil and fire the re-armed retry timer -> pushes
+      // the edit made during backoff.
+      now = backoffUntil;
+      timers.last.fire();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(remote.pullCalls, pullsBeforeBackoffEdit + 1);
+      expect(sync.pendingCount, 0);
+      expect(sync.uiStatus, SyncUiStatus.synced);
+
+      sync.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
+    test('auto-sync respects cross-account merge guard, stops on unauthorized, and cancels timers on sign-out', () async {
+      final DateTime now = DateTime.utc(2026, 12, 21, 12);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_sampleSite()]));
+
+      final AccountController account = AccountController(
+        service: MemoryAccountService(nowUtc: () => now),
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      final _PerUserMemorySyncRemote remote = _PerUserMemorySyncRemote(
+        () => account.user!.uid,
+      );
+      final _ManualChangeSource localSource = _ManualChangeSource();
+      final List<_FakeTimer> timers = <_FakeTimer>[];
+
+      final SyncController sync = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+        localChangeSources: <Listenable>[localSource],
+        timerFactory: (Duration d, void Function() cb) {
+          final _FakeTimer t = _FakeTimer(d, cb);
+          timers.add(t);
+          return t;
+        },
+      );
+      await account.load();
+      await privacy.load();
+      await account.signUpWithEmail(
+        email: 'a@example.com',
+        password: 'password123',
+      );
+      final String uidA = account.user!.uid;
+      await sync.load();
+      await sync.syncNow();
+      expect(remote.recordCountFor(uidA), greaterThanOrEqualTo(1));
+
+      // Arm a debounce timer for A, then sign out -> timer must be cancelled.
+      localSource.ping();
+      expect(sync.hasPendingLocalChangeSync, isTrue);
+      final _FakeTimer timerBeforeSignOut = timers.last;
+      await account.signOut();
+      expect(timerBeforeSignOut.isActive, isFalse);
+      expect(sync.hasPendingLocalChangeSync, isFalse);
+
+      // Sign in as Account B: auto-sync triggers MUST NOT upload A's data or
+      // schedule timers, and dismissing the merge prompt stays dismissed
+      // across automatic triggers.
+      await account.signUpWithEmail(
+        email: 'b@example.com',
+        password: 'password123',
+      );
+      final String uidB = account.user!.uid;
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      sync.dismissAccountMergePrompt();
+      expect(sync.uiStatus, isNot(SyncUiStatus.needsMergeConfirmation));
+
+      expect(await sync.syncAuto(), isNull);
+      expect(await sync.onAppResumed(), isNull);
+      localSource.ping();
+      expect(sync.hasPendingLocalChangeSync, isFalse);
+      expect(remote.recordCountFor(uidB), 0);
+      // Prompt remains dismissed after background triggers.
+      expect(sync.uiStatus, isNot(SyncUiStatus.needsMergeConfirmation));
+
+      // Explicit manual sync still re-surfaces merge confirmation.
+      expect(await sync.syncNow(), isNull);
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      expect(remote.recordCountFor(uidB), 0);
+
+      // Sign back into A and hit an unauthorized error: auto-sync must stop
+      // retrying until re-authenticated or manual sync.
+      await account.signOut();
+      await account.signInWithEmail(
+        email: 'a@example.com',
+        password: 'password123',
+      );
+      remote.bucketFor(uidA)
+        ..pullError = const SyncRemoteException(
+          SyncErrorKind.unauthorized,
+          'expired',
+        )
+        ..failCallsRemaining = 1;
+      final SyncResult? unauth = await sync.syncNow();
+      expect(unauth?.status, SyncStatus.unauthorized);
+      expect(sync.hasScheduledRetry, isFalse);
+      expect(await sync.syncAuto(), isNull);
+      expect(await sync.onAppResumed(), isNull);
+      localSource.ping();
+      expect(sync.hasPendingLocalChangeSync, isFalse);
+
+      sync.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
+    testWidgets(
+      'StarNoteApp triggers onAppResumed on AppLifecycleState.resumed and debounces local changes with real timers',
+      (WidgetTester tester) async {
+        DateTime now = DateTime.utc(2026, 12, 21, 16);
+        final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+        addTearDown(db.close);
+
+        final _CountingSyncRemote remote = _CountingSyncRemote();
+        await remote.inner.push(<SyncRecord>[
+          SyncRecord(
+            collection: SyncCollection.sites,
+            id: 'cloud-site',
+            updatedAtMs: now.millisecondsSinceEpoch,
+            payload: <String, Object?>{
+              'name': 'Cloud Observatory',
+              'latitudeDeg': 23.5,
+              'longitudeDeg': 120.8,
+              'elevationM': 2600.0,
+              'timeZoneId': 'Asia/Taipei',
+              'timeZoneManual': false,
+              'unknownTimeZoneId': null,
+              'horizonJson': null,
+              'sortOrder': 0,
+            },
+          ),
+        ]);
+
+        final AccountController account = AccountController(
+          service: MemoryAccountService(nowUtc: () => now),
+          nowUtc: () => now,
+        );
+        final PrivacyController privacy = PrivacyController(
+          preferences: DatabasePreferenceStore(db),
+        );
+        final _ManualChangeSource localSource = _ManualChangeSource();
+        int reloadCount = 0;
+
+        final SyncController sync = SyncController(
+          accountController: account,
+          privacyController: privacy,
+          userDatabase: db,
+          remote: remote,
+          nowUtc: () => now,
+          localChangeSources: <Listenable>[localSource],
+          onRemoteDataApplied: () async {
+            reloadCount++;
+            localSource.ping();
+          },
+        );
+        await account.load();
+        await privacy.load();
+        await account.signUpWithEmail(
+          email: 'lifecycle@example.com',
+          password: 'password123',
+        );
+        await sync.load();
+
+        await tester.pumpWidget(
+          buildApp(
+            home: const AccountPage(),
+            accountController: account,
+            privacyController: privacy,
+            syncController: sync,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(remote.pullCalls, 0);
+
+        // Simulate backgrounding and returning to foreground.
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump();
+        expect(remote.pullCalls, 0);
+
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pumpAndSettle();
+
+        expect(remote.pullCalls, 1);
+        expect(reloadCount, 1);
+        expect(sync.uiStatus, SyncUiStatus.synced);
+        expect(sync.hasPendingLocalChangeSync, isFalse);
+
+        // Make a local change and verify real 30s debounce timer.
+        now = now.add(const Duration(minutes: 1));
+        await DatabaseSiteStore(
+          db,
+        ).save(SiteBook(sites: <ObservingSite>[_sampleSite(id: 'new-local')]));
+        localSource.ping();
+        expect(sync.hasPendingLocalChangeSync, isTrue);
+
+        await tester.pump(const Duration(seconds: 29));
+        expect(remote.pullCalls, 1);
+
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+        expect(remote.pullCalls, 2);
+        expect(sync.pendingCount, 0);
+
+        sync.dispose();
+        privacy.dispose();
+        account.dispose();
+      },
+    );
+  });
 }
 
 class _GatedSyncRemote implements SyncRemote {
@@ -1589,4 +2056,63 @@ class _GatedSignOutAccountService extends MemoryAccountService {
     await _gate;
     return super.signOut();
   }
+}
+
+class _FakeTimer implements Timer {
+  _FakeTimer(this.duration, this._callback);
+
+  final Duration duration;
+  final void Function() _callback;
+  bool _active = true;
+
+  @override
+  bool get isActive => _active;
+
+  @override
+  int get tick => _active ? 0 : 1;
+
+  @override
+  void cancel() {
+    _active = false;
+  }
+
+  void fire() {
+    if (!_active) {
+      return;
+    }
+    _active = false;
+    _callback();
+  }
+}
+
+class _ManualChangeSource extends ChangeNotifier {
+  void ping() => notifyListeners();
+}
+
+class _CountingSyncRemote implements SyncRemote {
+  final MemorySyncRemote inner = MemorySyncRemote();
+  int pullCalls = 0;
+  int pushCalls = 0;
+
+  @override
+  Future<SyncPullPage> pull({required int limit, String? cursor}) {
+    pullCalls++;
+    return inner.pull(limit: limit, cursor: cursor);
+  }
+
+  @override
+  Future<SyncPushOutcome> push(List<SyncRecord> records) {
+    pushCalls++;
+    return inner.push(records);
+  }
+
+  @override
+  Future<void> uploadThumbnail(SyncThumbnail thumbnail) =>
+      inner.uploadThumbnail(thumbnail);
+
+  @override
+  Future<SyncThumbnail?> downloadThumbnail({
+    required String entryId,
+    required String attachmentId,
+  }) => inner.downloadThumbnail(entryId: entryId, attachmentId: attachmentId);
 }

@@ -1675,7 +1675,7 @@
   "accountSyncPendingNone": "無",
   "accountSyncPendingCount": "{count} 筆待同步",
   "accountSyncOfflineQueueHint": "變更已安全寫入本機資料庫，待連上網路並同步後即會上傳。",
-  "accountSyncRetryHint": "伺服器要求稍候，約 {time} 後可以再按立即同步。",
+  "accountSyncRetryHint": "約 {time} 後會自動重試，也可以手動按立即同步。",
   "accountSyncMergeWarning": "這台裝置上有另一個帳號留下的地點、設備與日誌。同步後它們會上傳到目前登入的帳號。",
   "accountSyncMergeConfirmButton": "合併並同步",
   "accountSyncMergeCancelButton": "先不要",

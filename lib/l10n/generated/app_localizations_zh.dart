@@ -5555,7 +5555,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String accountSyncRetryHint(String time) {
-    return '伺服器要求稍候，約 $time 後可以再按立即同步。';
+    return '約 $time 後會自動重試，也可以手動按立即同步。';
   }
 
   @override
@@ -11176,7 +11176,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String accountSyncRetryHint(String time) {
-    return '伺服器要求稍候，約 $time 後可以再按立即同步。';
+    return '約 $time 後會自動重試，也可以手動按立即同步。';
   }
 
   @override

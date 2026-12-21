@@ -8001,7 +8001,7 @@
   "@accountSyncOfflineQueueHint": {
     "description": "Helper text explaining that pending changes remain safe offline."
   },
-  "accountSyncRetryHint": "The server asked us to wait. You can sync again after about {time}.",
+  "accountSyncRetryHint": "Will retry automatically around {time}, or tap Sync now.",
   "@accountSyncRetryHint": {
     "description": "Helper text showing when server cooldown clears before the next manual sync.",
     "placeholders": {

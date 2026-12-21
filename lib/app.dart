@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -159,7 +161,7 @@ class StarNoteApp extends StatefulWidget {
   State<StarNoteApp> createState() => _StarNoteAppState();
 }
 
-class _StarNoteAppState extends State<StarNoteApp> {
+class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
   late final LocaleController _locale =
       widget.localeController ?? LocaleController();
   late final DisplayController _display =
@@ -210,7 +212,15 @@ class _StarNoteAppState extends State<StarNoteApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.appearanceController?.addListener(_onExternalAppearanceChanged);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_sync.onAppResumed());
+    }
   }
 
   void _onExternalAppearanceChanged() {
@@ -222,6 +232,7 @@ class _StarNoteAppState extends State<StarNoteApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.appearanceController?.removeListener(_onExternalAppearanceChanged);
     if (widget.localeController == null) {
       _locale.dispose();

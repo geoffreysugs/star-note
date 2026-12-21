@@ -5876,7 +5876,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String accountSyncRetryHint(String time) {
-    return 'The server asked us to wait. You can sync again after about $time.';
+    return 'Will retry automatically around $time, or tap Sync now.';
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'dart:async' show unawaited;
+import 'dart:async' show Timer, unawaited;
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -326,6 +326,13 @@ enum SyncUiStatus {
   error,
 }
 
+/// Factory creating a one-shot [Timer] for debounce and retry scheduling
+/// (injectable for deterministic tests).
+typedef SyncTimerFactory = Timer Function(
+  Duration duration,
+  void Function() callback,
+);
+
 /// Orchestrates cloud synchronization between [UserDatabase], [SyncEngine],
 /// [PrivacyController] (coordinate fuzzing), and [AccountController].
 class SyncController extends ChangeNotifier {
@@ -338,18 +345,30 @@ class SyncController extends ChangeNotifier {
     this.thumbnailStore,
     this.onRemoteDataApplied,
     DateTime Function()? nowUtc,
+    this.localChangeDebounce = defaultLocalChangeDebounce,
+    List<Listenable> localChangeSources = const <Listenable>[],
+    SyncTimerFactory? timerFactory,
   }) : _userDatabase = userDatabase,
        _preferences =
            preferences ??
            (userDatabase == null
                ? MemoryPreferenceStore()
                : DatabasePreferenceStore(userDatabase)),
-       _nowUtc = nowUtc ?? _defaultNowUtc {
+       _nowUtc = nowUtc ?? _defaultNowUtc,
+       _localChangeSources = List<Listenable>.unmodifiable(localChangeSources),
+       _timerFactory = timerFactory ?? Timer.new {
     _observedUid = accountController.user?.uid;
     accountController.addListener(_onAccountChanged);
     privacyController.addListener(_onPrivacyChanged);
+    for (final Listenable source in _localChangeSources) {
+      source.addListener(_onLocalChangeSourceNotified);
+    }
     _rebuildEngine();
   }
+
+  /// Default debounce window after local data changes before triggering an
+  /// automatic background sync.
+  static const Duration defaultLocalChangeDebounce = Duration(seconds: 30);
 
   static DateTime _defaultNowUtc() => DateTime.now().toUtc();
 
@@ -364,7 +383,13 @@ class SyncController extends ChangeNotifier {
   /// [UserDatabase] so in-memory feature controllers can reload their views.
   final Future<void> Function()? onRemoteDataApplied;
 
+  /// Debounce duration applied after local data changes before running an
+  /// automatic sync.
+  final Duration localChangeDebounce;
+
   final DateTime Function() _nowUtc;
+  final List<Listenable> _localChangeSources;
+  final SyncTimerFactory _timerFactory;
 
   SyncEngine? _engine;
   String? _observedUid;
@@ -374,7 +399,12 @@ class SyncController extends ChangeNotifier {
   bool _syncing = false;
   bool _syncPhotoThumbnails = false;
   bool _pendingResetAfterSync = false;
+  bool _applyingRemoteData = false;
+  bool _startupSyncTriggered = false;
+  bool _resyncAfterCurrent = false;
   bool _disposed = false;
+  Timer? _debounceTimer;
+  Timer? _retryTimer;
   SyncStateSnapshot? _snapshot;
   SyncResult? _lastResult;
 
@@ -414,6 +444,13 @@ class SyncController extends ChangeNotifier {
 
   /// Whether a sync run is currently in flight.
   bool get isSyncing => _syncing;
+
+  /// Whether a debounced automatic sync is currently scheduled after local
+  /// data changes.
+  bool get hasPendingLocalChangeSync => _debounceTimer != null;
+
+  /// Whether an automatic retry timer is currently armed for [nextRetryAtUtc].
+  bool get hasScheduledRetry => _retryTimer != null;
 
   /// Whether optional journal photo thumbnail sync (<= 64 KiB) is enabled.
   /// Defaults to `false`.
@@ -575,6 +612,7 @@ class SyncController extends ChangeNotifier {
       } on Object {
         // Best-effort requeue; toggle remains saved.
       }
+      notifyLocalDataChanged();
     }
     if (isAvailable && isSignedIn) {
       await refreshState();
@@ -591,6 +629,60 @@ class SyncController extends ChangeNotifier {
     _safeNotify();
   }
 
+  /// Runs a one-time automatic sync pass after app startup.
+  ///
+  /// Respects retry backoff (`force: false`) and cross-account merge
+  /// confirmation. If a persisted retry window is still in the future, arms the
+  /// automatic retry timer for [nextRetryAtUtc].
+  Future<SyncResult?> syncOnStartup() async {
+    if (_disposed || _startupSyncTriggered) {
+      return null;
+    }
+    _startupSyncTriggered = true;
+    if (!isAvailable || !isSignedIn) {
+      return null;
+    }
+    return syncAuto();
+  }
+
+  /// Invoked when the app returns to the foreground (`AppLifecycleState.resumed`).
+  ///
+  /// Triggers an automatic sync (`force: false`) so remote changes are pulled
+  /// and any expired retry/offline queue recovers immediately.
+  Future<SyncResult?> onAppResumed() {
+    if (_disposed || !isAvailable || !isSignedIn) {
+      return Future<SyncResult?>.value();
+    }
+    return syncAuto();
+  }
+
+  /// Notifies the controller that local user data may have changed and
+  /// schedules (or resets) a debounced automatic sync after
+  /// [localChangeDebounce].
+  ///
+  /// Ignored while applying pulled remote data, when offline/signed out, when
+  /// awaiting cross-account merge confirmation, or after an unauthorized error.
+  void notifyLocalDataChanged() {
+    if (_disposed ||
+        !isAvailable ||
+        !isSignedIn ||
+        _applyingRemoteData ||
+        hasAccountMismatch ||
+        lastErrorKind == SyncErrorKind.unauthorized) {
+      return;
+    }
+    _debounceTimer?.cancel();
+    _debounceTimer = _timerFactory(localChangeDebounce, _onDebounceTimerFired);
+  }
+
+  /// Runs an automatic pull-then-push sync pass that respects retry backoff
+  /// (`force: false`) and never bypasses cross-account merge confirmation.
+  ///
+  /// Returns `null` when sync is unavailable, signed out, already running,
+  /// unauthorized, or awaiting cross-account merge confirmation.
+  Future<SyncResult?> syncAuto() =>
+      _runSync(force: false, confirmAccountMerge: false);
+
   /// Runs a manual pull-then-push sync pass immediately (bypassing backoff).
   ///
   /// When another account previously synced on this device, returns `null` and
@@ -599,7 +691,13 @@ class SyncController extends ChangeNotifier {
   ///
   /// Returns `null` when sync is unavailable, signed out, already running, or
   /// awaiting cross-account merge confirmation.
-  Future<SyncResult?> syncNow({bool confirmAccountMerge = false}) async {
+  Future<SyncResult?> syncNow({bool confirmAccountMerge = false}) =>
+      _runSync(force: true, confirmAccountMerge: confirmAccountMerge);
+
+  Future<SyncResult?> _runSync({
+    required bool force,
+    required bool confirmAccountMerge,
+  }) async {
     if (_disposed || !isAvailable || !isSignedIn || _syncing) {
       return null;
     }
@@ -609,6 +707,10 @@ class SyncController extends ChangeNotifier {
     }
     final String? startUid = accountController.user?.uid;
     if (startUid == null) {
+      return null;
+    }
+    if (!force && lastErrorKind == SyncErrorKind.unauthorized) {
+      _cancelTimers();
       return null;
     }
 
@@ -629,13 +731,20 @@ class SyncController extends ChangeNotifier {
     }
 
     if (_ownerUid != null && _ownerUid != startUid && !confirmAccountMerge) {
-      _mergePromptDismissed = false;
+      _cancelTimers();
+      if (force) {
+        _mergePromptDismissed = false;
+      }
       _safeNotify();
       return null;
     }
 
+    _cancelTimers();
+    _resyncAfterCurrent = false;
     _syncing = true;
-    _mergePromptDismissed = false;
+    if (force) {
+      _mergePromptDismissed = false;
+    }
     _safeNotify();
 
     try {
@@ -660,7 +769,7 @@ class SyncController extends ChangeNotifier {
         return null;
       }
 
-      final SyncResult result = await engine.sync(force: true);
+      final SyncResult result = await engine.sync(force: force);
       if (_disposed) {
         return result;
       }
@@ -679,18 +788,114 @@ class SyncController extends ChangeNotifier {
       await _inspectInternal();
 
       if (result.pulledCount > 0 && onRemoteDataApplied != null) {
+        _applyingRemoteData = true;
         try {
           await onRemoteDataApplied!();
         } on Object {
           // Reload failures do not negate the completed sync.
+        } finally {
+          _applyingRemoteData = false;
         }
       }
 
       return result;
     } finally {
       _syncing = false;
+      _scheduleRetryTimerIfNeeded();
+      final bool shouldResync =
+          _resyncAfterCurrent &&
+          !_disposed &&
+          isAvailable &&
+          isSignedIn &&
+          !hasAccountMismatch &&
+          lastErrorKind != SyncErrorKind.unauthorized &&
+          _retryTimer == null;
+      _resyncAfterCurrent = false;
       _safeNotify();
+      if (shouldResync) {
+        unawaited(_syncIfLocalPending());
+      }
     }
+  }
+
+  void _cancelTimers() {
+    _debounceTimer?.cancel();
+    _debounceTimer = null;
+    _retryTimer?.cancel();
+    _retryTimer = null;
+  }
+
+  void _scheduleRetryTimerIfNeeded() {
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    if (_disposed ||
+        !isAvailable ||
+        !isSignedIn ||
+        hasAccountMismatch ||
+        lastErrorKind == SyncErrorKind.unauthorized) {
+      return;
+    }
+    final DateTime? retryAt = nextRetryAtUtc;
+    if (retryAt == null) {
+      return;
+    }
+    final Duration remaining = retryAt.difference(_nowUtc());
+    if (remaining <= Duration.zero) {
+      return;
+    }
+    _retryTimer = _timerFactory(remaining, _onRetryTimerFired);
+  }
+
+  void _onDebounceTimerFired() {
+    _debounceTimer = null;
+    if (_disposed ||
+        !isAvailable ||
+        !isSignedIn ||
+        hasAccountMismatch ||
+        lastErrorKind == SyncErrorKind.unauthorized) {
+      return;
+    }
+    if (_syncing) {
+      _resyncAfterCurrent = true;
+      return;
+    }
+    unawaited(_syncIfLocalPending());
+  }
+
+  void _onRetryTimerFired() {
+    _retryTimer = null;
+    if (_disposed ||
+        !isAvailable ||
+        !isSignedIn ||
+        hasAccountMismatch ||
+        lastErrorKind == SyncErrorKind.unauthorized) {
+      return;
+    }
+    if (_syncing) {
+      _resyncAfterCurrent = true;
+      return;
+    }
+    unawaited(syncAuto());
+  }
+
+  Future<SyncResult?> _syncIfLocalPending() async {
+    final SyncEngine? engine = _engine;
+    if (_disposed || engine == null || !isAvailable || !isSignedIn) {
+      return null;
+    }
+    try {
+      final List<SyncRecord> dirty = await engine.pendingLocalChanges();
+      if (_disposed || dirty.isEmpty) {
+        return null;
+      }
+    } on Object {
+      // Proceed to syncAuto so failures are surfaced consistently.
+    }
+    return syncAuto();
+  }
+
+  void _onLocalChangeSourceNotified() {
+    notifyLocalDataChanged();
   }
 
   void _onAccountChanged() {
@@ -704,6 +909,8 @@ class SyncController extends ChangeNotifier {
     if (prevUid != null && nextUid != prevUid) {
       // Signed out or switched to a different account: stop syncing and clear
       // sync metadata while preserving all local user data and _ownerUid.
+      _cancelTimers();
+      _resyncAfterCurrent = false;
       _lastResult = null;
       _snapshot = null;
       _mergePromptDismissed = false;
@@ -717,6 +924,8 @@ class SyncController extends ChangeNotifier {
     }
 
     if (prevUid == null && nextUid != null) {
+      _cancelTimers();
+      _resyncAfterCurrent = false;
       _lastResult = null;
       _mergePromptDismissed = false;
       unawaited(refreshState());
@@ -728,14 +937,19 @@ class SyncController extends ChangeNotifier {
     if (_disposed) {
       return;
     }
-    if (isAvailable && isSignedIn && !_syncing) {
-      unawaited(refreshState());
+    if (!_applyingRemoteData && isAvailable && isSignedIn) {
+      notifyLocalDataChanged();
+      if (!_syncing) {
+        unawaited(refreshState());
+      }
     }
     _safeNotify();
   }
 
   Future<void> _resetMetadataOnly({bool reloadAfter = false}) async {
     final SyncEngine? engine = _engine;
+    _cancelTimers();
+    _resyncAfterCurrent = false;
     _lastResult = null;
     _snapshot = null;
     if (engine != null) {
@@ -755,8 +969,12 @@ class SyncController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _cancelTimers();
     accountController.removeListener(_onAccountChanged);
     privacyController.removeListener(_onPrivacyChanged);
+    for (final Listenable source in _localChangeSources) {
+      source.removeListener(_onLocalChangeSourceNotified);
+    }
     super.dispose();
   }
 }
