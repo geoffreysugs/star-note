@@ -14,6 +14,7 @@ import 'core/events/minor_bodies/minor_bodies.dart';
 import 'core/events/satellites/satellites.dart';
 import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
+import 'core/notify/notify.dart';
 import 'core/secure/secure.dart';
 import 'core/settings/display_settings.dart';
 import 'core/settings/display_store.dart';
@@ -86,9 +87,17 @@ Future<void> main() async {
             );
           },
         );
+  final SystemNotificationDispatcher notificationDispatcher =
+      createPlatformNotificationDispatcher();
   final ReminderController reminders = userDb == null
-      ? ReminderController(sessionOnly: true)
-      : ReminderController(preferences: DatabasePreferenceStore(userDb));
+      ? ReminderController(
+          notificationDispatcher: notificationDispatcher,
+          sessionOnly: true,
+        )
+      : ReminderController(
+          preferences: DatabasePreferenceStore(userDb),
+          notificationDispatcher: notificationDispatcher,
+        );
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));

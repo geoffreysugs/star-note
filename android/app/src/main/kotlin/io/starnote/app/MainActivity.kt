@@ -3,6 +3,10 @@ package io.starnote.app
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -47,6 +51,12 @@ class MainActivity : FlutterActivity() {
         private const val REQ_CODE_EXPORT_DOCUMENT = 1043
         private const val REQ_CODE_PICK_IMAGE = 1044
         private const val REQ_CODE_PICK_SHARED_LIST = 1045
+        private const val REQ_CODE_NOTIFICATIONS = 1046
+        private const val PREFS_NOTIFICATIONS = "starnote_notifications"
+        private const val KEY_NOTIF_ASKED_BEFORE = "asked_before"
+        private const val DEFAULT_NOTIFICATION_CHANNEL_ID = "starnote_reminders"
+        private const val DEFAULT_NOTIFICATION_CHANNEL_NAME = "Observing reminders"
+        private const val NOTIFICATION_TAG_ID = 0
         // Matches JournalMediaStore.defaultMaxBytes on the Dart side.
         private const val MAX_IMPORT_BYTES = 40L * 1024L * 1024L
         // Matches SharedObservingList.maxImportBytes on the Dart side.
@@ -80,6 +90,8 @@ class MainActivity : FlutterActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var requestedWithRationale = false
+    private var pendingNotificationPermissionResult: MethodChannel.Result? = null
+    private var requestedNotificationWithRationale = false
     private var activeLocationCancel: (() -> Unit)? = null
     private var pendingExportResult: MethodChannel.Result? = null
     private var pendingExportBytes: ByteArray? = null
@@ -227,6 +239,36 @@ class MainActivity : FlutterActivity() {
                         } else {
                             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
+        // Local observing reminders backed by Android NotificationManager and
+        // NotificationChannel (lib/core/notify/android_notification_dispatcher.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/notifications")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "checkPermission" -> result.success(notificationPermissionStatus())
+                    "requestPermission" -> handleRequestNotificationPermission(result)
+                    "show" -> handleShowNotification(
+                        id = call.argument<String>("id"),
+                        title = call.argument<String>("title"),
+                        body = call.argument<String>("body"),
+                        channelId = call.argument<String>("channelId"),
+                        isSolarSafety = call.argument<Boolean>("isSolarSafety") ?: false,
+                        result = result,
+                    )
+                    "cancel" -> {
+                        val id = call.argument<String>("id")
+                        if (!id.isNullOrEmpty()) {
+                            notificationManager()?.cancel(id, NOTIFICATION_TAG_ID)
+                        }
+                        result.success(null)
+                    }
+                    "cancelAll" -> {
+                        notificationManager()?.cancelAll()
                         result.success(null)
                     }
                     else -> result.notImplemented()
@@ -593,6 +635,8 @@ class MainActivity : FlutterActivity() {
         activeLocationCancel = null
         pendingPermissionResult = null
         requestedWithRationale = false
+        pendingNotificationPermissionResult = null
+        requestedNotificationWithRationale = false
         pendingExportResult = null
         pendingExportBytes = null
         pendingExportFileName = null
@@ -675,6 +719,10 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_CODE_NOTIFICATIONS) {
+            handleNotificationPermissionResult(grantResults)
+            return
+        }
         if (requestCode != REQ_CODE_LOCATION) {
             return
         }
@@ -894,6 +942,183 @@ class MainActivity : FlutterActivity() {
         }
         map["approximate"] = !hasFinePermission()
         return map
+    }
+
+    private fun notificationManager(): NotificationManager? =
+        getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+
+    private fun areNotificationsEnabled(): Boolean {
+        val manager = notificationManager() ?: return false
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            manager.areNotificationsEnabled()
+        } else {
+            true
+        }
+    }
+
+    private fun hasPostNotificationsPermission(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return true
+        }
+        return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun notificationPermissionStatus(): String {
+        if (!hasPostNotificationsPermission()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val prefs = getSharedPreferences(PREFS_NOTIFICATIONS, Context.MODE_PRIVATE)
+                val askedBefore = prefs.getBoolean(KEY_NOTIF_ASKED_BEFORE, false)
+                val showRationale =
+                    shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+                if (askedBefore && !showRationale) {
+                    return "permanentlyDenied"
+                }
+            }
+            return "denied"
+        }
+        return if (areNotificationsEnabled()) "granted" else "permanentlyDenied"
+    }
+
+    private fun handleRequestNotificationPermission(result: MethodChannel.Result) {
+        if (hasPostNotificationsPermission()) {
+            result.success(if (areNotificationsEnabled()) "granted" else "permanentlyDenied")
+            return
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            result.success(if (areNotificationsEnabled()) "granted" else "permanentlyDenied")
+            return
+        }
+        if (pendingNotificationPermissionResult != null) {
+            result.error("busy", "A notification permission request is already in progress", null)
+            return
+        }
+        pendingNotificationPermissionResult = result
+        requestedNotificationWithRationale =
+            shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+        requestPermissions(
+            arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+            REQ_CODE_NOTIFICATIONS,
+        )
+    }
+
+    private fun handleNotificationPermissionResult(grantResults: IntArray) {
+        val callback = pendingNotificationPermissionResult ?: return
+        pendingNotificationPermissionResult = null
+        val rationaleBefore = requestedNotificationWithRationale
+        requestedNotificationWithRationale = false
+        if (grantResults.isEmpty()) {
+            callback.success("denied")
+            return
+        }
+        val prefs = getSharedPreferences(PREFS_NOTIFICATIONS, Context.MODE_PRIVATE)
+        val askedBefore = prefs.getBoolean(KEY_NOTIF_ASKED_BEFORE, false)
+        prefs.edit().putBoolean(KEY_NOTIF_ASKED_BEFORE, true).apply()
+        if (hasPostNotificationsPermission()) {
+            callback.success(if (areNotificationsEnabled()) "granted" else "permanentlyDenied")
+            return
+        }
+        val rationaleAfter = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
+        val permanentlyDenied = !rationaleAfter && (rationaleBefore || askedBefore)
+        callback.success(if (permanentlyDenied) "permanentlyDenied" else "denied")
+    }
+
+    private fun ensureNotificationChannel(
+        manager: NotificationManager,
+        channelId: String,
+        isSolarSafety: Boolean,
+    ) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return
+        }
+        if (manager.getNotificationChannel(channelId) != null) {
+            return
+        }
+        val importance = if (isSolarSafety) {
+            NotificationManager.IMPORTANCE_HIGH
+        } else {
+            NotificationManager.IMPORTANCE_DEFAULT
+        }
+        val channel = NotificationChannel(
+            channelId,
+            DEFAULT_NOTIFICATION_CHANNEL_NAME,
+            importance,
+        )
+        manager.createNotificationChannel(channel)
+    }
+
+    @SuppressLint("MissingPermission")
+    @Suppress("DEPRECATION")
+    private fun handleShowNotification(
+        id: String?,
+        title: String?,
+        body: String?,
+        channelId: String?,
+        isSolarSafety: Boolean,
+        result: MethodChannel.Result,
+    ) {
+        if (id.isNullOrEmpty() || title == null || body == null) {
+            result.error("invalid_args", "Missing id, title, or body", null)
+            return
+        }
+        if (!hasPostNotificationsPermission() || !areNotificationsEnabled()) {
+            result.success(false)
+            return
+        }
+        val manager = notificationManager()
+        if (manager == null) {
+            result.success(false)
+            return
+        }
+        val resolvedChannelId = if (channelId.isNullOrEmpty()) {
+            DEFAULT_NOTIFICATION_CHANNEL_ID
+        } else {
+            channelId
+        }
+        ensureNotificationChannel(manager, resolvedChannelId, isSolarSafety)
+
+        val launchIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        } else {
+            PendingIntent.FLAG_UPDATE_CURRENT
+        }
+        val contentIntent = PendingIntent.getActivity(this, 0, launchIntent, pendingFlags)
+
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, resolvedChannelId)
+        } else {
+            Notification.Builder(this)
+                .setPriority(
+                    if (isSolarSafety) Notification.PRIORITY_HIGH else Notification.PRIORITY_DEFAULT,
+                )
+        }
+        val smallIcon = if (applicationInfo.icon != 0) {
+            applicationInfo.icon
+        } else {
+            android.R.drawable.ic_dialog_info
+        }
+        val notification = builder
+            .setSmallIcon(smallIcon)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(Notification.BigTextStyle().bigText(body))
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setAutoCancel(true)
+            .setContentIntent(contentIntent)
+            .build()
+
+        try {
+            manager.notify(id, NOTIFICATION_TAG_ID, notification)
+            result.success(true)
+        } catch (_: SecurityException) {
+            result.success(false)
+        } catch (_: Exception) {
+            result.success(false)
+        }
     }
 
     private fun openAppSettings(): Boolean = try {

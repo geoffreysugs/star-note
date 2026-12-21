@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 完成 T3.10b：Android 原生系統通知通道（`io.starnote/notifications`）
+- **權限與原生實作**：
+  - `android/app/src/main/AndroidManifest.xml` 宣告 `android.permission.POST_NOTIFICATIONS`（Android 13+ 執行期由使用者開啟系統通知時才申請）。
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt` 免外掛實作 `io.starnote/notifications` MethodChannel，支援 `checkPermission`、`requestPermission`（含 `starnote_notifications` `asked_before` 與 rationale 判斷 `permanentlyDenied`、API 24+ `areNotificationsEnabled()`）、`show`（API 26+ 自動建立 `NotificationChannel`，太陽安全通知採 `IMPORTANCE_HIGH` / `PRIORITY_HIGH` 與 `BigTextStyle`，以 `id` 作 tag 避免 hash 碰撞並附點擊回 `MainActivity` 之 `FLAG_IMMUTABLE` `PendingIntent`）、`cancel` 與 `cancelAll`，並於 `onDestroy()` 清理待決回呼。
+- **Dart 封裝與接線**：
+  - 新增 `lib/core/notify/android_notification_dispatcher.dart`（`AndroidNotificationDispatcher` 與 `createPlatformNotificationDispatcher()`），於 `lib/core/notify/notify.dart` 匯出。
+  - `lib/main.dart` 建立 `createPlatformNotificationDispatcher()` 並傳入 `ReminderController(notificationDispatcher: ...)`。
+- **待注意**：Android APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證；Android 實機通知顯示、權限對話框與點擊開啟 App 待後續實機驗收。
+- **測試與驗證**：新增 `test/core/notify/android_notification_dispatcher_test.dart` 7 項 mock MethodChannel 單元測試（不支援停用略過、權限狀態映射、完整 `NotificationPayload` 送出、空 ID 忽略／`cancel`／`cancelAll`、`MissingPluginException` 與 `PlatformException` 降級、平台工廠）。`dart format`、`flutter analyze` 0 問題、`flutter test` 1444/1444 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 處理審查 dc51ea8（補齊雲端同步隱私揭露與自動同步提示、回前景節流、修正 OAuth 測試競態）
 - **問題 1（隱私說明與帳號頁自動同步提示）**：
   - 更新 `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 之 `privacyNoticeNetworkBody`，明確列出登入後雲端同步連線對象 `firestore.googleapis.com`、自動上傳時機（App 啟動、回到前景與資料變更約 30 秒後）、地點／日誌座標模糊化與原始照片不上傳。
