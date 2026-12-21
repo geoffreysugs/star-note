@@ -7,12 +7,34 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cwchar>
 #include <optional>
 #include <string>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "resource.h"
 
 namespace {
+
+constexpr UINT kTrayIconCallbackMessage = WM_APP + 101;
+constexpr UINT kTrayIconId = 1;
+
+void CopyUtf16Truncated(wchar_t* dest, size_t dest_count,
+                        const std::wstring& src) {
+  if (dest == nullptr || dest_count == 0) {
+    return;
+  }
+  const size_t max_units = dest_count - 1;
+  size_t len = (std::min)(src.size(), max_units);
+  // Avoid splitting a UTF-16 surrogate pair at the truncation boundary.
+  if (len > 0 && len < src.size() && IS_HIGH_SURROGATE(src[len - 1])) {
+    --len;
+  }
+  if (len > 0) {
+    wmemcpy(dest, src.data(), len);
+  }
+  dest[len] = L'\0';
+}
 
 bool IsSafeHttpsUrl(const std::string& url) {
   if (url.size() < 9 || url.size() > 2048) {
@@ -290,6 +312,86 @@ bool FlutterWindow::OnCreate() {
         result->Success(flutter::EncodableValue(picked));
       });
 
+  notifications_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(),
+          "io.starnote/notifications",
+          &flutter::StandardMethodCodec::GetInstance());
+  notifications_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() == "checkPermission" ||
+            call.method_name() == "requestPermission") {
+          // Win32 tray balloon notifications do not require a runtime prompt.
+          result->Success(flutter::EncodableValue("granted"));
+          return;
+        }
+        if (call.method_name() == "show") {
+          const auto* map =
+              std::get_if<flutter::EncodableMap>(call.arguments());
+          if (map == nullptr) {
+            result->Error("INVALID_ARGS", "Expected notification payload map");
+            return;
+          }
+          auto read_string = [&](const char* key, std::string& out) -> bool {
+            auto it = map->find(flutter::EncodableValue(key));
+            if (it == map->end()) {
+              return false;
+            }
+            const auto* val = std::get_if<std::string>(&it->second);
+            if (val == nullptr) {
+              return false;
+            }
+            out = *val;
+            return true;
+          };
+          std::string id;
+          std::string title;
+          std::string body;
+          if (!read_string("id", id) || id.empty() ||
+              !read_string("title", title) || !read_string("body", body)) {
+            result->Error("INVALID_ARGS",
+                          "Notification payload requires id, title, and body");
+            return;
+          }
+          bool is_solar_safety = false;
+          auto solar_it = map->find(flutter::EncodableValue("isSolarSafety"));
+          if (solar_it != map->end()) {
+            if (const auto* flag = std::get_if<bool>(&solar_it->second)) {
+              is_solar_safety = *flag;
+            }
+          }
+          const bool ok =
+              this->ShowBalloonNotification(id, title, body, is_solar_safety);
+          result->Success(flutter::EncodableValue(ok));
+          return;
+        }
+        if (call.method_name() == "cancel") {
+          std::string id;
+          if (const auto* map =
+                  std::get_if<flutter::EncodableMap>(call.arguments())) {
+            auto it = map->find(flutter::EncodableValue("id"));
+            if (it != map->end()) {
+              if (const auto* val = std::get_if<std::string>(&it->second)) {
+                id = *val;
+              }
+            }
+          }
+          if (!id.empty()) {
+            this->ClearBalloonNotification(true, id);
+          }
+          result->Success();
+          return;
+        }
+        if (call.method_name() == "cancelAll") {
+          this->ClearBalloonNotification(false, "");
+          result->Success();
+          return;
+        }
+        result->NotImplemented();
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -305,6 +407,11 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (notifications_channel_) {
+    notifications_channel_->SetMethodCallHandler(nullptr);
+    notifications_channel_ = nullptr;
+  }
+  RemoveNotifyIcon();
   if (media_channel_) {
     media_channel_->SetMethodCallHandler(nullptr);
     media_channel_ = nullptr;
@@ -343,10 +450,101 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   }
 
   switch (message) {
+    case kTrayIconCallbackMessage:
+      if (LOWORD(lparam) == NIN_BALLOONUSERCLICK) {
+        if (IsIconic(hwnd)) {
+          ShowWindow(hwnd, SW_RESTORE);
+        } else {
+          ShowWindow(hwnd, SW_SHOW);
+        }
+        SetForegroundWindow(hwnd);
+        return 0;
+      }
+      break;
     case WM_FONTCHANGE:
       flutter_controller_->engine()->ReloadSystemFonts();
       break;
   }
 
   return Win32Window::MessageHandler(hwnd, message, wparam, lparam);
+}
+
+bool FlutterWindow::EnsureNotifyIconAdded() {
+  if (notify_icon_added_) {
+    return true;
+  }
+  NOTIFYICONDATAW nid = {};
+  nid.cbSize = sizeof(NOTIFYICONDATAW);
+  nid.hWnd = GetHandle();
+  nid.uID = kTrayIconId;
+  nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+  nid.uCallbackMessage = kTrayIconCallbackMessage;
+  nid.hIcon =
+      LoadIcon(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDI_APP_ICON));
+  CopyUtf16Truncated(nid.szTip, ARRAYSIZE(nid.szTip), L"Star Note");
+  if (!Shell_NotifyIconW(NIM_ADD, &nid)) {
+    return false;
+  }
+  nid.uVersion = NOTIFYICON_VERSION_4;
+  Shell_NotifyIconW(NIM_SETVERSION, &nid);
+  notify_icon_added_ = true;
+  return true;
+}
+
+void FlutterWindow::RemoveNotifyIcon() {
+  if (!notify_icon_added_) {
+    return;
+  }
+  NOTIFYICONDATAW nid = {};
+  nid.cbSize = sizeof(NOTIFYICONDATAW);
+  nid.hWnd = GetHandle();
+  nid.uID = kTrayIconId;
+  Shell_NotifyIconW(NIM_DELETE, &nid);
+  notify_icon_added_ = false;
+  active_notification_id_.clear();
+}
+
+bool FlutterWindow::ShowBalloonNotification(const std::string& id,
+                                            const std::string& title,
+                                            const std::string& body,
+                                            bool is_solar_safety) {
+  if (!EnsureNotifyIconAdded()) {
+    return false;
+  }
+  const std::wstring wide_title = Utf8ToWide(title);
+  const std::wstring wide_body = Utf8ToWide(body);
+  NOTIFYICONDATAW nid = {};
+  nid.cbSize = sizeof(NOTIFYICONDATAW);
+  nid.hWnd = GetHandle();
+  nid.uID = kTrayIconId;
+  nid.uFlags = NIF_INFO;
+  CopyUtf16Truncated(nid.szInfoTitle, ARRAYSIZE(nid.szInfoTitle),
+                     wide_title.empty() ? L"Star Note" : wide_title);
+  CopyUtf16Truncated(nid.szInfo, ARRAYSIZE(nid.szInfo), wide_body);
+  nid.dwInfoFlags =
+      is_solar_safety ? NIIF_WARNING : (NIIF_INFO | NIIF_RESPECT_QUIET_TIME);
+  if (!Shell_NotifyIconW(NIM_MODIFY, &nid)) {
+    return false;
+  }
+  active_notification_id_ = id;
+  return true;
+}
+
+void FlutterWindow::ClearBalloonNotification(bool only_if_active_matches,
+                                             const std::string& id) {
+  if (!notify_icon_added_) {
+    return;
+  }
+  if (only_if_active_matches && active_notification_id_ != id) {
+    return;
+  }
+  NOTIFYICONDATAW nid = {};
+  nid.cbSize = sizeof(NOTIFYICONDATAW);
+  nid.hWnd = GetHandle();
+  nid.uID = kTrayIconId;
+  nid.uFlags = NIF_INFO;
+  nid.szInfoTitle[0] = L'\0';
+  nid.szInfo[0] = L'\0';
+  Shell_NotifyIconW(NIM_MODIFY, &nid);
+  active_notification_id_.clear();
 }

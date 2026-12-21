@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/notify/notify.dart';
@@ -186,9 +188,16 @@ void main() {
     test('createPlatformNotificationDispatcher returns valid backend', () {
       final SystemNotificationDispatcher dispatcher =
           createPlatformNotificationDispatcher();
-      // On desktop/CI host this is UnsupportedNotificationDispatcher.
-      expect(dispatcher, isA<UnsupportedNotificationDispatcher>());
-      expect(dispatcher.isSupported, isFalse);
+      if (Platform.isAndroid) {
+        expect(dispatcher, isA<AndroidNotificationDispatcher>());
+        expect(dispatcher.isSupported, isTrue);
+      } else if (Platform.isWindows) {
+        expect(dispatcher, isA<WindowsNotificationDispatcher>());
+        expect(dispatcher.isSupported, isTrue);
+      } else {
+        expect(dispatcher, isA<UnsupportedNotificationDispatcher>());
+        expect(dispatcher.isSupported, isFalse);
+      }
     });
   });
 }

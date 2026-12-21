@@ -46,6 +46,22 @@ class FlutterWindow : public Win32Window {
   // Platform channel for the journal photo picker (native open-file dialog).
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       media_channel_;
+
+  // Platform channel for Win32 tray balloon notifications.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      notifications_channel_;
+
+  // Whether the tray notification icon is currently registered.
+  bool notify_icon_added_ = false;
+  // Identifier of the most recently shown tray balloon notification.
+  std::string active_notification_id_;
+
+  bool EnsureNotifyIconAdded();
+  void RemoveNotifyIcon();
+  bool ShowBalloonNotification(const std::string& id, const std::string& title,
+                               const std::string& body, bool is_solar_safety);
+  void ClearBalloonNotification(bool only_if_active_matches,
+                                const std::string& id);
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

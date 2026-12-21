@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 完成 T3.10c：Windows 原生系統通知通道（免外掛 `Shell_NotifyIconW`）
+- **Windows 原生實作**：
+  - `windows/runner/flutter_window.h` 與 `flutter_window.cpp` 以純 Win32 `Shell_NotifyIconW`（`NOTIFYICONDATAW`＋`NIF_INFO`、`NOTIFYICON_VERSION_4`）實作 `io.starnote/notifications` MethodChannel，免外掛且不需 Windows 開發人員模式。
+  - 支援 `checkPermission`、`requestPermission`（Win32 系統匣氣球通知免執行期授權，直接回傳 `granted`）、`show`（`isSolarSafety` 使用 `NIIF_WARNING`，一般提醒使用 `NIIF_INFO | NIIF_RESPECT_QUIET_TIME`）、`cancel`（比對目前顯示中通知 ID）與 `cancelAll`。
+  - 新增 `CopyUtf16Truncated` 安全截斷 `szInfoTitle`（63）與 `szInfo`（255）UTF-16 碼元，遇到代理對（surrogate pair）邊界會退回 1 碼元避免切斷字元。
+  - `MessageHandler` 處理 `NIN_BALLOONUSERCLICK` 喚起／還原主視窗並置前；`OnDestroy()` 移除 channel handler 並呼叫 `NIM_DELETE` 清理工作列系統匣圖示。
+- **Dart 封裝與測試**：
+  - 新增 `lib/core/notify/windows_notification_dispatcher.dart`（`WindowsNotificationDispatcher`），於 `lib/core/notify/notify.dart` 匯出，並於 `createPlatformNotificationDispatcher()` 啟用 `Platform.isWindows`。
+  - 新增 `test/core/notify/windows_notification_dispatcher_test.dart` 7 項 mock MethodChannel 單元測試；同步更新 `test/core/notify/android_notification_dispatcher_test.dart` 平台工廠斷言以相容 Windows／Android／Linux CI。
+- **待注意**：Windows 10/11 實機通知彈出、太陽安全警示圖示、專注輔助靜音與點擊喚起視窗待 `T3.10` 由使用者本機驗收。
+- **測試與驗證**：`dart format --output=none --set-exit-if-changed lib/core/notify test/core/notify` 通過、`flutter analyze` 0 問題、`flutter test` 1451/1451 全過、`flutter build windows --debug` 成功（30.8s）。
+
 ## 2026-12-21 — 處理審查 0ccf73d（Android 通知雙固定頻道、頻道名稱多語系與單色狀態列小圖示）
 - **問題 1（兩個固定通知頻道，確保太陽安全通知永遠為 `IMPORTANCE_HIGH`）**：
   - `lib/core/notify/system_notification_dispatcher.dart` 新增 `NotificationPayload.solarSafetyChannelId = 'starnote_solar_safety'`。

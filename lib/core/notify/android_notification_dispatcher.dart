@@ -4,14 +4,19 @@ import 'package:flutter/services.dart'
     show MethodChannel, MissingPluginException, PlatformException;
 
 import 'system_notification_dispatcher.dart';
+import 'windows_notification_dispatcher.dart';
 
 /// Creates the default [SystemNotificationDispatcher] for the current platform.
 ///
 /// - Android: [AndroidNotificationDispatcher] (`io.starnote/notifications`)
-/// - Other platforms: [UnsupportedNotificationDispatcher] (T3.10 covers Windows)
+/// - Windows: [WindowsNotificationDispatcher] (`io.starnote/notifications`)
+/// - Other platforms: [UnsupportedNotificationDispatcher]
 SystemNotificationDispatcher createPlatformNotificationDispatcher() {
   if (Platform.isAndroid) {
     return const AndroidNotificationDispatcher();
+  }
+  if (Platform.isWindows) {
+    return const WindowsNotificationDispatcher();
   }
   return const UnsupportedNotificationDispatcher();
 }
