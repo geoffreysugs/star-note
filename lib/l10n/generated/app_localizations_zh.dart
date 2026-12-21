@@ -4912,7 +4912,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fovSimModeEyepiece => '目鏡';
 
   @override
-  String get fovSimNoOpticsHint => '目前設備尚未填寫口徑與焦距，暫以 400 mm / 80 mm 參考望遠鏡顯示。';
+  String get fovSimNoOpticsHint =>
+      '目前設備尚未填寫焦距或口徑，缺少的部分暫以焦距 400 mm、口徑 80 mm 代入。';
 
   @override
   String get fovSimNoCameraHint => '目前設備尚未設定相機感光元件，暫以全片幅（36×24 mm、5.9 µm）參考。';
@@ -4975,6 +4976,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String fovSimCanvasSemantics(String target, String deg, int stars) {
     return '以 $target 為中心的視野模擬圖，旋轉 $deg 度，顯示 $stars 顆星點';
   }
+
+  @override
+  String get fovSimNorth => '北';
+
+  @override
+  String get fovSimEast => '東';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9884,7 +9891,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get fovSimModeEyepiece => '目鏡';
 
   @override
-  String get fovSimNoOpticsHint => '目前設備尚未填寫口徑與焦距，暫以 400 mm / 80 mm 參考望遠鏡顯示。';
+  String get fovSimNoOpticsHint =>
+      '目前設備尚未填寫焦距或口徑，缺少的部分暫以焦距 400 mm、口徑 80 mm 代入。';
 
   @override
   String get fovSimNoCameraHint => '目前設備尚未設定相機感光元件，暫以全片幅（36×24 mm、5.9 µm）參考。';
@@ -9947,4 +9955,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String fovSimCanvasSemantics(String target, String deg, int stars) {
     return '以 $target 為中心的視野模擬圖，旋轉 $deg 度，顯示 $stars 顆星點';
   }
+
+  @override
+  String get fovSimNorth => '北';
+
+  @override
+  String get fovSimEast => '東';
 }

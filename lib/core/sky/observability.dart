@@ -26,6 +26,7 @@ class TargetPhotometry {
     required this.magnitude,
     this.majorArcmin,
     this.minorArcmin,
+    this.positionAngleDeg,
   });
 
   /// From catalogue columns. V magnitude is preferred; without it, B − 0.8
@@ -37,6 +38,7 @@ class TargetPhotometry {
     double? bmag,
     double? majorArcmin,
     double? minorArcmin,
+    double? positionAngleDeg,
   }) {
     final double? m = vmag ?? (bmag == null ? null : bmag - 0.8);
     if (m == null) return null;
@@ -44,6 +46,7 @@ class TargetPhotometry {
       magnitude: m,
       majorArcmin: majorArcmin,
       minorArcmin: minorArcmin ?? majorArcmin,
+      positionAngleDeg: positionAngleDeg,
     );
   }
 
@@ -53,6 +56,9 @@ class TargetPhotometry {
   /// Major and minor axis, arcminutes; `null` for point sources.
   final double? majorArcmin;
   final double? minorArcmin;
+
+  /// Position angle in degrees East of North, or `null` when unknown.
+  final double? positionAngleDeg;
 
   /// Objects smaller than this are treated as points.
   static const double pointSourceArcmin = 0.3;

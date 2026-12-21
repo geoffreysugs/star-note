@@ -2,6 +2,22 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8c0933f（T5.8 視野模擬：拖曳旋轉邊界、目錄位置角 PA、方位在地化與缺設備文案）
+- **問題 1（中）拖曳旋轉導致 `Slider` 超出 `max: 359` 並可能顯示 `360°`**：
+  - `lib/features/imaging/fov_simulator_page.dart`：`_setRotation` 嚴格保持 `[0, 360)`、`Slider` 改為 `max: 360`，讀數與無障礙語意改用 `_rotationDeg.round() % 360`，避免 359.5°–359.99° 觸發 assert 或顯示 `360°`。
+- **問題 2（中）目標橢圓未套用星表位置角（PA）**：
+  - `lib/core/sky/observability.dart`：`TargetPhotometry` 與 `TargetPhotometry.fromCatalog` 新增 `positionAngleDeg`。
+  - `lib/core/plan/tonight_plan.dart`：`CatalogCandidate.fromDso` 傳入 `positionAngleDeg: row.pa`。
+  - `lib/core/imaging/fov_simulator.dart`：`FovTargetShape.positionAngleDeg` 改為可空 `double?`。
+  - `lib/features/tonight/target_detail_page.dart`：開啟 `FovSimulatorPage` 時帶入 `c.photometry?.positionAngleDeg`。
+  - `lib/features/imaging/fov_canvas.dart`：當 `positionAngleDeg == null` 時以長軸為直徑畫圓，不假設南北向；已知 PA 時依 `-(pa + rotationDeg)` 旋轉橢圓。
+- **問題 3（低）畫布方位 `N`／`E` 硬編碼**：
+  - 三份 ARB 新增 `fovSimNorth`（北／N）與 `fovSimEast`（東／E）並重跑 `flutter gen-l10n`；`FovCanvas` 改以 `northLabel`／`eastLabel` 傳入 `_FovChartPainter`（附 `Fonts.sansFallback`）並納入 `shouldRepaint`。
+- **問題 4（低）缺設備提示順序與部分缺漏語意**：
+  - 三份 ARB 更新 `fovSimNoOpticsHint` 明確標註「焦距 400 mm、口徑 80 mm」及僅代入缺少欄位。
+- **測試與驗證**：`test/features/imaging/fov_simulator_page_test.dart` 補齊從 0° 往左拖曳（含滑鼠 `-0.6 px` 落入 `359.7°`）、`zh_TW` 北／東在地化標籤與 `PA == null` 圓形回退測試；`test/core/plan/tonight_plan_test.dart` 補齊 `CatalogCandidate.fromDso` 帶出與缺漏 `pa` 測試；`test/features/tonight/target_detail_test.dart` 補齊從 `TargetDetailPage` 開啟視野模擬傳遞 PA 測試。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1258/1258）全過。
+- **待注意**：`TargetPhotometry.fromCatalog` 在 `vmag` 與 `bmag` 皆缺時回傳 `null`，連帶略過角大小與 PA，留作後續調整；純 Dart/Flutter 變更無原生更動，APK 由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — T5.8〔簡單〕視野模擬（相機構圖框／目鏡真視野＋目錄星點＋可旋轉）
 - **核心模組**：
   - `lib/core/imaging/fov_simulator.dart`（由 `lib/core/imaging/imaging.dart` 匯出）：

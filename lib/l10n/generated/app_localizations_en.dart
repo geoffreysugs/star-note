@@ -5178,7 +5178,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fovSimNoOpticsHint =>
-      'Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.';
+      'Add a telescope focal length and aperture in Equipment to match your gear. Missing values use a 400 mm focal length / 80 mm aperture reference.';
 
   @override
   String get fovSimNoCameraHint =>
@@ -5244,4 +5244,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String fovSimCanvasSemantics(String target, String deg, int stars) {
     return 'Field-of-view simulation centered on $target, rotated $deg degrees, showing $stars stars';
   }
+
+  @override
+  String get fovSimNorth => 'N';
+
+  @override
+  String get fovSimEast => 'E';
 }

@@ -269,6 +269,8 @@ class _TargetDetailBody extends StatelessWidget {
                             ? FovTargetShape(
                                 majorArcmin: major,
                                 minorArcmin: c.photometry?.minorArcmin,
+                                positionAngleDeg:
+                                    c.photometry?.positionAngleDeg,
                                 label: c.designation,
                               )
                             : null;

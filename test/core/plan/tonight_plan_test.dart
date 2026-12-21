@@ -101,6 +101,43 @@ void main() {
     });
   });
 
+  group('CatalogCandidate.fromDso', () {
+    test('preserves position angle from catalog row', () {
+      const DsoRow withPa = DsoRow(
+        id: 'NGC0224',
+        des: 'NGC 224',
+        messier: 31,
+        type: 'G',
+        con: 'And',
+        ra: 10.6847,
+        dec: 41.2687,
+        vmag: 3.44,
+        maj: 178.0,
+        min: 63.0,
+        pa: 35.0,
+        zhDraft: false,
+      );
+      final CatalogCandidate cWithPa = CatalogCandidate.fromDso(withPa);
+      expect(cWithPa.photometry?.positionAngleDeg, 35.0);
+
+      const DsoRow withoutPa = DsoRow(
+        id: 'NGC1976',
+        des: 'NGC 1976',
+        messier: 42,
+        type: 'HII',
+        con: 'Ori',
+        ra: 83.8221,
+        dec: -5.3911,
+        vmag: 4.0,
+        maj: 85.0,
+        min: 60.0,
+        zhDraft: false,
+      );
+      final CatalogCandidate cWithoutPa = CatalogCandidate.fromDso(withoutPa);
+      expect(cWithoutPa.photometry?.positionAngleDeg, isNull);
+    });
+  });
+
   group('TonightPlanner with bundled catalog and skyglow atlas', () {
     late List<CatalogCandidate> candidates;
     late SkyGlowAtlas atlas;

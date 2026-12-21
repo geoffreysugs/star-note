@@ -192,6 +192,7 @@ class CatalogCandidate {
         bmag: row.bmag,
         majorArcmin: row.maj,
         minorArcmin: row.min,
+        positionAngleDeg: row.pa,
       ),
       messierNumber: row.messier,
       caldwellNumber: row.caldwell,

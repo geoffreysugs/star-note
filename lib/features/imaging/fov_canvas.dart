@@ -17,6 +17,8 @@ class FovCanvas extends StatelessWidget {
     required this.projectedStars,
     required this.rotationDeg,
     required this.semanticsLabel,
+    required this.northLabel,
+    required this.eastLabel,
     super.key,
     this.cameraFov,
     this.eyepieceFov,
@@ -32,6 +34,8 @@ class FovCanvas extends StatelessWidget {
   final EyepieceFov? eyepieceFov;
   final FovTargetShape? targetShape;
   final String semanticsLabel;
+  final String northLabel;
+  final String eastLabel;
 
   /// Optional drag callback delivering horizontal rotation delta in degrees.
   final ValueChanged<double>? onRotationDeltaDeg;
@@ -70,6 +74,8 @@ class FovCanvas extends StatelessWidget {
                   cameraFov: cameraFov,
                   eyepieceFov: eyepieceFov,
                   targetShape: targetShape,
+                  northLabel: northLabel,
+                  eastLabel: eastLabel,
                 ),
               ),
             ),
@@ -90,6 +96,8 @@ class _FovChartPainter extends CustomPainter {
     required this.cameraFov,
     required this.eyepieceFov,
     required this.targetShape,
+    required this.northLabel,
+    required this.eastLabel,
   });
 
   final Palette palette;
@@ -100,6 +108,8 @@ class _FovChartPainter extends CustomPainter {
   final FieldOfView? cameraFov;
   final EyepieceFov? eyepieceFov;
   final FovTargetShape? targetShape;
+  final String northLabel;
+  final String eastLabel;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -131,8 +141,8 @@ class _FovChartPainter extends CustomPainter {
     );
 
     // Cardinal direction indicators (N and E) rotated with sky plane.
-    _paintCardinalTick(canvas, center, chartRadiusPx - 14, 0, 'N');
-    _paintCardinalTick(canvas, center, chartRadiusPx - 14, -90, 'E');
+    _paintCardinalTick(canvas, center, chartRadiusPx - 14, 0, northLabel);
+    _paintCardinalTick(canvas, center, chartRadiusPx - 14, -90, eastLabel);
 
     // Plot catalog stars (faintest first).
     final Paint brightStarPaint = Paint()..color = palette.text;
@@ -156,27 +166,33 @@ class _FovChartPainter extends CustomPainter {
       );
     }
 
-    // Optional target angular extent (ellipse or circle) rotated with sky.
+    // Optional target angular extent (ellipse when PA is known, circle of
+    // major-axis diameter when PA is unknown) rotated with sky.
     final FovTargetShape? target = targetShape;
     if (target != null && target.majorArcmin > 0) {
-      final double majorPx = target.majorArcmin * pxPerArcmin;
-      final double minorPx = math.max(2.0, target.minorArcmin * pxPerArcmin);
-      canvas.save();
-      canvas.translate(center.dx, center.dy);
-      // PA is East of North; on chart East is left (-X), so counter-clockwise
-      // from North corresponds to negative canvas rotation relative to +rotation.
-      final double angleRad =
-          -(target.positionAngleDeg + rotationDeg) * math.pi / 180;
-      canvas.rotate(angleRad);
+      final double majorPx = math.max(2.0, target.majorArcmin * pxPerArcmin);
       final Paint targetPaint = Paint()
         ..color = palette.accent.withValues(alpha: 0.72)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.1;
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset.zero, width: minorPx, height: majorPx),
-        targetPaint,
-      );
-      canvas.restore();
+      final double? pa = target.positionAngleDeg;
+      if (pa == null) {
+        canvas.drawCircle(center, majorPx / 2, targetPaint);
+      } else {
+        final double minorPx = math.max(2.0, target.minorArcmin * pxPerArcmin);
+        canvas.save();
+        canvas.translate(center.dx, center.dy);
+        // PA is East of North; on chart East is left (-X), so
+        // counter-clockwise from North corresponds to negative canvas rotation
+        // relative to +rotation.
+        final double angleRad = -(pa + rotationDeg) * math.pi / 180;
+        canvas.rotate(angleRad);
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset.zero, width: minorPx, height: majorPx),
+          targetPaint,
+        );
+        canvas.restore();
+      }
     }
 
     // Active framing overlay (camera rectangle or eyepiece field stop).
@@ -278,6 +294,7 @@ class _FovChartPainter extends CustomPainter {
         text: label,
         style: TextStyle(
           fontFamily: Fonts.mono,
+          fontFamilyFallback: Fonts.sansFallback,
           fontSize: 11,
           fontWeight: FontWeight.w500,
           color: palette.muted,
@@ -359,5 +376,7 @@ class _FovChartPainter extends CustomPainter {
       oldDelegate.cameraFov != cameraFov ||
       oldDelegate.eyepieceFov != eyepieceFov ||
       oldDelegate.targetShape != targetShape ||
-      oldDelegate.projectedStars != projectedStars;
+      oldDelegate.projectedStars != projectedStars ||
+      oldDelegate.northLabel != northLabel ||
+      oldDelegate.eastLabel != eastLabel;
 }

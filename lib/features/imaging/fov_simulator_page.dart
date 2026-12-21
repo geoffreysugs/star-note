@@ -106,7 +106,10 @@ class _FovSimulatorPageState extends State<FovSimulatorPage> {
   }
 
   void _setRotation(double value) {
-    final double wrapped = ((value % 360) + 360) % 360;
+    double wrapped = ((value % 360) + 360) % 360;
+    if (wrapped >= 360) {
+      wrapped = 0;
+    }
     setState(() {
       _rotationDeg = wrapped;
     });
@@ -187,7 +190,7 @@ class _FovSimulatorPageState extends State<FovSimulatorPage> {
                   : widget.targetShape!.majorArcmin <=
                         eyepieceFov.trueFovArcmin);
 
-        final String degLabel = _rotationDeg.toStringAsFixed(0);
+        final String degLabel = '${_rotationDeg.round() % 360}';
 
         return Scaffold(
           appBar: AppBar(
@@ -245,6 +248,8 @@ class _FovSimulatorPageState extends State<FovSimulatorPage> {
                           cameraFov: cameraFov,
                           eyepieceFov: eyepieceFov,
                           targetShape: widget.targetShape,
+                          northLabel: l10n.fovSimNorth,
+                          eastLabel: l10n.fovSimEast,
                           semanticsLabel: l10n.fovSimCanvasSemantics(
                             widget.targetLabel,
                             degLabel,
@@ -289,7 +294,7 @@ class _FovSimulatorPageState extends State<FovSimulatorPage> {
                       key: const ValueKey<String>('fov-rotation-slider'),
                       value: _rotationDeg,
                       min: 0,
-                      max: 359,
+                      max: 360,
                       onChanged: _setRotation,
                     ),
                     Wrap(

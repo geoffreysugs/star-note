@@ -42,15 +42,15 @@ class FovTargetShape {
   const FovTargetShape({
     required this.majorArcmin,
     double? minorArcmin,
-    this.positionAngleDeg = 0,
+    this.positionAngleDeg,
     this.label,
   }) : minorArcmin = minorArcmin ?? majorArcmin;
 
   final double majorArcmin;
   final double minorArcmin;
 
-  /// Position angle in degrees East of North.
-  final double positionAngleDeg;
+  /// Position angle in degrees East of North, or `null` when unknown.
+  final double? positionAngleDeg;
   final String? label;
 }
 

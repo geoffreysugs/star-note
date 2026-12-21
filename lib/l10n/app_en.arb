@@ -7085,7 +7085,7 @@
   "@fovSimModeEyepiece": {
     "description": "Mode toggle label for circular eyepiece field of view."
   },
-  "fovSimNoOpticsHint": "Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.",
+  "fovSimNoOpticsHint": "Add a telescope focal length and aperture in Equipment to match your gear. Missing values use a 400 mm focal length / 80 mm aperture reference.",
   "@fovSimNoOpticsHint": {
     "description": "Hint shown when the active equipment has no telescope optics configured."
   },
@@ -7179,5 +7179,13 @@
         "type": "int"
       }
     }
+  },
+  "fovSimNorth": "N",
+  "@fovSimNorth": {
+    "description": "Short north cardinal direction label on the field-of-view chart."
+  },
+  "fovSimEast": "E",
+  "@fovSimEast": {
+    "description": "Short east cardinal direction label on the field-of-view chart."
   }
 }

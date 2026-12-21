@@ -17,6 +17,7 @@ import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/imaging/fov_simulator_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
@@ -722,6 +723,88 @@ void main() {
         }
         expect(nonRedPixels, 0);
       });
+    },
+  );
+
+  testWidgets(
+    'opening FOV simulator from TargetDetailPage forwards catalog position angle',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers(level: ExperienceLevel.advanced);
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      const CatalogCandidate m31 = CatalogCandidate(
+        id: 'NGC0224',
+        designation: 'M31',
+        secondaryDesignation: 'NGC 224',
+        englishName: 'Andromeda Galaxy',
+        chineseName: '仙女座星系',
+        category: TargetCategory.galaxy,
+        dsoType: 'G',
+        constellation: 'And',
+        raHours: 0.7123,
+        decDeg: 41.2687,
+        photometry: TargetPhotometry(
+          magnitude: 3.44,
+          majorArcmin: 178,
+          minorArcmin: 63,
+          positionAngleDeg: 35.0,
+        ),
+        messierNumber: 31,
+      );
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: const <CatalogCandidate>[m31],
+      );
+      final PlannedTarget target = plan.targets.first;
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          home: TargetDetailPage(
+            target: target,
+            plan: plan,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final Finder fovButton = find.byKey(
+        const ValueKey<String>('target-detail-fov-button'),
+      );
+      await tester.ensureVisible(fovButton);
+      await tester.pumpAndSettle();
+      await tester.tap(fovButton);
+      await tester.pumpAndSettle();
+
+      final FovSimulatorPage fovPage = tester.widget<FovSimulatorPage>(
+        find.byType(FovSimulatorPage),
+      );
+      expect(fovPage.targetShape, isNotNull);
+      expect(fovPage.targetShape!.positionAngleDeg, 35.0);
     },
   );
 }

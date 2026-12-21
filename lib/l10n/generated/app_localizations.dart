@@ -8990,7 +8990,7 @@ abstract class AppLocalizations {
   /// Hint shown when the active equipment has no telescope optics configured.
   ///
   /// In en, this message translates to:
-  /// **'Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.'**
+  /// **'Add a telescope focal length and aperture in Equipment to match your gear. Missing values use a 400 mm focal length / 80 mm aperture reference.'**
   String get fovSimNoOpticsHint;
 
   /// Hint shown when Camera mode is selected without a configured camera sensor.
@@ -9112,6 +9112,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Field-of-view simulation centered on {target}, rotated {deg} degrees, showing {stars} stars'**
   String fovSimCanvasSemantics(String target, String deg, int stars);
+
+  /// Short north cardinal direction label on the field-of-view chart.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get fovSimNorth;
+
+  /// Short east cardinal direction label on the field-of-view chart.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get fovSimEast;
 }
 
 class _AppLocalizationsDelegate
