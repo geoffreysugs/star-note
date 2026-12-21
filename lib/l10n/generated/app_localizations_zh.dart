@@ -5458,6 +5458,122 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountOAuthPageAlreadyCompleted => '登入已完成，你可以關閉此分頁。';
+
+  @override
+  String get accountSyncHeading => '雲端同步';
+
+  @override
+  String get accountSyncStatusLabel => '同步狀態';
+
+  @override
+  String get accountSyncStatusSynced => '已同步';
+
+  @override
+  String get accountSyncStatusSyncing => '同步中…';
+
+  @override
+  String get accountSyncStatusPending => '有變更等待同步';
+
+  @override
+  String get accountSyncStatusOfflineQueued => '離線中 · 變更已暫存於本機佇列';
+
+  @override
+  String get accountSyncStatusBackoff => '暫時延後 · 等待重試';
+
+  @override
+  String get accountSyncStatusUnauthorized => '登入狀態已失效 · 請重新登入以繼續同步';
+
+  @override
+  String get accountSyncStatusError => '無法完成同步';
+
+  @override
+  String get accountSyncStatusLocalOnly => '本次啟動僅使用本機儲存，無法同步';
+
+  @override
+  String get accountSyncSignedOutNotice =>
+      '未登入時不會進行雲端同步。你儲存的觀測地點、設備與觀測日誌皆完整保留在這台裝置上。';
+
+  @override
+  String get accountSyncLastSyncedLabel => '上次同步';
+
+  @override
+  String get accountSyncLastSyncedNever => '尚未同步';
+
+  @override
+  String get accountSyncPendingLabel => '待同步筆數';
+
+  @override
+  String get accountSyncPendingNone => '無';
+
+  @override
+  String accountSyncPendingCount(int count) {
+    return '$count 筆待同步';
+  }
+
+  @override
+  String get accountSyncOfflineQueueHint => '變更已安全寫入本機資料庫，待連上網路並同步後即會上傳。';
+
+  @override
+  String accountSyncRetryHint(String time) {
+    return '建議重試時間約 $time，你也可以隨時手動立即同步。';
+  }
+
+  @override
+  String accountSyncSummaryResult(int pulled, int pushed) {
+    return '已拉取 $pulled 筆 · 已推送 $pushed 筆';
+  }
+
+  @override
+  String get accountSyncSummaryUpToDate => '已完成檢查 · 與雲端一致';
+
+  @override
+  String get accountSyncNowButton => '立即同步';
+
+  @override
+  String get accountSyncNowBusyButton => '同步中…';
+
+  @override
+  String get accountSyncErrorOffline => '無法連線至同步伺服器，本機變更已安全排入離線佇列。';
+
+  @override
+  String get accountSyncErrorRateLimited => '已達伺服器請求速率上限，請稍候再試。';
+
+  @override
+  String get accountSyncErrorUnauthorized => '無法驗證登入工作階段，請重新登入以恢復同步。';
+
+  @override
+  String get accountSyncErrorServer => '同步服務暫時異常，請稍後再試。';
+
+  @override
+  String get accountSyncErrorInvalidData => '部分雲端資料格式無法辨識，本機資料未受影響。';
+
+  @override
+  String get accountSyncPrivacyLabel => '地點座標精度';
+
+  @override
+  String accountSyncPrivacyFuzzed(String precision) {
+    return '上傳前模糊至 $precision';
+  }
+
+  @override
+  String get accountSyncPrivacyExact => '上傳精確座標';
+
+  @override
+  String get accountSyncPrivacyManageButton => '隱私設定';
+
+  @override
+  String get accountSyncThumbnailsTitle => '同步日誌照片縮圖';
+
+  @override
+  String get accountSyncThumbnailsDesc =>
+      '預設關閉。原始照片永遠只留在本機；開啟後僅會同步 64 KiB 以內的小圖。';
+
+  @override
+  String get accountSyncQuotaHeading => '免費額度用量提醒';
+
+  @override
+  String get accountSyncQuotaBody =>
+      'Firebase Spark 免費方案每日提供 50,000 次讀取、20,000 次寫入與 1 GiB 儲存空間。一般個人觀測清單與日誌只會用掉極小比例；開啟照片縮圖會增加讀取與空間用量。若達每日上限，同步會暫停直到額度重置，本機資料不受影響。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10913,4 +11029,120 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountOAuthPageAlreadyCompleted => '登入已完成，你可以關閉此分頁。';
+
+  @override
+  String get accountSyncHeading => '雲端同步';
+
+  @override
+  String get accountSyncStatusLabel => '同步狀態';
+
+  @override
+  String get accountSyncStatusSynced => '已同步';
+
+  @override
+  String get accountSyncStatusSyncing => '同步中…';
+
+  @override
+  String get accountSyncStatusPending => '有變更等待同步';
+
+  @override
+  String get accountSyncStatusOfflineQueued => '離線中 · 變更已暫存於本機佇列';
+
+  @override
+  String get accountSyncStatusBackoff => '暫時延後 · 等待重試';
+
+  @override
+  String get accountSyncStatusUnauthorized => '登入狀態已失效 · 請重新登入以繼續同步';
+
+  @override
+  String get accountSyncStatusError => '無法完成同步';
+
+  @override
+  String get accountSyncStatusLocalOnly => '本次啟動僅使用本機儲存，無法同步';
+
+  @override
+  String get accountSyncSignedOutNotice =>
+      '未登入時不會進行雲端同步。你儲存的觀測地點、設備與觀測日誌皆完整保留在這台裝置上。';
+
+  @override
+  String get accountSyncLastSyncedLabel => '上次同步';
+
+  @override
+  String get accountSyncLastSyncedNever => '尚未同步';
+
+  @override
+  String get accountSyncPendingLabel => '待同步筆數';
+
+  @override
+  String get accountSyncPendingNone => '無';
+
+  @override
+  String accountSyncPendingCount(int count) {
+    return '$count 筆待同步';
+  }
+
+  @override
+  String get accountSyncOfflineQueueHint => '變更已安全寫入本機資料庫，待連上網路並同步後即會上傳。';
+
+  @override
+  String accountSyncRetryHint(String time) {
+    return '建議重試時間約 $time，你也可以隨時手動立即同步。';
+  }
+
+  @override
+  String accountSyncSummaryResult(int pulled, int pushed) {
+    return '已拉取 $pulled 筆 · 已推送 $pushed 筆';
+  }
+
+  @override
+  String get accountSyncSummaryUpToDate => '已完成檢查 · 與雲端一致';
+
+  @override
+  String get accountSyncNowButton => '立即同步';
+
+  @override
+  String get accountSyncNowBusyButton => '同步中…';
+
+  @override
+  String get accountSyncErrorOffline => '無法連線至同步伺服器，本機變更已安全排入離線佇列。';
+
+  @override
+  String get accountSyncErrorRateLimited => '已達伺服器請求速率上限，請稍候再試。';
+
+  @override
+  String get accountSyncErrorUnauthorized => '無法驗證登入工作階段，請重新登入以恢復同步。';
+
+  @override
+  String get accountSyncErrorServer => '同步服務暫時異常，請稍後再試。';
+
+  @override
+  String get accountSyncErrorInvalidData => '部分雲端資料格式無法辨識，本機資料未受影響。';
+
+  @override
+  String get accountSyncPrivacyLabel => '地點座標精度';
+
+  @override
+  String accountSyncPrivacyFuzzed(String precision) {
+    return '上傳前模糊至 $precision';
+  }
+
+  @override
+  String get accountSyncPrivacyExact => '上傳精確座標';
+
+  @override
+  String get accountSyncPrivacyManageButton => '隱私設定';
+
+  @override
+  String get accountSyncThumbnailsTitle => '同步日誌照片縮圖';
+
+  @override
+  String get accountSyncThumbnailsDesc =>
+      '預設關閉。原始照片永遠只留在本機；開啟後僅會同步 64 KiB 以內的小圖。';
+
+  @override
+  String get accountSyncQuotaHeading => '免費額度用量提醒';
+
+  @override
+  String get accountSyncQuotaBody =>
+      'Firebase Spark 免費方案每日提供 50,000 次讀取、20,000 次寫入與 1 GiB 儲存空間。一般個人觀測清單與日誌只會用掉極小比例；開啟照片縮圖會增加讀取與空間用量。若達每日上限，同步會暫停直到額度重置，本機資料不受影響。';
 }

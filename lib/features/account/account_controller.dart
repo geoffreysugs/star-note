@@ -351,10 +351,12 @@ class AccountController extends ChangeNotifier {
 
   /// Ensures the active session has a fresh ID token, refreshing if needed.
   ///
-  /// Concurrent calls while a refresh is already in flight share the same
-  /// request. Transient errors (such as being offline) keep the existing
+  /// When [force] is `true` (for example after an HTTP 401 from Firestore),
+  /// refreshes the token even if it has not yet reached its local expiry
+  /// timestamp. Concurrent calls while a refresh is already in flight share the
+  /// same request. Transient errors (such as being offline) keep the existing
   /// session intact without surfacing an error banner.
-  Future<AccountResult<AuthSession>> ensureFreshSession() {
+  Future<AccountResult<AuthSession>> ensureFreshSession({bool force = false}) {
     final AuthSession? current = _session;
     if (current == null) {
       return Future<AccountResult<AuthSession>>.value(
@@ -363,7 +365,7 @@ class AccountController extends ChangeNotifier {
         ),
       );
     }
-    if (!current.isExpiredAt(_nowUtc())) {
+    if (!force && !current.isExpiredAt(_nowUtc())) {
       return Future<AccountResult<AuthSession>>.value(
         AccountSuccess<AuthSession>(current),
       );

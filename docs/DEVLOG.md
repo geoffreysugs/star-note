@@ -2,6 +2,28 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 完成 T3.8b：雲端同步控制介面與帳號整合
+- **雲端同步控制層與帳號整合**（`lib/features/account/sync_controller.dart`、`account_controller.dart`）：
+  - 新增 `SyncController` 與 `SyncScope`，串接 `AccountController`、`PrivacyController`（即時套用 T3.6 `PrivacySyncTransform` 座標模糊化）、`UserDatabase` 與 `SyncRemote`（未設定 Firebase 或記憶體階段時維持離線不啟用）。
+  - 新增 `AccountControllerTokenProvider` 實作 `SyncAuthTokenProvider`，並將 `AccountController.ensureFreshSession({bool force = false})` 擴充支援 HTTP 401 強制換發，與帳號頁背景更新共用同一條 `_pendingRefresh` 序列化佇列與撤銷登出邏輯。
+  - 新增 `FileSyncThumbnailStore` 實作 `SyncThumbnailStore`，以 `JournalMediaStore` 存取本機日誌縮圖：預設關閉，僅於使用者主動開啟且檔案 ≤ 64 KiB 時才上傳（原圖永不離機），下載縮圖以原子寫入存進 `journal_media/thumb_*` 並過濾路徑字元；開關偏好存於 `local.sync.photo_thumbnails_v1`（本機專屬不同步）。
+  - `LocalSyncAdapter.touchJournalEntriesWithAttachments` 與 `SyncEngine.requeueJournalThumbnails`：使用者將縮圖同步由關閉切為開啟時，為含附件之有效日誌更新 `updatedAt` 以於下次同步贏得 LWW 並上傳縮圖。
+  - 監聽 `AccountController`：登出或切換帳號時立即停止同步、清除 `local.sync.*` 同步游標與狀態（若同步進行中則於回傳後丟棄過時結果並清理），**本機 `user.sqlite` 所有地點／設備／日誌資料完整保留**。
+- **帳號頁雲端同步介面與 App 接線**（`lib/features/account/account_page.dart`、`lib/app.dart`、`lib/main.dart`）：
+  - `AccountPage` 於已登入區塊新增「雲端同步」帳本面板（`_SyncSection`）：顯示同步狀態（已同步／同步中／待同步／離線佇列／延後重試／憑證過期／錯誤）、上次同步當地時間（等寬數字）、待同步筆數與離線佇列／重試提示、最近一次拉取／推送摘要、手動「立即同步」按鈕、目前地點座標模糊精度摘要與前往 `PrivacyPage` 捷徑、可選日誌縮圖同步開關、Firebase Spark 免費方案額度用量提醒；未登入時顯示已暫停同步且本機資料保留提示，未設定 Firebase 時維持平實離線模式面板。
+  - `lib/main.dart` 於 `userDb != null && firebaseConfig != null` 時接線 `FirestoreSyncRemote` 與 `FileSyncThumbnailStore`，並設定 `onRemoteDataApplied` 於拉取遠端資料後自動重載 `sites`、`equipment`、`display`、`journal`、`privacy`、`minorBodies`。
+- **多語系**：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 補齊 35 組 `accountSync*` 鍵並重新執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，帳本標籤／數值／分隔線層次清楚
+  - [x] 僅使用單一黃銅強調色（`p.accent`），語意色限 `p.good`（已同步）與 `p.signal`（錯誤／登出）
+  - [x] 無純裝飾元素、無 emoji、無漸層與陰影、沿用 1px `p.rule` 細線與 `AppTheme.radius`
+  - [x] 時間戳與待同步／拉推筆數皆採 `IBM Plex Mono` 等寬數字
+  - [x] 文案平實具體、無驚嘆號
+  - [x] 紅光模式逐像素驗證通過（`AccountPage` 含完整同步面板零綠藍像素）
+  - [x] 360dp 寬度 145% 字級（中英雙語）與 1440px 桌機寬度皆零溢位
+- **測試與驗證**：新增 `test/features/account/sync_controller_test.dart` 共 11 項測試（離線未設定、座標模糊推送與本機精確保留＋精度收緊重排、拉取重載回呼、離線／限流／過期狀態、登出與同步中登出保留本機資料、64 KiB 縮圖上限與偏好持久化、`AccountControllerTokenProvider`、`AccountPage` 完整互動與 `MemorySyncRemote`、360dp 145% 中英與 1440px 零溢位、紅光逐像素零綠藍）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1406/1406）全過、`flutter build windows --debug` 成功。
+- **待注意**：`T3.8` 實機部署規則與雙裝置同步驗證維持 `[!]`（等 B5 使用者設定 Firebase）。下一輪主線任務為 `T3.10a〔簡單〕`（系統通知抽象層、提醒派送橋接與排程去重）。
+
 ## 2026-12-21 — GitHub CI 在 Linux 連續失敗〔除錯:Claude〕
 - 原因：`firebase_config_test.dart` 用 `C:/app-data/star-note` 當儲存資料夾，再檢查候選路徑都是絕對路徑。`C:/…` 在 Windows 是絕對路徑，在 GitHub CI 的 Linux 不是，所以本機健康檢查全過、CI 從 12-21 08:00 UTC 起每次都失敗。改用 `Directory.systemTemp` 底下的路徑，兩個平台都是絕對路徑。
 - 較早的失敗：12-20 是 `dart format`（已由健康檢查自動排版處理），12-21 02:39 是 analyze 的一則 info（之後的 commit 已修掉）。

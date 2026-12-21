@@ -1,0 +1,597 @@
+import 'dart:async' show unawaited;
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/account/account.dart';
+import '../../core/privacy/privacy.dart';
+import '../../core/store/preference_store.dart';
+import '../../core/store/user_database.dart';
+import '../../core/sync/sync.dart';
+import '../journal/journal_media.dart';
+import '../privacy/privacy_controller.dart';
+import 'account_controller.dart';
+
+/// Device-local preference key for opt-in journal photo thumbnail sync.
+///
+/// Uses the `local.` prefix so the toggle stays per-device and is excluded from
+/// cloud synchronization.
+const String _syncPhotoThumbnailsKey =
+    '${PreferenceKeys.localPrefix}sync.photo_thumbnails_v1';
+
+/// [SyncAuthTokenProvider] backed directly by [AccountController], sharing its
+/// serialized token refresh queue and session revocation handling.
+class AccountControllerTokenProvider implements SyncAuthTokenProvider {
+  const AccountControllerTokenProvider({required this.accountController});
+
+  final AccountController accountController;
+
+  @override
+  Future<SyncAuthCredentials?> getCredentials({
+    bool forceRefresh = false,
+  }) async {
+    if (!accountController.isSignedIn) {
+      return null;
+    }
+    final AccountResult<AuthSession> result = await accountController
+        .ensureFreshSession(force: forceRefresh);
+    switch (result) {
+      case AccountSuccess<AuthSession>(:final AuthSession value):
+        return SyncAuthCredentials(uid: value.user.uid, idToken: value.idToken);
+      case AccountFailure<AuthSession>(:final AccountError error):
+        throw SyncRemoteException(
+          _mapAccountError(error.code),
+          'token refresh failed (${error.code.name})',
+        );
+    }
+  }
+
+  static SyncErrorKind _mapAccountError(AccountErrorCode code) {
+    return switch (code) {
+      AccountErrorCode.networkError => SyncErrorKind.offline,
+      AccountErrorCode.tooManyRequests => SyncErrorKind.rateLimited,
+      AccountErrorCode.serviceError => SyncErrorKind.serverError,
+      AccountErrorCode.sessionExpired ||
+      AccountErrorCode.userDisabled ||
+      AccountErrorCode.notConfigured ||
+      AccountErrorCode.invalidCredentials => SyncErrorKind.unauthorized,
+      _ => SyncErrorKind.unauthorized,
+    };
+  }
+}
+
+/// File-backed [SyncThumbnailStore] storing optional synced thumbnails inside
+/// [JournalMediaStore.mediaDirectory].
+///
+/// Only local images already within `maxBytes` (default 64 KiB) are uploaded so
+/// full-resolution observing photos never leave the device.
+class FileSyncThumbnailStore implements SyncThumbnailStore {
+  FileSyncThumbnailStore(this.mediaStore, {DateTime Function()? nowUtc})
+    : _nowUtc = nowUtc ?? _defaultNowUtc;
+
+  static DateTime _defaultNowUtc() => DateTime.now().toUtc();
+
+  final JournalMediaStore mediaStore;
+  final DateTime Function() _nowUtc;
+
+  static const Map<String, String> _extToMime = <String, String>{
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'png': 'image/png',
+    'webp': 'image/webp',
+    'gif': 'image/gif',
+    'bmp': 'image/bmp',
+  };
+
+  static const Map<String, String> _mimeToExt = <String, String>{
+    'image/jpeg': 'jpg',
+    'image/jpg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/gif': 'gif',
+    'image/bmp': 'bmp',
+  };
+
+  static String _safeToken(String raw) {
+    final String cleaned = raw.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+    if (cleaned.length <= 48) {
+      return cleaned;
+    }
+    return cleaned.substring(0, 48);
+  }
+
+  String _baseFileName(String entryId, String attachmentId) =>
+      'thumb_${_safeToken(entryId)}_${_safeToken(attachmentId)}';
+
+  @override
+  Future<SyncThumbnail?> readLocalThumbnail({
+    required String entryId,
+    required String attachmentId,
+    required String localPath,
+    required int maxBytes,
+  }) async {
+    final String ext = JournalMediaStore.extensionOf(localPath);
+    final String? mime = _extToMime[ext];
+    if (mime == null) {
+      return null;
+    }
+    final File file = mediaStore.resolve(localPath);
+    try {
+      if (!file.existsSync()) {
+        return null;
+      }
+      final int length = await file.length();
+      if (length <= 0 || length > maxBytes) {
+        return null;
+      }
+      final Uint8List bytes = await file.readAsBytes();
+      if (bytes.isEmpty || bytes.length > maxBytes) {
+        return null;
+      }
+      return SyncThumbnail(
+        entryId: entryId,
+        attachmentId: attachmentId,
+        bytes: bytes,
+        mimeType: mime,
+        updatedAtMs: _nowUtc().toUtc().millisecondsSinceEpoch,
+      );
+    } on FileSystemException {
+      return null;
+    }
+  }
+
+  @override
+  Future<String?> writeRemoteThumbnail(SyncThumbnail thumbnail) async {
+    final String? ext = _mimeToExt[thumbnail.mimeType.trim().toLowerCase()];
+    if (ext == null) {
+      return null;
+    }
+    final String fileName =
+        '${_baseFileName(thumbnail.entryId, thumbnail.attachmentId)}.$ext';
+    final Directory dir = mediaStore.mediaDirectory;
+    final File target = File('${dir.path}${Platform.pathSeparator}$fileName');
+    final File partial = File('${target.path}.part');
+    try {
+      await dir.create(recursive: true);
+      await partial.writeAsBytes(thumbnail.bytes, flush: true);
+      if (target.existsSync()) {
+        await target.delete();
+      }
+      await partial.rename(target.path);
+      return '${JournalMediaStore.folderName}/$fileName';
+    } on FileSystemException {
+      try {
+        if (partial.existsSync()) {
+          await partial.delete();
+        }
+      } on FileSystemException {
+        // Best-effort cleanup of temp file.
+      }
+      return null;
+    }
+  }
+
+  @override
+  Future<bool> hasLocalThumbnail({
+    required String entryId,
+    required String attachmentId,
+  }) async {
+    final String base = _baseFileName(entryId, attachmentId);
+    final Directory dir = mediaStore.mediaDirectory;
+    for (final String ext in const <String>[
+      'jpg',
+      'png',
+      'webp',
+      'gif',
+      'bmp',
+    ]) {
+      final File f = File('${dir.path}${Platform.pathSeparator}$base.$ext');
+      if (f.existsSync()) {
+        return true;
+      }
+    }
+    return false;
+  }
+}
+
+/// High-level cloud sync status rendered on `AccountPage`.
+enum SyncUiStatus {
+  /// Firebase or local database is not configured; app runs offline only.
+  unconfigured,
+
+  /// Firebase is configured, but no user is signed in.
+  signedOut,
+
+  /// Sync is currently in progress.
+  syncing,
+
+  /// Signed in and synced with zero pending local changes.
+  synced,
+
+  /// Signed in with pending local changes waiting to sync (or never synced).
+  pending,
+
+  /// Last sync could not reach the server; local changes are safely queued.
+  offlineQueued,
+
+  /// Waiting for a retry backoff window after a transient error or rate limit.
+  backoff,
+
+  /// Session expired or unauthorized; user should sign in again.
+  unauthorized,
+
+  /// Non-offline sync error occurred.
+  error,
+}
+
+/// Orchestrates cloud synchronization between [UserDatabase], [SyncEngine],
+/// [PrivacyController] (coordinate fuzzing), and [AccountController].
+class SyncController extends ChangeNotifier {
+  SyncController({
+    required this.accountController,
+    required this.privacyController,
+    UserDatabase? userDatabase,
+    this.remote,
+    PreferenceStore? preferences,
+    this.thumbnailStore,
+    this.onRemoteDataApplied,
+    DateTime Function()? nowUtc,
+  }) : _userDatabase = userDatabase,
+       _preferences =
+           preferences ??
+           (userDatabase == null
+               ? MemoryPreferenceStore()
+               : DatabasePreferenceStore(userDatabase)),
+       _nowUtc = nowUtc ?? _defaultNowUtc {
+    _observedUid = accountController.user?.uid;
+    accountController.addListener(_onAccountChanged);
+    privacyController.addListener(_onPrivacyChanged);
+    _rebuildEngine();
+  }
+
+  static DateTime _defaultNowUtc() => DateTime.now().toUtc();
+
+  final AccountController accountController;
+  final PrivacyController privacyController;
+  final UserDatabase? _userDatabase;
+  final SyncRemote? remote;
+  final PreferenceStore _preferences;
+  final SyncThumbnailStore? thumbnailStore;
+
+  /// Invoked after a sync pass pulls one or more remote records into
+  /// [UserDatabase] so in-memory feature controllers can reload their views.
+  final Future<void> Function()? onRemoteDataApplied;
+
+  final DateTime Function() _nowUtc;
+
+  SyncEngine? _engine;
+  String? _observedUid;
+  bool _loaded = false;
+  bool _syncing = false;
+  bool _syncPhotoThumbnails = false;
+  bool _pendingResetAfterSync = false;
+  bool _disposed = false;
+  SyncStateSnapshot? _snapshot;
+  SyncResult? _lastResult;
+
+  void _safeNotify() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
+
+  void _rebuildEngine() {
+    final UserDatabase? db = _userDatabase;
+    final SyncRemote? activeRemote = remote;
+    if (db == null || activeRemote == null) {
+      _engine = null;
+      return;
+    }
+    _engine = SyncEngine(
+      db: db,
+      remote: activeRemote,
+      options: SyncOptions(syncPhotoThumbnails: _syncPhotoThumbnails),
+      thumbnailStore: thumbnailStore,
+      transform: privacyController.syncTransform,
+      clock: _nowUtc,
+    );
+  }
+
+  /// Whether cloud sync is wired to both a local database and a remote backend
+  /// with Firebase configured.
+  bool get isAvailable =>
+      accountController.isConfigured && _userDatabase != null && remote != null;
+
+  /// Whether an account session is currently active.
+  bool get isSignedIn => accountController.isSignedIn;
+
+  /// Whether [load] has completed at least once.
+  bool get isLoaded => _loaded;
+
+  /// Whether a sync run is currently in flight.
+  bool get isSyncing => _syncing;
+
+  /// Whether optional journal photo thumbnail sync (<= 64 KiB) is enabled.
+  /// Defaults to `false`.
+  bool get syncPhotoThumbnails => _syncPhotoThumbnails;
+
+  /// Current effective coordinate precision applied to outbound sync payloads.
+  CoordinatePrecision get effectiveSyncPrecision =>
+      privacyController.settings.effectiveSyncPrecision;
+
+  /// Latest inspected metadata snapshot from [SyncEngine], if available.
+  SyncStateSnapshot? get snapshot => _snapshot;
+
+  /// Most recent [SyncResult] from [syncNow], cleared on sign-out.
+  SyncResult? get lastResult => _lastResult;
+
+  /// Timestamp of the last completed sync in UTC, or `null` if never synced.
+  DateTime? get lastSyncedAtUtc => _snapshot?.lastSyncedAtUtc;
+
+  /// Number of local records waiting to be pushed on the next sync.
+  int get pendingCount => _snapshot?.pendingCount ?? 0;
+
+  /// Next retry timestamp when exponential backoff is active.
+  DateTime? get nextRetryAtUtc =>
+      _lastResult?.nextRetryAtUtc ?? _snapshot?.nextRetryAtUtc;
+
+  /// Most recent error kind persisted or returned by [SyncEngine].
+  SyncErrorKind? get lastErrorKind {
+    final SyncResult? result = _lastResult;
+    if (result != null) {
+      return switch (result.status) {
+        SyncStatus.success || SyncStatus.alreadyRunning => null,
+        SyncStatus.offline => SyncErrorKind.offline,
+        SyncStatus.timeout => SyncErrorKind.timeout,
+        SyncStatus.rateLimited => SyncErrorKind.rateLimited,
+        SyncStatus.unauthorized => SyncErrorKind.unauthorized,
+        SyncStatus.serverError => SyncErrorKind.serverError,
+        SyncStatus.invalidData => SyncErrorKind.invalidData,
+        SyncStatus.backoff => _snapshot?.lastErrorKind,
+        SyncStatus.unknown => SyncErrorKind.unknown,
+      };
+    }
+    return _snapshot?.lastErrorKind;
+  }
+
+  /// Derived UI status for rendering the sync ledger on `AccountPage`.
+  SyncUiStatus get uiStatus {
+    if (!isAvailable) {
+      return SyncUiStatus.unconfigured;
+    }
+    if (!isSignedIn) {
+      return SyncUiStatus.signedOut;
+    }
+    if (_syncing) {
+      return SyncUiStatus.syncing;
+    }
+    final SyncErrorKind? err = lastErrorKind;
+    if (err == SyncErrorKind.unauthorized) {
+      return SyncUiStatus.unauthorized;
+    }
+    if (err == SyncErrorKind.offline || err == SyncErrorKind.timeout) {
+      return SyncUiStatus.offlineQueued;
+    }
+    if (err == SyncErrorKind.rateLimited) {
+      return SyncUiStatus.backoff;
+    }
+    if (err != null) {
+      return SyncUiStatus.error;
+    }
+    final DateTime? retryAt = nextRetryAtUtc;
+    if (retryAt != null && retryAt.isAfter(_nowUtc())) {
+      return SyncUiStatus.backoff;
+    }
+    if (pendingCount > 0 || lastSyncedAtUtc == null) {
+      return SyncUiStatus.pending;
+    }
+    return SyncUiStatus.synced;
+  }
+
+  /// Loads persisted local sync preferences and inspects current pending state.
+  Future<void> load() async {
+    try {
+      final bool? storedThumb = await _preferences.getBool(
+        _syncPhotoThumbnailsKey,
+      );
+      _syncPhotoThumbnails = storedThumb ?? false;
+      _rebuildEngine();
+      if (isAvailable && isSignedIn) {
+        await _inspectInternal();
+      }
+    } on Object {
+      // Fall back safely to defaults.
+    } finally {
+      _loaded = true;
+      _safeNotify();
+    }
+  }
+
+  /// Refreshes [snapshot] (pending count, last synced time, retry state) from
+  /// the local database without contacting the remote.
+  Future<void> refreshState() async {
+    if (_disposed || !isAvailable || !isSignedIn) {
+      return;
+    }
+    try {
+      await _inspectInternal();
+    } on Object {
+      // Ignore transient DB inspection failures.
+    } finally {
+      _safeNotify();
+    }
+  }
+
+  Future<void> _inspectInternal() async {
+    final SyncEngine? engine = _engine;
+    if (engine == null) {
+      return;
+    }
+    _snapshot = await engine.inspectState();
+  }
+
+  /// Toggles optional journal photo thumbnail synchronization (<= 64 KiB).
+  ///
+  /// Saved strictly locally under `local.sync.photo_thumbnails_v1`.
+  Future<void> setSyncPhotoThumbnails(bool enabled) async {
+    if (_syncPhotoThumbnails == enabled || _syncing) {
+      return;
+    }
+    _syncPhotoThumbnails = enabled;
+    _rebuildEngine();
+    _safeNotify();
+    try {
+      await _preferences.setBool(_syncPhotoThumbnailsKey, enabled);
+    } on Object {
+      // Keep in-memory choice even if persistence fails.
+    }
+    if (enabled && isAvailable && isSignedIn) {
+      try {
+        await _engine?.requeueJournalThumbnails();
+      } on Object {
+        // Best-effort requeue; toggle remains saved.
+      }
+    }
+    if (isAvailable && isSignedIn) {
+      await refreshState();
+    }
+  }
+
+  /// Runs a manual pull-then-push sync pass immediately (bypassing backoff).
+  ///
+  /// Returns `null` when sync is unavailable, signed out, or already running.
+  Future<SyncResult?> syncNow() async {
+    if (_disposed || !isAvailable || !isSignedIn || _syncing) {
+      return null;
+    }
+    final SyncEngine? engine = _engine;
+    if (engine == null) {
+      return null;
+    }
+    final String? startUid = accountController.user?.uid;
+    if (startUid == null) {
+      return null;
+    }
+
+    _syncing = true;
+    _safeNotify();
+
+    try {
+      final SyncResult result = await engine.sync(force: true);
+      if (_disposed) {
+        return result;
+      }
+
+      // If the user signed out or switched accounts while sync was in flight,
+      // discard the stale result and clear sync metadata without touching local
+      // user data.
+      if (_pendingResetAfterSync || accountController.user?.uid != startUid) {
+        _pendingResetAfterSync = false;
+        await _resetMetadataOnly();
+        return result;
+      }
+
+      _lastResult = result;
+      await _inspectInternal();
+
+      if (result.pulledCount > 0 && onRemoteDataApplied != null) {
+        try {
+          await onRemoteDataApplied!();
+        } on Object {
+          // Reload failures do not negate the completed sync.
+        }
+      }
+
+      return result;
+    } finally {
+      _syncing = false;
+      _safeNotify();
+    }
+  }
+
+  void _onAccountChanged() {
+    if (_disposed) {
+      return;
+    }
+    final String? nextUid = accountController.user?.uid;
+    final String? prevUid = _observedUid;
+    _observedUid = nextUid;
+
+    if (prevUid != null && nextUid != prevUid) {
+      // Signed out or switched to a different account: stop syncing and clear
+      // sync metadata while preserving all local user data.
+      _lastResult = null;
+      _snapshot = null;
+      if (_syncing) {
+        _pendingResetAfterSync = true;
+      } else {
+        unawaited(_resetMetadataOnly(reloadAfter: nextUid != null));
+      }
+      _safeNotify();
+      return;
+    }
+
+    if (prevUid == null && nextUid != null) {
+      _lastResult = null;
+      unawaited(refreshState());
+    }
+    _safeNotify();
+  }
+
+  void _onPrivacyChanged() {
+    if (_disposed) {
+      return;
+    }
+    if (isAvailable && isSignedIn && !_syncing) {
+      unawaited(refreshState());
+    }
+    _safeNotify();
+  }
+
+  Future<void> _resetMetadataOnly({bool reloadAfter = false}) async {
+    final SyncEngine? engine = _engine;
+    _lastResult = null;
+    _snapshot = null;
+    if (engine != null) {
+      try {
+        await engine.resetSyncState();
+      } on Object {
+        // Best-effort cleanup of sync cursors/fingerprints.
+      }
+    }
+    if (reloadAfter && !_disposed && isAvailable && isSignedIn) {
+      await refreshState();
+    } else {
+      _safeNotify();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    accountController.removeListener(_onAccountChanged);
+    privacyController.removeListener(_onPrivacyChanged);
+    super.dispose();
+  }
+}
+
+/// Exposes [SyncController] to descendants.
+class SyncScope extends InheritedNotifier<SyncController> {
+  const SyncScope({
+    required SyncController controller,
+    required super.child,
+    super.key,
+  }) : super(notifier: controller);
+
+  static SyncController of(BuildContext context) {
+    final SyncScope? scope = context
+        .dependOnInheritedWidgetOfExactType<SyncScope>();
+    assert(scope != null, 'SyncScope not found in widget tree');
+    return scope!.notifier!;
+  }
+
+  static SyncController? maybeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<SyncScope>()?.notifier;
+  }
+}

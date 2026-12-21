@@ -3,10 +3,14 @@ import 'dart:async' show unawaited;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/account/account.dart';
+import '../../core/privacy/privacy.dart';
+import '../../core/sync/sync.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../privacy/privacy_page.dart';
 import 'account_controller.dart';
+import 'sync_controller.dart';
 
 enum _AuthFormMode { signIn, signUp }
 
@@ -30,6 +34,7 @@ class _AccountPageState extends State<AccountPage> {
   _AuthFormMode _mode = _AuthFormMode.signIn;
   bool _obscurePassword = true;
   AccountController? _refreshCheckedController;
+  SyncController? _syncRefreshedController;
 
   @override
   void didChangeDependencies() {
@@ -44,6 +49,22 @@ class _AccountPageState extends State<AccountPage> {
           }
           if (controller.isSessionRefreshPending) {
             unawaited(controller.ensureFreshSession());
+          }
+        });
+      }
+    }
+    final SyncController? syncController = SyncScope.maybeOf(context);
+    if (!identical(_syncRefreshedController, syncController)) {
+      _syncRefreshedController = syncController;
+      if (syncController != null &&
+          syncController.isAvailable &&
+          syncController.isSignedIn) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) {
+            return;
+          }
+          if (syncController.isAvailable && syncController.isSignedIn) {
+            unawaited(syncController.refreshState());
           }
         });
       }
@@ -206,11 +227,15 @@ class _AccountPageState extends State<AccountPage> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final AccountController controller = AccountScope.of(context);
+    final SyncController? syncController = SyncScope.maybeOf(context);
     final Palette p = StarNoteTheme.of(context).palette;
     final TextTheme tt = Theme.of(context).textTheme;
+    final Listenable listenable = syncController == null
+        ? controller
+        : Listenable.merge(<Listenable>[controller, syncController]);
 
     return ListenableBuilder(
-      listenable: controller,
+      listenable: listenable,
       builder: (BuildContext context, Widget? _) {
         final bool configured = controller.isConfigured;
         final bool invalidConfig = controller.hasInvalidConfig;
@@ -311,6 +336,10 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.accountSyncHeading),
+                      const SizedBox(height: 8),
+                      _SyncSection(syncController: syncController),
                     ] else ...<Widget>[
                       _NoticePanel(
                         key: const ValueKey<String>(
@@ -324,6 +353,17 @@ class _AccountPageState extends State<AccountPage> {
                       ),
                       const SizedBox(height: 24),
                       _buildAuthForm(context, controller, busy: busy),
+                      const SizedBox(height: 16),
+                      _NoticePanel(
+                        key: const ValueKey<String>(
+                          'account-sync-signed-out-note',
+                        ),
+                        borderColor: p.rule,
+                        child: Text(
+                          l10n.accountSyncSignedOutNotice,
+                          style: tt.bodySmall,
+                        ),
+                      ),
                     ],
                     const SizedBox(height: 24),
                     _SectionHeading(label: l10n.accountSecurityNoteHeading),
@@ -734,6 +774,319 @@ class _NoticePanel extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: child,
+    );
+  }
+}
+
+class _SyncSection extends StatelessWidget {
+  const _SyncSection({required this.syncController});
+
+  final SyncController? syncController;
+
+  static String _twoDigits(int n) => n < 10 ? '0$n' : '$n';
+
+  static String _formatLocalDateTime(DateTime utc) {
+    final DateTime local = utc.toLocal();
+    return '${local.year}-${_twoDigits(local.month)}-${_twoDigits(local.day)} '
+        '${_twoDigits(local.hour)}:${_twoDigits(local.minute)}';
+  }
+
+  static String _formatLocalTime(DateTime utc) {
+    final DateTime local = utc.toLocal();
+    return '${_twoDigits(local.hour)}:${_twoDigits(local.minute)}';
+  }
+
+  String _statusLabel(AppLocalizations l10n, SyncUiStatus status) {
+    return switch (status) {
+      SyncUiStatus.synced => l10n.accountSyncStatusSynced,
+      SyncUiStatus.syncing => l10n.accountSyncStatusSyncing,
+      SyncUiStatus.pending => l10n.accountSyncStatusPending,
+      SyncUiStatus.offlineQueued => l10n.accountSyncStatusOfflineQueued,
+      SyncUiStatus.backoff => l10n.accountSyncStatusBackoff,
+      SyncUiStatus.unauthorized => l10n.accountSyncStatusUnauthorized,
+      SyncUiStatus.error => l10n.accountSyncStatusError,
+      SyncUiStatus.unconfigured ||
+      SyncUiStatus.signedOut => l10n.accountSyncStatusLocalOnly,
+    };
+  }
+
+  Color _statusColor(Palette p, SyncUiStatus status) {
+    return switch (status) {
+      SyncUiStatus.synced => p.good,
+      SyncUiStatus.syncing || SyncUiStatus.pending => p.accent,
+      SyncUiStatus.unauthorized || SyncUiStatus.error => p.signal,
+      SyncUiStatus.offlineQueued ||
+      SyncUiStatus.backoff ||
+      SyncUiStatus.unconfigured ||
+      SyncUiStatus.signedOut => p.text,
+    };
+  }
+
+  String? _errorDetailText(
+    AppLocalizations l10n,
+    SyncUiStatus status,
+    SyncErrorKind? errorKind,
+  ) {
+    return switch (status) {
+      SyncUiStatus.offlineQueued => l10n.accountSyncErrorOffline,
+      SyncUiStatus.backoff =>
+        errorKind == SyncErrorKind.rateLimited
+            ? l10n.accountSyncErrorRateLimited
+            : null,
+      SyncUiStatus.unauthorized => l10n.accountSyncErrorUnauthorized,
+      SyncUiStatus.error =>
+        errorKind == SyncErrorKind.invalidData
+            ? l10n.accountSyncErrorInvalidData
+            : l10n.accountSyncErrorServer,
+      _ => null,
+    };
+  }
+
+  Future<void> _openPrivacyPage(
+    BuildContext context,
+    SyncController sync,
+  ) async {
+    await Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute<void>(builder: (_) => const PrivacyPage()));
+    unawaited(sync.refreshState());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    final SyncController? sync = syncController;
+
+    if (sync == null || !sync.isAvailable) {
+      return _NoticePanel(
+        key: const ValueKey<String>('account-sync-local-only'),
+        borderColor: p.rule,
+        child: Text(l10n.accountSyncStatusLocalOnly, style: tt.bodySmall),
+      );
+    }
+
+    final SyncUiStatus status = sync.uiStatus;
+    final Color statusColor = _statusColor(p, status);
+    final DateTime? lastSynced = sync.lastSyncedAtUtc;
+    final int pending = sync.pendingCount;
+    final DateTime? nextRetry = sync.nextRetryAtUtc;
+    final SyncResult? lastResult = sync.lastResult;
+    final String? errorDetail = _errorDetailText(
+      l10n,
+      status,
+      sync.lastErrorKind,
+    );
+    final CoordinatePrecision precision = sync.effectiveSyncPrecision;
+    final String privacySummary = precision.isFuzzed
+        ? l10n.accountSyncPrivacyFuzzed(precisionLabel(precision, l10n))
+        : l10n.accountSyncPrivacyExact;
+
+    return Container(
+      key: const ValueKey<String>('account-sync-panel'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(
+          color:
+              status == SyncUiStatus.unauthorized ||
+                  status == SyncUiStatus.error
+              ? p.signal
+              : p.rule,
+        ),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _SyncLedgerRow(
+            label: l10n.accountSyncStatusLabel,
+            value: _statusLabel(l10n, status),
+            valueKey: const ValueKey<String>('account-sync-status'),
+            valueStyle: tt.bodyMedium?.copyWith(color: statusColor),
+          ),
+          const SizedBox(height: 10),
+          _SyncLedgerRow(
+            label: l10n.accountSyncLastSyncedLabel,
+            value: lastSynced == null
+                ? l10n.accountSyncLastSyncedNever
+                : _formatLocalDateTime(lastSynced),
+            valueKey: const ValueKey<String>('account-sync-last-synced'),
+            valueStyle: lastSynced == null
+                ? tt.bodySmall?.copyWith(color: p.muted)
+                : sn.figures(size: 13),
+          ),
+          const SizedBox(height: 10),
+          _SyncLedgerRow(
+            label: l10n.accountSyncPendingLabel,
+            value: pending == 0
+                ? l10n.accountSyncPendingNone
+                : l10n.accountSyncPendingCount(pending),
+            valueKey: const ValueKey<String>('account-sync-pending'),
+            valueStyle: sn
+                .figures(size: 13)
+                .copyWith(color: pending > 0 ? p.accent : p.text),
+          ),
+          if (lastResult != null && lastResult.isSuccess) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              lastResult.pulledCount == 0 && lastResult.pushedCount == 0
+                  ? l10n.accountSyncSummaryUpToDate
+                  : l10n.accountSyncSummaryResult(
+                      lastResult.pulledCount,
+                      lastResult.pushedCount,
+                    ),
+              key: const ValueKey<String>('account-sync-last-summary'),
+              style: sn.figures(size: 12, muted: true),
+            ),
+          ],
+          if (errorDetail != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              errorDetail,
+              key: const ValueKey<String>('account-sync-error-detail'),
+              style: tt.bodySmall?.copyWith(
+                color:
+                    status == SyncUiStatus.unauthorized ||
+                        status == SyncUiStatus.error
+                    ? p.signal
+                    : p.text,
+              ),
+            ),
+          ],
+          if (status == SyncUiStatus.offlineQueued || pending > 0) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              l10n.accountSyncOfflineQueueHint,
+              key: const ValueKey<String>('account-sync-offline-queue-hint'),
+              style: tt.bodySmall?.copyWith(color: p.muted),
+            ),
+          ],
+          if (status == SyncUiStatus.backoff && nextRetry != null) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              l10n.accountSyncRetryHint(_formatLocalTime(nextRetry)),
+              key: const ValueKey<String>('account-sync-retry-hint'),
+              style: tt.bodySmall?.copyWith(color: p.muted),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              FilledButton(
+                key: const ValueKey<String>('account-sync-now-button'),
+                onPressed: sync.isSyncing
+                    ? null
+                    : () => unawaited(sync.syncNow()),
+                child: Text(
+                  sync.isSyncing
+                      ? l10n.accountSyncNowBusyButton
+                      : l10n.accountSyncNowButton,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Divider(height: 1, thickness: 1, color: p.rule),
+          const SizedBox(height: 12),
+          Column(
+            key: const ValueKey<String>('account-sync-privacy-row'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                l10n.accountSyncPrivacyLabel,
+                style: tt.labelMedium?.copyWith(color: p.muted),
+              ),
+              const SizedBox(height: 2),
+              Text(privacySummary, style: tt.bodySmall),
+              const SizedBox(height: 4),
+              TextButton(
+                key: const ValueKey<String>('account-sync-privacy-button'),
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () => _openPrivacyPage(context, sync),
+                child: Text(l10n.accountSyncPrivacyManageButton),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Divider(height: 1, thickness: 1, color: p.rule),
+          const SizedBox(height: 10),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  l10n.accountSyncThumbnailsTitle,
+                  style: tt.titleSmall,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Switch(
+                key: const ValueKey<String>('account-sync-thumbnails-switch'),
+                value: sync.syncPhotoThumbnails,
+                onChanged: sync.isSyncing
+                    ? null
+                    : (bool value) =>
+                          unawaited(sync.setSyncPhotoThumbnails(value)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(l10n.accountSyncThumbnailsDesc, style: tt.bodySmall),
+          const SizedBox(height: 12),
+          Divider(height: 1, thickness: 1, color: p.rule),
+          const SizedBox(height: 10),
+          Column(
+            key: const ValueKey<String>('account-sync-quota-note'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                l10n.accountSyncQuotaHeading,
+                style: tt.labelMedium?.copyWith(color: p.muted),
+              ),
+              const SizedBox(height: 4),
+              Text(l10n.accountSyncQuotaBody, style: tt.bodySmall),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SyncLedgerRow extends StatelessWidget {
+  const _SyncLedgerRow({
+    required this.label,
+    required this.value,
+    required this.valueKey,
+    this.valueStyle,
+  });
+
+  final String label;
+  final String value;
+  final Key valueKey;
+  final TextStyle? valueStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(label, style: tt.labelMedium?.copyWith(color: p.muted)),
+        const SizedBox(height: 2),
+        Text(value, key: valueKey, style: valueStyle ?? tt.bodyMedium),
+      ],
     );
   }
 }

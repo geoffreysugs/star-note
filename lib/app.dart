@@ -13,6 +13,7 @@ import 'core/geo/site_store.dart';
 import 'core/settings/display_settings.dart';
 import 'core/weather/weather.dart';
 import 'features/account/account_controller.dart';
+import 'features/account/sync_controller.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/events/minor_body_controller.dart';
@@ -53,6 +54,7 @@ class StarNoteApp extends StatefulWidget {
     this.journalController,
     this.privacyController,
     this.accountController,
+    this.syncController,
     this.reminderController,
     this.aiController,
     this.satelliteController,
@@ -112,6 +114,11 @@ class StarNoteApp extends StatefulWidget {
   /// omitted. main.dart passes one backed by local `firebase.json` + secure
   /// storage.
   final AccountController? accountController;
+
+  /// Optional cloud sync controller; offline no-op when omitted. main.dart
+  /// wires it to `UserDatabase`, `PrivacyController`, and `FirestoreSyncRemote`
+  /// when Firebase is configured.
+  final SyncController? syncController;
 
   /// In-app reminder rules and schedule; in memory when omitted. main.dart
   /// passes one backed by `user.sqlite`.
@@ -186,6 +193,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
       widget.privacyController ?? (PrivacyController()..load());
   late final AccountController _account =
       widget.accountController ?? (AccountController()..load());
+  late final SyncController _sync =
+      widget.syncController ??
+      (SyncController(accountController: _account, privacyController: _privacy)
+        ..load());
   late final ReminderController _reminders =
       widget.reminderController ?? (ReminderController()..load());
   late final AiController _ai = widget.aiController ?? (AiController()..load());
@@ -241,6 +252,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.privacyController == null) {
       _privacy.dispose();
+    }
+    if (widget.syncController == null) {
+      _sync.dispose();
     }
     if (widget.accountController == null) {
       _account.dispose();
@@ -321,16 +335,20 @@ class _StarNoteAppState extends State<StarNoteApp> {
                                 controller: _privacy,
                                 child: AccountScope(
                                   controller: _account,
-                                  child: ReminderScope(
-                                    controller: _reminders,
-                                    child: AiScope(
-                                      controller: _ai,
-                                      child: SatelliteScope(
-                                        controller: _satellites,
-                                        child: MinorBodyScope(
-                                          controller: _minorBodies,
-                                          child:
-                                              child ?? const SizedBox.shrink(),
+                                  child: SyncScope(
+                                    controller: _sync,
+                                    child: ReminderScope(
+                                      controller: _reminders,
+                                      child: AiScope(
+                                        controller: _ai,
+                                        child: SatelliteScope(
+                                          controller: _satellites,
+                                          child: MinorBodyScope(
+                                            controller: _minorBodies,
+                                            child:
+                                                child ??
+                                                const SizedBox.shrink(),
+                                          ),
                                         ),
                                       ),
                                     ),

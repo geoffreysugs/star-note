@@ -5763,4 +5763,134 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountOAuthPageAlreadyCompleted =>
       'Sign-in has already completed. You may close this tab.';
+
+  @override
+  String get accountSyncHeading => 'Cloud sync';
+
+  @override
+  String get accountSyncStatusLabel => 'Sync status';
+
+  @override
+  String get accountSyncStatusSynced => 'Up to date';
+
+  @override
+  String get accountSyncStatusSyncing => 'Syncing…';
+
+  @override
+  String get accountSyncStatusPending => 'Changes waiting to sync';
+
+  @override
+  String get accountSyncStatusOfflineQueued =>
+      'Offline · changes queued locally';
+
+  @override
+  String get accountSyncStatusBackoff => 'Temporarily paused · retry scheduled';
+
+  @override
+  String get accountSyncStatusUnauthorized =>
+      'Sign-in expired · sign in again to sync';
+
+  @override
+  String get accountSyncStatusError => 'Sync could not be completed';
+
+  @override
+  String get accountSyncStatusLocalOnly => 'Sync unavailable in this session';
+
+  @override
+  String get accountSyncSignedOutNotice =>
+      'Cloud sync is paused while signed out. Your saved sites, equipment, and journal entries stay on this device.';
+
+  @override
+  String get accountSyncLastSyncedLabel => 'Last synced';
+
+  @override
+  String get accountSyncLastSyncedNever => 'Not synced yet';
+
+  @override
+  String get accountSyncPendingLabel => 'Pending changes';
+
+  @override
+  String get accountSyncPendingNone => 'None';
+
+  @override
+  String accountSyncPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting',
+      one: '1 change waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountSyncOfflineQueueHint =>
+      'Changes are safely stored in your local database and will upload when you sync online.';
+
+  @override
+  String accountSyncRetryHint(String time) {
+    return 'Next retry window around $time. You can still trigger a manual sync at any time.';
+  }
+
+  @override
+  String accountSyncSummaryResult(int pulled, int pushed) {
+    return 'Pulled $pulled · Pushed $pushed';
+  }
+
+  @override
+  String get accountSyncSummaryUpToDate => 'Checked · already up to date';
+
+  @override
+  String get accountSyncNowButton => 'Sync now';
+
+  @override
+  String get accountSyncNowBusyButton => 'Syncing…';
+
+  @override
+  String get accountSyncErrorOffline =>
+      'Could not reach the sync server. Your local changes remain queued safely.';
+
+  @override
+  String get accountSyncErrorRateLimited =>
+      'Sync server rate limit reached. Wait a moment and try again.';
+
+  @override
+  String get accountSyncErrorUnauthorized =>
+      'Your session could not be verified. Sign in again to resume syncing.';
+
+  @override
+  String get accountSyncErrorServer =>
+      'The sync service returned an unexpected error. Try again later.';
+
+  @override
+  String get accountSyncErrorInvalidData =>
+      'Some remote records could not be read cleanly. Local data was kept intact.';
+
+  @override
+  String get accountSyncPrivacyLabel => 'Location privacy';
+
+  @override
+  String accountSyncPrivacyFuzzed(String precision) {
+    return 'Fuzzed to $precision before upload';
+  }
+
+  @override
+  String get accountSyncPrivacyExact => 'Exact coordinates uploaded';
+
+  @override
+  String get accountSyncPrivacyManageButton => 'Privacy settings';
+
+  @override
+  String get accountSyncThumbnailsTitle => 'Sync journal photo thumbnails';
+
+  @override
+  String get accountSyncThumbnailsDesc =>
+      'Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.';
+
+  @override
+  String get accountSyncQuotaHeading => 'Free-tier quota note';
+
+  @override
+  String get accountSyncQuotaBody =>
+      'Firebase Spark free plan provides 50,000 reads and 20,000 writes per day, plus 1 GiB of storage. Typical personal observing lists and logs use a tiny fraction; enabling thumbnails uses more reads and storage. If daily quota is reached, sync pauses until reset and local data stays intact.';
 }

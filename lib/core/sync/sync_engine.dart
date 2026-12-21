@@ -485,6 +485,14 @@ class SyncEngine {
     return _adapter.touchLocationRecords(nowMs);
   }
 
+  /// Marks all active (non-deleted) journal entries that have local
+  /// attachments with a fresh timestamp so enabling thumbnail sync uploads
+  /// their attachment metadata and thumbnails on the next [sync].
+  Future<int> requeueJournalThumbnails() {
+    final int nowMs = _clock().toUtc().millisecondsSinceEpoch;
+    return _adapter.touchJournalEntriesWithAttachments(nowMs);
+  }
+
   /// Clears all persisted sync cursors, synced fingerprints, and retry queues
   /// (for example on sign-out or account switch). Local user data is untouched.
   Future<void> resetSyncState() => _adapter.clearAllSyncMetadata();

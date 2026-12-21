@@ -9998,6 +9998,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in has already completed. You may close this tab.'**
   String get accountOAuthPageAlreadyCompleted;
+
+  /// Section heading for cloud synchronization controls on AccountPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get accountSyncHeading;
+
+  /// Row label for current cloud sync status.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync status'**
+  String get accountSyncStatusLabel;
+
+  /// Sync status when signed in and all local changes are synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get accountSyncStatusSynced;
+
+  /// Sync status while a sync pass is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get accountSyncStatusSyncing;
+
+  /// Sync status when local changes have not yet been uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes waiting to sync'**
+  String get accountSyncStatusPending;
+
+  /// Sync status when the last sync could not reach the network.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · changes queued locally'**
+  String get accountSyncStatusOfflineQueued;
+
+  /// Sync status when waiting for retry backoff or rate-limit cooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily paused · retry scheduled'**
+  String get accountSyncStatusBackoff;
+
+  /// Sync status when the server rejected the session token.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in expired · sign in again to sync'**
+  String get accountSyncStatusUnauthorized;
+
+  /// Sync status after a server or data error.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync could not be completed'**
+  String get accountSyncStatusError;
+
+  /// Sync status when local storage fell back to memory-only mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync unavailable in this session'**
+  String get accountSyncStatusLocalOnly;
+
+  /// Reassuring note shown when Firebase is configured but the user is signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is paused while signed out. Your saved sites, equipment, and journal entries stay on this device.'**
+  String get accountSyncSignedOutNotice;
+
+  /// Row label for the last completed sync timestamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced'**
+  String get accountSyncLastSyncedLabel;
+
+  /// Shown when no cloud sync has completed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get accountSyncLastSyncedNever;
+
+  /// Row label for the number of local records awaiting upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending changes'**
+  String get accountSyncPendingLabel;
+
+  /// Shown when there are zero pending local changes.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get accountSyncPendingNone;
+
+  /// Count of local records waiting to be pushed to cloud sync.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting} other{{count} changes waiting}}'**
+  String accountSyncPendingCount(int count);
+
+  /// Helper text explaining that pending changes remain safe offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are safely stored in your local database and will upload when you sync online.'**
+  String get accountSyncOfflineQueueHint;
+
+  /// Helper text showing when exponential backoff clears.
+  ///
+  /// In en, this message translates to:
+  /// **'Next retry window around {time}. You can still trigger a manual sync at any time.'**
+  String accountSyncRetryHint(String time);
+
+  /// Compact summary of the last completed sync pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulled {pulled} · Pushed {pushed}'**
+  String accountSyncSummaryResult(int pulled, int pushed);
+
+  /// Shown after a sync pass when zero records needed pulling or pushing.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked · already up to date'**
+  String get accountSyncSummaryUpToDate;
+
+  /// Button label to run a manual cloud sync immediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get accountSyncNowButton;
+
+  /// Button label while manual sync is running.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get accountSyncNowBusyButton;
+
+  /// Error detail when sync fails due to offline network or timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the sync server. Your local changes remain queued safely.'**
+  String get accountSyncErrorOffline;
+
+  /// Error detail when Firestore returns HTTP 429 or quota limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync server rate limit reached. Wait a moment and try again.'**
+  String get accountSyncErrorRateLimited;
+
+  /// Error detail when sync fails due to expired or invalid credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session could not be verified. Sign in again to resume syncing.'**
+  String get accountSyncErrorUnauthorized;
+
+  /// Error detail when the sync server returns a 5xx or unknown error.
+  ///
+  /// In en, this message translates to:
+  /// **'The sync service returned an unexpected error. Try again later.'**
+  String get accountSyncErrorServer;
+
+  /// Error detail when remote data fails validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Some remote records could not be read cleanly. Local data was kept intact.'**
+  String get accountSyncErrorInvalidData;
+
+  /// Row label showing the active coordinate fuzzing precision for cloud sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Location privacy'**
+  String get accountSyncPrivacyLabel;
+
+  /// Indicates that coordinates are fuzzed to the chosen precision before syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuzzed to {precision} before upload'**
+  String accountSyncPrivacyFuzzed(String precision);
+
+  /// Indicates that coordinate fuzzing is off for cloud sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact coordinates uploaded'**
+  String get accountSyncPrivacyExact;
+
+  /// Button to open PrivacyPage from the cloud sync section.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy settings'**
+  String get accountSyncPrivacyManageButton;
+
+  /// Toggle title for opt-in journal photo thumbnail synchronization.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync journal photo thumbnails'**
+  String get accountSyncThumbnailsTitle;
+
+  /// Toggle description explaining thumbnail sync limits and local-only originals.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.'**
+  String get accountSyncThumbnailsDesc;
+
+  /// Subheading for the Firebase Spark free-tier quota reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Free-tier quota note'**
+  String get accountSyncQuotaHeading;
+
+  /// Plain-language explanation of Firebase Spark free-tier limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase Spark free plan provides 50,000 reads and 20,000 writes per day, plus 1 GiB of storage. Typical personal observing lists and logs use a tiny fraction; enabling thumbnails uses more reads and storage. If daily quota is reached, sync pauses until reset and local data stays intact.'**
+  String get accountSyncQuotaBody;
 }
 
 class _AppLocalizationsDelegate

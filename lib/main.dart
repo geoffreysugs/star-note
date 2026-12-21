@@ -20,11 +20,12 @@ import 'core/settings/display_store.dart';
 import 'core/solar/solar_activity.dart';
 import 'core/solar/solar_safety.dart';
 import 'core/store/store.dart';
-import 'core/sync/local_sync_adapter.dart';
+import 'core/sync/sync.dart';
 import 'core/update/external_link.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/account/account_controller.dart';
+import 'features/account/sync_controller.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/events/minor_body_controller.dart';
@@ -194,6 +195,37 @@ Future<void> main() async {
         ? MemoryPreferenceStore()
         : DatabasePreferenceStore(userDb),
   );
+  final FirebaseConfig? firebaseConfig = firebaseConfigResult.config;
+  final SyncRemote? syncRemote = userDb != null && firebaseConfig != null
+      ? FirestoreSyncRemote(
+          projectId: firebaseConfig.projectId,
+          authProvider: AccountControllerTokenProvider(
+            accountController: account,
+          ),
+        )
+      : null;
+  final SyncController sync = SyncController(
+    accountController: account,
+    privacyController: privacy,
+    userDatabase: userDb,
+    remote: syncRemote,
+    preferences: userDb == null
+        ? MemoryPreferenceStore()
+        : DatabasePreferenceStore(userDb),
+    thumbnailStore: storageDir == null
+        ? null
+        : FileSyncThumbnailStore(JournalMediaStore(storageDir)),
+    onRemoteDataApplied: () async {
+      await Future.wait<void>(<Future<void>>[
+        sites.load(),
+        equipment.load(),
+        display.load(),
+        journal.load(),
+        privacy.load(),
+        minorBodies.loadPinned(),
+      ]);
+    },
+  );
   final SolarController solar = SolarController(
     safetyStore: storageDir == null
         ? MemorySolarSafetyStore()
@@ -264,6 +296,11 @@ Future<void> main() async {
     debugPrint('Saved account session not loaded: $e');
   }
   try {
+    await sync.load();
+  } on Object catch (e) {
+    debugPrint('Saved sync state not loaded: $e');
+  }
+  try {
     await minorBodies.loadPinned();
   } on Object catch (e) {
     debugPrint('Saved pinned minor bodies not loaded: $e');
@@ -281,6 +318,7 @@ Future<void> main() async {
       journalController: journal,
       privacyController: privacy,
       accountController: account,
+      syncController: sync,
       reminderController: reminders,
       aiController: ai,
       satelliteController: satellites,

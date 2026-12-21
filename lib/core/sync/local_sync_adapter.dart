@@ -321,6 +321,32 @@ class LocalSyncAdapter {
     return count;
   }
 
+  /// Bumps `updatedAt` on all active (non-deleted) journal entries that have
+  /// local attachments so enabling optional thumbnail sync re-uploads those
+  /// entries and their thumbnails with a strictly newer LWW timestamp.
+  Future<int> touchJournalEntriesWithAttachments(int updatedAtMs) async {
+    int count = 0;
+    await db.transaction(() async {
+      final List<UserJournalEntryRow> entries = await (db.select(
+        db.userJournalEntries,
+      )..where((UserJournalEntries t) => t.deletedAt.isNull())).get();
+      for (final UserJournalEntryRow row in entries) {
+        final String trimmed = row.attachmentsJson.trim();
+        if (trimmed.isEmpty || trimmed == '[]') {
+          continue;
+        }
+        final int nextTs = row.updatedAt >= updatedAtMs
+            ? row.updatedAt + 1
+            : updatedAtMs;
+        await (db.update(db.userJournalEntries)
+              ..where((UserJournalEntries t) => t.id.equals(row.id)))
+            .write(UserJournalEntriesCompanion(updatedAt: Value<int>(nextTs)));
+        count++;
+      }
+    });
+    return count;
+  }
+
   // ---------------------------------------------------------------------------
   // Reading local tables as SyncRecords
   // ---------------------------------------------------------------------------

@@ -7875,5 +7875,168 @@
   "accountOAuthPageAlreadyCompleted": "Sign-in has already completed. You may close this tab.",
   "@accountOAuthPageAlreadyCompleted": {
     "description": "Browser loopback response shown if the OAuth callback tab is reloaded after sign-in finished."
+  },
+  "accountSyncHeading": "Cloud sync",
+  "@accountSyncHeading": {
+    "description": "Section heading for cloud synchronization controls on AccountPage."
+  },
+  "accountSyncStatusLabel": "Sync status",
+  "@accountSyncStatusLabel": {
+    "description": "Row label for current cloud sync status."
+  },
+  "accountSyncStatusSynced": "Up to date",
+  "@accountSyncStatusSynced": {
+    "description": "Sync status when signed in and all local changes are synced."
+  },
+  "accountSyncStatusSyncing": "Syncing…",
+  "@accountSyncStatusSyncing": {
+    "description": "Sync status while a sync pass is running."
+  },
+  "accountSyncStatusPending": "Changes waiting to sync",
+  "@accountSyncStatusPending": {
+    "description": "Sync status when local changes have not yet been uploaded."
+  },
+  "accountSyncStatusOfflineQueued": "Offline · changes queued locally",
+  "@accountSyncStatusOfflineQueued": {
+    "description": "Sync status when the last sync could not reach the network."
+  },
+  "accountSyncStatusBackoff": "Temporarily paused · retry scheduled",
+  "@accountSyncStatusBackoff": {
+    "description": "Sync status when waiting for retry backoff or rate-limit cooldown."
+  },
+  "accountSyncStatusUnauthorized": "Sign-in expired · sign in again to sync",
+  "@accountSyncStatusUnauthorized": {
+    "description": "Sync status when the server rejected the session token."
+  },
+  "accountSyncStatusError": "Sync could not be completed",
+  "@accountSyncStatusError": {
+    "description": "Sync status after a server or data error."
+  },
+  "accountSyncStatusLocalOnly": "Sync unavailable in this session",
+  "@accountSyncStatusLocalOnly": {
+    "description": "Sync status when local storage fell back to memory-only mode."
+  },
+  "accountSyncSignedOutNotice": "Cloud sync is paused while signed out. Your saved sites, equipment, and journal entries stay on this device.",
+  "@accountSyncSignedOutNotice": {
+    "description": "Reassuring note shown when Firebase is configured but the user is signed out."
+  },
+  "accountSyncLastSyncedLabel": "Last synced",
+  "@accountSyncLastSyncedLabel": {
+    "description": "Row label for the last completed sync timestamp."
+  },
+  "accountSyncLastSyncedNever": "Not synced yet",
+  "@accountSyncLastSyncedNever": {
+    "description": "Shown when no cloud sync has completed yet."
+  },
+  "accountSyncPendingLabel": "Pending changes",
+  "@accountSyncPendingLabel": {
+    "description": "Row label for the number of local records awaiting upload."
+  },
+  "accountSyncPendingNone": "None",
+  "@accountSyncPendingNone": {
+    "description": "Shown when there are zero pending local changes."
+  },
+  "accountSyncPendingCount": "{count, plural, =1{1 change waiting} other{{count} changes waiting}}",
+  "@accountSyncPendingCount": {
+    "description": "Count of local records waiting to be pushed to cloud sync.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSyncOfflineQueueHint": "Changes are safely stored in your local database and will upload when you sync online.",
+  "@accountSyncOfflineQueueHint": {
+    "description": "Helper text explaining that pending changes remain safe offline."
+  },
+  "accountSyncRetryHint": "Next retry window around {time}. You can still trigger a manual sync at any time.",
+  "@accountSyncRetryHint": {
+    "description": "Helper text showing when exponential backoff clears.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSyncSummaryResult": "Pulled {pulled} · Pushed {pushed}",
+  "@accountSyncSummaryResult": {
+    "description": "Compact summary of the last completed sync pass.",
+    "placeholders": {
+      "pulled": {
+        "type": "int"
+      },
+      "pushed": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSyncSummaryUpToDate": "Checked · already up to date",
+  "@accountSyncSummaryUpToDate": {
+    "description": "Shown after a sync pass when zero records needed pulling or pushing."
+  },
+  "accountSyncNowButton": "Sync now",
+  "@accountSyncNowButton": {
+    "description": "Button label to run a manual cloud sync immediately."
+  },
+  "accountSyncNowBusyButton": "Syncing…",
+  "@accountSyncNowBusyButton": {
+    "description": "Button label while manual sync is running."
+  },
+  "accountSyncErrorOffline": "Could not reach the sync server. Your local changes remain queued safely.",
+  "@accountSyncErrorOffline": {
+    "description": "Error detail when sync fails due to offline network or timeout."
+  },
+  "accountSyncErrorRateLimited": "Sync server rate limit reached. Wait a moment and try again.",
+  "@accountSyncErrorRateLimited": {
+    "description": "Error detail when Firestore returns HTTP 429 or quota limit."
+  },
+  "accountSyncErrorUnauthorized": "Your session could not be verified. Sign in again to resume syncing.",
+  "@accountSyncErrorUnauthorized": {
+    "description": "Error detail when sync fails due to expired or invalid credentials."
+  },
+  "accountSyncErrorServer": "The sync service returned an unexpected error. Try again later.",
+  "@accountSyncErrorServer": {
+    "description": "Error detail when the sync server returns a 5xx or unknown error."
+  },
+  "accountSyncErrorInvalidData": "Some remote records could not be read cleanly. Local data was kept intact.",
+  "@accountSyncErrorInvalidData": {
+    "description": "Error detail when remote data fails validation."
+  },
+  "accountSyncPrivacyLabel": "Location privacy",
+  "@accountSyncPrivacyLabel": {
+    "description": "Row label showing the active coordinate fuzzing precision for cloud sync."
+  },
+  "accountSyncPrivacyFuzzed": "Fuzzed to {precision} before upload",
+  "@accountSyncPrivacyFuzzed": {
+    "description": "Indicates that coordinates are fuzzed to the chosen precision before syncing.",
+    "placeholders": {
+      "precision": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSyncPrivacyExact": "Exact coordinates uploaded",
+  "@accountSyncPrivacyExact": {
+    "description": "Indicates that coordinate fuzzing is off for cloud sync."
+  },
+  "accountSyncPrivacyManageButton": "Privacy settings",
+  "@accountSyncPrivacyManageButton": {
+    "description": "Button to open PrivacyPage from the cloud sync section."
+  },
+  "accountSyncThumbnailsTitle": "Sync journal photo thumbnails",
+  "@accountSyncThumbnailsTitle": {
+    "description": "Toggle title for opt-in journal photo thumbnail synchronization."
+  },
+  "accountSyncThumbnailsDesc": "Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.",
+  "@accountSyncThumbnailsDesc": {
+    "description": "Toggle description explaining thumbnail sync limits and local-only originals."
+  },
+  "accountSyncQuotaHeading": "Free-tier quota note",
+  "@accountSyncQuotaHeading": {
+    "description": "Subheading for the Firebase Spark free-tier quota reminder."
+  },
+  "accountSyncQuotaBody": "Firebase Spark free plan provides 50,000 reads and 20,000 writes per day, plus 1 GiB of storage. Typical personal observing lists and logs use a tiny fraction; enabling thumbnails uses more reads and storage. If daily quota is reached, sync pauses until reset and local data stays intact.",
+  "@accountSyncQuotaBody": {
+    "description": "Plain-language explanation of Firebase Spark free-tier limits."
   }
 }
