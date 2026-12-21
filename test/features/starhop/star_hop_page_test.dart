@@ -231,6 +231,65 @@ void main() {
     },
   );
 
+  testWidgets(
+    'shows altitude-specific relaxed notice when nearby bright stars are too low',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final ObservingSite taipei = ObservingSite(
+        id: 'taipei',
+        name: 'Taipei',
+        latitudeDeg: 25.033,
+        longitudeDeg: 121.565,
+        elevationM: 10,
+        timeZoneId: 'Asia/Taipei',
+      );
+      // At 2026-12-21 14:00 UTC (22:00 Taipei, LST ~60°):
+      // Dec -62° culminates at ~3° (< 10°); Dec -46° culminates at ~19° (>= 10°).
+      const List<HopStar> stars = <HopStar>[
+        HopStar(
+          id: 7101,
+          raDeg: 60.0,
+          decDeg: -62.0,
+          mag: 1.5,
+          name: 'LowBright',
+        ),
+        HopStar(
+          id: 7102,
+          raDeg: 60.0,
+          decDeg: -46.0,
+          mag: 4.2,
+          name: 'HighFaint',
+        ),
+      ];
+
+      await tester.pumpWidget(
+        _wrap(
+          appearance: Appearance.night,
+          child: StarHopPage(
+            targetLabel: 'SouthObj',
+            targetRaDeg: 60.0,
+            targetDecDeg: -54.0,
+            site: taipei,
+            referenceTime: DateTime.utc(2026, 12, 21, 14),
+            starsLoader: () async => stars,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('star-hop-anchor-relaxed-notice')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('附近較亮的星這個時間都太低'), findsOneWidget);
+      expect(find.textContaining('HighFaint'), findsWidgets);
+      expect(find.textContaining('沒有 3.5 等以上的亮星'), findsNothing);
+    },
+  );
+
   for (final ({Size size, Locale locale, double scale}) cfg
       in <({Size size, Locale locale, double scale})>[
         (

@@ -1515,6 +1515,7 @@
   "starHopStepHint": "點選任一步驟可在星圖上標示該段路線與視野圈。方向以天球座標為準：北是朝北極星的方向，東是星星升起的那一側。",
   "starHopLegDetail": "往天球{direction}（位置角 {pa}°）移動 {dist}° · 約 {fields} 個視野",
   "starHopAnchorRelaxedNotice": "目標附近沒有 3.5 等以上的亮星，已改以較暗的 {star}（{mag} 等）作為起點。",
+  "starHopAnchorRelaxedAltitudeNotice": "附近較亮的星這個時間都太低，已改以較暗但夠高的 {star}（{mag} 等）作為起點。",
   "starHopAnchorLowNotice": "這個時間附近沒有夠高的亮星可當起點，{star} 只有 {alt}° 高，可能被地景擋住。",
   "starHopLoadError": "無法載入星表資料，請稍後再試。",
   "starHopNoRoute": "這片天區缺少可用的目錄參考星，無法規劃跳星路線。",

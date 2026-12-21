@@ -187,6 +187,7 @@ class StarHopRoute {
     required this.chartCenterDecDeg,
     required this.chartRadiusDeg,
     required this.chartStars,
+    this.anchorRelaxedForAltitude = false,
     this.anchorLow = false,
     this.anchorAltitudeDeg,
   });
@@ -210,9 +211,14 @@ class StarHopRoute {
   /// Finder FOV diameter (degrees) used to plan this route.
   final double finderFovDeg;
 
-  /// True when no bright star within [StarHopConfig.anchorMaxMag] was found
+  /// True when no bright star within [StarHopConfig.anchorMaxMag] was eligible
   /// nearby and the planner fell back to a fainter anchor star.
   final bool anchorRelaxed;
+
+  /// True when [anchorRelaxed] occurred because nearby stars within
+  /// [StarHopConfig.anchorMaxMag] were all below
+  /// [StarHopConfig.minAnchorAltitudeDeg] rather than absent from the region.
+  final bool anchorRelaxedForAltitude;
 
   /// True when an altitude lookup was provided but no candidate anchor star
   /// reached [StarHopConfig.minAnchorAltitudeDeg], forcing fallback to a low

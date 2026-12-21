@@ -7277,6 +7277,18 @@
       }
     }
   },
+  "starHopAnchorRelaxedAltitudeNotice": "Brighter stars nearby are too low at this time, so the route starts from {star} (mag {mag}), which is fainter but higher.",
+  "@starHopAnchorRelaxedAltitudeNotice": {
+    "description": "Notice shown when nearby bright stars are below the minimum altitude and the planner starts from a fainter but higher star instead.",
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
   "starHopAnchorLowNotice": "No bright starting star stands high enough around this time; {star} is only {alt}° up and may be blocked by terrain.",
   "@starHopAnchorLowNotice": {
     "description": "Notice shown when all candidate starting stars for a star-hop route lie below the minimum preferred altitude at the reference time.",

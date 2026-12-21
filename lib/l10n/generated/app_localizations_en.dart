@@ -5306,6 +5306,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String starHopAnchorRelaxedAltitudeNotice(String star, String mag) {
+    return 'Brighter stars nearby are too low at this time, so the route starts from $star (mag $mag), which is fainter but higher.';
+  }
+
+  @override
   String starHopAnchorLowNotice(String star, String alt) {
     return 'No bright starting star stands high enough around this time; $star is only $alt° up and may be blocked by terrain.';
   }

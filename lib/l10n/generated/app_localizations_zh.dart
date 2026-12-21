@@ -5038,6 +5038,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String starHopAnchorRelaxedAltitudeNotice(String star, String mag) {
+    return '附近較亮的星這個時間都太低，已改以較暗但夠高的 $star（$mag 等）作為起點。';
+  }
+
+  @override
   String starHopAnchorLowNotice(String star, String alt) {
     return '這個時間附近沒有夠高的亮星可當起點，$star 只有 $alt° 高，可能被地景擋住。';
   }
@@ -10254,6 +10259,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String starHopAnchorRelaxedNotice(String star, String mag) {
     return '目標附近沒有 3.5 等以上的亮星，已改以較暗的 $star（$mag 等）作為起點。';
+  }
+
+  @override
+  String starHopAnchorRelaxedAltitudeNotice(String star, String mag) {
+    return '附近較亮的星這個時間都太低，已改以較暗但夠高的 $star（$mag 等）作為起點。';
   }
 
   @override

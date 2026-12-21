@@ -9214,6 +9214,12 @@ abstract class AppLocalizations {
   /// **'No star brighter than mag 3.5 lies nearby; starting from {star} (mag {mag}) instead.'**
   String starHopAnchorRelaxedNotice(String star, String mag);
 
+  /// Notice shown when nearby bright stars are below the minimum altitude and the planner starts from a fainter but higher star instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Brighter stars nearby are too low at this time, so the route starts from {star} (mag {mag}), which is fainter but higher.'**
+  String starHopAnchorRelaxedAltitudeNotice(String star, String mag);
+
   /// Notice shown when all candidate starting stars for a star-hop route lie below the minimum preferred altitude at the reference time.
   ///
   /// In en, this message translates to:

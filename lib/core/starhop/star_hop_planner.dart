@@ -113,6 +113,14 @@ class StarHopPlanner {
         }
       }
     }
+    final bool anchorRelaxedForAltitude =
+        anchorRelaxed &&
+        minAnchorAlt != null &&
+        nearby.any(
+          (_IndexedStar s) =>
+              s.star.mag <= config.anchorMaxMag &&
+              !s.meetsMinAltitude(minAnchorAlt),
+        );
 
     // Cap graph size for guaranteed fast execution in dense Milky Way fields
     // while keeping anchor candidates and the brightest nearby guide stars.
@@ -256,6 +264,7 @@ class StarHopPlanner {
       directDistanceDeg: directDist,
       finderFovDeg: config.finderFovDeg,
       anchorRelaxed: anchorRelaxed,
+      anchorRelaxedForAltitude: anchorRelaxedForAltitude,
       anchorLow: anchorLow,
       anchorAltitudeDeg: anchorAltitudeDeg,
       chartCenterRaDeg: center.raDeg,

@@ -268,10 +268,18 @@ class _StarHopPageState extends State<StarHopPage> {
                     ),
                   if (route.anchorRelaxed)
                     _NoticeStrip(
-                      text: l10n.starHopAnchorRelaxedNotice(
-                        formatHopStarName(route.anchor, locale),
-                        route.anchor.mag.toStringAsFixed(1),
+                      key: const ValueKey<String>(
+                        'star-hop-anchor-relaxed-notice',
                       ),
+                      text: route.anchorRelaxedForAltitude
+                          ? l10n.starHopAnchorRelaxedAltitudeNotice(
+                              formatHopStarName(route.anchor, locale),
+                              route.anchor.mag.toStringAsFixed(1),
+                            )
+                          : l10n.starHopAnchorRelaxedNotice(
+                              formatHopStarName(route.anchor, locale),
+                              route.anchor.mag.toStringAsFixed(1),
+                            ),
                       palette: p,
                     ),
 

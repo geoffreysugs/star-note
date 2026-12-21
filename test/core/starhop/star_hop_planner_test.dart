@@ -166,10 +166,30 @@ void main() {
 
         expect(route, isNotNull);
         expect(route!.anchorRelaxed, isTrue);
+        expect(route.anchorRelaxedForAltitude, isFalse);
         expect(route.anchor.id, 10);
         expect(route.legs, hasLength(1));
       },
     );
+
+    test('keeps anchorRelaxedForAltitude false in sparse region even with altitude filter', () {
+      const List<HopStar> sparse = <HopStar>[
+        HopStar(id: 10, raDeg: 100.0, decDeg: 50.0, mag: 4.8, name: 'Faint'),
+      ];
+
+      final StarHopRoute? route = StarHopPlanner.plan(
+        targetLabel: 'SparseObj',
+        targetRaDeg: 103.0,
+        targetDecDeg: 50.0,
+        catalogStars: sparse,
+        altitudeDegOf: (HopStar _) => 45.0,
+      );
+
+      expect(route, isNotNull);
+      expect(route!.anchorRelaxed, isTrue);
+      expect(route.anchorRelaxedForAltitude, isFalse);
+      expect(route.anchorLow, isFalse);
+    });
 
     test('handles RA 0/360 wraparound seamlessly in multi-hop route', () {
       const List<HopStar> stars = <HopStar>[
@@ -267,6 +287,7 @@ void main() {
       expect(route!.anchor.id, 2);
       expect(route.anchorLow, isFalse);
       expect(route.anchorRelaxed, isTrue);
+      expect(route.anchorRelaxedForAltitude, isTrue);
       expect(route.anchorAltitudeDeg, closeTo(35.0, 1e-9));
     });
   });

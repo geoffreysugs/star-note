@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 4a42266（尋星路線因亮星過低放寬星等時的專用提示）
+- **問題 1（低）因為亮星太低而放寬星等時，「附近沒有亮星」提示與事實不符**：
+  - `lib/core/starhop/star_hop_models.dart`：`StarHopRoute` 新增 `bool anchorRelaxedForAltitude`（預設 `false`）。
+  - `lib/core/starhop/star_hop_planner.dart`：當 `anchorRelaxed == true`、`minAnchorAlt != null` 且 `nearby` 中存在星等 `<= config.anchorMaxMag` 但未達最低仰角門檻的亮星時，設定 `anchorRelaxedForAltitude = true`。
+  - `lib/l10n/` 三份 ARB 新增 `starHopAnchorRelaxedAltitudeNotice`（中文：「附近較亮的星這個時間都太低，已改以較暗但夠高的 {star}（{mag} 等）作為起點。」；英文："Brighter stars nearby are too low at this time, so the route starts from {star} (mag {mag}), which is fainter but higher."）並執行 `flutter gen-l10n`。
+  - `lib/features/starhop/star_hop_page.dart`：`route.anchorRelaxed` 為真時依 `route.anchorRelaxedForAltitude` 分別顯示高度放寬提示或稀疏天區提示。
+- **測試與驗證**：`test/core/starhop/star_hop_planner_test.dart` 補齊 `anchorRelaxedForAltitude` 斷言（稀疏天區無高度過濾／有高度過濾皆為 `false`、附近亮星太低改用較暗高星為 `true`）；`test/features/starhop/star_hop_page_test.dart` 新增亮星過低時顯示專用提示條之元件測試。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1296/1296）全過、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — T5.10 銀河指南（銀河核心升落、銀河拱橋最佳時段與年度季候總覽）
 - **核心模組**：
   - `lib/core/plan/milky_way.dart`：定義 `GalacticCoordinates`（J2000 北銀極、銀心 Sgr A\* 與銀道 `b=0` 座標換算）、`MilkyWaySample`、`MilkyWayCoreWindow`、`MilkyWayArchWindow`、`MilkyWayNightPlan`、`MilkyWayMonthSummary` 與 `MilkyWayRating`。`MilkyWayGuide.computeNight` 以 `AstroEngine.fixedHorizon` 搭配 `NightWindow`、`MoonState` 與 `HorizonProfile` 評估整晚銀河核心升起／中天／落下、暗夜可用時段（預設 ≥10° 且高於地平線遮蔽）、月光干擾與光害評等；以 `90° - |NGP altitude|` 精算銀道最高仰角，找出銀河拱橋全景最佳時段（東昇／西落與 0–100 適合度）。`computeYearOverview` 以 12 個月近新月夜產出年度季候總覽。
