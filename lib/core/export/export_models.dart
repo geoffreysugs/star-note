@@ -10,7 +10,11 @@ import '../plan/tonight_plan.dart';
 enum ExportFormat {
   csv('csv'),
   pdf('pdf'),
-  json('json');
+  json('json'),
+  stellarium('sol'),
+  skysafari('skylist'),
+  ninaXml('xml'),
+  ninaJson('json');
 
   const ExportFormat(this.extension);
 
@@ -309,9 +313,14 @@ abstract final class ExportFileNamer {
     final String ext = '.${format.extension}';
     if (trimmed.toLowerCase().endsWith(ext)) {
       trimmed = trimmed.substring(0, trimmed.length - ext.length);
-    } else if (trimmed.toLowerCase().endsWith('.csv') ||
-        trimmed.toLowerCase().endsWith('.pdf') ||
-        trimmed.toLowerCase().endsWith('.json')) {
+    } else if (const <String>[
+      '.csv',
+      '.pdf',
+      '.json',
+      '.sol',
+      '.skylist',
+      '.xml',
+    ].any((String known) => trimmed.toLowerCase().endsWith(known))) {
       final int dot = trimmed.lastIndexOf('.');
       trimmed = trimmed.substring(0, dot);
     }

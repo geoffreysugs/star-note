@@ -2470,6 +2470,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'A4 observatory logbook layout with schedule, coordinates, and check boxes.';
 
   @override
+  String get exportFormatStellariumTitle => 'Stellarium list (.sol)';
+
+  @override
+  String get exportFormatStellariumDesc =>
+      'Single observing list JSON for Stellarium 0.21.2 or newer.';
+
+  @override
+  String get exportFormatSkySafariTitle => 'SkySafari list (.skylist)';
+
+  @override
+  String get exportFormatSkySafariDesc =>
+      'Version 3.0 plain-text observing list with catalog IDs and notes.';
+
+  @override
+  String get exportFormatNinaXmlTitle => 'N.I.N.A. target list (.xml)';
+
+  @override
+  String get exportFormatNinaXmlDesc =>
+      'Legacy CaptureSequenceViewModel XML with J2000 coordinates.';
+
+  @override
+  String get exportFormatNinaJsonTitle => 'N.I.N.A. sequence (.json)';
+
+  @override
+  String get exportFormatNinaJsonDesc =>
+      'Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.';
+
+  @override
   String get exportScopeHeading => 'Targets to include';
 
   @override

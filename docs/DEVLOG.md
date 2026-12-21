@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.11 匯出擴充（Stellarium、SkySafari 與 N.I.N.A.）
+- **核心匯出器（純 Dart）**：
+  - `lib/core/export/stellarium_exporter.dart`：`StellariumExporter` 輸出符合 Stellarium `ObsListDialog` 結構的 `.sol` JSON（`defaultListOlud`、`observingLists`、決定性 UUID v4 格式 OLUD、時間戳、Julian Date、`M42`→`M 42` 星表編號正規化、`useLocation`/`useTime`/`useFOV`/`useLandscape` 預設 `false`）。
+  - `lib/core/export/skysafari_exporter.dart`：`SkySafariExporter` 輸出 SkySafari v3.0 `.skylist` 純文字（`SkySafariObservingListVersion=3.0`、`SortedBy=Default Order`、`SkyObject=BeginObject`／`EndObject=SkyObject`、`ObjectID` 類型碼：太陽系 `1`／恆星 `2`／深空 `4`、雙星表編號與單行化備註）。
+  - `lib/core/export/nina_exporter.dart`：`NinaCoordinates` 處理 J2000 六十進位換算（含四捨五入進位防 `60`、`-0° 30′` `NegativeDec: true` 及 `raDeg`/`decDeg` 缺值時解析 `raJ2000`/`decJ2000`）；`NinaExporter` 提供傳統 `ArrayOfCaptureSequenceViewModel` `.xml`（XML 字元跳脫、空 `<Exposures />`）與進階序列器 `SequentialContainer`／`DeepSkyObjectContainer` `.json` 範本。
+  - `lib/core/export/export_models.dart`／`export_writer.dart`／`export.dart`：`ExportFormat` 新增 `stellarium`、`skysafari`、`ninaXml`、`ninaJson`；`ExportFileNamer.normalizeFileName` 支援 `.sol`／`.skylist`／`.xml`／`.json` 副檔名互換；`AndroidSafExportWriter` 補齊對應 MIME。
+- **介面與在地化**：
+  - `lib/features/tonight/export_dialog.dart`：保留 PDF 與 CSV 兩張主要卡片，將四種外部軟體格式以與範圍篩選一致的緊湊 `ChoiceChip` 群組呈現，選取時在下方顯示單行說明，避免對話框在 1440×900 桌機高度需要捲動。
+  - `lib/l10n/` 三份 ARB 新增 `exportFormatStellarium*`、`exportFormatSkySafari*`、`exportFormatNinaXml*`、`exportFormatNinaJson*` 共 8 組鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：延用既有對話框細線邊框、小圓角、單一強調色 `palette.accent` 與零陰影；不增加額外視覺層次或裝飾元素；360dp 145%（繁中）無溢位、紅光模式零綠藍像素皆已通過元件測試。
+- **測試與驗證**：新增 `test/core/export/external_exporters_test.dart`（10 項單元測試）並於 `test/features/tonight/export_dialog_test.dart` 新增 4 格式切換與匯出流程測試；`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1313/1313）全過、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — 處理審查 f926ed6（T5.10 銀河指南：月光權重與評等上限、方位在地化、光害查詢與 Skyfield 對照測試）
 - **問題 1（中）評等幾乎不看月相**：
   - `lib/core/plan/milky_way.dart`：`MilkyWayCoreWindow` 新增 `double meanMoonlight`（時段內月亮在地平線上時取 `moonIllumination`、地平線下為 `0.0` 之平均值），於 `_extractBestCoreWindow` 計算。

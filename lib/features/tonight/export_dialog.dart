@@ -311,6 +311,14 @@ class _ExportObservingListDialogState
         ),
       };
 
+  String? _externalFormatDesc(AppLocalizations l10n) => switch (_format) {
+    ExportFormat.stellarium => l10n.exportFormatStellariumDesc,
+    ExportFormat.skysafari => l10n.exportFormatSkySafariDesc,
+    ExportFormat.ninaXml => l10n.exportFormatNinaXmlDesc,
+    ExportFormat.ninaJson => l10n.exportFormatNinaJsonDesc,
+    ExportFormat.pdf || ExportFormat.csv || ExportFormat.json => null,
+  };
+
   void _selectFormat(ExportFormat next) {
     if (_format == next) {
       return;
@@ -374,6 +382,14 @@ class _ExportObservingListDialogState
         case ExportFormat.pdf:
           final PdfFontBundle fonts = await widget.pdfFontsLoader();
           bytes = await ObservingPdfExporter.encodeBytes(sheet, fonts: fonts);
+        case ExportFormat.stellarium:
+          bytes = StellariumExporter.encodeBytes(sheet);
+        case ExportFormat.skysafari:
+          bytes = SkySafariExporter.encodeBytes(sheet);
+        case ExportFormat.ninaXml:
+          bytes = NinaExporter.encodeTargetListXmlBytes(sheet);
+        case ExportFormat.ninaJson:
+          bytes = NinaExporter.encodeSequenceJsonBytes(sheet);
         case ExportFormat.json:
           throw UnsupportedError('JSON is handled by the share list dialog');
       }
@@ -499,6 +515,54 @@ class _ExportObservingListDialogState
                     ? null
                     : () => _selectFormat(ExportFormat.csv),
               ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: <Widget>[
+                  for (final (ExportFormat fmt, String keyName, String label)
+                      in <(ExportFormat, String, String)>[
+                        (
+                          ExportFormat.stellarium,
+                          'export-format-stellarium',
+                          l10n.exportFormatStellariumTitle,
+                        ),
+                        (
+                          ExportFormat.skysafari,
+                          'export-format-skysafari',
+                          l10n.exportFormatSkySafariTitle,
+                        ),
+                        (
+                          ExportFormat.ninaXml,
+                          'export-format-nina-xml',
+                          l10n.exportFormatNinaXmlTitle,
+                        ),
+                        (
+                          ExportFormat.ninaJson,
+                          'export-format-nina-json',
+                          l10n.exportFormatNinaJsonTitle,
+                        ),
+                      ])
+                    ChoiceChip(
+                      key: ValueKey<String>(keyName),
+                      label: Text(label),
+                      selected: _format == fmt,
+                      showCheckmark: false,
+                      side: BorderSide(
+                        color: _format == fmt ? p.accent : p.rule,
+                      ),
+                      labelStyle: text.labelMedium?.copyWith(
+                        color: _format == fmt ? p.accent : p.text,
+                      ),
+                      onSelected: _exporting ? null : (_) => _selectFormat(fmt),
+                    ),
+                ],
+              ),
+              if (_externalFormatDesc(l10n)
+                  case final String extDesc) ...<Widget>[
+                const SizedBox(height: 6),
+                Text(extDesc, style: text.bodySmall?.copyWith(color: p.muted)),
+              ],
               const SizedBox(height: 16),
 
               // Scope selector.

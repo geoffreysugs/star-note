@@ -2365,6 +2365,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportFormatPdfDesc => 'A4 紙本天文台帳本排版，含整晚行程表、座標與現場打勾欄。';
 
   @override
+  String get exportFormatStellariumTitle => 'Stellarium 觀測清單 (.sol)';
+
+  @override
+  String get exportFormatStellariumDesc =>
+      '適用於 Stellarium 0.21.2 以上版本的單一觀測清單 JSON。';
+
+  @override
+  String get exportFormatSkySafariTitle => 'SkySafari 觀測清單 (.skylist)';
+
+  @override
+  String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
+
+  @override
+  String get exportFormatNinaXmlTitle => 'N.I.N.A. 目標清單 (.xml)';
+
+  @override
+  String get exportFormatNinaXmlDesc =>
+      '傳統 CaptureSequenceViewModel XML 格式，含 J2000 座標。';
+
+  @override
+  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';
+
+  @override
+  String get exportFormatNinaJsonDesc =>
+      '進階序列器 DeepSkyObjectContainer JSON 範本，含 J2000 座標。';
+
+  @override
   String get exportScopeHeading => '匯出範圍';
 
   @override
@@ -7587,6 +7614,33 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exportFormatPdfDesc => 'A4 紙本天文台帳本排版，含整晚行程表、座標與現場打勾欄。';
+
+  @override
+  String get exportFormatStellariumTitle => 'Stellarium 觀測清單 (.sol)';
+
+  @override
+  String get exportFormatStellariumDesc =>
+      '適用於 Stellarium 0.21.2 以上版本的單一觀測清單 JSON。';
+
+  @override
+  String get exportFormatSkySafariTitle => 'SkySafari 觀測清單 (.skylist)';
+
+  @override
+  String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
+
+  @override
+  String get exportFormatNinaXmlTitle => 'N.I.N.A. 目標清單 (.xml)';
+
+  @override
+  String get exportFormatNinaXmlDesc =>
+      '傳統 CaptureSequenceViewModel XML 格式，含 J2000 座標。';
+
+  @override
+  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';
+
+  @override
+  String get exportFormatNinaJsonDesc =>
+      '進階序列器 DeepSkyObjectContainer JSON 範本，含 J2000 座標。';
 
   @override
   String get exportScopeHeading => '匯出範圍';

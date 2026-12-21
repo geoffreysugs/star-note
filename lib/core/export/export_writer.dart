@@ -213,6 +213,10 @@ class AndroidSafExportWriter implements ExportWriter {
       ExportFormat.csv => 'text/csv',
       ExportFormat.pdf => 'application/pdf',
       ExportFormat.json => 'application/json',
+      ExportFormat.stellarium => 'application/json',
+      ExportFormat.skysafari => 'text/plain',
+      ExportFormat.ninaXml => 'application/xml',
+      ExportFormat.ninaJson => 'application/json',
     };
 
     final Object? response = await _channel.invokeMethod<Object?>(

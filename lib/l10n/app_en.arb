@@ -3385,6 +3385,38 @@
   "@exportFormatPdfDesc": {
     "description": "Short explanation of PDF format."
   },
+  "exportFormatStellariumTitle": "Stellarium list (.sol)",
+  "@exportFormatStellariumTitle": {
+    "description": "Option label for Stellarium observing list export."
+  },
+  "exportFormatStellariumDesc": "Single observing list JSON for Stellarium 0.21.2 or newer.",
+  "@exportFormatStellariumDesc": {
+    "description": "Short explanation of Stellarium .sol export format."
+  },
+  "exportFormatSkySafariTitle": "SkySafari list (.skylist)",
+  "@exportFormatSkySafariTitle": {
+    "description": "Option label for SkySafari observing list export."
+  },
+  "exportFormatSkySafariDesc": "Version 3.0 plain-text observing list with catalog IDs and notes.",
+  "@exportFormatSkySafariDesc": {
+    "description": "Short explanation of SkySafari .skylist export format."
+  },
+  "exportFormatNinaXmlTitle": "N.I.N.A. target list (.xml)",
+  "@exportFormatNinaXmlTitle": {
+    "description": "Option label for N.I.N.A. legacy XML target list export."
+  },
+  "exportFormatNinaXmlDesc": "Legacy CaptureSequenceViewModel XML with J2000 coordinates.",
+  "@exportFormatNinaXmlDesc": {
+    "description": "Short explanation of N.I.N.A. XML export format."
+  },
+  "exportFormatNinaJsonTitle": "N.I.N.A. sequence (.json)",
+  "@exportFormatNinaJsonTitle": {
+    "description": "Option label for N.I.N.A. Advanced Sequencer JSON export."
+  },
+  "exportFormatNinaJsonDesc": "Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.",
+  "@exportFormatNinaJsonDesc": {
+    "description": "Short explanation of N.I.N.A. JSON export format."
+  },
   "exportScopeHeading": "Targets to include",
   "@exportScopeHeading": {
     "description": "Section heading for choosing which targets to export."

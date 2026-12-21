@@ -4397,6 +4397,54 @@ abstract class AppLocalizations {
   /// **'A4 observatory logbook layout with schedule, coordinates, and check boxes.'**
   String get exportFormatPdfDesc;
 
+  /// Option label for Stellarium observing list export.
+  ///
+  /// In en, this message translates to:
+  /// **'Stellarium list (.sol)'**
+  String get exportFormatStellariumTitle;
+
+  /// Short explanation of Stellarium .sol export format.
+  ///
+  /// In en, this message translates to:
+  /// **'Single observing list JSON for Stellarium 0.21.2 or newer.'**
+  String get exportFormatStellariumDesc;
+
+  /// Option label for SkySafari observing list export.
+  ///
+  /// In en, this message translates to:
+  /// **'SkySafari list (.skylist)'**
+  String get exportFormatSkySafariTitle;
+
+  /// Short explanation of SkySafari .skylist export format.
+  ///
+  /// In en, this message translates to:
+  /// **'Version 3.0 plain-text observing list with catalog IDs and notes.'**
+  String get exportFormatSkySafariDesc;
+
+  /// Option label for N.I.N.A. legacy XML target list export.
+  ///
+  /// In en, this message translates to:
+  /// **'N.I.N.A. target list (.xml)'**
+  String get exportFormatNinaXmlTitle;
+
+  /// Short explanation of N.I.N.A. XML export format.
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy CaptureSequenceViewModel XML with J2000 coordinates.'**
+  String get exportFormatNinaXmlDesc;
+
+  /// Option label for N.I.N.A. Advanced Sequencer JSON export.
+  ///
+  /// In en, this message translates to:
+  /// **'N.I.N.A. sequence (.json)'**
+  String get exportFormatNinaJsonTitle;
+
+  /// Short explanation of N.I.N.A. JSON export format.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.'**
+  String get exportFormatNinaJsonDesc;
+
   /// Section heading for choosing which targets to export.
   ///
   /// In en, this message translates to:

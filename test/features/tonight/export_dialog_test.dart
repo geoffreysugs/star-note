@@ -244,6 +244,94 @@ void main() {
     expect(csvText, contains('Orion Nebula'));
   });
 
+  testWidgets(
+    'exports Stellarium, SkySafari, N.I.N.A. XML, and N.I.N.A. JSON from dialog',
+    (WidgetTester tester) async {
+      final MemoryExportWriter writer = MemoryExportWriter();
+      await _pumpTonightWithExport(tester, writer: writer);
+
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-export-button')),
+      );
+      await tester.pumpAndSettle();
+
+      final TextField nameField = tester.widget<TextField>(
+        find.byKey(const ValueKey<String>('export-filename-field')),
+      );
+      final Finder submit = find.byKey(
+        const ValueKey<String>('export-submit-button'),
+      );
+
+      // Stellarium (.sol)
+      final Finder stellariumTile = find.byKey(
+        const ValueKey<String>('export-format-stellarium'),
+      );
+      await tester.ensureVisible(stellariumTile);
+      await tester.tap(stellariumTile);
+      await tester.pumpAndSettle();
+      expect(nameField.controller!.text, endsWith('.sol'));
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(writer.lastResult!.format, ExportFormat.stellarium);
+      expect(
+        utf8.decode(writer.files[writer.lastResult!.path]!),
+        contains('defaultListOlud'),
+      );
+
+      // SkySafari (.skylist)
+      final Finder skySafariTile = find.byKey(
+        const ValueKey<String>('export-format-skysafari'),
+      );
+      await tester.ensureVisible(skySafariTile);
+      await tester.tap(skySafariTile);
+      await tester.pumpAndSettle();
+      expect(nameField.controller!.text, endsWith('.skylist'));
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(writer.lastResult!.format, ExportFormat.skysafari);
+      expect(
+        utf8.decode(writer.files[writer.lastResult!.path]!),
+        startsWith('SkySafariObservingListVersion=3.0'),
+      );
+
+      // N.I.N.A. XML (.xml)
+      final Finder ninaXmlTile = find.byKey(
+        const ValueKey<String>('export-format-nina-xml'),
+      );
+      await tester.ensureVisible(ninaXmlTile);
+      await tester.tap(ninaXmlTile);
+      await tester.pumpAndSettle();
+      expect(nameField.controller!.text, endsWith('.xml'));
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(writer.lastResult!.format, ExportFormat.ninaXml);
+      expect(
+        utf8.decode(writer.files[writer.lastResult!.path]!),
+        contains('<ArrayOfCaptureSequenceViewModel'),
+      );
+
+      // N.I.N.A. JSON (.json)
+      final Finder ninaJsonTile = find.byKey(
+        const ValueKey<String>('export-format-nina-json'),
+      );
+      await tester.ensureVisible(ninaJsonTile);
+      await tester.tap(ninaJsonTile);
+      await tester.pumpAndSettle();
+      expect(nameField.controller!.text, endsWith('.json'));
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(writer.lastResult!.format, ExportFormat.ninaJson);
+      expect(
+        utf8.decode(writer.files[writer.lastResult!.path]!),
+        contains('DeepSkyObjectContainer'),
+      );
+    },
+  );
+
   testWidgets('validates empty destination folder before writing', (
     WidgetTester tester,
   ) async {
