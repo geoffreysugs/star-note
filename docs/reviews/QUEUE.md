@@ -171,3 +171,4 @@
 - [x] 9961af6 處理審查 574f6c6（`FileSyncThumbnailStore` 以 `dart:ui` 重新編碼 ≤64 KiB PNG 去除 EXIF／GPS、`SyncController` 跨帳號 `local.sync.owner_uid_v1` 合併確認與 `AccountPage` 警語按鈕、`_mapAccountError` 窮舉並將 `cancelled` 對應至 `offline`、新增 `T3.8c` 自動同步任務與調整重試文案） [important] → 2026-12-21-9961af6.md
 - [x] cd141c5 處理審查 8273950（`TonightPage._syncReminders` 接線 `dispatchDueNotifications`、`ReminderController` 防重入與 `dispose` 保護、`ReminderEventKind.needsSolarSafety` 與 3 項併發／元件測試） → 2026-12-21-cd141c5.md
 - [ ] 3b182fc 處理審查 9961af6（`SyncController.syncNow` 於同步開始前即記錄並持久化 `local.sync.owner_uid_v1`，防止首次同步中途失敗跨帳號洩漏與重試重複提示） [important]
+- [ ] dc51ea8 T3.8c 自動同步（啟動、回前景、本機變更 30 秒 debounce、nextRetryAt 到期自動重試，非 force 遵守退避與跨帳號合併確認） [important]
