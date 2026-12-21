@@ -1,5 +1,6 @@
 import 'dart:async' show unawaited;
 import 'dart:io';
+import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/services.dart'
     show MissingPluginException, PlatformException;
@@ -36,6 +37,8 @@ import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
+import 'l10n/generated/app_localizations.dart';
+import 'l10n/locale_resolution.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -102,6 +105,12 @@ Future<void> main() async {
       await const FirebaseConfigLoader().loadFromCandidates(
         firebaseConfigCandidates,
       );
+  final Locale oauthLocale = resolveAppLocale(
+    PlatformDispatcher.instance.locales.isNotEmpty
+        ? PlatformDispatcher.instance.locales
+        : <Locale>[PlatformDispatcher.instance.locale],
+  );
+  final AppLocalizations oauthL10n = lookupAppLocalizations(oauthLocale);
   final AccountController account = AccountController(
     service: FirebaseAuthClient(
       config: firebaseConfigResult.config,
@@ -113,6 +122,14 @@ Future<void> main() async {
       ),
       googleOAuthFlow: LoopbackGoogleOAuthFlow(
         launchBrowser: const ExternalLinkOpener().openHttpsUrl,
+        pages: LoopbackPageStrings(
+          languageTag: oauthLocale.toLanguageTag(),
+          received: oauthL10n.accountOAuthPageReceived,
+          cancelled: oauthL10n.accountOAuthPageCancelled,
+          failed: oauthL10n.accountOAuthPageFailed,
+          verificationFailed: oauthL10n.accountOAuthPageVerificationFailed,
+          alreadyCompleted: oauthL10n.accountOAuthPageAlreadyCompleted,
+        ),
       ),
     ),
     configLoadResult: firebaseConfigResult,

@@ -131,6 +131,15 @@ flutter build appbundle --release
 flutter build apk --release --dart-define=STAR_NOTE_UPDATE_URL=https://<your-release-host>/latest.json
 ```
 
+### 注入 Firebase 帳號與同步設定（選用，見 `docs/FIREBASE_SETUP.md`）
+
+依 `config/firebase.define.example.json` 在 `C:\star\config\firebase.json` 準備本機設定檔（不進 git），建置時加上 `--dart-define-from-file=config/firebase.json`；沒有這個檔案時會建出純離線版：
+
+```powershell
+Set-Location C:\star
+flutter build apk --release --dart-define-from-file=config/firebase.json
+```
+
 ---
 
 ## 6. 驗證簽章與產物完整性

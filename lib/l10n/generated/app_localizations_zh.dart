@@ -5436,6 +5436,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountErrorService => '驗證服務回傳異常，請稍後再試。';
+
+  @override
+  String get accountOAuthPageReceived => '已收到登入結果，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageCancelled => '已取消登入，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageFailed => '無法完成登入，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageVerificationFailed => '登入驗證失敗，請回到 Star Note 重新嘗試。';
+
+  @override
+  String get accountOAuthPageAlreadyCompleted => '登入已完成，你可以關閉此分頁。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10869,4 +10884,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountErrorService => '驗證服務回傳異常，請稍後再試。';
+
+  @override
+  String get accountOAuthPageReceived => '已收到登入結果，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageCancelled => '已取消登入，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageFailed => '無法完成登入，你可以關閉此分頁並返回 Star Note。';
+
+  @override
+  String get accountOAuthPageVerificationFailed => '登入驗證失敗，請回到 Star Note 重新嘗試。';
+
+  @override
+  String get accountOAuthPageAlreadyCompleted => '登入已完成，你可以關閉此分頁。';
 }

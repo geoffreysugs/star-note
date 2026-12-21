@@ -50,25 +50,46 @@ Star Note 遵循 RFC 8252，以系統瀏覽器搭配本機 `127.0.0.1` 隨機埠
 
 ---
 
-## 5. 建立本機設定檔（不進 git）
+## 5. 注入設定值（不進 git）
 
-1. 複製範本檔 [`config/firebase.example.json`](../config/firebase.example.json)，將真實數值填入以下任一位置：
-   - **Windows 正式安裝 / 執行環境**：`%APPDATA%\io.starnote\Star Note\firebase.json`
-   - **Android 執行環境**：App 私有資料目錄下的 `firebase.json`
-   - **本機開發測試**：專案根目錄下的 `config/firebase.json`
-2. 檔案格式如下：
+Star Note 啟動時依序載入設定：
+1. **本機覆寫檔**（選用）：Windows `%APPDATA%\io.starnote\Star Note\firebase.json` 或專案根目錄 `config/firebase.json`。
+2. **建置時注入值**（Windows 與 Android 正式發布建議做法）：透過 Flutter `--dart-define-from-file` 注入。
+3. **兩者皆無**：以純離線模式正常運作，不影響任何觀測功能。
+
+### 5.1 發布建置注入（Windows 與 Android 通用）
+
+1. 複製範本檔 [`config/firebase.define.example.json`](../config/firebase.define.example.json) 為 `config/firebase.json`（或 `config/firebase.define.json`，兩者皆已被 `.gitignore` 排除，**絕不進 git**），填入真實數值：
 
 ```json
 {
-  "projectId": "your-real-project-id",
-  "webApiKey": "your-real-web-api-key",
-  "googleOAuthClientId": "your-client-id.apps.googleusercontent.com",
-  "googleOAuthClientSecret": ""
+  "STAR_NOTE_FIREBASE_PROJECT_ID": "your-real-project-id",
+  "STAR_NOTE_FIREBASE_WEB_API_KEY": "your-real-web-api-key",
+  "STAR_NOTE_FIREBASE_GOOGLE_CLIENT_ID": "your-client-id.apps.googleusercontent.com",
+  "STAR_NOTE_FIREBASE_GOOGLE_CLIENT_SECRET": ""
 }
 ```
 
-3. `.gitignore` 已排除 `config/firebase.json`、`config/firebase.*.json`（僅保留 `config/firebase.example.json`）與 `android/app/google-services.json`。執行 `git status` 時不應看到真實設定檔。
-4. 若設定檔不存在，Star Note 會視為「未設定 Firebase」，以純離線模式正常運作；若保留範本裡的 `your-...` 佔位文字，載入器會判定為無效設定而不會送出網路請求。
+2. 建置時加上 `--dart-define-from-file=config/firebase.json`（若未傳入該參數，會直接建出純離線版）：
+
+```powershell
+# Windows 正式版
+flutter build windows --release --dart-define-from-file=config/firebase.json
+
+# Android 正式版（在 C:\star 執行，檔案置於 C:\star\config\firebase.json）
+flutter build apk --release --dart-define-from-file=config/firebase.json
+```
+
+### 5.2 本機開發或單機覆寫檔（選用）
+
+若要在不重新編譯的情況下覆寫 Windows 上的設定，或於本機 `flutter run` 開發測試，可複製 [`config/firebase.example.json`](../config/firebase.example.json)（或直接使用上述 `STAR_NOTE_FIREBASE_*` 鍵名）放到：
+- Windows 使用者資料夾：`%APPDATA%\io.starnote\Star Note\firebase.json`
+- 本機開發測試：專案根目錄 `config/firebase.json`
+
+### 5.3 Git 忽略與驗證規則
+
+- `.gitignore` 已排除 `config/firebase.json`、`config/firebase.*.json`（僅保留 `config/firebase.example.json` 與 `config/firebase.define.example.json` 範本）與 `android/app/google-services.json`。執行 `git status` 時不應看到真實設定檔。
+- 若保留範本裡的 `your-...` 佔位文字，載入器會判定為無效設定而不會送出網路請求。
 
 ---
 

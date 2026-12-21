@@ -1636,5 +1636,10 @@
   "accountErrorOAuthNotConfigured": "firebase.json 尚未設定 Google 登入用戶端。",
   "accountErrorOAuthFailed": "無法完成 Google 登入驗證，請再試一次。",
   "accountErrorStorage": "無法存取此裝置的系統安全儲存區。",
-  "accountErrorService": "驗證服務回傳異常，請稍後再試。"
+  "accountErrorService": "驗證服務回傳異常，請稍後再試。",
+  "accountOAuthPageReceived": "已收到登入結果，你可以關閉此分頁並返回 Star Note。",
+  "accountOAuthPageCancelled": "已取消登入，你可以關閉此分頁並返回 Star Note。",
+  "accountOAuthPageFailed": "無法完成登入，你可以關閉此分頁並返回 Star Note。",
+  "accountOAuthPageVerificationFailed": "登入驗證失敗，請回到 Star Note 重新嘗試。",
+  "accountOAuthPageAlreadyCompleted": "登入已完成，你可以關閉此分頁。"
 }

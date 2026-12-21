@@ -186,8 +186,84 @@ void main() {
       );
     });
 
-    test('rejects callback with mismatched state', () async {
-      final _RecordingAccountTransport transport = _RecordingAccountTransport();
+    test(
+      'ignores mismatched state callback and still succeeds on valid callback',
+      () async {
+        final _RecordingAccountTransport transport =
+            _RecordingAccountTransport()
+              ..handler = (Uri uri, String body) {
+                return AccountHttpResponse(
+                  statusCode: 200,
+                  headers: const <String, String>{},
+                  body: jsonEncode(<String, Object?>{
+                    'id_token': 'google-id-after-stray',
+                  }),
+                );
+              };
+
+        int? wrongStateStatus;
+        int? validStatus;
+        final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+          transport: transport,
+          callbackTimeout: const Duration(seconds: 5),
+          launchBrowser: (Uri authUri) async {
+            final Uri redirectUri = Uri.parse(
+              authUri.queryParameters['redirect_uri']!,
+            );
+            final String validState = authUri.queryParameters['state']!;
+            unawaited(() async {
+              final _LoopbackResponse badRes = await _sendLoopbackGet(
+                redirectUri.replace(
+                  queryParameters: const <String, String>{
+                    'code': 'spoofed-code',
+                    'state': 'tampered-state',
+                  },
+                ),
+              );
+              wrongStateStatus = badRes.statusCode;
+
+              final _LoopbackResponse okRes = await _sendLoopbackGet(
+                redirectUri.replace(
+                  queryParameters: <String, String>{
+                    'code': 'legit-code',
+                    'state': validState,
+                  },
+                ),
+              );
+              validStatus = okRes.statusCode;
+            }());
+            return true;
+          },
+        );
+
+        final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+          clientId: 'test-client-id',
+        );
+        expect(result.isSuccess, isTrue);
+        expect(result.valueOrNull!.idToken, 'google-id-after-stray');
+        expect(wrongStateStatus, HttpStatus.badRequest);
+        expect(validStatus, HttpStatus.ok);
+        final Map<String, String> sentFields = Uri.splitQueryString(
+          transport.lastBody!,
+        );
+        expect(sentFields['code'], 'legit-code');
+      },
+    );
+
+    test('ignores forged error=access_denied without valid state', () async {
+      final _RecordingAccountTransport transport = _RecordingAccountTransport()
+        ..handler = (Uri uri, String body) {
+          return AccountHttpResponse(
+            statusCode: 200,
+            headers: const <String, String>{},
+            body: jsonEncode(<String, Object?>{
+              'id_token': 'google-id-after-forged-error',
+            }),
+          );
+        };
+
+      int? missingStateStatus;
+      int? wrongStateStatus;
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: transport,
         callbackTimeout: const Duration(seconds: 5),
@@ -195,16 +271,36 @@ void main() {
           final Uri redirectUri = Uri.parse(
             authUri.queryParameters['redirect_uri']!,
           );
-          unawaited(
-            _sendLoopbackGet(
+          final String validState = authUri.queryParameters['state']!;
+          unawaited(() async {
+            final _LoopbackResponse missingRes = await _sendLoopbackGet(
               redirectUri.replace(
                 queryParameters: const <String, String>{
-                  'code': 'auth-code-999',
-                  'state': 'tampered-state',
+                  'error': 'access_denied',
                 },
               ),
-            ),
-          );
+            );
+            missingStateStatus = missingRes.statusCode;
+
+            final _LoopbackResponse wrongRes = await _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: const <String, String>{
+                  'error': 'access_denied',
+                  'state': 'forged-state',
+                },
+              ),
+            );
+            wrongStateStatus = wrongRes.statusCode;
+
+            await _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: <String, String>{
+                  'code': 'real-code',
+                  'state': validState,
+                },
+              ),
+            );
+          }());
           return true;
         },
       );
@@ -212,13 +308,13 @@ void main() {
       final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
         clientId: 'test-client-id',
       );
-      expect(result.isFailure, isTrue);
-      expect(result.errorOrNull!.code, AccountErrorCode.oauthFailed);
-      expect(result.errorOrNull!.debugCode, 'STATE_MISMATCH');
-      expect(transport.lastUri, isNull);
+      expect(result.isSuccess, isTrue);
+      expect(result.valueOrNull!.idToken, 'google-id-after-forged-error');
+      expect(missingStateStatus, HttpStatus.badRequest);
+      expect(wrongStateStatus, HttpStatus.badRequest);
     });
 
-    test('maps access_denied callback to cancelled', () async {
+    test('maps access_denied callback with valid state to cancelled', () async {
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: _RecordingAccountTransport(),
         callbackTimeout: const Duration(seconds: 5),
@@ -226,11 +322,13 @@ void main() {
           final Uri redirectUri = Uri.parse(
             authUri.queryParameters['redirect_uri']!,
           );
+          final String state = authUri.queryParameters['state']!;
           unawaited(
             _sendLoopbackGet(
               redirectUri.replace(
-                queryParameters: const <String, String>{
+                queryParameters: <String, String>{
                   'error': 'access_denied',
+                  'state': state,
                 },
               ),
             ),
@@ -244,6 +342,72 @@ void main() {
       );
       expect(result.isFailure, isTrue);
       expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
+    });
+
+    test('renders localized HTML loopback page with HTML escaping', () async {
+      final _RecordingAccountTransport transport = _RecordingAccountTransport()
+        ..handler = (Uri uri, String body) {
+          return AccountHttpResponse(
+            statusCode: 200,
+            headers: const <String, String>{},
+            body: jsonEncode(<String, Object?>{'id_token': 'zh-id-token'}),
+          );
+        };
+
+      _LoopbackResponse? badRes;
+      _LoopbackResponse? okRes;
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: transport,
+        callbackTimeout: const Duration(seconds: 5),
+        pages: const LoopbackPageStrings(
+          languageTag: 'zh-TW',
+          title: 'Star Note <Beta>',
+          received: '已收到登入結果，請返回 Star Note。',
+          verificationFailed: '驗證失敗 <script>&"test"',
+        ),
+        launchBrowser: (Uri authUri) async {
+          final Uri redirectUri = Uri.parse(
+            authUri.queryParameters['redirect_uri']!,
+          );
+          final String state = authUri.queryParameters['state']!;
+          unawaited(() async {
+            badRes = await _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: const <String, String>{'state': 'wrong'},
+              ),
+            );
+            okRes = await _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: <String, String>{
+                  'code': 'zh-code',
+                  'state': state,
+                },
+              ),
+            );
+          }());
+          return true;
+        },
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id',
+      );
+      expect(result.isSuccess, isTrue);
+
+      expect(badRes, isNotNull);
+      expect(badRes!.statusCode, HttpStatus.badRequest);
+      expect(badRes!.body, contains('<html lang="zh-TW">'));
+      expect(badRes!.body, contains('<title>Star Note &lt;Beta&gt;</title>'));
+      expect(
+        badRes!.body,
+        contains('驗證失敗 &lt;script&gt;&amp;&quot;test&quot;'),
+      );
+      expect(badRes!.body, isNot(contains('<script>')));
+
+      expect(okRes, isNotNull);
+      expect(okRes!.statusCode, HttpStatus.ok);
+      expect(okRes!.body, contains('<html lang="zh-TW">'));
+      expect(okRes!.body, contains('已收到登入結果，請返回 Star Note。'));
     });
 
     test('returns oauthFailed when browser fails to launch', () async {
@@ -277,12 +441,20 @@ void main() {
   });
 }
 
-Future<void> _sendLoopbackGet(Uri uri) async {
+class _LoopbackResponse {
+  const _LoopbackResponse({required this.statusCode, required this.body});
+
+  final int statusCode;
+  final String body;
+}
+
+Future<_LoopbackResponse> _sendLoopbackGet(Uri uri) async {
   final HttpClient client = HttpClient();
   try {
     final HttpClientRequest req = await client.getUrl(uri);
     final HttpClientResponse res = await req.close();
-    await res.drain<void>();
+    final String body = await utf8.decodeStream(res);
+    return _LoopbackResponse(statusCode: res.statusCode, body: body);
   } finally {
     client.close(force: true);
   }

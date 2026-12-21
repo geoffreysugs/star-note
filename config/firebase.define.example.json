@@ -1,0 +1,6 @@
+{
+  "STAR_NOTE_FIREBASE_PROJECT_ID": "your-firebase-project-id",
+  "STAR_NOTE_FIREBASE_WEB_API_KEY": "your-firebase-web-api-key",
+  "STAR_NOTE_FIREBASE_GOOGLE_CLIENT_ID": "your-google-oauth-client-id.apps.googleusercontent.com",
+  "STAR_NOTE_FIREBASE_GOOGLE_CLIENT_SECRET": ""
+}

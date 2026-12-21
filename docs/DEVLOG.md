@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 16fe1aa（Firebase 建置時 `--dart-define` 注入、RFC 8252 loopback `state` 防護與多語系 HTML 回應）
+- **問題 1（中）Firebase 設定支援建置時 `--dart-define` 注入**：
+  - `lib/core/account/firebase_config.dart`：新增 `FirebaseConfig.fromEnvironment()` 與 `fromEnvironmentValues(...)` 讀取 `STAR_NOTE_FIREBASE_PROJECT_ID`、`STAR_NOTE_FIREBASE_WEB_API_KEY`、`STAR_NOTE_FIREBASE_GOOGLE_CLIENT_ID`、`STAR_NOTE_FIREBASE_GOOGLE_CLIENT_SECRET`，全部為空回傳 `null`，有值時走同一套 `fromJson` 驗證（`fromJson` 亦兼容 `STAR_NOTE_FIREBASE_*` 鍵名）。`FirebaseConfigLoader` 新增 `loadFromEnvironment()`，並調整 `loadFromCandidates()` 載入順序為「本機覆寫檔 → 建置時 `--dart-define` 注入 → `notConfigured`」。
+  - 新增範本 `config/firebase.define.example.json` 並於 `.gitignore` 加入 `!config/firebase.define.example.json` 例外。
+  - 更新 `docs/FIREBASE_SETUP.md` 第 5 節（移除不切實際的 Android 私有目錄手動複製，改以 `--dart-define-from-file=config/firebase.json` 為 Windows／Android 發布建置方式），並於 `docs/RELEASE_WINDOWS.md` 與 `docs/RELEASE_ANDROID.md` 補上該參數與「無此檔即建出純離線版」說明。
+- **問題 2（低）loopback `state` 驗證遵循 RFC 8252 忽略不符請求**：
+  - `lib/core/account/google_oauth_loopback.dart`：`_handleLoopbackRequest` 改為先以固定時間比對 `state`（包含 `error=` 分支，防止偽造 `error=access_denied` 中斷登入），`state` 缺失或不符時僅回傳 HTTP 400 頁面而不結束 `completer`，繼續等待合法回呼或逾時。
+- **問題 3（低）loopback HTML 回應頁在地化與 HTML 跳脫**：
+  - `lib/core/account/google_oauth_loopback.dart`：新增 `LoopbackPageStrings`（含 `languageTag`、`title`、`received`、`cancelled`、`failed`、`verificationFailed`、`alreadyCompleted`，預設英文供測試），`_writeHtmlResponse` 設定 `<html lang="...">` 並對所有插入字串執行 `HtmlEscape`。
+  - `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 5 組 `accountOAuthPage*` 鍵並重新執行 `flutter gen-l10n`；`lib/main.dart` 透過 `resolveAppLocale`＋`lookupAppLocalizations` 填入對應語系字串。
+- **測試與驗證**：`test/core/account/firebase_config_test.dart` 補齊 `fromEnvironment`、`fromEnvironmentValues`、`loadFromCandidates` 優先順序與 `firebase.define.example.json` 測試；`test/core/account/pkce_and_oauth_test.dart` 補齊錯 `state` 不中斷、偽造 `error=access_denied` 忽略與中文 HTML 跳脫測試。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1367/1367）全過、`flutter build windows --debug` 成功。
+- **待注意**：尚有一份 `status: open` 審查待處理（`f2a3ece`）。
+
 ## 2026-12-21 — 處理審查 91b19a7（N.I.N.A. 帶號 DecDegrees、測試夾具來源註記與 SkySafari 退回比對收緊）
 - **問題 1（高）N.I.N.A. `DecDegrees` 改回帶號避免南天目標變號**：
   - `lib/core/export/nina_exporter.dart`：`InputCoordinates` 序列化維持 `NegativeDec` 置於 `DecDegrees` 之前，將 `DecDegrees` 改回帶號輸出（`coords.negativeDec ? -coords.decDegrees : coords.decDegrees`），使 `≤ -1°`（如 M42 `−5°23′` → `NegativeDec: true, DecDegrees: -5`）與 `-0°xx′`（`NegativeDec: true, DecDegrees: 0`）皆符合 N.I.N.A. `InputCoordinates` getter／setter 預期；`NinaCoordinates.decDegrees` 模型欄位維持無號 0..90。

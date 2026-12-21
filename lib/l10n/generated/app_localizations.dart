@@ -9950,6 +9950,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication service returned an unexpected response. Try again later.'**
   String get accountErrorService;
+
+  /// Browser loopback response shown when Google OAuth sign-in succeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in received. You may close this tab and return to Star Note.'**
+  String get accountOAuthPageReceived;
+
+  /// Browser loopback response shown when the user cancels Google OAuth sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled. You may close this tab and return to Star Note.'**
+  String get accountOAuthPageCancelled;
+
+  /// Browser loopback response shown when Google OAuth sign-in returns an error or misses the authorization code.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in could not be completed. You may close this tab and return to Star Note.'**
+  String get accountOAuthPageFailed;
+
+  /// Browser loopback response shown when the OAuth callback state parameter is missing or mismatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in verification failed. Please retry from Star Note.'**
+  String get accountOAuthPageVerificationFailed;
+
+  /// Browser loopback response shown if the OAuth callback tab is reloaded after sign-in finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in has already completed. You may close this tab.'**
+  String get accountOAuthPageAlreadyCompleted;
 }
 
 class _AppLocalizationsDelegate

@@ -5732,4 +5732,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountErrorService =>
       'Authentication service returned an unexpected response. Try again later.';
+
+  @override
+  String get accountOAuthPageReceived =>
+      'Sign-in received. You may close this tab and return to Star Note.';
+
+  @override
+  String get accountOAuthPageCancelled =>
+      'Sign-in was cancelled. You may close this tab and return to Star Note.';
+
+  @override
+  String get accountOAuthPageFailed =>
+      'Sign-in could not be completed. You may close this tab and return to Star Note.';
+
+  @override
+  String get accountOAuthPageVerificationFailed =>
+      'Sign-in verification failed. Please retry from Star Note.';
+
+  @override
+  String get accountOAuthPageAlreadyCompleted =>
+      'Sign-in has already completed. You may close this tab.';
 }

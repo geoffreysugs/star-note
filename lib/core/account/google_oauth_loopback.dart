@@ -22,6 +22,43 @@ class GoogleOAuthTokens {
       'hasAccessToken=${accessToken != null && accessToken!.isNotEmpty})';
 }
 
+/// Localized strings rendered on the local `127.0.0.1` OAuth callback page.
+class LoopbackPageStrings {
+  const LoopbackPageStrings({
+    this.languageTag = 'en',
+    this.title = 'Star Note',
+    this.received =
+        'Sign-in received. You may close this tab and return to Star Note.',
+    this.cancelled = 'Sign-in was cancelled. You may close this tab and return to Star Note.',
+    this.failed = 'Sign-in could not be completed. You may close this tab and return to Star Note.',
+    this.verificationFailed =
+        'Sign-in verification failed. Please retry from Star Note.',
+    this.alreadyCompleted =
+        'Sign-in has already completed. You may close this tab.',
+  });
+
+  /// BCP 47 language tag placed on the HTML root element (e.g. `zh-TW`, `en`).
+  final String languageTag;
+
+  /// Document `<title>` shown in the browser tab.
+  final String title;
+
+  /// Body shown when a valid authorization code is received.
+  final String received;
+
+  /// Body shown when the user cancels sign-in (`error=access_denied`).
+  final String cancelled;
+
+  /// Body shown when the provider returns an error or omits the code.
+  final String failed;
+
+  /// Body shown when the callback `state` parameter is missing or mismatched.
+  final String verificationFailed;
+
+  /// Body shown if the callback URL is reloaded after sign-in already finished.
+  final String alreadyCompleted;
+}
+
 /// Callback used to open an authorization `https://` URI in the system browser.
 typedef BrowserLauncher = Future<bool> Function(Uri authUri);
 
@@ -51,6 +88,7 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
   LoopbackGoogleOAuthFlow({
     required this.launchBrowser,
     AccountHttpTransport? transport,
+    this.pages = const LoopbackPageStrings(),
     this.callbackTimeout = const Duration(minutes: 3),
     this.connectTimeout = const Duration(seconds: 15),
     this.requestTimeout = const Duration(seconds: 20),
@@ -74,6 +112,7 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
 
   final BrowserLauncher launchBrowser;
   final AccountHttpTransport _transport;
+  final LoopbackPageStrings pages;
   final Duration callbackTimeout;
   final Duration connectTimeout;
   final Duration requestTimeout;
@@ -211,8 +250,9 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
       await _writeHtmlResponse(
         request.response,
         statusCode: HttpStatus.ok,
-        title: 'Star Note',
-        body: 'Sign-in has already completed. You may close this tab.',
+        title: pages.title,
+        body: pages.alreadyCompleted,
+        languageTag: pages.languageTag,
       );
       return;
     }
@@ -222,15 +262,29 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
     final String? returnedState = params['state'];
     final String? code = params['code'];
 
+    // Per RFC 8252, verify `state` before acting on any query parameters
+    // (including `error=`), and ignore mismatched requests without aborting
+    // the pending sign-in flow so stray local requests cannot DoS it.
+    if (returnedState == null ||
+        !constantTimeEquals(returnedState, expectedState)) {
+      await _writeHtmlResponse(
+        request.response,
+        statusCode: HttpStatus.badRequest,
+        title: pages.title,
+        body: pages.verificationFailed,
+        languageTag: pages.languageTag,
+      );
+      return;
+    }
+
     if (errorParam != null && errorParam.isNotEmpty) {
       final bool isCancelled = errorParam == 'access_denied';
       await _writeHtmlResponse(
         request.response,
         statusCode: HttpStatus.ok,
-        title: 'Star Note',
-        body: isCancelled
-            ? 'Sign-in was cancelled. You may close this tab and return to Star Note.'
-            : 'Sign-in could not be completed. You may close this tab and return to Star Note.',
+        title: pages.title,
+        body: isCancelled ? pages.cancelled : pages.failed,
+        languageTag: pages.languageTag,
       );
       completer.complete(
         AccountFailure<String>(
@@ -245,31 +299,13 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
       return;
     }
 
-    if (returnedState == null ||
-        !constantTimeEquals(returnedState, expectedState)) {
-      await _writeHtmlResponse(
-        request.response,
-        statusCode: HttpStatus.badRequest,
-        title: 'Star Note',
-        body: 'Sign-in verification failed. Please retry from Star Note.',
-      );
-      completer.complete(
-        const AccountFailure<String>(
-          AccountError(
-            AccountErrorCode.oauthFailed,
-            debugCode: 'STATE_MISMATCH',
-          ),
-        ),
-      );
-      return;
-    }
-
     if (code == null || code.isEmpty) {
       await _writeHtmlResponse(
         request.response,
         statusCode: HttpStatus.badRequest,
-        title: 'Star Note',
-        body: 'Missing authorization code. Please retry from Star Note.',
+        title: pages.title,
+        body: pages.failed,
+        languageTag: pages.languageTag,
       );
       completer.complete(
         const AccountFailure<String>(
@@ -282,8 +318,9 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
     await _writeHtmlResponse(
       request.response,
       statusCode: HttpStatus.ok,
-      title: 'Star Note',
-      body: 'Sign-in received. You may close this tab and return to Star Note.',
+      title: pages.title,
+      body: pages.received,
+      languageTag: pages.languageTag,
     );
     completer.complete(AccountSuccess<String>(code));
   }
@@ -397,18 +434,24 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
     response.headers.set('x-content-type-options', 'nosniff');
   }
 
+  static const HtmlEscape _htmlEscape = HtmlEscape();
+
   static Future<void> _writeHtmlResponse(
     HttpResponse response, {
     required int statusCode,
     required String title,
     required String body,
+    required String languageTag,
   }) async {
     response.statusCode = statusCode;
     response.headers.contentType = ContentType.html;
     _applySecurityHeaders(response);
+    final String safeLang = _htmlEscape.convert(languageTag);
+    final String safeTitle = _htmlEscape.convert(title);
+    final String safeBody = _htmlEscape.convert(body);
     response.write(
-      '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-      '<title>$title</title></head><body><p>$body</p></body></html>',
+      '<!doctype html><html lang="$safeLang"><head><meta charset="utf-8">'
+      '<title>$safeTitle</title></head><body><p>$safeBody</p></body></html>',
     );
     await response.close();
   }

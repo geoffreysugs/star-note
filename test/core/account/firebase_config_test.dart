@@ -146,7 +146,131 @@ void main() {
       final String gitignore = File('.gitignore').readAsStringSync();
       expect(gitignore, contains('config/firebase.json'));
       expect(gitignore, contains('!config/firebase.example.json'));
+      expect(gitignore, contains('!config/firebase.define.example.json'));
       expect(gitignore, contains('android/app/google-services.json'));
+    });
+
+    test('fromEnvironment returns null when no dart-defines are set', () {
+      expect(FirebaseConfig.fromEnvironment(), isNull);
+      expect(
+        loader.loadFromEnvironment().status,
+        FirebaseConfigLoadStatus.notConfigured,
+      );
+    });
+
+    test('fromEnvironmentValues validates defines identically to fromJson', () {
+      expect(
+        FirebaseConfig.fromEnvironmentValues(projectId: '  ', webApiKey: ''),
+        isNull,
+      );
+
+      final FirebaseConfig? valid = FirebaseConfig.fromEnvironmentValues(
+        projectId: 'star-note-env',
+        webApiKey: 'AIzaSyEnvKey123456',
+        googleClientId: '12345.apps.googleusercontent.com',
+        googleClientSecret: 'GOCSPX-env-secret',
+      );
+      expect(valid, isNotNull);
+      expect(valid!.projectId, 'star-note-env');
+      expect(valid.supportsGoogleSignIn, isTrue);
+
+      expect(
+        () => FirebaseConfig.fromEnvironmentValues(
+          projectId: 'your-firebase-project-id',
+          webApiKey: 'AIzaSyEnvKey123456',
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => FirebaseConfig.fromEnvironmentValues(
+          projectId: 'star-note-env',
+          webApiKey: '',
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test(
+      'loadFromCandidates prefers local file over injected environment',
+      () async {
+        final Directory dir = await Directory.systemTemp.createTemp(
+          'star_note_fb_prio_',
+        );
+        addTearDown(() => dir.delete(recursive: true));
+
+        final File missing = File('${dir.path}/missing.json');
+        final File overrideFile = File('${dir.path}/firebase.json');
+        await overrideFile.writeAsString(
+          jsonEncode(<String, Object?>{
+            'projectId': 'star-note-file-override',
+            'webApiKey': 'AIzaSyFileKey12345',
+          }),
+        );
+
+        FirebaseConfig injected() => const FirebaseConfig(
+          projectId: 'star-note-build-define',
+          webApiKey: 'AIzaSyDefineKey12345',
+        );
+
+        // 1. Existing local file overrides build-time defines.
+        final FirebaseConfigLoadResult fromFile = await loader
+            .loadFromCandidates(<File>[
+              overrideFile,
+            ], readEnvironment: injected);
+        expect(fromFile.isConfigured, isTrue);
+        expect(fromFile.config!.projectId, 'star-note-file-override');
+        expect(fromFile.sourcePath, overrideFile.path);
+
+        // 2. When no local file exists, falls back to build-time defines.
+        final FirebaseConfigLoadResult fromEnv = await loader
+            .loadFromCandidates(<File>[missing], readEnvironment: injected);
+        expect(fromEnv.isConfigured, isTrue);
+        expect(fromEnv.config!.projectId, 'star-note-build-define');
+        expect(fromEnv.sourcePath, FirebaseConfigLoader.environmentSourceName);
+
+        // 3. Invalid build-time defines surface as invalid.
+        final FirebaseConfigLoadResult invalidEnv = await loader
+            .loadFromCandidates(
+              <File>[missing],
+              readEnvironment: () => FirebaseConfig.fromEnvironmentValues(
+                projectId: 'Bad_Project',
+                webApiKey: 'AIzaSyDefineKey12345',
+              ),
+            );
+        expect(invalidEnv.status, FirebaseConfigLoadStatus.invalid);
+        expect(
+          invalidEnv.sourcePath,
+          FirebaseConfigLoader.environmentSourceName,
+        );
+
+        // 4. Invalid local file is surfaced rather than masked by defines.
+        final File brokenFile = File('${dir.path}/broken.json');
+        await brokenFile.writeAsString('{not json');
+        final FirebaseConfigLoadResult brokenResult = await loader
+            .loadFromCandidates(<File>[brokenFile], readEnvironment: injected);
+        expect(brokenResult.status, FirebaseConfigLoadStatus.invalid);
+        expect(brokenResult.sourcePath, brokenFile.path);
+      },
+    );
+
+    test('repository config/firebase.define.example.json exists, has define '
+        'keys, and is rejected as placeholder', () async {
+      final File defineExample = File('config/firebase.define.example.json');
+      expect(defineExample.existsSync(), isTrue);
+
+      final Object? decoded = jsonDecode(await defineExample.readAsString());
+      expect(decoded, isA<Map<String, Object?>>());
+      final Map<String, Object?> map = decoded! as Map<String, Object?>;
+      expect(map.containsKey(FirebaseConfig.envProjectIdKey), isTrue);
+      expect(map.containsKey(FirebaseConfig.envWebApiKeyKey), isTrue);
+      expect(map.containsKey(FirebaseConfig.envGoogleClientIdKey), isTrue);
+      expect(map.containsKey(FirebaseConfig.envGoogleClientSecretKey), isTrue);
+
+      final FirebaseConfigLoadResult result = await loader.loadFromFile(
+        defineExample,
+      );
+      expect(result.status, FirebaseConfigLoadStatus.invalid);
+      expect(result.isConfigured, isFalse);
     });
   });
 }

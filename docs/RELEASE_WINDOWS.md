@@ -47,6 +47,12 @@ flutter build windows --release
 flutter build windows --release --dart-define=STAR_NOTE_UPDATE_URL=https://<your-release-host>/latest.json
 ```
 
+若要啟用 Firebase 帳號登入與雲端同步（見 `docs/FIREBASE_SETUP.md`），請依 `config/firebase.define.example.json` 在本機準備不進 git 的 `config/firebase.json` 並於建置時注入（沒有這個檔案或未傳入該參數時，會建出純離線版）：
+
+```powershell
+flutter build windows --release --dart-define-from-file=config/firebase.json
+```
+
 建置完成後，所有執行檔與資源會輸出到 `build\windows\x64\runner\Release\`。
 
 ### 必備產物清單

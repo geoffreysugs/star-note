@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Local Firebase project configuration loaded from an untracked JSON file.
+/// Local or build-time Firebase project configuration.
+///
+/// Can be loaded from an untracked JSON file or injected at build time via
+/// `--dart-define` / `--dart-define-from-file`.
 ///
 /// Security invariant: [toString] never prints [webApiKey] or
 /// [googleOAuthClientSecret].
@@ -12,6 +15,13 @@ class FirebaseConfig {
     this.googleOAuthClientId,
     this.googleOAuthClientSecret,
   });
+
+  static const String envProjectIdKey = 'STAR_NOTE_FIREBASE_PROJECT_ID';
+  static const String envWebApiKeyKey = 'STAR_NOTE_FIREBASE_WEB_API_KEY';
+  static const String envGoogleClientIdKey =
+      'STAR_NOTE_FIREBASE_GOOGLE_CLIENT_ID';
+  static const String envGoogleClientSecretKey =
+      'STAR_NOTE_FIREBASE_GOOGLE_CLIENT_SECRET';
 
   /// Firebase project ID (e.g. `star-note-prod`).
   final String projectId;
@@ -33,13 +43,72 @@ class FirebaseConfig {
   static final RegExp _projectIdPattern = RegExp(r'^[a-z0-9][a-z0-9-]{4,62}$');
   static final RegExp _whitespacePattern = RegExp(r'\s');
 
+  /// Reads build-time Firebase configuration from `--dart-define` /
+  /// `--dart-define-from-file` environment values.
+  ///
+  /// Returns `null` when all four defines are empty. Otherwise validates using
+  /// [fromJson] and throws [FormatException] if invalid or incomplete.
+  static FirebaseConfig? fromEnvironment() {
+    const String projectId = String.fromEnvironment(envProjectIdKey);
+    const String webApiKey = String.fromEnvironment(envWebApiKeyKey);
+    const String googleClientId = String.fromEnvironment(envGoogleClientIdKey);
+    const String googleClientSecret = String.fromEnvironment(
+      envGoogleClientSecretKey,
+    );
+    return fromEnvironmentValues(
+      projectId: projectId,
+      webApiKey: webApiKey,
+      googleClientId: googleClientId,
+      googleClientSecret: googleClientSecret,
+    );
+  }
+
+  /// Validates explicit environment define values using [fromJson].
+  ///
+  /// Returns `null` when all supplied values are empty/whitespace.
+  static FirebaseConfig? fromEnvironmentValues({
+    required String projectId,
+    required String webApiKey,
+    String? googleClientId,
+    String? googleClientSecret,
+  }) {
+    final String cleanGoogleClientId = (googleClientId ?? '').trim();
+    final String cleanGoogleClientSecret = (googleClientSecret ?? '').trim();
+    if (projectId.trim().isEmpty &&
+        webApiKey.trim().isEmpty &&
+        cleanGoogleClientId.isEmpty &&
+        cleanGoogleClientSecret.isEmpty) {
+      return null;
+    }
+    return fromJson(<String, Object?>{
+      'projectId': projectId,
+      'webApiKey': webApiKey,
+      if (cleanGoogleClientId.isNotEmpty)
+        'googleOAuthClientId': cleanGoogleClientId,
+      if (cleanGoogleClientSecret.isNotEmpty)
+        'googleOAuthClientSecret': cleanGoogleClientSecret,
+    });
+  }
+
   /// Parses and validates a decoded JSON object.
+  ///
+  /// Accepts both camelCase keys (`projectId`, `webApiKey`,
+  /// `googleOAuthClientId`, `googleOAuthClientSecret`) and the build-time
+  /// define keys (`STAR_NOTE_FIREBASE_*`).
   ///
   /// Throws [FormatException] (without echoing secret values) if required
   /// fields are missing, malformed, or still contain template placeholders.
   static FirebaseConfig fromJson(Map<String, Object?> json) {
-    final String projectId = _readRequiredString(json, 'projectId');
-    final String webApiKey = _readRequiredString(json, 'webApiKey');
+    final String projectId = _readRequiredString(
+      json,
+      'projectId',
+      fallbackKey: envProjectIdKey,
+    );
+    final String webApiKey = _readRequiredString(
+      json,
+      'webApiKey',
+      fallbackKey: envWebApiKeyKey,
+    );
 
     if (_isPlaceholder(projectId) || !_projectIdPattern.hasMatch(projectId)) {
       throw const FormatException(
@@ -53,10 +122,12 @@ class FirebaseConfig {
     final String? oauthClientId = _readOptionalString(
       json,
       'googleOAuthClientId',
+      fallbackKey: envGoogleClientIdKey,
     );
     final String? oauthClientSecret = _readOptionalString(
       json,
       'googleOAuthClientSecret',
+      fallbackKey: envGoogleClientSecretKey,
     );
 
     final String? cleanClientId =
@@ -88,8 +159,14 @@ class FirebaseConfig {
     );
   }
 
-  static String _readRequiredString(Map<String, Object?> json, String key) {
-    final Object? raw = json[key];
+  static String _readRequiredString(
+    Map<String, Object?> json,
+    String key, {
+    String? fallbackKey,
+  }) {
+    final Object? raw = json.containsKey(key)
+        ? json[key]
+        : (fallbackKey != null ? json[fallbackKey] : null);
     if (raw is! String) {
       throw FormatException('Missing required Firebase config field "$key".');
     }
@@ -100,8 +177,14 @@ class FirebaseConfig {
     return trimmed;
   }
 
-  static String? _readOptionalString(Map<String, Object?> json, String key) {
-    final Object? raw = json[key];
+  static String? _readOptionalString(
+    Map<String, Object?> json,
+    String key, {
+    String? fallbackKey,
+  }) {
+    final Object? raw = json.containsKey(key)
+        ? json[key]
+        : (fallbackKey != null ? json[fallbackKey] : null);
     if (raw == null) {
       return null;
     }
@@ -198,12 +281,16 @@ class FirebaseConfigLoadResult {
       status == FirebaseConfigLoadStatus.configured && config != null;
 }
 
-/// Loads [FirebaseConfig] from local untracked JSON files.
+/// Loads [FirebaseConfig] from local untracked JSON files or compile-time
+/// `--dart-define` values.
 class FirebaseConfigLoader {
   const FirebaseConfigLoader();
 
   /// Default file name under the app data directory or `config/`.
   static const String defaultFileName = 'firebase.json';
+
+  /// Logical source label when configuration comes from `--dart-define`.
+  static const String environmentSourceName = 'dart-define';
 
   /// Parses [rawJson] into a [FirebaseConfigLoadResult].
   ///
@@ -254,17 +341,50 @@ class FirebaseConfigLoader {
     }
   }
 
+  /// Loads [FirebaseConfig] from compile-time `--dart-define` values.
+  ///
+  /// Returns [FirebaseConfigLoadStatus.notConfigured] when no values were
+  /// injected at build time.
+  FirebaseConfigLoadResult loadFromEnvironment({
+    FirebaseConfig? Function()? readEnvironment,
+  }) {
+    try {
+      final FirebaseConfig? config =
+          (readEnvironment ?? FirebaseConfig.fromEnvironment)();
+      if (config == null) {
+        return const FirebaseConfigLoadResult.notConfigured();
+      }
+      return FirebaseConfigLoadResult.configured(
+        config,
+        sourcePath: environmentSourceName,
+      );
+    } on FormatException catch (e) {
+      return FirebaseConfigLoadResult.invalid(
+        e.message,
+        sourcePath: environmentSourceName,
+      );
+    }
+  }
+
   /// Checks [candidates] in order and returns the first existing file's result.
   ///
-  /// If none of the files exist, returns [FirebaseConfigLoadStatus.notConfigured].
+  /// When no candidate file exists and [fallbackToEnvironment] is true, falls
+  /// back to compile-time `--dart-define` values via [loadFromEnvironment].
+  /// If neither files nor build-time defines provide a configuration, returns
+  /// [FirebaseConfigLoadStatus.notConfigured].
   Future<FirebaseConfigLoadResult> loadFromCandidates(
-    List<File> candidates,
-  ) async {
+    List<File> candidates, {
+    bool fallbackToEnvironment = true,
+    FirebaseConfig? Function()? readEnvironment,
+  }) async {
     for (final File file in candidates) {
       final FirebaseConfigLoadResult result = await loadFromFile(file);
       if (result.status != FirebaseConfigLoadStatus.notConfigured) {
         return result;
       }
+    }
+    if (fallbackToEnvironment) {
+      return loadFromEnvironment(readEnvironment: readEnvironment);
     }
     return const FirebaseConfigLoadResult.notConfigured();
   }

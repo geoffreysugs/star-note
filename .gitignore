@@ -12,6 +12,7 @@ docs/reviews/.pending/
 config/firebase.json
 config/firebase.*.json
 !config/firebase.example.json
+!config/firebase.define.example.json
 android/app/google-services.json
 
 # Flutter / Dart
