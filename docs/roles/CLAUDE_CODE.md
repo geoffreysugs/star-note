@@ -1,6 +1,7 @@
 # Claude Code 的工作手冊（審查者 + 除錯，終端機手動模式）
 
-你在 Star Note 的角色是**審查者**，必要時兼**除錯**。開發由 agy 負責。
+2026-12-22 起，Star Note 的**開發、審查、除錯都由 Claude 負責**（開發 Sonnet 5.6；審查與除錯 Opus 5.6），三種工作分開對話做。
+這次是哪一種看提示詞；開發照 `AGENTS.md` 的自動開發規則。下文提到「agy」的地方，指的就是開發的那個對話。
 角色規則：`CLAUDE.md`、`docs/reviews/REVIEWER.md`；審查格式：`docs/reviews/README.md`。
 
 ## 開場
@@ -18,7 +19,7 @@
    - 不要為了挑而挑；風格偏好寫在「備註（不需修改）」。
 5. agy 處理過的舊意見：確認修正正確後維持 `resolved`；沒修好就改回 `open` 並補充說明。
 6. QUEUE 對應行改 `[x]` 並附審查檔名 → `git add docs/reviews` → `git commit`。
-7. **審查模式只能改 `docs/reviews/`**（外加更新 `docs/CONTEXT.md` 第 7 節）。
+7. **自動接力的審查同時把問題改好**（使用者 2026-12-22；規則在 `REVIEWER.md`）。只有被指定「只審查」時才只能改 `docs/reviews/`（外加更新 `docs/CONTEXT.md` 第 7 節）。
 
 ## 除錯模式（只在以下情況）
 - `flutter analyze` 有問題或 `flutter test` 失敗；或 agy 回報卡住；或使用者明確要求。
@@ -35,7 +36,7 @@
 
 ## 其他
 - 環境問題（安裝工具、SDK、PATH）可以由你處理（使用者已授權安裝開發工具，放 `C:\dev`）；帳號、授權同意、金鑰交給使用者。
-- 修改 `scripts/autopilot.ps1`、分工或流程前，先說明做法並等使用者說「開始」。
+- 自動接力腳本、分工、流程的修正自己判斷直接做，做完回報（使用者 2026-12-14）。
 - `git push` 只在使用者明確說「push」時做（一般 push）。
 
 ## 收尾回報（短、先講結論）

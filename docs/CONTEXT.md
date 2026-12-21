@@ -23,22 +23,22 @@ Windows + Android，Flutter 單一程式碼，完全免費，繁中 + 英文。�
 ## 3. 分工
 | 角色 | 誰 | 做什麼 |
 |---|---|---|
-| 開發者 | **agy**（Antigravity CLI） | 寫程式、測試、commit；先處理 `status: open` 的審查意見 |
-| 審查者 + 除錯 | **Claude Code** | 審查 QUEUE 裡的 commit、寫審查檔；analyze/test 壞掉或 agy 卡住時修好 |
+| 開發者 | **Claude Code（Sonnet 5.6）**，2026-12-22 起 | 寫程式、測試、commit；先處理 `status: open` 的審查意見 |
+| 審查者 + 除錯 | **Claude Code（Opus 5.6）**，每次另開全新對話 | 審查 QUEUE 裡的 commit、當場改好、寫審查檔；analyze/test/CI 壞掉或開發卡住時修好 |
 | 決策、帳號、上傳 | **使用者** | BLOCKERS、登入、授權、決定方向 |
 
 兩邊不直接對話，**一律透過檔案交接**：
 ```
-agy 完成任務 → commit → QUEUE.md 加一行「- [ ] <hash> <範圍>」
+開發完成任務 → commit → QUEUE.md 加一行「- [ ] <hash> <範圍>」
 Claude 審查 → docs/reviews/<日期>-<hash>.md（有問題 status: open）→ QUEUE 打勾 → commit
-agy 下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（註明 commit）
+開發下次開工 → 先修 open 的意見 → 審查檔改 status: resolved（註明 commit）
 ```
 
 ## 4. 使用方式（2026-12-13 起：使用者在終端機手動操作，常常是遠端）
 - 使用者開 Windows Terminal，`cd` 到專案資料夾，執行 `agy` 或 `claude`，貼上開場提示詞。
 - **同一時間只讓一方改程式**。Claude 審查時只寫 `docs/reviews/`，可以和 agy 錯開進行。
 - **自動接力**（無人值守、一直做下去、額度用完會等重置後自動繼續）：由 agy 或 Claude 在對話中幫使用者開關。
-  開發只用 agy 的 Gemini；Gemini 用完就等重置。agy 的 Claude 額度**只拿來審查，不寫程式**（使用者 2026-12-13 決定）。
+  2026-12-22 起開發用 `claude-sonnet-5-6`（`-ClaudeDevModel`），審查（同時修改）與除錯用 `claude-opus-5-6`（`-ClaudeModel`），耗使用者的 Claude 額度；用完就等重置。改回 agy 開發：`start-autopilot.ps1 -Dev agy`。
   | 使用者說 | 執行（一次一行） |
   |---|---|
   | 「開始自動開發」「開自動接力」 | `powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1` |

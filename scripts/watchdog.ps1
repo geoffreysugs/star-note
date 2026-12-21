@@ -165,7 +165,10 @@ if (-not $web -and (Get-ScheduledTask -TaskName 'StarNote-Dashboard' -ErrorActio
 $usage = Get-AgyUsage
 $quota = [ordered]@{ remaining = $null; reset = $null; behind = $false; started = @(); note = '' }
 $five = Get-GeminiFiveHour $usage
-if ($five) {
+# 只有主線由 agy 開發時才為了用完 Gemini 額度加開支線（2026-12-22 起預設由 Claude 開發，不加開）
+$mainTask = Get-ScheduledTask -TaskName 'StarNote-Autopilot-Run' -ErrorAction SilentlyContinue
+$agyDev = [bool]($mainTask -and $mainTask.Actions[0].Arguments -match '-Dev agy')
+if ($five -and $agyDev) {
     $quota.remaining = [Math]::Round($five.Remaining, 3)
     if ($five.Reset) { $quota.reset = $five.Reset.ToString('s') }
     $minsLeft = if ($five.Reset) { [Math]::Max(0, ($five.Reset - (Get-Date)).TotalMinutes) } else { 300 }

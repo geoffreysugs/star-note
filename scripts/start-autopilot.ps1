@@ -15,7 +15,7 @@
   powershell -ExecutionPolicy Bypass -File scripts\start-autopilot.ps1 -Once
 #>
 param(
-    [ValidateSet('agy', 'claude')][string]$Dev = 'agy',
+    [ValidateSet('agy', 'claude')][string]$Dev = 'claude',
     [switch]$Once,
     [switch]$NoReview,
     [switch]$NoDebug

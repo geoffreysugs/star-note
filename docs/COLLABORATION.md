@@ -1,5 +1,8 @@
 # 協作與 24 小時自動接力說明
 
+> **2026-12-22 起（使用者決定）：Claude Code 的 Sonnet 5.6 寫程式，Opus 5.6 審查並同時修改、除錯**，審查另開全新對話；不開支線，也不再為了用完 Gemini 額度加開工作。
+> 下面關於 agy 的說明只在用 `start-autopilot.ps1 -Dev agy` 改回時適用。
+>
 > 2026-12-13 起：開發改由 **Antigravity CLI（agy）** 負責，**Claude Code** 負責審查與除錯，全部在桌機
 > `C:\Users\蘇靖飛\Desktop\STAR NOTE` 執行。筆電上的舊排程已停用，**不要讓兩台電腦同時開發**。
 
@@ -78,9 +81,12 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\STAR NOTE\scr
 ### 常用參數
 | 參數 | 作用 |
 |---|---|
-| （不加） | agy 開發 + Claude 審查 + Claude 除錯 |
+| （不加） | Sonnet 5.6 開發 + Opus 5.6 審查並修改 + Opus 5.6 除錯 |
+| `-ClaudeDevModel <名稱>` | 開發用的模型（預設 `claude-sonnet-5-6`） |
+| `-ClaudeModel <名稱>` | 審查與除錯用的模型（預設 `claude-opus-5-6`） |
+| `-Dev agy` | 改回 agy 開發（要用 agy 的 Claude 審查再加 `-AgyReviewModel claude-opus-5-5-high`） |
 | `-Once` | 只跑一輪就結束（測試用） |
-| `-Dev claude` | 改回 Claude 開發（舊流程；會在重要變更時呼叫 Gemini 跨模型審查） |
+| `-GeminiReview` | Claude 開發時，重要變更另加 Gemini 跨模型審查（預設關） |
 | `-ReviewOnly` | 只審查與除錯、不開發（若之後把審查放到另一台電腦） |
 | `-NoReview` / `-NoDebug` | 關掉審查 / 關掉 Claude 除錯 |
 | `-DebugAfter 2` | agy 連續失敗幾次後改派 Claude 除錯 |

@@ -38,7 +38,10 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('agy', 'claude')][string]$Dev = 'agy',
+    [ValidateSet('agy', 'claude')][string]$Dev = 'claude',   # 使用者 2026-12-22 決定：Sonnet 5.6 寫程式，Opus 5.6 審查並同時修改
+    [string]$ClaudeDevModel = 'claude-sonnet-5-6',   # Claude Code 開發用的模型（'' = 用 Claude Code 的預設）
+    [string]$ClaudeModel = 'claude-opus-5-6',   # Claude Code 審查與除錯用的模型（'' = 用 Claude Code 的預設）
+    [switch]$GeminiReview,   # -Dev claude 時另加 Gemini 跨模型審查（預設關）
     [switch]$ReviewOnly,
     [switch]$NoReview,
     [switch]$NoDebug,
@@ -47,7 +50,7 @@ param(
     [int]$ReviewEvery = 2,
     [string]$AgyTimeout = '3h',
     [string]$AgyDevModel = 'gemini-4-neon-medium',   # agy 開發用的模型（'' = 用 agy 設定檔的預設）。使用者 2026-12-13 決定改用 Neon 中
-    [string]$AgyReviewModel = 'claude-opus-5-5-high',   # 審查優先用 agy 的這個模型（'' = 一律用 Claude Code 審查）
+    [string]$AgyReviewModel = '',   # 審查優先用 agy 的這個模型，例如 claude-opus-5-5-high（'' = 一律用 Claude Code 審查）
     [string]$AgySimpleModel = 'gemini-helium-medium',   # 標〔簡單〕的任務改用這個較輕快的模型（'' = 一律用 AgyDevModel）。使用者 2026-12-19 決定：簡單開發給 Helium，複雜的給 Neon，審查照舊
     [string]$AgyDevFallbackModel = '',   # Gemini 額度用完時改用這個開發（'' = 等 Gemini 重置）。使用者 2026-12-13 決定：agy 的 Claude 只做審查
     [double]$AgyClaudeReserve = 0.15,   # agy 的 Claude 額度低於這個比例就不拿來開發，留給審查
@@ -149,7 +152,10 @@ $AllowedTools = @(
     'Bash(cmake *)', 'Bash(ls *)', 'Bash(cat *)', 'Bash(head *)', 'Bash(tail *)',
     'Bash(mkdir *)', 'Bash(cp *)', 'Bash(mv *)', 'Bash(wc *)', 'Bash(find *)', 'Bash(grep *)', 'Bash(sed *)',
     'Bash(curl *)',
-    'PowerShell(flutter *)', 'PowerShell(dart *)', 'PowerShell(Get-ChildItem*)', 'PowerShell(Get-Content*)'
+    'PowerShell(flutter *)', 'PowerShell(dart *)', 'PowerShell(Get-ChildItem*)', 'PowerShell(Get-Content*)',
+    # 與上面 Bash 相同的 git 指令：Windows 上 Claude Code 常用 PowerShell 工具
+    'PowerShell(git status*)', 'PowerShell(git diff*)', 'PowerShell(git log*)', 'PowerShell(git show*)',
+    'PowerShell(git add *)', 'PowerShell(git commit *)'
 )
 $DisallowedTools = @('Bash(git push*)', 'Bash(rm -rf*)', 'Bash(git reset --hard*)', 'Bash(git clean*)')
 
@@ -213,6 +219,14 @@ $TaskPrompt = @'
 仔細讀相關程式、測試寫完整、邊界情況都考慮、該跑的驗證都跑（含 flutter build windows --debug）。
 做完這個任務就結束，腳本會立刻開下一輪接著做；額度用完時腳本會自動等到重置再繼續，你不用擔心。
 '@
+
+if ($Dev -eq 'claude') {
+    # 用的是使用者自己的 Claude 額度：品質照標準，但不要做多餘的事
+    $TaskPrompt = [regex]::Replace($TaskPrompt, '(?s)額度策略：.*$', @'
+額度：你用的是使用者自己的 Claude 額度。品質與驗證照 AGENTS.md 的完成條件，不要重複跑一樣的檢查、不要讀無關的檔案、不要做任務以外的事。
+做完這個任務就結束，腳本會開新的一輪接著做；之後會有另一個全新的對話審查你的 commit。
+'@)
+}
 
 if ($Lane) {
     $TaskPrompt += @"
@@ -289,6 +303,19 @@ flutter 已在 PATH：直接單獨執行 flutter analyze、flutter test，不要
 完成後把 QUEUE.md 對應行改成 [x] 並附上審查檔名，然後 git add docs/reviews 並 git commit。
 只能修改 docs/reviews/ 底下的檔案，絕不修改程式碼或其他文件。最後一行回報：REVIEWED <數量>。
 "@
+# -Dev claude 時審查者直接把問題改好（使用者 2026-12-22：「審查時opus5.6並同時修改」），不再退回開發者來回多審一輪
+$ReviewFixPrompt = @'
+你是 Star Note的審查者，審查時同時把問題改好。程式是另一個對話（Claude Sonnet）寫的。現在是無人值守模式，沒有人會回覆你。
+先讀 docs/reviews/REVIEWER.md、docs/reviews/README.md、AGENTS.md；變更含介面時再讀 docs/design/DESIGN.md。
+1. 處理 docs/reviews/ 中 status: open 的舊意見：把問題改好。
+2. 審查 docs/reviews/QUEUE.md 中尚未勾選的 commit（git show），用挑剔的角度找真正的問題：正確性、太陽安全、隱私與金鑰、去 AI 味設計、多語系、測試、是否照 AGENTS.md 收尾。不要為了挑而挑。
+3. 找到的問題直接改程式並補測試。只改審查到的問題，不做新任務、不順便重構；不可停用、刪除測試或改期望值來通過。
+4. 改完跑 dart format lib test、flutter analyze、flutter test，都通過才 git commit（英文訊息說明 why）。沒有改程式就只跑 analyze 與 test。
+5. 每個審查的 commit 寫一份 docs/reviews/<今天日期>-<commit 前7碼>.md（照 README 格式，reviewer: claude-reviewer），列出問題與怎麼改的，status: resolved 並註明修正 commit；沒有問題就寫「無問題」。
+   只有真的改不了的（需要使用者決定、需要實機、範圍大到應該另開任務）才留 status: open，寫清楚原因。
+6. QUEUE.md 對應行改成 [x] 並附審查檔名。你自己的修正 commit 不要再加進 QUEUE。有改程式時在 docs/DEVLOG.md 最上方加一段（標題加「〔審查修正:Claude〕」），最後 git add 並 git commit。
+不可 git push、reset、checkout。用的是使用者自己的 Claude 額度，不要做多餘的事。最後一行回報：REVIEWED <數量>。
+'@
 $AgyReviewPrompt = $ReviewPrompt + @'
 
 （你是在 Antigravity CLI 裡用 Claude 模型擔任審查者。讀寫檔案用檔案工具；指令一次一個，只能用 git status/diff/log/show、flutter analyze、flutter test、git add docs/reviews、git commit。
@@ -296,10 +323,10 @@ $AgyReviewPrompt = $ReviewPrompt + @'
 '@
 
 $DebugPromptBase = @'
-你是 Star Note的除錯者（Claude Code）。開發者是 Antigravity CLI（agy）。現在是無人值守模式，沒有人會回覆你。
+你是 Star Note的除錯者（Claude Code）。開發由自動接力的另一個對話負責。現在是無人值守模式，沒有人會回覆你。
 先讀 CLAUDE.md 的「除錯」一節與 AGENTS.md，照規則處理。
-目標只有一個：讓 main 回到 flutter analyze 無警告、flutter test 全過，或讓卡住的任務能繼續。不要開始新任務，新任務留給 agy。
-改動要小、找根本原因；不可停用或刪除測試讓它通過。工作區若有 agy 留下的未提交改動，先判斷能否完成它，不行就保留給 agy，不要丟棄。
+目標只有一個：讓 main 回到 flutter analyze 無警告、flutter test 全過，或讓卡住的任務能繼續。不要開始新任務，新任務留給開發的對話。
+改動要小、找根本原因；不可停用或刪除測試讓它通過。工作區若有開發者留下的未提交改動，先判斷能否完成它，不行就保留，不要丟棄。
 修好後：DEVLOG 最上方加一段（標題加〔除錯:Claude〕）、git commit（英文訊息說明 why）、docs/reviews/QUEUE.md 加一行並在行尾標 [debug]。
 需要使用者處理的事寫進 docs/BLOCKERS.md。
 Android APK 不能在本資料夾建（路徑含中文），由腳本在 C:\star 建：失敗時看 logs/autopilot/health-apk-*.log 找原因並在這裡修程式，修好後腳本下次檢查會重建。
@@ -379,7 +406,9 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
         '--permission-mode', $Mode,
         '--allowedTools') + $Allowed + @('--disallowedTools') + $Disallowed
     if ($hasPromptsFlag) { $cArgs += @('--permission-prompts', 'none') }
-    Write-Log "Claude（$Label）開始…"
+    $useModel = if ($Label -eq 'dev') { $ClaudeDevModel } else { $ClaudeModel }
+    if ($useModel) { $cArgs += @('--model', $useModel) }
+    Write-Log "Claude（$Label，$(if ($useModel) { $useModel } else { '預設模型' })）開始…"
     $labelZh = @{ review = '審查'; debug = '除錯'; dev = '開發' }[$Label]
     Write-Live 'claude' "Claude 開始$labelZh"
     $t0 = Get-Date
@@ -740,9 +769,32 @@ function Assert-ReviewScope([string]$before, [string[]]$dirtyBefore) {
     return $ok
 }
 
+$script:openReviewTried = ''
+function Get-OpenReviewNames {
+    return @(Get-ChildItem (Join-Path $Root 'docs\reviews') -Filter '*.md' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notin 'README.md', 'QUEUE.md', 'REVIEWER.md', 'MILESTONES.md' } |
+        Where-Object { (Get-Content $_.FullName -Raw -Encoding utf8) -match '(?m)^status:\s*open' } |
+        ForEach-Object { $_.Name } | Sort-Object)
+}
 function Invoke-Review {
     if (-not $useReview) { return }
     $n = Get-PendingReviewCount
+    if ($Dev -eq 'claude' -and -not $ReviewOnly) {
+        # 審查並同時修改。改不了而留著 open 的意見只試一次，避免每輪重試空耗額度
+        $open = (Get-OpenReviewNames) -join ','
+        $newOpen = $open -and ($open -ne $script:openReviewTried)
+        if ($n -eq 0 -and -not $newOpen) { return }
+        $before = Get-Head
+        Write-Log "審查者（$ClaudeModel，審查並同時修改）檢查 $n 個 commit…"
+        $r = Invoke-Claude $ReviewFixPrompt $AllowedTools $DisallowedTools 'acceptEdits' 'review'
+        if (Complete-Run $r '審查') { $script:openReviewTried = (Get-OpenReviewNames) -join ',' }
+        Save-ReviewFiles
+        if ((Get-Head) -ne $before -and (git diff --name-only $before HEAD -- . ':(exclude)docs' 2>$null)) {
+            $bad = if ($useDebug) { Test-Health } else { $null }
+            if ($bad) { Invoke-Debug "審查者修改後 $bad" }
+        }
+        return
+    }
     if ($n -eq 0) { return }
     if ($AgyReviewModel -and (Get-Command agy -ErrorAction SilentlyContinue) -and (Test-AgyGroupAvailable 'Claude')) {
         Write-Log "審查者（agy $AgyReviewModel，不佔 Claude Pro 額度）檢查 $n 個 commit…"
@@ -818,7 +870,7 @@ function Invoke-Planner {
 
 # ---------- Gemini 跨模型審查（只在 -Dev claude 時；agy 開發時開發與審查本來就是不同模型） ----------
 $gemini = Get-Command gemini -ErrorAction SilentlyContinue
-$useGemini = $useReview -and ($Dev -eq 'claude') -and $gemini -and $env:GEMINI_API_KEY
+$useGemini = $GeminiReview -and $useReview -and ($Dev -eq 'claude') -and $gemini -and $env:GEMINI_API_KEY
 $QueuePath = Join-Path $Root 'docs\reviews\QUEUE.md'
 $MilestonePath = Join-Path $Root 'docs\reviews\MILESTONES.md'
 $GeminiInput = Join-Path $Root 'docs\reviews\_gemini_input'
@@ -1050,6 +1102,9 @@ while (-not (Test-Path $StopFile)) {
         Wait-Until (Get-Date).AddHours(1) '沒有可做的任務，等待你處理 docs/BLOCKERS.md 或新增任務'
         continue
     }
+
+    # Claude 開發時，還沒處理的審查意見先由審查者（Opus）改好，再讓開發者（Sonnet）做新任務
+    if ($Dev -eq 'claude' -and -not $Lane -and (Get-OpenReviewNames)) { Invoke-Review }
 
     $r = Invoke-Developer
     if (-not $r) { if ($Once) { break } else { continue } }   # 在等額度

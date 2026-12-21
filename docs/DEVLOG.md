@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — 改由 Claude 開發：Sonnet 5.6 寫、Opus 5.6 審查並修改〔調整〕〔開發:Claude〕
+- 使用者決定最後階段的寫程式與審查都交給 Claude：Sonnet 5.6 寫程式，Opus 5.6 審查並同時修改。agy 的 Gemini 週額度要到 12-27 才重置，主線從 12-21 晚上起都在等。
+- `autopilot.ps1`：預設 `-Dev claude`，新增 `-ClaudeDevModel`（`claude-sonnet-5-6`）與 `-ClaudeModel`（`claude-opus-5-6`，審查與除錯），`-AgyReviewModel` 預設改為空（不再用 agy 審查）；Gemini 跨模型審查改成要加 `-GeminiReview` 才開。Claude 開發時的提示詞不再要求「盡量用完額度」。
+- `start-autopilot.ps1`、`install-autostart.ps1`、`start-lanes.ps1` 預設改為 Claude；看門狗只在主線由 agy 開發時才為了用完 Gemini 額度加開支線。
+- 剩下可做的 4 個任務（T4.6、T4.7、T5.5、T5.12）拿掉〔支線〕標記，由主線依序做，避免多條線同時耗使用者的 Claude 額度。
+- 審查者找到問題當場改好並 commit（`$ReviewFixPrompt`），修正 commit 不再排進 QUEUE，省掉來回多審；改到程式時腳本會再跑一次健康檢查。改不了的才留 `open`，同一批只試一次。
+
 ## 2026-12-21 — 完成 T3.10c：Windows 原生系統通知通道（免外掛 `Shell_NotifyIconW`）
 - **Windows 原生實作**：
   - `windows/runner/flutter_window.h` 與 `flutter_window.cpp` 以純 Win32 `Shell_NotifyIconW`（`NOTIFYICONDATAW`＋`NIF_INFO`、`NOTIFYICON_VERSION_4`）實作 `io.starnote/notifications` MethodChannel，免外掛且不需 Windows 開發人員模式。

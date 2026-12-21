@@ -3,7 +3,7 @@
 給時間與地點，產生觀測清單（夜空、太陽、光譜、天象）的 Windows + Android App。
 
 > **每次開新對話先讀 `docs/CONTEXT.md`（背景與目前狀態）。**
-> agy（開發者）接著讀 `docs/roles/AGY.md`；Claude Code（審查／除錯）接著讀 `docs/roles/CLAUDE_CODE.md`。
+> 接著讀 `docs/roles/CLAUDE_CODE.md`（2026-12-22 起開發、審查、除錯都由 Claude 負責；`docs/roles/AGY.md` 只在改回 agy 開發時使用）。
 
 - 完整計畫：`docs/PROJECT_PLAN.md`
 - 設計準則（必讀，去 AI 味）：`docs/design/DESIGN.md`
@@ -14,8 +14,8 @@
 - GitHub（私人）：https://github.com/geoffreysugs/star-note — 上傳由 `scripts/autopilot.ps1` 在每輪結束時自動執行，AI 不自行 push
 
 ## 分工
-- **開發者：Antigravity CLI（agy）**——照本檔「自動開發規則」寫程式、測試、commit。
-- **審查者 / 除錯：Claude Code**——規則在 `CLAUDE.md` 與 `docs/reviews/REVIEWER.md`。審查意見寫在 `docs/reviews/`，開發者必須先處理 `status: open` 的意見。
+- **開發者：Claude Code（Sonnet 5.6，使用者 2026-12-22 決定）**——照本檔「自動開發規則」寫程式、測試、commit。
+- **審查者 / 除錯：Claude Code（Opus 5.6，另開全新的對話，審查時同時修改）**——規則在 `CLAUDE.md` 與 `docs/reviews/REVIEWER.md`。審查結果寫在 `docs/reviews/`，審查者改不了而留下的，開發者必須先處理 `status: open` 的意見。
 - **使用者**——帳號、金鑰、授權同意、安裝與決策（`docs/BLOCKERS.md`）。
 
 ## 技術棧
@@ -45,7 +45,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
 14. **手機版（Android）恢復開發**（使用者 2026-12-14 決定，取代 12-13 的暫緩）：Windows 與 Android 都要做、都要驗證。
     專案路徑含中文，**不能在這裡建 APK**；APK 由腳本在 `C:\star`（純英文路徑的 worktree）建置驗證：每次 commit 後的健康檢查會把它切到 HEAD 跑 `flutter build apk --debug`，
     結果在 `logs/autopilot/health-apk-*.log`，失敗會改派除錯。Android 專屬程式照常寫並寫測試；需要實機或使用者操作的步驟記進 BLOCKERS。
-15. **〔簡單〕標記**：範圍小、照既有模式就能做完、不碰演算法與資料結構的任務可在編號後標〔簡單〕，腳本會改用較輕快的 Gemini Helium 開發（使用者 2026-12-19 決定，詳見 COLLABORATION.md）；[important] 任務不可標。使用者 2026-12-20 要求能省就省：只有演算法核心、資料結構、跨多個模組的大改留給 Neon，其餘都標。
+15. **〔簡單〕標記**（只在 agy 開發時有作用；Claude 開發時忽略）：範圍小、照既有模式就能做完、不碰演算法與資料結構的任務可在編號後標〔簡單〕，腳本會改用較輕快的 Gemini Helium 開發（使用者 2026-12-19 決定，詳見 COLLABORATION.md）；[important] 任務不可標。使用者 2026-12-20 要求能省就省：只有演算法核心、資料結構、跨多個模組的大改留給 Neon，其餘都標。
     被指定做〔簡單〕任務時若發現做不了或比預期複雜很多，不要改做別的，回報 `SKIP <任務編號>`，下一輪會改用 Neon。
 16. **任務與架構可以調整**：到 P5 的任務已列在 `docs/TASKS.md`，開發架構在 `docs/ARCHITECTURE.md`。實作中發現更好的做法時可以拆分、合併、重排、新增任務或改架構，
     但要在 DEVLOG 加一段標題含「〔調整〕」說明原因；產品決策、階段範圍、安全與隱私規則不能自己改（詳見 ARCHITECTURE.md §5）。
