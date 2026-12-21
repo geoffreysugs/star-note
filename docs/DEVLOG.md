@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.7〔簡單〕攝影計算核心（NPF 法則、建議曝光時間、相機視野）
+- **新增模組**：
+  - `lib/core/imaging/imaging_math.dart` 與 `lib/core/imaging/imaging.dart`：
+    - `FieldOfView`：精確直線視野（`2 * atan(sensor / (2 * f))`）、對角視野、像元尺度 `206.264806 * pixelUm / focalLengthMm`、約略解析度、與 `seeingArcsec` 對照之取樣率評估（`oversampled`／`optimal`／`undersampled`）及目標構圖容納／旋轉／邊界留白與覆蓋率計算（與 `EquipmentProfile.cameraFovArcmin` 公式一致）。
+    - `NpfResult`：Frédéric Michaud / SAHavre 完整 NPF 公式 `k * (16.9*N + 0.1*f + 13.7*p) / (f * cos(δ))`、`k=2.0` 寬鬆上限、簡化 NPF `(35*N + 30*p) / (f * cos(δ))` 與傳統 500 法則對照；`|δ| >= 85°` 標記 `isNearPole` 並以 `cos(89°)` 防除零。
+    - `ExposureRecommendation`：依 `TrackingMode`（`untracked`／`equatorialMount`／`guidedEquatorial`）、焦比、Bortle 等級與窄頻／光害濾鏡計算單張建議曝光時間、區間、主要限制因素（`starTrailing`／`trackingDrift`／`skyBackground`／`filterPassband`）與總曝光張數估算。
+    - `ImagingCalculator`：直接連動 `EquipmentProfile` 自動推斷追蹤模式並輸出 `ImagingPlan` 與 `ImagingReadiness`（`missingOptics`／`missingCamera`／`ready`），缺資料時回傳 `null` 而不拋例外。
+- **測試與驗證**：新增 `test/core/imaging/imaging_math_test.dart`（15 項單元測試，涵蓋已知 80ED+APS-C／Seestar S50 視野與一致性、構圖容納、取樣分類、24mm f/2.8 6µm NPF 參考值、赤緯與極區夾值、曝光建議與設備連動、非法參數）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1237/1237）全過。
+- **待注意**：純核心模組無 UI 變更，未重跑 Windows debug build；供後續 T5.8 視野模擬與設備／教學功能直接複用。
+
 ## 2026-12-21 — 處理審查 6c039d8（最佳夜晚日曆天氣涵蓋率門檻、預報天數遞減權重與語意標籤）
 - **問題 1（中）預報涵蓋率不足仍當整晚天氣、`bestOf` 混比月相與天氣分數**：
   - `lib/core/plan/best_nights.dart` 新增 `BestNightsCalendar.minWeatherCoverage = 0.8`，`evaluateNight` 檢查 `rawWeather.sampleCount >= (expectedHours * minWeatherCoverage).ceil()`，不足時改為 `null` 回退成僅月相評分。
