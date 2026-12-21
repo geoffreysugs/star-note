@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 07efa84（今晚清單近太陽安全警語補齊清晨日出前停止提醒）
+- **問題 1（低）今晚清單近太陽短警語未涵蓋清晨目標**：
+  - `lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb` 將 `tonightNearSunWarning` 改為同時涵蓋太陽於地平線下與清晨日出前停止搜尋，與天象頁 `eventsSunSafetyWarning` 保持一致，並重跑 `flutter gen-l10n`：
+    - zh_TW／zh：`靠近太陽：只在太陽位於地平線下時對準，清晨要在日出前停止，不可掃到太陽`
+    - en：`Near the Sun: aim only while the Sun is below the horizon, stop before sunrise, never sweep across the Sun`
+  - `test/features/tonight/tonight_page_test.dart` 更新完整字串比對並新增 `contains('日出前')` 斷言，驗證 360dp 145% 特大字級無溢位且紅光模式零綠藍像素。
+- **驗證**：`flutter gen-l10n`、`dart format --output=none --set-exit-if-changed lib test`、`flutter analyze` 0 問題、全套件 `flutter test`（1202/1202）全過、`flutter build windows --debug` 成功。
+- **待注意**：本次修改太陽安全警語文案，依 AGENTS.md 規則 6 於 `QUEUE.md` 標記 `[important]`。所有 `status: open` 審查皆已處理完畢，下一輪主線接續 `T5.6`〔簡單〕最佳夜晚日曆。
+
 ## 2026-12-21 — 處理審查 3944809（T5.4 彗星與小行星：今晚清單近太陽警語、彗星延伸天體評分與 minorBody 分類）
 - **問題 1（中）釘選到「今晚清單」的彗星／小行星近太陽安全警語**：
   - `lib/core/plan/tonight_plan.dart`：`CatalogCandidate` 新增選用欄位 `solarElongationDeg`（預設 `null`，不影響其他星表天體）與 `needsSunSafetyWarning`（`< MinorBodyEphemeris.nearSunElongationDeg`，即 `< 20°`）；於 2b 轉換釘選天體時帶入 `ephem.elongationDeg`。

@@ -1754,7 +1754,7 @@ abstract class AppLocalizations {
   /// Compact solar safety warning shown on Tonight list rows for targets within 20 degrees of the Sun.
   ///
   /// In en, this message translates to:
-  /// **'Near the Sun: aim only after sunset, never sweep across the Sun'**
+  /// **'Near the Sun: aim only while the Sun is below the horizon, stop before sunrise, never sweep across the Sun'**
   String get tonightNearSunWarning;
 
   /// Filter chip for galaxies.

@@ -477,20 +477,18 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      final Finder warningFinder = find.byKey(
+        const ValueKey<String>('tonight-near-sun-comet:C/2026 NEAR'),
+      );
       await tester.scrollUntilVisible(
-        find.byKey(
-          const ValueKey<String>('tonight-near-sun-comet:C/2026 NEAR'),
-        ),
+        warningFinder,
         200,
         scrollable: listScroll,
       );
-      expect(
-        find.byKey(
-          const ValueKey<String>('tonight-near-sun-comet:C/2026 NEAR'),
-        ),
-        findsOneWidget,
-      );
-      expect(find.text('靠近太陽：太陽完全落下後才可對準，不可掃到太陽'), findsOneWidget);
+      expect(warningFinder, findsOneWidget);
+      final Text warningWidget = tester.widget<Text>(warningFinder);
+      expect(warningWidget.data, '靠近太陽：只在太陽位於地平線下時對準，清晨要在日出前停止，不可掃到太陽');
+      expect(warningWidget.data, contains('日出前'));
       expect(tester.takeException(), isNull);
 
       // Pixel-level red-light verification: zero green/blue pixels.

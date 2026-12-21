@@ -1242,7 +1242,7 @@
   "@tonightCategoryMinorBody": {
     "description": "Filter chip for pinned comets and asteroids."
   },
-  "tonightNearSunWarning": "Near the Sun: aim only after sunset, never sweep across the Sun",
+  "tonightNearSunWarning": "Near the Sun: aim only while the Sun is below the horizon, stop before sunrise, never sweep across the Sun",
   "@tonightNearSunWarning": {
     "description": "Compact solar safety warning shown on Tonight list rows for targets within 20 degrees of the Sun."
   },

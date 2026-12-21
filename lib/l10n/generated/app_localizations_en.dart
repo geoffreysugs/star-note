@@ -920,7 +920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tonightNearSunWarning =>
-      'Near the Sun: aim only after sunset, never sweep across the Sun';
+      'Near the Sun: aim only while the Sun is below the horizon, stop before sunrise, never sweep across the Sun';
 
   @override
   String get tonightCategoryGalaxy => 'Galaxies';
