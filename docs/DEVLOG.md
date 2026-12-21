@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 91b19a7（N.I.N.A. 帶號 DecDegrees、測試夾具來源註記與 SkySafari 退回比對收緊）
+- **問題 1（高）N.I.N.A. `DecDegrees` 改回帶號避免南天目標變號**：
+  - `lib/core/export/nina_exporter.dart`：`InputCoordinates` 序列化維持 `NegativeDec` 置於 `DecDegrees` 之前，將 `DecDegrees` 改回帶號輸出（`coords.negativeDec ? -coords.decDegrees : coords.decDegrees`），使 `≤ -1°`（如 M42 `−5°23′` → `NegativeDec: true, DecDegrees: -5`）與 `-0°xx′`（`NegativeDec: true, DecDegrees: 0`）皆符合 N.I.N.A. `InputCoordinates` getter／setter 預期；`NinaCoordinates.decDegrees` 模型欄位維持無號 0..90。
+  - `test/fixtures/nina_sequence_schema.json`：M42 的 `DecDegrees` 更新為 `-5`。
+  - 新增 `test/fixtures/README.md`，明確標註 `nina_sequence_schema.json` 與 `stellarium_sol_schema.json` 為依審查與格式整理之結構範本、非實際軟體匯出檔，並與天文數值對照夾具區分。
+  - `test/core/export/external_exporters_test.dart`：確認 M42 輸出 `NegativeDec == true && DecDegrees == -5`、`-0.5°` 輸出 `NegativeDec == true && DecDegrees == 0`，並新增模擬 N.I.N.A. setter 順序（`NegativeDec` → `DecDegrees` → `DecMinutes` → `DecSeconds`）之反解測試，驗證 `-5.391°`、`-0.5°`、`+22.0°` 誤差皆 `< 1″`。
+  - `docs/BLOCKERS.md`：B21 第 3 點補上「特別確認 M42 載入後赤緯為 `−05° 23′`」。
+- **問題 2（低）`SkySafariExporter.inferKind` 退回比對收緊**：
+  - `lib/core/export/skysafari_exporter.dart`：將 `objectType` 的 `moon` 比對改為整字正規式 `\bmoon\b`；移除 `objectType` 對 `太陽`／`月球` 的寬鬆子字串比對，改為對 `designation` 比對 `_solarSystemNames`（含 `sun`/`moon`/`太陽`/`月球`）與 `_solarSymbolNames`（含 `☉`/`☽`），並在文件註解註明此退回僅供外部呼叫者未提供 `kind` 時使用。
+  - `test/core/export/external_exporters_test.dart`：補齊 `Sun`/`Moon`/`☉`/`☽`/`太陽`/`月球`、獨立字 `Jovian moon`、`Halfmoon nebula` 與 `太陽系外星系` 不誤判測試。
+- **測試與驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1361/1361）全過、`flutter build windows --debug` 成功。
+- **待注意**：尚有兩份 `status: open` 審查待處理（`16fe1aa`、`f2a3ece`）。
+
 ## 2026-12-21 — T3.7b 帳號介面與設定整合
 - **帳號控制器與介面（`lib/features/account/`）**：
   - `account_controller.dart`：`AccountController` 與 `AccountScope`（`InheritedNotifier`）封裝 `AccountService`（預設未設定離線模式），提供啟動工作階段還原（`load`）、Email 登入／註冊、Google 系統瀏覽器登入、密碼重設、到期自動換發（`ensureFreshSession`）與登出清除，並以不含敏感資料的 `AccountFeedback` 回報狀態。

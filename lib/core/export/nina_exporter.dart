@@ -10,7 +10,8 @@
 //   with `$values`
 // - Target coordinates: `NINA.Astrometry.InputTarget, NINA.Astrometry` /
 //   `NINA.Astrometry.InputCoordinates, NINA.Astrometry` with `NegativeDec`
-//   serialized before unsigned `DecDegrees` (0..90), `DecMinutes`, `DecSeconds`.
+//   serialized before signed `DecDegrees` (-90..+90; `-0°xx′` uses
+//   `NegativeDec: true, DecDegrees: 0`), `DecMinutes`, `DecSeconds`.
 //
 // Legacy simple-sequencer XML export was intentionally omitted because N.I.N.A.
 // 2.x/3.x standardizes on Advanced Sequencer JSON. Real-app import verification
@@ -219,10 +220,14 @@ abstract final class NinaExporter {
           'RAHours': coords.raHours,
           'RAMinutes': coords.raMinutes,
           'RASeconds': coords.raSeconds,
-          // NegativeDec precedes unsigned DecDegrees so deserializers apply
-          // the hemisphere sign cleanly (including -0°30′ declinations).
+          // NegativeDec precedes signed DecDegrees so N.I.N.A.'s
+          // InputCoordinates deserialization preserves sign for both <= -1°
+          // (signed DecDegrees, e.g. -5) and -0°xx′ (NegativeDec: true,
+          // DecDegrees: 0).
           'NegativeDec': coords.negativeDec,
-          'DecDegrees': coords.decDegrees,
+          'DecDegrees': coords.negativeDec
+              ? -coords.decDegrees
+              : coords.decDegrees,
           'DecMinutes': coords.decMinutes,
           'DecSeconds': coords.decSeconds,
         },

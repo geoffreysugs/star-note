@@ -14,6 +14,7 @@ import 'export_models.dart';
 abstract final class SkySafariExporter {
   static final RegExp _compactCatalog = RegExp(r'^(M|NGC|IC|C)(\d+)$');
   static final RegExp _lineBreak = RegExp(r'[\r\n]+');
+  static final RegExp _moonWord = RegExp(r'\bmoon\b');
   static const Set<String> _solarSystemNames = <String>{
     'sun',
     'moon',
@@ -25,6 +26,8 @@ abstract final class SkySafariExporter {
     'uranus',
     'neptune',
     'pluto',
+    '太陽',
+    '月球',
   };
   static const Map<String, String> _solarSymbolNames = <String, String>{
     '☿': 'Mercury',
@@ -96,13 +99,16 @@ abstract final class SkySafariExporter {
     ExportObjectKind.deepSky => 4,
   };
 
-  /// Resolves the language-independent [ExportObjectKind] for [row], falling
-  /// back to safe string heuristics when [ExportTargetRow.kind] is `null`.
+  /// Resolves the language-independent [ExportObjectKind] for [row].
+  ///
+  /// When [ExportTargetRow.kind] is `null`, applies a coarse string-based
+  /// fallback intended only for external callers that omit `kind`.
   static ExportObjectKind inferKind(ExportTargetRow row) {
     if (row.kind != null) {
       return row.kind!;
     }
-    final String lowerDesignation = row.designation.trim().toLowerCase();
+    final String trimmedDesignation = row.designation.trim();
+    final String lowerDesignation = trimmedDesignation.toLowerCase();
     final String lowerType = row.objectType.trim().toLowerCase();
 
     // Exclude planetary nebulae before matching "planet" / "行星".
@@ -111,6 +117,7 @@ abstract final class SkySafariExporter {
     }
 
     if (_solarSystemNames.contains(lowerDesignation) ||
+        _solarSymbolNames.containsKey(trimmedDesignation) ||
         lowerType.contains('planet') ||
         lowerType.contains('行星') ||
         lowerType.contains('comet') ||
@@ -118,9 +125,7 @@ abstract final class SkySafariExporter {
         lowerType.contains('asteroid') ||
         lowerType.contains('小行星') ||
         lowerType.contains('minor') ||
-        lowerType.contains('moon') ||
-        lowerType.contains('太陽') ||
-        lowerType.contains('月球')) {
+        _moonWord.hasMatch(lowerType)) {
       return ExportObjectKind.solarSystem;
     }
 

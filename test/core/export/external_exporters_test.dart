@@ -389,6 +389,46 @@ void main() {
         ),
         1,
       );
+      // Solar symbols and Sun/Moon designations match as solar system.
+      for (final String desig in const <String>[
+        'Sun',
+        'Moon',
+        '☉',
+        '☽',
+        '太陽',
+        '月球',
+      ]) {
+        expect(
+          SkySafariExporter.objectTypeCode(
+            _row(designation: desig, name: desig, objectType: 'Body'),
+          ),
+          1,
+          reason: 'designation $desig should map to solar system',
+        );
+      }
+      // Standalone word "moon" in objectType matches, but substrings do not.
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(designation: 'Io', name: 'Io', objectType: 'Jovian moon'),
+        ),
+        1,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(
+            designation: 'NGC 6888',
+            name: 'Crescent Nebula',
+            objectType: 'Halfmoon nebula',
+          ),
+        ),
+        4,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(designation: 'M31', name: '仙女座星系', objectType: '太陽系外星系'),
+        ),
+        4,
+      );
     });
 
     test('produces identical ObjectID codes for English and Traditional Chinese localized sheets', () {
@@ -593,8 +633,8 @@ void main() {
       expect(coords['RAHours'], 5);
       expect(coords['RAMinutes'], 35);
       expect(coords['NegativeDec'], isTrue);
-      // DecDegrees is unsigned magnitude (5, not -5).
-      expect(coords['DecDegrees'], 5);
+      // DecDegrees is signed (-5 for M42 at -5°23′).
+      expect(coords['DecDegrees'], -5);
       expect(coords['DecMinutes'], 23);
 
       // NegativeDec must appear before DecDegrees in JSON key order.
@@ -640,6 +680,75 @@ void main() {
         raw.indexOf('"NegativeDec"'),
         lessThan(raw.indexOf('"DecDegrees"')),
       );
+    });
+
+    test('round-trips signed DecDegrees through N.I.N.A. setter order within 1 arcsec', () {
+      double decodeViaNinaSetters(Map<String, Object?> coords) {
+        bool negativeDec = false;
+        int decDegrees = 0;
+        int decMinutes = 0;
+        double decSeconds = 0.0;
+        double dec = 0.0;
+
+        void updateDec() {
+          if (negativeDec) {
+            dec = decDegrees - decMinutes / 60.0 - decSeconds / 3600.0;
+          } else {
+            dec = decDegrees + decMinutes / 60.0 + decSeconds / 3600.0;
+          }
+        }
+
+        for (final MapEntry<String, Object?> entry in coords.entries) {
+          switch (entry.key) {
+            case 'NegativeDec':
+              negativeDec = entry.value! as bool;
+              updateDec();
+            case 'DecDegrees':
+              decDegrees = (entry.value! as num).toInt();
+              updateDec();
+            case 'DecMinutes':
+              decMinutes = (entry.value! as num).toInt();
+              updateDec();
+            case 'DecSeconds':
+              decSeconds = (entry.value! as num).toDouble();
+              updateDec();
+          }
+        }
+        return dec;
+      }
+
+      const List<double> testDeclinations = <double>[-5.391, -0.5, 22.0];
+      final ObservingSheetData sheet = _sheetWithRows(<ExportTargetRow>[
+        for (int i = 0; i < testDeclinations.length; i++)
+          _row(
+            designation: 'TEST-$i',
+            name: 'Declination $i',
+            objectType: 'nebula',
+            raDeg: 83.822,
+            decDeg: testDeclinations[i],
+          ),
+      ]);
+
+      final Map<String, Object?> decoded = jsonDecode(
+        NinaExporter.encodeSequenceJson(sheet),
+      ) as Map<String, Object?>;
+      final List<Object?> items =
+          (decoded['Items']! as Map<String, Object?>)[r'$values']!
+              as List<Object?>;
+
+      for (int i = 0; i < testDeclinations.length; i++) {
+        final Map<String, Object?> container =
+            items[i]! as Map<String, Object?>;
+        final Map<String, Object?> coords =
+            (container['Target']! as Map<String, Object?>)['InputCoordinates']!
+                as Map<String, Object?>;
+        final double roundTripped = decodeViaNinaSetters(coords);
+        expect(
+          (roundTripped - testDeclinations[i]).abs(),
+          lessThan(1.0 / 3600.0),
+          reason: 'dec ${testDeclinations[i]} decoded as $roundTripped',
+        );
+      }
     });
   });
 

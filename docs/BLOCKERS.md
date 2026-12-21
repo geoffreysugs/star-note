@@ -52,4 +52,4 @@
 - [ ] B21 實機驗證外部觀測清單匯入（對應審查 64ed278／T5.11，v1.3+ 發布前；不擋開發）：
   1. Stellarium（24.x 或以上）：在 Star Note 匯出 `.sol` 後於 Stellarium 觀測清單視窗匯入，確認清單顯示正常、深空天體（如 `M 42`）、亮星與行星（如 `Jupiter`）皆可點選定位，且不會覆寫 Stellarium 既有地點或時間。
   2. SkySafari：匯入 Star Note 匯出的 `.skylist`，確認行星狀星雲（`ObjectID=4`）、亮星（`ObjectID=2`）與行星／彗星（`ObjectID=1`）皆可正常識別。
-  3. N.I.N.A.（2.x／3.x 進階序列器）：載入 Star Note 匯出的 `.json` 序列範本，確認 `SequentialContainer` 與各 `DeepSkyObjectContainer` 目標名稱、J2000 座標（特別是南天負赤緯如 `-0° 30′` 與 `-5° 23′`）皆正確顯示。
+  3. N.I.N.A.（2.x／3.x 進階序列器）：載入 Star Note 匯出的 `.json` 序列範本，確認 `SequentialContainer` 與各 `DeepSkyObjectContainer` 目標名稱、J2000 座標（特別是南天負赤緯如 `-0° 30′` 與 `-5° 23′`，特別確認 M42 載入後赤緯為 `−05° 23′`）皆正確顯示。
