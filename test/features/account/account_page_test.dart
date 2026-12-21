@@ -1,0 +1,548 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:star_note/app.dart';
+import 'package:star_note/core/account/account.dart';
+import 'package:star_note/core/secure/secure.dart';
+import 'package:star_note/core/settings/display_settings.dart';
+import 'package:star_note/core/store/preference_store.dart';
+import 'package:star_note/features/account/account_controller.dart';
+import 'package:star_note/features/account/account_page.dart';
+import 'package:star_note/features/settings/display_controller.dart';
+import 'package:star_note/features/settings/display_page.dart';
+import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/shell/app_shell.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
+import 'package:star_note/ui/theme/palette.dart';
+
+void main() {
+  Widget buildApp({
+    required Widget home,
+    required AccountController accountController,
+    DisplayController? displayController,
+    Locale locale = const Locale('en'),
+    Key? appKey,
+  }) {
+    return StarNoteApp(
+      key: appKey ?? ValueKey<int>(identityHashCode(accountController)),
+      localeController: LocaleController(locale),
+      displayController: displayController ?? DisplayController(),
+      accountController: accountController,
+      home: home,
+    );
+  }
+
+  group('AccountController', () {
+    test('default unconfigured controller loads cleanly offline', () async {
+      final AccountController controller = AccountController();
+      await controller.load();
+
+      expect(controller.isLoaded, isTrue);
+      expect(controller.isConfigured, isFalse);
+      expect(controller.isSignedIn, isFalse);
+      expect(controller.user, isNull);
+      expect(controller.feedback, isNull);
+      controller.dispose();
+    });
+
+    test('sign-up persists session and restores on fresh controller', () async {
+      final AccountSessionStore store = AccountSessionStore(
+        secureStorage: MemorySecureStorage(),
+        preferences: MemoryPreferenceStore(),
+      );
+      final MemoryAccountService service = MemoryAccountService(
+        sessionStore: store,
+      );
+      final AccountController first = AccountController(service: service);
+      await first.load();
+
+      final bool ok = await first.signUpWithEmail(
+        email: 'observer@example.com',
+        password: 'password123',
+        displayName: 'Galileo',
+      );
+      expect(ok, isTrue);
+      expect(first.isSignedIn, isTrue);
+      expect(first.user?.email, 'observer@example.com');
+      expect(first.user?.displayName, 'Galileo');
+      expect(first.feedback?.kind, AccountFeedbackKind.signedUp);
+
+      final AccountController second = AccountController(service: service);
+      await second.load();
+      expect(second.isSignedIn, isTrue);
+      expect(second.user?.email, 'observer@example.com');
+
+      final bool signedOut = await second.signOut();
+      expect(signedOut, isTrue);
+      expect(second.isSignedIn, isFalse);
+      expect(second.feedback?.kind, AccountFeedbackKind.signedOut);
+
+      first.dispose();
+      second.dispose();
+    });
+
+    test(
+      'ensureFreshSession refreshes expired token and handles revocation',
+      () async {
+        DateTime now = DateTime.utc(2026, 12, 21, 12);
+        final MemoryAccountService service = MemoryAccountService(
+          nowUtc: () => now,
+        );
+        final AccountController controller = AccountController(
+          service: service,
+          nowUtc: () => now,
+        );
+        await controller.signUpWithEmail(
+          email: 'sync@example.com',
+          password: 'password123',
+        );
+        final String firstToken = controller.session!.idToken;
+
+        // Still fresh.
+        final AccountResult<AuthSession> fresh = await controller
+            .ensureFreshSession();
+        expect(fresh.valueOrNull?.idToken, firstToken);
+
+        // Advance past expiry -> refreshes automatically.
+        now = now.add(const Duration(hours: 2));
+        final AccountResult<AuthSession> refreshed = await controller
+            .ensureFreshSession();
+        expect(refreshed.isSuccess, isTrue);
+        expect(refreshed.valueOrNull?.idToken, isNot(firstToken));
+
+        // Revoke refresh token and expire again -> clears session.
+        service.revokeRefreshToken(controller.session!.refreshToken);
+        now = now.add(const Duration(hours: 2));
+        final AccountResult<AuthSession> expired = await controller
+            .ensureFreshSession();
+        expect(expired.errorOrNull?.code, AccountErrorCode.sessionExpired);
+        expect(controller.isSignedIn, isFalse);
+        expect(
+          controller.feedback?.error?.code,
+          AccountErrorCode.sessionExpired,
+        );
+
+        controller.dispose();
+      },
+    );
+  });
+
+  group('AccountPage', () {
+    testWidgets('unconfigured Firebase shows calm offline notice', (
+      WidgetTester tester,
+    ) async {
+      final AccountController controller = AccountController(
+        service: MemoryAccountService(isConfigured: false),
+        configLoadResult: const FirebaseConfigLoadResult.notConfigured(),
+      );
+      await controller.load();
+
+      await tester.pumpWidget(
+        buildApp(home: const AccountPage(), accountController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      final AppLocalizations l10n = AppLocalizations.of(
+        tester.element(find.byType(AccountPage)),
+      );
+      expect(
+        find.byKey(const ValueKey<String>('account-offline-panel')),
+        findsOneWidget,
+      );
+      expect(find.text(l10n.accountStatusOfflineTitle), findsOneWidget);
+      expect(find.text(l10n.accountStatusOfflineBody), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('account-auth-form')),
+        findsNothing,
+      );
+
+      controller.dispose();
+    });
+
+    testWidgets('invalid firebase.json shows invalid config notice', (
+      WidgetTester tester,
+    ) async {
+      final AccountController controller = AccountController(
+        service: MemoryAccountService(isConfigured: false),
+        configLoadResult: const FirebaseConfigLoadResult.invalid(
+          'Invalid projectId',
+        ),
+      );
+      await controller.load();
+
+      await tester.pumpWidget(
+        buildApp(home: const AccountPage(), accountController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      final AppLocalizations l10n = AppLocalizations.of(
+        tester.element(find.byType(AccountPage)),
+      );
+      expect(find.text(l10n.accountStatusInvalidConfigTitle), findsOneWidget);
+      expect(find.text(l10n.accountStatusInvalidConfigBody), findsOneWidget);
+
+      controller.dispose();
+    });
+
+    testWidgets('email sign-up, profile display, and sign-out confirmation', (
+      WidgetTester tester,
+    ) async {
+      final MemoryAccountService service = MemoryAccountService(
+        supportsGoogleSignIn: false,
+      );
+      final AccountController controller = AccountController(service: service);
+      await controller.load();
+
+      await tester.pumpWidget(
+        buildApp(home: const AccountPage(), accountController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      // Google button hidden when OAuth client is not configured.
+      expect(
+        find.byKey(const ValueKey<String>('account-google-button')),
+        findsNothing,
+      );
+
+      // Switch to sign-up mode.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-mode-signup')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('account-email-input')),
+        'messier@example.com',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('account-password-input')),
+        'secret123',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('account-display-name-input')),
+        'Charles Messier',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-submit-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(controller.isSignedIn, isTrue);
+      expect(
+        find.byKey(const ValueKey<String>('account-profile-panel')),
+        findsOneWidget,
+      );
+      expect(find.text('messier@example.com'), findsOneWidget);
+      expect(find.text('Charles Messier'), findsOneWidget);
+
+      // Tap sign-out -> cancel keeps signed-in.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-signout-button')),
+      );
+      await tester.pumpAndSettle();
+      final AppLocalizations l10n = AppLocalizations.of(
+        tester.element(find.byType(AccountPage)),
+      );
+      await tester.tap(find.text(l10n.dialogCancel));
+      await tester.pumpAndSettle();
+      expect(controller.isSignedIn, isTrue);
+
+      // Tap sign-out -> confirm clears session.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-signout-button')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-signout-confirm')),
+      );
+      await tester.pumpAndSettle();
+      expect(controller.isSignedIn, isFalse);
+      expect(find.text(l10n.accountFeedbackSignedOut), findsOneWidget);
+
+      controller.dispose();
+    });
+
+    testWidgets('email sign-in errors, password reset, and Google sign-in', (
+      WidgetTester tester,
+    ) async {
+      final MemoryAccountService service = MemoryAccountService(
+        googleSignInEmail: 'google.observer@example.com',
+        googleSignInDisplayName: 'Google Observer',
+      );
+      service.seedUser(
+        email: 'halley@example.com',
+        password: 'comet1758',
+        displayName: 'Edmond Halley',
+      );
+      final AccountController controller = AccountController(service: service);
+      await controller.load();
+
+      await tester.pumpWidget(
+        buildApp(home: const AccountPage(), accountController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      final AppLocalizations l10n = AppLocalizations.of(
+        tester.element(find.byType(AccountPage)),
+      );
+
+      // Wrong password -> error feedback.
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('account-email-input')),
+        'halley@example.com',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('account-password-input')),
+        'wrongpass',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-submit-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.accountErrorInvalidCredentials), findsOneWidget);
+      expect(controller.isSignedIn, isFalse);
+
+      // Password reset dialog pre-fills email and sends reset.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-forgot-password-button')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-reset-confirm')),
+      );
+      await tester.pumpAndSettle();
+      expect(service.passwordResetEmailsSent, <String>['halley@example.com']);
+      expect(
+        find.text(l10n.accountFeedbackResetSent('halley@example.com')),
+        findsOneWidget,
+      );
+
+      // Google sign-in succeeds and shows Google provider.
+      await tester.tap(
+        find.byKey(const ValueKey<String>('account-google-button')),
+      );
+      await tester.pumpAndSettle();
+      expect(controller.isSignedIn, isTrue);
+      expect(find.text('google.observer@example.com'), findsOneWidget);
+      expect(find.text(l10n.accountProviderGoogle), findsOneWidget);
+
+      controller.dispose();
+    });
+
+    testWidgets('DisplayPage and AppShell integrate AccountPage navigation', (
+      WidgetTester tester,
+    ) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final MemoryAccountService service = MemoryAccountService();
+      service.seedUser(email: 'tycho@example.com', password: 'brahe1572');
+      final AccountController controller = AccountController(service: service);
+      await controller.signInWithEmail(
+        email: 'tycho@example.com',
+        password: 'brahe1572',
+      );
+
+      await tester.pumpWidget(
+        buildApp(home: const DisplayPage(), accountController: controller),
+      );
+      await tester.pumpAndSettle();
+
+      final Finder entry = find.byKey(
+        const ValueKey<String>('display-account-entry'),
+      );
+      await tester.ensureVisible(entry);
+      expect(entry, findsOneWidget);
+      expect(find.text('Signed in as tycho@example.com'), findsOneWidget);
+
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byType(AccountPage), findsOneWidget);
+
+      // AppShell wide rail also exposes shell-rail-account.
+      await tester.pumpWidget(
+        buildApp(
+          appKey: const ValueKey<String>('shell-test-app'),
+          home: const AppShell(liveNow: false),
+          accountController: controller,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Finder railAccount = find.byKey(
+        const ValueKey<String>('shell-rail-account'),
+      );
+      expect(railAccount, findsOneWidget);
+
+      controller.dispose();
+    });
+
+    testWidgets('no overflow at 360dp 145% and 1440px in EN and zh-TW', (
+      WidgetTester tester,
+    ) async {
+      final List<({Size size, TextSizeMode textSize, Locale locale})> cases =
+          <({Size size, TextSizeMode textSize, Locale locale})>[
+            (
+              size: const Size(360, 740),
+              textSize: TextSizeMode.extraLarge,
+              locale: const Locale('en'),
+            ),
+            (
+              size: const Size(360, 740),
+              textSize: TextSizeMode.extraLarge,
+              locale: const Locale('zh', 'TW'),
+            ),
+            (
+              size: const Size(1440, 900),
+              textSize: TextSizeMode.standard,
+              locale: const Locale('en'),
+            ),
+            (
+              size: const Size(1440, 900),
+              textSize: TextSizeMode.standard,
+              locale: const Locale('zh', 'TW'),
+            ),
+          ];
+
+      for (final ({Size size, TextSizeMode textSize, Locale locale}) c
+          in cases) {
+        tester.view.physicalSize = c.size;
+        tester.view.devicePixelRatio = 1.0;
+
+        final DisplayController display = DisplayController(
+          null,
+          DisplaySettings(textSize: c.textSize),
+        );
+
+        // 1. Offline state
+        final AccountController offline = AccountController(
+          service: MemoryAccountService(isConfigured: false),
+        );
+        await offline.load();
+        await tester.pumpWidget(
+          buildApp(
+            home: const AccountPage(),
+            accountController: offline,
+            displayController: display,
+            locale: c.locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // 2. Signed-out form (sign-up mode with Google enabled)
+        final AccountController signedOut = AccountController(
+          service: MemoryAccountService(),
+        );
+        await signedOut.load();
+        await tester.pumpWidget(
+          buildApp(
+            home: const AccountPage(),
+            accountController: signedOut,
+            displayController: display,
+            locale: c.locale,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('account-mode-signup')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // 3. Signed-in profile
+        await signedOut.signUpWithEmail(
+          email: 'observer.long.address@example.com',
+          password: 'password123',
+          displayName: 'Observatory Member',
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        offline.dispose();
+        signedOut.dispose();
+        display.dispose();
+      }
+
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    testWidgets('red-light mode emits zero green/blue pixels on AccountPage', (
+      WidgetTester tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 720);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final DisplayController display = DisplayController(
+        null,
+        const DisplaySettings(appearance: Appearance.red, redBrightness: 0.8),
+      );
+      final AccountController controller = AccountController(
+        service: MemoryAccountService(),
+      );
+      await controller.load();
+
+      final GlobalKey boundaryKey = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundaryKey,
+          child: buildApp(
+            home: const AccountPage(),
+            accountController: controller,
+            displayController: display,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Future<void> verifyZeroGreenBlue() async {
+        final ByteData? bytes = await tester.runAsync<ByteData?>(() async {
+          final RenderRepaintBoundary boundary =
+              boundaryKey.currentContext!.findRenderObject()!
+                  as RenderRepaintBoundary;
+          final ui.Image image = await boundary.toImage();
+          final ByteData? data = await image.toByteData();
+          image.dispose();
+          return data;
+        });
+        expect(bytes, isNotNull);
+        final Uint8List rgba = bytes!.buffer.asUint8List();
+        int nonRedPixels = 0;
+        for (int i = 0; i < rgba.length; i += 4) {
+          final int g = rgba[i + 1];
+          final int b = rgba[i + 2];
+          if (g != 0 || b != 0) {
+            nonRedPixels++;
+          }
+        }
+        expect(
+          nonRedPixels,
+          0,
+          reason: 'Red-light mode must have zero green or blue pixel values.',
+        );
+      }
+
+      // Check signed-out form.
+      await verifyZeroGreenBlue();
+
+      // Check signed-in profile view.
+      await controller.signInWithGoogle();
+      await tester.pumpAndSettle();
+      await verifyZeroGreenBlue();
+
+      controller.dispose();
+      display.dispose();
+    });
+  });
+}

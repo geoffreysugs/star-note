@@ -3501,7 +3501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeKeysBody =>
-      'This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.';
+      'Sign-in is optional; Star Note works offline without an account. If you sign in or enable the AI observing guide, your sign-in tokens and Anthropic API key are stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and are never synced, uploaded, or written to settings or log files.';
 
   @override
   String get privacyImportedHeading => 'Imported shared lists';
@@ -5526,4 +5526,210 @@ class AppLocalizationsEn extends AppLocalizations {
   String milkyWayAltFormat(String alt) {
     return '$alt°';
   }
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountSettingsEntryDesc =>
+      'Optional sign-in for cloud sync. Star Note works offline without an account.';
+
+  @override
+  String accountSettingsEntrySignedIn(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get accountSettingsEntryOffline =>
+      'Offline mode (Firebase not configured)';
+
+  @override
+  String get accountStatusHeading => 'Account status';
+
+  @override
+  String get accountStatusOfflineTitle => 'Offline mode';
+
+  @override
+  String get accountStatusOfflineBody =>
+      'Firebase is not configured on this device. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.';
+
+  @override
+  String get accountStatusInvalidConfigTitle =>
+      'Firebase configuration could not be read';
+
+  @override
+  String get accountStatusInvalidConfigBody =>
+      'A local firebase.json file was found, but its format or values are invalid. Check docs/FIREBASE_SETUP.md to fix it; Star Note continues working offline in the meantime.';
+
+  @override
+  String get accountStatusSignedOut => 'Not signed in. Sign in is optional.';
+
+  @override
+  String get accountStatusSignedIn => 'Signed in';
+
+  @override
+  String get accountSessionOnlyNotice =>
+      'Local storage is unavailable for this session. Sign-in metadata will not persist after closing the app.';
+
+  @override
+  String get accountModeSignIn => 'Sign in';
+
+  @override
+  String get accountModeSignUp => 'Create account';
+
+  @override
+  String get accountEmailLabel => 'Email';
+
+  @override
+  String get accountEmailHint => 'observer@example.com';
+
+  @override
+  String get accountPasswordLabel => 'Password';
+
+  @override
+  String get accountPasswordHint => 'At least 6 characters';
+
+  @override
+  String get accountDisplayNameLabel => 'Display name (optional)';
+
+  @override
+  String get accountDisplayNameHint => 'Name shown on your profile';
+
+  @override
+  String get accountShowPasswordTooltip => 'Show password';
+
+  @override
+  String get accountHidePasswordTooltip => 'Hide password';
+
+  @override
+  String get accountSignInButton => 'Sign in';
+
+  @override
+  String get accountSignUpButton => 'Create account';
+
+  @override
+  String get accountForgotPasswordButton => 'Reset password';
+
+  @override
+  String get accountGoogleSignInButton => 'Sign in with Google';
+
+  @override
+  String get accountGoogleHint =>
+      'Opens your system browser to complete sign-in.';
+
+  @override
+  String get accountProfileHeading => 'Profile';
+
+  @override
+  String get accountProfileEmailLabel => 'Email';
+
+  @override
+  String get accountProfileNameLabel => 'Display name';
+
+  @override
+  String get accountProfileProviderLabel => 'Sign-in method';
+
+  @override
+  String get accountProviderPassword => 'Email and password';
+
+  @override
+  String get accountProviderGoogle => 'Google';
+
+  @override
+  String get accountSignOutButton => 'Sign out';
+
+  @override
+  String get accountSignOutDialogTitle => 'Sign out?';
+
+  @override
+  String get accountSignOutDialogBody =>
+      'Sign-in tokens will be removed from this device\'s secure storage. Your local observing sites, equipment, and journal entries will stay on this device.';
+
+  @override
+  String get accountSignOutConfirm => 'Sign out';
+
+  @override
+  String get accountResetDialogTitle => 'Reset password';
+
+  @override
+  String get accountResetDialogBody =>
+      'Enter your account email and Firebase will send a password reset link.';
+
+  @override
+  String get accountResetSendButton => 'Send reset email';
+
+  @override
+  String get accountSecurityNoteHeading => 'How credentials are stored';
+
+  @override
+  String get accountSecurityNoteBody =>
+      'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out.';
+
+  @override
+  String get accountFeedbackSignedIn => 'Signed in.';
+
+  @override
+  String get accountFeedbackSignedUp => 'Account created and signed in.';
+
+  @override
+  String get accountFeedbackSignedOut =>
+      'Signed out. Local data remains on this device.';
+
+  @override
+  String accountFeedbackResetSent(String email) {
+    return 'Password reset email sent to $email.';
+  }
+
+  @override
+  String get accountErrorNotConfigured =>
+      'Firebase is not configured on this device.';
+
+  @override
+  String get accountErrorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get accountErrorWeakPassword =>
+      'Password must be at least 6 characters.';
+
+  @override
+  String get accountErrorEmailInUse =>
+      'An account with this email already exists.';
+
+  @override
+  String get accountErrorInvalidCredentials =>
+      'Email or password is incorrect.';
+
+  @override
+  String get accountErrorUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get accountErrorTooManyRequests =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get accountErrorSessionExpired =>
+      'Your session expired. Sign in again to continue.';
+
+  @override
+  String get accountErrorNetwork =>
+      'Network unavailable or request timed out. Check your connection and try again.';
+
+  @override
+  String get accountErrorCancelled => 'Sign-in was cancelled.';
+
+  @override
+  String get accountErrorOAuthNotConfigured =>
+      'Google sign-in is not configured in firebase.json.';
+
+  @override
+  String get accountErrorOAuthFailed =>
+      'Google sign-in could not be completed. Try again.';
+
+  @override
+  String get accountErrorStorage =>
+      'Could not access system secure storage on this device.';
+
+  @override
+  String get accountErrorService =>
+      'Authentication service returned an unexpected response. Try again later.';
 }

@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T3.7b 帳號介面與設定整合
+- **帳號控制器與介面（`lib/features/account/`）**：
+  - `account_controller.dart`：`AccountController` 與 `AccountScope`（`InheritedNotifier`）封裝 `AccountService`（預設未設定離線模式），提供啟動工作階段還原（`load`）、Email 登入／註冊、Google 系統瀏覽器登入、密碼重設、到期自動換發（`ensureFreshSession`）與登出清除，並以不含敏感資料的 `AccountFeedback` 回報狀態。
+  - `account_page.dart`：`AccountPage` 依 `DESIGN.md` 實作未設定或無效 `firebase.json` 時的平實離線說明面板、Email 登入／建立帳號模式切換與密碼顯示切換、密碼重設對話框（自動帶入目前輸入之電子郵件）、選用 Google 登入按鈕、已登入帳號帳本與登出確認對話框（保留本機觀測地點、設備與日誌），以及憑證保存方式說明。
+- **App 與導覽接線**：
+  - `lib/app.dart`：`StarNoteApp` 新增可選 `accountController` 並以 `AccountScope` 包覆整棵元件樹。
+  - `lib/main.dart`：依序從 App 私有目錄與 `config/firebase.json` 透過 `FirebaseConfigLoader` 載入設定，共用 `createPlatformSecureStorage()` 建立 `FirebaseAuthClient`（搭配 `LoopbackGoogleOAuthFlow`＋`ExternalLinkOpener.openHttpsUrl`）並於啟動時安全還原工作階段。
+  - `lib/features/settings/display_page.dart`：新增「帳號」設定入口，依狀態動態顯示已登入信箱、離線模式或選用登入說明。
+  - `lib/features/shell/app_shell.dart`：寬螢幕 `_ObservatoryRail`（`shell-rail-account`）與窄螢幕 `AppShellUtilityMenu`（`shell-menu-account`）補上帳號頁入口；側欄內容改用 `CustomScrollView`＋`SliverFillRemaining` 避免小高度或 145% 字級下垂直溢位。
+- **多語系與隱私文案**：
+  - `lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 補齊 60 組帳號介面與錯誤代碼字串並執行 `flutter gen-l10n`。
+  - 將 `privacyNoticeKeysBody` 改回現在式（登入為選用功能，登入權杖與 Anthropic API 金鑰皆僅存放於系統安全儲存區），並同步更新 `test/features/privacy/privacy_page_test.dart`。
+- **DESIGN.md 審美檢查清單**：
+  - 灰階層次清楚（細線分組與文字階層）；僅黃銅單一強調色（`p.signal`/`p.good` 僅用於錯誤與成功語意）；無純裝飾元素、無漸層與陰影、小圓角 2–4px；文案平實無驚嘆號；紅光模式逐像素測試驗證登入前與登入後全畫面 G=0、B=0；360dp 145% 字級與 1440px 中英雙語離線／登入表單／已登入三態均零溢位。
+- **測試與驗證**：新增 `test/features/account/account_page_test.dart`（10 項測試）；`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1360/1360）全過、`flutter build windows --debug` 成功。
+- **待注意**：實際 Firebase 登入驗證仍由 `[!]` `T3.7`（等 B5 使用者建立 Firebase 專案並放入 `firebase.json`）追蹤；下一步主線任務為 `T3.8a`（Firestore REST 遠端實作與安全規則草稿）。
+
 ## 2026-12-21 — T3.7a Firebase 帳號核心、設定範本與 Identity Toolkit REST 客戶端
 - **設定與範本**：
   - 新增 `config/firebase.example.json` 範本與 `.gitignore` 規則（忽略 `config/firebase.json`、`config/firebase.*.json` 與 `android/app/google-services.json`，僅保留範本進版控）。

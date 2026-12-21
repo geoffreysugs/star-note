@@ -6,6 +6,7 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'core/account/account.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/events/minor_bodies/minor_bodies.dart';
 import 'core/events/satellites/satellites.dart';
@@ -18,8 +19,10 @@ import 'core/solar/solar_activity.dart';
 import 'core/solar/solar_safety.dart';
 import 'core/store/store.dart';
 import 'core/sync/local_sync_adapter.dart';
+import 'core/update/external_link.dart';
 import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
+import 'features/account/account_controller.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
 import 'features/events/minor_body_controller.dart';
@@ -84,8 +87,36 @@ Future<void> main() async {
   final UpdateController update = storageDir == null
       ? UpdateController(store: MemoryUpdateStore(), sessionOnly: true)
       : UpdateController(store: FileUpdateStore(storageDir));
-  final AiController ai = AiController(
-    secureStorage: createPlatformSecureStorage(),
+  final SecureStorage secureStorage = createPlatformSecureStorage();
+  final AiController ai = AiController(secureStorage: secureStorage);
+  final List<File> firebaseConfigCandidates = <File>[
+    if (storageDir != null)
+      File(
+        '${storageDir.path}${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
+      ),
+    File(
+      'config${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
+    ),
+  ];
+  final FirebaseConfigLoadResult firebaseConfigResult =
+      await const FirebaseConfigLoader().loadFromCandidates(
+        firebaseConfigCandidates,
+      );
+  final AccountController account = AccountController(
+    service: FirebaseAuthClient(
+      config: firebaseConfigResult.config,
+      sessionStore: AccountSessionStore(
+        secureStorage: secureStorage,
+        preferences: userDb == null
+            ? MemoryPreferenceStore()
+            : DatabasePreferenceStore(userDb),
+      ),
+      googleOAuthFlow: LoopbackGoogleOAuthFlow(
+        launchBrowser: const ExternalLinkOpener().openHttpsUrl,
+      ),
+    ),
+    configLoadResult: firebaseConfigResult,
+    sessionOnly: userDb == null,
   );
   final Directory? solarCacheDir = tileCacheDir != null
       ? Directory(
@@ -211,6 +242,11 @@ Future<void> main() async {
     debugPrint('Saved AI key status not loaded: $e');
   }
   try {
+    await account.load();
+  } on Object catch (e) {
+    debugPrint('Saved account session not loaded: $e');
+  }
+  try {
     await minorBodies.loadPinned();
   } on Object catch (e) {
     debugPrint('Saved pinned minor bodies not loaded: $e');
@@ -227,6 +263,7 @@ Future<void> main() async {
       updateController: update,
       journalController: journal,
       privacyController: privacy,
+      accountController: account,
       reminderController: reminders,
       aiController: ai,
       satelliteController: satellites,

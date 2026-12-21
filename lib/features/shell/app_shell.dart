@@ -6,6 +6,8 @@ import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../account/account_controller.dart';
+import '../account/account_page.dart';
 import '../debug/ephemeris_page.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/setup_wizard_page.dart';
@@ -191,6 +193,9 @@ class _AppShellState extends State<AppShell> {
                               _pushUtilityPage(const EquipmentPage()),
                           onOpenDisplay: () =>
                               _pushUtilityPage(const DisplayPage()),
+                          onOpenAccount: AccountScope.maybeOf(context) == null
+                              ? null
+                              : () => _pushUtilityPage(const AccountPage()),
                           onOpenPrivacy: PrivacyScope.maybeOf(context) == null
                               ? null
                               : () => _pushUtilityPage(const PrivacyPage()),
@@ -254,6 +259,7 @@ class AppShellUtilityMenu extends StatelessWidget {
           _UtilityAction.locations => const LocationsPage(),
           _UtilityAction.equipment => const EquipmentPage(),
           _UtilityAction.display => const DisplayPage(),
+          _UtilityAction.account => const AccountPage(),
           _UtilityAction.privacy => const PrivacyPage(),
           _UtilityAction.wizard => const SetupWizardPage(),
           _UtilityAction.ephemeris => const EphemerisPage(),
@@ -292,6 +298,12 @@ class AppShellUtilityMenu extends StatelessWidget {
             value: _UtilityAction.display,
             child: Text(l10n.displayTitle),
           ),
+          if (AccountScope.maybeOf(context) != null)
+            PopupMenuItem<_UtilityAction>(
+              key: const ValueKey<String>('shell-menu-account'),
+              value: _UtilityAction.account,
+              child: Text(l10n.accountTitle),
+            ),
           if (PrivacyScope.maybeOf(context) != null)
             PopupMenuItem<_UtilityAction>(
               key: const ValueKey<String>('shell-menu-privacy'),
@@ -320,6 +332,7 @@ enum _UtilityAction {
   locations,
   equipment,
   display,
+  account,
   privacy,
   wizard,
   ephemeris,
@@ -345,6 +358,7 @@ class _ObservatoryRail extends StatelessWidget {
     required this.onOpenWizard,
     required this.onOpenEphemeris,
     this.onOpenReminders,
+    this.onOpenAccount,
     this.onOpenPrivacy,
   });
 
@@ -356,6 +370,7 @@ class _ObservatoryRail extends StatelessWidget {
   final VoidCallback onOpenLocations;
   final VoidCallback onOpenEquipment;
   final VoidCallback onOpenDisplay;
+  final VoidCallback? onOpenAccount;
   final VoidCallback? onOpenPrivacy;
   final VoidCallback onOpenWizard;
   final VoidCallback onOpenEphemeris;
@@ -395,73 +410,115 @@ class _ObservatoryRail extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(height: 8),
-                for (final AppSection section in AppSection.values)
-                  _RailSectionTile(
-                    section: section,
-                    label: _sectionLabel(l10n, section),
-                    selected: section == active,
-                    onTap: () => onSelect(section),
+                Expanded(
+                  child: CustomScrollView(
+                    slivers: <Widget>[
+                      SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            const SizedBox(height: 8),
+                            for (final AppSection section in AppSection.values)
+                              _RailSectionTile(
+                                section: section,
+                                label: _sectionLabel(l10n, section),
+                                selected: section == active,
+                                onTap: () => onSelect(section),
+                              ),
+                          ],
+                        ),
+                      ),
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            const SizedBox(height: 12),
+                            Divider(height: AppTheme.hairline, color: p.rule),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                              child: Text(
+                                l10n.navToolsHeading,
+                                style: text.labelMedium?.copyWith(
+                                  color: p.muted,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>('shell-rail-events'),
+                              label: l10n.eventsPageTitle,
+                              onTap: onOpenEvents,
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>('shell-rail-journal'),
+                              label: l10n.journalTitle,
+                              onTap: onOpenJournal,
+                            ),
+                            if (onOpenReminders != null)
+                              _RailUtilityTile(
+                                key: const ValueKey<String>(
+                                  'shell-rail-reminders',
+                                ),
+                                label: l10n.remindersMenuAction,
+                                onTap: onOpenReminders!,
+                              ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>(
+                                'shell-rail-locations',
+                              ),
+                              label: l10n.locationsTitle,
+                              onTap: onOpenLocations,
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>(
+                                'shell-rail-equipment',
+                              ),
+                              label: l10n.equipmentTitle,
+                              onTap: onOpenEquipment,
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>('shell-rail-display'),
+                              label: l10n.displayTitle,
+                              onTap: onOpenDisplay,
+                            ),
+                            if (onOpenAccount != null)
+                              _RailUtilityTile(
+                                key: const ValueKey<String>(
+                                  'shell-rail-account',
+                                ),
+                                label: l10n.accountTitle,
+                                onTap: onOpenAccount!,
+                              ),
+                            if (onOpenPrivacy != null)
+                              _RailUtilityTile(
+                                key: const ValueKey<String>(
+                                  'shell-rail-privacy',
+                                ),
+                                label: l10n.privacyTitle,
+                                onTap: onOpenPrivacy!,
+                              ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>('shell-rail-wizard'),
+                              label: l10n.homeOpenWizard,
+                              onTap: onOpenWizard,
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>(
+                                'shell-rail-ephemeris',
+                              ),
+                              label: l10n.ephemerisOpen,
+                              onTap: onOpenEphemeris,
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                const Spacer(),
-                Divider(height: AppTheme.hairline, color: p.rule),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: Text(
-                    l10n.navToolsHeading,
-                    style: text.labelMedium?.copyWith(color: p.muted),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
                 ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-events'),
-                  label: l10n.eventsPageTitle,
-                  onTap: onOpenEvents,
-                ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-journal'),
-                  label: l10n.journalTitle,
-                  onTap: onOpenJournal,
-                ),
-                if (onOpenReminders != null)
-                  _RailUtilityTile(
-                    key: const ValueKey<String>('shell-rail-reminders'),
-                    label: l10n.remindersMenuAction,
-                    onTap: onOpenReminders!,
-                  ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-locations'),
-                  label: l10n.locationsTitle,
-                  onTap: onOpenLocations,
-                ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-equipment'),
-                  label: l10n.equipmentTitle,
-                  onTap: onOpenEquipment,
-                ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-display'),
-                  label: l10n.displayTitle,
-                  onTap: onOpenDisplay,
-                ),
-                if (onOpenPrivacy != null)
-                  _RailUtilityTile(
-                    key: const ValueKey<String>('shell-rail-privacy'),
-                    label: l10n.privacyTitle,
-                    onTap: onOpenPrivacy!,
-                  ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-wizard'),
-                  label: l10n.homeOpenWizard,
-                  onTap: onOpenWizard,
-                ),
-                _RailUtilityTile(
-                  key: const ValueKey<String>('shell-rail-ephemeris'),
-                  label: l10n.ephemerisOpen,
-                  onTap: onOpenEphemeris,
-                ),
-                const SizedBox(height: 12),
               ],
             ),
           ),

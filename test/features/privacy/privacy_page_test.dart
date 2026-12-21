@@ -156,7 +156,7 @@ void main() {
         find.byKey(const ValueKey<String>('privacy-reupload-hint')),
         findsOneWidget,
       );
-      expect(find.textContaining('needs no sign-in'), findsOneWidget);
+      expect(find.textContaining('Sign-in is optional'), findsOneWidget);
     },
   );
 

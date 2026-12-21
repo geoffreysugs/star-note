@@ -6,6 +6,8 @@ import '../../core/settings/display_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../account/account_controller.dart';
+import '../account/account_page.dart';
 import '../ai/ai_controller.dart';
 import '../ai/ai_settings_page.dart';
 import '../privacy/privacy_controller.dart';
@@ -27,6 +29,15 @@ class DisplayPage extends StatelessWidget {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme tt = Theme.of(context).textTheme;
+
+    final AccountController? account = AccountScope.maybeOf(context);
+    final String accountSubtitle = account == null
+        ? l10n.accountSettingsEntryDesc
+        : (account.isSignedIn
+              ? l10n.accountSettingsEntrySignedIn(account.user!.email)
+              : (!account.isConfigured
+                    ? l10n.accountSettingsEntryOffline
+                    : l10n.accountSettingsEntryDesc));
 
     return ListenableBuilder(
       listenable: controller,
@@ -240,6 +251,64 @@ class DisplayPage extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (account != null) ...<Widget>[
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.accountTitle),
+                      const SizedBox(height: 8),
+                      InkWell(
+                        key: const ValueKey<String>('display-account-entry'),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (BuildContext _) => const AccountPage(),
+                          ),
+                        ),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(AppTheme.radius),
+                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: p.surface,
+                            border: Border.all(color: p.rule),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(AppTheme.radius),
+                            ),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      l10n.accountTitle,
+                                      style: tt.titleSmall,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      accountSubtitle,
+                                      key: const ValueKey<String>(
+                                        'display-account-subtitle',
+                                      ),
+                                      style: tt.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.chevron_right,
+                                size: 18,
+                                color: p.muted,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                     if (PrivacyScope.maybeOf(context) != null) ...<Widget>[
                       const SizedBox(height: 24),
                       _SectionHeading(label: l10n.privacyTitle),

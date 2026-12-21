@@ -1,0 +1,353 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/account/account.dart';
+
+/// Typed non-sensitive status notifications emitted by [AccountController].
+enum AccountFeedbackKind {
+  signedIn,
+  signedUp,
+  signedOut,
+  passwordResetSent,
+  error,
+}
+
+/// Non-sensitive feedback payload shown on [AccountPage].
+///
+/// Security invariant: never carries passwords, ID tokens, or refresh tokens.
+class AccountFeedback {
+  const AccountFeedback._({
+    required this.kind,
+    required this.isError,
+    this.error,
+    this.email,
+  });
+
+  const AccountFeedback.signedIn()
+    : this._(kind: AccountFeedbackKind.signedIn, isError: false);
+
+  const AccountFeedback.signedUp()
+    : this._(kind: AccountFeedbackKind.signedUp, isError: false);
+
+  const AccountFeedback.signedOut()
+    : this._(kind: AccountFeedbackKind.signedOut, isError: false);
+
+  const AccountFeedback.passwordResetSent(String email)
+    : this._(
+        kind: AccountFeedbackKind.passwordResetSent,
+        isError: false,
+        email: email,
+      );
+
+  const AccountFeedback.error(AccountError error)
+    : this._(kind: AccountFeedbackKind.error, isError: true, error: error);
+
+  final AccountFeedbackKind kind;
+  final bool isError;
+  final AccountError? error;
+  final String? email;
+}
+
+/// Manages the Star Note account session lifecycle for the UI layer.
+class AccountController extends ChangeNotifier {
+  AccountController({
+    AccountService? service,
+    this.configLoadResult,
+    this.sessionOnly = false,
+    DateTime Function()? nowUtc,
+  }) : _service =
+           service ??
+           MemoryAccountService(
+             isConfigured: false,
+             supportsGoogleSignIn: false,
+           ),
+       _nowUtc = nowUtc ?? _defaultNowUtc;
+
+  static DateTime _defaultNowUtc() => DateTime.now().toUtc();
+
+  final AccountService _service;
+
+  /// Result from loading the local untracked `firebase.json` config, if any.
+  final FirebaseConfigLoadResult? configLoadResult;
+
+  final DateTime Function() _nowUtc;
+
+  /// True when local preference storage fell back to memory for this session.
+  final bool sessionOnly;
+
+  AuthSession? _session;
+  bool _loaded = false;
+  bool _busy = false;
+  AccountFeedback? _feedback;
+
+  /// Underlying [AccountService] (e.g. [FirebaseAuthClient] or
+  /// [MemoryAccountService]).
+  AccountService get service => _service;
+
+  /// Whether Firebase authentication is configured and ready for sign-in.
+  bool get isConfigured => _service.isConfigured;
+
+  /// Whether a local `firebase.json` file was present but failed validation.
+  bool get hasInvalidConfig =>
+      configLoadResult?.status == FirebaseConfigLoadStatus.invalid;
+
+  /// Whether Google system-browser sign-in is configured.
+  bool get supportsGoogleSignIn => _service.supportsGoogleSignIn;
+
+  /// Active authenticated session, or `null` when signed out / offline.
+  AuthSession? get session => _session;
+
+  /// Active signed-in user profile, or `null` when signed out.
+  AccountUser? get user => _session?.user;
+
+  /// Whether an authenticated session is currently active.
+  bool get isSignedIn => _session != null;
+
+  /// Whether [load] has completed at least once.
+  bool get isLoaded => _loaded;
+
+  /// Whether an authentication operation is currently in progress.
+  bool get isBusy => _busy;
+
+  /// Most recent non-sensitive feedback for [AccountPage].
+  AccountFeedback? get feedback => _feedback;
+
+  /// Restores any previously persisted session. Never throws.
+  Future<void> load() async {
+    if (!isConfigured) {
+      _session = null;
+      _loaded = true;
+      notifyListeners();
+      return;
+    }
+    try {
+      final AccountResult<AuthSession?> result = await _service
+          .restoreSession();
+      switch (result) {
+        case AccountSuccess<AuthSession?>(:final AuthSession? value):
+          _session = value;
+        case AccountFailure<AuthSession?>(:final AccountError error):
+          _session = null;
+          if (error.code == AccountErrorCode.sessionExpired ||
+              error.code == AccountErrorCode.storageError) {
+            _feedback = AccountFeedback.error(error);
+          }
+      }
+    } on Object {
+      _session = null;
+    } finally {
+      _loaded = true;
+      notifyListeners();
+    }
+  }
+
+  /// Clears the currently displayed feedback banner.
+  void clearFeedback() {
+    if (_feedback == null) {
+      return;
+    }
+    _feedback = null;
+    notifyListeners();
+  }
+
+  /// Signs in with an existing [email] and [password].
+  ///
+  /// Returns `true` when sign-in succeeds.
+  Future<bool> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    if (_busy) {
+      return false;
+    }
+    _busy = true;
+    _feedback = null;
+    notifyListeners();
+    try {
+      final AccountResult<AuthSession> result = await _service.signInWithEmail(
+        email: email,
+        password: password,
+      );
+      switch (result) {
+        case AccountSuccess<AuthSession>(:final AuthSession value):
+          _session = value;
+          _feedback = const AccountFeedback.signedIn();
+          return true;
+        case AccountFailure<AuthSession>(:final AccountError error):
+          _feedback = AccountFeedback.error(error);
+          return false;
+      }
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+
+  /// Registers a new account with [email], [password], and optional
+  /// [displayName].
+  ///
+  /// Returns `true` when registration succeeds.
+  Future<bool> signUpWithEmail({
+    required String email,
+    required String password,
+    String? displayName,
+  }) async {
+    if (_busy) {
+      return false;
+    }
+    _busy = true;
+    _feedback = null;
+    notifyListeners();
+    try {
+      final AccountResult<AuthSession> result = await _service.signUpWithEmail(
+        email: email,
+        password: password,
+        displayName: displayName,
+      );
+      switch (result) {
+        case AccountSuccess<AuthSession>(:final AuthSession value):
+          _session = value;
+          _feedback = const AccountFeedback.signedUp();
+          return true;
+        case AccountFailure<AuthSession>(:final AccountError error):
+          _feedback = AccountFeedback.error(error);
+          return false;
+      }
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+
+  /// Runs interactive Google sign-in via the system browser.
+  ///
+  /// Returns `true` when sign-in succeeds.
+  Future<bool> signInWithGoogle() async {
+    if (_busy) {
+      return false;
+    }
+    _busy = true;
+    _feedback = null;
+    notifyListeners();
+    try {
+      final AccountResult<AuthSession> result = await _service
+          .signInWithGoogle();
+      switch (result) {
+        case AccountSuccess<AuthSession>(:final AuthSession value):
+          _session = value;
+          _feedback = const AccountFeedback.signedIn();
+          return true;
+        case AccountFailure<AuthSession>(:final AccountError error):
+          _feedback = AccountFeedback.error(error);
+          return false;
+      }
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+
+  /// Sends a password reset email to [email].
+  ///
+  /// Returns `true` when the reset request succeeds.
+  Future<bool> sendPasswordResetEmail(String email) async {
+    if (_busy) {
+      return false;
+    }
+    _busy = true;
+    _feedback = null;
+    notifyListeners();
+    try {
+      final String trimmed = email.trim();
+      final AccountResult<void> result = await _service.sendPasswordResetEmail(
+        trimmed,
+      );
+      switch (result) {
+        case AccountSuccess<void>():
+          _feedback = AccountFeedback.passwordResetSent(trimmed);
+          return true;
+        case AccountFailure<void>(:final AccountError error):
+          _feedback = AccountFeedback.error(error);
+          return false;
+      }
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+
+  /// Ensures the active session has a fresh ID token, refreshing if needed.
+  Future<AccountResult<AuthSession>> ensureFreshSession() async {
+    final AuthSession? current = _session;
+    if (current == null) {
+      return const AccountFailure<AuthSession>(
+        AccountError(AccountErrorCode.sessionExpired),
+      );
+    }
+    if (!current.isExpiredAt(_nowUtc())) {
+      return AccountSuccess<AuthSession>(current);
+    }
+    final AccountResult<AuthSession> refreshed = await _service.refreshSession(
+      current,
+    );
+    switch (refreshed) {
+      case AccountSuccess<AuthSession>(:final AuthSession value):
+        _session = value;
+        notifyListeners();
+        return refreshed;
+      case AccountFailure<AuthSession>(:final AccountError error):
+        if (error.code == AccountErrorCode.sessionExpired) {
+          _session = null;
+          _feedback = AccountFeedback.error(error);
+          notifyListeners();
+        }
+        return refreshed;
+    }
+  }
+
+  /// Signs out of the current account and clears local tokens.
+  ///
+  /// Local observing sites, equipment, and journal entries remain untouched.
+  Future<bool> signOut() async {
+    if (_busy) {
+      return false;
+    }
+    _busy = true;
+    _feedback = null;
+    notifyListeners();
+    try {
+      final AccountResult<void> result = await _service.signOut();
+      _session = null;
+      switch (result) {
+        case AccountSuccess<void>():
+          _feedback = const AccountFeedback.signedOut();
+          return true;
+        case AccountFailure<void>(:final AccountError error):
+          _feedback = AccountFeedback.error(error);
+          return false;
+      }
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+}
+
+/// Provides [AccountController] to descendants.
+class AccountScope extends InheritedNotifier<AccountController> {
+  const AccountScope({
+    required AccountController controller,
+    required super.child,
+    super.key,
+  }) : super(notifier: controller);
+
+  static AccountController of(BuildContext context) {
+    final AccountScope? scope = context
+        .dependOnInheritedWidgetOfExactType<AccountScope>();
+    assert(scope != null, 'AccountScope not found in widget tree');
+    return scope!.notifier!;
+  }
+
+  static AccountController? maybeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<AccountScope>()?.notifier;
+  }
+}

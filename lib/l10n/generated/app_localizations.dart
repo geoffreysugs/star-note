@@ -6158,7 +6158,7 @@ abstract class AppLocalizations {
   /// Privacy notice item body: keys and credentials.
   ///
   /// In en, this message translates to:
-  /// **'This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.'**
+  /// **'Sign-in is optional; Star Note works offline without an account. If you sign in or enable the AI observing guide, your sign-in tokens and Anthropic API key are stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and are never synced, uploaded, or written to settings or log files.'**
   String get privacyNoticeKeysBody;
 
   /// Section heading for locally imported shared observing lists.
@@ -9590,6 +9590,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{alt}°'**
   String milkyWayAltFormat(String alt);
+
+  /// Title of the account and sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// Subtitle on DisplayPage for the account entry when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional sign-in for cloud sync. Star Note works offline without an account.'**
+  String get accountSettingsEntryDesc;
+
+  /// Subtitle on DisplayPage for the account entry when signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String accountSettingsEntrySignedIn(String email);
+
+  /// Subtitle on DisplayPage for the account entry when Firebase is unconfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode (Firebase not configured)'**
+  String get accountSettingsEntryOffline;
+
+  /// Section heading for account status on AccountPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Account status'**
+  String get accountStatusHeading;
+
+  /// Status title when Firebase is not configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline mode'**
+  String get accountStatusOfflineTitle;
+
+  /// Plain explanation when Firebase is not configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured on this device. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.'**
+  String get accountStatusOfflineBody;
+
+  /// Status title when a local firebase.json file failed validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase configuration could not be read'**
+  String get accountStatusInvalidConfigTitle;
+
+  /// Explanation when firebase.json is invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A local firebase.json file was found, but its format or values are invalid. Check docs/FIREBASE_SETUP.md to fix it; Star Note continues working offline in the meantime.'**
+  String get accountStatusInvalidConfigBody;
+
+  /// Status text when Firebase is configured and no user is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in. Sign in is optional.'**
+  String get accountStatusSignedOut;
+
+  /// Status text when a user is signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get accountStatusSignedIn;
+
+  /// Notice when preference storage fell back to memory.
+  ///
+  /// In en, this message translates to:
+  /// **'Local storage is unavailable for this session. Sign-in metadata will not persist after closing the app.'**
+  String get accountSessionOnlyNotice;
+
+  /// Tab/toggle label for email sign-in mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get accountModeSignIn;
+
+  /// Tab/toggle label for email sign-up mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountModeSignUp;
+
+  /// Email input field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountEmailLabel;
+
+  /// Email input placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'observer@example.com'**
+  String get accountEmailHint;
+
+  /// Password input field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPasswordLabel;
+
+  /// Password input placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get accountPasswordHint;
+
+  /// Optional display name field label during registration.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name (optional)'**
+  String get accountDisplayNameLabel;
+
+  /// Optional display name placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Name shown on your profile'**
+  String get accountDisplayNameHint;
+
+  /// Tooltip for revealing the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get accountShowPasswordTooltip;
+
+  /// Tooltip for obscuring the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get accountHidePasswordTooltip;
+
+  /// Primary button to submit email sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get accountSignInButton;
+
+  /// Primary button to submit email sign-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountSignUpButton;
+
+  /// Button to open the password reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get accountForgotPasswordButton;
+
+  /// Button to start Google system-browser sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get accountGoogleSignInButton;
+
+  /// Short note under the Google sign-in button.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your system browser to complete sign-in.'**
+  String get accountGoogleHint;
+
+  /// Section heading for signed-in user profile details.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get accountProfileHeading;
+
+  /// Row label for signed-in email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get accountProfileEmailLabel;
+
+  /// Row label for signed-in display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get accountProfileNameLabel;
+
+  /// Row label for sign-in provider.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in method'**
+  String get accountProfileProviderLabel;
+
+  /// Provider display name for email/password.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password'**
+  String get accountProviderPassword;
+
+  /// Provider display name for Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountProviderGoogle;
+
+  /// Button to trigger sign-out confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOutButton;
+
+  /// Confirmation dialog title before signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get accountSignOutDialogTitle;
+
+  /// Confirmation dialog body before signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in tokens will be removed from this device\'s secure storage. Your local observing sites, equipment, and journal entries will stay on this device.'**
+  String get accountSignOutDialogBody;
+
+  /// Confirm action in the sign-out dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOutConfirm;
+
+  /// Title of the password reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get accountResetDialogTitle;
+
+  /// Instructions inside the password reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email and Firebase will send a password reset link.'**
+  String get accountResetDialogBody;
+
+  /// Submit action in the password reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset email'**
+  String get accountResetSendButton;
+
+  /// Heading for the security explanation panel on AccountPage.
+  ///
+  /// In en, this message translates to:
+  /// **'How credentials are stored'**
+  String get accountSecurityNoteHeading;
+
+  /// Body text explaining token storage security.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out.'**
+  String get accountSecurityNoteBody;
+
+  /// Feedback banner after successful sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in.'**
+  String get accountFeedbackSignedIn;
+
+  /// Feedback banner after successful registration.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created and signed in.'**
+  String get accountFeedbackSignedUp;
+
+  /// Feedback banner after successful sign-out.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Local data remains on this device.'**
+  String get accountFeedbackSignedOut;
+
+  /// Feedback banner after sending a password reset email.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset email sent to {email}.'**
+  String accountFeedbackResetSent(String email);
+
+  /// Error text for AccountErrorCode.notConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured on this device.'**
+  String get accountErrorNotConfigured;
+
+  /// Error text for AccountErrorCode.invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get accountErrorInvalidEmail;
+
+  /// Error text for AccountErrorCode.weakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get accountErrorWeakPassword;
+
+  /// Error text for AccountErrorCode.emailAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get accountErrorEmailInUse;
+
+  /// Error text for AccountErrorCode.invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get accountErrorInvalidCredentials;
+
+  /// Error text for AccountErrorCode.userDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get accountErrorUserDisabled;
+
+  /// Error text for AccountErrorCode.tooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get accountErrorTooManyRequests;
+
+  /// Error text for AccountErrorCode.sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to continue.'**
+  String get accountErrorSessionExpired;
+
+  /// Error text for AccountErrorCode.networkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable or request timed out. Check your connection and try again.'**
+  String get accountErrorNetwork;
+
+  /// Error text for AccountErrorCode.cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled.'**
+  String get accountErrorCancelled;
+
+  /// Error text for AccountErrorCode.oauthNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in is not configured in firebase.json.'**
+  String get accountErrorOAuthNotConfigured;
+
+  /// Error text for AccountErrorCode.oauthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in could not be completed. Try again.'**
+  String get accountErrorOAuthFailed;
+
+  /// Error text for AccountErrorCode.storageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not access system secure storage on this device.'**
+  String get accountErrorStorage;
+
+  /// Error text for AccountErrorCode.serviceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication service returned an unexpected response. Try again later.'**
+  String get accountErrorService;
 }
 
 class _AppLocalizationsDelegate

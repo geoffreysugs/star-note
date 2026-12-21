@@ -3326,7 +3326,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeKeysBody =>
-      '目前版本不需要登入。若你選擇啟用 AI 觀測導覽，自己的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。之後加入帳號同步時，登入權杖也會用同樣方式保存。';
+      '登入為選用功能，不登入也能離線使用全部核心功能。若你登入帳號或啟用 AI 觀測導覽，登入權杖與你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';
@@ -5247,6 +5247,195 @@ class AppLocalizationsZh extends AppLocalizations {
   String milkyWayAltFormat(String alt) {
     return '$alt°';
   }
+
+  @override
+  String get accountTitle => '帳號';
+
+  @override
+  String get accountSettingsEntryDesc => '選用的帳號登入與雲端同步設定。不登入也能離線使用全部核心功能。';
+
+  @override
+  String accountSettingsEntrySignedIn(String email) {
+    return '已登入：$email';
+  }
+
+  @override
+  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
+
+  @override
+  String get accountStatusHeading => '帳號狀態';
+
+  @override
+  String get accountStatusOfflineTitle => '離線模式';
+
+  @override
+  String get accountStatusOfflineBody =>
+      '這台裝置尚未設定 Firebase 連線檔。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+
+  @override
+  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定檔';
+
+  @override
+  String get accountStatusInvalidConfigBody =>
+      '偵測到本機 firebase.json，但格式或欄位無效。請對照 docs/FIREBASE_SETUP.md 修正；在這之前 Star Note 會維持離線運作。';
+
+  @override
+  String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
+
+  @override
+  String get accountStatusSignedIn => '已登入';
+
+  @override
+  String get accountSessionOnlyNotice => '本次啟動無法寫入本機設定，關閉程式後登入狀態將不會保留。';
+
+  @override
+  String get accountModeSignIn => '登入';
+
+  @override
+  String get accountModeSignUp => '建立帳號';
+
+  @override
+  String get accountEmailLabel => '電子郵件';
+
+  @override
+  String get accountEmailHint => 'observer@example.com';
+
+  @override
+  String get accountPasswordLabel => '密碼';
+
+  @override
+  String get accountPasswordHint => '至少 6 個字元';
+
+  @override
+  String get accountDisplayNameLabel => '顯示名稱（選填）';
+
+  @override
+  String get accountDisplayNameHint => '顯示於個人帳號資訊';
+
+  @override
+  String get accountShowPasswordTooltip => '顯示密碼';
+
+  @override
+  String get accountHidePasswordTooltip => '隱藏密碼';
+
+  @override
+  String get accountSignInButton => '登入';
+
+  @override
+  String get accountSignUpButton => '建立帳號';
+
+  @override
+  String get accountForgotPasswordButton => '重設密碼';
+
+  @override
+  String get accountGoogleSignInButton => '使用 Google 登入';
+
+  @override
+  String get accountGoogleHint => '將開啟系統瀏覽器完成安全驗證。';
+
+  @override
+  String get accountProfileHeading => '帳號資訊';
+
+  @override
+  String get accountProfileEmailLabel => '電子郵件';
+
+  @override
+  String get accountProfileNameLabel => '顯示名稱';
+
+  @override
+  String get accountProfileProviderLabel => '登入方式';
+
+  @override
+  String get accountProviderPassword => '電子郵件與密碼';
+
+  @override
+  String get accountProviderGoogle => 'Google';
+
+  @override
+  String get accountSignOutButton => '登出';
+
+  @override
+  String get accountSignOutDialogTitle => '確定登出？';
+
+  @override
+  String get accountSignOutDialogBody =>
+      '本機安全儲存區中的登入權杖將被清除；你已儲存的觀測地點、設備與觀測日誌會完整保留在這台裝置上。';
+
+  @override
+  String get accountSignOutConfirm => '登出';
+
+  @override
+  String get accountResetDialogTitle => '重設密碼';
+
+  @override
+  String get accountResetDialogBody => '輸入你的帳號電子郵件，系統將寄出密碼重設連結。';
+
+  @override
+  String get accountResetSendButton => '寄送重設信';
+
+  @override
+  String get accountSecurityNoteHeading => '憑證保存方式';
+
+  @override
+  String get accountSecurityNoteBody =>
+      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。';
+
+  @override
+  String get accountFeedbackSignedIn => '已完成登入。';
+
+  @override
+  String get accountFeedbackSignedUp => '帳號已建立並登入。';
+
+  @override
+  String get accountFeedbackSignedOut => '已登出，本機資料仍保留於裝置上。';
+
+  @override
+  String accountFeedbackResetSent(String email) {
+    return '已寄出密碼重設信至 $email。';
+  }
+
+  @override
+  String get accountErrorNotConfigured => '這台裝置尚未設定 Firebase。';
+
+  @override
+  String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
+
+  @override
+  String get accountErrorWeakPassword => '密碼至少需要 6 個字元。';
+
+  @override
+  String get accountErrorEmailInUse => '這個電子郵件已註冊過帳號。';
+
+  @override
+  String get accountErrorInvalidCredentials => '電子郵件或密碼不正確。';
+
+  @override
+  String get accountErrorUserDisabled => '此帳號目前已被停用。';
+
+  @override
+  String get accountErrorTooManyRequests => '嘗試次數過多，請稍候再試。';
+
+  @override
+  String get accountErrorSessionExpired => '登入工作階段已失效，請重新登入。';
+
+  @override
+  String get accountErrorNetwork => '無法連線或逾時，請檢查網路後再試。';
+
+  @override
+  String get accountErrorCancelled => '已取消登入。';
+
+  @override
+  String get accountErrorOAuthNotConfigured =>
+      'firebase.json 尚未設定 Google 登入用戶端。';
+
+  @override
+  String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';
+
+  @override
+  String get accountErrorStorage => '無法存取此裝置的系統安全儲存區。';
+
+  @override
+  String get accountErrorService => '驗證服務回傳異常，請稍後再試。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8570,7 +8759,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeKeysBody =>
-      '目前版本不需要登入。若你選擇啟用 AI 觀測導覽，自己的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。之後加入帳號同步時，登入權杖也會用同樣方式保存。';
+      '登入為選用功能，不登入也能離線使用全部核心功能。若你登入帳號或啟用 AI 觀測導覽，登入權杖與你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。';
 
   @override
   String get privacyImportedHeading => '已匯入的分享清單';
@@ -10491,4 +10680,193 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String milkyWayAltFormat(String alt) {
     return '$alt°';
   }
+
+  @override
+  String get accountTitle => '帳號';
+
+  @override
+  String get accountSettingsEntryDesc => '選用的帳號登入與雲端同步設定。不登入也能離線使用全部核心功能。';
+
+  @override
+  String accountSettingsEntrySignedIn(String email) {
+    return '已登入：$email';
+  }
+
+  @override
+  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
+
+  @override
+  String get accountStatusHeading => '帳號狀態';
+
+  @override
+  String get accountStatusOfflineTitle => '離線模式';
+
+  @override
+  String get accountStatusOfflineBody =>
+      '這台裝置尚未設定 Firebase 連線檔。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+
+  @override
+  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定檔';
+
+  @override
+  String get accountStatusInvalidConfigBody =>
+      '偵測到本機 firebase.json，但格式或欄位無效。請對照 docs/FIREBASE_SETUP.md 修正；在這之前 Star Note 會維持離線運作。';
+
+  @override
+  String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
+
+  @override
+  String get accountStatusSignedIn => '已登入';
+
+  @override
+  String get accountSessionOnlyNotice => '本次啟動無法寫入本機設定，關閉程式後登入狀態將不會保留。';
+
+  @override
+  String get accountModeSignIn => '登入';
+
+  @override
+  String get accountModeSignUp => '建立帳號';
+
+  @override
+  String get accountEmailLabel => '電子郵件';
+
+  @override
+  String get accountEmailHint => 'observer@example.com';
+
+  @override
+  String get accountPasswordLabel => '密碼';
+
+  @override
+  String get accountPasswordHint => '至少 6 個字元';
+
+  @override
+  String get accountDisplayNameLabel => '顯示名稱（選填）';
+
+  @override
+  String get accountDisplayNameHint => '顯示於個人帳號資訊';
+
+  @override
+  String get accountShowPasswordTooltip => '顯示密碼';
+
+  @override
+  String get accountHidePasswordTooltip => '隱藏密碼';
+
+  @override
+  String get accountSignInButton => '登入';
+
+  @override
+  String get accountSignUpButton => '建立帳號';
+
+  @override
+  String get accountForgotPasswordButton => '重設密碼';
+
+  @override
+  String get accountGoogleSignInButton => '使用 Google 登入';
+
+  @override
+  String get accountGoogleHint => '將開啟系統瀏覽器完成安全驗證。';
+
+  @override
+  String get accountProfileHeading => '帳號資訊';
+
+  @override
+  String get accountProfileEmailLabel => '電子郵件';
+
+  @override
+  String get accountProfileNameLabel => '顯示名稱';
+
+  @override
+  String get accountProfileProviderLabel => '登入方式';
+
+  @override
+  String get accountProviderPassword => '電子郵件與密碼';
+
+  @override
+  String get accountProviderGoogle => 'Google';
+
+  @override
+  String get accountSignOutButton => '登出';
+
+  @override
+  String get accountSignOutDialogTitle => '確定登出？';
+
+  @override
+  String get accountSignOutDialogBody =>
+      '本機安全儲存區中的登入權杖將被清除；你已儲存的觀測地點、設備與觀測日誌會完整保留在這台裝置上。';
+
+  @override
+  String get accountSignOutConfirm => '登出';
+
+  @override
+  String get accountResetDialogTitle => '重設密碼';
+
+  @override
+  String get accountResetDialogBody => '輸入你的帳號電子郵件，系統將寄出密碼重設連結。';
+
+  @override
+  String get accountResetSendButton => '寄送重設信';
+
+  @override
+  String get accountSecurityNoteHeading => '憑證保存方式';
+
+  @override
+  String get accountSecurityNoteBody =>
+      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。';
+
+  @override
+  String get accountFeedbackSignedIn => '已完成登入。';
+
+  @override
+  String get accountFeedbackSignedUp => '帳號已建立並登入。';
+
+  @override
+  String get accountFeedbackSignedOut => '已登出，本機資料仍保留於裝置上。';
+
+  @override
+  String accountFeedbackResetSent(String email) {
+    return '已寄出密碼重設信至 $email。';
+  }
+
+  @override
+  String get accountErrorNotConfigured => '這台裝置尚未設定 Firebase。';
+
+  @override
+  String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
+
+  @override
+  String get accountErrorWeakPassword => '密碼至少需要 6 個字元。';
+
+  @override
+  String get accountErrorEmailInUse => '這個電子郵件已註冊過帳號。';
+
+  @override
+  String get accountErrorInvalidCredentials => '電子郵件或密碼不正確。';
+
+  @override
+  String get accountErrorUserDisabled => '此帳號目前已被停用。';
+
+  @override
+  String get accountErrorTooManyRequests => '嘗試次數過多，請稍候再試。';
+
+  @override
+  String get accountErrorSessionExpired => '登入工作階段已失效，請重新登入。';
+
+  @override
+  String get accountErrorNetwork => '無法連線或逾時，請檢查網路後再試。';
+
+  @override
+  String get accountErrorCancelled => '已取消登入。';
+
+  @override
+  String get accountErrorOAuthNotConfigured =>
+      'firebase.json 尚未設定 Google 登入用戶端。';
+
+  @override
+  String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';
+
+  @override
+  String get accountErrorStorage => '無法存取此裝置的系統安全儲存區。';
+
+  @override
+  String get accountErrorService => '驗證服務回傳異常，請稍後再試。';
 }

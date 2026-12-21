@@ -4768,7 +4768,7 @@
   "@privacyNoticeKeysTitle": {
     "description": "Privacy notice item title: keys and credentials."
   },
-  "privacyNoticeKeysBody": "This version needs no sign-in. If you choose to enable the AI observing guide, your Anthropic API key is stored only in the system's secure storage (Windows Credential Manager, Android Keystore) and is never synced, uploaded, or written to settings or log files. When account sync arrives, sign-in tokens will be stored the same way.",
+  "privacyNoticeKeysBody": "Sign-in is optional; Star Note works offline without an account. If you sign in or enable the AI observing guide, your sign-in tokens and Anthropic API key are stored only in the system's secure storage (Windows Credential Manager, Android Keystore) and are never synced, uploaded, or written to settings or log files.",
   "@privacyNoticeKeysBody": {
     "description": "Privacy notice item body: keys and credentials."
   },
@@ -7593,5 +7593,255 @@
         "type": "String"
       }
     }
+  },
+  "accountTitle": "Account",
+  "@accountTitle": {
+    "description": "Title of the account and sign-in screen."
+  },
+  "accountSettingsEntryDesc": "Optional sign-in for cloud sync. Star Note works offline without an account.",
+  "@accountSettingsEntryDesc": {
+    "description": "Subtitle on DisplayPage for the account entry when signed out."
+  },
+  "accountSettingsEntrySignedIn": "Signed in as {email}",
+  "@accountSettingsEntrySignedIn": {
+    "description": "Subtitle on DisplayPage for the account entry when signed in.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSettingsEntryOffline": "Offline mode (Firebase not configured)",
+  "@accountSettingsEntryOffline": {
+    "description": "Subtitle on DisplayPage for the account entry when Firebase is unconfigured."
+  },
+  "accountStatusHeading": "Account status",
+  "@accountStatusHeading": {
+    "description": "Section heading for account status on AccountPage."
+  },
+  "accountStatusOfflineTitle": "Offline mode",
+  "@accountStatusOfflineTitle": {
+    "description": "Status title when Firebase is not configured."
+  },
+  "accountStatusOfflineBody": "Firebase is not configured on this device. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.",
+  "@accountStatusOfflineBody": {
+    "description": "Plain explanation when Firebase is not configured."
+  },
+  "accountStatusInvalidConfigTitle": "Firebase configuration could not be read",
+  "@accountStatusInvalidConfigTitle": {
+    "description": "Status title when a local firebase.json file failed validation."
+  },
+  "accountStatusInvalidConfigBody": "A local firebase.json file was found, but its format or values are invalid. Check docs/FIREBASE_SETUP.md to fix it; Star Note continues working offline in the meantime.",
+  "@accountStatusInvalidConfigBody": {
+    "description": "Explanation when firebase.json is invalid."
+  },
+  "accountStatusSignedOut": "Not signed in. Sign in is optional.",
+  "@accountStatusSignedOut": {
+    "description": "Status text when Firebase is configured and no user is signed in."
+  },
+  "accountStatusSignedIn": "Signed in",
+  "@accountStatusSignedIn": {
+    "description": "Status text when a user is signed in."
+  },
+  "accountSessionOnlyNotice": "Local storage is unavailable for this session. Sign-in metadata will not persist after closing the app.",
+  "@accountSessionOnlyNotice": {
+    "description": "Notice when preference storage fell back to memory."
+  },
+  "accountModeSignIn": "Sign in",
+  "@accountModeSignIn": {
+    "description": "Tab/toggle label for email sign-in mode."
+  },
+  "accountModeSignUp": "Create account",
+  "@accountModeSignUp": {
+    "description": "Tab/toggle label for email sign-up mode."
+  },
+  "accountEmailLabel": "Email",
+  "@accountEmailLabel": {
+    "description": "Email input field label."
+  },
+  "accountEmailHint": "observer@example.com",
+  "@accountEmailHint": {
+    "description": "Email input placeholder."
+  },
+  "accountPasswordLabel": "Password",
+  "@accountPasswordLabel": {
+    "description": "Password input field label."
+  },
+  "accountPasswordHint": "At least 6 characters",
+  "@accountPasswordHint": {
+    "description": "Password input placeholder."
+  },
+  "accountDisplayNameLabel": "Display name (optional)",
+  "@accountDisplayNameLabel": {
+    "description": "Optional display name field label during registration."
+  },
+  "accountDisplayNameHint": "Name shown on your profile",
+  "@accountDisplayNameHint": {
+    "description": "Optional display name placeholder."
+  },
+  "accountShowPasswordTooltip": "Show password",
+  "@accountShowPasswordTooltip": {
+    "description": "Tooltip for revealing the password field."
+  },
+  "accountHidePasswordTooltip": "Hide password",
+  "@accountHidePasswordTooltip": {
+    "description": "Tooltip for obscuring the password field."
+  },
+  "accountSignInButton": "Sign in",
+  "@accountSignInButton": {
+    "description": "Primary button to submit email sign-in."
+  },
+  "accountSignUpButton": "Create account",
+  "@accountSignUpButton": {
+    "description": "Primary button to submit email sign-up."
+  },
+  "accountForgotPasswordButton": "Reset password",
+  "@accountForgotPasswordButton": {
+    "description": "Button to open the password reset dialog."
+  },
+  "accountGoogleSignInButton": "Sign in with Google",
+  "@accountGoogleSignInButton": {
+    "description": "Button to start Google system-browser sign-in."
+  },
+  "accountGoogleHint": "Opens your system browser to complete sign-in.",
+  "@accountGoogleHint": {
+    "description": "Short note under the Google sign-in button."
+  },
+  "accountProfileHeading": "Profile",
+  "@accountProfileHeading": {
+    "description": "Section heading for signed-in user profile details."
+  },
+  "accountProfileEmailLabel": "Email",
+  "@accountProfileEmailLabel": {
+    "description": "Row label for signed-in email."
+  },
+  "accountProfileNameLabel": "Display name",
+  "@accountProfileNameLabel": {
+    "description": "Row label for signed-in display name."
+  },
+  "accountProfileProviderLabel": "Sign-in method",
+  "@accountProfileProviderLabel": {
+    "description": "Row label for sign-in provider."
+  },
+  "accountProviderPassword": "Email and password",
+  "@accountProviderPassword": {
+    "description": "Provider display name for email/password."
+  },
+  "accountProviderGoogle": "Google",
+  "@accountProviderGoogle": {
+    "description": "Provider display name for Google."
+  },
+  "accountSignOutButton": "Sign out",
+  "@accountSignOutButton": {
+    "description": "Button to trigger sign-out confirmation."
+  },
+  "accountSignOutDialogTitle": "Sign out?",
+  "@accountSignOutDialogTitle": {
+    "description": "Confirmation dialog title before signing out."
+  },
+  "accountSignOutDialogBody": "Sign-in tokens will be removed from this device's secure storage. Your local observing sites, equipment, and journal entries will stay on this device.",
+  "@accountSignOutDialogBody": {
+    "description": "Confirmation dialog body before signing out."
+  },
+  "accountSignOutConfirm": "Sign out",
+  "@accountSignOutConfirm": {
+    "description": "Confirm action in the sign-out dialog."
+  },
+  "accountResetDialogTitle": "Reset password",
+  "@accountResetDialogTitle": {
+    "description": "Title of the password reset dialog."
+  },
+  "accountResetDialogBody": "Enter your account email and Firebase will send a password reset link.",
+  "@accountResetDialogBody": {
+    "description": "Instructions inside the password reset dialog."
+  },
+  "accountResetSendButton": "Send reset email",
+  "@accountResetSendButton": {
+    "description": "Submit action in the password reset dialog."
+  },
+  "accountSecurityNoteHeading": "How credentials are stored",
+  "@accountSecurityNoteHeading": {
+    "description": "Heading for the security explanation panel on AccountPage."
+  },
+  "accountSecurityNoteBody": "Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out.",
+  "@accountSecurityNoteBody": {
+    "description": "Body text explaining token storage security."
+  },
+  "accountFeedbackSignedIn": "Signed in.",
+  "@accountFeedbackSignedIn": {
+    "description": "Feedback banner after successful sign-in."
+  },
+  "accountFeedbackSignedUp": "Account created and signed in.",
+  "@accountFeedbackSignedUp": {
+    "description": "Feedback banner after successful registration."
+  },
+  "accountFeedbackSignedOut": "Signed out. Local data remains on this device.",
+  "@accountFeedbackSignedOut": {
+    "description": "Feedback banner after successful sign-out."
+  },
+  "accountFeedbackResetSent": "Password reset email sent to {email}.",
+  "@accountFeedbackResetSent": {
+    "description": "Feedback banner after sending a password reset email.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountErrorNotConfigured": "Firebase is not configured on this device.",
+  "@accountErrorNotConfigured": {
+    "description": "Error text for AccountErrorCode.notConfigured."
+  },
+  "accountErrorInvalidEmail": "Enter a valid email address.",
+  "@accountErrorInvalidEmail": {
+    "description": "Error text for AccountErrorCode.invalidEmail."
+  },
+  "accountErrorWeakPassword": "Password must be at least 6 characters.",
+  "@accountErrorWeakPassword": {
+    "description": "Error text for AccountErrorCode.weakPassword."
+  },
+  "accountErrorEmailInUse": "An account with this email already exists.",
+  "@accountErrorEmailInUse": {
+    "description": "Error text for AccountErrorCode.emailAlreadyInUse."
+  },
+  "accountErrorInvalidCredentials": "Email or password is incorrect.",
+  "@accountErrorInvalidCredentials": {
+    "description": "Error text for AccountErrorCode.invalidCredentials."
+  },
+  "accountErrorUserDisabled": "This account has been disabled.",
+  "@accountErrorUserDisabled": {
+    "description": "Error text for AccountErrorCode.userDisabled."
+  },
+  "accountErrorTooManyRequests": "Too many attempts. Wait a moment and try again.",
+  "@accountErrorTooManyRequests": {
+    "description": "Error text for AccountErrorCode.tooManyRequests."
+  },
+  "accountErrorSessionExpired": "Your session expired. Sign in again to continue.",
+  "@accountErrorSessionExpired": {
+    "description": "Error text for AccountErrorCode.sessionExpired."
+  },
+  "accountErrorNetwork": "Network unavailable or request timed out. Check your connection and try again.",
+  "@accountErrorNetwork": {
+    "description": "Error text for AccountErrorCode.networkError."
+  },
+  "accountErrorCancelled": "Sign-in was cancelled.",
+  "@accountErrorCancelled": {
+    "description": "Error text for AccountErrorCode.cancelled."
+  },
+  "accountErrorOAuthNotConfigured": "Google sign-in is not configured in firebase.json.",
+  "@accountErrorOAuthNotConfigured": {
+    "description": "Error text for AccountErrorCode.oauthNotConfigured."
+  },
+  "accountErrorOAuthFailed": "Google sign-in could not be completed. Try again.",
+  "@accountErrorOAuthFailed": {
+    "description": "Error text for AccountErrorCode.oauthFailed."
+  },
+  "accountErrorStorage": "Could not access system secure storage on this device.",
+  "@accountErrorStorage": {
+    "description": "Error text for AccountErrorCode.storageError."
+  },
+  "accountErrorService": "Authentication service returned an unexpected response. Try again later.",
+  "@accountErrorService": {
+    "description": "Error text for AccountErrorCode.serviceError."
   }
 }
