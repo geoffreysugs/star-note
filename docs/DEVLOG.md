@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 〔調整〕拆出 T3.10c Windows 原生系統通知通道（免外掛）
+- **盤點所有 `[!]` 任務**：
+  - `T3.7`（Firebase 帳號實機接線與驗證）與 `T3.8`（Firestore 安全規則部署與雙裝置實機同步驗證）：前置核心、介面、假實作、設定範本、安全規則、索引、設定指南與測試皆已在 `T3.7a`／`T3.7b`／`T3.8a`／`T3.8b`／`T3.8c` 完成，剩餘步驟確實均需使用者建立 Firebase 專案（B5），維持 `[!]`。
+  - `T3.10`（Windows 系統通知）：比照既有 `windows/runner/flutter_window.cpp` 的免外掛原生通道（`io.starnote/window`、`io.starnote/links`、`io.starnote/media`）與 `T3.10b` 的 `io.starnote/notifications` 契約，可直接在 `windows/runner/` 以純 Win32 `Shell_NotifyIconW` 實作 Windows 系統通知通道，不依賴 Flutter 外掛亦不需 Windows 開發人員模式（B15）。
+- **變更內容**：
+  - 於 `docs/TASKS.md` 在 `T3.10` 前拆出 `T3.10c〔簡單〕 Windows 原生系統通知通道`，將 `T3.10` 縮減為本機 Windows 10/11 實機驗收項目（維持 `[!]`）。
+  - 同步更新 `docs/BLOCKERS.md` B15 說明。
+
 ## 2026-12-21 — 完成 T3.10b：Android 原生系統通知通道（`io.starnote/notifications`）
 - **權限與原生實作**：
   - `android/app/src/main/AndroidManifest.xml` 宣告 `android.permission.POST_NOTIFICATIONS`（Android 13+ 執行期由使用者開啟系統通知時才申請）。

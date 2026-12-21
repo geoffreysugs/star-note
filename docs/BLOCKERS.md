@@ -26,7 +26,7 @@
   2. 將 `.jks` 與密碼離線備份到至少兩個安全位置（遺失金鑰將無法升級已安裝的 App）。
   3. 在 `C:\star\android\key.properties` 依 `android/key.properties.example` 填入路徑與密碼（絕不進 git），執行 `flutter build apk --release` 並以 `apksigner verify` 確認為正式憑證。
 - [ ] B15 Windows「開發人員模式」（之後才需要）：Flutter 在 Windows 建置外掛（plugin）要 symlink，沒開開發人員模式就不能用外掛（目前 flutter_map 因此鎖在 <8.2.0）。
-  架構上先用純 Dart / FFI 避開（見 docs/ARCHITECTURE.md §3）；通知抽象層與 Android 原生通知已拆成 `T3.10a`、`T3.10b` 先做，僅 `T3.10` Windows 系統通知可能需要你在「設定 → 隱私權與安全性 → 開發人員專用」打開（或決定改走 Win32/WinRT C++）。
+  架構上已改用純 Dart / FFI / `windows/runner/` 原生 Win32 避開（見 docs/ARCHITECTURE.md §3）；通知抽象層、Android 原生通知與 Windows Win32 原生通知已拆成 `T3.10a`、`T3.10b`、`T3.10c` 先做，僅在未來需要引入 Windows Flutter 外掛（例如升級 `flutter_map` 或改用進階 WinRT 互動通知卡片）時才需你在「設定 → 隱私權與安全性 → 開發人員專用」打開。
 - [ ] B14 決定 v1.0 公開發布與版本檢查網址（目前 GitHub 倉庫為私人；正式發布 v1.0 前需決定公開發布位置，供 T2.10 App 內版本檢查讀取版本資訊與下載連結）
 - [ ] B16 實測編譯與安裝 Windows Inno Setup 安裝程式（對應 T2.11，v1.0 發布前）：
   1. 安裝 Inno Setup 6（[jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)，可選放 `ChineseTraditional.isl` 至 `Languages\`）。
