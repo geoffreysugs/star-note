@@ -150,3 +150,4 @@
 - [x] 8c0933f T5.8〔簡單〕 視野模擬（lib/core/imaging/fov_simulator.dart 切平面投影與目鏡真視野、lib/features/imaging/fov_canvas.dart 與 fov_simulator_page.dart 自繪目錄星點與可旋轉相機/目鏡框、TargetDetailPage 入口、中英 ARB 與 16 項單元/元件/紅光逐像素測試） → 2026-12-21-8c0933f.md
 - [x] 3333f81 處理審查 8c0933f（T5.8 視野模擬：拖曳旋轉 Slider 上界與 360° 讀數、星表位置角 PA 傳遞與無 PA 圓形回退、北／東方位在地化、缺設備文案與測試） → 2026-12-21-3333f81.md
 - [x] 8d2fdd1 T5.9 尋星路線（球面幾何與反向 Dijkstra 跳星路線規劃核心、尋星路線星圖畫布與互動頁、TargetDetailPage 入口、中英 l10n 與 19 項單元／真目錄／元件／紅光逐像素測試） → 2026-12-21-8d2fdd1.md
+- [ ] 4a42266 處理審查 8d2fdd1（T5.9 尋星路線：起點亮星仰角過濾與低起點提示、批次計算高度、TargetDetailPage 傳遞地點與時間、位置角與天球方向文案與 5 項補測）
