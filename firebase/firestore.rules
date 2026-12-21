@@ -1,0 +1,119 @@
+rules_version = '2';
+
+// Star Note Cloud Firestore Security Rules (least-privilege, owner-only).
+// Deploy via Firebase Console or:
+//   firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidSyncCollection(name) {
+      return name in [
+        'sites',
+        'equipment',
+        'displaySettings',
+        'preferences',
+        'journalEntries'
+      ];
+    }
+
+    function isValidSyncRecord(data) {
+      return data.keys().hasOnly([
+        'collection',
+        'recordId',
+        'updatedAtMs',
+        'deletedAtMs',
+        'payloadJson',
+        'sourceDeviceId',
+        'serverTime',
+        'schemaVersion'
+      ])
+      && data.collection is string
+      && isValidSyncCollection(data.collection)
+      && data.recordId is string
+      && data.recordId.size() > 0
+      && data.recordId.size() <= 256
+      && (data.collection != 'preferences' || !data.recordId.matches('^local\\..*'))
+      && data.updatedAtMs is int
+      && data.updatedAtMs >= 0
+      && data.schemaVersion is int
+      && data.schemaVersion == 1
+      && data.serverTime == request.time
+      && (!('sourceDeviceId' in data) || (data.sourceDeviceId is string && data.sourceDeviceId.size() <= 128))
+      && (
+        ('deletedAtMs' in data)
+          ? (
+              data.deletedAtMs is int
+              && data.deletedAtMs >= 0
+              && !('payloadJson' in data)
+            )
+          : (
+              'payloadJson' in data
+              && data.payloadJson is string
+              && data.payloadJson.size() > 0
+              && data.payloadJson.size() <= 262144
+            )
+      );
+    }
+
+    function isValidThumbnail(data) {
+      return data.keys().hasOnly([
+        'entryId',
+        'attachmentId',
+        'mimeType',
+        'updatedAtMs',
+        'byteLength',
+        'data'
+      ])
+      && data.entryId is string
+      && data.entryId.size() > 0
+      && data.entryId.size() <= 256
+      && data.attachmentId is string
+      && data.attachmentId.size() > 0
+      && data.attachmentId.size() <= 256
+      && data.mimeType is string
+      && data.mimeType.matches('^image/(jpeg|png|webp)$')
+      && data.updatedAtMs is int
+      && data.updatedAtMs >= 0
+      && data.data is bytes
+      && data.data.size() > 0
+      && data.data.size() <= 65536
+      && data.byteLength is int
+      && data.byteLength == data.data.size();
+    }
+
+    match /users/{uid} {
+      // Root user document itself is not used by Star Note sync.
+      allow read, write: if false;
+
+      // Versioned sync records (soft-delete tombstones only; hard delete denied).
+      match /sync_records/{recordDocId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidSyncRecord(request.resource.data);
+        allow update: if isOwner(uid)
+          && isValidSyncRecord(request.resource.data)
+          && resource.data.collection == request.resource.data.collection
+          && resource.data.recordId == request.resource.data.recordId;
+        allow delete: if false;
+      }
+
+      // Optional journal photo thumbnails (strictly capped at 64 KiB).
+      match /sync_thumbnails/{thumbDocId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidThumbnail(request.resource.data);
+        allow update: if isOwner(uid)
+          && isValidThumbnail(request.resource.data)
+          && resource.data.entryId == request.resource.data.entryId
+          && resource.data.attachmentId == request.resource.data.attachmentId;
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -102,6 +102,71 @@ flutter build apk --release --dart-define-from-file=config/firebase.json
 
 ---
 
-## 7. Firestore 安全規則與索引部署（待 T3.8a 補充）
+## 7. Cloud Firestore 啟用、安全規則與索引部署
 
-Cloud Firestore 的最小權限規則檔（`firebase/firestore.rules`）、索引設定（`firebase/firestore.indexes.json`）、免費額度估算與部署步驟將於 `T3.8a` 補齊。
+Star Note 的雲端同步透過 Cloud Firestore REST API v1 讀寫每位使用者的專屬子集合，所有資料皆受「僅限本人（`request.auth.uid == uid`）」規則保護：
+- `users/{uid}/sync_records/{docId}`：版本化同步紀錄（地點、設備、顯示設定、非本機偏好、日誌；以軟刪除墓碑取代硬刪除，並由伺服器 `REQUEST_TIME` 指派 `serverTime` 供增量拉取）
+- `users/{uid}/sync_thumbnails/{docId}`：選用之日誌照片縮圖（預設關閉；單張嚴格上限 64 KiB，僅接受 `image/jpeg`、`image/png`、`image/webp`）
+
+### 7.1 啟用 Cloud Firestore
+
+1. 在 Firebase Console 左欄選 **Build → Firestore Database → Create database**。
+2. 選擇離主要使用地區較近的區域（例如台灣可選 `asia-east1`）。
+3. 起始規則先選 **Start in production mode**（預設全部拒絕），建立資料庫。
+
+### 7.2 部署安全規則與索引設定
+
+專案已提供最小權限規則檔與索引豁免設定：
+- 安全規則：[`firebase/firestore.rules`](../firebase/firestore.rules)
+- 索引設定：[`firebase/firestore.indexes.json`](../firebase/firestore.indexes.json)（免除大型 `payloadJson` 與縮圖 `data` 的單欄索引，節省免費額度並避免索引長度限制；增量查詢使用的 `serverTime ASC, __name__ ASC` 由 Firestore 內建單欄索引自動涵蓋）
+
+可擇一方式部署：
+
+- **方式 A：Firebase Console 手動貼上（免裝 CLI）**
+  1. 開啟 **Firestore Database → Rules** 分頁，將 `firebase/firestore.rules` 全文貼上並點 **Publish**。
+  2. 開啟 **Firestore Database → Indexes → Single-field** 分頁，新增兩筆免除索引（Exemptions）：
+     - Collection group `sync_records`、欄位 `payloadJson`（關閉所有單欄索引）
+     - Collection group `sync_thumbnails`、欄位 `data`（關閉所有單欄索引）
+
+- **方式 B：Firebase CLI 部署**
+  1. 在本機安裝並登入 Firebase CLI（`firebase login`），指向你的專案（`firebase use <your-project-id>`）。
+  2. 確認 `firebase.json` 的 `firestore.rules` 與 `firestore.indexes` 分別指到 `firebase/firestore.rules` 與 `firebase/firestore.indexes.json`，接著執行：
+
+```powershell
+firebase deploy --only firestore:rules,firestore:indexes
+```
+
+### 7.3 安全規則保護項目摘要
+
+- **嚴格本人隔離**：只有已登入且 `request.auth.uid == uid` 的使用者可存取自己的 `sync_records` 與 `sync_thumbnails`；其他路徑預設全部拒絕。
+- **本機偏好不上雲**：規則層再次拒絕 `collection == 'preferences'` 且 `recordId` 以 `local.` 開頭的文件，與用戶端雙重把關。
+- **防偽造時間戳**：強制 `serverTime == request.time`，避免裝置時鐘偏差破壞增量游標。
+- **容量上限**：單筆 `payloadJson` 上限 256 KiB、單張縮圖上限 64 KiB 且 `byteLength` 須與原始位元組長度一致。
+- **防墓碑遺失**：`sync_records` 禁止硬刪除（`allow delete: if false`），確保多裝置皆能收到軟刪除墓碑。
+
+---
+
+## 8. Spark 免費方案額度估算與警示
+
+Cloud Firestore **Spark 免費方案**每日／每月配額（以 Firebase 官方現行公告為準）：
+
+| 資源 | Spark 免費額度 |
+|---|---|
+| 儲存空間 | 1 GiB |
+| 讀取次數 | 50,000 次／天 |
+| 寫入次數 | 20,000 次／天 |
+| 刪除次數 | 20,000 次／天 |
+| 網路流出（Egress） | 10 GiB／月 |
+
+### 單一使用者典型用量估算
+
+假設一位活躍觀測者有 10 個地點、5 套設備、300 筆觀測日誌（共約 320 筆紀錄）：
+- **初次完整同步**：約 320 次寫入（或從新裝置拉取約 320 次讀取），僅佔每日免費額度的 **1.6% 寫入 / 0.6% 讀取**。
+- **日常增量同步**：Star Note 採增量游標（`serverTime > cursor`）且內容未變時略過寫入；若每天新增 5 筆日誌並在雙裝置同步 10 次，每日約 **20–40 次讀取**與 **5–10 次寫入**（< 0.1% 免費額度）。
+- **儲存空間**：320 筆純文字紀錄（平均 ~1.5 KiB）僅約 **0.5 MiB**；若開啟選用縮圖同步且每筆日誌附 1 張 50 KiB 縮圖，300 張約 **15 MiB**（仍僅佔 1 GiB 的 1.5%）。
+
+### 建議警示門檻與節省原則
+
+- **建議警示**：於 Firebase Console → **Usage and billing** 定期檢視配額；若單日讀取超過 **35,000 次（70%）** 或寫入超過 **14,000 次（70%）**，應檢查是否有異常重試或過於頻繁的手動同步。
+- **預設不傳原圖**：日誌照片預設只存本機；只有在確實需要跨裝置看縮圖時才開啟 64 KiB 縮圖同步，可大幅節省儲存與每月 10 GiB 流出配額。
+- **離線與退避**：同步引擎在收到 HTTP `429`（`RESOURCE_EXHAUSTED`）時會自動依 `Retry-After` 或指數退避暫停重試，不會在無網路或超額時連續刷請求。

@@ -1,0 +1,15 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "sync_records",
+      "fieldPath": "payloadJson",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sync_thumbnails",
+      "fieldPath": "data",
+      "indexes": []
+    }
+  ]
+}
