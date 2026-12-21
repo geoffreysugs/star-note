@@ -165,3 +165,4 @@
 - [x] 8107a46 處理審查 939164c（帳號頁開啟時背景自動更新過期工作階段、ensureFreshSession 並發去重與安全通知） [important] → 2026-12-21-8107a46.md
 - [x] 0aee735 處理審查 c343626（Firestore 樂觀鎖 gRPC 狀態碼衝突重試與規則大小上限用戶端檢查） [important] → 2026-12-21-0aee735.md
 - [x] c15aa82 修正 pkce_and_oauth_test loopback 頁面測試競態（先 await client 讀完回應再斷言） [debug] → 2026-12-21-c15aa82.md
+- [ ] 8f040dc 處理審查 8107a46（AccountController 登出／登入等待背景換發完成避免磁碟權杖競態覆寫，撤銷換發同步清磁碟） [important]
