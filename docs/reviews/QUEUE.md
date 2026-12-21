@@ -139,3 +139,4 @@
 - [ ] c6f2bcb 處理審查 be63b3d（T5.2 近太陽安全警語時機與尋星鏡提醒、衝日／月掩星專屬標題、月掩星掩入位置與在地化分鐘數及測試） [important]
 - [ ] 3feebfb T5.3 人造衛星過境（`lib/core/events/satellites/` 純 Dart Vallado WGS72 SGP4、TLE 解析與校驗、地平座標／地影／視星等、過境精算與 `HorizonProfile` 遮蔽過濾、CelesTrak HTTPS 下載與 6h TTL／2h 節流快取；`lib/features/events/` `SatelliteController`／`SatellitePassesPage` 極座標軌跡圖與 `EventsPage` 入口；`python-sgp4`＋Skyfield 參考對照與 19 項單元／元件／360dp 145%／紅光逐像素測試、`docs/data/SATELLITES.md`） [important]
 - [ ] 927c8fd 處理審查 3feebfb（T5.3 人造衛星過境：逐點同時驗證日照／暮光／地平線遮蔽與 `obstructed` 繪製、`SatelliteController` 6h TTL 自動刷新／座標變更失效／isolate 例外復原、方位與極座標圖方向完整在地化與 6 項回歸測試） [important]
+- [ ] 3944809 T5.4 彗星與小行星（MPC 軌道根數下載與快取、純 Dart 二體克卜勒曆書與彗星／H-G 亮度模型、Skyfield+DE421 36 組對照測試、近太陽安全警語、加入今晚觀測清單） [important]
