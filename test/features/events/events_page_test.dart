@@ -375,6 +375,15 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Logged 2 / 110'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('events-milky-way-card')),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.text('Lyrids'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Lyrids'), findsOneWidget);
       expect(find.text('Moon · Jupiter'), findsOneWidget);
 
@@ -487,6 +496,11 @@ void main() {
       await tester.tap(find.text('Retry'));
       await tester.pumpAndSettle();
       expect(attempts, 2);
+      await tester.scrollUntilVisible(
+        find.text('Lyrids'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Lyrids'), findsOneWidget);
     });
 

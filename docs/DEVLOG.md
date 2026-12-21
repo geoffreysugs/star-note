@@ -2,6 +2,19 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.10 銀河指南（銀河核心升落、銀河拱橋最佳時段與年度季候總覽）
+- **核心模組**：
+  - `lib/core/plan/milky_way.dart`：定義 `GalacticCoordinates`（J2000 北銀極、銀心 Sgr A\* 與銀道 `b=0` 座標換算）、`MilkyWaySample`、`MilkyWayCoreWindow`、`MilkyWayArchWindow`、`MilkyWayNightPlan`、`MilkyWayMonthSummary` 與 `MilkyWayRating`。`MilkyWayGuide.computeNight` 以 `AstroEngine.fixedHorizon` 搭配 `NightWindow`、`MoonState` 與 `HorizonProfile` 評估整晚銀河核心升起／中天／落下、暗夜可用時段（預設 ≥10° 且高於地平線遮蔽）、月光干擾與光害評等；以 `90° - |NGP altitude|` 精算銀道最高仰角，找出銀河拱橋全景最佳時段（東昇／西落與 0–100 適合度）。`computeYearOverview` 以 12 個月近新月夜產出年度季候總覽。
+- **介面與接線**：
+  - `lib/features/events/milky_way_chart.dart`：自繪 `MilkyWayAltitudeChart` 核心高度曲線圖（暗夜色帶、核心可用時段底色、0° 地平線／10° 門檻虛線、6 小時當地時間刻度、曲線高亮與最高點標記）；全數色票取自 `Palette`，紅光模式零綠藍像素。
+  - `lib/features/events/milky_way_page.dart`：天文台帳本版面，含日期切換與評等框、極晝／終年不升起／高光害提示、銀河核心時程表、高度曲線圖、銀河拱橋全景建議與可點擊跳轉的 12 個月季候表；全數數值採 `IBM Plex Mono` tabular figures，針對 360dp 145% 字級調整日期列與季候表彈性排版消除溢位。
+  - `lib/features/events/events_page.dart`：於 `_MinorBodiesEntryCard` 後新增 `_MilkyWayEntryCard` 入口。
+  - `lib/l10n/` 三份 ARB 補齊 42 組中英鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - 灰階層次清楚（細線帳本表格、虛線門檻、加粗曲線與單框評等標籤）；僅使用單一黃銅強調色 `palette.accent`；無純裝飾元素，曲線、色帶與進度條皆對應真實計算結果；數字全為等寬對齊；紅光模式經逐像素測試驗證零綠藍像素；360dp 145%（繁中）與 1440px（英文）皆無溢位。
+- **測試與驗證**：新增 `test/core/plan/milky_way_test.dart`（9 項：銀道座標誤差、台北夏冬夜、雪梨天頂中天、特羅姆瑟極晝／終年不升起、地平線遮蔽、高 Bortle 降級、12 個月季候趨勢與春季東昇拱橋）與 `test/features/events/milky_way_page_test.dart`（3 項：360dp 145% 繁中、1440px 英文與日期切換、紅光零綠藍逐像素）；更新 `test/features/events/events_page_test.dart` 兩處因新增入口卡片需先捲動至 `"Lyrids"` 之斷言並驗證新卡片存在。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件通過（除前述 2 項已修正並單獨驗證通過之 `events_page_test` 外，其餘 1292 項皆過，合計 1294 項）、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — 處理審查 8d2fdd1（T5.9 尋星路線：起點亮星仰角過濾、位置角與天球方向文案）
 - **問題 1（中）起點亮星可能在地平線下或過低，規劃未考慮時間與地點**：
   - `lib/core/starhop/star_hop_models.dart`：`StarHopConfig` 新增 `minAnchorAltitudeDeg`（預設 `10.0`），`StarHopRoute` 新增 `anchorLow` 與 `anchorAltitudeDeg`。

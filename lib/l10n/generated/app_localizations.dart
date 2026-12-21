@@ -9296,6 +9296,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NW'**
   String get starHopCardinalNW;
+
+  /// Entry card title on the Events page for the Milky Way guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way Guide'**
+  String get milkyWayEntryTitle;
+
+  /// Entry card subtitle on the Events page for the Milky Way guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Galactic core rise, transit, arch panoramas, and season overview'**
+  String get milkyWayEntrySubtitle;
+
+  /// AppBar title of the Milky Way guide page.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way Guide'**
+  String get milkyWayPageTitle;
+
+  /// Loading label on the Milky Way guide page.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating galactic core and arch windows…'**
+  String get milkyWayLoading;
+
+  /// Tooltip for stepping to the previous night.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous night'**
+  String get milkyWayPrevNight;
+
+  /// Tooltip for stepping to the next night.
+  ///
+  /// In en, this message translates to:
+  /// **'Next night'**
+  String get milkyWayNextNight;
+
+  /// Milky Way night rating: excellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get milkyWayRatingExcellent;
+
+  /// Milky Way night rating: good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get milkyWayRatingGood;
+
+  /// Milky Way night rating: fair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get milkyWayRatingFair;
+
+  /// Milky Way night rating: poor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get milkyWayRatingPoor;
+
+  /// Milky Way night rating: not visible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible'**
+  String get milkyWayRatingNotVisible;
+
+  /// Shown when the selected date has polar day.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun never sets on this date, so the Milky Way cannot be observed.'**
+  String get milkyWayPolarDayNotice;
+
+  /// Shown when the observer latitude is north of ~61 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'At this latitude the galactic core stays below the horizon all year.'**
+  String get milkyWayNeverRisesNotice;
+
+  /// Section heading for galactic core timings.
+  ///
+  /// In en, this message translates to:
+  /// **'Galactic core (Sgr A*)'**
+  String get milkyWayCoreHeading;
+
+  /// Ledger row label for galactic core rise time.
+  ///
+  /// In en, this message translates to:
+  /// **'Core rise'**
+  String get milkyWayCoreRiseLabel;
+
+  /// Ledger row label for galactic core transit time.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit'**
+  String get milkyWayCoreTransitLabel;
+
+  /// Ledger row label for galactic core set time.
+  ///
+  /// In en, this message translates to:
+  /// **'Core set'**
+  String get milkyWayCoreSetLabel;
+
+  /// Ledger row label for the usable dark-sky core window.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark-sky window'**
+  String get milkyWayCoreWindowLabel;
+
+  /// Shown when there is no usable dark-sky core window.
+  ///
+  /// In en, this message translates to:
+  /// **'No dark-sky window above the horizon threshold'**
+  String get milkyWayCoreNoWindow;
+
+  /// Duration formatted as hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} m'**
+  String milkyWayCoreDuration(int hours, int minutes);
+
+  /// Ledger row label for moon illumination at solar midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon at midnight'**
+  String get milkyWayMoonLabel;
+
+  /// Shown when the moon is down for the entire core window.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon below horizon throughout window'**
+  String get milkyWayMoonDownAllWindow;
+
+  /// Moon interference summary for the core window.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon down {pct}% of window · closest {sep}° from core'**
+  String milkyWayMoonUpDetail(int pct, int sep);
+
+  /// Plain note when site light pollution is high.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle {bortle} sky glow significantly reduces core contrast; darker skies are recommended.'**
+  String milkyWayBortleWarning(int bortle);
+
+  /// Heading for the galactic core altitude chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Core altitude curve'**
+  String get milkyWayChartHeading;
+
+  /// Accessibility label for the core altitude chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Galactic core altitude curve across the night'**
+  String get milkyWayChartSemantics;
+
+  /// Chart legend label for core altitude curve.
+  ///
+  /// In en, this message translates to:
+  /// **'Core alt.'**
+  String get milkyWayChartLegendCore;
+
+  /// Chart legend label for the 10-degree minimum altitude line.
+  ///
+  /// In en, this message translates to:
+  /// **'10° usable'**
+  String get milkyWayChartLegendThreshold;
+
+  /// Section heading for the Milky Way arch panorama recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky Way arch panorama'**
+  String get milkyWayArchHeading;
+
+  /// Ledger row label for the best arch window.
+  ///
+  /// In en, this message translates to:
+  /// **'Best window'**
+  String get milkyWayArchBestWindow;
+
+  /// Ledger row label for the peak arch moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Best moment'**
+  String get milkyWayArchPeakLabel;
+
+  /// Ledger row label for galactic plane maximum altitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Band peak altitude'**
+  String get milkyWayArchBandAltLabel;
+
+  /// Ledger row label for core altitude and azimuth at best arch moment.
+  ///
+  /// In en, this message translates to:
+  /// **'Core altitude & az.'**
+  String get milkyWayArchCoreAltLabel;
+
+  /// Label for an eastern rising Milky Way arch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising arch (east)'**
+  String get milkyWayArchDirectionRising;
+
+  /// Label for a western setting Milky Way arch.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting arch (west)'**
+  String get milkyWayArchDirectionSetting;
+
+  /// Ledger row label for arch suitability score.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitability'**
+  String get milkyWayArchScoreLabel;
+
+  /// Shown when there is no recommended arch window tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'No suitable arch window tonight. The band may be too high overhead, too low, washed out by moonlight, or blocked by your horizon.'**
+  String get milkyWayArchNone;
+
+  /// Section heading for the 12-month Milky Way season overview.
+  ///
+  /// In en, this message translates to:
+  /// **'12-month season overview'**
+  String get milkyWaySeasonHeading;
+
+  /// Hint text explaining the 12-month season overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Each month is sampled near new moon. Tap a row to jump to that night.'**
+  String get milkyWaySeasonHint;
+
+  /// Short core dark-sky duration in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String milkyWayMonthCoreHours(String hours);
+
+  /// Azimuth formatted with compass direction.
+  ///
+  /// In en, this message translates to:
+  /// **'{az}° ({dir})'**
+  String milkyWayAzFormat(String az, String dir);
+
+  /// Altitude formatted in degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{alt}°'**
+  String milkyWayAltFormat(String alt);
 }
 
 class _AppLocalizationsDelegate

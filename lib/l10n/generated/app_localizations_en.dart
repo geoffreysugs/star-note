@@ -5354,4 +5354,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get starHopCardinalNW => 'NW';
+
+  @override
+  String get milkyWayEntryTitle => 'Milky Way Guide';
+
+  @override
+  String get milkyWayEntrySubtitle =>
+      'Galactic core rise, transit, arch panoramas, and season overview';
+
+  @override
+  String get milkyWayPageTitle => 'Milky Way Guide';
+
+  @override
+  String get milkyWayLoading => 'Calculating galactic core and arch windows…';
+
+  @override
+  String get milkyWayPrevNight => 'Previous night';
+
+  @override
+  String get milkyWayNextNight => 'Next night';
+
+  @override
+  String get milkyWayRatingExcellent => 'Excellent';
+
+  @override
+  String get milkyWayRatingGood => 'Good';
+
+  @override
+  String get milkyWayRatingFair => 'Fair';
+
+  @override
+  String get milkyWayRatingPoor => 'Poor';
+
+  @override
+  String get milkyWayRatingNotVisible => 'Not visible';
+
+  @override
+  String get milkyWayPolarDayNotice =>
+      'The Sun never sets on this date, so the Milky Way cannot be observed.';
+
+  @override
+  String get milkyWayNeverRisesNotice =>
+      'At this latitude the galactic core stays below the horizon all year.';
+
+  @override
+  String get milkyWayCoreHeading => 'Galactic core (Sgr A*)';
+
+  @override
+  String get milkyWayCoreRiseLabel => 'Core rise';
+
+  @override
+  String get milkyWayCoreTransitLabel => 'Transit';
+
+  @override
+  String get milkyWayCoreSetLabel => 'Core set';
+
+  @override
+  String get milkyWayCoreWindowLabel => 'Dark-sky window';
+
+  @override
+  String get milkyWayCoreNoWindow =>
+      'No dark-sky window above the horizon threshold';
+
+  @override
+  String milkyWayCoreDuration(int hours, int minutes) {
+    return '$hours h $minutes m';
+  }
+
+  @override
+  String get milkyWayMoonLabel => 'Moon at midnight';
+
+  @override
+  String get milkyWayMoonDownAllWindow =>
+      'Moon below horizon throughout window';
+
+  @override
+  String milkyWayMoonUpDetail(int pct, int sep) {
+    return 'Moon down $pct% of window · closest $sep° from core';
+  }
+
+  @override
+  String milkyWayBortleWarning(int bortle) {
+    return 'Bortle $bortle sky glow significantly reduces core contrast; darker skies are recommended.';
+  }
+
+  @override
+  String get milkyWayChartHeading => 'Core altitude curve';
+
+  @override
+  String get milkyWayChartSemantics =>
+      'Galactic core altitude curve across the night';
+
+  @override
+  String get milkyWayChartLegendCore => 'Core alt.';
+
+  @override
+  String get milkyWayChartLegendThreshold => '10° usable';
+
+  @override
+  String get milkyWayArchHeading => 'Milky Way arch panorama';
+
+  @override
+  String get milkyWayArchBestWindow => 'Best window';
+
+  @override
+  String get milkyWayArchPeakLabel => 'Best moment';
+
+  @override
+  String get milkyWayArchBandAltLabel => 'Band peak altitude';
+
+  @override
+  String get milkyWayArchCoreAltLabel => 'Core altitude & az.';
+
+  @override
+  String get milkyWayArchDirectionRising => 'Rising arch (east)';
+
+  @override
+  String get milkyWayArchDirectionSetting => 'Setting arch (west)';
+
+  @override
+  String get milkyWayArchScoreLabel => 'Suitability';
+
+  @override
+  String get milkyWayArchNone =>
+      'No suitable arch window tonight. The band may be too high overhead, too low, washed out by moonlight, or blocked by your horizon.';
+
+  @override
+  String get milkyWaySeasonHeading => '12-month season overview';
+
+  @override
+  String get milkyWaySeasonHint =>
+      'Each month is sampled near new moon. Tap a row to jump to that night.';
+
+  @override
+  String milkyWayMonthCoreHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String milkyWayAzFormat(String az, String dir) {
+    return '$az° ($dir)';
+  }
+
+  @override
+  String milkyWayAltFormat(String alt) {
+    return '$alt°';
+  }
 }

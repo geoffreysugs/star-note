@@ -7350,5 +7350,212 @@
   "starHopCardinalNW": "NW",
   "@starHopCardinalNW": {
     "description": "Equatorial cardinal direction Northwest."
+  },
+  "milkyWayEntryTitle": "Milky Way Guide",
+  "@milkyWayEntryTitle": {
+    "description": "Entry card title on the Events page for the Milky Way guide."
+  },
+  "milkyWayEntrySubtitle": "Galactic core rise, transit, arch panoramas, and season overview",
+  "@milkyWayEntrySubtitle": {
+    "description": "Entry card subtitle on the Events page for the Milky Way guide."
+  },
+  "milkyWayPageTitle": "Milky Way Guide",
+  "@milkyWayPageTitle": {
+    "description": "AppBar title of the Milky Way guide page."
+  },
+  "milkyWayLoading": "Calculating galactic core and arch windows…",
+  "@milkyWayLoading": {
+    "description": "Loading label on the Milky Way guide page."
+  },
+  "milkyWayPrevNight": "Previous night",
+  "@milkyWayPrevNight": {
+    "description": "Tooltip for stepping to the previous night."
+  },
+  "milkyWayNextNight": "Next night",
+  "@milkyWayNextNight": {
+    "description": "Tooltip for stepping to the next night."
+  },
+  "milkyWayRatingExcellent": "Excellent",
+  "@milkyWayRatingExcellent": {
+    "description": "Milky Way night rating: excellent."
+  },
+  "milkyWayRatingGood": "Good",
+  "@milkyWayRatingGood": {
+    "description": "Milky Way night rating: good."
+  },
+  "milkyWayRatingFair": "Fair",
+  "@milkyWayRatingFair": {
+    "description": "Milky Way night rating: fair."
+  },
+  "milkyWayRatingPoor": "Poor",
+  "@milkyWayRatingPoor": {
+    "description": "Milky Way night rating: poor."
+  },
+  "milkyWayRatingNotVisible": "Not visible",
+  "@milkyWayRatingNotVisible": {
+    "description": "Milky Way night rating: not visible."
+  },
+  "milkyWayPolarDayNotice": "The Sun never sets on this date, so the Milky Way cannot be observed.",
+  "@milkyWayPolarDayNotice": {
+    "description": "Shown when the selected date has polar day."
+  },
+  "milkyWayNeverRisesNotice": "At this latitude the galactic core stays below the horizon all year.",
+  "@milkyWayNeverRisesNotice": {
+    "description": "Shown when the observer latitude is north of ~61 degrees."
+  },
+  "milkyWayCoreHeading": "Galactic core (Sgr A*)",
+  "@milkyWayCoreHeading": {
+    "description": "Section heading for galactic core timings."
+  },
+  "milkyWayCoreRiseLabel": "Core rise",
+  "@milkyWayCoreRiseLabel": {
+    "description": "Ledger row label for galactic core rise time."
+  },
+  "milkyWayCoreTransitLabel": "Transit",
+  "@milkyWayCoreTransitLabel": {
+    "description": "Ledger row label for galactic core transit time."
+  },
+  "milkyWayCoreSetLabel": "Core set",
+  "@milkyWayCoreSetLabel": {
+    "description": "Ledger row label for galactic core set time."
+  },
+  "milkyWayCoreWindowLabel": "Dark-sky window",
+  "@milkyWayCoreWindowLabel": {
+    "description": "Ledger row label for the usable dark-sky core window."
+  },
+  "milkyWayCoreNoWindow": "No dark-sky window above the horizon threshold",
+  "@milkyWayCoreNoWindow": {
+    "description": "Shown when there is no usable dark-sky core window."
+  },
+  "milkyWayCoreDuration": "{hours} h {minutes} m",
+  "@milkyWayCoreDuration": {
+    "description": "Duration formatted as hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "milkyWayMoonLabel": "Moon at midnight",
+  "@milkyWayMoonLabel": {
+    "description": "Ledger row label for moon illumination at solar midnight."
+  },
+  "milkyWayMoonDownAllWindow": "Moon below horizon throughout window",
+  "@milkyWayMoonDownAllWindow": {
+    "description": "Shown when the moon is down for the entire core window."
+  },
+  "milkyWayMoonUpDetail": "Moon down {pct}% of window · closest {sep}° from core",
+  "@milkyWayMoonUpDetail": {
+    "description": "Moon interference summary for the core window.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "sep": {
+        "type": "int"
+      }
+    }
+  },
+  "milkyWayBortleWarning": "Bortle {bortle} sky glow significantly reduces core contrast; darker skies are recommended.",
+  "@milkyWayBortleWarning": {
+    "description": "Plain note when site light pollution is high.",
+    "placeholders": {
+      "bortle": {
+        "type": "int"
+      }
+    }
+  },
+  "milkyWayChartHeading": "Core altitude curve",
+  "@milkyWayChartHeading": {
+    "description": "Heading for the galactic core altitude chart."
+  },
+  "milkyWayChartSemantics": "Galactic core altitude curve across the night",
+  "@milkyWayChartSemantics": {
+    "description": "Accessibility label for the core altitude chart."
+  },
+  "milkyWayChartLegendCore": "Core alt.",
+  "@milkyWayChartLegendCore": {
+    "description": "Chart legend label for core altitude curve."
+  },
+  "milkyWayChartLegendThreshold": "10° usable",
+  "@milkyWayChartLegendThreshold": {
+    "description": "Chart legend label for the 10-degree minimum altitude line."
+  },
+  "milkyWayArchHeading": "Milky Way arch panorama",
+  "@milkyWayArchHeading": {
+    "description": "Section heading for the Milky Way arch panorama recommendation."
+  },
+  "milkyWayArchBestWindow": "Best window",
+  "@milkyWayArchBestWindow": {
+    "description": "Ledger row label for the best arch window."
+  },
+  "milkyWayArchPeakLabel": "Best moment",
+  "@milkyWayArchPeakLabel": {
+    "description": "Ledger row label for the peak arch moment."
+  },
+  "milkyWayArchBandAltLabel": "Band peak altitude",
+  "@milkyWayArchBandAltLabel": {
+    "description": "Ledger row label for galactic plane maximum altitude."
+  },
+  "milkyWayArchCoreAltLabel": "Core altitude & az.",
+  "@milkyWayArchCoreAltLabel": {
+    "description": "Ledger row label for core altitude and azimuth at best arch moment."
+  },
+  "milkyWayArchDirectionRising": "Rising arch (east)",
+  "@milkyWayArchDirectionRising": {
+    "description": "Label for an eastern rising Milky Way arch."
+  },
+  "milkyWayArchDirectionSetting": "Setting arch (west)",
+  "@milkyWayArchDirectionSetting": {
+    "description": "Label for a western setting Milky Way arch."
+  },
+  "milkyWayArchScoreLabel": "Suitability",
+  "@milkyWayArchScoreLabel": {
+    "description": "Ledger row label for arch suitability score."
+  },
+  "milkyWayArchNone": "No suitable arch window tonight. The band may be too high overhead, too low, washed out by moonlight, or blocked by your horizon.",
+  "@milkyWayArchNone": {
+    "description": "Shown when there is no recommended arch window tonight."
+  },
+  "milkyWaySeasonHeading": "12-month season overview",
+  "@milkyWaySeasonHeading": {
+    "description": "Section heading for the 12-month Milky Way season overview."
+  },
+  "milkyWaySeasonHint": "Each month is sampled near new moon. Tap a row to jump to that night.",
+  "@milkyWaySeasonHint": {
+    "description": "Hint text explaining the 12-month season overview."
+  },
+  "milkyWayMonthCoreHours": "{hours} h",
+  "@milkyWayMonthCoreHours": {
+    "description": "Short core dark-sky duration in hours.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "milkyWayAzFormat": "{az}° ({dir})",
+  "@milkyWayAzFormat": {
+    "description": "Azimuth formatted with compass direction.",
+    "placeholders": {
+      "az": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "milkyWayAltFormat": "{alt}°",
+  "@milkyWayAltFormat": {
+    "description": "Altitude formatted in degrees.",
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      }
+    }
   }
 }

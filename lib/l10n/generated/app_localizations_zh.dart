@@ -5084,6 +5084,144 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get starHopCardinalNW => '西北';
+
+  @override
+  String get milkyWayEntryTitle => '銀河指南';
+
+  @override
+  String get milkyWayEntrySubtitle => '銀河核心升落、中天、銀河拱橋最佳時段與年度季候';
+
+  @override
+  String get milkyWayPageTitle => '銀河指南';
+
+  @override
+  String get milkyWayLoading => '正在計算銀河核心與拱橋時段…';
+
+  @override
+  String get milkyWayPrevNight => '前一晚';
+
+  @override
+  String get milkyWayNextNight => '下一晚';
+
+  @override
+  String get milkyWayRatingExcellent => '極佳';
+
+  @override
+  String get milkyWayRatingGood => '良好';
+
+  @override
+  String get milkyWayRatingFair => '普通';
+
+  @override
+  String get milkyWayRatingPoor => '偏弱';
+
+  @override
+  String get milkyWayRatingNotVisible => '不可見';
+
+  @override
+  String get milkyWayPolarDayNotice => '這一天為極晝，太陽不會落下，無法觀測銀河。';
+
+  @override
+  String get milkyWayNeverRisesNotice => '這個緯度的銀河核心終年都在地平線以下。';
+
+  @override
+  String get milkyWayCoreHeading => '銀河核心（人馬座 A*）';
+
+  @override
+  String get milkyWayCoreRiseLabel => '核心升起';
+
+  @override
+  String get milkyWayCoreTransitLabel => '核心中天';
+
+  @override
+  String get milkyWayCoreSetLabel => '核心落下';
+
+  @override
+  String get milkyWayCoreWindowLabel => '暗夜可用時段';
+
+  @override
+  String get milkyWayCoreNoWindow => '暗夜時段內核心未高於可用仰角門檻';
+
+  @override
+  String milkyWayCoreDuration(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String get milkyWayMoonLabel => '午夜月相';
+
+  @override
+  String get milkyWayMoonDownAllWindow => '整段時段月亮都在地平線下';
+
+  @override
+  String milkyWayMoonUpDetail(int pct, int sep) {
+    return '時段內 $pct% 無月光 · 最近距核心 $sep°';
+  }
+
+  @override
+  String milkyWayBortleWarning(int bortle) {
+    return '當地光害約為 Bortle $bortle，銀河核心對比會明顯下降，建議往較暗空處移動。';
+  }
+
+  @override
+  String get milkyWayChartHeading => '核心高度曲線';
+
+  @override
+  String get milkyWayChartSemantics => '整晚銀河核心高度變化曲線';
+
+  @override
+  String get milkyWayChartLegendCore => '核心高度';
+
+  @override
+  String get milkyWayChartLegendThreshold => '10° 可用線';
+
+  @override
+  String get milkyWayArchHeading => '銀河拱橋全景';
+
+  @override
+  String get milkyWayArchBestWindow => '最佳時段';
+
+  @override
+  String get milkyWayArchPeakLabel => '最佳時刻';
+
+  @override
+  String get milkyWayArchBandAltLabel => '銀河帶最高仰角';
+
+  @override
+  String get milkyWayArchCoreAltLabel => '核心高度與方位';
+
+  @override
+  String get milkyWayArchDirectionRising => '東昇拱橋（偏東）';
+
+  @override
+  String get milkyWayArchDirectionSetting => '西落拱橋（偏西）';
+
+  @override
+  String get milkyWayArchScoreLabel => '適合度';
+
+  @override
+  String get milkyWayArchNone => '今晚沒有適合的銀河拱橋時段，可能太高直切天頂、太低、受月光影響或被地平線遮蔽。';
+
+  @override
+  String get milkyWaySeasonHeading => '12 個月季候總覽';
+
+  @override
+  String get milkyWaySeasonHint => '每個月以接近新月的那一晚試算，點選列可直接跳到該晚。';
+
+  @override
+  String milkyWayMonthCoreHours(String hours) {
+    return '$hours 時';
+  }
+
+  @override
+  String milkyWayAzFormat(String az, String dir) {
+    return '$az°（$dir）';
+  }
+
+  @override
+  String milkyWayAltFormat(String alt) {
+    return '$alt°';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10165,4 +10303,142 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get starHopCardinalNW => '西北';
+
+  @override
+  String get milkyWayEntryTitle => '銀河指南';
+
+  @override
+  String get milkyWayEntrySubtitle => '銀河核心升落、中天、銀河拱橋最佳時段與年度季候';
+
+  @override
+  String get milkyWayPageTitle => '銀河指南';
+
+  @override
+  String get milkyWayLoading => '正在計算銀河核心與拱橋時段…';
+
+  @override
+  String get milkyWayPrevNight => '前一晚';
+
+  @override
+  String get milkyWayNextNight => '下一晚';
+
+  @override
+  String get milkyWayRatingExcellent => '極佳';
+
+  @override
+  String get milkyWayRatingGood => '良好';
+
+  @override
+  String get milkyWayRatingFair => '普通';
+
+  @override
+  String get milkyWayRatingPoor => '偏弱';
+
+  @override
+  String get milkyWayRatingNotVisible => '不可見';
+
+  @override
+  String get milkyWayPolarDayNotice => '這一天為極晝，太陽不會落下，無法觀測銀河。';
+
+  @override
+  String get milkyWayNeverRisesNotice => '這個緯度的銀河核心終年都在地平線以下。';
+
+  @override
+  String get milkyWayCoreHeading => '銀河核心（人馬座 A*）';
+
+  @override
+  String get milkyWayCoreRiseLabel => '核心升起';
+
+  @override
+  String get milkyWayCoreTransitLabel => '核心中天';
+
+  @override
+  String get milkyWayCoreSetLabel => '核心落下';
+
+  @override
+  String get milkyWayCoreWindowLabel => '暗夜可用時段';
+
+  @override
+  String get milkyWayCoreNoWindow => '暗夜時段內核心未高於可用仰角門檻';
+
+  @override
+  String milkyWayCoreDuration(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String get milkyWayMoonLabel => '午夜月相';
+
+  @override
+  String get milkyWayMoonDownAllWindow => '整段時段月亮都在地平線下';
+
+  @override
+  String milkyWayMoonUpDetail(int pct, int sep) {
+    return '時段內 $pct% 無月光 · 最近距核心 $sep°';
+  }
+
+  @override
+  String milkyWayBortleWarning(int bortle) {
+    return '當地光害約為 Bortle $bortle，銀河核心對比會明顯下降，建議往較暗空處移動。';
+  }
+
+  @override
+  String get milkyWayChartHeading => '核心高度曲線';
+
+  @override
+  String get milkyWayChartSemantics => '整晚銀河核心高度變化曲線';
+
+  @override
+  String get milkyWayChartLegendCore => '核心高度';
+
+  @override
+  String get milkyWayChartLegendThreshold => '10° 可用線';
+
+  @override
+  String get milkyWayArchHeading => '銀河拱橋全景';
+
+  @override
+  String get milkyWayArchBestWindow => '最佳時段';
+
+  @override
+  String get milkyWayArchPeakLabel => '最佳時刻';
+
+  @override
+  String get milkyWayArchBandAltLabel => '銀河帶最高仰角';
+
+  @override
+  String get milkyWayArchCoreAltLabel => '核心高度與方位';
+
+  @override
+  String get milkyWayArchDirectionRising => '東昇拱橋（偏東）';
+
+  @override
+  String get milkyWayArchDirectionSetting => '西落拱橋（偏西）';
+
+  @override
+  String get milkyWayArchScoreLabel => '適合度';
+
+  @override
+  String get milkyWayArchNone => '今晚沒有適合的銀河拱橋時段，可能太高直切天頂、太低、受月光影響或被地平線遮蔽。';
+
+  @override
+  String get milkyWaySeasonHeading => '12 個月季候總覽';
+
+  @override
+  String get milkyWaySeasonHint => '每個月以接近新月的那一晚試算，點選列可直接跳到該晚。';
+
+  @override
+  String milkyWayMonthCoreHours(String hours) {
+    return '$hours 時';
+  }
+
+  @override
+  String milkyWayAzFormat(String az, String dir) {
+    return '$az°（$dir）';
+  }
+
+  @override
+  String milkyWayAltFormat(String alt) {
+    return '$alt°';
+  }
 }
