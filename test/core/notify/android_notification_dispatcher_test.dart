@@ -97,7 +97,7 @@ void main() {
         id: 'solar-eclipse-2027',
         title: 'Solar eclipse soon',
         body: 'Check your certified solar filter before observing.',
-        channelId: 'starnote_solar_safety',
+        channelId: NotificationPayload.solarSafetyChannelId,
         isSolarSafety: true,
       );
 

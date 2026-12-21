@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 0ccf73d（Android 通知雙固定頻道、頻道名稱多語系與單色狀態列小圖示）
+- **問題 1（兩個固定通知頻道，確保太陽安全通知永遠為 `IMPORTANCE_HIGH`）**：
+  - `lib/core/notify/system_notification_dispatcher.dart` 新增 `NotificationPayload.solarSafetyChannelId = 'starnote_solar_safety'`。
+  - `lib/features/notify/reminder_center_page.dart` 的 `ReminderCenterPage.buildPayload` 依 `isSolarSafety` 帶入 `solarSafetyChannelId` 或 `defaultChannelId`。
+  - `android/app/src/main/kotlin/io/starnote/app/MainActivity.kt` 改為固定建立兩個頻道：`starnote_reminders`（`IMPORTANCE_DEFAULT`）與 `starnote_solar_safety`（`IMPORTANCE_HIGH`），於 `configureFlutterEngine` 與每次 `handleShowNotification` 皆呼叫 `ensureNotificationChannels`（`createNotificationChannels`），並嚴格依 `isSolarSafety` 決定頻道（不再接受 Dart 傳入任意 `channelId` 建立頻道），確保不受第一則通知順序影響。
+- **問題 2（Android 通知頻道名稱與說明多語系）**：
+  - 於 `android/app/src/main/res/values/strings.xml`、`values-zh/strings.xml`、`values-zh-rTW/strings.xml` 新增 `notification_channel_reminders`、`notification_channel_reminders_desc`、`notification_channel_solar_safety`、`notification_channel_solar_safety_desc`，由 `MainActivity.kt` 透過 `getString(R.string.…)` 讀取；重複呼叫 `createNotificationChannels` 讓系統語言切換後可更新名稱與說明而不更動頻道重要性。
+- **問題 3（單色透明狀態列小圖示）**：
+  - 新增符合 DESIGN.md 儀器線條風格的 24dp 單色向量圖示 `android/app/src/main/res/drawable/ic_stat_star_note.xml`（透明底＋純白 `#FFFFFFFF` 刻度環與四芒定位星），`MainActivity.kt` 改以 `setSmallIcon(R.drawable.ic_stat_star_note)` 取代滿版 `applicationInfo.icon`。
+- **待注意**：目前系統通知僅於 App 開啟時由 `TonightPage._syncReminders` 派送（尚無 `AlarmManager`／`WorkManager` 背景排程）；若後續支援關閉 App 時觸發提醒，將另開任務以 `AlarmManager.setAndAllowWhileIdle`＋`BroadcastReceiver` 實作。Android APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+- **測試與驗證**：更新 `test/features/notify/reminder_system_notifications_page_test.dart`（驗證 `buildPayload` 與 `TonightPage` 派送時太陽安全為 `starnote_solar_safety`、一般提醒為 `starnote_reminders`）與 `test/core/notify/android_notification_dispatcher_test.dart`。`dart format`、`flutter analyze` 0 問題、`flutter test` 1444/1444 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 〔調整〕拆出 T3.10c Windows 原生系統通知通道（免外掛）
 - **盤點所有 `[!]` 任務**：
   - `T3.7`（Firebase 帳號實機接線與驗證）與 `T3.8`（Firestore 安全規則部署與雙裝置實機同步驗證）：前置核心、介面、假實作、設定範本、安全規則、索引、設定指南與測試皆已在 `T3.7a`／`T3.7b`／`T3.8a`／`T3.8b`／`T3.8c` 完成，剩餘步驟確實均需使用者建立 Firebase 專案（B5），維持 `[!]`。

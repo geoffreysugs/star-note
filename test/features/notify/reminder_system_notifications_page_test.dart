@@ -230,46 +230,68 @@ void main() {
     );
   });
 
-  testWidgets('buildPayload appends solar safety warning for solar eclipse', (
-    WidgetTester tester,
-  ) async {
-    late AppLocalizations capturedL10n;
-    final ReminderController ctrl = ReminderController(
-      preferences: MemoryPreferenceStore(),
-    );
-    await tester.pumpWidget(
-      _app(
-        ctrl: ctrl,
-        locale: const Locale('en'),
-        home: Builder(
-          builder: (BuildContext context) {
-            capturedL10n = AppLocalizations.of(context);
-            return const SizedBox.shrink();
-          },
+  testWidgets(
+    'buildPayload routes solar safety and regular reminders to dedicated channels',
+    (WidgetTester tester) async {
+      late AppLocalizations capturedL10n;
+      final ReminderController ctrl = ReminderController(
+        preferences: MemoryPreferenceStore(),
+      );
+      await tester.pumpWidget(
+        _app(
+          ctrl: ctrl,
+          locale: const Locale('en'),
+          home: Builder(
+            builder: (BuildContext context) {
+              capturedL10n = AppLocalizations.of(context);
+              return const SizedBox.shrink();
+            },
+          ),
         ),
-      ),
-    );
+      );
 
-    final ReminderItem solarItem = ReminderItem(
-      id: 'event:solar-eclipse:2026-08-12',
-      kind: ReminderRuleKind.eventStarting,
-      scheduledAtUtc: now,
-      windowStartUtc: now.add(const Duration(hours: 2)),
-      event: UpcomingEventInput(
-        id: 'solar-eclipse:2026-08-12',
-        kind: ReminderEventKind.solarEclipse,
-        startsAtUtc: now.add(const Duration(hours: 2)),
-        eclipseKind: 'total',
-      ),
-    );
-    final NotificationPayload payload = ReminderCenterPage.buildPayload(
-      capturedL10n,
-      solarItem,
-      null,
-    );
-    expect(payload.isSolarSafety, isTrue);
-    expect(payload.body, contains(capturedL10n.remindersSolarSafetyLine));
-  });
+      final ReminderItem solarItem = ReminderItem(
+        id: 'event:solar-eclipse:2026-08-12',
+        kind: ReminderRuleKind.eventStarting,
+        scheduledAtUtc: now,
+        windowStartUtc: now.add(const Duration(hours: 2)),
+        event: UpcomingEventInput(
+          id: 'solar-eclipse:2026-08-12',
+          kind: ReminderEventKind.solarEclipse,
+          startsAtUtc: now.add(const Duration(hours: 2)),
+          eclipseKind: 'total',
+        ),
+      );
+      final NotificationPayload solarPayload = ReminderCenterPage.buildPayload(
+        capturedL10n,
+        solarItem,
+        null,
+      );
+      expect(solarPayload.isSolarSafety, isTrue);
+      expect(solarPayload.channelId, NotificationPayload.solarSafetyChannelId);
+      expect(
+        solarPayload.body,
+        contains(capturedL10n.remindersSolarSafetyLine),
+      );
+
+      final ReminderItem regularItem = ReminderItem(
+        id: 'clear-new-moon:2026-12-21',
+        kind: ReminderRuleKind.clearNewMoon,
+        scheduledAtUtc: now,
+        windowStartUtc: now.add(const Duration(hours: 3)),
+        cloudPct: 10,
+        moonIllumPct: 4,
+      );
+      final NotificationPayload regularPayload =
+          ReminderCenterPage.buildPayload(capturedL10n, regularItem, null);
+      expect(regularPayload.isSolarSafety, isFalse);
+      expect(regularPayload.channelId, NotificationPayload.defaultChannelId);
+      expect(
+        regularPayload.body,
+        isNot(contains(capturedL10n.remindersSolarSafetyLine)),
+      );
+    },
+  );
 
   testWidgets('renders cleanly at 360dp with 145% text scale (zh-TW & en)', (
     WidgetTester tester,
@@ -484,6 +506,10 @@ void main() {
 
       expect(dispatcher.shown, hasLength(1));
       expect(dispatcher.shown.single.isSolarSafety, isTrue);
+      expect(
+        dispatcher.shown.single.channelId,
+        NotificationPayload.solarSafetyChannelId,
+      );
       expect(
         dispatcher.shown.single.body,
         contains(capturedL10n.remindersSolarSafetyLine),

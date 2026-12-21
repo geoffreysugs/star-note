@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Star Note</string>
+    <string name="notification_channel_reminders">Observing reminders</string>
+    <string name="notification_channel_reminders_desc">Clear-night forecasts, improving weather, and upcoming celestial events.</string>
+    <string name="notification_channel_solar_safety">Solar safety reminders</string>
+    <string name="notification_channel_solar_safety_desc">Eclipses and other daytime solar events. Always use a certified solar filter.</string>
 </resources>

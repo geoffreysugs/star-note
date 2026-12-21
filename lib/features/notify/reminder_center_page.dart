@@ -51,6 +51,9 @@ class ReminderCenterPage extends StatelessWidget {
       id: item.id,
       title: title,
       body: lines.join('\n'),
+      channelId: isSolarSafety
+          ? NotificationPayload.solarSafetyChannelId
+          : NotificationPayload.defaultChannelId,
       isSolarSafety: isSolarSafety,
     );
   }

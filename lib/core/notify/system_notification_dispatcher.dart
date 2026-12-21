@@ -66,6 +66,9 @@ class NotificationPayload {
 
   static const String defaultChannelId = 'starnote_reminders';
 
+  /// Dedicated high-importance channel for daytime solar safety reminders.
+  static const String solarSafetyChannelId = 'starnote_solar_safety';
+
   /// Stable identifier matching [ReminderItem.id] or a dedicated test ID.
   final String id;
 

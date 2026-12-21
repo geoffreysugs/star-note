@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Star Note</string>
+    <string name="notification_channel_reminders">觀測提醒</string>
+    <string name="notification_channel_reminders_desc">晴朗暗夜預報、天氣轉好與近期天象提醒。</string>
+    <string name="notification_channel_solar_safety">太陽觀測安全提醒</string>
+    <string name="notification_channel_solar_safety_desc">日食等白天太陽事件。務必使用合格的太陽濾鏡。</string>
 </resources>
