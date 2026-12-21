@@ -166,3 +166,4 @@
 - [x] 0aee735 處理審查 c343626（Firestore 樂觀鎖 gRPC 狀態碼衝突重試與規則大小上限用戶端檢查） [important] → 2026-12-21-0aee735.md
 - [x] c15aa82 修正 pkce_and_oauth_test loopback 頁面測試競態（先 await client 讀完回應再斷言） [debug] → 2026-12-21-c15aa82.md
 - [ ] 8f040dc 處理審查 8107a46（AccountController 登出／登入等待背景換發完成避免磁碟權杖競態覆寫，撤銷換發同步清磁碟） [important]
+- [ ] 574f6c6 T3.8b 雲端同步控制介面與帳號整合（`SyncController`/`SyncScope`/`AccountControllerTokenProvider`/`FileSyncThumbnailStore`、`AccountPage` 同步帳本面板與離線／免費額度提示、登出清同步狀態保本機資料、`PrivacySyncTransform` 與 `FirestoreSyncRemote` 接線、`app.dart`/`main.dart`、中英 ARB 35 鍵與 11 項單元／元件／紅光逐像素測試） [important]
