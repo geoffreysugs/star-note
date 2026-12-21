@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.9 尋星路線（從亮星跳星的路線計算與星圖圖示）
+- **核心模組**：
+  - `lib/core/starhop/star_hop_models.dart`（由 `lib/core/starhop/starhop.dart` 匯出）：定義 `HopStar`（含 `fromStarRow` 與目錄代號格式化）、`HopWaypoint`、`HopLeg`（含角距、東偏北位置角 PA、八方位 `SkyCardinal`、折合視野數）、`StarHopConfig`、`StarHopRoute` 及球面幾何 `StarHopGeometry`（以 3D 單位向量 `atan2(|u×v|, u·v)` 計算大圓角距與球面質心，避開 0°/360° 跨越與天極奇點）。
+  - `lib/core/starhop/star_hop_planner.dart`：`StarHopPlanner.plan` 從目標執行單次反向 Dijkstra 尋路，權衡跳星總角距、單步步數成本、是否超出尋星鏡視野與中繼星亮度／Bayer 命名，自動挑選最佳裸眼亮星（預設 ≤3.5 等；稀疏天區依序放寬至 4.5／5.5 等並標記 `anchorRelaxed`，無可達短步時自動放寬步長回退直跳），並輸出切平面星圖中心、涵蓋半徑與周邊目錄星點。
+- **介面與接線**：
+  - `lib/features/starhop/star_hop_canvas.dart`：自繪天文台尋星路線圖，沿用 `FovProjection` 切平面投影（北上東左），繪製目錄星點（由暗到亮依星等縮放）、起點亮星雙黃銅環、中繼星環、目標十字準星、帶方向箭頭與步數編號的路線線段、可切換的尋星鏡視野圈（點擊步驟時高亮該段與起點視野圈）、在地化北／東方位刻度與底左角距比例尺；全數色票取自 `Palette`，紅光模式零綠藍像素。
+  - `lib/features/starhop/star_hop_page.dart`：從 `catalog.sqlite` 載入 ≤6.5 等星點（支援測試注入 `starsLoader`），提供 `1.5°` 低倍目鏡／`5°` 尋星鏡／`7°` 雙筒視野切換與即時重算、視野圈顯示開關、稀疏天區／載入錯誤／無路線提示、起點亮星與總步數帳本，以及可點擊於星圖高亮之逐步跳星明細表。
+  - `lib/features/tonight/target_detail_page.dart`：於「視野模擬」旁新增「尋星路線」入口按鈕（`target-detail-star-hop-button`）。
+  - `lib/l10n/` 三份 ARB 補齊 26 組中英鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - 拿掉顏色只看灰階層次仍清楚（同心細線、雙環起點、準星目標、箭頭與等寬數字分明）；僅使用單一黃銅強調色 `palette.accent`；無裝飾性元素，所有星點、箭頭與比例尺皆來自真實 HYG 星表與球面計算；所有角度與步數採 `IBM Plex Mono` tabular figures；紅光模式經逐像素測試驗證零綠藍像素；360dp 145% 與 1440px 中英皆無溢位。
+- **測試與驗證**：新增 `test/core/starhop/star_hop_planner_test.dart`（12 項單元與真實 `catalog.sqlite` M31／M57／M13 路線測試，含 0°/360° 跨越、天極、稀疏天區與重合星邊界）與 `test/features/starhop/star_hop_page_test.dart`（7 項元件互動、錯誤／空目錄、360dp 145%／1440px 中英響應式與紅光零綠藍逐像素測試）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1277/1277）全過、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — 處理審查 8c0933f（T5.8 視野模擬：拖曳旋轉邊界、目錄位置角 PA、方位在地化與缺設備文案）
 - **問題 1（中）拖曳旋轉導致 `Slider` 超出 `max: 359` 並可能顯示 `360°`**：
   - `lib/features/imaging/fov_simulator_page.dart`：`_setRotation` 嚴格保持 `[0, 360)`、`Slider` 改為 `max: 360`，讀數與無障礙語意改用 `_rotationDeg.round() % 360`，避免 359.5°–359.99° 觸發 assert 或顯示 `360°`。

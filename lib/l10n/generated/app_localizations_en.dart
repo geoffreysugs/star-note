@@ -5250,4 +5250,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fovSimEast => 'E';
+
+  @override
+  String get starHopOpenButton => 'Star-hop';
+
+  @override
+  String get starHopTitle => 'Star-hop';
+
+  @override
+  String get starHopFinderLabel => 'Finder FOV';
+
+  @override
+  String get starHopPresetEyepiece => '1.5° Eyepiece';
+
+  @override
+  String get starHopPresetFinder => '5° Finder';
+
+  @override
+  String get starHopPresetBinocular => '7° Binocular';
+
+  @override
+  String get starHopShowCircles => 'Finder circles';
+
+  @override
+  String get starHopAnchorLabel => 'Starting star';
+
+  @override
+  String get starHopStepsLabel => 'Route';
+
+  @override
+  String starHopStepsValue(int count, String total, String direct) {
+    return '$count hops · $total° total ($direct° direct)';
+  }
+
+  @override
+  String get starHopStepsHeading => 'Step-by-step hops';
+
+  @override
+  String get starHopStepHint =>
+      'Tap any step to highlight that leg and its finder circle on the chart.';
+
+  @override
+  String starHopLegDetail(
+    String direction,
+    String pa,
+    String dist,
+    String fields,
+  ) {
+    return 'Move $direction (PA $pa°) $dist° · ~$fields fields';
+  }
+
+  @override
+  String starHopAnchorRelaxedNotice(String star, String mag) {
+    return 'No star brighter than mag 3.5 lies nearby; starting from $star (mag $mag) instead.';
+  }
+
+  @override
+  String get starHopLoadError =>
+      'Could not load catalog stars. Please try again later.';
+
+  @override
+  String get starHopNoRoute =>
+      'Not enough catalog guide stars in this region to plan a star-hop route.';
+
+  @override
+  String get starHopLoading => 'Planning star-hop route…';
+
+  @override
+  String starHopCanvasSemantics(
+    String anchor,
+    String target,
+    int steps,
+    String total,
+  ) {
+    return 'Star-hop chart from $anchor to $target in $steps hops totaling $total degrees';
+  }
+
+  @override
+  String get starHopCardinalN => 'N';
+
+  @override
+  String get starHopCardinalNE => 'NE';
+
+  @override
+  String get starHopCardinalE => 'E';
+
+  @override
+  String get starHopCardinalSE => 'SE';
+
+  @override
+  String get starHopCardinalS => 'S';
+
+  @override
+  String get starHopCardinalSW => 'SW';
+
+  @override
+  String get starHopCardinalW => 'W';
+
+  @override
+  String get starHopCardinalNW => 'NW';
 }

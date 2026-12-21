@@ -4982,6 +4982,102 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fovSimEast => '東';
+
+  @override
+  String get starHopOpenButton => '尋星路線';
+
+  @override
+  String get starHopTitle => '尋星路線';
+
+  @override
+  String get starHopFinderLabel => '尋星鏡視野';
+
+  @override
+  String get starHopPresetEyepiece => '1.5° 低倍目鏡';
+
+  @override
+  String get starHopPresetFinder => '5° 尋星鏡';
+
+  @override
+  String get starHopPresetBinocular => '7° 雙筒';
+
+  @override
+  String get starHopShowCircles => '顯示視野圈';
+
+  @override
+  String get starHopAnchorLabel => '起點亮星';
+
+  @override
+  String get starHopStepsLabel => '跳星步數';
+
+  @override
+  String starHopStepsValue(int count, String total, String direct) {
+    return '$count 步 · 共 $total°（直線 $direct°）';
+  }
+
+  @override
+  String get starHopStepsHeading => '逐步跳星';
+
+  @override
+  String get starHopStepHint => '點選任一步驟可在星圖上標示該段路線與視野圈。';
+
+  @override
+  String starHopLegDetail(
+    String direction,
+    String pa,
+    String dist,
+    String fields,
+  ) {
+    return '往$direction（方位角 $pa°）移動 $dist° · 約 $fields 個視野';
+  }
+
+  @override
+  String starHopAnchorRelaxedNotice(String star, String mag) {
+    return '目標附近沒有 3.5 等以上的亮星，已改以較暗的 $star（$mag 等）作為起點。';
+  }
+
+  @override
+  String get starHopLoadError => '無法載入星表資料，請稍後再試。';
+
+  @override
+  String get starHopNoRoute => '這片天區缺少可用的目錄參考星，無法規劃跳星路線。';
+
+  @override
+  String get starHopLoading => '正在規劃尋星路線…';
+
+  @override
+  String starHopCanvasSemantics(
+    String anchor,
+    String target,
+    int steps,
+    String total,
+  ) {
+    return '從 $anchor 到 $target 的尋星路線圖，共 $steps 步，總計 $total 度';
+  }
+
+  @override
+  String get starHopCardinalN => '北';
+
+  @override
+  String get starHopCardinalNE => '東北';
+
+  @override
+  String get starHopCardinalE => '東';
+
+  @override
+  String get starHopCardinalSE => '東南';
+
+  @override
+  String get starHopCardinalS => '南';
+
+  @override
+  String get starHopCardinalSW => '西南';
+
+  @override
+  String get starHopCardinalW => '西';
+
+  @override
+  String get starHopCardinalNW => '西北';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9961,4 +10057,100 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get fovSimEast => '東';
+
+  @override
+  String get starHopOpenButton => '尋星路線';
+
+  @override
+  String get starHopTitle => '尋星路線';
+
+  @override
+  String get starHopFinderLabel => '尋星鏡視野';
+
+  @override
+  String get starHopPresetEyepiece => '1.5° 低倍目鏡';
+
+  @override
+  String get starHopPresetFinder => '5° 尋星鏡';
+
+  @override
+  String get starHopPresetBinocular => '7° 雙筒';
+
+  @override
+  String get starHopShowCircles => '顯示視野圈';
+
+  @override
+  String get starHopAnchorLabel => '起點亮星';
+
+  @override
+  String get starHopStepsLabel => '跳星步數';
+
+  @override
+  String starHopStepsValue(int count, String total, String direct) {
+    return '$count 步 · 共 $total°（直線 $direct°）';
+  }
+
+  @override
+  String get starHopStepsHeading => '逐步跳星';
+
+  @override
+  String get starHopStepHint => '點選任一步驟可在星圖上標示該段路線與視野圈。';
+
+  @override
+  String starHopLegDetail(
+    String direction,
+    String pa,
+    String dist,
+    String fields,
+  ) {
+    return '往$direction（方位角 $pa°）移動 $dist° · 約 $fields 個視野';
+  }
+
+  @override
+  String starHopAnchorRelaxedNotice(String star, String mag) {
+    return '目標附近沒有 3.5 等以上的亮星，已改以較暗的 $star（$mag 等）作為起點。';
+  }
+
+  @override
+  String get starHopLoadError => '無法載入星表資料，請稍後再試。';
+
+  @override
+  String get starHopNoRoute => '這片天區缺少可用的目錄參考星，無法規劃跳星路線。';
+
+  @override
+  String get starHopLoading => '正在規劃尋星路線…';
+
+  @override
+  String starHopCanvasSemantics(
+    String anchor,
+    String target,
+    int steps,
+    String total,
+  ) {
+    return '從 $anchor 到 $target 的尋星路線圖，共 $steps 步，總計 $total 度';
+  }
+
+  @override
+  String get starHopCardinalN => '北';
+
+  @override
+  String get starHopCardinalNE => '東北';
+
+  @override
+  String get starHopCardinalE => '東';
+
+  @override
+  String get starHopCardinalSE => '東南';
+
+  @override
+  String get starHopCardinalS => '南';
+
+  @override
+  String get starHopCardinalSW => '西南';
+
+  @override
+  String get starHopCardinalW => '西';
+
+  @override
+  String get starHopCardinalNW => '西北';
 }

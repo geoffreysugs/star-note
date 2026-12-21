@@ -9124,6 +9124,172 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E'**
   String get fovSimEast;
+
+  /// Button on the target detail screen to open the star-hopping route planner.
+  ///
+  /// In en, this message translates to:
+  /// **'Star-hop'**
+  String get starHopOpenButton;
+
+  /// AppBar title prefix for the star-hopping route screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Star-hop'**
+  String get starHopTitle;
+
+  /// Label above the finder field-of-view preset chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Finder FOV'**
+  String get starHopFinderLabel;
+
+  /// Finder FOV preset chip for a wide low-power eyepiece.
+  ///
+  /// In en, this message translates to:
+  /// **'1.5° Eyepiece'**
+  String get starHopPresetEyepiece;
+
+  /// Finder FOV preset chip for a typical 8x50 finder scope.
+  ///
+  /// In en, this message translates to:
+  /// **'5° Finder'**
+  String get starHopPresetFinder;
+
+  /// Finder FOV preset chip for 10x50 binoculars.
+  ///
+  /// In en, this message translates to:
+  /// **'7° Binocular'**
+  String get starHopPresetBinocular;
+
+  /// Toggle button to show or hide finder field-of-view circles on the star-hop chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Finder circles'**
+  String get starHopShowCircles;
+
+  /// Ledger row label for the bright starting anchor star.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting star'**
+  String get starHopAnchorLabel;
+
+  /// Ledger row label for total hop count and angular distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get starHopStepsLabel;
+
+  /// Formatted hop count, total route distance, and direct anchor-to-target distance.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hops · {total}° total ({direct}° direct)'**
+  String starHopStepsValue(int count, String total, String direct);
+
+  /// Section heading above the ordered list of star-hopping legs.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step hops'**
+  String get starHopStepsHeading;
+
+  /// Short usage hint below the step-by-step heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any step to highlight that leg and its finder circle on the chart.'**
+  String get starHopStepHint;
+
+  /// Detail line for a single star-hopping leg showing direction, position angle, angular distance, and finder fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {direction} (PA {pa}°) {dist}° · ~{fields} fields'**
+  String starHopLegDetail(
+    String direction,
+    String pa,
+    String dist,
+    String fields,
+  );
+
+  /// Notice shown in sparse sky regions when the planner relaxes the anchor star magnitude threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'No star brighter than mag 3.5 lies nearby; starting from {star} (mag {mag}) instead.'**
+  String starHopAnchorRelaxedNotice(String star, String mag);
+
+  /// Notice shown when catalog star loading fails on the star-hop screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load catalog stars. Please try again later.'**
+  String get starHopLoadError;
+
+  /// Notice shown when no star-hop route can be computed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough catalog guide stars in this region to plan a star-hop route.'**
+  String get starHopNoRoute;
+
+  /// Loading label while the star-hop route is being computed.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning star-hop route…'**
+  String get starHopLoading;
+
+  /// Accessibility label for the custom-painted star-hop finding chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Star-hop chart from {anchor} to {target} in {steps} hops totaling {total} degrees'**
+  String starHopCanvasSemantics(
+    String anchor,
+    String target,
+    int steps,
+    String total,
+  );
+
+  /// Equatorial cardinal direction North.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get starHopCardinalN;
+
+  /// Equatorial cardinal direction Northeast.
+  ///
+  /// In en, this message translates to:
+  /// **'NE'**
+  String get starHopCardinalNE;
+
+  /// Equatorial cardinal direction East.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get starHopCardinalE;
+
+  /// Equatorial cardinal direction Southeast.
+  ///
+  /// In en, this message translates to:
+  /// **'SE'**
+  String get starHopCardinalSE;
+
+  /// Equatorial cardinal direction South.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get starHopCardinalS;
+
+  /// Equatorial cardinal direction Southwest.
+  ///
+  /// In en, this message translates to:
+  /// **'SW'**
+  String get starHopCardinalSW;
+
+  /// Equatorial cardinal direction West.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get starHopCardinalW;
+
+  /// Equatorial cardinal direction Northwest.
+  ///
+  /// In en, this message translates to:
+  /// **'NW'**
+  String get starHopCardinalNW;
 }
 
 class _AppLocalizationsDelegate

@@ -7187,5 +7187,156 @@
   "fovSimEast": "E",
   "@fovSimEast": {
     "description": "Short east cardinal direction label on the field-of-view chart."
+  },
+  "starHopOpenButton": "Star-hop",
+  "@starHopOpenButton": {
+    "description": "Button on the target detail screen to open the star-hopping route planner."
+  },
+  "starHopTitle": "Star-hop",
+  "@starHopTitle": {
+    "description": "AppBar title prefix for the star-hopping route screen."
+  },
+  "starHopFinderLabel": "Finder FOV",
+  "@starHopFinderLabel": {
+    "description": "Label above the finder field-of-view preset chips."
+  },
+  "starHopPresetEyepiece": "1.5° Eyepiece",
+  "@starHopPresetEyepiece": {
+    "description": "Finder FOV preset chip for a wide low-power eyepiece."
+  },
+  "starHopPresetFinder": "5° Finder",
+  "@starHopPresetFinder": {
+    "description": "Finder FOV preset chip for a typical 8x50 finder scope."
+  },
+  "starHopPresetBinocular": "7° Binocular",
+  "@starHopPresetBinocular": {
+    "description": "Finder FOV preset chip for 10x50 binoculars."
+  },
+  "starHopShowCircles": "Finder circles",
+  "@starHopShowCircles": {
+    "description": "Toggle button to show or hide finder field-of-view circles on the star-hop chart."
+  },
+  "starHopAnchorLabel": "Starting star",
+  "@starHopAnchorLabel": {
+    "description": "Ledger row label for the bright starting anchor star."
+  },
+  "starHopStepsLabel": "Route",
+  "@starHopStepsLabel": {
+    "description": "Ledger row label for total hop count and angular distance."
+  },
+  "starHopStepsValue": "{count} hops · {total}° total ({direct}° direct)",
+  "@starHopStepsValue": {
+    "description": "Formatted hop count, total route distance, and direct anchor-to-target distance.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      },
+      "direct": {
+        "type": "String"
+      }
+    }
+  },
+  "starHopStepsHeading": "Step-by-step hops",
+  "@starHopStepsHeading": {
+    "description": "Section heading above the ordered list of star-hopping legs."
+  },
+  "starHopStepHint": "Tap any step to highlight that leg and its finder circle on the chart.",
+  "@starHopStepHint": {
+    "description": "Short usage hint below the step-by-step heading."
+  },
+  "starHopLegDetail": "Move {direction} (PA {pa}°) {dist}° · ~{fields} fields",
+  "@starHopLegDetail": {
+    "description": "Detail line for a single star-hopping leg showing direction, position angle, angular distance, and finder fields.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "pa": {
+        "type": "String"
+      },
+      "dist": {
+        "type": "String"
+      },
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "starHopAnchorRelaxedNotice": "No star brighter than mag 3.5 lies nearby; starting from {star} (mag {mag}) instead.",
+  "@starHopAnchorRelaxedNotice": {
+    "description": "Notice shown in sparse sky regions when the planner relaxes the anchor star magnitude threshold.",
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "starHopLoadError": "Could not load catalog stars. Please try again later.",
+  "@starHopLoadError": {
+    "description": "Notice shown when catalog star loading fails on the star-hop screen."
+  },
+  "starHopNoRoute": "Not enough catalog guide stars in this region to plan a star-hop route.",
+  "@starHopNoRoute": {
+    "description": "Notice shown when no star-hop route can be computed."
+  },
+  "starHopLoading": "Planning star-hop route…",
+  "@starHopLoading": {
+    "description": "Loading label while the star-hop route is being computed."
+  },
+  "starHopCanvasSemantics": "Star-hop chart from {anchor} to {target} in {steps} hops totaling {total} degrees",
+  "@starHopCanvasSemantics": {
+    "description": "Accessibility label for the custom-painted star-hop finding chart.",
+    "placeholders": {
+      "anchor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "steps": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "starHopCardinalN": "N",
+  "@starHopCardinalN": {
+    "description": "Equatorial cardinal direction North."
+  },
+  "starHopCardinalNE": "NE",
+  "@starHopCardinalNE": {
+    "description": "Equatorial cardinal direction Northeast."
+  },
+  "starHopCardinalE": "E",
+  "@starHopCardinalE": {
+    "description": "Equatorial cardinal direction East."
+  },
+  "starHopCardinalSE": "SE",
+  "@starHopCardinalSE": {
+    "description": "Equatorial cardinal direction Southeast."
+  },
+  "starHopCardinalS": "S",
+  "@starHopCardinalS": {
+    "description": "Equatorial cardinal direction South."
+  },
+  "starHopCardinalSW": "SW",
+  "@starHopCardinalSW": {
+    "description": "Equatorial cardinal direction Southwest."
+  },
+  "starHopCardinalW": "W",
+  "@starHopCardinalW": {
+    "description": "Equatorial cardinal direction West."
+  },
+  "starHopCardinalNW": "NW",
+  "@starHopCardinalNW": {
+    "description": "Equatorial cardinal direction Northwest."
   }
 }

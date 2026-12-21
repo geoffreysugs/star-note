@@ -20,6 +20,7 @@ import '../equipment/equipment_presets_l10n.dart';
 import '../imaging/fov_simulator_page.dart';
 import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
+import '../starhop/star_hop_page.dart';
 import '../tutorials/target_how_to_image_panel.dart';
 import 'tonight_format.dart';
 
@@ -298,6 +299,43 @@ class _TargetDetailBody extends StatelessWidget {
                         ),
                       ),
                       child: Text(l10n.fovSimOpenButton),
+                    ),
+                  if (target.candidate.raHours != null &&
+                      target.candidate.decDeg != null)
+                    OutlinedButton(
+                      key: const ValueKey<String>(
+                        'target-detail-star-hop-button',
+                      ),
+                      onPressed: () {
+                        final CatalogCandidate c = target.candidate;
+                        final String name = TonightFormat.displayName(
+                          c,
+                          l10n,
+                          locale,
+                        );
+                        unawaited(
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => StarHopPage(
+                                targetLabel: name == c.designation
+                                    ? name
+                                    : '${c.designation} $name',
+                                targetRaDeg: c.raHours! * 15.0,
+                                targetDecDeg: c.decDeg!,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: p.rule),
+                        foregroundColor: p.text,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                      ),
+                      child: Text(l10n.starHopOpenButton),
                     ),
                   if (hasAiKey)
                     OutlinedButton(
