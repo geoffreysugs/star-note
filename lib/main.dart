@@ -106,6 +106,7 @@ Future<void> main() async {
                 '${storageDir.path}${Platform.pathSeparator}weather_cache',
               ));
   final OpenMeteoService weather = OpenMeteoService(
+    forecastDays: 14,
     cacheStore: weatherCacheDir == null
         ? MemoryWeatherCacheStore()
         : FileWeatherCacheStore(weatherCacheDir),

@@ -4795,6 +4795,101 @@ class AppLocalizationsZh extends AppLocalizations {
   String minorBodiesDetailDeg(String deg) {
     return '$deg°';
   }
+
+  @override
+  String get bestNightsTitle => '最佳夜晚';
+
+  @override
+  String get bestNightsOpenAction => '最佳夜晚日曆';
+
+  @override
+  String get bestNightsRange7 => '7 晚';
+
+  @override
+  String get bestNightsRange14 => '14 晚';
+
+  @override
+  String get bestNightsTopPick => '近期最佳夜晚';
+
+  @override
+  String get bestNightsWeightsNote =>
+      '綜合評分結合天氣（65%）與月相暗夜（35%）；尚未涵蓋預報的日期僅依月相評分。';
+
+  @override
+  String get bestNightsMoonOnlyNote => '目前沒有天氣預報，僅依月相與暗夜時段評分。';
+
+  @override
+  String get bestNightsMoonOnlyBadge => '僅月相';
+
+  @override
+  String get bestNightsRatingExcellent => '極佳';
+
+  @override
+  String get bestNightsRatingGood => '良好';
+
+  @override
+  String get bestNightsRatingFair => '普通';
+
+  @override
+  String get bestNightsRatingPoor => '偏弱';
+
+  @override
+  String get bestNightsRatingPolarDay => '永晝';
+
+  @override
+  String get bestNightsScoreLabel => '綜合評分';
+
+  @override
+  String get bestNightsMoonScoreLabel => '月相暗夜';
+
+  @override
+  String get bestNightsWeatherScoreLabel => '天氣條件';
+
+  @override
+  String get bestNightsMoonUpLabel => '暗夜月出比例';
+
+  @override
+  String get bestNightsMoonIllumLabel => '月面照度';
+
+  @override
+  String get bestNightsDarkWindowLabel => '暗夜時段';
+
+  @override
+  String bestNightsClearHoursValue(String hours) {
+    return '晴朗約 $hours 小時';
+  }
+
+  @override
+  String bestNightsCloudValue(int pct) {
+    return '雲量 $pct%';
+  }
+
+  @override
+  String get bestNightsOpenTonight => '查看這一晚的清單';
+
+  @override
+  String get bestNightsAllPolarDay => '此期間內目前地點沒有可用的暗夜時段。';
+
+  @override
+  String get bestNightsWeekdayMon => '一';
+
+  @override
+  String get bestNightsWeekdayTue => '二';
+
+  @override
+  String get bestNightsWeekdayWed => '三';
+
+  @override
+  String get bestNightsWeekdayThu => '四';
+
+  @override
+  String get bestNightsWeekdayFri => '五';
+
+  @override
+  String get bestNightsWeekdaySat => '六';
+
+  @override
+  String get bestNightsWeekdaySun => '日';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9587,4 +9682,99 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String minorBodiesDetailDeg(String deg) {
     return '$deg°';
   }
+
+  @override
+  String get bestNightsTitle => '最佳夜晚';
+
+  @override
+  String get bestNightsOpenAction => '最佳夜晚日曆';
+
+  @override
+  String get bestNightsRange7 => '7 晚';
+
+  @override
+  String get bestNightsRange14 => '14 晚';
+
+  @override
+  String get bestNightsTopPick => '近期最佳夜晚';
+
+  @override
+  String get bestNightsWeightsNote =>
+      '綜合評分結合天氣（65%）與月相暗夜（35%）；尚未涵蓋預報的日期僅依月相評分。';
+
+  @override
+  String get bestNightsMoonOnlyNote => '目前沒有天氣預報，僅依月相與暗夜時段評分。';
+
+  @override
+  String get bestNightsMoonOnlyBadge => '僅月相';
+
+  @override
+  String get bestNightsRatingExcellent => '極佳';
+
+  @override
+  String get bestNightsRatingGood => '良好';
+
+  @override
+  String get bestNightsRatingFair => '普通';
+
+  @override
+  String get bestNightsRatingPoor => '偏弱';
+
+  @override
+  String get bestNightsRatingPolarDay => '永晝';
+
+  @override
+  String get bestNightsScoreLabel => '綜合評分';
+
+  @override
+  String get bestNightsMoonScoreLabel => '月相暗夜';
+
+  @override
+  String get bestNightsWeatherScoreLabel => '天氣條件';
+
+  @override
+  String get bestNightsMoonUpLabel => '暗夜月出比例';
+
+  @override
+  String get bestNightsMoonIllumLabel => '月面照度';
+
+  @override
+  String get bestNightsDarkWindowLabel => '暗夜時段';
+
+  @override
+  String bestNightsClearHoursValue(String hours) {
+    return '晴朗約 $hours 小時';
+  }
+
+  @override
+  String bestNightsCloudValue(int pct) {
+    return '雲量 $pct%';
+  }
+
+  @override
+  String get bestNightsOpenTonight => '查看這一晚的清單';
+
+  @override
+  String get bestNightsAllPolarDay => '此期間內目前地點沒有可用的暗夜時段。';
+
+  @override
+  String get bestNightsWeekdayMon => '一';
+
+  @override
+  String get bestNightsWeekdayTue => '二';
+
+  @override
+  String get bestNightsWeekdayWed => '三';
+
+  @override
+  String get bestNightsWeekdayThu => '四';
+
+  @override
+  String get bestNightsWeekdayFri => '五';
+
+  @override
+  String get bestNightsWeekdaySat => '六';
+
+  @override
+  String get bestNightsWeekdaySun => '日';
 }

@@ -8770,6 +8770,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{deg}°'**
   String minorBodiesDetailDeg(String deg);
+
+  /// Title of the Best Nights calendar screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Nights'**
+  String get bestNightsTitle;
+
+  /// Tooltip/label to open the Best Nights calendar from Tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Best nights'**
+  String get bestNightsOpenAction;
+
+  /// Range toggle option for 7 nights.
+  ///
+  /// In en, this message translates to:
+  /// **'7 nights'**
+  String get bestNightsRange7;
+
+  /// Range toggle option for 14 nights.
+  ///
+  /// In en, this message translates to:
+  /// **'14 nights'**
+  String get bestNightsRange14;
+
+  /// Label above the highest-scoring night summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Best upcoming night'**
+  String get bestNightsTopPick;
+
+  /// Plain-language explanation of the Best Nights scoring weights.
+  ///
+  /// In en, this message translates to:
+  /// **'Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.'**
+  String get bestNightsWeightsNote;
+
+  /// Notice shown when no weather forecast is available.
+  ///
+  /// In en, this message translates to:
+  /// **'No weather forecast loaded. Showing lunar darkness scores only.'**
+  String get bestNightsMoonOnlyNote;
+
+  /// Badge indicating a night score does not include weather data.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon only'**
+  String get bestNightsMoonOnlyBadge;
+
+  /// Best night rating for scores >= 75.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get bestNightsRatingExcellent;
+
+  /// Best night rating for scores 55-74.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get bestNightsRatingGood;
+
+  /// Best night rating for scores 35-54.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get bestNightsRatingFair;
+
+  /// Best night rating for scores < 35.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get bestNightsRatingPoor;
+
+  /// Best night rating during polar day.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight sun'**
+  String get bestNightsRatingPolarDay;
+
+  /// Label for combined night score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get bestNightsScoreLabel;
+
+  /// Label for moon darkness sub-score.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon darkness'**
+  String get bestNightsMoonScoreLabel;
+
+  /// Label for weather sub-score.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get bestNightsWeatherScoreLabel;
+
+  /// Label for fraction of the dark window the Moon is above horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon up in dark window'**
+  String get bestNightsMoonUpLabel;
+
+  /// Label for moon illuminated fraction percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon illumination'**
+  String get bestNightsMoonIllumLabel;
+
+  /// Label for the darkest twilight window span.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark window'**
+  String get bestNightsDarkWindowLabel;
+
+  /// Formatted clear hours estimate for one night.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h clear'**
+  String bestNightsClearHoursValue(String hours);
+
+  /// Mean cloud cover percentage for one night.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud {pct}%'**
+  String bestNightsCloudValue(int pct);
+
+  /// Button that jumps TonightPage to the selected evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this night'**
+  String get bestNightsOpenTonight;
+
+  /// Empty/fallback summary when every night is polar day.
+  ///
+  /// In en, this message translates to:
+  /// **'No dark window falls within this range at the current site.'**
+  String get bestNightsAllPolarDay;
+
+  /// Short weekday header for Monday.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get bestNightsWeekdayMon;
+
+  /// Short weekday header for Tuesday.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get bestNightsWeekdayTue;
+
+  /// Short weekday header for Wednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get bestNightsWeekdayWed;
+
+  /// Short weekday header for Thursday.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get bestNightsWeekdayThu;
+
+  /// Short weekday header for Friday.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get bestNightsWeekdayFri;
+
+  /// Short weekday header for Saturday.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get bestNightsWeekdaySat;
+
+  /// Short weekday header for Sunday.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get bestNightsWeekdaySun;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,24 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.6〔簡單〕最佳夜晚日曆（未來 7–14 夜依月相＋天氣打分）
+- **核心計算**：新增 `lib/core/plan/best_nights.dart`（`BestNightRating`、`BestNightEntry`、`BestNightsCalendar`），計算未來 1–14 夜的晨昏暗夜時段、月面照度與暗夜期間月出比例（5 點取樣）得出 0–100 `moonScore`（依天文／航海／民用／白夜給上限，永晝為 0）；當 `WeatherForecast` 涵蓋該晚暗夜時段時呼叫 `WeatherConditions.summarizeNight` 並依天氣 65%＋月相 35% 綜合打分，未涵蓋或離線時自動回退為僅月相評分。
+- **預報天數**：`lib/main.dart` 建立 `OpenMeteoService` 時傳入 `forecastDays: 14`，保持 `OpenMeteoParser.buildUri` 預設值 7 不變以相容既有測試。
+- **介面與接線**：
+  - 新增 `lib/features/tonight/best_nights_page.dart`：7／14 晚切換、天氣手動更新與紅光一鍵切換、近期最佳夜晚黃銅框摘要橫幅、星期一～日對齊之 7 欄細線日曆格（含資料驅動 2px 水平評分條，避免 `LayoutBuilder` 置於 `IntrinsicHeight` 改用 `FractionallySizedBox`）、選中夜晚詳細帳本（暗夜時段、月相／月出比例、雲量／透明度／視寧度／晴朗時數）與「查看這一晚的清單」按鈕（`pop(LocalDate)`）、底部並列比較帳本列。
+  - `lib/features/tonight/tonight_page.dart` 於 `_ContextBar` 日期步進器旁加入日曆圖示按鈕 `tonight-best-nights`，選定日期後直接呼叫 `controller.setDate(picked)`。
+- **多語系**：`lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 新增 26 組 `bestNights*` 鍵並重跑 `flutter gen-l10n`。
+- **測試**：新增 `test/core/plan/best_nights_test.dart`（9 項）與 `test/features/tonight/best_nights_page_test.dart`（6 項，含 7／14 晚切換、選日回傳、離線僅月相提示、360dp 145% 中英無溢位與紅光零綠藍逐像素驗證）。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉色彩後，靠細線格線、字級與 2px 分數條長度仍能區分最佳與一般夜晚。
+  - [x] 僅用黃銅色作為唯一強調色（搭配 `p.good`／`p.signal` 表達條件好壞）。
+  - [x] 無純裝飾元素、無漸層與陰影、無 emoji（月相標記用古典符號 `☽`）。
+  - [x] 日期、評分與數據全部使用等寬 `sn.figures(...)` 對齊。
+  - [x] 紅光模式經 `rawRgba` 逐像素驗證零綠藍通道。
+  - [x] 360dp 145% 特大字級中英雙語皆無溢位，寬螢幕限寬 820px 置中。
+- **驗證**：`flutter gen-l10n`、`dart format`、`flutter analyze` 0 問題、全套件 `flutter test`（1217/1217）全過、`flutter build windows --debug` 成功。
+- **待注意**：無。
+
 ## 2026-12-21 — 處理審查 07efa84（今晚清單近太陽安全警語補齊清晨日出前停止提醒）
 - **問題 1（低）今晚清單近太陽短警語未涵蓋清晨目標**：
   - `lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb` 將 `tonightNearSunWarning` 改為同時涵蓋太陽於地平線下與清晨日出前停止搜尋，與天象頁 `eventsSunSafetyWarning` 保持一致，並重跑 `flutter gen-l10n`：

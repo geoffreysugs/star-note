@@ -43,6 +43,7 @@ import '../shell/app_shell.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
 import '../tutorials/tutorials_page.dart';
+import 'best_nights_page.dart';
 import 'export_dialog.dart';
 import 'natural_query_bar.dart';
 import 'recommendations_page.dart';
@@ -840,6 +841,26 @@ class _TonightBody extends StatelessWidget {
                   onPrev: controller.previousNight,
                   onNext: controller.nextNight,
                   onResetTonight: controller.resetToTonight,
+                  onOpenBestNights: () async {
+                    final LocalDate? picked = await Navigator.of(context)
+                        .push<LocalDate>(
+                          MaterialPageRoute<LocalDate>(
+                            builder: (BuildContext _) => BestNightsPage(
+                              site: site,
+                              startDate: todayLocal,
+                              initialSelectedDate: activeDate,
+                              initialWeatherResult: state.weatherResult,
+                              weatherService: controller.weatherService,
+                              weatherEnabled: controller.hasWeatherService
+                                  ? state.weatherEnabled
+                                  : true,
+                            ),
+                          ),
+                        );
+                    if (picked != null && context.mounted) {
+                      unawaited(controller.setDate(picked));
+                    }
+                  },
                 ),
               ),
             ),
@@ -1096,6 +1117,7 @@ class _ContextBar extends StatelessWidget {
     required this.onPrev,
     required this.onNext,
     required this.onResetTonight,
+    required this.onOpenBestNights,
   });
 
   final ObservingSite site;
@@ -1105,6 +1127,7 @@ class _ContextBar extends StatelessWidget {
   final VoidCallback onPrev;
   final VoidCallback onNext;
   final VoidCallback onResetTonight;
+  final VoidCallback onOpenBestNights;
 
   @override
   Widget build(BuildContext context) {
@@ -1141,6 +1164,13 @@ class _ContextBar extends StatelessWidget {
               tooltip: l10n.tonightNextNight,
               onPressed: onNext,
               icon: const Icon(Icons.chevron_right, size: 20),
+              visualDensity: VisualDensity.compact,
+            ),
+            IconButton(
+              key: const ValueKey<String>('tonight-best-nights'),
+              tooltip: l10n.bestNightsOpenAction,
+              onPressed: onOpenBestNights,
+              icon: const Icon(Icons.calendar_month_outlined, size: 18),
               visualDensity: VisualDensity.compact,
             ),
             if (!isTonight)

@@ -6919,5 +6919,135 @@
         "type": "String"
       }
     }
+  },
+  "bestNightsTitle": "Best Nights",
+  "@bestNightsTitle": {
+    "description": "Title of the Best Nights calendar screen."
+  },
+  "bestNightsOpenAction": "Best nights",
+  "@bestNightsOpenAction": {
+    "description": "Tooltip/label to open the Best Nights calendar from Tonight."
+  },
+  "bestNightsRange7": "7 nights",
+  "@bestNightsRange7": {
+    "description": "Range toggle option for 7 nights."
+  },
+  "bestNightsRange14": "14 nights",
+  "@bestNightsRange14": {
+    "description": "Range toggle option for 14 nights."
+  },
+  "bestNightsTopPick": "Best upcoming night",
+  "@bestNightsTopPick": {
+    "description": "Label above the highest-scoring night summary."
+  },
+  "bestNightsWeightsNote": "Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.",
+  "@bestNightsWeightsNote": {
+    "description": "Plain-language explanation of the Best Nights scoring weights."
+  },
+  "bestNightsMoonOnlyNote": "No weather forecast loaded. Showing lunar darkness scores only.",
+  "@bestNightsMoonOnlyNote": {
+    "description": "Notice shown when no weather forecast is available."
+  },
+  "bestNightsMoonOnlyBadge": "Moon only",
+  "@bestNightsMoonOnlyBadge": {
+    "description": "Badge indicating a night score does not include weather data."
+  },
+  "bestNightsRatingExcellent": "Excellent",
+  "@bestNightsRatingExcellent": {
+    "description": "Best night rating for scores >= 75."
+  },
+  "bestNightsRatingGood": "Good",
+  "@bestNightsRatingGood": {
+    "description": "Best night rating for scores 55-74."
+  },
+  "bestNightsRatingFair": "Fair",
+  "@bestNightsRatingFair": {
+    "description": "Best night rating for scores 35-54."
+  },
+  "bestNightsRatingPoor": "Poor",
+  "@bestNightsRatingPoor": {
+    "description": "Best night rating for scores < 35."
+  },
+  "bestNightsRatingPolarDay": "Midnight sun",
+  "@bestNightsRatingPolarDay": {
+    "description": "Best night rating during polar day."
+  },
+  "bestNightsScoreLabel": "Score",
+  "@bestNightsScoreLabel": {
+    "description": "Label for combined night score."
+  },
+  "bestNightsMoonScoreLabel": "Moon darkness",
+  "@bestNightsMoonScoreLabel": {
+    "description": "Label for moon darkness sub-score."
+  },
+  "bestNightsWeatherScoreLabel": "Weather",
+  "@bestNightsWeatherScoreLabel": {
+    "description": "Label for weather sub-score."
+  },
+  "bestNightsMoonUpLabel": "Moon up in dark window",
+  "@bestNightsMoonUpLabel": {
+    "description": "Label for fraction of the dark window the Moon is above horizon."
+  },
+  "bestNightsMoonIllumLabel": "Moon illumination",
+  "@bestNightsMoonIllumLabel": {
+    "description": "Label for moon illuminated fraction percentage."
+  },
+  "bestNightsDarkWindowLabel": "Dark window",
+  "@bestNightsDarkWindowLabel": {
+    "description": "Label for the darkest twilight window span."
+  },
+  "bestNightsClearHoursValue": "{hours} h clear",
+  "@bestNightsClearHoursValue": {
+    "description": "Formatted clear hours estimate for one night.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "bestNightsCloudValue": "Cloud {pct}%",
+  "@bestNightsCloudValue": {
+    "description": "Mean cloud cover percentage for one night.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "bestNightsOpenTonight": "Open this night",
+  "@bestNightsOpenTonight": {
+    "description": "Button that jumps TonightPage to the selected evening."
+  },
+  "bestNightsAllPolarDay": "No dark window falls within this range at the current site.",
+  "@bestNightsAllPolarDay": {
+    "description": "Empty/fallback summary when every night is polar day."
+  },
+  "bestNightsWeekdayMon": "M",
+  "@bestNightsWeekdayMon": {
+    "description": "Short weekday header for Monday."
+  },
+  "bestNightsWeekdayTue": "T",
+  "@bestNightsWeekdayTue": {
+    "description": "Short weekday header for Tuesday."
+  },
+  "bestNightsWeekdayWed": "W",
+  "@bestNightsWeekdayWed": {
+    "description": "Short weekday header for Wednesday."
+  },
+  "bestNightsWeekdayThu": "T",
+  "@bestNightsWeekdayThu": {
+    "description": "Short weekday header for Thursday."
+  },
+  "bestNightsWeekdayFri": "F",
+  "@bestNightsWeekdayFri": {
+    "description": "Short weekday header for Friday."
+  },
+  "bestNightsWeekdaySat": "S",
+  "@bestNightsWeekdaySat": {
+    "description": "Short weekday header for Saturday."
+  },
+  "bestNightsWeekdaySun": "S",
+  "@bestNightsWeekdaySun": {
+    "description": "Short weekday header for Sunday."
   }
 }

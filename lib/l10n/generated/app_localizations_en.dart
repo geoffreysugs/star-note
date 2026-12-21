@@ -5058,4 +5058,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String minorBodiesDetailDeg(String deg) {
     return '$deg°';
   }
+
+  @override
+  String get bestNightsTitle => 'Best Nights';
+
+  @override
+  String get bestNightsOpenAction => 'Best nights';
+
+  @override
+  String get bestNightsRange7 => '7 nights';
+
+  @override
+  String get bestNightsRange14 => '14 nights';
+
+  @override
+  String get bestNightsTopPick => 'Best upcoming night';
+
+  @override
+  String get bestNightsWeightsNote =>
+      'Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.';
+
+  @override
+  String get bestNightsMoonOnlyNote =>
+      'No weather forecast loaded. Showing lunar darkness scores only.';
+
+  @override
+  String get bestNightsMoonOnlyBadge => 'Moon only';
+
+  @override
+  String get bestNightsRatingExcellent => 'Excellent';
+
+  @override
+  String get bestNightsRatingGood => 'Good';
+
+  @override
+  String get bestNightsRatingFair => 'Fair';
+
+  @override
+  String get bestNightsRatingPoor => 'Poor';
+
+  @override
+  String get bestNightsRatingPolarDay => 'Midnight sun';
+
+  @override
+  String get bestNightsScoreLabel => 'Score';
+
+  @override
+  String get bestNightsMoonScoreLabel => 'Moon darkness';
+
+  @override
+  String get bestNightsWeatherScoreLabel => 'Weather';
+
+  @override
+  String get bestNightsMoonUpLabel => 'Moon up in dark window';
+
+  @override
+  String get bestNightsMoonIllumLabel => 'Moon illumination';
+
+  @override
+  String get bestNightsDarkWindowLabel => 'Dark window';
+
+  @override
+  String bestNightsClearHoursValue(String hours) {
+    return '$hours h clear';
+  }
+
+  @override
+  String bestNightsCloudValue(int pct) {
+    return 'Cloud $pct%';
+  }
+
+  @override
+  String get bestNightsOpenTonight => 'Open this night';
+
+  @override
+  String get bestNightsAllPolarDay =>
+      'No dark window falls within this range at the current site.';
+
+  @override
+  String get bestNightsWeekdayMon => 'M';
+
+  @override
+  String get bestNightsWeekdayTue => 'T';
+
+  @override
+  String get bestNightsWeekdayWed => 'W';
+
+  @override
+  String get bestNightsWeekdayThu => 'T';
+
+  @override
+  String get bestNightsWeekdayFri => 'F';
+
+  @override
+  String get bestNightsWeekdaySat => 'S';
+
+  @override
+  String get bestNightsWeekdaySun => 'S';
 }
