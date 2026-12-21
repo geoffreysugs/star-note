@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 f926ed6（T5.10 銀河指南：月光權重與評等上限、方位在地化、光害查詢與 Skyfield 對照測試）
+- **問題 1（中）評等幾乎不看月相**：
+  - `lib/core/plan/milky_way.dart`：`MilkyWayCoreWindow` 新增 `double meanMoonlight`（時段內月亮在地平線上時取 `moonIllumination`、地平線下為 `0.0` 之平均值），於 `_extractBestCoreWindow` 計算。
+  - `_rateNight` 將月光分數改為 `(1.0 - coreWindow.meanMoonlight).clamp(0.0, 1.0) * 30.0`，並加上評等上限：`meanMoonlight >= 0.8` 最高 `poor`、`meanMoonlight >= 0.5` 最高 `fair`。
+  - 順手為 `coreTransitUtc`／`coreTransitAltDeg` 補上三點拋物線內插，使 10 分鐘取樣下中天時刻與仰角精度達數秒與 0.01°。
+- **問題 2（低）方位文字寫死英文縮寫**：
+  - `lib/features/events/milky_way_page.dart`：`_formatAz` 改用現有 l10n 鍵 `compassN`～`compassNW`（與 `horizon_editor_page.dart` 一致），中文介面顯示「東南方」等在地化方位。
+- **問題 3（低）實際 App 未查詢光害資料**：
+  - `lib/features/events/milky_way_page.dart`：未傳入 `skyBrightness` 時改由 `SkyGlowAtlas.openAsset()` 非同步查詢目前地點光害並快取 `Future<SkyGlowAtlas>`，載入前先以 `null` 計算、查到後重算並 `setState`，換地點或座標變更時重查、失敗靜默維持 `null`；新增 `@visibleForTesting` `skyBrightnessLoader` 供元件測試注入。
+- **問題 4（低）缺少核心升落外部對照測試**：
+  - 新增 `tool/astro_reference/generate_milky_way.py`（Skyfield + JPL DE421，標準大氣折射，0° 視地平線），計算台北與雪梨 2026-07-14 銀心升起／中天／落下時刻與方位／仰角參考值。
+- **測試與驗證**：
+  - `test/core/plan/milky_way_test.dart` 新增 4 項單元測試（台北 2026-07-29 滿月夜上限 `poor`、2026-07-16 細眉月不低於新月夜一級以上、台北與雪梨 2026-07-14 對照 Skyfield DE421 升落中天 ±3 分鐘／方位 ±1°／仰角 ±0.2°）。
+  - `test/features/events/milky_way_page_test.dart` 驗證繁中介面含「東南方」且不含 `(SE)`／`（SE）`，並新增 `skyBrightnessLoader` 回傳 Bortle 8 顯示警示與失敗靜默降級 2 項元件測試。
+  - `dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1302/1302）全過、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — 處理審查 4a42266（尋星路線因亮星過低放寬星等時的專用提示）
 - **問題 1（低）因為亮星太低而放寬星等時，「附近沒有亮星」提示與事實不符**：
   - `lib/core/starhop/star_hop_models.dart`：`StarHopRoute` 新增 `bool anchorRelaxedForAltitude`（預設 `false`）。

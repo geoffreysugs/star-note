@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/data/sky_glow_atlas.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/plan/milky_way.dart';
@@ -24,11 +25,18 @@ class MilkyWayPage extends StatefulWidget {
     this.now,
     this.initialDate,
     this.skyBrightness,
+    @visibleForTesting this.skyBrightnessLoader,
   });
 
   final DateTime? now;
   final LocalDate? initialDate;
   final SkyBrightness? skyBrightness;
+
+  /// Optional test hook overriding [SkyGlowAtlas] lookup when
+  /// [skyBrightness] is not supplied directly.
+  @visibleForTesting
+  final Future<SkyBrightness?> Function(ObservingSite site)?
+  skyBrightnessLoader;
 
   @override
   State<MilkyWayPage> createState() => _MilkyWayPageState();
@@ -41,7 +49,14 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
   MilkyWayNightPlan? _nightPlan;
   List<MilkyWayMonthSummary> _yearOverview = const <MilkyWayMonthSummary>[];
 
+  Future<SkyGlowAtlas>? _atlasFuture;
+  SkyBrightness? _loadedSkyBrightness;
+  String? _skyBrightnessSiteKey;
+  int _skyLoadGeneration = 0;
+
   DateTime get _nowUtc => (widget.now ?? DateTime.now()).toUtc();
+  SkyBrightness? get _effectiveSkyBrightness =>
+      widget.skyBrightness ?? _loadedSkyBrightness;
 
   @override
   void didChangeDependencies() {
@@ -53,6 +68,25 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
       _sites!.addListener(_onSiteChanged);
     }
     _recomputeIfNeeded();
+  }
+
+  @override
+  void didUpdateWidget(covariant MilkyWayPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final bool brightnessChanged =
+        oldWidget.skyBrightness != widget.skyBrightness;
+    final bool loaderChanged =
+        oldWidget.skyBrightnessLoader != widget.skyBrightnessLoader;
+    if (brightnessChanged || loaderChanged) {
+      if (widget.skyBrightness != null) {
+        _loadedSkyBrightness = null;
+        _skyBrightnessSiteKey = null;
+        _skyLoadGeneration++;
+      } else {
+        _skyBrightnessSiteKey = null;
+      }
+      _recomputeIfNeeded(forceNight: true, forceYear: true);
+    }
   }
 
   @override
@@ -68,9 +102,42 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
   String _zoneOf(ObservingSite site) =>
       TimeZoneRules.isKnown(site.timeZoneId) ? site.timeZoneId : 'Etc/UTC';
 
-  void _recomputeIfNeeded({bool forceYear = false}) {
+  String _siteSkyKey(ObservingSite site) =>
+      '${site.id}:${site.latitudeDeg.toStringAsFixed(5)}:${site.longitudeDeg.toStringAsFixed(5)}';
+
+  Future<void> _loadSkyBrightness(ObservingSite site, int generation) async {
+    SkyBrightness? loaded;
+    try {
+      if (widget.skyBrightnessLoader != null) {
+        loaded = await widget.skyBrightnessLoader!(site);
+      } else {
+        final SkyGlowAtlas atlas = await (_atlasFuture ??=
+            SkyGlowAtlas.openAsset());
+        loaded = atlas.sample(site.latitudeDeg, site.longitudeDeg).brightness;
+      }
+    } on Object {
+      if (widget.skyBrightnessLoader == null) {
+        _atlasFuture = null;
+      }
+      return;
+    }
+    if (!mounted ||
+        generation != _skyLoadGeneration ||
+        widget.skyBrightness != null) {
+      return;
+    }
+    _loadedSkyBrightness = loaded;
+    if (loaded != null) {
+      _recomputeIfNeeded(forceNight: true, forceYear: true);
+    }
+  }
+
+  void _recomputeIfNeeded({bool forceNight = false, bool forceYear = false}) {
     final ObservingSite? site = _sites?.value.selected;
     if (site == null) {
+      _loadedSkyBrightness = null;
+      _skyBrightnessSiteKey = null;
+      _skyLoadGeneration++;
       if (_nightPlan != null || _yearOverview.isNotEmpty) {
         setState(() {
           _nightPlan = null;
@@ -81,6 +148,16 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
       return;
     }
 
+    if (widget.skyBrightness == null) {
+      final String skyKey = _siteSkyKey(site);
+      if (_skyBrightnessSiteKey != skyKey) {
+        _skyBrightnessSiteKey = skyKey;
+        _loadedSkyBrightness = null;
+        final int gen = ++_skyLoadGeneration;
+        unawaited(_loadSkyBrightness(site, gen));
+      }
+    }
+
     final String zoneId = _zoneOf(site);
     final LocalDate date =
         _selectedDate ??
@@ -88,7 +165,8 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
         LocalDate.forObservingInstant(_nowUtc, zoneId);
     final bool siteChanged = _loadedSiteId != site.id;
 
-    if (!forceYear &&
+    if (!forceNight &&
+        !forceYear &&
         !siteChanged &&
         _nightPlan != null &&
         _nightPlan!.date == date) {
@@ -98,17 +176,18 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
     _selectedDate = date;
     _loadedSiteId = site.id;
 
+    final SkyBrightness? skyBrightness = _effectiveSkyBrightness;
     final MilkyWayNightPlan plan = MilkyWayGuide.computeNight(
       site,
       date,
-      skyBrightness: widget.skyBrightness,
+      skyBrightness: skyBrightness,
     );
     final List<MilkyWayMonthSummary> overview =
         (forceYear || siteChanged || _yearOverview.isEmpty)
         ? MilkyWayGuide.computeYearOverview(
             site,
             LocalDate(date.year, date.month, 1),
-            skyBrightness: widget.skyBrightness,
+            skyBrightness: skyBrightness,
           )
         : _yearOverview;
 
@@ -761,16 +840,16 @@ String _formatTime(DateTime utc, String zoneId) {
 }
 
 String _formatAz(AppLocalizations l10n, double azDeg) {
-  const List<String> dirs = <String>[
-    'N',
-    'NE',
-    'E',
-    'SE',
-    'S',
-    'SW',
-    'W',
-    'NW',
-  ];
   final int idx = (((azDeg % 360) + 360) % 360 / 45.0).round() % 8;
-  return l10n.milkyWayAzFormat(azDeg.round().toString(), dirs[idx]);
+  final String dir = switch (idx) {
+    0 => l10n.compassN,
+    1 => l10n.compassNE,
+    2 => l10n.compassE,
+    3 => l10n.compassSE,
+    4 => l10n.compassS,
+    5 => l10n.compassSW,
+    6 => l10n.compassW,
+    _ => l10n.compassNW,
+  };
+  return l10n.milkyWayAzFormat(azDeg.round().toString(), dir);
 }

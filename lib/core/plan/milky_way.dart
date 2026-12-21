@@ -119,6 +119,7 @@ class MilkyWayCoreWindow {
     required this.peakAltDeg,
     required this.peakAzDeg,
     required this.moonBelowHorizonFraction,
+    required this.meanMoonlight,
     required this.minMoonSeparationDeg,
   });
 
@@ -130,6 +131,10 @@ class MilkyWayCoreWindow {
 
   /// Fraction (0–1) of the window during which the Moon is below the horizon.
   final double moonBelowHorizonFraction;
+
+  /// Mean effective moonlight (0–1) across the window, counting each sample as
+  /// `moonIllumination` when the Moon is above the horizon and `0` otherwise.
+  final double meanMoonlight;
 
   /// Closest angular separation between the Moon and core while the Moon is up.
   final double minMoonSeparationDeg;
@@ -313,6 +318,7 @@ abstract final class MilkyWayGuide {
     final List<MilkyWaySample> samples = <MilkyWaySample>[];
 
     double maxCoreAlt = -90.0;
+    int peakIndex = -1;
     DateTime? transitUtc;
     DateTime? riseUtc;
     double? riseAz;
@@ -385,6 +391,7 @@ abstract final class MilkyWayGuide {
 
       if (coreAlt > maxCoreAlt) {
         maxCoreAlt = coreAlt;
+        peakIndex = samples.length - 1;
         transitUtc = t;
       }
 
@@ -409,6 +416,23 @@ abstract final class MilkyWayGuide {
         }
       }
       prev = sample;
+    }
+
+    if (peakIndex > 0 && peakIndex < samples.length - 1) {
+      final MilkyWaySample a = samples[peakIndex - 1];
+      final MilkyWaySample b = samples[peakIndex];
+      final MilkyWaySample c = samples[peakIndex + 1];
+      final double denom = a.coreAltDeg - 2.0 * b.coreAltDeg + c.coreAltDeg;
+      if (denom < -1e-12) {
+        final double delta = (0.5 * (a.coreAltDeg - c.coreAltDeg) / denom)
+            .clamp(-0.5, 0.5);
+        final int dtMs = c.timeUtc.difference(b.timeUtc).inMilliseconds;
+        transitUtc = b.timeUtc.add(
+          Duration(milliseconds: (dtMs * delta).round()),
+        );
+        maxCoreAlt =
+            b.coreAltDeg - 0.25 * (a.coreAltDeg - c.coreAltDeg) * delta;
+      }
     }
 
     final bool neverRises = maxCoreAlt < 0.0;
@@ -611,6 +635,7 @@ abstract final class MilkyWayGuide {
 
     MilkyWaySample peak = bestRun.first;
     int moonBelowCount = 0;
+    double moonlightSum = 0.0;
     double minMoonSep = 180.0;
     for (final MilkyWaySample s in bestRun) {
       if (s.coreAltDeg > peak.coreAltDeg) {
@@ -618,8 +643,11 @@ abstract final class MilkyWayGuide {
       }
       if (s.moonAltDeg <= 0.0) {
         moonBelowCount++;
-      } else if (s.moonSeparationDeg < minMoonSep) {
-        minMoonSep = s.moonSeparationDeg;
+      } else {
+        moonlightSum += s.moonIllumination;
+        if (s.moonSeparationDeg < minMoonSep) {
+          minMoonSep = s.moonSeparationDeg;
+        }
       }
     }
 
@@ -630,6 +658,7 @@ abstract final class MilkyWayGuide {
       peakAltDeg: peak.coreAltDeg,
       peakAzDeg: peak.coreAzDeg,
       moonBelowHorizonFraction: moonBelowCount / bestRun.length,
+      meanMoonlight: (moonlightSum / bestRun.length).clamp(0.0, 1.0),
       minMoonSeparationDeg: moonBelowCount == bestRun.length
           ? 180.0
           : minMoonSep,
@@ -705,7 +734,7 @@ abstract final class MilkyWayGuide {
     final double hours = coreWindow.duration.inMinutes / 60.0;
     score += (hours / 4.0).clamp(0.0, 1.0) * 35.0;
     score += ((coreWindow.peakAltDeg - 10.0) / 35.0).clamp(0.0, 1.0) * 25.0;
-    score += coreWindow.moonBelowHorizonFraction * 30.0;
+    score += (1.0 - coreWindow.meanMoonlight).clamp(0.0, 1.0) * 30.0;
     if (darkness == Darkness.astronomical) {
       score += 10.0;
     } else if (darkness == Darkness.nautical) {
@@ -718,12 +747,20 @@ abstract final class MilkyWayGuide {
         score -= 10.0;
       }
     }
-    return switch (score) {
+    MilkyWayRating rating = switch (score) {
       >= 75 => MilkyWayRating.excellent,
       >= 55 => MilkyWayRating.good,
       >= 35 => MilkyWayRating.fair,
       _ => MilkyWayRating.poor,
     };
+    if (coreWindow.meanMoonlight >= 0.8 &&
+        rating.index < MilkyWayRating.poor.index) {
+      rating = MilkyWayRating.poor;
+    } else if (coreWindow.meanMoonlight >= 0.5 &&
+        rating.index < MilkyWayRating.fair.index) {
+      rating = MilkyWayRating.fair;
+    }
+    return rating;
   }
 }
 

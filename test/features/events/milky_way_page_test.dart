@@ -31,6 +31,9 @@ Future<void> _pumpPage(
   required Size size,
   double textScale = 1.0,
   GlobalKey? boundaryKey,
+  SkyBrightness? skyBrightness,
+  bool omitSkyBrightness = false,
+  Future<SkyBrightness?> Function(ObservingSite site)? skyBrightnessLoader,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
@@ -55,7 +58,10 @@ Future<void> _pumpPage(
   Widget child = MilkyWayPage(
     now: DateTime.utc(2026, 7, 14, 12),
     initialDate: const LocalDate(2026, 7, 14),
-    skyBrightness: SkyBrightness.fromBortle(3),
+    skyBrightness: omitSkyBrightness
+        ? null
+        : (skyBrightness ?? SkyBrightness.fromBortle(3)),
+    skyBrightnessLoader: skyBrightnessLoader,
   );
   if (boundaryKey != null) {
     child = RepaintBoundary(key: boundaryKey, child: child);
@@ -92,6 +98,44 @@ void main() {
 
     expect(find.text('銀河指南'), findsOneWidget);
     expect(find.text('2026-07-14'), findsOneWidget);
+    expect(find.textContaining('東南方'), findsAtLeastNWidgets(1));
+    expect(find.textContaining('(SE)'), findsNothing);
+    expect(find.textContaining('（SE）'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('loads Bortle class via skyBrightnessLoader and shows warning', (
+    WidgetTester tester,
+  ) async {
+    await _pumpPage(
+      tester,
+      locale: const Locale('zh', 'TW'),
+      appearance: Appearance.night,
+      size: const Size(390, 844),
+      omitSkyBrightness: true,
+      skyBrightnessLoader: (ObservingSite _) async =>
+          SkyBrightness.fromBortle(8),
+    );
+
+    expect(find.textContaining('Bortle 8'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('falls back cleanly when skyBrightnessLoader fails', (
+    WidgetTester tester,
+  ) async {
+    await _pumpPage(
+      tester,
+      locale: const Locale('en'),
+      appearance: Appearance.night,
+      size: const Size(390, 844),
+      omitSkyBrightness: true,
+      skyBrightnessLoader: (ObservingSite _) async =>
+          throw StateError('atlas unavailable'),
+    );
+
+    expect(find.text('Milky Way Guide'), findsOneWidget);
+    expect(find.textContaining('Bortle'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

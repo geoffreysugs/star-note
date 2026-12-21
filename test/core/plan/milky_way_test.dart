@@ -1,3 +1,7 @@
+// Reference rise/transit/set times, azimuths, and transit altitudes below were
+// generated with Skyfield + JPL DE421 (standard atmospheric refraction, 0°
+// apparent horizon) via:
+//   tool/.venv/Scripts/python tool/astro_reference/generate_milky_way.py
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/geo/horizon_profile.dart';
@@ -183,6 +187,103 @@ void main() {
       expect(spring.archWindow, isNotNull);
       expect(spring.archWindow!.score, greaterThanOrEqualTo(45));
       expect(spring.archWindow!.direction, MilkyWayArchDirection.rising);
+    });
+
+    test('full moon night caps rating to fair or worse', () {
+      // 2026-07-29 is full moon (~100% illumination) up throughout the core window.
+      final MilkyWayNightPlan fullMoon = MilkyWayGuide.computeNight(
+        taipei,
+        const LocalDate(2026, 7, 29),
+        skyBrightness: SkyBrightness.fromBortle(3),
+      );
+      expect(fullMoon.coreDarkWindow, isNotNull);
+      expect(fullMoon.coreDarkWindow!.meanMoonlight, greaterThanOrEqualTo(0.8));
+      expect(
+        fullMoon.rating.index,
+        greaterThanOrEqualTo(MilkyWayRating.fair.index),
+      );
+      expect(fullMoon.rating, MilkyWayRating.poor);
+    });
+
+    test('thin crescent setting early rates within one grade of same-month new moon', () {
+      final MilkyWayNightPlan newMoon = MilkyWayGuide.computeNight(
+        taipei,
+        const LocalDate(2026, 7, 14),
+        skyBrightness: SkyBrightness.fromBortle(3),
+      );
+      // 2026-07-16 is a ~7% waxing crescent that sets early in the evening.
+      final MilkyWayNightPlan crescent = MilkyWayGuide.computeNight(
+        taipei,
+        const LocalDate(2026, 7, 16),
+        skyBrightness: SkyBrightness.fromBortle(3),
+      );
+      expect(newMoon.coreDarkWindow, isNotNull);
+      expect(crescent.coreDarkWindow, isNotNull);
+      expect(crescent.coreDarkWindow!.meanMoonlight, lessThan(0.1));
+      expect(
+        crescent.rating.index,
+        lessThanOrEqualTo(newMoon.rating.index + 1),
+      );
+    });
+
+    test('Taipei 2026-07-14 core rise/transit/set matches Skyfield DE421', () {
+      final MilkyWayNightPlan plan = MilkyWayGuide.computeNight(
+        taipei,
+        const LocalDate(2026, 7, 14),
+      );
+      expect(plan.coreRiseUtc, isNotNull);
+      expect(plan.coreTransitUtc, isNotNull);
+      expect(plan.coreSetUtc, isNotNull);
+
+      final DateTime refRise = DateTime.utc(2026, 7, 14, 9, 9, 10);
+      final DateTime refTransit = DateTime.utc(2026, 7, 14, 14, 11, 17);
+      final DateTime refSet = DateTime.utc(2026, 7, 14, 19, 13, 23);
+
+      expect(
+        plan.coreRiseUtc!.difference(refRise).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreRiseAzDeg, closeTo(122.056, 1.0));
+      expect(
+        plan.coreTransitUtc!.difference(refTransit).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreTransitAltDeg, closeTo(35.971, 0.2));
+      expect(
+        plan.coreSetUtc!.difference(refSet).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreSetAzDeg, closeTo(237.944, 1.0));
+    });
+
+    test('Sydney 2026-07-14 core rise/transit/set matches Skyfield DE421', () {
+      final MilkyWayNightPlan plan = MilkyWayGuide.computeNight(
+        sydney,
+        const LocalDate(2026, 7, 14),
+      );
+      expect(plan.coreRiseUtc, isNotNull);
+      expect(plan.coreTransitUtc, isNotNull);
+      expect(plan.coreSetUtc, isNotNull);
+
+      final DateTime refRise = DateTime.utc(2026, 7, 14, 4, 43, 24);
+      final DateTime refTransit = DateTime.utc(2026, 7, 14, 12, 13, 2);
+      final DateTime refSet = DateTime.utc(2026, 7, 14, 19, 42, 39);
+
+      expect(
+        plan.coreRiseUtc!.difference(refRise).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreRiseAzDeg, closeTo(126.227, 1.0));
+      expect(
+        plan.coreTransitUtc!.difference(refTransit).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreTransitAltDeg, closeTo(85.152, 0.2));
+      expect(
+        plan.coreSetUtc!.difference(refSet).inSeconds.abs(),
+        lessThanOrEqualTo(180),
+      );
+      expect(plan.coreSetAzDeg, closeTo(233.773, 1.0));
     });
   });
 }
