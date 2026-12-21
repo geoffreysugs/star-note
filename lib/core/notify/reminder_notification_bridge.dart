@@ -35,10 +35,7 @@ class NotificationDispatchResult {
 /// Bridges [ReminderEngine] output to a [SystemNotificationDispatcher] with
 /// persistent ID-based deduplication.
 class ReminderNotificationBridge {
-  ReminderNotificationBridge({
-    required this._dispatcher,
-    required this._store,
-  });
+  ReminderNotificationBridge({required this._dispatcher, required this._store});
 
   final SystemNotificationDispatcher _dispatcher;
   final ReminderStore _store;

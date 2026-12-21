@@ -52,7 +52,9 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.byKey(const ValueKey<String>('reminder-system-notifications-switch')),
+      find.byKey(
+        const ValueKey<String>('reminder-system-notifications-switch'),
+      ),
       findsNothing,
     );
     expect(
