@@ -82,6 +82,7 @@ class AccountController extends ChangeNotifier {
   bool _googleSignInPending = false;
   bool _disposed = false;
   Completer<void>? _googleCancelCompleter;
+  Future<AccountResult<AuthSession>>? _pendingRefresh;
   AccountFeedback? _feedback;
 
   void _safeNotify() {
@@ -320,29 +321,60 @@ class AccountController extends ChangeNotifier {
   }
 
   /// Ensures the active session has a fresh ID token, refreshing if needed.
-  Future<AccountResult<AuthSession>> ensureFreshSession() async {
+  ///
+  /// Concurrent calls while a refresh is already in flight share the same
+  /// request. Transient errors (such as being offline) keep the existing
+  /// session intact without surfacing an error banner.
+  Future<AccountResult<AuthSession>> ensureFreshSession() {
     final AuthSession? current = _session;
     if (current == null) {
-      return const AccountFailure<AuthSession>(
-        AccountError(AccountErrorCode.sessionExpired),
+      return Future<AccountResult<AuthSession>>.value(
+        const AccountFailure<AuthSession>(
+          AccountError(AccountErrorCode.sessionExpired),
+        ),
       );
     }
     if (!current.isExpiredAt(_nowUtc())) {
-      return AccountSuccess<AuthSession>(current);
+      return Future<AccountResult<AuthSession>>.value(
+        AccountSuccess<AuthSession>(current),
+      );
     }
+    final Future<AccountResult<AuthSession>>? existing = _pendingRefresh;
+    if (existing != null) {
+      return existing;
+    }
+    late final Future<AccountResult<AuthSession>> pending;
+    pending = _runSessionRefresh(current).whenComplete(() {
+      if (identical(_pendingRefresh, pending)) {
+        _pendingRefresh = null;
+      }
+    });
+    _pendingRefresh = pending;
+    return pending;
+  }
+
+  Future<AccountResult<AuthSession>> _runSessionRefresh(
+    AuthSession current,
+  ) async {
     final AccountResult<AuthSession> refreshed = await _service.refreshSession(
       current,
     );
+    if (_disposed ||
+        _session == null ||
+        _session!.user.uid != current.user.uid) {
+      return refreshed;
+    }
     switch (refreshed) {
       case AccountSuccess<AuthSession>(:final AuthSession value):
         _session = value;
-        notifyListeners();
+        _safeNotify();
         return refreshed;
       case AccountFailure<AuthSession>(:final AccountError error):
-        if (error.code == AccountErrorCode.sessionExpired) {
+        if (error.code == AccountErrorCode.sessionExpired ||
+            error.code == AccountErrorCode.userDisabled) {
           _session = null;
           _feedback = AccountFeedback.error(error);
-          notifyListeners();
+          _safeNotify();
         }
         return refreshed;
     }

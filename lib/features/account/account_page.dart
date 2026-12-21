@@ -29,6 +29,26 @@ class _AccountPageState extends State<AccountPage> {
 
   _AuthFormMode _mode = _AuthFormMode.signIn;
   bool _obscurePassword = true;
+  AccountController? _refreshCheckedController;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final AccountController controller = AccountScope.of(context);
+    if (!identical(_refreshCheckedController, controller)) {
+      _refreshCheckedController = controller;
+      if (controller.isSessionRefreshPending) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) {
+            return;
+          }
+          if (controller.isSessionRefreshPending) {
+            unawaited(controller.ensureFreshSession());
+          }
+        });
+      }
+    }
+  }
 
   @override
   void dispose() {

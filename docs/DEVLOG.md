@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 939164c（帳號頁開啟時自動背景更新過期登入狀態）
+- **問題 1（低）帳號頁「離線中，連上網路後會自動更新登入狀態」與實際行為一致（採建議 A）**：
+  - `lib/features/account/account_page.dart`：於 `_AccountPageState.didChangeDependencies` 追蹤所屬 `AccountController`，若 `isSessionRefreshPending` 為 true，於 post-frame callback 在背景呼叫一次 `controller.ensureFreshSession()`；連網時自動更新權杖並消除離線提示，真正離線時則靜默保留工作階段與提示。
+  - `lib/features/account/account_controller.dart`：`ensureFreshSession()` 新增並發去重（`_pendingRefresh`）、改用 `_safeNotify()` 避免釋放後通知、過濾背景更新期間已登出或切換帳號之競態結果，並對 `userDisabled` 與 `sessionExpired` 一致清除工作階段；暫時性網路錯誤仍維持既有工作階段且不顯示錯誤橫幅。
+- **測試與驗證**：於 `test/features/account/account_page_test.dart` 新增 `opening AccountPage refreshes expired session in background and clears offline notice`（第一次 `load()` 丟 `SocketException` 顯示 `account-offline-refresh-pending`，開啟帳號頁後第二次刷新成功並消除提示且無錯誤橫幅）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1389/1389）全過、`flutter build windows --debug` 成功。
+- **待注意**：尚有一份待處理審查 `docs/reviews/2026-12-21-c343626.md`（下一輪處理）。
+
 ## 2026-12-21 — 完成 T3.8a：Firestore REST 遠端實作與安全規則草稿
 - **Firestore REST API v1 遠端實作**（`lib/core/sync/firestore_sync_remote.dart`，由 `lib/core/sync/sync.dart` 匯出）：
   - 新增 `FirestoreSyncRemote` 實作 `SyncRemote` 介面，搭配可注入之 `FirestoreHttpTransport` 與生產環境 `DartIoFirestoreTransport`（嚴格強制 `https://`、禁止 `userInfo`、停用 HTTP 重導向 `followRedirects = false`、明確連線／請求逾時與 4 MiB 回應大小上限）。

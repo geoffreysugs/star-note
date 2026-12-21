@@ -398,6 +398,95 @@ void main() {
     );
 
     testWidgets(
+      'opening AccountPage refreshes expired session in background and clears offline notice',
+      (WidgetTester tester) async {
+        final DateTime nowUtc = DateTime.utc(2026, 12, 21, 16);
+        final AccountSessionStore sessionStore = AccountSessionStore(
+          secureStorage: MemorySecureStorage(),
+          preferences: MemoryPreferenceStore(),
+        );
+        await sessionStore.save(
+          AuthSession(
+            user: const AccountUser(
+              uid: 'uid-recover',
+              email: 'recover.observer@example.com',
+              displayName: 'Recover Observer',
+            ),
+            idToken: 'expired-id-token',
+            refreshToken: 'valid-refresh-token',
+            expiresAtUtc: nowUtc.subtract(const Duration(minutes: 30)),
+          ),
+        );
+
+        final Completer<AccountHttpResponse> secondCall =
+            Completer<AccountHttpResponse>();
+        final _RecoveringRefreshTransport transport =
+            _RecoveringRefreshTransport(secondCall.future);
+        final FirebaseAuthClient service = FirebaseAuthClient(
+          config: const FirebaseConfig(
+            projectId: 'star-note-test',
+            webApiKey: 'AIzaSyRecoverTestKey1234',
+          ),
+          sessionStore: sessionStore,
+          transport: transport,
+          nowUtc: () => nowUtc,
+        );
+        final AccountController controller = AccountController(
+          service: service,
+          nowUtc: () => nowUtc,
+        );
+
+        // First refresh during load() fails with SocketException (offline).
+        await controller.load();
+        expect(transport.callCount, 1);
+        expect(controller.isSignedIn, isTrue);
+        expect(controller.isSessionRefreshPending, isTrue);
+        expect(controller.feedback, isNull);
+
+        // Mount AccountPage: notice is shown while background refresh runs.
+        await tester.pumpWidget(
+          buildApp(home: const AccountPage(), accountController: controller),
+        );
+        await tester.pump();
+
+        expect(transport.callCount, 2);
+        expect(
+          find.byKey(const ValueKey<String>('account-offline-refresh-pending')),
+          findsOneWidget,
+        );
+
+        // Network returns and refresh succeeds -> notice disappears silently.
+        secondCall.complete(
+          const AccountHttpResponse(
+            statusCode: 200,
+            body: '{"id_token":"fresh-id-token","refresh_token":"fresh-refresh-token","expires_in":"3600","user_id":"uid-recover"}',
+            headers: <String, String>{},
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(controller.isSignedIn, isTrue);
+        expect(controller.isSessionRefreshPending, isFalse);
+        expect(controller.session!.idToken, 'fresh-id-token');
+        expect(controller.feedback, isNull);
+        expect(
+          find.byKey(const ValueKey<String>('account-signed-in-status')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-offline-refresh-pending')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-feedback-banner')),
+          findsNothing,
+        );
+
+        controller.dispose();
+      },
+    );
+
+    testWidgets(
       'Google sign-in shows waiting state and can be cancelled by user',
       (WidgetTester tester) async {
         final FirebaseAuthClient service = FirebaseAuthClient(
@@ -692,6 +781,31 @@ class _OfflineAccountTransport implements AccountHttpTransport {
     required int maxResponseBytes,
   }) {
     return Future<AccountHttpResponse>.error(const SocketException('offline'));
+  }
+}
+
+class _RecoveringRefreshTransport implements AccountHttpTransport {
+  _RecoveringRefreshTransport(this._secondResponse);
+
+  final Future<AccountHttpResponse> _secondResponse;
+  int callCount = 0;
+
+  @override
+  Future<AccountHttpResponse> post({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+    required int maxResponseBytes,
+  }) {
+    callCount++;
+    if (callCount == 1) {
+      return Future<AccountHttpResponse>.error(
+        const SocketException('offline'),
+      );
+    }
+    return _secondResponse;
   }
 }
 
