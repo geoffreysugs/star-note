@@ -137,3 +137,4 @@
 - [x] 14fde31 處理審查 1fdcd13（流星雨 J2000 太陽黃經歲差換算、月掩亮星 HYG 4.1 自行、`forNight` 白天極值視窗與 `separationAtNightDeg`、近太陽合相／大距 `needsSunSafetyWarning` 旗標、Skyfield 參考夾具重建與測試補齊） [important] → 2026-12-21-14fde31.md
 - [x] be63b3d T5.2〔簡單〕 天象頁與清單整合（`lib/features/events/` 近期天象頁／梅西耶馬拉松挑戰卡／太陽安全連結、`lib/features/tonight/tonight_events_strip.dart`、`app_shell.dart` 入口、三份 ARB 91 鍵與 13 項單元／元件／360dp 145%／紅光逐像素測試） → 2026-12-21-be63b3d.md
 - [ ] c6f2bcb 處理審查 be63b3d（T5.2 近太陽安全警語時機與尋星鏡提醒、衝日／月掩星專屬標題、月掩星掩入位置與在地化分鐘數及測試） [important]
+- [ ] 3feebfb T5.3 人造衛星過境（`lib/core/events/satellites/` 純 Dart Vallado WGS72 SGP4、TLE 解析與校驗、地平座標／地影／視星等、過境精算與 `HorizonProfile` 遮蔽過濾、CelesTrak HTTPS 下載與 6h TTL／2h 節流快取；`lib/features/events/` `SatelliteController`／`SatellitePassesPage` 極座標軌跡圖與 `EventsPage` 入口；`python-sgp4`＋Skyfield 參考對照與 19 項單元／元件／360dp 145%／紅光逐像素測試、`docs/data/SATELLITES.md`） [important]
