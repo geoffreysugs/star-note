@@ -158,3 +158,4 @@
 - [x] 91b19a7 處理審查 64ed278（T5.11 匯出擴充：`ExportObjectKind` 語言無關分類、Stellarium v2.0 欄位與去座標、N.I.N.A. 進階序列器 JSON `ObservableCollection`/`NegativeDec` 修正與移除舊版 XML、對照夾具與 B21） → 2026-12-21-91b19a7.md
 - [x] 16fe1aa T3.7a Firebase 帳號核心、設定範本與 Identity Toolkit REST 客戶端（`lib/core/account/`、`config/firebase.example.json`、`.gitignore`、`docs/FIREBASE_SETUP.md`、純 Dart SHA-256／PKCE `S256`、`127.0.0.1` loopback OAuth、`SecureStorage` 權杖保存與 34 項測試） [important] → 2026-12-21-16fe1aa.md
 - [x] f2a3ece T3.7b 帳號介面與設定整合（`lib/features/account/` `AccountController`/`AccountScope`/`AccountPage`、`lib/app.dart`、`lib/main.dart`、`DisplayPage`／`AppShell` 接線、`privacyNoticeKeysBody` 改回現在式、中英三份 ARB 與 10 項元件／360dp 145%／1440px／紅光逐像素測試） [important] → 2026-12-21-f2a3ece.md
+- [ ] e4f75b2 處理審查 91b19a7（N.I.N.A. 帶號 `DecDegrees`、測試夾具來源註記 `test/fixtures/README.md`、B21 補充與 `SkySafariExporter.inferKind` 退回比對收緊）
