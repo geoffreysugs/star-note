@@ -5019,7 +5019,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get starHopStepsHeading => '逐步跳星';
 
   @override
-  String get starHopStepHint => '點選任一步驟可在星圖上標示該段路線與視野圈。';
+  String get starHopStepHint =>
+      '點選任一步驟可在星圖上標示該段路線與視野圈。方向以天球座標為準：北是朝北極星的方向，東是星星升起的那一側。';
 
   @override
   String starHopLegDetail(
@@ -5028,12 +5029,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String dist,
     String fields,
   ) {
-    return '往$direction（方位角 $pa°）移動 $dist° · 約 $fields 個視野';
+    return '往天球$direction（位置角 $pa°）移動 $dist° · 約 $fields 個視野';
   }
 
   @override
   String starHopAnchorRelaxedNotice(String star, String mag) {
     return '目標附近沒有 3.5 等以上的亮星，已改以較暗的 $star（$mag 等）作為起點。';
+  }
+
+  @override
+  String starHopAnchorLowNotice(String star, String alt) {
+    return '這個時間附近沒有夠高的亮星可當起點，$star 只有 $alt° 高，可能被地景擋住。';
   }
 
   @override
@@ -10094,7 +10100,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get starHopStepsHeading => '逐步跳星';
 
   @override
-  String get starHopStepHint => '點選任一步驟可在星圖上標示該段路線與視野圈。';
+  String get starHopStepHint =>
+      '點選任一步驟可在星圖上標示該段路線與視野圈。方向以天球座標為準：北是朝北極星的方向，東是星星升起的那一側。';
 
   @override
   String starHopLegDetail(
@@ -10103,12 +10110,17 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String dist,
     String fields,
   ) {
-    return '往$direction（方位角 $pa°）移動 $dist° · 約 $fields 個視野';
+    return '往天球$direction（位置角 $pa°）移動 $dist° · 約 $fields 個視野';
   }
 
   @override
   String starHopAnchorRelaxedNotice(String star, String mag) {
     return '目標附近沒有 3.5 等以上的亮星，已改以較暗的 $star（$mag 等）作為起點。';
+  }
+
+  @override
+  String starHopAnchorLowNotice(String star, String alt) {
+    return '這個時間附近沒有夠高的亮星可當起點，$star 只有 $alt° 高，可能被地景擋住。';
   }
 
   @override

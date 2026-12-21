@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/starhop/starhop.dart';
 import 'package:star_note/features/starhop/star_hop_canvas.dart';
 import 'package:star_note/features/starhop/star_hop_page.dart';
@@ -178,6 +179,57 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'shows low-anchor notice when site and referenceTime place stars below threshold',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final ObservingSite taipei = ObservingSite(
+        id: 'taipei',
+        name: 'Taipei',
+        latitudeDeg: 25.033,
+        longitudeDeg: 121.565,
+        elevationM: 10,
+        timeZoneId: 'Asia/Taipei',
+      );
+      const List<HopStar> farSouthStars = <HopStar>[
+        HopStar(
+          id: 7001,
+          raDeg: 200.0,
+          decDeg: -80.0,
+          mag: 2.0,
+          name: 'SouthPoleStar',
+        ),
+      ];
+
+      await tester.pumpWidget(
+        _wrap(
+          appearance: Appearance.night,
+          child: StarHopPage(
+            targetLabel: '47 Tuc',
+            targetRaDeg: 205.0,
+            targetDecDeg: -78.0,
+            site: taipei,
+            referenceTime: DateTime.utc(2026, 12, 21, 14),
+            starsLoader: () async => farSouthStars,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('star-hop-anchor-low-notice')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('沒有夠高的亮星'), findsOneWidget);
+      expect(find.textContaining('位置角'), findsOneWidget);
+      expect(find.textContaining('方向以天球座標為準'), findsOneWidget);
+      expect(find.textContaining('方位角'), findsNothing);
+    },
+  );
 
   for (final ({Size size, Locale locale, double scale}) cfg
       in <({Size size, Locale locale, double scale})>[

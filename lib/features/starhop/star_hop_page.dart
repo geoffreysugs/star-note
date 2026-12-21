@@ -1,8 +1,12 @@
 import 'dart:async' show unawaited;
+import 'dart:typed_data' show Float64List;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/astro/astro_engine.dart';
+import '../../core/astro/types.dart';
 import '../../core/data/catalog_database.dart';
+import '../../core/geo/observing_site.dart';
 import '../../core/starhop/starhop.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
@@ -21,6 +25,8 @@ class StarHopPage extends StatefulWidget {
     required this.targetDecDeg,
     super.key,
     this.initialFinderFovDeg = 5.0,
+    this.site,
+    this.referenceTime,
     this.starsLoader,
   });
 
@@ -28,6 +34,13 @@ class StarHopPage extends StatefulWidget {
   final double targetRaDeg;
   final double targetDecDeg;
   final double initialFinderFovDeg;
+
+  /// Observing site used with [referenceTime] to avoid picking starting stars
+  /// that are too low or below the horizon.
+  final ObservingSite? site;
+
+  /// Reference UTC time for evaluating candidate anchor star altitudes.
+  final DateTime? referenceTime;
 
   /// Optional override for loading catalog stars (used in widget tests).
   final StarHopStarsLoader? starsLoader;
@@ -44,6 +57,7 @@ class _StarHopPageState extends State<StarHopPage> {
   int? _selectedLegIndex;
 
   List<HopStar> _stars = const <HopStar>[];
+  Map<int, double>? _starAltitudesDeg;
   StarHopRoute? _route;
   bool _loading = true;
   bool _loadFailed = false;
@@ -74,9 +88,15 @@ class _StarHopPageState extends State<StarHopPage> {
       if (!mounted) {
         return;
       }
-      final StarHopRoute? route = _computeRoute(loaded, _finderFovDeg);
+      final Map<int, double>? altitudes = _computeAltitudes(loaded);
+      final StarHopRoute? route = _computeRoute(
+        loaded,
+        _finderFovDeg,
+        altitudes,
+      );
       setState(() {
         _stars = loaded;
+        _starAltitudesDeg = altitudes;
         _route = route;
         _selectedLegIndex = route != null && route.legs.isNotEmpty ? 0 : null;
         _loading = false;
@@ -93,14 +113,49 @@ class _StarHopPageState extends State<StarHopPage> {
     }
   }
 
-  StarHopRoute? _computeRoute(List<HopStar> stars, double finderFovDeg) =>
-      StarHopPlanner.plan(
-        targetLabel: widget.targetLabel,
-        targetRaDeg: widget.targetRaDeg,
-        targetDecDeg: widget.targetDecDeg,
-        catalogStars: stars,
-        config: StarHopConfig(finderFovDeg: finderFovDeg),
-      );
+  Map<int, double>? _computeAltitudes(List<HopStar> stars) {
+    final ObservingSite? site = widget.site;
+    final DateTime? referenceTime = widget.referenceTime;
+    if (site == null || referenceTime == null || stars.isEmpty) {
+      return null;
+    }
+    final Float64List raHours = Float64List(stars.length);
+    final Float64List decDeg = Float64List(stars.length);
+    for (int i = 0; i < stars.length; i++) {
+      raHours[i] = stars[i].raDeg / 15.0;
+      decDeg[i] = stars[i].decDeg;
+    }
+    final ({Float64List azimuthDeg, Float64List altitudeDeg}) horizon =
+        AstroEngine.fixedHorizon(
+          raHours,
+          decDeg,
+          referenceTime,
+          Observer(
+            latitudeDeg: site.latitudeDeg,
+            longitudeDeg: site.longitudeDeg,
+            elevationM: site.elevationM,
+          ),
+        );
+    return <int, double>{
+      for (int i = 0; i < stars.length; i++)
+        stars[i].id: horizon.altitudeDeg[i],
+    };
+  }
+
+  StarHopRoute? _computeRoute(
+    List<HopStar> stars,
+    double finderFovDeg,
+    Map<int, double>? altitudes,
+  ) => StarHopPlanner.plan(
+    targetLabel: widget.targetLabel,
+    targetRaDeg: widget.targetRaDeg,
+    targetDecDeg: widget.targetDecDeg,
+    catalogStars: stars,
+    config: StarHopConfig(finderFovDeg: finderFovDeg),
+    altitudeDegOf: altitudes == null
+        ? null
+        : (HopStar star) => altitudes[star.id] ?? double.nan,
+  );
 
   void _selectFinderFov(double fovDeg) {
     if (fovDeg == _finderFovDeg) {
@@ -108,7 +163,7 @@ class _StarHopPageState extends State<StarHopPage> {
     }
     final StarHopRoute? route = _stars.isEmpty
         ? null
-        : _computeRoute(_stars, fovDeg);
+        : _computeRoute(_stars, fovDeg, _starAltitudesDeg);
     setState(() {
       _finderFovDeg = fovDeg;
       _route = route;
@@ -202,6 +257,15 @@ class _StarHopPageState extends State<StarHopPage> {
                 else if (route == null)
                   _NoticeStrip(text: l10n.starHopNoRoute, palette: p)
                 else ...<Widget>[
+                  if (route.anchorLow && route.anchorAltitudeDeg != null)
+                    _NoticeStrip(
+                      key: const ValueKey<String>('star-hop-anchor-low-notice'),
+                      text: l10n.starHopAnchorLowNotice(
+                        formatHopStarName(route.anchor, locale),
+                        route.anchorAltitudeDeg!.round().toString(),
+                      ),
+                      palette: p,
+                    ),
                   if (route.anchorRelaxed)
                     _NoticeStrip(
                       text: l10n.starHopAnchorRelaxedNotice(
@@ -340,7 +404,7 @@ class _OptionChip extends StatelessWidget {
 }
 
 class _NoticeStrip extends StatelessWidget {
-  const _NoticeStrip({required this.text, required this.palette});
+  const _NoticeStrip({required this.text, required this.palette, super.key});
 
   final String text;
   final Palette palette;

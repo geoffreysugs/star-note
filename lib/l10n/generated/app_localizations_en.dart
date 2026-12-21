@@ -5288,7 +5288,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get starHopStepHint =>
-      'Tap any step to highlight that leg and its finder circle on the chart.';
+      'Tap any step to highlight that leg and its finder circle on the chart. Directions are celestial: north points toward the celestial pole, east toward where stars rise.';
 
   @override
   String starHopLegDetail(
@@ -5303,6 +5303,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String starHopAnchorRelaxedNotice(String star, String mag) {
     return 'No star brighter than mag 3.5 lies nearby; starting from $star (mag $mag) instead.';
+  }
+
+  @override
+  String starHopAnchorLowNotice(String star, String alt) {
+    return 'No bright starting star stands high enough around this time; $star is only $alt° up and may be blocked by terrain.';
   }
 
   @override

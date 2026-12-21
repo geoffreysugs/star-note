@@ -9194,7 +9194,7 @@ abstract class AppLocalizations {
   /// Short usage hint below the step-by-step heading.
   ///
   /// In en, this message translates to:
-  /// **'Tap any step to highlight that leg and its finder circle on the chart.'**
+  /// **'Tap any step to highlight that leg and its finder circle on the chart. Directions are celestial: north points toward the celestial pole, east toward where stars rise.'**
   String get starHopStepHint;
 
   /// Detail line for a single star-hopping leg showing direction, position angle, angular distance, and finder fields.
@@ -9213,6 +9213,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No star brighter than mag 3.5 lies nearby; starting from {star} (mag {mag}) instead.'**
   String starHopAnchorRelaxedNotice(String star, String mag);
+
+  /// Notice shown when all candidate starting stars for a star-hop route lie below the minimum preferred altitude at the reference time.
+  ///
+  /// In en, this message translates to:
+  /// **'No bright starting star stands high enough around this time; {star} is only {alt}° up and may be blocked by terrain.'**
+  String starHopAnchorLowNotice(String star, String alt);
 
   /// Notice shown when catalog star loading fails on the star-hop screen.
   ///

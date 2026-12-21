@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8d2fdd1（T5.9 尋星路線：起點亮星仰角過濾、位置角與天球方向文案）
+- **問題 1（中）起點亮星可能在地平線下或過低，規劃未考慮時間與地點**：
+  - `lib/core/starhop/star_hop_models.dart`：`StarHopConfig` 新增 `minAnchorAltitudeDeg`（預設 `10.0`），`StarHopRoute` 新增 `anchorLow` 與 `anchorAltitudeDeg`。
+  - `lib/core/starhop/star_hop_planner.dart`：`StarHopPlanner.plan` 新增選用參數 `double Function(HopStar star)? altitudeDegOf`；在 `anchorRelaxed` 判斷、`_selectGraphStars` 篩選與 `_runBackwardsDijkstra` 起點挑選皆排除低於 `minAnchorAltitudeDeg` 之星，若所有候選星皆低於門檻則退回原行為並標記 `anchorLow = true`。
+  - `lib/features/starhop/star_hop_page.dart`：新增選用參數 `site`（`ObservingSite`）與 `referenceTime`（`DateTime`），於 `_loadAndPlan` 以單次 `AstroEngine.fixedHorizon` 批次計算所有載入星點在 `referenceTime` 的高度並快取重用；當 `route.anchorLow` 為真時顯示低起點提示條（`starHopAnchorLowNotice`）。
+  - `lib/features/tonight/target_detail_page.dart`：開啟 `StarHopPage` 時傳入 `site: plan.site` 與 `referenceTime: target.bestTime`。
+- **問題 2（低）中文將位置角寫成「方位角」且未說明以天球座標為準**：
+  - `lib/l10n/` 三份 ARB 新增 `starHopAnchorLowNotice`，兩份中文 ARB 將 `starHopLegDetail` 改為「往天球{direction}（位置角 {pa}°）移動 {dist}° · 約 {fields} 個視野」，三份 ARB 於 `starHopStepHint` 補上天球北／東方向說明並執行 `flutter gen-l10n`。
+- **測試與驗證**：`test/core/starhop/star_hop_planner_test.dart` 補齊低仰角亮星排除、全低回退 `anchorLow`、僅較暗星夠高時放寬星等 3 項單元測試；`test/features/starhop/star_hop_page_test.dart` 補齊低起點提示條與中文位置角／天球方向文案測試；`test/features/tonight/target_detail_test.dart` 補齊 `TargetDetailPage` 傳遞 `site` 與 `referenceTime` 測試。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1282/1282）全過、`flutter build windows --debug` 成功。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 自動驗證。
+
 ## 2026-12-21 — T5.9 尋星路線（從亮星跳星的路線計算與星圖圖示）
 - **核心模組**：
   - `lib/core/starhop/star_hop_models.dart`（由 `lib/core/starhop/starhop.dart` 匯出）：定義 `HopStar`（含 `fromStarRow` 與目錄代號格式化）、`HopWaypoint`、`HopLeg`（含角距、東偏北位置角 PA、八方位 `SkyCardinal`、折合視野數）、`StarHopConfig`、`StarHopRoute` 及球面幾何 `StarHopGeometry`（以 3D 單位向量 `atan2(|u×v|, u·v)` 計算大圓角距與球面質心，避開 0°/360° 跨越與天極奇點）。

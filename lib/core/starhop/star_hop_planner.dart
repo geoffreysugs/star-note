@@ -12,6 +12,10 @@ class StarHopPlanner {
 
   /// Plans an optimal star-hopping route to `(targetRaDeg, targetDecDeg)`.
   ///
+  /// When [altitudeDegOf] is provided, starting anchor stars below
+  /// [StarHopConfig.minAnchorAltitudeDeg] are excluded unless no candidate
+  /// star is high enough (in which case [StarHopRoute.anchorLow] is set).
+  ///
   /// Returns `null` only if [catalogStars] has no distinct stars available.
   static StarHopRoute? plan({
     required String targetLabel,
@@ -19,6 +23,7 @@ class StarHopPlanner {
     required double targetDecDeg,
     required Iterable<HopStar> catalogStars,
     StarHopConfig config = const StarHopConfig(),
+    double Function(HopStar star)? altitudeDegOf,
   }) {
     if (!config.finderFovDeg.isFinite || config.finderFovDeg <= 0) {
       throw ArgumentError.value(
@@ -45,7 +50,14 @@ class StarHopPlanner {
       if (sep < _minDistinctSepDeg) {
         continue;
       }
-      allStars.add(_IndexedStar(star: star, vec: vec, sepToTargetDeg: sep));
+      allStars.add(
+        _IndexedStar(
+          star: star,
+          vec: vec,
+          sepToTargetDeg: sep,
+          altitudeDeg: altitudeDegOf?.call(star),
+        ),
+      );
     }
 
     if (allStars.isEmpty) {
@@ -68,13 +80,34 @@ class StarHopPlanner {
       nearby = List<_IndexedStar>.of(allStars);
     }
 
+    // When an observer altitude callback is provided, prefer anchor stars at
+    // or above [config.minAnchorAltitudeDeg]. If every nearby star is lower,
+    // fall back to ignoring altitude and flag [anchorLow].
+    final bool hasAltitudeFilter = altitudeDegOf != null;
+    final bool anyHighEnough =
+        hasAltitudeFilter &&
+        nearby.any(
+          (_IndexedStar s) => s.meetsMinAltitude(config.minAnchorAltitudeDeg),
+        );
+    final bool enforceMinAlt = hasAltitudeFilter && anyHighEnough;
+    final bool anchorLow = hasAltitudeFilter && !anyHighEnough;
+    final double? minAnchorAlt = enforceMinAlt
+        ? config.minAnchorAltitudeDeg
+        : null;
+
+    bool isEligibleAnchor(_IndexedStar s, double maxMag) =>
+        s.star.mag <= maxMag &&
+        (minAnchorAlt == null || s.meetsMinAltitude(minAnchorAlt));
+
     // Determine effective anchor magnitude threshold.
     double effectiveAnchorMaxMag = config.anchorMaxMag;
     bool anchorRelaxed = false;
-    if (!nearby.any((_IndexedStar s) => s.star.mag <= effectiveAnchorMaxMag)) {
+    if (!nearby.any(
+      (_IndexedStar s) => isEligibleAnchor(s, effectiveAnchorMaxMag),
+    )) {
       anchorRelaxed = true;
       for (final double relaxed in <double>[4.5, 5.5, double.infinity]) {
-        if (nearby.any((_IndexedStar s) => s.star.mag <= relaxed)) {
+        if (nearby.any((_IndexedStar s) => isEligibleAnchor(s, relaxed))) {
           effectiveAnchorMaxMag = relaxed;
           break;
         }
@@ -86,6 +119,7 @@ class StarHopPlanner {
     final List<_IndexedStar> graphStars = _selectGraphStars(
       nearby,
       effectiveAnchorMaxMag,
+      minAnchorAltitudeDeg: minAnchorAlt,
     );
 
     // Try with preferred max step, then relaxed step, then unconstrained
@@ -103,6 +137,7 @@ class StarHopPlanner {
         targetVec: targetVec,
         stars: graphStars,
         effectiveAnchorMaxMag: effectiveAnchorMaxMag,
+        minAnchorAltitudeDeg: minAnchorAlt,
         finderFovDeg: config.finderFovDeg,
         maxStepDeg: stepLimit,
         maxHops: config.maxHops,
@@ -158,7 +193,12 @@ class StarHopPlanner {
       );
     }
 
-    final HopStar anchor = graphStars[bestStarIndices.first].star;
+    final _IndexedStar anchorEntry = graphStars[bestStarIndices.first];
+    final HopStar anchor = anchorEntry.star;
+    final double? anchorAltitudeDeg =
+        anchorEntry.altitudeDeg != null && anchorEntry.altitudeDeg!.isFinite
+        ? anchorEntry.altitudeDeg
+        : null;
     final double directDist = StarHopGeometry.angularSeparationDeg(
       anchor.raDeg,
       anchor.decDeg,
@@ -216,6 +256,8 @@ class StarHopPlanner {
       directDistanceDeg: directDist,
       finderFovDeg: config.finderFovDeg,
       anchorRelaxed: anchorRelaxed,
+      anchorLow: anchorLow,
+      anchorAltitudeDeg: anchorAltitudeDeg,
       chartCenterRaDeg: center.raDeg,
       chartCenterDecDeg: center.decDeg,
       chartRadiusDeg: chartRadiusDeg,
@@ -239,15 +281,21 @@ class StarHopPlanner {
 
   static List<_IndexedStar> _selectGraphStars(
     List<_IndexedStar> nearby,
-    double anchorMaxMag,
-  ) {
+    double anchorMaxMag, {
+    double? minAnchorAltitudeDeg,
+  }) {
     if (nearby.length <= _maxGraphStars) {
       return nearby;
     }
+    bool isEligibleAnchor(_IndexedStar s) =>
+        s.star.mag <= anchorMaxMag &&
+        (minAnchorAltitudeDeg == null ||
+            s.meetsMinAltitude(minAnchorAltitudeDeg));
+
     final List<_IndexedStar> sorted = List<_IndexedStar>.of(nearby)
       ..sort((_IndexedStar a, _IndexedStar b) {
-        final bool aAnchor = a.star.mag <= anchorMaxMag;
-        final bool bAnchor = b.star.mag <= anchorMaxMag;
+        final bool aAnchor = isEligibleAnchor(a);
+        final bool bAnchor = isEligibleAnchor(b);
         if (aAnchor != bAnchor) {
           return aAnchor ? -1 : 1;
         }
@@ -271,6 +319,7 @@ class StarHopPlanner {
     required double finderFovDeg,
     required double maxStepDeg,
     required int maxHops,
+    double? minAnchorAltitudeDeg,
   }) {
     final int n = stars.length;
     final int totalNodes = n + 1; // 0 = target, 1..n = stars[i - 1]
@@ -345,8 +394,13 @@ class StarHopPlanner {
       if (!dist[v].isFinite) {
         continue;
       }
-      final HopStar star = stars[v - 1].star;
+      final _IndexedStar entry = stars[v - 1];
+      final HopStar star = entry.star;
       if (star.mag > effectiveAnchorMaxMag) {
+        continue;
+      }
+      if (minAnchorAltitudeDeg != null &&
+          !entry.meetsMinAltitude(minAnchorAltitudeDeg)) {
         continue;
       }
       final double anchorBias =
@@ -396,9 +450,14 @@ class _IndexedStar {
     required this.star,
     required this.vec,
     required this.sepToTargetDeg,
+    this.altitudeDeg,
   });
 
   final HopStar star;
   final ({double x, double y, double z}) vec;
   final double sepToTargetDeg;
+  final double? altitudeDeg;
+
+  bool meetsMinAltitude(double minAltDeg) =>
+      altitudeDeg != null && altitudeDeg!.isFinite && altitudeDeg! >= minAltDeg;
 }

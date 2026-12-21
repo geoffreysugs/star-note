@@ -322,6 +322,8 @@ class _TargetDetailBody extends StatelessWidget {
                                     : '${c.designation} $name',
                                 targetRaDeg: c.raHours! * 15.0,
                                 targetDecDeg: c.decDeg!,
+                                site: plan.site,
+                                referenceTime: target.bestTime,
                               ),
                             ),
                           ),

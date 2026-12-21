@@ -7243,7 +7243,7 @@
   "@starHopStepsHeading": {
     "description": "Section heading above the ordered list of star-hopping legs."
   },
-  "starHopStepHint": "Tap any step to highlight that leg and its finder circle on the chart.",
+  "starHopStepHint": "Tap any step to highlight that leg and its finder circle on the chart. Directions are celestial: north points toward the celestial pole, east toward where stars rise.",
   "@starHopStepHint": {
     "description": "Short usage hint below the step-by-step heading."
   },
@@ -7273,6 +7273,18 @@
         "type": "String"
       },
       "mag": {
+        "type": "String"
+      }
+    }
+  },
+  "starHopAnchorLowNotice": "No bright starting star stands high enough around this time; {star} is only {alt}° up and may be blocked by terrain.",
+  "@starHopAnchorLowNotice": {
+    "description": "Notice shown when all candidate starting stars for a star-hop route lie below the minimum preferred altitude at the reference time.",
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "alt": {
         "type": "String"
       }
     }

@@ -191,6 +191,84 @@ void main() {
       expect(route.legs[1].cardinal, SkyCardinal.east);
       expect(route.totalDistanceDeg, closeTo(5.0, 0.05));
     });
+
+    test('excludes low-altitude bright anchor in favor of higher star', () {
+      const List<HopStar> stars = <HopStar>[
+        HopStar(
+          id: 1,
+          raDeg: 10.0,
+          decDeg: -50.0,
+          mag: 0.5,
+          name: 'LowBright',
+          bayer: 'Alp',
+          constellation: 'Cen',
+        ),
+        HopStar(
+          id: 2,
+          raDeg: 10.0,
+          decDeg: -42.0,
+          mag: 3.2,
+          name: 'HighAnchor',
+          bayer: 'Gam',
+          constellation: 'Cen',
+        ),
+      ];
+
+      final StarHopRoute? route = StarHopPlanner.plan(
+        targetLabel: 'OmegaCen',
+        targetRaDeg: 10.0,
+        targetDecDeg: -46.0,
+        catalogStars: stars,
+        altitudeDegOf: (HopStar star) => star.id == 1 ? 2.0 : 40.0,
+      );
+
+      expect(route, isNotNull);
+      expect(route!.anchor.id, 2);
+      expect(route.anchorLow, isFalse);
+      expect(route.anchorRelaxed, isFalse);
+      expect(route.anchorAltitudeDeg, closeTo(40.0, 1e-9));
+    });
+
+    test('falls back and flags anchorLow when all candidate stars are below threshold', () {
+      const List<HopStar> stars = <HopStar>[
+        HopStar(id: 1, raDeg: 10.0, decDeg: -50.0, mag: 1.0, name: 'VeryLow'),
+        HopStar(id: 2, raDeg: 12.0, decDeg: -48.0, mag: 3.0, name: 'AlsoLow'),
+      ];
+
+      final StarHopRoute? route = StarHopPlanner.plan(
+        targetLabel: 'LowTarget',
+        targetRaDeg: 10.0,
+        targetDecDeg: -46.0,
+        catalogStars: stars,
+        altitudeDegOf: (HopStar star) => star.id == 1 ? 2.0 : 5.0,
+      );
+
+      expect(route, isNotNull);
+      expect(route!.anchorLow, isTrue);
+      expect(route.anchorAltitudeDeg, isNotNull);
+      expect(route.anchorAltitudeDeg!, lessThan(10.0));
+    });
+
+    test('relaxes magnitude when only fainter stars stand high enough', () {
+      const List<HopStar> stars = <HopStar>[
+        HopStar(id: 1, raDeg: 10.0, decDeg: -50.0, mag: 1.5, name: 'TooLow'),
+        HopStar(id: 2, raDeg: 10.0, decDeg: -42.0, mag: 4.2, name: 'HighFaint'),
+      ];
+
+      final StarHopRoute? route = StarHopPlanner.plan(
+        targetLabel: 'LowTarget',
+        targetRaDeg: 10.0,
+        targetDecDeg: -46.0,
+        catalogStars: stars,
+        altitudeDegOf: (HopStar star) => star.id == 1 ? 3.0 : 35.0,
+      );
+
+      expect(route, isNotNull);
+      expect(route!.anchor.id, 2);
+      expect(route.anchorLow, isFalse);
+      expect(route.anchorRelaxed, isTrue);
+      expect(route.anchorAltitudeDeg, closeTo(35.0, 1e-9));
+    });
   });
 
   group('StarHopPlanner (real HYG catalog)', () {

@@ -140,6 +140,7 @@ class StarHopConfig {
     this.maxStepDeg,
     this.maxSearchRadiusDeg = 25.0,
     this.maxHops = 6,
+    this.minAnchorAltitudeDeg = 10.0,
   });
 
   /// Diameter of the finder scope or low-power eyepiece field of view (deg).
@@ -160,6 +161,10 @@ class StarHopConfig {
 
   /// Maximum preferred number of legs.
   final int maxHops;
+
+  /// Minimum altitude above the horizon (deg) preferred for the starting
+  /// anchor star when an observer altitude lookup is provided.
+  final double minAnchorAltitudeDeg;
 
   double get effectiveMaxStepDeg =>
       maxStepDeg ?? (finderFovDeg * 1.4).clamp(2.0, 9.0);
@@ -182,6 +187,8 @@ class StarHopRoute {
     required this.chartCenterDecDeg,
     required this.chartRadiusDeg,
     required this.chartStars,
+    this.anchorLow = false,
+    this.anchorAltitudeDeg,
   });
 
   final String targetLabel;
@@ -206,6 +213,14 @@ class StarHopRoute {
   /// True when no bright star within [StarHopConfig.anchorMaxMag] was found
   /// nearby and the planner fell back to a fainter anchor star.
   final bool anchorRelaxed;
+
+  /// True when an altitude lookup was provided but no candidate anchor star
+  /// reached [StarHopConfig.minAnchorAltitudeDeg], forcing fallback to a low
+  /// star.
+  final bool anchorLow;
+
+  /// Altitude of [anchor] in degrees at the reference time, when supplied.
+  final double? anchorAltitudeDeg;
 
   /// Spherical midpoint of the route waypoints for tangent-plane charting.
   final double chartCenterRaDeg;

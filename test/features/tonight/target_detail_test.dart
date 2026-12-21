@@ -21,6 +21,7 @@ import 'package:star_note/features/imaging/fov_simulator_page.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/starhop/star_hop_page.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
@@ -805,6 +806,70 @@ void main() {
       );
       expect(fovPage.targetShape, isNotNull);
       expect(fovPage.targetShape!.positionAngleDeg, 35.0);
+    },
+  );
+
+  testWidgets(
+    'opening star-hop from TargetDetailPage forwards site and referenceTime',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: _candidates(),
+      );
+      final PlannedTarget target = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.designation == 'M42',
+      );
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          home: TargetDetailPage(
+            target: target,
+            plan: plan,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final Finder hopButton = find.byKey(
+        const ValueKey<String>('target-detail-star-hop-button'),
+      );
+      await tester.ensureVisible(hopButton);
+      await tester.pumpAndSettle();
+      await tester.tap(hopButton);
+      await tester.pumpAndSettle();
+
+      final StarHopPage hopPage = tester.widget<StarHopPage>(
+        find.byType(StarHopPage),
+      );
+      expect(hopPage.site?.id, plan.site.id);
+      expect(hopPage.referenceTime, target.bestTime);
     },
   );
 }
