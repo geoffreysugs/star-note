@@ -2,6 +2,20 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T3.7a Firebase 帳號核心、設定範本與 Identity Toolkit REST 客戶端
+- **設定與範本**：
+  - 新增 `config/firebase.example.json` 範本與 `.gitignore` 規則（忽略 `config/firebase.json`、`config/firebase.*.json` 與 `android/app/google-services.json`，僅保留範本進版控）。
+  - `lib/core/account/firebase_config.dart`：`FirebaseConfig` 與 `FirebaseConfigLoader` 載入本機設定檔，缺檔回傳 `FirebaseConfigLoadStatus.notConfigured`、格式錯誤或仍保留 `your-...` 佔位字回傳 `invalid`，`toString()` 遮蔽 `webApiKey` 與 `googleOAuthClientSecret`。
+- **純 Dart 帳號核心（`lib/core/account/`）**：
+  - `account_models.dart`：`AuthProviderKind`、`AccountUser`、`AuthSession`、`AccountErrorCode`、`AccountError` 與密封類 `AccountResult<T>`（`AccountSuccess`/`AccountFailure`）；`AuthSession.toString()` 與 `AccountError.toString()` 絕不印出密碼、ID Token、Refresh Token 或 API 金鑰。
+  - `account_session_store.dart`：`AccountSessionStore` 整合 T4.1 `SecureStorage`（`SecureStorageKeys.accountIdToken`、`SecureStorageKeys.accountRefreshToken`）與 `PreferenceStore`（`local.account.session_meta_v1`，採 `local.` 前綴避免遭同步引擎推送至雲端），損壞項目自動清理，登出時完整清除權杖與中繼資料。
+  - `pkce.dart` 與 `google_oauth_loopback.dart`：純 Dart FIPS 180-4 SHA-256、RFC 7636 PKCE `S256`、固定時間 `constantTimeEquals` 驗證，以及僅綁定 `127.0.0.1` 隨機埠的 RFC 8252 `LoopbackGoogleOAuthFlow`（含 `default-src 'none'` CSP、逾時與錯誤處理、自動關閉伺服器）。
+  - `account_transport.dart` 與 `firebase_auth_client.dart`：`DartIoAccountTransport` 強制乾淨 `https://`、關閉 HTTP 重導向、套用逾時與回應大小上限；`FirebaseAuthClient` 實作 `AccountService`（`signUpWithEmail`、`signInWithEmail`、`signInWithGoogle`、`refreshSession`、`ensureFreshSession`、`lookupUser`、`sendPasswordResetEmail`、`restoreSession`、`signOut`），並將 Firebase REST 錯誤代碼安全對應為 `AccountErrorCode`。
+  - `memory_account_service.dart`：完整記憶體實作，供 T3.7b UI 與單元／元件測試使用。
+- **文件**：撰寫 `docs/FIREBASE_SETUP.md`，詳述使用者建立免費 Spark Firebase 專案（B5）、啟用 Authentication、建立選用桌面版 Google OAuth 憑證與填入本機 `firebase.json` 的完整步驟與安全說明。
+- **測試與驗證**：新增 `test/core/account/` 共 34 項測試（設定載入與 `.gitignore` 檢查、NIST FIPS 180-4 SHA-256 與 RFC 7636 Appendix B 向量、實作本機 `127.0.0.1` loopback OAuth 測試、`AccountSessionStore` 儲存／損壞／清除、mock HTTP Identity Toolkit／Secure Token 測試與 `MemoryAccountService` 完整生命週期）；`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1350/1350）全過、`flutter build windows --debug` 成功。
+- **待注意**：本任務為純 Dart 核心與文件，尚未更動任何 UI 或原生程式碼；`T3.7b` 將接著實作 `AccountController`／`AccountPage` 與設定頁接線。
+
 ## 2026-12-21 — 處理審查 64ed278（T5.11 匯出擴充：SkySafari 語言無關分類、Stellarium v2.0 欄位與去座標、N.I.N.A. JSON 結構修正與移除未驗證 XML）
 - **問題 1（中）SkySafari `ObjectID` 用在地化文字判斷導致行星狀星雲／彗星／中文亮星誤判**：
   - `lib/core/export/export_models.dart` 新增 `ExportObjectKind`（`solarSystem`／`star`／`deepSky`）與 `ExportObjectKind.fromCandidate`，並於 `ExportTargetRow` 新增可選 `kind` 欄位；`lib/features/tonight/export_dialog.dart` 與 `test/core/export/export_fixtures.dart` 填入 `kind`。

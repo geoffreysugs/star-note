@@ -1,0 +1,289 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/account/account.dart';
+
+class _RecordingAccountTransport implements AccountHttpTransport {
+  Uri? lastUri;
+  Map<String, String>? lastHeaders;
+  String? lastBody;
+  AccountHttpResponse Function(Uri uri, String body)? handler;
+
+  @override
+  Future<AccountHttpResponse> post({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+    required int maxResponseBytes,
+  }) async {
+    lastUri = uri;
+    lastHeaders = headers;
+    lastBody = body;
+    return handler!(uri, body);
+  }
+}
+
+String _hex(List<int> bytes) =>
+    bytes.map((int b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+void main() {
+  group('SHA-256 & PKCE S256', () {
+    test('matches NIST FIPS 180-4 test vectors', () {
+      expect(
+        _hex(sha256Bytes(utf8.encode(''))),
+        'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      );
+      expect(
+        _hex(sha256Bytes(utf8.encode('abc'))),
+        'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+      );
+      expect(
+        _hex(
+          sha256Bytes(
+            utf8.encode(
+              'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq',
+            ),
+          ),
+        ),
+        '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1',
+      );
+    });
+
+    test('matches RFC 7636 Appendix B S256 vector', () {
+      const String verifier = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk';
+      final PkcePair pair = PkcePair.fromVerifier(verifier);
+      expect(pair.codeChallenge, 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');
+      expect(pair.toString(), isNot(contains(verifier)));
+    });
+
+    test('PkcePair.generate produces RFC 7636 compliant verifier', () {
+      final PkcePair pair = PkcePair.generate();
+      expect(pair.codeVerifier.length, inInclusiveRange(43, 128));
+      expect(pair.codeVerifier, matches(RegExp(r'^[A-Za-z0-9._~-]+$')));
+      expect(pair.codeChallenge, isNot(contains('=')));
+      expect(pair.toString(), isNot(contains(pair.codeVerifier)));
+    });
+
+    test('constantTimeEquals compares accurately', () {
+      expect(constantTimeEquals('abc-123', 'abc-123'), isTrue);
+      expect(constantTimeEquals('abc-123', 'abc-124'), isFalse);
+      expect(constantTimeEquals('abc', 'abcd'), isFalse);
+    });
+  });
+
+  group('DartIoAccountTransport HTTPS guard', () {
+    test('rejects non-https, empty host, and embedded credentials', () {
+      expect(
+        () => DartIoAccountTransport.assertSecureHttpsUri(
+          Uri.parse('http://identitytoolkit.googleapis.com/v1/accounts:signUp'),
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => DartIoAccountTransport.assertSecureHttpsUri(
+          Uri.parse('https://user:pass@identitytoolkit.googleapis.com/v1'),
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      expect(
+        () => DartIoAccountTransport.assertSecureHttpsUri(
+          Uri.parse('https:///no-host'),
+        ),
+        throwsA(isA<HttpException>()),
+      );
+      // Valid HTTPS passes.
+      DartIoAccountTransport.assertSecureHttpsUri(
+        Uri.parse('https://identitytoolkit.googleapis.com/v1/accounts:signUp'),
+      );
+    });
+  });
+
+  group('LoopbackGoogleOAuthFlow (127.0.0.1 PKCE S256)', () {
+    test('completes full loopback callback and PKCE token exchange', () async {
+      final _RecordingAccountTransport transport = _RecordingAccountTransport()
+        ..handler = (Uri uri, String body) {
+          return AccountHttpResponse(
+            statusCode: 200,
+            headers: const <String, String>{},
+            body: jsonEncode(<String, Object?>{
+              'id_token': 'google-id-jwt-123',
+              'access_token': 'google-access-456',
+              'token_type': 'Bearer',
+            }),
+          );
+        };
+
+      Uri? launchedAuthUri;
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: transport,
+        callbackTimeout: const Duration(seconds: 5),
+        launchBrowser: (Uri authUri) async {
+          launchedAuthUri = authUri;
+          final Uri redirectUri = Uri.parse(
+            authUri.queryParameters['redirect_uri']!,
+          );
+          final String state = authUri.queryParameters['state']!;
+          // Simulate browser redirect back to 127.0.0.1:<port>/callback.
+          unawaited(
+            _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: <String, String>{
+                  'code': 'auth-code-999',
+                  'state': state,
+                },
+              ),
+            ),
+          );
+          return true;
+        },
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id.apps.googleusercontent.com',
+        clientSecret: 'test-desktop-secret',
+      );
+
+      expect(result.isSuccess, isTrue);
+      final GoogleOAuthTokens tokens = result.valueOrNull!;
+      expect(tokens.idToken, 'google-id-jwt-123');
+      expect(tokens.accessToken, 'google-access-456');
+      expect(tokens.toString(), isNot(contains('google-id-jwt-123')));
+      expect(tokens.toString(), isNot(contains('google-access-456')));
+
+      // Verify authorization URL parameters.
+      expect(launchedAuthUri, isNotNull);
+      expect(launchedAuthUri!.scheme, 'https');
+      expect(launchedAuthUri!.host, 'accounts.google.com');
+      expect(launchedAuthUri!.queryParameters['code_challenge_method'], 'S256');
+      expect(launchedAuthUri!.queryParameters['response_type'], 'code');
+      final Uri redirectUri = Uri.parse(
+        launchedAuthUri!.queryParameters['redirect_uri']!,
+      );
+      expect(redirectUri.host, '127.0.0.1');
+      expect(redirectUri.path, '/callback');
+
+      // Verify token exchange request sent matching PKCE verifier.
+      expect(transport.lastUri, LoopbackGoogleOAuthFlow.defaultTokenEndpoint);
+      final Map<String, String> sentFields = Uri.splitQueryString(
+        transport.lastBody!,
+      );
+      expect(sentFields['code'], 'auth-code-999');
+      expect(sentFields['grant_type'], 'authorization_code');
+      expect(
+        sentFields['client_id'],
+        'test-client-id.apps.googleusercontent.com',
+      );
+      expect(sentFields['client_secret'], 'test-desktop-secret');
+      final String sentVerifier = sentFields['code_verifier']!;
+      final PkcePair derived = PkcePair.fromVerifier(sentVerifier);
+      expect(
+        derived.codeChallenge,
+        launchedAuthUri!.queryParameters['code_challenge'],
+      );
+    });
+
+    test('rejects callback with mismatched state', () async {
+      final _RecordingAccountTransport transport = _RecordingAccountTransport();
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: transport,
+        callbackTimeout: const Duration(seconds: 5),
+        launchBrowser: (Uri authUri) async {
+          final Uri redirectUri = Uri.parse(
+            authUri.queryParameters['redirect_uri']!,
+          );
+          unawaited(
+            _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: const <String, String>{
+                  'code': 'auth-code-999',
+                  'state': 'tampered-state',
+                },
+              ),
+            ),
+          );
+          return true;
+        },
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id',
+      );
+      expect(result.isFailure, isTrue);
+      expect(result.errorOrNull!.code, AccountErrorCode.oauthFailed);
+      expect(result.errorOrNull!.debugCode, 'STATE_MISMATCH');
+      expect(transport.lastUri, isNull);
+    });
+
+    test('maps access_denied callback to cancelled', () async {
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: _RecordingAccountTransport(),
+        callbackTimeout: const Duration(seconds: 5),
+        launchBrowser: (Uri authUri) async {
+          final Uri redirectUri = Uri.parse(
+            authUri.queryParameters['redirect_uri']!,
+          );
+          unawaited(
+            _sendLoopbackGet(
+              redirectUri.replace(
+                queryParameters: const <String, String>{
+                  'error': 'access_denied',
+                },
+              ),
+            ),
+          );
+          return true;
+        },
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id',
+      );
+      expect(result.isFailure, isTrue);
+      expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
+    });
+
+    test('returns oauthFailed when browser fails to launch', () async {
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: _RecordingAccountTransport(),
+        launchBrowser: (_) async => false,
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id',
+      );
+      expect(result.isFailure, isTrue);
+      expect(result.errorOrNull!.code, AccountErrorCode.oauthFailed);
+      expect(result.errorOrNull!.debugCode, 'BROWSER_LAUNCH_FAILED');
+    });
+
+    test('returns cancelled when callback times out', () async {
+      final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+        transport: _RecordingAccountTransport(),
+        callbackTimeout: const Duration(milliseconds: 50),
+        launchBrowser: (_) async => true,
+      );
+
+      final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+        clientId: 'test-client-id',
+      );
+      expect(result.isFailure, isTrue);
+      expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
+      expect(result.errorOrNull!.debugCode, 'OAUTH_TIMEOUT');
+    });
+  });
+}
+
+Future<void> _sendLoopbackGet(Uri uri) async {
+  final HttpClient client = HttpClient();
+  try {
+    final HttpClientRequest req = await client.getUrl(uri);
+    final HttpClientResponse res = await req.close();
+    await res.drain<void>();
+  } finally {
+    client.close(force: true);
+  }
+}

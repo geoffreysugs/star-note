@@ -8,6 +8,12 @@ docs/reviews/.pending/
 *.cer
 *.snk
 
+# Firebase local configuration (B5 — never commit real keys or project configs)
+config/firebase.json
+config/firebase.*.json
+!config/firebase.example.json
+android/app/google-services.json
+
 # Flutter / Dart
 .dart_tool/
 .flutter-plugins

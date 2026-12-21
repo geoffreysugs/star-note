@@ -1,0 +1,6 @@
+{
+  "projectId": "your-firebase-project-id",
+  "webApiKey": "your-firebase-web-api-key",
+  "googleOAuthClientId": "your-google-oauth-client-id.apps.googleusercontent.com",
+  "googleOAuthClientSecret": ""
+}
