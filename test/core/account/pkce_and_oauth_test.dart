@@ -438,6 +438,37 @@ void main() {
       expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
       expect(result.errorOrNull!.debugCode, 'OAUTH_TIMEOUT');
     });
+
+    test(
+      'returns cancelled and closes loopback server when cancelSignal fires',
+      () async {
+        final Completer<void> cancel = Completer<void>();
+        Uri? redirectUri;
+        final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
+          transport: _RecordingAccountTransport(),
+          launchBrowser: (Uri authUri) async {
+            redirectUri = Uri.parse(authUri.queryParameters['redirect_uri']!);
+            cancel.complete();
+            return true;
+          },
+        );
+
+        final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
+          clientId: 'test-client-id',
+          cancelSignal: cancel.future,
+        );
+        expect(result.isFailure, isTrue);
+        expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
+        expect(result.errorOrNull!.debugCode, 'USER_CANCELLED');
+        expect(redirectUri, isNotNull);
+
+        // Loopback server must be closed after cancellation.
+        await expectLater(
+          _sendLoopbackGet(redirectUri!),
+          throwsA(isA<SocketException>()),
+        );
+      },
+    );
   });
 }
 

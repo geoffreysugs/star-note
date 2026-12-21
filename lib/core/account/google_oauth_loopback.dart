@@ -70,6 +70,7 @@ abstract interface class GoogleOAuthFlow {
   Future<AccountResult<GoogleOAuthTokens>> authenticate({
     required String clientId,
     String? clientSecret,
+    Future<void>? cancelSignal,
   });
 }
 
@@ -146,6 +147,7 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
   Future<AccountResult<GoogleOAuthTokens>> authenticate({
     required String clientId,
     String? clientSecret,
+    Future<void>? cancelSignal,
   }) async {
     if (clientId.trim().isEmpty) {
       return const AccountFailure<GoogleOAuthTokens>(
@@ -185,6 +187,23 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
       final Completer<AccountResult<String>> codeCompleter =
           Completer<AccountResult<String>>();
 
+      if (cancelSignal != null) {
+        unawaited(
+          cancelSignal.then((_) {
+            if (!codeCompleter.isCompleted) {
+              codeCompleter.complete(
+                const AccountFailure<String>(
+                  AccountError(
+                    AccountErrorCode.cancelled,
+                    debugCode: 'USER_CANCELLED',
+                  ),
+                ),
+              );
+            }
+          }),
+        );
+      }
+
       subscription = server.listen((HttpRequest request) async {
         await _handleLoopbackRequest(
           request: request,
@@ -194,7 +213,7 @@ class LoopbackGoogleOAuthFlow implements GoogleOAuthFlow {
       });
 
       final bool launched = await launchBrowser(authUri);
-      if (!launched) {
+      if (!launched && !codeCompleter.isCompleted) {
         return const AccountFailure<GoogleOAuthTokens>(
           AccountError(
             AccountErrorCode.oauthFailed,

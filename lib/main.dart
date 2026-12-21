@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 import 'dart:io';
 import 'dart:ui' show Locale, PlatformDispatcher;
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart'
     show MissingPluginException, PlatformException;
 import 'package:material_ui/material_ui.dart';
@@ -92,19 +93,18 @@ Future<void> main() async {
       : UpdateController(store: FileUpdateStore(storageDir));
   final SecureStorage secureStorage = createPlatformSecureStorage();
   final AiController ai = AiController(secureStorage: secureStorage);
-  final List<File> firebaseConfigCandidates = <File>[
-    if (storageDir != null)
-      File(
-        '${storageDir.path}${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
-      ),
-    File(
-      'config${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
-    ),
-  ];
+  final List<File> configCandidates = firebaseConfigCandidates(
+    storageDir: storageDir,
+    includeWorkingDirectory: kDebugMode,
+  );
   final FirebaseConfigLoadResult firebaseConfigResult =
-      await const FirebaseConfigLoader().loadFromCandidates(
-        firebaseConfigCandidates,
-      );
+      await const FirebaseConfigLoader().loadFromCandidates(configCandidates);
+  if (firebaseConfigResult.status == FirebaseConfigLoadStatus.invalid) {
+    debugPrint(
+      'Firebase config invalid (${firebaseConfigResult.sourcePath}): '
+      '${firebaseConfigResult.errorMessage}',
+    );
+  }
   final Locale oauthLocale = resolveAppLocale(
     PlatformDispatcher.instance.locales.isNotEmpty
         ? PlatformDispatcher.instance.locales

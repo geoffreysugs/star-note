@@ -389,3 +389,26 @@ class FirebaseConfigLoader {
     return const FirebaseConfigLoadResult.notConfigured();
   }
 }
+
+/// Builds the ordered list of local `firebase.json` candidate files.
+///
+/// [storageDir] is checked first (when non-null) so users can override
+/// configuration in the app data directory. The working-directory
+/// `config/firebase.json` path is included only when [includeWorkingDirectory]
+/// is `true` (debug builds only), preventing release builds from loading
+/// arbitrary config files from the launch directory.
+List<File> firebaseConfigCandidates({
+  required bool includeWorkingDirectory,
+  Directory? storageDir,
+}) {
+  return <File>[
+    if (storageDir != null)
+      File(
+        '${storageDir.path}${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
+      ),
+    if (includeWorkingDirectory)
+      File(
+        'config${Platform.pathSeparator}${FirebaseConfigLoader.defaultFileName}',
+      ),
+  ];
+}

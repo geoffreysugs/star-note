@@ -6146,7 +6146,7 @@ abstract class AppLocalizations {
   /// Privacy notice item body: external network requests.
   ///
   /// In en, this message translates to:
-  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
+  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBody;
 
   /// Privacy notice item title: keys and credentials.
@@ -9600,7 +9600,7 @@ abstract class AppLocalizations {
   /// Subtitle on DisplayPage for the account entry when signed out.
   ///
   /// In en, this message translates to:
-  /// **'Optional sign-in for cloud sync. Star Note works offline without an account.'**
+  /// **'Optional account sign-in. Star Note works offline without an account.'**
   String get accountSettingsEntryDesc;
 
   /// Subtitle on DisplayPage for the account entry when signed in.
@@ -9612,7 +9612,7 @@ abstract class AppLocalizations {
   /// Subtitle on DisplayPage for the account entry when Firebase is unconfigured.
   ///
   /// In en, this message translates to:
-  /// **'Offline mode (Firebase not configured)'**
+  /// **'Offline mode (account not enabled in this build)'**
   String get accountSettingsEntryOffline;
 
   /// Section heading for account status on AccountPage.
@@ -9627,22 +9627,22 @@ abstract class AppLocalizations {
   /// **'Offline mode'**
   String get accountStatusOfflineTitle;
 
-  /// Plain explanation when Firebase is not configured.
+  /// Plain explanation when account features are not configured.
   ///
   /// In en, this message translates to:
-  /// **'Firebase is not configured on this device. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.'**
+  /// **'Account features are not enabled in this build. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.'**
   String get accountStatusOfflineBody;
 
-  /// Status title when a local firebase.json file failed validation.
+  /// Status title when a local account configuration file failed validation.
   ///
   /// In en, this message translates to:
-  /// **'Firebase configuration could not be read'**
+  /// **'Account configuration could not be read'**
   String get accountStatusInvalidConfigTitle;
 
-  /// Explanation when firebase.json is invalid.
+  /// Explanation when account configuration is invalid.
   ///
   /// In en, this message translates to:
-  /// **'A local firebase.json file was found, but its format or values are invalid. Check docs/FIREBASE_SETUP.md to fix it; Star Note continues working offline in the meantime.'**
+  /// **'The account configuration file is invalid, so account features are temporarily disabled. All other features continue working offline.'**
   String get accountStatusInvalidConfigBody;
 
   /// Status text when Firebase is configured and no user is signed in.
@@ -9656,6 +9656,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signed in'**
   String get accountStatusSignedIn;
+
+  /// Muted note shown when a restored session's token is expired offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — sign-in status will refresh automatically when back online.'**
+  String get accountOfflineRefreshPending;
 
   /// Notice when preference storage fell back to memory.
   ///
@@ -9753,6 +9759,18 @@ abstract class AppLocalizations {
   /// **'Opens your system browser to complete sign-in.'**
   String get accountGoogleHint;
 
+  /// Muted status shown while waiting for the Google OAuth browser callback.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser sign-in opened. Complete sign-in there and return here.'**
+  String get accountGoogleWaiting;
+
+  /// Button to cancel an in-progress Google browser sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get accountGoogleCancelButton;
+
   /// Section heading for signed-in user profile details.
   ///
   /// In en, this message translates to:
@@ -9822,7 +9840,7 @@ abstract class AppLocalizations {
   /// Instructions inside the password reset dialog.
   ///
   /// In en, this message translates to:
-  /// **'Enter your account email and Firebase will send a password reset link.'**
+  /// **'Enter your account email to receive a password reset link.'**
   String get accountResetDialogBody;
 
   /// Submit action in the password reset dialog.
@@ -9840,7 +9858,7 @@ abstract class AppLocalizations {
   /// Body text explaining token storage security.
   ///
   /// In en, this message translates to:
-  /// **'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out.'**
+  /// **'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out. Sign-in and password reset send your email (and password) over HTTPS to Google Firebase Authentication; Star Note itself does not store passwords.'**
   String get accountSecurityNoteBody;
 
   /// Feedback banner after successful sign-in.
@@ -9870,7 +9888,7 @@ abstract class AppLocalizations {
   /// Error text for AccountErrorCode.notConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Firebase is not configured on this device.'**
+  /// **'Account features are not enabled in this build.'**
   String get accountErrorNotConfigured;
 
   /// Error text for AccountErrorCode.invalidEmail.
@@ -9930,7 +9948,7 @@ abstract class AppLocalizations {
   /// Error text for AccountErrorCode.oauthNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Google sign-in is not configured in firebase.json.'**
+  /// **'Google sign-in is not enabled in this build.'**
   String get accountErrorOAuthNotConfigured;
 
   /// Error text for AccountErrorCode.oauthFailed.

@@ -66,6 +66,7 @@ class _FakeGoogleOAuthFlow implements GoogleOAuthFlow {
   Future<AccountResult<GoogleOAuthTokens>> authenticate({
     required String clientId,
     String? clientSecret,
+    Future<void>? cancelSignal,
   }) async {
     lastClientId = clientId;
     lastClientSecret = clientSecret;
@@ -368,13 +369,16 @@ void main() {
         );
         await sessionStore.save(expired);
 
-        // 1) Offline network error keeps stored session intact for retry later.
+        // 1) Offline network error keeps stored session intact and returns it
+        // so the user remains signed in until connectivity returns.
         transport.enqueueError(const SocketException('offline'));
         final FirebaseAuthClient client = buildClient();
         final AccountResult<AuthSession?> offlineRes = await client
             .restoreSession();
-        expect(offlineRes.isFailure, isTrue);
-        expect(offlineRes.errorOrNull!.code, AccountErrorCode.networkError);
+        expect(offlineRes.isSuccess, isTrue);
+        expect(offlineRes.valueOrNull, isNotNull);
+        expect(offlineRes.valueOrNull!.idToken, 'expired-id');
+        expect(offlineRes.valueOrNull!.refreshToken, 'revoked-ref');
         expect(
           await secure.containsKey(SecureStorageKeys.accountRefreshToken),
           isTrue,

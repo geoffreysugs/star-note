@@ -247,9 +247,24 @@ class _AccountPageState extends State<AccountPage> {
                       _NoticePanel(
                         key: const ValueKey<String>('account-signed-in-status'),
                         borderColor: p.good,
-                        child: Text(
-                          l10n.accountStatusSignedIn,
-                          style: tt.bodyMedium?.copyWith(color: p.good),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              l10n.accountStatusSignedIn,
+                              style: tt.bodyMedium?.copyWith(color: p.good),
+                            ),
+                            if (controller.isSessionRefreshPending) ...<Widget>[
+                              const SizedBox(height: 4),
+                              Text(
+                                l10n.accountOfflineRefreshPending,
+                                key: const ValueKey<String>(
+                                  'account-offline-refresh-pending',
+                                ),
+                                style: tt.bodySmall?.copyWith(color: p.muted),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -463,19 +478,41 @@ class _AccountPageState extends State<AccountPage> {
             const SizedBox(height: 16),
             Divider(height: 1, thickness: 1, color: p.rule),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              children: <Widget>[
-                OutlinedButton(
-                  key: const ValueKey<String>('account-google-button'),
-                  onPressed: busy ? null : () => _signInWithGoogle(controller),
-                  child: Text(l10n.accountGoogleSignInButton),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(l10n.accountGoogleHint, style: tt.bodySmall),
+            if (controller.isGoogleSignInPending)
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  Text(
+                    l10n.accountGoogleWaiting,
+                    key: const ValueKey<String>('account-google-waiting-text'),
+                    style: tt.bodySmall?.copyWith(color: p.muted),
+                  ),
+                  TextButton(
+                    key: const ValueKey<String>('account-google-cancel-button'),
+                    onPressed: controller.cancelGoogleSignIn,
+                    child: Text(l10n.accountGoogleCancelButton),
+                  ),
+                ],
+              )
+            else ...<Widget>[
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: <Widget>[
+                  OutlinedButton(
+                    key: const ValueKey<String>('account-google-button'),
+                    onPressed: busy
+                        ? null
+                        : () => _signInWithGoogle(controller),
+                    child: Text(l10n.accountGoogleSignInButton),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(l10n.accountGoogleHint, style: tt.bodySmall),
+            ],
           ],
         ],
       ),

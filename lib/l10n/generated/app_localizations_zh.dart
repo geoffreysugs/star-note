@@ -3319,7 +3319,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -5252,7 +5252,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountTitle => '帳號';
 
   @override
-  String get accountSettingsEntryDesc => '選用的帳號登入與雲端同步設定。不登入也能離線使用全部核心功能。';
+  String get accountSettingsEntryDesc => '選用的帳號登入設定。不登入也能離線使用全部核心功能。';
 
   @override
   String accountSettingsEntrySignedIn(String email) {
@@ -5260,7 +5260,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
+  String get accountSettingsEntryOffline => '離線模式（這個版本未啟用帳號功能）';
 
   @override
   String get accountStatusHeading => '帳號狀態';
@@ -5270,20 +5270,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountStatusOfflineBody =>
-      '這台裝置尚未設定 Firebase 連線檔。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+      '這個版本未啟用帳號功能。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
 
   @override
-  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定檔';
+  String get accountStatusInvalidConfigTitle => '無法讀取帳號設定檔';
 
   @override
-  String get accountStatusInvalidConfigBody =>
-      '偵測到本機 firebase.json，但格式或欄位無效。請對照 docs/FIREBASE_SETUP.md 修正；在這之前 Star Note 會維持離線運作。';
+  String get accountStatusInvalidConfigBody => '帳號設定檔內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
 
   @override
   String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
 
   @override
   String get accountStatusSignedIn => '已登入';
+
+  @override
+  String get accountOfflineRefreshPending => '離線中，連上網路後會自動更新登入狀態。';
 
   @override
   String get accountSessionOnlyNotice => '本次啟動無法寫入本機設定，關閉程式後登入狀態將不會保留。';
@@ -5334,6 +5336,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountGoogleHint => '將開啟系統瀏覽器完成安全驗證。';
 
   @override
+  String get accountGoogleWaiting => '已在瀏覽器開啟登入頁，完成後回到這裡。';
+
+  @override
+  String get accountGoogleCancelButton => '取消';
+
+  @override
   String get accountProfileHeading => '帳號資訊';
 
   @override
@@ -5378,7 +5386,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountSecurityNoteBody =>
-      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。';
+      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。登入與重設密碼會把電子郵件（與密碼）透過 HTTPS 送到 Google Firebase 驗證服務；Star Note 本身不保存密碼。';
 
   @override
   String get accountFeedbackSignedIn => '已完成登入。';
@@ -5395,7 +5403,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get accountErrorNotConfigured => '這台裝置尚未設定 Firebase。';
+  String get accountErrorNotConfigured => '這個版本未啟用帳號功能。';
 
   @override
   String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
@@ -5425,8 +5433,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountErrorCancelled => '已取消登入。';
 
   @override
-  String get accountErrorOAuthNotConfigured =>
-      'firebase.json 尚未設定 Google 登入用戶端。';
+  String get accountErrorOAuthNotConfigured => '這個版本未啟用 Google 登入。';
 
   @override
   String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';
@@ -8767,7 +8774,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -10700,7 +10707,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get accountTitle => '帳號';
 
   @override
-  String get accountSettingsEntryDesc => '選用的帳號登入與雲端同步設定。不登入也能離線使用全部核心功能。';
+  String get accountSettingsEntryDesc => '選用的帳號登入設定。不登入也能離線使用全部核心功能。';
 
   @override
   String accountSettingsEntrySignedIn(String email) {
@@ -10708,7 +10715,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
+  String get accountSettingsEntryOffline => '離線模式（這個版本未啟用帳號功能）';
 
   @override
   String get accountStatusHeading => '帳號狀態';
@@ -10718,20 +10725,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountStatusOfflineBody =>
-      '這台裝置尚未設定 Firebase 連線檔。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+      '這個版本未啟用帳號功能。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
 
   @override
-  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定檔';
+  String get accountStatusInvalidConfigTitle => '無法讀取帳號設定檔';
 
   @override
-  String get accountStatusInvalidConfigBody =>
-      '偵測到本機 firebase.json，但格式或欄位無效。請對照 docs/FIREBASE_SETUP.md 修正；在這之前 Star Note 會維持離線運作。';
+  String get accountStatusInvalidConfigBody => '帳號設定檔內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
 
   @override
   String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
 
   @override
   String get accountStatusSignedIn => '已登入';
+
+  @override
+  String get accountOfflineRefreshPending => '離線中，連上網路後會自動更新登入狀態。';
 
   @override
   String get accountSessionOnlyNotice => '本次啟動無法寫入本機設定，關閉程式後登入狀態將不會保留。';
@@ -10782,6 +10791,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get accountGoogleHint => '將開啟系統瀏覽器完成安全驗證。';
 
   @override
+  String get accountGoogleWaiting => '已在瀏覽器開啟登入頁，完成後回到這裡。';
+
+  @override
+  String get accountGoogleCancelButton => '取消';
+
+  @override
   String get accountProfileHeading => '帳號資訊';
 
   @override
@@ -10826,7 +10841,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountSecurityNoteBody =>
-      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。';
+      '本機不會儲存你的密碼。登入權杖只存放在作業系統安全儲存區（Windows 認證管理員或 Android Keystore），登出時會一併清除。登入與重設密碼會把電子郵件（與密碼）透過 HTTPS 送到 Google Firebase 驗證服務；Star Note 本身不保存密碼。';
 
   @override
   String get accountFeedbackSignedIn => '已完成登入。';
@@ -10843,7 +10858,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get accountErrorNotConfigured => '這台裝置尚未設定 Firebase。';
+  String get accountErrorNotConfigured => '這個版本未啟用帳號功能。';
 
   @override
   String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
@@ -10873,8 +10888,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get accountErrorCancelled => '已取消登入。';
 
   @override
-  String get accountErrorOAuthNotConfigured =>
-      'firebase.json 尚未設定 Google 登入用戶端。';
+  String get accountErrorOAuthNotConfigured => '這個版本未啟用 Google 登入。';
 
   @override
   String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';

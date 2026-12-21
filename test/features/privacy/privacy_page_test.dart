@@ -157,6 +157,10 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining('Sign-in is optional'), findsOneWidget);
+      expect(
+        find.textContaining('identitytoolkit.googleapis.com'),
+        findsOneWidget,
+      );
     },
   );
 

@@ -204,7 +204,9 @@ class FirebaseAuthClient implements AccountService {
   }
 
   @override
-  Future<AccountResult<AuthSession>> signInWithGoogle() async {
+  Future<AccountResult<AuthSession>> signInWithGoogle({
+    Future<void>? cancelSignal,
+  }) async {
     final FirebaseConfig? cfg = config;
     if (cfg == null) {
       return const AccountFailure<AuthSession>(
@@ -223,6 +225,7 @@ class FirebaseAuthClient implements AccountService {
         .authenticate(
           clientId: clientId,
           clientSecret: cfg.googleOAuthClientSecret,
+          cancelSignal: cancelSignal,
         );
     final GoogleOAuthTokens googleTokens;
     switch (oauthResult) {
@@ -454,6 +457,11 @@ class FirebaseAuthClient implements AccountService {
           case AccountSuccess<AuthSession>(:final AuthSession value):
             return AccountSuccess<AuthSession?>(value);
           case AccountFailure<AuthSession>(:final AccountError error):
+            if (error.code == AccountErrorCode.networkError ||
+                error.code == AccountErrorCode.tooManyRequests ||
+                error.code == AccountErrorCode.serviceError) {
+              return AccountSuccess<AuthSession?>(value);
+            }
             if (error.code == AccountErrorCode.sessionExpired ||
                 error.code == AccountErrorCode.userDisabled) {
               await sessionStore.clear();

@@ -272,5 +272,37 @@ void main() {
       expect(result.status, FirebaseConfigLoadStatus.invalid);
       expect(result.isConfigured, isFalse);
     });
+
+    test('firebaseConfigCandidates omits relative working-dir path in release mode', () {
+      final Directory storageDir = Directory('C:/app-data/star-note');
+
+      final List<File> releaseCandidates = firebaseConfigCandidates(
+        storageDir: storageDir,
+        includeWorkingDirectory: false,
+      );
+      expect(releaseCandidates.length, 1);
+      expect(
+        releaseCandidates.single.path,
+        '${storageDir.path}${Platform.pathSeparator}firebase.json',
+      );
+      expect(
+        releaseCandidates.any((File f) => !f.isAbsolute),
+        isFalse,
+        reason: 'Release builds must never read working-directory config.',
+      );
+
+      expect(firebaseConfigCandidates(includeWorkingDirectory: false), isEmpty);
+
+      final List<File> debugCandidates = firebaseConfigCandidates(
+        storageDir: storageDir,
+        includeWorkingDirectory: true,
+      );
+      expect(debugCandidates.length, 2);
+      expect(debugCandidates.first.path, releaseCandidates.single.path);
+      expect(
+        debugCandidates.last.path,
+        'config${Platform.pathSeparator}firebase.json',
+      );
+    });
   });
 }

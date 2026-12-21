@@ -3494,7 +3494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
 
   @override
   String get privacyNoticeKeysTitle => 'Account and keys';
@@ -5532,7 +5532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSettingsEntryDesc =>
-      'Optional sign-in for cloud sync. Star Note works offline without an account.';
+      'Optional account sign-in. Star Note works offline without an account.';
 
   @override
   String accountSettingsEntrySignedIn(String email) {
@@ -5541,7 +5541,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSettingsEntryOffline =>
-      'Offline mode (Firebase not configured)';
+      'Offline mode (account not enabled in this build)';
 
   @override
   String get accountStatusHeading => 'Account status';
@@ -5551,21 +5551,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountStatusOfflineBody =>
-      'Firebase is not configured on this device. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.';
+      'Account features are not enabled in this build. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.';
 
   @override
   String get accountStatusInvalidConfigTitle =>
-      'Firebase configuration could not be read';
+      'Account configuration could not be read';
 
   @override
   String get accountStatusInvalidConfigBody =>
-      'A local firebase.json file was found, but its format or values are invalid. Check docs/FIREBASE_SETUP.md to fix it; Star Note continues working offline in the meantime.';
+      'The account configuration file is invalid, so account features are temporarily disabled. All other features continue working offline.';
 
   @override
   String get accountStatusSignedOut => 'Not signed in. Sign in is optional.';
 
   @override
   String get accountStatusSignedIn => 'Signed in';
+
+  @override
+  String get accountOfflineRefreshPending =>
+      'Offline — sign-in status will refresh automatically when back online.';
 
   @override
   String get accountSessionOnlyNotice =>
@@ -5618,6 +5622,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Opens your system browser to complete sign-in.';
 
   @override
+  String get accountGoogleWaiting =>
+      'Browser sign-in opened. Complete sign-in there and return here.';
+
+  @override
+  String get accountGoogleCancelButton => 'Cancel';
+
+  @override
   String get accountProfileHeading => 'Profile';
 
   @override
@@ -5653,7 +5664,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountResetDialogBody =>
-      'Enter your account email and Firebase will send a password reset link.';
+      'Enter your account email to receive a password reset link.';
 
   @override
   String get accountResetSendButton => 'Send reset email';
@@ -5663,7 +5674,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSecurityNoteBody =>
-      'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out.';
+      'Passwords are never saved on this device. Sign-in tokens are stored only in the system secure storage (Windows Credential Manager or Android Keystore) and are cleared when you sign out. Sign-in and password reset send your email (and password) over HTTPS to Google Firebase Authentication; Star Note itself does not store passwords.';
 
   @override
   String get accountFeedbackSignedIn => 'Signed in.';
@@ -5682,7 +5693,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountErrorNotConfigured =>
-      'Firebase is not configured on this device.';
+      'Account features are not enabled in this build.';
 
   @override
   String get accountErrorInvalidEmail => 'Enter a valid email address.';
@@ -5719,7 +5730,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountErrorOAuthNotConfigured =>
-      'Google sign-in is not configured in firebase.json.';
+      'Google sign-in is not enabled in this build.';
 
   @override
   String get accountErrorOAuthFailed =>

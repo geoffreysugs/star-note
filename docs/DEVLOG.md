@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 f2a3ece 與 7c11007（離線啟動維持登入、隱私連線清單補全、發布版停讀工作目錄 `config/firebase.json`、Google 登入可取消與白話文案）
+- **問題 1（中）離線啟動維持已登入狀態**：
+  - `lib/core/account/firebase_auth_client.dart` 與 `memory_account_service.dart`：`restoreSession()` 遇到暫時性錯誤（`networkError`、`tooManyRequests`、`serviceError`）時不再回傳失敗，改回傳既有已過期但仍保有 refresh token 的 `AuthSession`，僅於 `sessionExpired`／`userDisabled` 時清除本機權杖並回傳失敗；同步更新 `account_service.dart` 註解。
+  - `lib/features/account/account_controller.dart` 與 `account_page.dart`：新增 `isSessionRefreshPending`，已登入面板於權杖過期且離線待更新時顯示淡色小字 `accountOfflineRefreshPending`（「離線中，連上網路後會自動更新登入狀態。」）。
+- **問題 2（中）隱私說明與憑證保存補齊 Google／Firebase 驗證服務**：
+  - `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb`：`privacyNoticeNetworkBody` 補入 Google Firebase 驗證（`identitytoolkit.googleapis.com`、`securetoken.googleapis.com` 與 Google 登入時由瀏覽器開啟之 `accounts.google.com`）；`accountSecurityNoteBody` 補註登入與重設密碼透過 HTTPS 送至 Google Firebase 驗證服務、Star Note 本身不保存密碼。
+- **問題 3（中，同 7c11007 問題 1）發布版不再讀取工作目錄 `config/firebase.json`**：
+  - `lib/core/account/firebase_config.dart`：抽出 `firebaseConfigCandidates({required bool includeWorkingDirectory, Directory? storageDir})`；`lib/main.dart` 改傳 `includeWorkingDirectory: kDebugMode`，並在設定檔無效時將 `sourcePath` 與 `errorMessage` 記至 `debugPrint`。
+  - `docs/FIREBASE_SETUP.md` 第 5 節與 5.2 補註專案根目錄 `config/firebase.json` 僅 debug 建置會讀取，release／profile 版只讀 App 資料夾覆寫與 `--dart-define` 注入值。
+- **問題 4（低）Google 瀏覽器登入等待期間可隨時取消**：
+  - `lib/core/account/google_oauth_loopback.dart`、`account_service.dart`、`firebase_auth_client.dart`、`memory_account_service.dart`：`GoogleOAuthFlow.authenticate` 與 `AccountService.signInWithGoogle` 新增可選 `cancelSignal`，取消時立即以 `AccountErrorCode.cancelled`（`USER_CANCELLED`）結束並於 `finally` 關閉 loopback 伺服器。
+  - `lib/features/account/account_controller.dart` 與 `account_page.dart`：新增 `isGoogleSignInPending`、`cancelGoogleSignIn()` 與 `_safeNotify()` 避免釋放後通知；等待期間於 Google 登入區塊顯示 `accountGoogleWaiting` 與「取消」按鈕（`accountGoogleCancelButton`）。
+- **問題 5（低）移除面向一般使用者的開發者術語與 repo 路徑**：
+  - 三份 ARB 更新 `accountSettingsEntryDesc`、`accountSettingsEntryOffline`、`accountStatusOfflineBody`、`accountStatusInvalidConfigTitle`、`accountStatusInvalidConfigBody`、`accountResetDialogBody`、`accountErrorNotConfigured`、`accountErrorOAuthNotConfigured` 為平實白話，移除 `docs/FIREBASE_SETUP.md`、`firebase.json` 與尚未實作之「雲端同步」字眼，並重新執行 `flutter gen-l10n`。
+- **測試與驗證**：更新 `test/core/account/firebase_auth_client_test.dart`，新增 `firebaseConfigCandidates`（`firebase_config_test.dart`）、`cancelSignal` 關閉 loopback（`pkce_and_oauth_test.dart`）、離線 `SocketException` 啟動與 Google 登入取消（`account_page_test.dart`）及 `identitytoolkit.googleapis.com` 隱私頁斷言（`privacy_page_test.dart`）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1371/1371）全過、`flutter build windows --debug` 成功。
+- **待注意**：所有 `status: open` 審查已處理完成；下一個主線任務為 `T3.8a`（Firestore REST 遠端實作與安全規則草稿）。
+
 ## 2026-12-21 — 處理審查 16fe1aa（Firebase 建置時 `--dart-define` 注入、RFC 8252 loopback `state` 防護與多語系 HTML 回應）
 - **問題 1（中）Firebase 設定支援建置時 `--dart-define` 注入**：
   - `lib/core/account/firebase_config.dart`：新增 `FirebaseConfig.fromEnvironment()` 與 `fromEnvironmentValues(...)` 讀取 `STAR_NOTE_FIREBASE_PROJECT_ID`、`STAR_NOTE_FIREBASE_WEB_API_KEY`、`STAR_NOTE_FIREBASE_GOOGLE_CLIENT_ID`、`STAR_NOTE_FIREBASE_GOOGLE_CLIENT_SECRET`，全部為空回傳 `null`，有值時走同一套 `fromJson` 驗證（`fromJson` 亦兼容 `STAR_NOTE_FIREBASE_*` 鍵名）。`FirebaseConfigLoader` 新增 `loadFromEnvironment()`，並調整 `loadFromCandidates()` 載入順序為「本機覆寫檔 → 建置時 `--dart-define` 注入 → `notConfigured`」。

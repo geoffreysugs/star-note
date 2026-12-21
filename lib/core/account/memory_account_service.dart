@@ -200,7 +200,9 @@ class MemoryAccountService implements AccountService {
   }
 
   @override
-  Future<AccountResult<AuthSession>> signInWithGoogle() async {
+  Future<AccountResult<AuthSession>> signInWithGoogle({
+    Future<void>? cancelSignal,
+  }) async {
     if (!isConfigured) {
       return const AccountFailure<AuthSession>(
         AccountError(AccountErrorCode.notConfigured),
@@ -346,6 +348,11 @@ class MemoryAccountService implements AccountService {
           case AccountSuccess<AuthSession>(:final AuthSession value):
             return AccountSuccess<AuthSession?>(value);
           case AccountFailure<AuthSession>(:final AccountError error):
+            if (error.code == AccountErrorCode.networkError ||
+                error.code == AccountErrorCode.tooManyRequests ||
+                error.code == AccountErrorCode.serviceError) {
+              return AccountSuccess<AuthSession?>(value);
+            }
             if (error.code == AccountErrorCode.sessionExpired ||
                 error.code == AccountErrorCode.userDisabled) {
               await _sessionStore.clear();

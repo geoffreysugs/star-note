@@ -53,7 +53,7 @@ Star Note 遵循 RFC 8252，以系統瀏覽器搭配本機 `127.0.0.1` 隨機埠
 ## 5. 注入設定值（不進 git）
 
 Star Note 啟動時依序載入設定：
-1. **本機覆寫檔**（選用）：Windows `%APPDATA%\io.starnote\Star Note\firebase.json` 或專案根目錄 `config/firebase.json`。
+1. **本機覆寫檔**（選用）：Windows `%APPDATA%\io.starnote\Star Note\firebase.json`（任何建置），以及專案根目錄 `config/firebase.json`（僅 debug 建置）。
 2. **建置時注入值**（Windows 與 Android 正式發布建議做法）：透過 Flutter `--dart-define-from-file` 注入。
 3. **兩者皆無**：以純離線模式正常運作，不影響任何觀測功能。
 
@@ -84,7 +84,7 @@ flutter build apk --release --dart-define-from-file=config/firebase.json
 
 若要在不重新編譯的情況下覆寫 Windows 上的設定，或於本機 `flutter run` 開發測試，可複製 [`config/firebase.example.json`](../config/firebase.example.json)（或直接使用上述 `STAR_NOTE_FIREBASE_*` 鍵名）放到：
 - Windows 使用者資料夾：`%APPDATA%\io.starnote\Star Note\firebase.json`
-- 本機開發測試：專案根目錄 `config/firebase.json`
+- 本機開發測試：專案根目錄 `config/firebase.json`（僅 debug 建置會讀取；release／profile 版只讀 App 資料夾與建置時注入值）
 
 ### 5.3 Git 忽略與驗證規則
 

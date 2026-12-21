@@ -1,3 +1,5 @@
+import 'dart:async' show Completer;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/account/account.dart';
@@ -77,7 +79,16 @@ class AccountController extends ChangeNotifier {
   AuthSession? _session;
   bool _loaded = false;
   bool _busy = false;
+  bool _googleSignInPending = false;
+  bool _disposed = false;
+  Completer<void>? _googleCancelCompleter;
   AccountFeedback? _feedback;
+
+  void _safeNotify() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
 
   /// Underlying [AccountService] (e.g. [FirebaseAuthClient] or
   /// [MemoryAccountService]).
@@ -102,11 +113,20 @@ class AccountController extends ChangeNotifier {
   /// Whether an authenticated session is currently active.
   bool get isSignedIn => _session != null;
 
+  /// Whether the active session's ID token is expired and waiting for an
+  /// online refresh (e.g. restored offline at startup).
+  bool get isSessionRefreshPending =>
+      _session != null && _session!.isExpiredAt(_nowUtc());
+
   /// Whether [load] has completed at least once.
   bool get isLoaded => _loaded;
 
   /// Whether an authentication operation is currently in progress.
   bool get isBusy => _busy;
+
+  /// Whether interactive Google browser sign-in is currently waiting for a
+  /// callback and can be cancelled via [cancelGoogleSignIn].
+  bool get isGoogleSignInPending => _googleSignInPending;
 
   /// Most recent non-sensitive feedback for [AccountPage].
   AccountFeedback? get feedback => _feedback;
@@ -220,17 +240,22 @@ class AccountController extends ChangeNotifier {
 
   /// Runs interactive Google sign-in via the system browser.
   ///
-  /// Returns `true` when sign-in succeeds.
+  /// Returns `true` when sign-in succeeds. Can be cancelled while waiting for
+  /// the browser callback via [cancelGoogleSignIn].
   Future<bool> signInWithGoogle() async {
     if (_busy) {
       return false;
     }
+    final Completer<void> cancelCompleter = Completer<void>();
     _busy = true;
+    _googleSignInPending = true;
+    _googleCancelCompleter = cancelCompleter;
     _feedback = null;
     notifyListeners();
     try {
-      final AccountResult<AuthSession> result = await _service
-          .signInWithGoogle();
+      final AccountResult<AuthSession> result = await _service.signInWithGoogle(
+        cancelSignal: cancelCompleter.future,
+      );
       switch (result) {
         case AccountSuccess<AuthSession>(:final AuthSession value):
           _session = value;
@@ -242,8 +267,27 @@ class AccountController extends ChangeNotifier {
       }
     } finally {
       _busy = false;
-      notifyListeners();
+      _googleSignInPending = false;
+      if (identical(_googleCancelCompleter, cancelCompleter)) {
+        _googleCancelCompleter = null;
+      }
+      _safeNotify();
     }
+  }
+
+  /// Cancels an in-progress Google browser sign-in, if any.
+  void cancelGoogleSignIn() {
+    final Completer<void>? completer = _googleCancelCompleter;
+    if (completer != null && !completer.isCompleted) {
+      completer.complete();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    cancelGoogleSignIn();
+    super.dispose();
   }
 
   /// Sends a password reset email to [email].

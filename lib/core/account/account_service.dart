@@ -29,7 +29,12 @@ abstract interface class AccountService {
 
   /// Runs interactive Google OAuth sign-in, exchanges the credential with
   /// Firebase `signInWithIdp`, and persists the session.
-  Future<AccountResult<AuthSession>> signInWithGoogle();
+  ///
+  /// When [cancelSignal] completes before browser authentication finishes,
+  /// returns `AccountFailure(AccountError(AccountErrorCode.cancelled))`.
+  Future<AccountResult<AuthSession>> signInWithGoogle({
+    Future<void>? cancelSignal,
+  });
 
   /// Exchanges [session.refreshToken] for a fresh ID token and persists the
   /// updated session.
@@ -44,9 +49,15 @@ abstract interface class AccountService {
   /// Restores a previously saved session from [AccountSessionStore].
   ///
   /// Returns `AccountSuccess(null)` when no session is stored. If the stored
-  /// ID token is expired, automatically attempts [refreshSession]; if the
-  /// refresh token has been revoked, clears local storage and returns
-  /// `AccountFailure(AccountError(AccountErrorCode.sessionExpired))`.
+  /// ID token is expired, automatically attempts [refreshSession]:
+  /// - If refresh succeeds, returns the refreshed session.
+  /// - If refresh fails with a transient error (`networkError`,
+  ///   `tooManyRequests`, or `serviceError`), keeps the stored session intact
+  ///   and returns `AccountSuccess(storedSession)` so offline users stay signed
+  ///   in until connectivity returns.
+  /// - If the refresh token has been revoked (`sessionExpired`) or the account
+  ///   is disabled (`userDisabled`), clears local storage and returns
+  ///   `AccountFailure`.
   Future<AccountResult<AuthSession?>> restoreSession();
 
   /// Clears stored tokens and session metadata from local storage.

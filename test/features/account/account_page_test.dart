@@ -1,3 +1,5 @@
+import 'dart:async' show Completer, unawaited;
+import 'dart:io' show SocketException;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -332,6 +334,136 @@ void main() {
       controller.dispose();
     });
 
+    testWidgets(
+      'offline startup keeps signed-in state when token refresh fails with SocketException',
+      (WidgetTester tester) async {
+        final DateTime nowUtc = DateTime.utc(2026, 12, 21, 15);
+        final AccountSessionStore sessionStore = AccountSessionStore(
+          secureStorage: MemorySecureStorage(),
+          preferences: MemoryPreferenceStore(),
+        );
+        await sessionStore.save(
+          AuthSession(
+            user: const AccountUser(
+              uid: 'uid-offline',
+              email: 'field.observer@example.com',
+              displayName: 'Field Observer',
+            ),
+            idToken: 'expired-id-token',
+            refreshToken: 'valid-refresh-token',
+            expiresAtUtc: nowUtc.subtract(const Duration(minutes: 30)),
+          ),
+        );
+
+        final FirebaseAuthClient service = FirebaseAuthClient(
+          config: const FirebaseConfig(
+            projectId: 'star-note-test',
+            webApiKey: 'AIzaSyOfflineTestKey1234',
+          ),
+          sessionStore: sessionStore,
+          transport: const _OfflineAccountTransport(),
+          nowUtc: () => nowUtc,
+        );
+        final AccountController controller = AccountController(
+          service: service,
+          nowUtc: () => nowUtc,
+        );
+        await controller.load();
+
+        expect(controller.isSignedIn, isTrue);
+        expect(controller.isSessionRefreshPending, isTrue);
+        expect(controller.session!.idToken, 'expired-id-token');
+
+        await tester.pumpWidget(
+          buildApp(home: const AccountPage(), accountController: controller),
+        );
+        await tester.pumpAndSettle();
+
+        final AppLocalizations l10n = AppLocalizations.of(
+          tester.element(find.byType(AccountPage)),
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-signed-in-status')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-offline-refresh-pending')),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.accountOfflineRefreshPending), findsOneWidget);
+        expect(find.text('field.observer@example.com'), findsOneWidget);
+
+        controller.dispose();
+      },
+    );
+
+    testWidgets(
+      'Google sign-in shows waiting state and can be cancelled by user',
+      (WidgetTester tester) async {
+        final FirebaseAuthClient service = FirebaseAuthClient(
+          config: const FirebaseConfig(
+            projectId: 'star-note-test',
+            webApiKey: 'AIzaSyCancelTestKey1234',
+            googleOAuthClientId: 'google-client-id.apps.googleusercontent.com',
+          ),
+          sessionStore: AccountSessionStore(
+            secureStorage: MemorySecureStorage(),
+            preferences: MemoryPreferenceStore(),
+          ),
+          googleOAuthFlow: _HangingGoogleOAuthFlow(),
+        );
+        final AccountController controller = AccountController(
+          service: service,
+        );
+        await controller.load();
+
+        await tester.pumpWidget(
+          buildApp(home: const AccountPage(), accountController: controller),
+        );
+        await tester.pumpAndSettle();
+
+        final AppLocalizations l10n = AppLocalizations.of(
+          tester.element(find.byType(AccountPage)),
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('account-google-button')),
+        );
+        await tester.pump();
+
+        expect(controller.isBusy, isTrue);
+        expect(controller.isGoogleSignInPending, isTrue);
+        expect(
+          find.byKey(const ValueKey<String>('account-google-waiting-text')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-google-cancel-button')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-google-button')),
+          findsNothing,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('account-google-cancel-button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(controller.isBusy, isFalse);
+        expect(controller.isGoogleSignInPending, isFalse);
+        expect(controller.isSignedIn, isFalse);
+        expect(find.text(l10n.accountErrorCancelled), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('account-google-button')),
+          findsOneWidget,
+        );
+
+        controller.dispose();
+      },
+    );
+
     testWidgets('DisplayPage and AppShell integrate AccountPage navigation', (
       WidgetTester tester,
     ) async {
@@ -545,4 +677,49 @@ void main() {
       display.dispose();
     });
   });
+}
+
+class _OfflineAccountTransport implements AccountHttpTransport {
+  const _OfflineAccountTransport();
+
+  @override
+  Future<AccountHttpResponse> post({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration connectTimeout,
+    required Duration requestTimeout,
+    required int maxResponseBytes,
+  }) {
+    return Future<AccountHttpResponse>.error(const SocketException('offline'));
+  }
+}
+
+class _HangingGoogleOAuthFlow implements GoogleOAuthFlow {
+  @override
+  Future<AccountResult<GoogleOAuthTokens>> authenticate({
+    required String clientId,
+    String? clientSecret,
+    Future<void>? cancelSignal,
+  }) {
+    final Completer<AccountResult<GoogleOAuthTokens>> completer =
+        Completer<AccountResult<GoogleOAuthTokens>>();
+    if (cancelSignal != null) {
+      unawaited(
+        cancelSignal.then((_) {
+          if (!completer.isCompleted) {
+            completer.complete(
+              const AccountFailure<GoogleOAuthTokens>(
+                AccountError(
+                  AccountErrorCode.cancelled,
+                  debugCode: 'USER_CANCELLED',
+                ),
+              ),
+            );
+          }
+        }),
+      );
+    }
+    return completer.future;
+  }
 }
