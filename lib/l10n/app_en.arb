@@ -7948,9 +7948,13 @@
   "@accountSyncStatusOfflineQueued": {
     "description": "Sync status when the last sync could not reach the network."
   },
-  "accountSyncStatusBackoff": "Temporarily paused · retry scheduled",
+  "accountSyncStatusBackoff": "Temporarily paused · wait before retrying",
   "@accountSyncStatusBackoff": {
     "description": "Sync status when waiting for retry backoff or rate-limit cooldown."
+  },
+  "accountSyncStatusNeedsMergeConfirmation": "Confirmation needed before syncing",
+  "@accountSyncStatusNeedsMergeConfirmation": {
+    "description": "Sync status when local data belongs to a different previously synced account."
   },
   "accountSyncStatusUnauthorized": "Sign-in expired · sign in again to sync",
   "@accountSyncStatusUnauthorized": {
@@ -7997,14 +8001,26 @@
   "@accountSyncOfflineQueueHint": {
     "description": "Helper text explaining that pending changes remain safe offline."
   },
-  "accountSyncRetryHint": "Next retry window around {time}. You can still trigger a manual sync at any time.",
+  "accountSyncRetryHint": "The server asked us to wait. You can sync again after about {time}.",
   "@accountSyncRetryHint": {
-    "description": "Helper text showing when exponential backoff clears.",
+    "description": "Helper text showing when server cooldown clears before the next manual sync.",
     "placeholders": {
       "time": {
         "type": "String"
       }
     }
+  },
+  "accountSyncMergeWarning": "This device has sites, equipment, and journal entries left from another account. Syncing will upload them to the currently signed-in account.",
+  "@accountSyncMergeWarning": {
+    "description": "Privacy warning shown before uploading local data left by a different account."
+  },
+  "accountSyncMergeConfirmButton": "Merge and sync",
+  "@accountSyncMergeConfirmButton": {
+    "description": "Button label to confirm merging local records into the current account and sync."
+  },
+  "accountSyncMergeCancelButton": "Not now",
+  "@accountSyncMergeCancelButton": {
+    "description": "Button label to decline merging local records into the current account for now."
   },
   "accountSyncSummaryResult": "Pulled {pulled} · Pushed {pushed}",
   "@accountSyncSummaryResult": {
@@ -8075,9 +8091,9 @@
   "@accountSyncThumbnailsTitle": {
     "description": "Toggle title for opt-in journal photo thumbnail synchronization."
   },
-  "accountSyncThumbnailsDesc": "Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.",
+  "accountSyncThumbnailsDesc": "Off by default. Original photos stay on this device. When enabled, a small thumbnail (up to 64 KiB, with camera and GPS metadata removed) is uploaded instead.",
   "@accountSyncThumbnailsDesc": {
-    "description": "Toggle description explaining thumbnail sync limits and local-only originals."
+    "description": "Toggle description explaining thumbnail generation, EXIF removal, and local-only originals."
   },
   "accountSyncQuotaHeading": "Free-tier quota note",
   "@accountSyncQuotaHeading": {

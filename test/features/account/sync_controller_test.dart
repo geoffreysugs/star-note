@@ -1,4 +1,5 @@
 import 'dart:async' show Completer;
+import 'dart:convert' show ascii;
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -477,142 +478,310 @@ void main() {
       account.dispose();
     });
 
-    test(
-      'optional thumbnail toggle persists locally and respects 64 KiB cap',
-      () async {
-        final Directory tempDir = await Directory.systemTemp.createTemp(
-          'star_note_thumb_sync_',
-        );
-        addTearDown(() async {
-          if (tempDir.existsSync()) {
-            await tempDir.delete(recursive: true);
-          }
-        });
+    testWidgets(
+      'optional thumbnail toggle persists locally, re-encodes >64 KiB photos to PNG, and strips EXIF GPS metadata',
+      (WidgetTester tester) async {
+        await tester.runAsync(() async {
+          final Directory tempDir = await Directory.systemTemp.createTemp(
+            'star_note_thumb_sync_',
+          );
+          addTearDown(() async {
+            if (tempDir.existsSync()) {
+              await tempDir.delete(recursive: true);
+            }
+          });
 
-        final DateTime now = DateTime.utc(2026, 12, 21, 16);
-        final UserDatabase db = UserDatabase.inMemory(clock: () => now);
-        addTearDown(db.close);
+          final DateTime now = DateTime.utc(2026, 12, 21, 16);
+          final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+          addTearDown(db.close);
 
-        final JournalMediaStore mediaStore = JournalMediaStore(tempDir);
-        await mediaStore.mediaDirectory.create(recursive: true);
-        final File smallImg = File(
-          '${mediaStore.mediaDirectory.path}${Platform.pathSeparator}small.jpg',
-        );
-        await smallImg.writeAsBytes(
-          Uint8List.fromList(<int>[0xFF, 0xD8, 1, 2]),
-        );
-        final File largeImg = File(
-          '${mediaStore.mediaDirectory.path}${Platform.pathSeparator}large.jpg',
-        );
-        await largeImg.writeAsBytes(Uint8List(70 * 1024));
+          final JournalMediaStore mediaStore = JournalMediaStore(tempDir);
+          await mediaStore.mediaDirectory.create(recursive: true);
 
-        final DatabaseJournalStore journalStore = DatabaseJournalStore(db);
-        await journalStore.save(
-          _sampleJournalEntry(
-            id: 'j-1',
-            attachments: <JournalAttachment>[
-              JournalAttachment(
-                id: 'att-small',
-                kind: JournalAttachmentKind.photo,
-                localPath: 'journal_media/small.jpg',
-              ),
-              JournalAttachment(
-                id: 'att-large',
-                kind: JournalAttachmentKind.photo,
-                localPath: 'journal_media/large.jpg',
-              ),
-            ],
-          ),
-        );
+          // 1. A real > 64 KiB noisy PNG (400x300) that must be downscaled to <= 64 KiB PNG.
+          final Uint8List largePngBytes = await _generateNoisyPng(400, 300);
+          expect(largePngBytes.length, greaterThan(64 * 1024));
+          final File largeImg = File(
+            '${mediaStore.mediaDirectory.path}${Platform.pathSeparator}large.png',
+          );
+          await largeImg.writeAsBytes(largePngBytes);
 
-        final MemorySyncRemote remote = MemorySyncRemote();
-        final AccountController account = AccountController(
-          service: MemoryAccountService(nowUtc: () => now),
-          nowUtc: () => now,
-        );
-        final PrivacyController privacy = PrivacyController(
-          preferences: DatabasePreferenceStore(db),
-        );
-        final FileSyncThumbnailStore thumbStore = FileSyncThumbnailStore(
-          mediaStore,
-          nowUtc: () => now,
-        );
-        final SyncController sync = SyncController(
-          accountController: account,
-          privacyController: privacy,
-          userDatabase: db,
-          remote: remote,
-          thumbnailStore: thumbStore,
-          nowUtc: () => now,
-        );
-        await account.signUpWithEmail(
-          email: 'thumb@example.com',
-          password: 'password123',
-        );
-        await sync.load();
+          // 2. A small valid JPEG containing an EXIF APP1 segment with GPS marker bytes.
+          final Uint8List exifJpegBytes = _minimalJpegWithExif();
+          expect(_containsAscii(exifJpegBytes, 'Exif'), isTrue);
+          expect(_containsAscii(exifJpegBytes, 'GPS24.1812'), isTrue);
+          final File exifImg = File(
+            '${mediaStore.mediaDirectory.path}${Platform.pathSeparator}exif.jpg',
+          );
+          await exifImg.writeAsBytes(exifJpegBytes);
 
-        // Default OFF -> no thumbnails uploaded.
-        expect(sync.syncPhotoThumbnails, isFalse);
-        final SyncResult? resOff = await sync.syncNow();
-        expect(resOff?.thumbnailsUploaded, 0);
-        expect(
-          await remote.downloadThumbnail(
-            entryId: 'j-1',
-            attachmentId: 'att-small',
-          ),
-          isNull,
-        );
+          // 3. Corrupt image bytes that cannot be decoded must return null (never upload raw).
+          final File corruptImg = File(
+            '${mediaStore.mediaDirectory.path}${Platform.pathSeparator}corrupt.jpg',
+          );
+          await corruptImg.writeAsBytes(
+            Uint8List.fromList(<int>[0xFF, 0xD8, 1, 2, 3, 4]),
+          );
 
-        // Enable thumbnails -> persists locally, uploads small.jpg, skips large.jpg.
-        await sync.setSyncPhotoThumbnails(true);
-        expect(sync.syncPhotoThumbnails, isTrue);
-        final SyncResult? resOn = await sync.syncNow();
-        expect(resOn?.thumbnailsUploaded, 1);
-        final SyncThumbnail? uploadedSmall = await remote.downloadThumbnail(
-          entryId: 'j-1',
-          attachmentId: 'att-small',
-        );
-        expect(uploadedSmall, isNotNull);
-        expect(uploadedSmall!.byteLength, 4);
-        expect(
-          await remote.downloadThumbnail(
+          final DatabaseJournalStore journalStore = DatabaseJournalStore(db);
+          await journalStore.save(
+            _sampleJournalEntry(
+              id: 'j-1',
+              attachments: <JournalAttachment>[
+                JournalAttachment(
+                  id: 'att-large',
+                  kind: JournalAttachmentKind.photo,
+                  localPath: 'journal_media/large.png',
+                ),
+                JournalAttachment(
+                  id: 'att-exif',
+                  kind: JournalAttachmentKind.photo,
+                  localPath: 'journal_media/exif.jpg',
+                ),
+                JournalAttachment(
+                  id: 'att-corrupt',
+                  kind: JournalAttachmentKind.photo,
+                  localPath: 'journal_media/corrupt.jpg',
+                ),
+              ],
+            ),
+          );
+
+          final MemorySyncRemote remote = MemorySyncRemote();
+          final AccountController account = AccountController(
+            service: MemoryAccountService(nowUtc: () => now),
+            nowUtc: () => now,
+          );
+          final PrivacyController privacy = PrivacyController(
+            preferences: DatabasePreferenceStore(db),
+          );
+          final FileSyncThumbnailStore thumbStore = FileSyncThumbnailStore(
+            mediaStore,
+            nowUtc: () => now,
+          );
+          final SyncController sync = SyncController(
+            accountController: account,
+            privacyController: privacy,
+            userDatabase: db,
+            remote: remote,
+            thumbnailStore: thumbStore,
+            nowUtc: () => now,
+          );
+          await account.signUpWithEmail(
+            email: 'thumb@example.com',
+            password: 'password123',
+          );
+          await sync.load();
+
+          // Default OFF -> no thumbnails uploaded.
+          expect(sync.syncPhotoThumbnails, isFalse);
+          final SyncResult? resOff = await sync.syncNow();
+          expect(resOff?.thumbnailsUploaded, 0);
+          expect(
+            await remote.downloadThumbnail(
+              entryId: 'j-1',
+              attachmentId: 'att-large',
+            ),
+            isNull,
+          );
+
+          // Enable thumbnails -> persists locally, re-encodes large & EXIF photos, skips corrupt.
+          await sync.setSyncPhotoThumbnails(true);
+          expect(sync.syncPhotoThumbnails, isTrue);
+          final SyncResult? resOn = await sync.syncNow();
+          expect(resOn?.thumbnailsUploaded, 2);
+
+          final SyncThumbnail? uploadedLarge = await remote.downloadThumbnail(
             entryId: 'j-1',
             attachmentId: 'att-large',
-          ),
-          isNull,
-        );
+          );
+          expect(uploadedLarge, isNotNull);
+          expect(uploadedLarge!.mimeType, 'image/png');
+          expect(uploadedLarge.byteLength, lessThanOrEqualTo(65536));
+          expect(uploadedLarge.bytes, isNot(equals(largePngBytes)));
 
-        // Reloading a fresh SyncController restores the local preference.
-        final SyncController reloaded = SyncController(
-          accountController: account,
-          privacyController: privacy,
-          userDatabase: db,
-          remote: remote,
-          thumbnailStore: thumbStore,
-          nowUtc: () => now,
-        );
-        await reloaded.load();
-        expect(reloaded.syncPhotoThumbnails, isTrue);
-
-        // Write downloaded thumbnail back safely.
-        final String? writtenPath = await thumbStore.writeRemoteThumbnail(
-          uploadedSmall,
-        );
-        expect(writtenPath, 'journal_media/thumb_j-1_att-small.jpg');
-        expect(
-          await thumbStore.hasLocalThumbnail(
+          final SyncThumbnail? uploadedExif = await remote.downloadThumbnail(
             entryId: 'j-1',
-            attachmentId: 'att-small',
-          ),
-          isTrue,
-        );
+            attachmentId: 'att-exif',
+          );
+          expect(uploadedExif, isNotNull);
+          expect(uploadedExif!.mimeType, 'image/png');
+          expect(uploadedExif.byteLength, lessThanOrEqualTo(65536));
+          expect(_containsAscii(uploadedExif.bytes, 'Exif'), isFalse);
+          expect(_containsAscii(uploadedExif.bytes, 'GPS24.1812'), isFalse);
 
-        reloaded.dispose();
-        sync.dispose();
-        privacy.dispose();
-        account.dispose();
+          expect(
+            await remote.downloadThumbnail(
+              entryId: 'j-1',
+              attachmentId: 'att-corrupt',
+            ),
+            isNull,
+          );
+
+          // Reloading a fresh SyncController restores the local preference.
+          final SyncController reloaded = SyncController(
+            accountController: account,
+            privacyController: privacy,
+            userDatabase: db,
+            remote: remote,
+            thumbnailStore: thumbStore,
+            nowUtc: () => now,
+          );
+          await reloaded.load();
+          expect(reloaded.syncPhotoThumbnails, isTrue);
+
+          // Write downloaded PNG thumbnail back safely.
+          final String? writtenPath = await thumbStore.writeRemoteThumbnail(
+            uploadedExif,
+          );
+          expect(writtenPath, 'journal_media/thumb_j-1_att-exif.png');
+          expect(
+            await thumbStore.hasLocalThumbnail(
+              entryId: 'j-1',
+              attachmentId: 'att-exif',
+            ),
+            isTrue,
+          );
+
+          reloaded.dispose();
+          sync.dispose();
+          privacy.dispose();
+          account.dispose();
+        });
       },
     );
+
+    test('switching accounts requires merge confirmation before uploading previous account data', () async {
+      final DateTime now = DateTime.utc(2026, 12, 21, 16, 30);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_sampleSite()]));
+
+      final MemoryAccountService accountService = MemoryAccountService(
+        nowUtc: () => now,
+      );
+      final AccountController account = AccountController(
+        service: accountService,
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      final _PerUserMemorySyncRemote remote = _PerUserMemorySyncRemote(
+        () => account.user!.uid,
+      );
+      final SyncController sync = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+      );
+
+      // Account A signs up and syncs.
+      await account.signUpWithEmail(
+        email: 'alice@example.com',
+        password: 'password123',
+      );
+      final String aliceUid = account.user!.uid;
+      await sync.load();
+      final SyncResult? aliceRes = await sync.syncNow();
+      expect(aliceRes?.isSuccess, isTrue);
+      expect(sync.lastSyncedOwnerUid, aliceUid);
+      expect(remote.recordCountFor(aliceUid), greaterThanOrEqualTo(1));
+
+      // Same account A signs out and signs back in -> no confirmation needed.
+      await account.signOut();
+      await Future<void>.delayed(Duration.zero);
+      await account.signInWithEmail(
+        email: 'alice@example.com',
+        password: 'password123',
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(sync.hasAccountMismatch, isFalse);
+      expect(sync.uiStatus, isNot(SyncUiStatus.needsMergeConfirmation));
+      final SyncResult? aliceAgain = await sync.syncNow();
+      expect(aliceAgain?.isSuccess, isTrue);
+
+      // Account A signs out, Account B signs up -> merge confirmation required.
+      await account.signOut();
+      await Future<void>.delayed(Duration.zero);
+      await account.signUpWithEmail(
+        email: 'bob@example.com',
+        password: 'password123',
+      );
+      final String bobUid = account.user!.uid;
+      expect(bobUid, isNot(aliceUid));
+      await Future<void>.delayed(Duration.zero);
+
+      expect(sync.hasAccountMismatch, isTrue);
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+
+      // syncNow() without confirmation refuses to sync and pushes nothing to B.
+      expect(await sync.syncNow(), isNull);
+      expect(remote.recordCountFor(bobUid), 0);
+
+      // Dismissing hides the prompt, but a plain syncNow() re-triggers it.
+      sync.dismissAccountMergePrompt();
+      expect(sync.uiStatus, isNot(SyncUiStatus.needsMergeConfirmation));
+      expect(await sync.syncNow(), isNull);
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      expect(remote.recordCountFor(bobUid), 0);
+
+      // Explicit confirmAccountMerge: true pushes to B and updates owner UID.
+      final SyncResult? bobRes = await sync.syncNow(confirmAccountMerge: true);
+      expect(bobRes?.isSuccess, isTrue);
+      expect(remote.recordCountFor(bobUid), greaterThanOrEqualTo(1));
+      expect(sync.lastSyncedOwnerUid, bobUid);
+      expect(sync.hasAccountMismatch, isFalse);
+      expect(sync.uiStatus, SyncUiStatus.synced);
+
+      sync.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
+    test('AccountControllerTokenProvider maps cancelled/busy auth error to offline instead of unauthorized', () async {
+      final DateTime now = DateTime.utc(2026, 12, 21, 17, 15);
+      final Completer<void> signOutGate = Completer<void>();
+      final _GatedSignOutAccountService service = _GatedSignOutAccountService(
+        signOutGate.future,
+        nowUtc: () => now,
+      );
+      final AccountController account = AccountController(
+        service: service,
+        nowUtc: () => now,
+      );
+      final AccountControllerTokenProvider provider =
+          AccountControllerTokenProvider(accountController: account);
+
+      await account.signUpWithEmail(
+        email: 'busy@example.com',
+        password: 'password123',
+      );
+
+      // Start sign-out so AccountController enters _busy and ensureFreshSession
+      // returns AccountErrorCode.cancelled (AUTH_BUSY).
+      final Future<void> signOutFuture = account.signOut();
+      await Future<void>.delayed(Duration.zero);
+
+      await expectLater(
+        provider.getCredentials(forceRefresh: true),
+        throwsA(
+          isA<SyncRemoteException>().having(
+            (SyncRemoteException e) => e.kind,
+            'kind',
+            SyncErrorKind.offline,
+          ),
+        ),
+      );
+
+      signOutGate.complete();
+      await signOutFuture;
+      account.dispose();
+    });
 
     test(
       'AccountControllerTokenProvider refreshes expired and forced tokens',
@@ -795,6 +964,123 @@ void main() {
         // Local DB site remains preserved after sign-out.
         final SiteBook localSites = await DatabaseSiteStore(db).load();
         expect(localSites.sites, hasLength(1));
+
+        sync.dispose();
+        privacy.dispose();
+        account.dispose();
+      },
+    );
+
+    testWidgets(
+      'displays cross-account merge confirmation warning and buttons on AccountPage',
+      (WidgetTester tester) async {
+        final DateTime now = DateTime.utc(2026, 12, 21, 18, 30);
+        final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+        addTearDown(db.close);
+
+        await DatabaseSiteStore(db)
+            .save(SiteBook(sites: <ObservingSite>[_sampleSite()]));
+
+        final MemoryAccountService accountService = MemoryAccountService(
+          nowUtc: () => now,
+        );
+        final AccountController account = AccountController(
+          service: accountService,
+          nowUtc: () => now,
+        );
+        final PrivacyController privacy = PrivacyController(
+          preferences: DatabasePreferenceStore(db),
+        );
+        final _PerUserMemorySyncRemote remote = _PerUserMemorySyncRemote(
+          () => account.user!.uid,
+        );
+        final SyncController sync = SyncController(
+          accountController: account,
+          privacyController: privacy,
+          userDatabase: db,
+          remote: remote,
+          nowUtc: () => now,
+        );
+
+        late String secondUid;
+        await tester.runAsync(() async {
+          await account.signUpWithEmail(
+            email: 'first@example.com',
+            password: 'password123',
+          );
+          await sync.load();
+          await sync.syncNow();
+          await account.signOut();
+          await Future<void>.delayed(Duration.zero);
+
+          await account.signUpWithEmail(
+            email: 'second@example.com',
+            password: 'password123',
+          );
+          secondUid = account.user!.uid;
+          await Future<void>.delayed(Duration.zero);
+        });
+
+        await tester.pumpWidget(
+          buildApp(
+            home: const AccountPage(),
+            accountController: account,
+            privacyController: privacy,
+            syncController: sync,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-merge-warning')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(
+            const ValueKey<String>('account-sync-merge-confirm-button'),
+          ),
+          findsOneWidget,
+        );
+
+        // Tap "Not now" -> hides warning and shows normal Sync now button.
+        final Finder cancelBtn = find.byKey(
+          const ValueKey<String>('account-sync-merge-cancel-button'),
+        );
+        await tester.ensureVisible(cancelBtn);
+        await tester.tap(cancelBtn);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-merge-warning')),
+          findsNothing,
+        );
+        expect(remote.recordCountFor(secondUid), 0);
+
+        // Tapping "Sync now" re-shows merge warning instead of uploading.
+        final Finder syncBtn = find.byKey(
+          const ValueKey<String>('account-sync-now-button'),
+        );
+        await tester.ensureVisible(syncBtn);
+        await tester.tap(syncBtn);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-merge-warning')),
+          findsOneWidget,
+        );
+        expect(remote.recordCountFor(secondUid), 0);
+
+        // Tap "Merge and sync" -> completes sync to second account.
+        final Finder confirmBtn = find.byKey(
+          const ValueKey<String>('account-sync-merge-confirm-button'),
+        );
+        await tester.ensureVisible(confirmBtn);
+        await tester.tap(confirmBtn);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-merge-warning')),
+          findsNothing,
+        );
+        expect(remote.recordCountFor(secondUid), greaterThanOrEqualTo(1));
+        expect(sync.uiStatus, SyncUiStatus.synced);
 
         sync.dispose();
         privacy.dispose();
@@ -1017,4 +1303,153 @@ class _GatedSyncRemote implements SyncRemote {
     required String entryId,
     required String attachmentId,
   }) => _inner.downloadThumbnail(entryId: entryId, attachmentId: attachmentId);
+}
+
+Future<Uint8List> _generateNoisyPng(int width, int height) async {
+  final Uint8List pixels = Uint8List(width * height * 4);
+  int state = 0x12345678;
+  for (int i = 0; i < pixels.length; i += 4) {
+    state = (state * 1664525 + 1013904223) & 0xFFFFFFFF;
+    pixels[i] = (state >> 24) & 0xFF;
+    pixels[i + 1] = (state >> 16) & 0xFF;
+    pixels[i + 2] = (state >> 8) & 0xFF;
+    pixels[i + 3] = 255;
+  }
+  final Completer<ui.Image> completer = Completer<ui.Image>();
+  ui.decodeImageFromPixels(
+    pixels,
+    width,
+    height,
+    ui.PixelFormat.rgba8888,
+    completer.complete,
+  );
+  final ui.Image image = await completer.future;
+  try {
+    final ByteData? data = await image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
+    return Uint8List.fromList(
+      data!.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    );
+  } finally {
+    image.dispose();
+  }
+}
+
+/// Minimal valid 1x1 baseline JPEG with an injected EXIF APP1 segment carrying
+/// ASCII `Exif\0\0` and a synthetic GPS coordinate string.
+Uint8List _minimalJpegWithExif() {
+  // Valid 1x1 grayscale/YCbCr baseline JPEG (standard minimal JFIF without APP0).
+  const List<int> baseJpeg = <int>[
+    0xFF, 0xD8, // SOI
+    0xFF, 0xDB, 0x00, 0x43, 0x00, // DQT
+    0x03, 0x02, 0x02, 0x03, 0x02, 0x02, 0x03, 0x03,
+    0x03, 0x03, 0x04, 0x03, 0x03, 0x04, 0x05, 0x08,
+    0x05, 0x05, 0x04, 0x04, 0x05, 0x0A, 0x07, 0x07,
+    0x06, 0x08, 0x0C, 0x0A, 0x0C, 0x0C, 0x0B, 0x0A,
+    0x0B, 0x0B, 0x0D, 0x0E, 0x12, 0x10, 0x0D, 0x0E,
+    0x11, 0x0E, 0x0B, 0x0B, 0x10, 0x16, 0x10, 0x11,
+    0x13, 0x14, 0x15, 0x15, 0x15, 0x0C, 0x0F, 0x17,
+    0x18, 0x16, 0x14, 0x18, 0x12, 0x14, 0x15, 0x14,
+    0xFF,
+    0xC0,
+    0x00,
+    0x0B,
+    0x08,
+    0x00,
+    0x01,
+    0x00,
+    0x01,
+    0x01,
+    0x01,
+    0x11,
+    0x00, // SOF0 1x1
+    0xFF, 0xC4, 0x00, 0x14, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, // DHT DC
+    0xFF, 0xC4, 0x00, 0x14, 0x10, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, // DHT AC
+    0xFF, 0xDA, 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3F, 0x00, // SOS
+    0x7F, 0x00, // Scan data
+    0xFF, 0xD9, // EOI
+  ];
+  final List<int> exifPayload = <int>[
+    ...ascii.encode('Exif'),
+    0x00,
+    0x00,
+    ...ascii.encode('GPS24.181234,121.281567'),
+  ];
+  final int segLen = exifPayload.length + 2;
+  return Uint8List.fromList(<int>[
+    0xFF,
+    0xD8,
+    0xFF,
+    0xE1,
+    (segLen >> 8) & 0xFF,
+    segLen & 0xFF,
+    ...exifPayload,
+    ...baseJpeg.sublist(2),
+  ]);
+}
+
+bool _containsAscii(Uint8List bytes, String needle) {
+  final List<int> target = ascii.encode(needle);
+  if (target.isEmpty || bytes.length < target.length) {
+    return false;
+  }
+  for (int i = 0; i <= bytes.length - target.length; i++) {
+    bool match = true;
+    for (int j = 0; j < target.length; j++) {
+      if (bytes[i + j] != target[j]) {
+        match = false;
+        break;
+      }
+    }
+    if (match) {
+      return true;
+    }
+  }
+  return false;
+}
+
+class _PerUserMemorySyncRemote implements SyncRemote {
+  _PerUserMemorySyncRemote(this._currentUid);
+
+  final String Function() _currentUid;
+  final Map<String, MemorySyncRemote> _byUid = <String, MemorySyncRemote>{};
+
+  MemorySyncRemote _bucket() =>
+      _byUid.putIfAbsent(_currentUid(), MemorySyncRemote.new);
+
+  int recordCountFor(String uid) => _byUid[uid]?.storedRecords.length ?? 0;
+
+  @override
+  Future<SyncPullPage> pull({required int limit, String? cursor}) =>
+      _bucket().pull(limit: limit, cursor: cursor);
+
+  @override
+  Future<SyncPushOutcome> push(List<SyncRecord> records) =>
+      _bucket().push(records);
+
+  @override
+  Future<void> uploadThumbnail(SyncThumbnail thumbnail) =>
+      _bucket().uploadThumbnail(thumbnail);
+
+  @override
+  Future<SyncThumbnail?> downloadThumbnail({
+    required String entryId,
+    required String attachmentId,
+  }) =>
+      _bucket().downloadThumbnail(entryId: entryId, attachmentId: attachmentId);
+}
+
+class _GatedSignOutAccountService extends MemoryAccountService {
+  _GatedSignOutAccountService(this._gate, {super.nowUtc});
+
+  final Future<void> _gate;
+
+  @override
+  Future<AccountResult<void>> signOut() async {
+    await _gate;
+    return super.signOut();
+  }
 }

@@ -10110,8 +10110,14 @@ abstract class AppLocalizations {
   /// Sync status when waiting for retry backoff or rate-limit cooldown.
   ///
   /// In en, this message translates to:
-  /// **'Temporarily paused · retry scheduled'**
+  /// **'Temporarily paused · wait before retrying'**
   String get accountSyncStatusBackoff;
+
+  /// Sync status when local data belongs to a different previously synced account.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation needed before syncing'**
+  String get accountSyncStatusNeedsMergeConfirmation;
 
   /// Sync status when the server rejected the session token.
   ///
@@ -10173,11 +10179,29 @@ abstract class AppLocalizations {
   /// **'Changes are safely stored in your local database and will upload when you sync online.'**
   String get accountSyncOfflineQueueHint;
 
-  /// Helper text showing when exponential backoff clears.
+  /// Helper text showing when server cooldown clears before the next manual sync.
   ///
   /// In en, this message translates to:
-  /// **'Next retry window around {time}. You can still trigger a manual sync at any time.'**
+  /// **'The server asked us to wait. You can sync again after about {time}.'**
   String accountSyncRetryHint(String time);
+
+  /// Privacy warning shown before uploading local data left by a different account.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has sites, equipment, and journal entries left from another account. Syncing will upload them to the currently signed-in account.'**
+  String get accountSyncMergeWarning;
+
+  /// Button label to confirm merging local records into the current account and sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge and sync'**
+  String get accountSyncMergeConfirmButton;
+
+  /// Button label to decline merging local records into the current account for now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get accountSyncMergeCancelButton;
 
   /// Compact summary of the last completed sync pass.
   ///
@@ -10263,10 +10287,10 @@ abstract class AppLocalizations {
   /// **'Sync journal photo thumbnails'**
   String get accountSyncThumbnailsTitle;
 
-  /// Toggle description explaining thumbnail sync limits and local-only originals.
+  /// Toggle description explaining thumbnail generation, EXIF removal, and local-only originals.
   ///
   /// In en, this message translates to:
-  /// **'Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.'**
+  /// **'Off by default. Original photos stay on this device. When enabled, a small thumbnail (up to 64 KiB, with camera and GPS metadata removed) is uploaded instead.'**
   String get accountSyncThumbnailsDesc;
 
   /// Subheading for the Firebase Spark free-tier quota reminder.

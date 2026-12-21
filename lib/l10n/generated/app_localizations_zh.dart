@@ -5515,7 +5515,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountSyncStatusOfflineQueued => '離線中 · 變更已暫存於本機佇列';
 
   @override
-  String get accountSyncStatusBackoff => '暫時延後 · 等待重試';
+  String get accountSyncStatusBackoff => '暫時延後 · 請稍候再試';
+
+  @override
+  String get accountSyncStatusNeedsMergeConfirmation => '同步前需要確認資料歸屬';
 
   @override
   String get accountSyncStatusUnauthorized => '登入狀態已失效 · 請重新登入以繼續同步';
@@ -5552,8 +5555,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String accountSyncRetryHint(String time) {
-    return '建議重試時間約 $time，你也可以隨時手動立即同步。';
+    return '伺服器要求稍候，約 $time 後可以再按立即同步。';
   }
+
+  @override
+  String get accountSyncMergeWarning =>
+      '這台裝置上有另一個帳號留下的地點、設備與日誌。同步後它們會上傳到目前登入的帳號。';
+
+  @override
+  String get accountSyncMergeConfirmButton => '合併並同步';
+
+  @override
+  String get accountSyncMergeCancelButton => '先不要';
 
   @override
   String accountSyncSummaryResult(int pulled, int pushed) {
@@ -5603,7 +5616,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountSyncThumbnailsDesc =>
-      '預設關閉。原始照片永遠只留在本機；開啟後僅會同步 64 KiB 以內的小圖。';
+      '預設關閉。原始照片只留在這台裝置；開啟後會另外產生 64 KiB 以內、去除拍攝資訊（含 GPS）的縮圖上傳。';
 
   @override
   String get accountSyncQuotaHeading => '免費額度用量提醒';
@@ -11123,7 +11136,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get accountSyncStatusOfflineQueued => '離線中 · 變更已暫存於本機佇列';
 
   @override
-  String get accountSyncStatusBackoff => '暫時延後 · 等待重試';
+  String get accountSyncStatusBackoff => '暫時延後 · 請稍候再試';
+
+  @override
+  String get accountSyncStatusNeedsMergeConfirmation => '同步前需要確認資料歸屬';
 
   @override
   String get accountSyncStatusUnauthorized => '登入狀態已失效 · 請重新登入以繼續同步';
@@ -11160,8 +11176,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String accountSyncRetryHint(String time) {
-    return '建議重試時間約 $time，你也可以隨時手動立即同步。';
+    return '伺服器要求稍候，約 $time 後可以再按立即同步。';
   }
+
+  @override
+  String get accountSyncMergeWarning =>
+      '這台裝置上有另一個帳號留下的地點、設備與日誌。同步後它們會上傳到目前登入的帳號。';
+
+  @override
+  String get accountSyncMergeConfirmButton => '合併並同步';
+
+  @override
+  String get accountSyncMergeCancelButton => '先不要';
 
   @override
   String accountSyncSummaryResult(int pulled, int pushed) {
@@ -11211,7 +11237,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountSyncThumbnailsDesc =>
-      '預設關閉。原始照片永遠只留在本機；開啟後僅會同步 64 KiB 以內的小圖。';
+      '預設關閉。原始照片只留在這台裝置；開啟後會另外產生 64 KiB 以內、去除拍攝資訊（含 GPS）的縮圖上傳。';
 
   @override
   String get accountSyncQuotaHeading => '免費額度用量提醒';

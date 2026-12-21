@@ -2,6 +2,23 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 574f6c6（T3.8b 雲端同步隱私修正、跨帳號合併確認與錯誤對應）
+- **問題 1（縮圖真正重新編碼並去除 EXIF／GPS）**：
+  - `FileSyncThumbnailStore.readLocalThumbnail`（`lib/features/account/sync_controller.dart`）改以 `dart:ui`（`ImmutableBuffer` + `ImageDescriptor.encoded` + `instantiateCodec` + `ImageByteFormat.png`）依長邊 `256 → 192 → 128 → 96` 依序縮放並重新編碼為 PNG（直式以 `targetHeight`、橫式以 `targetWidth`、不放大原圖），取第一個 ≤ 64 KiB 之結果並回傳 `mimeType: 'image/png'`；原檔大小上限改沿用 `mediaStore.maxBytes`，絕不直接上傳原始檔案位元組，徹底去除 EXIF 相機與 GPS 資訊。
+  - 同步更新中英三份 ARB 之 `accountSyncThumbnailsDesc`，明確說明原圖只留在本機、開啟後會另產 64 KiB 以內且去除拍攝與 GPS 資訊的縮圖。
+- **問題 2（跨帳號切換合併確認）**：
+  - `SyncController` 於首次及每次成功同步後將目前帳號 UID 持久化至本機專屬偏好 `local.sync.owner_uid_v1`（`local.` 前綴不同步、登出不清除）。
+  - 當已同步過的帳號與目前登入帳號不同時，`uiStatus` 回傳 `SyncUiStatus.needsMergeConfirmation`，`syncNow()` 預設（`confirmAccountMerge: false`）拒絕上傳並回傳 `null`；需由使用者於 `AccountPage` 訊號色警語下點「合併並同步」（`confirmAccountMerge: true`）才執行並於成功後更新 `owner_uid`，或點「先不要」暫時略過。同帳號登出再登入不需確認。
+- **問題 3（不暗示自動重試文案與新增任務）**：
+  - 調整中英三份 ARB 之 `accountSyncRetryHint` 與 `accountSyncStatusBackoff`，不再暗示目前已有自動重試。
+  - 依審查建議於 `docs/TASKS.md` 新增 `T3.8c`（見下方〔調整〕說明）。
+- **問題 4（`AccountErrorCode` 窮舉對應）**：
+  - `AccountControllerTokenProvider._mapAccountError` 移除 `_ =>` 萬用分支，完整列出全部 14 種 `AccountErrorCode`；將 `AccountErrorCode.cancelled`（登入／登出進行中之 `AUTH_BUSY`）對應至 `SyncErrorKind.offline`（保留佇列、不誤報憑證過期），`AccountErrorCode.storageError` 對應至 `SyncErrorKind.unknown`。
+- **測試與驗證**：更新並擴充 `test/features/account/sync_controller_test.dart`（14 項測試，涵蓋 > 64 KiB 真實 PNG 縮圖重編碼、含 EXIF GPS 之 JPEG 去除 EXIF、損壞圖檔回 `null`、跨帳號合併確認與同帳號免確認、`AccountPage` 合併確認互動流程、`AccountErrorCode.cancelled` → `SyncErrorKind.offline`）。`dart format`、`flutter analyze` 0 問題、`flutter test` 1428/1428 全過、`flutter build windows --debug` 成功。
+
+## 2026-12-21 — 〔調整〕新增 T3.8c 自動同步任務
+- **原因**：`PROJECT_PLAN.md` 規劃離線優先並在回到有網路時自動同步，但 `T3.8b` 僅實作手動「立即同步」控制介面，尚無啟動、回前景、本機資料變更後 debounce 30 秒及 `nextRetryAt` 到期之自動排程呼叫。依審查 `574f6c6` 問題 3 與 AGENTS.md 規則 16，於 `docs/TASKS.md` 的 `T3.8b` 後新增 `T3.8c`（標註 `[important]`），以非 `force` 方式呼叫 `SyncEngine.sync()` 並遵守退避與跨帳號合併確認。
+
 ## 2026-12-21 — 完成 T3.10a：系統通知抽象層、提醒派送橋接與排程去重
 - **系統通知抽象層與去重橋接**（`lib/core/notify/`）：
   - 新增 `system_notification_dispatcher.dart`：定義 `NotificationPermissionStatus`、`NotificationPayload`（含 `isSolarSafety` 旗標與 JSON 編解碼）、`SystemNotificationDispatcher` 介面、`UnsupportedNotificationDispatcher`（不支援平台平順 no-op）與 `MemoryNotificationDispatcher`（測試用假實作）。

@@ -5826,7 +5826,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline · changes queued locally';
 
   @override
-  String get accountSyncStatusBackoff => 'Temporarily paused · retry scheduled';
+  String get accountSyncStatusBackoff =>
+      'Temporarily paused · wait before retrying';
+
+  @override
+  String get accountSyncStatusNeedsMergeConfirmation =>
+      'Confirmation needed before syncing';
 
   @override
   String get accountSyncStatusUnauthorized =>
@@ -5871,8 +5876,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String accountSyncRetryHint(String time) {
-    return 'Next retry window around $time. You can still trigger a manual sync at any time.';
+    return 'The server asked us to wait. You can sync again after about $time.';
   }
+
+  @override
+  String get accountSyncMergeWarning =>
+      'This device has sites, equipment, and journal entries left from another account. Syncing will upload them to the currently signed-in account.';
+
+  @override
+  String get accountSyncMergeConfirmButton => 'Merge and sync';
+
+  @override
+  String get accountSyncMergeCancelButton => 'Not now';
 
   @override
   String accountSyncSummaryResult(int pulled, int pushed) {
@@ -5927,7 +5942,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSyncThumbnailsDesc =>
-      'Off by default. Original photos always stay on this device; when enabled, only small images up to 64 KiB are synced.';
+      'Off by default. Original photos stay on this device. When enabled, a small thumbnail (up to 64 KiB, with camera and GPS metadata removed) is uploaded instead.';
 
   @override
   String get accountSyncQuotaHeading => 'Free-tier quota note';

@@ -800,6 +800,8 @@ class _SyncSection extends StatelessWidget {
     return switch (status) {
       SyncUiStatus.synced => l10n.accountSyncStatusSynced,
       SyncUiStatus.syncing => l10n.accountSyncStatusSyncing,
+      SyncUiStatus.needsMergeConfirmation =>
+        l10n.accountSyncStatusNeedsMergeConfirmation,
       SyncUiStatus.pending => l10n.accountSyncStatusPending,
       SyncUiStatus.offlineQueued => l10n.accountSyncStatusOfflineQueued,
       SyncUiStatus.backoff => l10n.accountSyncStatusBackoff,
@@ -814,7 +816,9 @@ class _SyncSection extends StatelessWidget {
     return switch (status) {
       SyncUiStatus.synced => p.good,
       SyncUiStatus.syncing || SyncUiStatus.pending => p.accent,
-      SyncUiStatus.unauthorized || SyncUiStatus.error => p.signal,
+      SyncUiStatus.needsMergeConfirmation ||
+      SyncUiStatus.unauthorized ||
+      SyncUiStatus.error => p.signal,
       SyncUiStatus.offlineQueued ||
       SyncUiStatus.backoff ||
       SyncUiStatus.unconfigured ||
@@ -890,7 +894,8 @@ class _SyncSection extends StatelessWidget {
         color: p.surface,
         border: Border.all(
           color:
-              status == SyncUiStatus.unauthorized ||
+              status == SyncUiStatus.needsMergeConfirmation ||
+                  status == SyncUiStatus.unauthorized ||
                   status == SyncUiStatus.error
               ? p.signal
               : p.rule,
@@ -972,25 +977,61 @@ class _SyncSection extends StatelessWidget {
               style: tt.bodySmall?.copyWith(color: p.muted),
             ),
           ],
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              FilledButton(
-                key: const ValueKey<String>('account-sync-now-button'),
-                onPressed: sync.isSyncing
-                    ? null
-                    : () => unawaited(sync.syncNow()),
-                child: Text(
-                  sync.isSyncing
-                      ? l10n.accountSyncNowBusyButton
-                      : l10n.accountSyncNowButton,
+          if (status == SyncUiStatus.needsMergeConfirmation) ...<Widget>[
+            const SizedBox(height: 10),
+            Text(
+              l10n.accountSyncMergeWarning,
+              key: const ValueKey<String>('account-sync-merge-warning'),
+              style: tt.bodySmall?.copyWith(color: p.signal),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                FilledButton(
+                  key: const ValueKey<String>(
+                    'account-sync-merge-confirm-button',
+                  ),
+                  onPressed: sync.isSyncing
+                      ? null
+                      : () =>
+                            unawaited(sync.syncNow(confirmAccountMerge: true)),
+                  child: Text(l10n.accountSyncMergeConfirmButton),
                 ),
-              ),
-            ],
-          ),
+                OutlinedButton(
+                  key: const ValueKey<String>(
+                    'account-sync-merge-cancel-button',
+                  ),
+                  onPressed: sync.isSyncing
+                      ? null
+                      : sync.dismissAccountMergePrompt,
+                  child: Text(l10n.accountSyncMergeCancelButton),
+                ),
+              ],
+            ),
+          ] else ...<Widget>[
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                FilledButton(
+                  key: const ValueKey<String>('account-sync-now-button'),
+                  onPressed: sync.isSyncing
+                      ? null
+                      : () => unawaited(sync.syncNow()),
+                  child: Text(
+                    sync.isSyncing
+                        ? l10n.accountSyncNowBusyButton
+                        : l10n.accountSyncNowButton,
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 14),
           Divider(height: 1, thickness: 1, color: p.rule),
           const SizedBox(height: 12),

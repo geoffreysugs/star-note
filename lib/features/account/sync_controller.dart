@@ -1,6 +1,7 @@
 import 'dart:async' show unawaited;
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +20,15 @@ import 'account_controller.dart';
 /// cloud synchronization.
 const String _syncPhotoThumbnailsKey =
     '${PreferenceKeys.localPrefix}sync.photo_thumbnails_v1';
+
+/// Device-local preference key recording the UID of the last account that
+/// successfully synced with this local database.
+///
+/// Uses the `local.` prefix so it is never synced, and is intentionally
+/// preserved across sign-out so a different account signing in on the same
+/// device must explicitly confirm before merging local records.
+const String _syncOwnerUidKey =
+    '${PreferenceKeys.localPrefix}sync.owner_uid_v1';
 
 /// [SyncAuthTokenProvider] backed directly by [AccountController], sharing its
 /// serialized token refresh queue and session revocation handling.
@@ -49,14 +59,20 @@ class AccountControllerTokenProvider implements SyncAuthTokenProvider {
 
   static SyncErrorKind _mapAccountError(AccountErrorCode code) {
     return switch (code) {
-      AccountErrorCode.networkError => SyncErrorKind.offline,
+      AccountErrorCode.networkError ||
+      AccountErrorCode.cancelled => SyncErrorKind.offline,
       AccountErrorCode.tooManyRequests => SyncErrorKind.rateLimited,
       AccountErrorCode.serviceError => SyncErrorKind.serverError,
-      AccountErrorCode.sessionExpired ||
-      AccountErrorCode.userDisabled ||
+      AccountErrorCode.storageError => SyncErrorKind.unknown,
       AccountErrorCode.notConfigured ||
-      AccountErrorCode.invalidCredentials => SyncErrorKind.unauthorized,
-      _ => SyncErrorKind.unauthorized,
+      AccountErrorCode.invalidEmail ||
+      AccountErrorCode.weakPassword ||
+      AccountErrorCode.emailAlreadyInUse ||
+      AccountErrorCode.invalidCredentials ||
+      AccountErrorCode.userDisabled ||
+      AccountErrorCode.sessionExpired ||
+      AccountErrorCode.oauthNotConfigured ||
+      AccountErrorCode.oauthFailed => SyncErrorKind.unauthorized,
     };
   }
 }
@@ -64,24 +80,29 @@ class AccountControllerTokenProvider implements SyncAuthTokenProvider {
 /// File-backed [SyncThumbnailStore] storing optional synced thumbnails inside
 /// [JournalMediaStore.mediaDirectory].
 ///
-/// Only local images already within `maxBytes` (default 64 KiB) are uploaded so
-/// full-resolution observing photos never leave the device.
+/// Local photos are always decoded and re-encoded into a small PNG thumbnail
+/// (<= `maxBytes`, default 64 KiB) so camera and GPS EXIF metadata are stripped
+/// and original observing photos never leave the device.
 class FileSyncThumbnailStore implements SyncThumbnailStore {
   FileSyncThumbnailStore(this.mediaStore, {DateTime Function()? nowUtc})
     : _nowUtc = nowUtc ?? _defaultNowUtc;
 
   static DateTime _defaultNowUtc() => DateTime.now().toUtc();
 
+  /// Longest-edge pixel sizes tried in descending order until the re-encoded
+  /// PNG fits within `maxBytes`.
+  static const List<int> _candidateLongestEdges = <int>[256, 192, 128, 96];
+
   final JournalMediaStore mediaStore;
   final DateTime Function() _nowUtc;
 
-  static const Map<String, String> _extToMime = <String, String>{
-    'jpg': 'image/jpeg',
-    'jpeg': 'image/jpeg',
-    'png': 'image/png',
-    'webp': 'image/webp',
-    'gif': 'image/gif',
-    'bmp': 'image/bmp',
+  static const Set<String> _supportedExtensions = <String>{
+    'jpg',
+    'jpeg',
+    'png',
+    'webp',
+    'gif',
+    'bmp',
   };
 
   static const Map<String, String> _mimeToExt = <String, String>{
@@ -104,6 +125,75 @@ class FileSyncThumbnailStore implements SyncThumbnailStore {
   String _baseFileName(String entryId, String attachmentId) =>
       'thumb_${_safeToken(entryId)}_${_safeToken(attachmentId)}';
 
+  /// Decodes [sourceBytes] and re-encodes as a PNG thumbnail whose byte length
+  /// is at most [maxBytes], stripping all container/EXIF metadata.
+  static Future<Uint8List?> _encodePngThumbnail(
+    Uint8List sourceBytes,
+    int maxBytes,
+  ) async {
+    ui.ImmutableBuffer? buffer;
+    ui.ImageDescriptor? descriptor;
+    try {
+      buffer = await ui.ImmutableBuffer.fromUint8List(sourceBytes);
+      descriptor = await ui.ImageDescriptor.encoded(buffer);
+      final int srcW = descriptor.width;
+      final int srcH = descriptor.height;
+      if (srcW <= 0 || srcH <= 0) {
+        return null;
+      }
+      final int longest = srcW >= srcH ? srcW : srcH;
+      final List<int> targets = <int>[];
+      for (final int edge in _candidateLongestEdges) {
+        final int clamped = longest < edge ? longest : edge;
+        if (clamped > 0 && !targets.contains(clamped)) {
+          targets.add(clamped);
+        }
+      }
+      for (final int targetLongest in targets) {
+        final int? targetWidth;
+        final int? targetHeight;
+        if (targetLongest == longest) {
+          targetWidth = null;
+          targetHeight = null;
+        } else if (srcW >= srcH) {
+          targetWidth = targetLongest;
+          targetHeight = null;
+        } else {
+          targetWidth = null;
+          targetHeight = targetLongest;
+        }
+        ui.Codec? codec;
+        ui.FrameInfo? frame;
+        try {
+          codec = await descriptor.instantiateCodec(
+            targetWidth: targetWidth,
+            targetHeight: targetHeight,
+          );
+          frame = await codec.getNextFrame();
+          final ByteData? data = await frame.image.toByteData(
+            format: ui.ImageByteFormat.png,
+          );
+          if (data != null &&
+              data.lengthInBytes > 0 &&
+              data.lengthInBytes <= maxBytes) {
+            return Uint8List.fromList(
+              data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+            );
+          }
+        } finally {
+          frame?.image.dispose();
+          codec?.dispose();
+        }
+      }
+      return null;
+    } on Object {
+      return null;
+    } finally {
+      descriptor?.dispose();
+      buffer?.dispose();
+    }
+  }
+
   @override
   Future<SyncThumbnail?> readLocalThumbnail({
     required String entryId,
@@ -111,34 +201,41 @@ class FileSyncThumbnailStore implements SyncThumbnailStore {
     required String localPath,
     required int maxBytes,
   }) async {
+    if (maxBytes <= 0) {
+      return null;
+    }
     final String ext = JournalMediaStore.extensionOf(localPath);
-    final String? mime = _extToMime[ext];
-    if (mime == null) {
+    if (!_supportedExtensions.contains(ext)) {
       return null;
     }
     final File file = mediaStore.resolve(localPath);
+    final Uint8List sourceBytes;
     try {
       if (!file.existsSync()) {
         return null;
       }
       final int length = await file.length();
-      if (length <= 0 || length > maxBytes) {
+      if (length <= 0 || length > mediaStore.maxBytes) {
         return null;
       }
-      final Uint8List bytes = await file.readAsBytes();
-      if (bytes.isEmpty || bytes.length > maxBytes) {
+      sourceBytes = await file.readAsBytes();
+      if (sourceBytes.isEmpty || sourceBytes.length > mediaStore.maxBytes) {
         return null;
       }
-      return SyncThumbnail(
-        entryId: entryId,
-        attachmentId: attachmentId,
-        bytes: bytes,
-        mimeType: mime,
-        updatedAtMs: _nowUtc().toUtc().millisecondsSinceEpoch,
-      );
     } on FileSystemException {
       return null;
     }
+    final Uint8List? encoded = await _encodePngThumbnail(sourceBytes, maxBytes);
+    if (encoded == null) {
+      return null;
+    }
+    return SyncThumbnail(
+      entryId: entryId,
+      attachmentId: attachmentId,
+      bytes: encoded,
+      mimeType: 'image/png',
+      updatedAtMs: _nowUtc().toUtc().millisecondsSinceEpoch,
+    );
   }
 
   @override
@@ -206,6 +303,10 @@ enum SyncUiStatus {
   /// Sync is currently in progress.
   syncing,
 
+  /// Another account previously synced on this device; user must confirm
+  /// before uploading local records to the currently signed-in account.
+  needsMergeConfirmation,
+
   /// Signed in and synced with zero pending local changes.
   synced,
 
@@ -267,6 +368,8 @@ class SyncController extends ChangeNotifier {
 
   SyncEngine? _engine;
   String? _observedUid;
+  String? _ownerUid;
+  bool _mergePromptDismissed = false;
   bool _loaded = false;
   bool _syncing = false;
   bool _syncPhotoThumbnails = false;
@@ -315,6 +418,17 @@ class SyncController extends ChangeNotifier {
   /// Whether optional journal photo thumbnail sync (<= 64 KiB) is enabled.
   /// Defaults to `false`.
   bool get syncPhotoThumbnails => _syncPhotoThumbnails;
+
+  /// UID of the account that last successfully synced on this device, or `null`
+  /// if no account has synced yet.
+  String? get lastSyncedOwnerUid => _ownerUid;
+
+  /// Whether another account previously synced on this device and the currently
+  /// signed-in account differs from that owner.
+  bool get hasAccountMismatch {
+    final String? currentUid = accountController.user?.uid;
+    return currentUid != null && _ownerUid != null && _ownerUid != currentUid;
+  }
 
   /// Current effective coordinate precision applied to outbound sync payloads.
   CoordinatePrecision get effectiveSyncPrecision =>
@@ -366,6 +480,9 @@ class SyncController extends ChangeNotifier {
     if (_syncing) {
       return SyncUiStatus.syncing;
     }
+    if (hasAccountMismatch && !_mergePromptDismissed) {
+      return SyncUiStatus.needsMergeConfirmation;
+    }
     final SyncErrorKind? err = lastErrorKind;
     if (err == SyncErrorKind.unauthorized) {
       return SyncUiStatus.unauthorized;
@@ -396,6 +513,12 @@ class SyncController extends ChangeNotifier {
         _syncPhotoThumbnailsKey,
       );
       _syncPhotoThumbnails = storedThumb ?? false;
+      final String? storedOwner = await _preferences.getString(
+        _syncOwnerUidKey,
+      );
+      _ownerUid = storedOwner == null || storedOwner.isEmpty
+          ? null
+          : storedOwner;
       _rebuildEngine();
       if (isAvailable && isSignedIn) {
         await _inspectInternal();
@@ -458,10 +581,25 @@ class SyncController extends ChangeNotifier {
     }
   }
 
+  /// Dismisses the cross-account merge confirmation prompt for now without
+  /// syncing. The prompt will reappear if the user later requests a sync.
+  void dismissAccountMergePrompt() {
+    if (_disposed || _mergePromptDismissed) {
+      return;
+    }
+    _mergePromptDismissed = true;
+    _safeNotify();
+  }
+
   /// Runs a manual pull-then-push sync pass immediately (bypassing backoff).
   ///
-  /// Returns `null` when sync is unavailable, signed out, or already running.
-  Future<SyncResult?> syncNow() async {
+  /// When another account previously synced on this device, returns `null` and
+  /// surfaces [SyncUiStatus.needsMergeConfirmation] unless
+  /// [confirmAccountMerge] is `true`.
+  ///
+  /// Returns `null` when sync is unavailable, signed out, already running, or
+  /// awaiting cross-account merge confirmation.
+  Future<SyncResult?> syncNow({bool confirmAccountMerge = false}) async {
     if (_disposed || !isAvailable || !isSignedIn || _syncing) {
       return null;
     }
@@ -471,6 +609,25 @@ class SyncController extends ChangeNotifier {
     }
     final String? startUid = accountController.user?.uid;
     if (startUid == null) {
+      return null;
+    }
+
+    if (!_loaded && _ownerUid == null) {
+      try {
+        final String? storedOwner = await _preferences.getString(
+          _syncOwnerUidKey,
+        );
+        if (storedOwner != null && storedOwner.isNotEmpty) {
+          _ownerUid = storedOwner;
+        }
+      } on Object {
+        // Proceed with in-memory state if preference read fails.
+      }
+    }
+
+    if (_ownerUid != null && _ownerUid != startUid && !confirmAccountMerge) {
+      _mergePromptDismissed = false;
+      _safeNotify();
       return null;
     }
 
@@ -490,6 +647,16 @@ class SyncController extends ChangeNotifier {
         _pendingResetAfterSync = false;
         await _resetMetadataOnly();
         return result;
+      }
+
+      if (result.isSuccess) {
+        _ownerUid = startUid;
+        _mergePromptDismissed = false;
+        try {
+          await _preferences.setString(_syncOwnerUidKey, startUid);
+        } on Object {
+          // Keep in-memory owner UID even if preference write fails.
+        }
       }
 
       _lastResult = result;
@@ -520,9 +687,10 @@ class SyncController extends ChangeNotifier {
 
     if (prevUid != null && nextUid != prevUid) {
       // Signed out or switched to a different account: stop syncing and clear
-      // sync metadata while preserving all local user data.
+      // sync metadata while preserving all local user data and _ownerUid.
       _lastResult = null;
       _snapshot = null;
+      _mergePromptDismissed = false;
       if (_syncing) {
         _pendingResetAfterSync = true;
       } else {
@@ -534,6 +702,7 @@ class SyncController extends ChangeNotifier {
 
     if (prevUid == null && nextUid != null) {
       _lastResult = null;
+      _mergePromptDismissed = false;
       unawaited(refreshState());
     }
     _safeNotify();
