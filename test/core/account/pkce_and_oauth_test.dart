@@ -356,6 +356,7 @@ void main() {
 
       _LoopbackResponse? badRes;
       _LoopbackResponse? okRes;
+      Future<void>? callbacks;
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: transport,
         callbackTimeout: const Duration(seconds: 5),
@@ -370,7 +371,7 @@ void main() {
             authUri.queryParameters['redirect_uri']!,
           );
           final String state = authUri.queryParameters['state']!;
-          unawaited(() async {
+          callbacks = () async {
             badRes = await _sendLoopbackGet(
               redirectUri.replace(
                 queryParameters: const <String, String>{'state': 'wrong'},
@@ -384,7 +385,7 @@ void main() {
                 },
               ),
             );
-          }());
+          }();
           return true;
         },
       );
@@ -393,6 +394,9 @@ void main() {
         clientId: 'test-client-id',
       );
       expect(result.isSuccess, isTrue);
+      // The flow completes as soon as the server has written the response;
+      // wait for the client side to finish reading it before inspecting it.
+      await callbacks;
 
       expect(badRes, isNotNull);
       expect(badRes!.statusCode, HttpStatus.badRequest);

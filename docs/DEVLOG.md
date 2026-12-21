@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 修正 OAuth loopback 頁面測試的競態〔除錯:Claude〕
+- **症狀**：健康檢查 `flutter test` 1 個失敗：`pkce_and_oauth_test.dart` 的 `renders localized HTML loopback page with HTML escaping` 在 `expect(okRes, isNotNull)` 得到 null。
+- **根本原因**：測試競態，非產品程式錯誤。`LoopbackGoogleOAuthFlow` 在伺服器寫完回應後就完成 completer，`authenticate()` 隨即返回；但測試端的 HTTP client（`unawaited` 執行）可能還沒讀完回應、尚未指派 `okRes`，測試就開始檢查。
+- **修正**：測試改保留 callback 的 Future，`authenticate()` 返回後先 `await` 它再檢查回應內容。斷言不變。
+- **驗證**：`flutter analyze` 0 問題、`flutter test` 全套件 1392/1392 全過。
+
 ## 2026-12-21 — 處理審查 c343626（Firestore 樂觀鎖 gRPC 狀態碼重試與規則大小上限檢查）
 - **問題 1（中）`updateTime` 樂觀鎖衝突改依 gRPC `error.status` 判斷並修正非 commit 路徑 400 映射**：
   - `lib/core/sync/firestore_sync_remote.dart`：抽出共用 `static String? _grpcStatus(FirestoreHttpResponse)`，於 `_sendAuthorized` 在 `treatPreconditionAsConflict` 為真時依 gRPC `FAILED_PRECONDITION`、`ALREADY_EXISTS`、`ABORTED`（不限 HTTP 400／409／412，並保留無 body 之 409／412 後備）拋出 `_PreconditionConflictException` 觸發重讀與 LWW 重算；`_mapHttpError` 將非 commit 路徑之 `FAILED_PRECONDITION` 改歸為可重試之 `SyncErrorKind.serverError` 而非 `invalidData`；同步更新類別註解與 DEVLOG／TASKS 描述為 `FAILED_PRECONDITION／ALREADY_EXISTS／ABORTED`。
