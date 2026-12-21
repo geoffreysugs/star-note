@@ -4813,7 +4813,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bestNightsWeightsNote =>
-      '綜合評分結合天氣（65%）與月相暗夜（35%）；尚未涵蓋預報的日期僅依月相評分。';
+      '綜合評分結合天氣與月相暗夜；越遠的日子預報越不準，天氣比重從 65% 逐步降到 35%。尚未涵蓋預報的日期僅依月相評分。';
 
   @override
   String get bestNightsMoonOnlyNote => '目前沒有天氣預報，僅依月相與暗夜時段評分。';
@@ -4890,6 +4890,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bestNightsWeekdaySun => '日';
+
+  @override
+  String get bestNightsWeatherWeightLabel => '天氣比重';
+
+  @override
+  String bestNightsCellSemantics(String date, int score, String rating) {
+    return '$date，綜合評分 $score，$rating';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9700,7 +9708,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get bestNightsWeightsNote =>
-      '綜合評分結合天氣（65%）與月相暗夜（35%）；尚未涵蓋預報的日期僅依月相評分。';
+      '綜合評分結合天氣與月相暗夜；越遠的日子預報越不準，天氣比重從 65% 逐步降到 35%。尚未涵蓋預報的日期僅依月相評分。';
 
   @override
   String get bestNightsMoonOnlyNote => '目前沒有天氣預報，僅依月相與暗夜時段評分。';
@@ -9777,4 +9785,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get bestNightsWeekdaySun => '日';
+
+  @override
+  String get bestNightsWeatherWeightLabel => '天氣比重';
+
+  @override
+  String bestNightsCellSemantics(String date, int score, String rating) {
+    return '$date，綜合評分 $score，$rating';
+  }
 }

@@ -8804,7 +8804,7 @@ abstract class AppLocalizations {
   /// Plain-language explanation of the Best Nights scoring weights.
   ///
   /// In en, this message translates to:
-  /// **'Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.'**
+  /// **'The score combines weather and lunar darkness; forecasts get less reliable further out, so the weather weight drops from 65% to 35%. Nights beyond the forecast use the Moon only.'**
   String get bestNightsWeightsNote;
 
   /// Notice shown when no weather forecast is available.
@@ -8950,6 +8950,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'S'**
   String get bestNightsWeekdaySun;
+
+  /// Label for the forecast weight applied to the selected night.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather weight'**
+  String get bestNightsWeatherWeightLabel;
+
+  /// Screen reader label for a scored calendar cell in Best Nights.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, score {score}, {rating}'**
+  String bestNightsCellSemantics(String date, int score, String rating);
 }
 
 class _AppLocalizationsDelegate

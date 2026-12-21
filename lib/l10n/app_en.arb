@@ -6940,7 +6940,7 @@
   "@bestNightsTopPick": {
     "description": "Label above the highest-scoring night summary."
   },
-  "bestNightsWeightsNote": "Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.",
+  "bestNightsWeightsNote": "The score combines weather and lunar darkness; forecasts get less reliable further out, so the weather weight drops from 65% to 35%. Nights beyond the forecast use the Moon only.",
   "@bestNightsWeightsNote": {
     "description": "Plain-language explanation of the Best Nights scoring weights."
   },
@@ -7049,5 +7049,24 @@
   "bestNightsWeekdaySun": "S",
   "@bestNightsWeekdaySun": {
     "description": "Short weekday header for Sunday."
+  },
+  "bestNightsWeatherWeightLabel": "Weather weight",
+  "@bestNightsWeatherWeightLabel": {
+    "description": "Label for the forecast weight applied to the selected night."
+  },
+  "bestNightsCellSemantics": "{date}, score {score}, {rating}",
+  "@bestNightsCellSemantics": {
+    "description": "Screen reader label for a scored calendar cell in Best Nights.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "rating": {
+        "type": "String"
+      }
+    }
   }
 }

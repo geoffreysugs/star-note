@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/time_zone_rules.dart';
+import 'package:star_note/core/plan/best_nights.dart';
 import 'package:star_note/core/plan/tonight_plan.dart' show LocalDate;
 import 'package:star_note/core/weather/weather.dart';
 import 'package:star_note/features/tonight/best_nights_page.dart';
@@ -184,6 +185,86 @@ void main() {
     );
   });
 
+  testWidgets('exposes descriptive semantics for scored and polar-day cells', (
+    WidgetTester tester,
+  ) async {
+    final SemanticsHandle handle = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(
+        wrap(
+          locale: const Locale('en'),
+          child: BestNightsPage(
+            site: taipei,
+            startDate: start,
+            initialWeatherResult: WeatherFetchResult(
+              source: WeatherDataSource.live,
+              forecast: buildForecast(hours: 15 * 24),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final BestNightEntry expected = BestNightsCalendar.compute(
+        site: taipei,
+        startDate: start,
+        forecast: buildForecast(hours: 15 * 24),
+      ).first;
+      final String expectedRating = switch (expected.rating) {
+        BestNightRating.excellent => 'Excellent',
+        BestNightRating.good => 'Good',
+        BestNightRating.fair => 'Fair',
+        BestNightRating.poor => 'Poor',
+        BestNightRating.polarDay => 'Midnight sun',
+      };
+
+      final SemanticsNode cellNode = tester.getSemantics(
+        find.byKey(const ValueKey<String>('best-nights-cell-2026-12-09')),
+      );
+      expect(
+        cellNode.label,
+        '2026-12-09, score ${expected.totalScore}, $expectedRating',
+      );
+      expect(
+        cellNode.getSemanticsData().hasAction(ui.SemanticsAction.tap),
+        isTrue,
+      );
+
+      // Selected detail ledger shows the lead-dependent weather weight.
+      expect(find.text('Weather weight'), findsOneWidget);
+      expect(find.text('65%'), findsOneWidget);
+
+      // Polar day cell announces only the polar day rating (never "0").
+      final ObservingSite tromso = ObservingSite(
+        id: 'tromso',
+        name: 'Tromso',
+        latitudeDeg: 69.649,
+        longitudeDeg: 18.955,
+        elevationM: 10,
+        timeZoneId: 'Europe/Berlin',
+      );
+      await tester.pumpWidget(
+        wrap(
+          locale: const Locale('en'),
+          child: BestNightsPage(
+            key: const ValueKey<String>('polar-page'),
+            site: tromso,
+            startDate: const LocalDate(2026, 6, 20),
+            initialNights: 7,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final SemanticsNode polarNode = tester.getSemantics(
+        find.byKey(const ValueKey<String>('best-nights-cell-2026-06-20')),
+      );
+      expect(polarNode.label, 'Midnight sun');
+    } finally {
+      handle.dispose();
+    }
+  });
+
   for (final Locale locale in <Locale>[
     const Locale('zh', 'TW'),
     const Locale('en'),
@@ -245,9 +326,7 @@ void main() {
         boundaryKey.currentContext!.findRenderObject()!
             as RenderRepaintBoundary;
     final ui.Image image = (await tester.runAsync(boundary.toImage))!;
-    final bytes = (await tester.runAsync(
-      () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
-    ))!;
+    final bytes = (await tester.runAsync(image.toByteData))!;
     for (int i = 0; i < bytes.lengthInBytes; i += 4) {
       final int g = bytes.getUint8(i + 1);
       final int b = bytes.getUint8(i + 2);

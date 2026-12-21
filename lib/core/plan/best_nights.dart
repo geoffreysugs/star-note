@@ -2,6 +2,8 @@
 // darkness (phase illumination and time the Moon spends above the horizon during
 // the darkest window) with Open-Meteo weather forecasts when available.
 
+import 'dart:math' as math;
+
 import '../astro/night.dart';
 import '../astro/types.dart';
 import '../geo/observing_site.dart';
@@ -23,6 +25,7 @@ class BestNightEntry {
     required this.weather,
     required this.totalScore,
     required this.rating,
+    this.weatherWeight = 0.0,
   });
 
   final LocalDate eveningDate;
@@ -48,20 +51,36 @@ class BestNightEntry {
 
   final BestNightRating rating;
 
+  /// Weight (0..1) applied to [weather] in [totalScore], or 0 when no weather
+  /// forecast covers this night (or during polar day).
+  final double weatherWeight;
+
   bool get hasWeather => weather != null;
 }
 
 /// Computes multi-night observing quality rankings for the next 7–14 nights.
 abstract final class BestNightsCalendar {
-  /// Weight applied to weather score when a forecast covers the night.
-  static const double weatherWeight = 0.65;
-
-  /// Weight applied to moon-darkness score when a forecast covers the night.
-  static const double moonWeight = 0.35;
+  /// Minimum fraction of the darkest window that must have hourly weather
+  /// samples before weather is folded into the night's score.
+  static const double minWeatherCoverage = 0.8;
 
   /// Number of sample points across the darkest window used to estimate how
   /// long the Moon stays above the horizon.
   static const int _moonSamples = 5;
+
+  /// Returns the weather weight for a forecast [leadNights] nights ahead
+  /// (0 = tonight). Forecast reliability drops past a few days, so weather
+  /// weight steps down from 65% (nights 0–4) to 50% (nights 5–9) and 35%
+  /// (nights 10+).
+  static double weatherWeightForLead(int leadNights) {
+    if (leadNights < 5) {
+      return 0.65;
+    }
+    if (leadNights < 10) {
+      return 0.50;
+    }
+    return 0.35;
+  }
 
   /// Scores [nights] consecutive evenings starting at [startDate] (clamped to
   /// `1..14`).
@@ -75,16 +94,25 @@ abstract final class BestNightsCalendar {
     final List<BestNightEntry> entries = <BestNightEntry>[];
     for (int i = 0; i < count; i++) {
       final LocalDate date = startDate.addDays(i);
-      entries.add(evaluateNight(site: site, date: date, forecast: forecast));
+      entries.add(
+        evaluateNight(
+          site: site,
+          date: date,
+          forecast: forecast,
+          leadNights: i,
+        ),
+      );
     }
     return List<BestNightEntry>.unmodifiable(entries);
   }
 
-  /// Evaluates a single evening [date] at [site] with optional [forecast].
+  /// Evaluates a single evening [date] at [site] with optional [forecast] and
+  /// [leadNights] offset from the calendar start date (0 = tonight).
   static BestNightEntry evaluateNight({
     required ObservingSite site,
     required LocalDate date,
     WeatherForecast? forecast,
+    int leadNights = 0,
   }) {
     final Observer observer = Observer(
       latitudeDeg: site.latitudeDeg,
@@ -132,17 +160,33 @@ abstract final class BestNightsCalendar {
       darkness: night.darkness,
     );
 
-    final NightWeatherSummary? weather = forecast == null
+    final NightWeatherSummary? rawWeather = forecast == null
         ? null
         : WeatherConditions.summarizeNight(
             forecast,
             fromUtc: darkWindow.from,
             toUtc: darkWindow.to,
           );
+    final int expectedHours = math.max(
+      1,
+      darkWindow.to.difference(darkWindow.from).inMinutes ~/ 60,
+    );
+    final NightWeatherSummary? weather =
+        (rawWeather != null &&
+            rawWeather.sampleCount >=
+                (expectedHours * minWeatherCoverage).ceil())
+        ? rawWeather
+        : null;
+
+    final double appliedWeatherWeight = weather == null
+        ? 0.0
+        : weatherWeightForLead(leadNights);
+    final double appliedMoonWeight = 1.0 - appliedWeatherWeight;
 
     final int totalScore = weather == null
         ? moonScore
-        : (weatherWeight * weather.verdictScore + moonWeight * moonScore)
+        : (appliedWeatherWeight * weather.verdictScore +
+                  appliedMoonWeight * moonScore)
               .round()
               .clamp(0, 100);
 
@@ -155,6 +199,7 @@ abstract final class BestNightsCalendar {
       weather: weather,
       totalScore: totalScore,
       rating: ratingForScore(totalScore),
+      weatherWeight: appliedWeatherWeight,
     );
   }
 
@@ -201,10 +246,23 @@ abstract final class BestNightsCalendar {
 
   /// Returns the highest-scoring non-polar-day entry (earliest date on ties),
   /// or `null` if [entries] is empty or all nights are polar day.
+  ///
+  /// When at least one night has weather coverage, only weather-backed nights
+  /// compete for the top pick. Moon-only scores (up to 100 on a new moon) are
+  /// not directly comparable to weather-weighted scores (where even a clear
+  /// night typically scores around 80), so mixing the two would wrongly favor
+  /// an unforecasted night over a verified clear night.
   static BestNightEntry? bestOf(List<BestNightEntry> entries) {
+    final bool anyWeather = entries.any(
+      (BestNightEntry e) =>
+          e.rating != BestNightRating.polarDay && e.hasWeather,
+    );
     BestNightEntry? best;
     for (final BestNightEntry e in entries) {
       if (e.rating == BestNightRating.polarDay) {
+        continue;
+      }
+      if (anyWeather && !e.hasWeather) {
         continue;
       }
       if (best == null || e.totalScore > best.totalScore) {

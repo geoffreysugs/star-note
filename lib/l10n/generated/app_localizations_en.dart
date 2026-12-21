@@ -5076,7 +5076,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bestNightsWeightsNote =>
-      'Score combines weather (65%) and lunar darkness (35%); nights without forecast use lunar darkness only.';
+      'The score combines weather and lunar darkness; forecasts get less reliable further out, so the weather weight drops from 65% to 35%. Nights beyond the forecast use the Moon only.';
 
   @override
   String get bestNightsMoonOnlyNote =>
@@ -5155,4 +5155,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bestNightsWeekdaySun => 'S';
+
+  @override
+  String get bestNightsWeatherWeightLabel => 'Weather weight';
+
+  @override
+  String bestNightsCellSemantics(String date, int score, String rating) {
+    return '$date, score $score, $rating';
+  }
 }

@@ -1447,7 +1447,7 @@
   "bestNightsRange7": "7 晚",
   "bestNightsRange14": "14 晚",
   "bestNightsTopPick": "近期最佳夜晚",
-  "bestNightsWeightsNote": "綜合評分結合天氣（65%）與月相暗夜（35%）；尚未涵蓋預報的日期僅依月相評分。",
+  "bestNightsWeightsNote": "綜合評分結合天氣與月相暗夜；越遠的日子預報越不準，天氣比重從 65% 逐步降到 35%。尚未涵蓋預報的日期僅依月相評分。",
   "bestNightsMoonOnlyNote": "目前沒有天氣預報，僅依月相與暗夜時段評分。",
   "bestNightsMoonOnlyBadge": "僅月相",
   "bestNightsRatingExcellent": "極佳",
@@ -1471,5 +1471,7 @@
   "bestNightsWeekdayThu": "四",
   "bestNightsWeekdayFri": "五",
   "bestNightsWeekdaySat": "六",
-  "bestNightsWeekdaySun": "日"
+  "bestNightsWeekdaySun": "日",
+  "bestNightsWeatherWeightLabel": "天氣比重",
+  "bestNightsCellSemantics": "{date}，綜合評分 {score}，{rating}"
 }

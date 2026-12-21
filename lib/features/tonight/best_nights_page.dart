@@ -499,6 +499,7 @@ class _CalendarGrid extends StatelessWidget {
                       child: _buildCell(
                         context: context,
                         index: row * 7 + col - leadingBlanks,
+                        l10n: l10n,
                         sn: sn,
                         p: p,
                       ),
@@ -516,6 +517,7 @@ class _CalendarGrid extends StatelessWidget {
   Widget _buildCell({
     required BuildContext context,
     required int index,
+    required AppLocalizations l10n,
     required StarNoteTheme sn,
     required Palette p,
   }) {
@@ -529,61 +531,70 @@ class _CalendarGrid extends StatelessWidget {
     final double barFrac = entry.rating == BestNightRating.polarDay
         ? 0.0
         : (entry.totalScore / 100.0).clamp(0.05, 1.0);
+    final String semanticsLabel = entry.rating == BestNightRating.polarDay
+        ? l10n.bestNightsRatingPolarDay
+        : l10n.bestNightsCellSemantics(
+            entry.eveningDate.iso,
+            entry.totalScore,
+            _ratingLabel(entry.rating, l10n),
+          );
 
     return Semantics(
       button: true,
       selected: selected,
-      label: '${entry.eveningDate.iso}, ${entry.totalScore}',
+      label: semanticsLabel,
       child: InkWell(
         key: ValueKey<String>('best-nights-cell-${entry.eveningDate.iso}'),
         onTap: () => onSelect(entry.eveningDate),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 54),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-          decoration: BoxDecoration(
-            color: selected ? p.surface : null,
-            border: selected
-                ? Border.all(color: p.accent, width: 1.5)
-                : isBest
-                ? Border.all(color: p.accent.withAlpha(140))
-                : null,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              Text(
-                '${entry.eveningDate.day}',
-                style: sn
-                    .figures(size: 12)
-                    .copyWith(color: selected || isBest ? p.accent : p.muted),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                entry.rating == BestNightRating.polarDay
-                    ? '—'
-                    : '${entry.totalScore}',
-                style: sn
-                    .figures(size: 14)
-                    .copyWith(
-                      color: entry.rating == BestNightRating.polarDay
-                          ? p.muted
-                          : barColor,
+        child: ExcludeSemantics(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 54),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            decoration: BoxDecoration(
+              color: selected ? p.surface : null,
+              border: selected
+                  ? Border.all(color: p.accent, width: 1.5)
+                  : isBest
+                  ? Border.all(color: p.accent.withAlpha(140))
+                  : null,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  '${entry.eveningDate.day}',
+                  style: sn
+                      .figures(size: 12)
+                      .copyWith(color: selected || isBest ? p.accent : p.muted),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  entry.rating == BestNightRating.polarDay
+                      ? '—'
+                      : '${entry.totalScore}',
+                  style: sn
+                      .figures(size: 14)
+                      .copyWith(
+                        color: entry.rating == BestNightRating.polarDay
+                            ? p.muted
+                            : barColor,
+                      ),
+                ),
+                const SizedBox(height: 4),
+                // Real data-driven horizontal score bar (no decorative fill).
+                SizedBox(
+                  width: double.infinity,
+                  height: 2,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: barFrac,
+                      child: Container(height: 2, color: barColor),
                     ),
-              ),
-              const SizedBox(height: 4),
-              // Real data-driven horizontal score bar (no decorative fill).
-              SizedBox(
-                width: double.infinity,
-                height: 2,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: FractionallySizedBox(
-                    widthFactor: barFrac,
-                    child: Container(height: 2, color: barColor),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -692,6 +703,10 @@ class _SelectedNightDetail extends StatelessWidget {
                 _DetailFigure(
                   label: l10n.bestNightsWeatherScoreLabel,
                   value: '${w.verdictScore}',
+                ),
+                _DetailFigure(
+                  label: l10n.bestNightsWeatherWeightLabel,
+                  value: '${(entry.weatherWeight * 100).round()}%',
                 ),
                 _DetailFigure(
                   label: l10n.weatherCloudLabel,

@@ -2,6 +2,24 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 6c039d8（最佳夜晚日曆天氣涵蓋率門檻、預報天數遞減權重與語意標籤）
+- **問題 1（中）預報涵蓋率不足仍當整晚天氣、`bestOf` 混比月相與天氣分數**：
+  - `lib/core/plan/best_nights.dart` 新增 `BestNightsCalendar.minWeatherCoverage = 0.8`，`evaluateNight` 檢查 `rawWeather.sampleCount >= (expectedHours * minWeatherCoverage).ceil()`，不足時改為 `null` 回退成僅月相評分。
+  - `BestNightsCalendar.bestOf` 在清單中有任一非永晝晚具備天氣預報時，僅從有天氣的晚上選出最高分，避免未涵蓋預報的新月夜壓過已驗證晴朗夜；補齊文件註解。
+- **問題 2（低）第 8–14 天預報權重與明晚相同**：
+  - 新增公開純函式 `BestNightsCalendar.weatherWeightForLead(int leadNights)`（0–4 晚 `0.65`、5–9 晚 `0.50`、10 晚以上 `0.35`，月相權重為 `1 - weatherWeight`）；`evaluateNight` 接收 `leadNights` 並將實際套用比重存於 `BestNightEntry.weatherWeight`。
+  - `lib/features/tonight/best_nights_page.dart` 選中夜晚帳本新增「天氣比重」讀數，並更新三份 ARB 之 `bestNightsWeightsNote` 與新增 `bestNightsWeatherWeightLabel`。
+- **問題 3（低）日曆格語意標籤過簡且永晝念出 0**：
+  - 三份 ARB 新增 `bestNightsCellSemantics`（`{date}，綜合評分 {score}，{rating}` / `{date}, score {score}, {rating}`），永晝格改以 `bestNightsRatingPolarDay` 單獨作標籤，並於 `InkWell` 內層以 `ExcludeSemantics` 避免重複朗讀且保留點擊語意動作。
+- **測試與驗證**：`test/core/plan/best_nights_test.dart` 補齊 40% 涵蓋率回退、`bestOf` 混合優先、`weatherWeightForLead` 與 14 夜遞減權重測試；`test/features/tonight/best_nights_page_test.dart` 補齊 `tester.getSemantics` 驗證一般格／永晝格標籤與天氣比重顯示（併含既有 `〔除錯:Claude〕` `image.toByteData` tear-off 修正）。`flutter gen-l10n`、`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1222/1222）全過、`flutter build windows --debug` 成功。
+- **待注意**：無。
+
+## 2026-12-21 — 修正 6c039d8 的 analyze 警告〔除錯:Claude〕
+- **原因**：`test/features/tonight/best_nights_page_test.dart` 的紅光像素測試呼叫 `image.toByteData(format: ui.ImageByteFormat.rawRgba)`，`rawRgba` 是預設值，觸發 `avoid_redundant_argument_values`；拿掉參數後又觸發 `unnecessary_lambdas`。
+- **修正**：改成 `tester.runAsync(image.toByteData)`（tear-off，行為相同，仍取 rawRgba）。
+- **驗證**：`flutter analyze` 無問題；`flutter test` 1217 項全過。
+- **待注意**：其他測試若複製同一段像素讀取寫法，直接用 tear-off 即可。
+
 ## 2026-12-21 — T5.6〔簡單〕最佳夜晚日曆（未來 7–14 夜依月相＋天氣打分）
 - **核心計算**：新增 `lib/core/plan/best_nights.dart`（`BestNightRating`、`BestNightEntry`、`BestNightsCalendar`），計算未來 1–14 夜的晨昏暗夜時段、月面照度與暗夜期間月出比例（5 點取樣）得出 0–100 `moonScore`（依天文／航海／民用／白夜給上限，永晝為 0）；當 `WeatherForecast` 涵蓋該晚暗夜時段時呼叫 `WeatherConditions.summarizeNight` 並依天氣 65%＋月相 35% 綜合打分，未涵蓋或離線時自動回退為僅月相評分。
 - **預報天數**：`lib/main.dart` 建立 `OpenMeteoService` 時傳入 `forecastDays: 14`，保持 `OpenMeteoParser.buildUri` 預設值 7 不變以相容既有測試。
