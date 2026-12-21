@@ -274,7 +274,10 @@ void main() {
     });
 
     test('firebaseConfigCandidates omits relative working-dir path in release mode', () {
-      final Directory storageDir = Directory('C:/app-data/star-note');
+      // 用目前平台上的絕對路徑：'C:/…' 在 Linux（GitHub CI）不算絕對路徑。
+      final Directory storageDir = Directory(
+        '${Directory.systemTemp.absolute.path}${Platform.pathSeparator}star-note',
+      );
 
       final List<File> releaseCandidates = firebaseConfigCandidates(
         storageDir: storageDir,

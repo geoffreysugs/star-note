@@ -682,6 +682,24 @@ function Invoke-Debug([string]$why) {
     if (Complete-Run $r 'Claude 除錯') { $script:failStreak = 0 }
 }
 
+# GitHub CI 在 Linux 跑，可能抓到本機 Windows 測不出的問題（例如把 C:/ 路徑當絕對路徑）。
+# 每輪開頭看 main 最新一次 CI：已完成且失敗、而且這個 commit 還沒處理過，就把失敗紀錄存下來改派 Claude 除錯。
+$CiCheckedFile = Join-Path $LogDir 'ci-checked.txt'
+function Test-RemoteCI {
+    if ($Lane -or $Once -or -not $useDebug -or -not (Get-Command gh -ErrorAction SilentlyContinue)) { return }
+    $ErrorActionPreference = 'Continue'
+    try { $runs = @(((& gh run list --branch main --workflow CI -L 1 --json databaseId,headSha,status,conclusion 2>$null) -join "`n") | ConvertFrom-Json) } catch { return }
+    if (-not $runs -or $runs[0].status -ne 'completed' -or $runs[0].conclusion -ne 'failure') { return }
+    $sha = [string]$runs[0].headSha
+    $seen = if (Test-Path $CiCheckedFile) { (Get-Content $CiCheckedFile -Raw).Trim() } else { '' }
+    if ($sha -eq $seen) { return }
+    Set-Content -Path $CiCheckedFile -Value $sha -Encoding ascii
+    $log = Join-Path $LogDir ('health-ci-{0}.log' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    $lines = @(& gh run view $runs[0].databaseId --log-failed 2>$null) | Where-Object { $_ -notmatch '✅' }
+    Set-Content -Path $log -Value (@($lines | Select-Object -Last 400) -join "`n") -Encoding utf8
+    Invoke-Debug ("GitHub CI（Linux）在 commit {0} 失敗，失敗紀錄在 {1}。本機 Windows 可能測不出來：找出平台差異並修好，讓 CI 在 Linux 也通過" -f $sha.Substring(0, 7), $log)
+}
+
 # agy 某個模型群組（例如 'Claude'）的每週與 5 小時額度是否都還有（≥ 3%）。查不到時當作沒有。
 $script:agyReviewBlockedUntil = [datetime]::MinValue
 function Test-AgyGroupAvailable([string]$match, [double]$reserve = 0.03) {
@@ -1011,6 +1029,7 @@ while (-not (Test-Path $StopFile)) {
   try {
     Sync-Remote
     Sync-Lanes
+    Test-RemoteCI
 
     if ($ReviewOnly) {
         $before = Get-Head

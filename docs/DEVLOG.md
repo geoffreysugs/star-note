@@ -2,6 +2,11 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — GitHub CI 在 Linux 連續失敗〔除錯:Claude〕
+- 原因：`firebase_config_test.dart` 用 `C:/app-data/star-note` 當儲存資料夾，再檢查候選路徑都是絕對路徑。`C:/…` 在 Windows 是絕對路徑，在 GitHub CI 的 Linux 不是，所以本機健康檢查全過、CI 從 12-21 08:00 UTC 起每次都失敗。改用 `Directory.systemTemp` 底下的路徑，兩個平台都是絕對路徑。
+- 較早的失敗：12-20 是 `dart format`（已由健康檢查自動排版處理），12-21 02:39 是 analyze 的一則 info（之後的 commit 已修掉）。
+- 防止再發生：`autopilot.ps1` 新增 `Test-RemoteCI`，每輪開頭查 main 最新一次 CI；已完成且失敗、且該 commit 沒處理過，就把失敗紀錄存到 `logs/autopilot/health-ci-*.log` 改派 Claude 除錯。處理過的 commit 記在 `logs/autopilot/ci-checked.txt`。
+
 ## 2026-12-21 — 處理審查 8107a46（背景權杖換發與登出／切換帳號之磁碟寫入競態修正）
 - **問題 1（中，隱私／帳號）背景換發進行中按登出或切換帳號，換發回應後到會覆寫磁碟權杖**：
   - `lib/features/account/account_controller.dart`：新增私有 helper `_awaitPendingRefresh()`；於 `signOut()`、`signInWithEmail()`、`signUpWithEmail()`、`signInWithGoogle()` 設為 `_busy = true` 並通知 UI 後、呼叫 `_service` 寫入或清除工作階段前，先等待進行中的 `_pendingRefresh` 結束（`signInWithGoogle()` 並於等待後檢查取消狀態），確保 `sessionStore.clear()` 或新帳號寫入一律發生在舊背景換發之後；`ensureFreshSession()` 於 `_busy` 為真且無既有 `_pendingRefresh` 時拒絕啟動新換發以避免反向競態；各操作 `finally` 統一改用 `_safeNotify()`。
