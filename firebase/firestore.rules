@@ -19,6 +19,10 @@ service cloud.firestore {
       ];
     }
 
+    // Size limits below (recordId <= 256, sourceDeviceId <= 128,
+    // payloadJson <= 262144) must stay in sync with FirestoreSyncRemote
+    // (maxRecordIdLength, maxSourceDeviceIdLength, maxPayloadJsonLength)
+    // in lib/core/sync/firestore_sync_remote.dart.
     function isValidSyncRecord(data) {
       return data.keys().hasOnly([
         'collection',

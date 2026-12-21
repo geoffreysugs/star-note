@@ -239,8 +239,8 @@ class DartIoFirestoreTransport implements FirestoreHttpTransport {
 ///   deterministic [compareLwwPreference], skips no-op writes, returns remote
 ///   winners in [SyncPushOutcome.rejectedWithRemote], and writes local winners
 ///   atomically via `documents:commit` with `currentDocument` preconditions.
-/// - On HTTP 409/412 contention, the chunk is re-read and re-evaluated up to
-///   [maxConflictRetries] times.
+/// - On `FAILED_PRECONDITION`/`ALREADY_EXISTS`/`ABORTED` contention, the chunk
+///   is re-read and re-evaluated up to [maxConflictRetries] times.
 /// - On HTTP 401, forces a single token refresh via [authProvider] and retries.
 class FirestoreSyncRemote implements SyncRemote {
   FirestoreSyncRemote({
@@ -278,6 +278,12 @@ class FirestoreSyncRemote implements SyncRemote {
   static const String syncRecordsCollection = 'sync_records';
   static const String syncThumbnailsCollection = 'sync_thumbnails';
   static const int recordSchemaVersion = 1;
+
+  // Client-side mirrors of firebase/firestore.rules isValidSyncRecord() limits.
+  // Keep in sync with firebase/firestore.rules.
+  static const int maxRecordIdLength = 256;
+  static const int maxSourceDeviceIdLength = 128;
+  static const int maxPayloadJsonLength = 262144;
 
   static final Uri defaultFirestoreBaseUri = Uri.parse(
     'https://firestore.googleapis.com/v1',
@@ -455,6 +461,13 @@ class FirestoreSyncRemote implements SyncRemote {
     ];
     if (filtered.isEmpty) {
       return SyncPushOutcome();
+    }
+
+    // Fail fast before any network call if a record violates Firestore rule
+    // size limits; otherwise Firestore returns HTTP 403 PERMISSION_DENIED,
+    // which would be misclassified as unauthorized and stall the whole chunk.
+    for (final SyncRecord record in filtered) {
+      _validateRecordLimits(record);
     }
 
     final List<SyncRecord> accepted = <SyncRecord>[];
@@ -850,13 +863,19 @@ class FirestoreSyncRemote implements SyncRemote {
         return _AuthorizedResponse(uid: creds.uid, response: response);
       }
 
-      if (treatPreconditionAsConflict &&
-          (response.statusCode == 409 || response.statusCode == 412)) {
-        throw const _PreconditionConflictException();
-      }
-
       if (response.statusCode >= 200 && response.statusCode < 300) {
         return _AuthorizedResponse(uid: creds.uid, response: response);
+      }
+
+      if (treatPreconditionAsConflict) {
+        final String? grpcStatus = _grpcStatus(response);
+        if (grpcStatus == 'FAILED_PRECONDITION' ||
+            grpcStatus == 'ALREADY_EXISTS' ||
+            grpcStatus == 'ABORTED' ||
+            (grpcStatus == null &&
+                (response.statusCode == 409 || response.statusCode == 412))) {
+          throw const _PreconditionConflictException();
+        }
       }
 
       throw _mapHttpError(response);
@@ -909,14 +928,16 @@ class FirestoreSyncRemote implements SyncRemote {
     }
   }
 
-  static SyncRemoteException _mapHttpError(FirestoreHttpResponse response) {
-    String? grpcStatus;
+  static String? _grpcStatus(FirestoreHttpResponse response) {
+    if (response.body.isEmpty) {
+      return null;
+    }
     try {
       final Object? raw = jsonDecode(response.body);
       if (raw is Map<String, Object?>) {
         final Object? err = raw['error'];
         if (err is Map<String, Object?> && err['status'] is String) {
-          grpcStatus = err['status']! as String;
+          return err['status']! as String;
         }
       } else if (raw is List<Object?> &&
           raw.isNotEmpty &&
@@ -924,12 +945,17 @@ class FirestoreSyncRemote implements SyncRemote {
         final Map<String, Object?> first = raw.first! as Map<String, Object?>;
         final Object? err = first['error'];
         if (err is Map<String, Object?> && err['status'] is String) {
-          grpcStatus = err['status']! as String;
+          return err['status']! as String;
         }
       }
     } on FormatException {
-      grpcStatus = null;
+      return null;
     }
+    return null;
+  }
+
+  static SyncRemoteException _mapHttpError(FirestoreHttpResponse response) {
+    final String? grpcStatus = _grpcStatus(response);
 
     final int code = response.statusCode;
     final String label = grpcStatus ?? 'HTTP_$code';
@@ -956,6 +982,12 @@ class FirestoreSyncRemote implements SyncRemote {
         'Firestore deadline exceeded ($label)',
       );
     }
+    if (grpcStatus == 'FAILED_PRECONDITION') {
+      return SyncRemoteException(
+        SyncErrorKind.serverError,
+        'Firestore precondition failed ($label)',
+      );
+    }
     if (code == 400 ||
         code == 422 ||
         grpcStatus == 'INVALID_ARGUMENT' ||
@@ -970,7 +1002,8 @@ class FirestoreSyncRemote implements SyncRemote {
         code == 412 ||
         grpcStatus == 'UNAVAILABLE' ||
         grpcStatus == 'INTERNAL' ||
-        grpcStatus == 'ABORTED') {
+        grpcStatus == 'ABORTED' ||
+        grpcStatus == 'ALREADY_EXISTS') {
       return SyncRemoteException(
         SyncErrorKind.serverError,
         'Firestore server error ($label)',
@@ -980,6 +1013,32 @@ class FirestoreSyncRemote implements SyncRemote {
       SyncErrorKind.unknown,
       'Firestore error ($label)',
     );
+  }
+
+  static void _validateRecordLimits(SyncRecord record) {
+    if (record.id.isEmpty || record.id.length > maxRecordIdLength) {
+      throw SyncRemoteException(
+        SyncErrorKind.invalidData,
+        'record ${record.collection.name}/${record.id} exceeds Firestore rule limit',
+      );
+    }
+    if (record.sourceDeviceId != null &&
+        record.sourceDeviceId!.length > maxSourceDeviceIdLength) {
+      throw SyncRemoteException(
+        SyncErrorKind.invalidData,
+        'record ${record.collection.name}/${record.id} exceeds Firestore rule limit',
+      );
+    }
+    if (!record.isDeleted) {
+      final String encodedPayload = jsonEncode(record.payload);
+      if (encodedPayload.isEmpty ||
+          encodedPayload.length > maxPayloadJsonLength) {
+        throw SyncRemoteException(
+          SyncErrorKind.invalidData,
+          'record ${record.collection.name}/${record.id} exceeds Firestore rule limit',
+        );
+      }
+    }
   }
 
   static Duration? _parseRetryAfter(String? raw) {

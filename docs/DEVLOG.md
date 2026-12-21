@@ -2,6 +2,17 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 c343626（Firestore 樂觀鎖 gRPC 狀態碼重試與規則大小上限檢查）
+- **問題 1（中）`updateTime` 樂觀鎖衝突改依 gRPC `error.status` 判斷並修正非 commit 路徑 400 映射**：
+  - `lib/core/sync/firestore_sync_remote.dart`：抽出共用 `static String? _grpcStatus(FirestoreHttpResponse)`，於 `_sendAuthorized` 在 `treatPreconditionAsConflict` 為真時依 gRPC `FAILED_PRECONDITION`、`ALREADY_EXISTS`、`ABORTED`（不限 HTTP 400／409／412，並保留無 body 之 409／412 後備）拋出 `_PreconditionConflictException` 觸發重讀與 LWW 重算；`_mapHttpError` 將非 commit 路徑之 `FAILED_PRECONDITION` 改歸為可重試之 `SyncErrorKind.serverError` 而非 `invalidData`；同步更新類別註解與 DEVLOG／TASKS 描述為 `FAILED_PRECONDITION／ALREADY_EXISTS／ABORTED`。
+  - `test/core/sync/firestore_sync_remote_test.dart`：更新 `_FakeFirestoreServer` 回傳真實 Firestore REST 格式（`updateTime` 不符回 HTTP 400 `FAILED_PRECONDITION`、`exists: false` 撞名回 HTTP 409 `ALREADY_EXISTS`），並補齊雙裝置讀同 `updateTime` 遇 400 `FAILED_PRECONDITION` 後重讀 `batchGet` 取得本地勝／遠端勝 LWW 結果、409 `ALREADY_EXISTS` 併發建立重試，以及非 commit 路徑 400 `FAILED_PRECONDITION` → `serverError` 與 400 `INVALID_ARGUMENT` → `invalidData` 測試。
+- **問題 2（低）用戶端推送前先檢查 Firestore 規則大小上限**：
+  - `lib/core/sync/firestore_sync_remote.dart`：新增具名常數 `maxRecordIdLength = 256`、`maxSourceDeviceIdLength = 128`、`maxPayloadJsonLength = 262144` 與 `_validateRecordLimits()`，於 `push()` 過濾 `local.*` 後、任何網路請求前即檢查每筆紀錄，超限時直接拋出 `SyncRemoteException(SyncErrorKind.invalidData, 'record <collection>/<id> exceeds Firestore rule limit')`，避免送出後被規則以 HTTP 403 `PERMISSION_DENIED` 誤報為「未授權」並卡住整批推送。
+  - `firebase/firestore.rules`：於 `isValidSyncRecord` 上方加入註解與 `FirestoreSyncRemote` 常數互相參照。
+  - `test/core/sync/firestore_sync_remote_test.dart`：新增 `push rejects records exceeding Firestore rule size limits before commit` 驗證 `payloadJson` > 262144、`recordId` > 256、`sourceDeviceId` > 128 皆於無網路請求下拋出 `invalidData`，且邊界值可正常推送。
+- **測試與驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1392/1392）全過、`flutter build windows --debug` 成功。
+- **待注意**：所有 `status: open` 審查已處理完成；下一輪可進入 `T3.8b`（雲端同步控制介面與帳號整合）。
+
 ## 2026-12-21 — 處理審查 939164c（帳號頁開啟時自動背景更新過期登入狀態）
 - **問題 1（低）帳號頁「離線中，連上網路後會自動更新登入狀態」與實際行為一致（採建議 A）**：
   - `lib/features/account/account_page.dart`：於 `_AccountPageState.didChangeDependencies` 追蹤所屬 `AccountController`，若 `isSessionRefreshPending` 為 true，於 post-frame callback 在背景呼叫一次 `controller.ensureFreshSession()`；連網時自動更新權杖並消除離線提示，真正離線時則靜默保留工作階段與提示。
@@ -14,14 +25,14 @@
   - 新增 `FirestoreSyncRemote` 實作 `SyncRemote` 介面，搭配可注入之 `FirestoreHttpTransport` 與生產環境 `DartIoFirestoreTransport`（嚴格強制 `https://`、禁止 `userInfo`、停用 HTTP 重導向 `followRedirects = false`、明確連線／請求逾時與 4 MiB 回應大小上限）。
   - 新增 `SyncAuthCredentials`（`toString()` 遮蔽 `idToken`）、`SyncAuthTokenProvider` 與 `AccountServiceTokenProvider`（自動依 2 分鐘緩衝判斷過期並呼叫 `AccountService.refreshSession` 更新工作階段）；收到 HTTP 401 時強制換發 Bearer ID Token 並重試一次；並防禦性驗證 `uid` 不含路徑遍歷字元。
   - 增量分頁拉取（`pull`）：對 `users/{uid}:runQuery` 以 `serverTime ASC, __name__ ASC` 查詢 `limit + 1` 筆，支援跨頁 `startAt(before: false)` 處理同微秒 `REQUEST_TIME` 批次，單次完成後以 `latestRevision` 作為下輪 `serverTime > cursor` 增量門檻。
-  - 批次推送與 LWW 衝突（`push`）：自動防禦性濾除 `local.*` 偏好並對批次內重複鍵依 LWW 去重；以 `documents:batchGet` 取得既有版本並套用 `compareLwwPreference`（遠端勝回傳 `rejectedWithRemote`、語意相同免寫入節省免費額度），再用 `documents:commit` 附 `REQUEST_TIME` 伺服器時間戳與 `currentDocument`（`exists: false`／`updateTime`）樂觀鎖寫入；遇 HTTP 409／412 併發衝突自動重讀並重算 LWW（最多重試 2 次）。
+  - 批次推送與 LWW 衝突（`push`）：自動防禦性濾除 `local.*` 偏好並對批次內重複鍵依 LWW 去重；以 `documents:batchGet` 取得既有版本並套用 `compareLwwPreference`（遠端勝回傳 `rejectedWithRemote`、語意相同免寫入節省免費額度），再用 `documents:commit` 附 `REQUEST_TIME` 伺服器時間戳與 `currentDocument`（`exists: false`／`updateTime`）樂觀鎖寫入；遇 `FAILED_PRECONDITION`／`ALREADY_EXISTS`／`ABORTED` 併發衝突自動重讀並重算 LWW（最多重試 2 次）。
   - 可選縮圖同步（`uploadThumbnail`／`downloadThumbnail`）：讀寫 `users/{uid}/sync_thumbnails/{docId}`，上傳與下載雙端皆嚴格限制 64 KiB（`SyncOptions.defaultMaxThumbnailBytes`）與 `image/jpeg|png|webp`，HTTP 404 回傳 `null`。
   - 錯誤分類：將 `SocketException`/`HandshakeException`、`TimeoutException`、HTTP 401/403、429（解析 `Retry-After` 秒數或 HTTP 日期）、400/422、504、5xx 與壞 JSON 一律轉為型別化 `SyncRemoteException`，不洩漏權杖。
 - **最小權限安全規則與索引設定**：
   - 新增 `firebase/firestore.rules`（`rules_version = '2'`）：嚴格限制 `request.auth != null && request.auth.uid == uid`、欄位白名單與型別／長度檢查、伺服器端再次封鎖 `preferences` 的 `local.*` 鍵、強制 `serverTime == request.time`、更新時不可竄改 `collection`/`recordId`/`entryId`/`attachmentId`、`sync_records` 禁止硬刪除（`allow delete: if false`）、縮圖上限 65,536 bytes 且 `byteLength == data.size()`，其餘路徑預設全拒。
   - 新增 `firebase/firestore.indexes.json`：設定 `fieldOverrides` 免除 `sync_records.payloadJson` 與 `sync_thumbnails.data` 的單欄索引，節省儲存空間並避免大字串超過索引長度限制。
 - **設定指南補充**：更新 `docs/FIREBASE_SETUP.md` 第 7–8 節，補充 Cloud Firestore 啟用、Console／Firebase CLI 規則與索引部署步驟、安全防護摘要，以及 Spark 免費方案（1 GiB／50k 讀／20k 寫）單一使用者用量估算與 70% 警示建議。
-- **測試與驗證**：新增 `test/core/sync/firestore_sync_remote_test.dart` 共 17 項測試（憑證遮蔽、HTTPS 驗證、URL 安全文件 ID、未登入拒絕、401 自動換發重試、`AccountServiceTokenProvider`、同微秒分頁拉取、LWW 拒絕／同內容免寫入、HTTP 409/412 併發競態重試、`local.*` 過濾、64 KiB 縮圖上限與 404、錯誤映射、規則與索引檔驗證，以及模擬完整 Firestore REST 伺服器搭配兩台真實記憶體 `UserDatabase`＋`SyncEngine` 之端對端收斂測試）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1388/1388）全過、`flutter build windows --debug` 成功。
+- **測試與驗證**：新增 `test/core/sync/firestore_sync_remote_test.dart` 共 17 項測試（憑證遮蔽、HTTPS 驗證、URL 安全文件 ID、未登入拒絕、401 自動換發重試、`AccountServiceTokenProvider`、同微秒分頁拉取、LWW 拒絕／同內容免寫入、`FAILED_PRECONDITION`／`ALREADY_EXISTS`／`ABORTED` 併發競態重試、`local.*` 過濾、64 KiB 縮圖上限與 404、錯誤映射、規則與索引檔驗證，以及模擬完整 Firestore REST 伺服器搭配兩台真實記憶體 `UserDatabase`＋`SyncEngine` 之端對端收斂測試）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1388/1388）全過、`flutter build windows --debug` 成功。
 - **待注意**：下一步為 `T3.8b`（雲端同步控制介面與帳號整合，接線 `FirestoreSyncRemote`＋`PrivacySyncTransform`＋`SyncEngine` 至 `AccountPage`）。
 
 ## 2026-12-21 — 處理審查 f2a3ece 與 7c11007（離線啟動維持登入、隱私連線清單補全、發布版停讀工作目錄 `config/firebase.json`、Google 登入可取消與白話文案）

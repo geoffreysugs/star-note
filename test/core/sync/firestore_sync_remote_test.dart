@@ -324,19 +324,31 @@ class _FakeFirestoreServer implements FirestoreHttpTransport {
       final Object? precondition = write['currentDocument'];
       if (precondition is Map<String, Object?>) {
         if (precondition['exists'] == false && existing != null) {
-          return const FirestoreHttpResponse(
-            statusCode: 412,
-            headers: <String, String>{},
-            body: '{"error":{"code":412,"status":"FAILED_PRECONDITION"}}',
+          return FirestoreHttpResponse(
+            statusCode: 409,
+            headers: const <String, String>{},
+            body: jsonEncode(<String, Object?>{
+              'error': <String, Object?>{
+                'code': 409,
+                'status': 'ALREADY_EXISTS',
+                'message': 'Document already exists: $name',
+              },
+            }),
           );
         }
         if (precondition['updateTime'] is String &&
             (existing == null ||
                 existing['updateTime'] != precondition['updateTime'])) {
-          return const FirestoreHttpResponse(
-            statusCode: 412,
-            headers: <String, String>{},
-            body: '{"error":{"code":412,"status":"FAILED_PRECONDITION"}}',
+          return FirestoreHttpResponse(
+            statusCode: 400,
+            headers: const <String, String>{},
+            body: jsonEncode(<String, Object?>{
+              'error': <String, Object?>{
+                'code': 400,
+                'status': 'FAILED_PRECONDITION',
+                'message': 'the stored version does not match the required base version',
+              },
+            }),
           );
         }
       }
@@ -753,7 +765,7 @@ void main() {
       expect(outcome.accepted.single.remoteRevision, isNotNull);
     });
 
-    test('push deduplicates repeated keys and resolves mid-flight 412 remote winner', () async {
+    test('push deduplicates repeated keys and resolves mid-flight HTTP 400 FAILED_PRECONDITION', () async {
       final _FakeFirestoreServer server = _FakeFirestoreServer();
       final FirestoreSyncRemote remote = FirestoreSyncRemote(
         projectId: 'star-note-test',
@@ -779,9 +791,12 @@ void main() {
       expect(dedup.accepted.length, 1);
       expect(dedup.accepted.single.payload?['name'], 'New');
 
-      // Simulate mid-flight contention: a newer remote record lands right
-      // before our commit, causing HTTP 412; retry sees remote winner.
+      // Simulate mid-flight contention on an existing doc: both devices read
+      // the same updateTime, another device commits first, so our commit
+      // receives HTTP 400 FAILED_PRECONDITION; retry re-runs batchGet and
+      // converges to the remote LWW winner.
       int commitSeen = 0;
+      int failedPreconditionStatus = 0;
       final FirestoreSyncRemote racingRemote = FirestoreSyncRemote(
         projectId: 'star-note-test',
         authProvider: _StaticTokenProvider(),
@@ -799,7 +814,7 @@ void main() {
               ),
             ]);
           }
-          return server.send(
+          final FirestoreHttpResponse resp = await server.send(
             method: req.method,
             uri: req.uri,
             headers: req.headers,
@@ -808,6 +823,10 @@ void main() {
             maxResponseBytes: 1024 * 1024,
             body: req.body,
           );
+          if (req.uri.path.endsWith(':commit') && resp.statusCode == 400) {
+            failedPreconditionStatus = resp.statusCode;
+          }
+          return resp;
         }),
       );
 
@@ -820,6 +839,7 @@ void main() {
           sourceDeviceId: 'dev-local',
         ),
       ]);
+      expect(failedPreconditionStatus, 400);
       expect(raceOutcome.accepted, isEmpty);
       expect(raceOutcome.rejectedWithRemote.length, 1);
       expect(
@@ -827,6 +847,237 @@ void main() {
         'Concurrent Remote Winner',
       );
     });
+
+    test('push retries HTTP 400 FAILED_PRECONDITION and wins LWW when local is newer', () async {
+      final _FakeFirestoreServer server = _FakeFirestoreServer();
+      final FirestoreSyncRemote otherDevice = FirestoreSyncRemote(
+        projectId: 'star-note-test',
+        authProvider: _StaticTokenProvider(),
+        transport: server,
+      );
+
+      await otherDevice.push(<SyncRecord>[
+        SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'race-win',
+          updatedAtMs: 1000,
+          payload: <String, Object?>{'name': 'v1'},
+          sourceDeviceId: 'dev-a',
+        ),
+      ]);
+
+      int batchGetCount = 0;
+      int commitCount = 0;
+      int observed400Count = 0;
+      final FirestoreSyncRemote localDevice = FirestoreSyncRemote(
+        projectId: 'star-note-test',
+        authProvider: _StaticTokenProvider(),
+        transport: _ScriptedTransport((_RecordedRequest req) async {
+          if (req.uri.path.endsWith(':batchGet')) {
+            batchGetCount++;
+          }
+          if (req.uri.path.endsWith(':commit')) {
+            commitCount++;
+            if (commitCount == 1) {
+              // Other device commits an intermediate version before our commit.
+              await otherDevice.push(<SyncRecord>[
+                SyncRecord(
+                  collection: SyncCollection.sites,
+                  id: 'race-win',
+                  updatedAtMs: 2000,
+                  payload: <String, Object?>{'name': 'v2-other'},
+                  sourceDeviceId: 'dev-b',
+                ),
+              ]);
+            }
+          }
+          final FirestoreHttpResponse resp = await server.send(
+            method: req.method,
+            uri: req.uri,
+            headers: req.headers,
+            connectTimeout: const Duration(seconds: 5),
+            requestTimeout: const Duration(seconds: 5),
+            maxResponseBytes: 1024 * 1024,
+            body: req.body,
+          );
+          if (req.uri.path.endsWith(':commit') && resp.statusCode == 400) {
+            observed400Count++;
+          }
+          return resp;
+        }),
+      );
+
+      final SyncPushOutcome outcome = await localDevice.push(<SyncRecord>[
+        SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'race-win',
+          updatedAtMs: 3000,
+          payload: <String, Object?>{'name': 'v3-local-winner'},
+          sourceDeviceId: 'dev-a',
+        ),
+      ]);
+      expect(observed400Count, 1);
+      expect(batchGetCount, 2);
+      expect(commitCount, 2);
+      expect(outcome.rejectedWithRemote, isEmpty);
+      expect(outcome.accepted.length, 1);
+      expect(outcome.accepted.single.payload?['name'], 'v3-local-winner');
+    });
+
+    test(
+      'push retries HTTP 409 ALREADY_EXISTS when creating concurrently',
+      () async {
+        final _FakeFirestoreServer server = _FakeFirestoreServer();
+        final FirestoreSyncRemote otherDevice = FirestoreSyncRemote(
+          projectId: 'star-note-test',
+          authProvider: _StaticTokenProvider(),
+          transport: server,
+        );
+
+        int commitCount = 0;
+        int observed409Count = 0;
+        final FirestoreSyncRemote localDevice = FirestoreSyncRemote(
+          projectId: 'star-note-test',
+          authProvider: _StaticTokenProvider(),
+          transport: _ScriptedTransport((_RecordedRequest req) async {
+            if (req.uri.path.endsWith(':commit')) {
+              commitCount++;
+              if (commitCount == 1) {
+                await otherDevice.push(<SyncRecord>[
+                  SyncRecord(
+                    collection: SyncCollection.sites,
+                    id: 'brand-new',
+                    updatedAtMs: 4000,
+                    payload: <String, Object?>{'name': 'Created By Other'},
+                    sourceDeviceId: 'dev-b',
+                  ),
+                ]);
+              }
+            }
+            final FirestoreHttpResponse resp = await server.send(
+              method: req.method,
+              uri: req.uri,
+              headers: req.headers,
+              connectTimeout: const Duration(seconds: 5),
+              requestTimeout: const Duration(seconds: 5),
+              maxResponseBytes: 1024 * 1024,
+              body: req.body,
+            );
+            if (req.uri.path.endsWith(':commit') && resp.statusCode == 409) {
+              observed409Count++;
+            }
+            return resp;
+          }),
+        );
+
+        final SyncPushOutcome outcome = await localDevice.push(<SyncRecord>[
+          SyncRecord(
+            collection: SyncCollection.sites,
+            id: 'brand-new',
+            updatedAtMs: 3000,
+            payload: <String, Object?>{'name': 'Created By Local'},
+            sourceDeviceId: 'dev-a',
+          ),
+        ]);
+        expect(observed409Count, 1);
+        expect(outcome.accepted, isEmpty);
+        expect(outcome.rejectedWithRemote.length, 1);
+        expect(
+          outcome.rejectedWithRemote.single.payload?['name'],
+          'Created By Other',
+        );
+      },
+    );
+
+    test(
+      'push rejects records exceeding Firestore rule size limits before commit',
+      () async {
+        final _FakeFirestoreServer server = _FakeFirestoreServer();
+        final FirestoreSyncRemote remote = FirestoreSyncRemote(
+          projectId: 'star-note-test',
+          authProvider: _StaticTokenProvider(),
+          transport: server,
+        );
+
+        // Oversized payloadJson (> 262144 chars).
+        final SyncRecord hugePayload = SyncRecord(
+          collection: SyncCollection.journalEntries,
+          id: 'j-huge',
+          updatedAtMs: 1000,
+          payload: <String, Object?>{
+            'notes': 'x' * (FirestoreSyncRemote.maxPayloadJsonLength + 1),
+          },
+        );
+        await expectLater(
+          () => remote.push(<SyncRecord>[hugePayload]),
+          throwsA(
+            isA<SyncRemoteException>()
+                .having(
+                  (SyncRemoteException e) => e.kind,
+                  'kind',
+                  SyncErrorKind.invalidData,
+                )
+                .having(
+                  (SyncRemoteException e) => e.message,
+                  'message',
+                  contains('journalEntries/j-huge'),
+                ),
+          ),
+        );
+        expect(server.requests, isEmpty);
+
+        // Oversized recordId (> 256 chars).
+        final SyncRecord hugeId = SyncRecord(
+          collection: SyncCollection.sites,
+          id: 's' * (FirestoreSyncRemote.maxRecordIdLength + 1),
+          updatedAtMs: 1000,
+          payload: <String, Object?>{'name': 'Too Long ID'},
+        );
+        await expectLater(
+          () => remote.push(<SyncRecord>[hugeId]),
+          throwsA(
+            isA<SyncRemoteException>().having(
+              (SyncRemoteException e) => e.kind,
+              'kind',
+              SyncErrorKind.invalidData,
+            ),
+          ),
+        );
+        expect(server.requests, isEmpty);
+
+        // Oversized sourceDeviceId (> 128 chars).
+        final SyncRecord hugeDeviceId = SyncRecord(
+          collection: SyncCollection.sites,
+          id: 'site-ok',
+          updatedAtMs: 1000,
+          payload: <String, Object?>{'name': 'OK'},
+          sourceDeviceId:
+              'd' * (FirestoreSyncRemote.maxSourceDeviceIdLength + 1),
+        );
+        await expectLater(
+          () => remote.push(<SyncRecord>[hugeDeviceId]),
+          throwsA(
+            isA<SyncRemoteException>().having(
+              (SyncRemoteException e) => e.kind,
+              'kind',
+              SyncErrorKind.invalidData,
+            ),
+          ),
+        );
+        expect(server.requests, isEmpty);
+
+        // Exact boundary values succeed.
+        final SyncRecord boundary = SyncRecord(
+          collection: SyncCollection.sites,
+          id: 's' * FirestoreSyncRemote.maxRecordIdLength,
+          updatedAtMs: 1000,
+          payload: <String, Object?>{'name': 'Boundary'},
+          sourceDeviceId: 'd' * FirestoreSyncRemote.maxSourceDeviceIdLength,
+        );
+        final SyncPushOutcome ok = await remote.push(<SyncRecord>[boundary]);
+        expect(ok.accepted.length, 1);
+      },
+    );
 
     test('rejects invalid uid containing path traversal characters', () async {
       final _FakeFirestoreServer server = _FakeFirestoreServer();
@@ -980,6 +1231,24 @@ void main() {
         ),
       );
       expect(serverErr.kind, SyncErrorKind.serverError);
+
+      final SyncRemoteException failedPrecondition = await captureError(
+        (_) => const FirestoreHttpResponse(
+          statusCode: 400,
+          headers: <String, String>{},
+          body: '{"error":{"code":400,"status":"FAILED_PRECONDITION"}}',
+        ),
+      );
+      expect(failedPrecondition.kind, SyncErrorKind.serverError);
+
+      final SyncRemoteException invalidArg = await captureError(
+        (_) => const FirestoreHttpResponse(
+          statusCode: 400,
+          headers: <String, String>{},
+          body: '{"error":{"code":400,"status":"INVALID_ARGUMENT"}}',
+        ),
+      );
+      expect(invalidArg.kind, SyncErrorKind.invalidData);
     });
   });
 
