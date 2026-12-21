@@ -174,5 +174,5 @@
 - [x] dc51ea8 T3.8c 自動同步（啟動、回前景、本機變更 30 秒 debounce、nextRetryAt 到期自動重試，非 force 遵守退避與跨帳號合併確認） [important] → 2026-12-21-dc51ea8.md
 - [x] 84fb0be 審查 dc51ea8 修正（隱私說明補列 firestore.googleapis.com 與帳號頁自動同步提示、onAppResumed 2 分鐘節流、OAuth 測試競態） [important] → 2026-12-21-84fb0be.md
 - [x] 0ccf73d T3.10b Android 原生系統通知通道（AndroidManifest POST_NOTIFICATIONS、MainActivity io.starnote/notifications、AndroidNotificationDispatcher 與 main.dart 接線、mock MethodChannel 測試） → 2026-12-21-0ccf73d.md
-- [ ] 9ac05a1 修正審查 0ccf73d（Android 通知雙固定頻道 starnote_reminders / starnote_solar_safety、頻道名稱多語系與單色狀態列小圖示） [important]
-- [ ] c0b3832 T3.10c〔簡單〕 Windows 原生系統通知通道（windows/runner/flutter_window.{h,cpp} Shell_NotifyIconW、WindowsNotificationDispatcher 與 createPlatformNotificationDispatcher Windows 啟用、mock MethodChannel 測試）
+- [x] 9ac05a1 修正審查 0ccf73d（Android 通知雙固定頻道 starnote_reminders / starnote_solar_safety、頻道名稱多語系與單色狀態列小圖示） [important] → 2026-12-21-9ac05a1.md
+- [x] c0b3832 T3.10c〔簡單〕 Windows 原生系統通知通道（windows/runner/flutter_window.{h,cpp} Shell_NotifyIconW、WindowsNotificationDispatcher 與 createPlatformNotificationDispatcher Windows 啟用、mock MethodChannel 測試） → 2026-12-21-c0b3832.md
