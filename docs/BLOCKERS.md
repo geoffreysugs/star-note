@@ -49,3 +49,7 @@
   1. Android（`C:\star` 建置的 APK）：在隱私與分享頁點「匯入清單」→「選擇檔案」，透過系統文件選擇器從下載資料夾挑選分享的 `.json` 與 `.csv` 檔，確認能正確匯入並打開清單詳情；挑選超過 4 MiB 的檔案時顯示白話錯誤；取消選擇器時畫面平靜不報錯。
   2. Android：從通訊軟體（如 LINE、Telegram）或瀏覽器下載的 `.json` 檔（常被標成 `application/octet-stream`）能在系統文件選擇器中被點選並正確匯入。
   3. Windows：同一步驟由系統「開啟」對話框挑選 `.json`／`.csv` 檔，確認檔案類型下拉選單顯示在地化標籤，且匯入與取消皆正常。
+- [ ] B21 實機驗證外部觀測清單匯入（對應審查 64ed278／T5.11，v1.3+ 發布前；不擋開發）：
+  1. Stellarium（24.x 或以上）：在 Star Note 匯出 `.sol` 後於 Stellarium 觀測清單視窗匯入，確認清單顯示正常、深空天體（如 `M 42`）、亮星與行星（如 `Jupiter`）皆可點選定位，且不會覆寫 Stellarium 既有地點或時間。
+  2. SkySafari：匯入 Star Note 匯出的 `.skylist`，確認行星狀星雲（`ObjectID=4`）、亮星（`ObjectID=2`）與行星／彗星（`ObjectID=1`）皆可正常識別。
+  3. N.I.N.A.（2.x／3.x 進階序列器）：載入 Star Note 匯出的 `.json` 序列範本，確認 `SequentialContainer` 與各 `DeepSkyObjectContainer` 目標名稱、J2000 座標（特別是南天負赤緯如 `-0° 30′` 與 `-5° 23′`）皆正確顯示。

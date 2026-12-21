@@ -215,7 +215,6 @@ class AndroidSafExportWriter implements ExportWriter {
       ExportFormat.json => 'application/json',
       ExportFormat.stellarium => 'application/json',
       ExportFormat.skysafari => 'text/plain',
-      ExportFormat.ninaXml => 'application/xml',
       ExportFormat.ninaJson => 'application/json',
     };
 

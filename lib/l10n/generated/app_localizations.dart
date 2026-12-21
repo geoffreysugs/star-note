@@ -4421,18 +4421,6 @@ abstract class AppLocalizations {
   /// **'Version 3.0 plain-text observing list with catalog IDs and notes.'**
   String get exportFormatSkySafariDesc;
 
-  /// Option label for N.I.N.A. legacy XML target list export.
-  ///
-  /// In en, this message translates to:
-  /// **'N.I.N.A. target list (.xml)'**
-  String get exportFormatNinaXmlTitle;
-
-  /// Short explanation of N.I.N.A. XML export format.
-  ///
-  /// In en, this message translates to:
-  /// **'Legacy CaptureSequenceViewModel XML with J2000 coordinates.'**
-  String get exportFormatNinaXmlDesc;
-
   /// Option label for N.I.N.A. Advanced Sequencer JSON export.
   ///
   /// In en, this message translates to:

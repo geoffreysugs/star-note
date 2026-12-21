@@ -1,0 +1,32 @@
+{
+  "defaultListOlud": "{84744f7b-c353-45b0-8394-69af2a1e0917}",
+  "observingLists": {
+    "{84744f7b-c353-45b0-8394-69af2a1e0917}": {
+      "creation date": "2024-01-01 00:00:00",
+      "description": "Reference Stellarium 24.x ObsListDialog v2.0 .sol schema",
+      "last edit": "2024-01-01 00:00:00",
+      "name": "Reference List",
+      "objects": [
+        {
+          "constellation": "Ori",
+          "dec": "-05°23'28\"",
+          "designation": "M 42",
+          "fov": 0,
+          "isVisibleMarker": false,
+          "jd": 0,
+          "landscapeID": "",
+          "location": "",
+          "magnitude": "4.00",
+          "name": "Orion Nebula",
+          "nameI18n": "Orion Nebula",
+          "objtype": "HII region",
+          "ra": "05h35m17.3s",
+          "type": "Nebula"
+        }
+      ],
+      "sorting": ""
+    }
+  },
+  "shortName": "Observing list for Stellarium",
+  "version": "2.0"
+}

@@ -1,25 +1,36 @@
 // Stellarium Single Observing List (`.sol`) JSON exporter.
 //
-// Format follows Stellarium's `ObsListDialog` / `observingLists.json` schema
-// (Stellarium 0.21.2+ / 24.x): a JSON object containing `defaultListOlud` and
-// an `observingLists` map keyed by a curly-braced UUID (OLUD).
+// Reference: Stellarium 24.x Observing Lists v2.0 schema (`ObsListDialog` /
+// `observingLists.json`, Stellarium User Guide & `src/gui/ObsListDialog.cpp`).
+// Root keys: `defaultListOlud`, `observingLists`, `shortName`, `version`.
+// List keys: `creation date`, `description`, `last edit`, `name`, `objects`,
+// `sorting`.
+// Object keys: `constellation`, `dec`, `designation`, `fov`, `isVisibleMarker`,
+// `jd`, `landscapeID`, `location`, `magnitude`, `name`, `nameI18n`, `objtype`,
+// `ra`, `type`.
+//
+// Privacy: `location` is intentionally left empty and observer latitude /
+// longitude / elevation are never written into `.sol` files.
+// Real-app import verification in Stellarium is tracked in `docs/BLOCKERS.md`
+// (B21).
 
 import 'dart:convert' show JsonEncoder, utf8;
 import 'dart:typed_data';
 
 import 'export_models.dart';
+import 'skysafari_exporter.dart';
 
 /// Exports an [ObservingSheetData] as a Stellarium `.sol` observing list file.
 abstract final class StellariumExporter {
   static const JsonEncoder _encoder = JsonEncoder.withIndent('  ');
-  static final RegExp _compactCatalog = RegExp(r'^(M|NGC|IC|C)(\d+)$');
+  static final RegExp _asciiOnly = RegExp(r'^[\x20-\x7E]+$');
 
   /// Encodes [data] as UTF-8 bytes (without BOM) ready to write to a `.sol`
   /// file.
   static Uint8List encodeBytes(ObservingSheetData data) =>
       Uint8List.fromList(utf8.encode(encodeString(data)));
 
-  /// Encodes [data] as formatted Stellarium `.sol` JSON.
+  /// Encodes [data] as formatted Stellarium `.sol` JSON (schema v2.0).
   static String encodeString(ObservingSheetData data) {
     final String olud = _deterministicOlud(data);
     final String timestamp = _formatTimestamp(data.generatedAtUtc);
@@ -29,24 +40,9 @@ abstract final class StellariumExporter {
     final String description =
         '${data.scopeLabel} · ${data.plan.site.name} '
         '(${data.plan.eveningDate.iso})';
-    final double jd = _julianDate(data.generatedAtUtc);
 
     final List<Map<String, Object>> objects = <Map<String, Object>>[
-      for (final ExportTargetRow row in data.rows)
-        <String, Object>{
-          'name': normalizeCatalogName(row.designation),
-          'favorite': false,
-          'jd': double.parse(jd.toStringAsFixed(6)),
-          'landscapeID': 'zero',
-          'latitude': data.plan.site.latitudeDeg,
-          'longitude': data.plan.site.longitudeDeg,
-          'altitude': data.plan.site.elevationM,
-          'planet': 'Earth',
-          'useFOV': false,
-          'useLandscape': false,
-          'useLocation': false,
-          'useTime': false,
-        },
+      for (final ExportTargetRow row in data.rows) _buildObject(row),
     ];
 
     final Map<String, Object> root = <String, Object>{
@@ -58,23 +54,83 @@ abstract final class StellariumExporter {
           'last edit': timestamp,
           'name': listName,
           'objects': objects,
+          'sorting': '',
         },
       },
+      'shortName': 'Observing list for Stellarium',
+      'version': '2.0',
     };
 
     return '${_encoder.convert(root)}\n';
   }
 
-  /// Normalizes compact catalog identifiers such as `M42` or `NGC1976` to the
-  /// spaced form preferred by Stellarium's name search (`M 42`, `NGC 1976`).
-  static String normalizeCatalogName(String designation) {
-    final String trimmed = designation.trim();
-    final Match? m = _compactCatalog.firstMatch(trimmed.toUpperCase());
-    if (m != null) {
-      return '${m.group(1)} ${m.group(2)}';
-    }
-    return trimmed;
+  static Map<String, Object> _buildObject(ExportTargetRow row) {
+    final String designation = normalizeCatalogName(row.designation);
+    final String displayName = row.name.trim();
+    final String altName = row.alternateName?.trim() ?? '';
+    final String englishName = _pickEnglishName(
+      designation: designation,
+      displayName: displayName,
+      alternateName: altName,
+    );
+    final String nameI18n = displayName.isNotEmpty ? displayName : designation;
+
+    return <String, Object>{
+      'constellation': row.constellation?.trim() ?? '',
+      'dec': _formatStellariumDec(row.decJ2000),
+      'designation': designation,
+      'fov': 0,
+      'isVisibleMarker': false,
+      'jd': 0,
+      'landscapeID': '',
+      'location': '',
+      'magnitude': row.magnitude.toStringAsFixed(2),
+      'name': englishName,
+      'nameI18n': nameI18n,
+      'objtype': row.objectType.trim(),
+      'ra': _formatStellariumRa(row.raJ2000),
+      'type': stellariumObjectType(row),
+    };
   }
+
+  /// Returns Stellarium's core object class string (`Planet`, `Star`, or
+  /// `Nebula`) used alongside `designation` during list lookup.
+  static String stellariumObjectType(ExportTargetRow row) =>
+      switch (SkySafariExporter.inferKind(row)) {
+        ExportObjectKind.solarSystem => 'Planet',
+        ExportObjectKind.star => 'Star',
+        ExportObjectKind.deepSky => 'Nebula',
+      };
+
+  /// Normalizes compact catalog identifiers such as `M42` or `NGC1976` to the
+  /// spaced form preferred by Stellarium's name search (`M 42`, `NGC 1976`)
+  /// and expands planetary symbols (`♃` → `Jupiter`).
+  static String normalizeCatalogName(String designation) =>
+      SkySafariExporter.normalizeCatalogName(designation);
+
+  static String _pickEnglishName({
+    required String designation,
+    required String displayName,
+    required String alternateName,
+  }) {
+    if (displayName.isNotEmpty && _asciiOnly.hasMatch(displayName)) {
+      return displayName;
+    }
+    if (alternateName.isNotEmpty && _asciiOnly.hasMatch(alternateName)) {
+      return alternateName;
+    }
+    return designation;
+  }
+
+  static String _formatStellariumRa(String raJ2000) =>
+      raJ2000.replaceAll(RegExp(r'\s+'), '').trim();
+
+  static String _formatStellariumDec(String decJ2000) => decJ2000
+      .replaceAll('−', '-')
+      .replaceAll('′', "'")
+      .replaceAll('″', '"')
+      .replaceAll(RegExp(r'\s+'), '')
+      .trim();
 
   /// Formats a UTC timestamp as `YYYY-MM-DD HH:MM:SS`.
   static String _formatTimestamp(DateTime utc) {
@@ -84,16 +140,12 @@ abstract final class StellariumExporter {
         '${two(t.hour)}:${two(t.minute)}:${two(t.second)}';
   }
 
-  /// Computes the Julian Date for a UTC [DateTime].
-  static double _julianDate(DateTime utc) =>
-      utc.toUtc().millisecondsSinceEpoch / 86400000.0 + 2440587.5;
-
   /// Generates a deterministic curly-braced UUID v4-shaped OLUD so repeated
-  /// exports of the same sheet produce stable output.
+  /// exports of the same sheet produce stable output without hashing site
+  /// coordinates.
   static String _deterministicOlud(ObservingSheetData data) {
     final String seed =
         '${data.plan.eveningDate.iso}|${data.plan.site.name}|'
-        '${data.plan.site.latitudeDeg}|${data.plan.site.longitudeDeg}|'
         '${data.rows.map((ExportTargetRow r) => r.designation).join(",")}';
     final List<int> bytes = utf8.encode(seed);
     int h1 = 0x811c9dc5;

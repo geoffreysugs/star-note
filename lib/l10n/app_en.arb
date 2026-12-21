@@ -3401,14 +3401,6 @@
   "@exportFormatSkySafariDesc": {
     "description": "Short explanation of SkySafari .skylist export format."
   },
-  "exportFormatNinaXmlTitle": "N.I.N.A. target list (.xml)",
-  "@exportFormatNinaXmlTitle": {
-    "description": "Option label for N.I.N.A. legacy XML target list export."
-  },
-  "exportFormatNinaXmlDesc": "Legacy CaptureSequenceViewModel XML with J2000 coordinates.",
-  "@exportFormatNinaXmlDesc": {
-    "description": "Short explanation of N.I.N.A. XML export format."
-  },
   "exportFormatNinaJsonTitle": "N.I.N.A. sequence (.json)",
   "@exportFormatNinaJsonTitle": {
     "description": "Option label for N.I.N.A. Advanced Sequencer JSON export."

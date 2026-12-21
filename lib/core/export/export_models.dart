@@ -13,13 +13,39 @@ enum ExportFormat {
   json('json'),
   stellarium('sol'),
   skysafari('skylist'),
-  ninaXml('xml'),
   ninaJson('json');
 
   const ExportFormat(this.extension);
 
   /// Lowercase file extension without leading dot.
   final String extension;
+}
+
+/// Language-independent coarse astronomical object kind for external
+/// observing-list exporters (SkySafari `ObjectID`, Stellarium `type`).
+enum ExportObjectKind {
+  /// Planets, Moon, Sun, comets, and minor planets.
+  solarSystem,
+
+  /// Field stars, double stars, variable stars, and spectral stars.
+  star,
+
+  /// Deep-sky objects (galaxies, nebulae, planetary nebulae, star clusters).
+  deepSky;
+
+  /// Derives the coarse object kind from a [CatalogCandidate] without
+  /// inspecting localized display strings.
+  static ExportObjectKind fromCandidate(CatalogCandidate candidate) {
+    if (candidate.solarSystemBody != null ||
+        candidate.category == TargetCategory.planet ||
+        candidate.category == TargetCategory.minorBody) {
+      return ExportObjectKind.solarSystem;
+    }
+    if (candidate.category == TargetCategory.star) {
+      return ExportObjectKind.star;
+    }
+    return ExportObjectKind.deepSky;
+  }
 }
 
 /// Which subset of tonight's plan to include in the exported file.
@@ -186,6 +212,7 @@ class ExportTargetRow {
     required this.compass,
     required this.peakAltitudeDeg,
     required this.score,
+    this.kind,
     this.raDeg,
     this.decDeg,
     this.scheduleOrder,
@@ -209,6 +236,9 @@ class ExportTargetRow {
   final String name;
   final String? alternateName;
   final String objectType;
+
+  /// Language-independent object kind used by external format exporters.
+  final ExportObjectKind? kind;
   final String? constellation;
   final double magnitude;
   final double? surfaceBrightness;
@@ -319,7 +349,6 @@ abstract final class ExportFileNamer {
       '.json',
       '.sol',
       '.skylist',
-      '.xml',
     ].any((String known) => trimmed.toLowerCase().endsWith(known))) {
       final int dot = trimmed.lastIndexOf('.');
       trimmed = trimmed.substring(0, dot);

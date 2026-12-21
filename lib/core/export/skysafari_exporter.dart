@@ -1,8 +1,9 @@
 // SkySafari Observing List (`.skylist`) plain-text exporter.
 //
-// Format follows SkySafari's version 3.0 observing list specification:
-// `SkySafariObservingListVersion=3.0` header followed by
-// `SkyObject=BeginObject` / `EndObject=SkyObject` blocks.
+// Reference: Simulation Curriculum SkySafari Observing List v3.0 format
+// (`SkySafariObservingListVersion=3.0`, `SkyObject=BeginObject` /
+// `EndObject=SkyObject`, `ObjectID=<type>,-1,-1` where type 1 = Solar System,
+// 2 = Star, 4 = Deep Sky Object).
 
 import 'dart:convert' show utf8;
 import 'dart:typed_data';
@@ -24,6 +25,18 @@ abstract final class SkySafariExporter {
     'uranus',
     'neptune',
     'pluto',
+  };
+  static const Map<String, String> _solarSymbolNames = <String, String>{
+    '☿': 'Mercury',
+    '♀': 'Venus',
+    '♂': 'Mars',
+    '♃': 'Jupiter',
+    '♄': 'Saturn',
+    '♅': 'Uranus',
+    '♆': 'Neptune',
+    '♇': 'Pluto',
+    '☉': 'Sun',
+    '☽': 'Moon',
   };
 
   /// Encodes [data] as UTF-8 bytes ready to write to a `.skylist` file.
@@ -71,29 +84,65 @@ abstract final class SkySafariExporter {
   }
 
   /// Returns SkySafari's coarse object type code for `ObjectID`:
-  /// - `1` for solar system bodies
+  /// - `1` for solar system bodies (planets, moons, comets, asteroids)
   /// - `2` for stars / spectral stars
   /// - `4` for deep-sky objects
-  static int objectTypeCode(ExportTargetRow row) {
+  ///
+  /// Uses [ExportTargetRow.kind] when available so output is independent of UI
+  /// locale; falls back to string inspection only when `kind` is `null`.
+  static int objectTypeCode(ExportTargetRow row) => switch (inferKind(row)) {
+    ExportObjectKind.solarSystem => 1,
+    ExportObjectKind.star => 2,
+    ExportObjectKind.deepSky => 4,
+  };
+
+  /// Resolves the language-independent [ExportObjectKind] for [row], falling
+  /// back to safe string heuristics when [ExportTargetRow.kind] is `null`.
+  static ExportObjectKind inferKind(ExportTargetRow row) {
+    if (row.kind != null) {
+      return row.kind!;
+    }
     final String lowerDesignation = row.designation.trim().toLowerCase();
     final String lowerType = row.objectType.trim().toLowerCase();
+
+    // Exclude planetary nebulae before matching "planet" / "行星".
+    if (lowerType.contains('planetary') || lowerType.contains('行星狀')) {
+      return ExportObjectKind.deepSky;
+    }
+
     if (_solarSystemNames.contains(lowerDesignation) ||
         lowerType.contains('planet') ||
-        lowerType.contains('行星')) {
-      return 1;
+        lowerType.contains('行星') ||
+        lowerType.contains('comet') ||
+        lowerType.contains('彗星') ||
+        lowerType.contains('asteroid') ||
+        lowerType.contains('小行星') ||
+        lowerType.contains('minor') ||
+        lowerType.contains('moon') ||
+        lowerType.contains('太陽') ||
+        lowerType.contains('月球')) {
+      return ExportObjectKind.solarSystem;
     }
+
     if (lowerType.contains('star') ||
+        lowerType.contains('亮星') ||
+        lowerType.contains('恆星') ||
         lowerType.contains('雙星') ||
-        lowerType.contains('變星') ||
-        lowerType.contains('恆星')) {
-      return 2;
+        lowerType.contains('變星')) {
+      return ExportObjectKind.star;
     }
-    return 4;
+
+    return ExportObjectKind.deepSky;
   }
 
-  /// Normalizes compact catalog identifiers (`M42` → `M 42`, `C20` → `C 20`).
+  /// Normalizes compact catalog identifiers (`M42` → `M 42`, `C20` → `C 20`)
+  /// and planetary symbols (`♃` → `Jupiter`).
   static String normalizeCatalogName(String designation) {
     final String trimmed = designation.trim();
+    final String? solarName = _solarSymbolNames[trimmed];
+    if (solarName != null) {
+      return solarName;
+    }
     final Match? m = _compactCatalog.firstMatch(trimmed.toUpperCase());
     if (m != null) {
       return '${m.group(1)} ${m.group(2)}';

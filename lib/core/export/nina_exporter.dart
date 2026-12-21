@@ -1,17 +1,27 @@
-// N.I.N.A. (Nighttime Imaging 'N' Astronomy) target and sequence exporter.
+// N.I.N.A. (Nighttime Imaging 'N' Astronomy) Advanced Sequencer JSON exporter.
 //
-// Supports both formats documented by N.I.N.A.:
-// 1. Legacy target list XML (`ArrayOfCaptureSequenceViewModel` /
-//    `CaptureSequenceViewModel`).
-// 2. Advanced Sequencer JSON (`SequentialContainer` containing one
-//    `DeepSkyObjectContainer` per target).
+// Reference: N.I.N.A. 2.x/3.x Advanced Sequencer Newtonsoft.Json serialization
+// (`PreserveReferencesHandling = All`, `TypeNameHandling = All`):
+// - Root: `NINA.Sequencer.Container.SequentialContainer, NINA.Sequencer`
+// - Target item: `NINA.Sequencer.Container.DeepSkyObjectContainer, NINA.Sequencer`
+// - Strategy: `NINA.Sequencer.Container.ExecutionStrategy.SequentialStrategy, NINA.Sequencer`
+// - Collections (`Items`, `Conditions`, `Triggers`): wrapped in
+//   `System.Collections.ObjectModel.ObservableCollection`1[[...]], System.ObjectModel`
+//   with `$values`
+// - Target coordinates: `NINA.Astrometry.InputTarget, NINA.Astrometry` /
+//   `NINA.Astrometry.InputCoordinates, NINA.Astrometry` with `NegativeDec`
+//   serialized before unsigned `DecDegrees` (0..90), `DecMinutes`, `DecSeconds`.
+//
+// Legacy simple-sequencer XML export was intentionally omitted because N.I.N.A.
+// 2.x/3.x standardizes on Advanced Sequencer JSON. Real-app import verification
+// in N.I.N.A. is tracked in `docs/BLOCKERS.md` (B21).
 
 import 'dart:convert' show JsonEncoder, utf8;
 import 'dart:typed_data';
 
 import 'export_models.dart';
 
-/// Sexagesimal J2000 coordinates formatted for N.I.N.A.'s coordinate models.
+/// Sexagesimal J2000 coordinates formatted for N.I.N.A.'s `InputCoordinates`.
 class NinaCoordinates {
   const NinaCoordinates({
     required this.raHours,
@@ -25,7 +35,8 @@ class NinaCoordinates {
 
   /// Converts decimal J2000 [raDeg] (0..360) and [decDeg] (-90..+90) into
   /// rounded sexagesimal components with carry-over so seconds/minutes never
-  /// equal `60`.
+  /// equal `60`. [decDegrees] is always unsigned (0..90); sign is carried by
+  /// [negativeDec].
   factory NinaCoordinates.fromDegrees({
     required double raDeg,
     required double decDeg,
@@ -107,55 +118,27 @@ class NinaCoordinates {
   );
 }
 
-/// Exports an [ObservingSheetData] for N.I.N.A. in legacy XML or Advanced
-/// Sequencer JSON format.
+/// Exports an [ObservingSheetData] for N.I.N.A. in Advanced Sequencer JSON
+/// format.
 abstract final class NinaExporter {
   static const JsonEncoder _encoder = JsonEncoder.withIndent('  ');
 
-  /// Encodes [data] as UTF-8 bytes of a N.I.N.A. target list `.xml` file.
-  static Uint8List encodeTargetListXmlBytes(ObservingSheetData data) =>
-      Uint8List.fromList(utf8.encode(encodeTargetListXml(data)));
-
-  /// Encodes [data] as a N.I.N.A. legacy `ArrayOfCaptureSequenceViewModel`
-  /// XML string.
-  static String encodeTargetListXml(ObservingSheetData data) {
-    final StringBuffer buf = StringBuffer()
-      ..writeln('<?xml version="1.0" encoding="utf-8"?>')
-      ..writeln(
-        '<ArrayOfCaptureSequenceViewModel '
-        'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
-        'xmlns:xsd="http://www.w3.org/2001/XMLSchema">',
-      );
-
-    for (final ExportTargetRow row in data.rows) {
-      final NinaCoordinates coords = NinaCoordinates.fromRow(row);
-      final String targetName = _targetDisplayName(row);
-      buf
-        ..writeln('  <CaptureSequenceViewModel>')
-        ..writeln('    <Active>true</Active>')
-        ..writeln('    <TargetName>${escapeXml(targetName)}</TargetName>')
-        ..writeln('    <Coordinates>')
-        ..writeln('      <RAHours>${coords.raHours}</RAHours>')
-        ..writeln('      <RAMinutes>${coords.raMinutes}</RAMinutes>')
-        ..writeln(
-          '      <RASeconds>${_trimDecimal(coords.raSeconds)}</RASeconds>',
-        )
-        ..writeln('      <DecDegrees>${coords.decDegrees}</DecDegrees>')
-        ..writeln('      <DecMinutes>${coords.decMinutes}</DecMinutes>')
-        ..writeln(
-          '      <DecSeconds>${_trimDecimal(coords.decSeconds)}</DecSeconds>',
-        )
-        ..writeln('      <NegativeDec>${coords.negativeDec}</NegativeDec>')
-        ..writeln('    </Coordinates>')
-        ..writeln('    <RotatorAngle>0</RotatorAngle>')
-        ..writeln('    <UseRotator>false</UseRotator>')
-        ..writeln('    <Exposures />')
-        ..writeln('  </CaptureSequenceViewModel>');
-    }
-
-    buf.writeln('</ArrayOfCaptureSequenceViewModel>');
-    return buf.toString();
-  }
+  static const String _sequentialContainerType =
+      'NINA.Sequencer.Container.SequentialContainer, NINA.Sequencer';
+  static const String _dsoContainerType =
+      'NINA.Sequencer.Container.DeepSkyObjectContainer, NINA.Sequencer';
+  static const String _sequentialStrategyType =
+      'NINA.Sequencer.Container.ExecutionStrategy.SequentialStrategy, NINA.Sequencer';
+  static const String _conditionsCollectionType =
+      r'System.Collections.ObjectModel.ObservableCollection`1[[NINA.Sequencer.Conditions.ISequenceCondition, NINA.Sequencer]], System.ObjectModel';
+  static const String _itemsCollectionType =
+      r'System.Collections.ObjectModel.ObservableCollection`1[[NINA.Sequencer.SequenceItem.ISequenceItem, NINA.Sequencer]], System.ObjectModel';
+  static const String _triggersCollectionType =
+      r'System.Collections.ObjectModel.ObservableCollection`1[[NINA.Sequencer.Trigger.ISequenceTrigger, NINA.Sequencer]], System.ObjectModel';
+  static const String _inputTargetType =
+      'NINA.Astrometry.InputTarget, NINA.Astrometry';
+  static const String _inputCoordinatesType =
+      'NINA.Astrometry.InputCoordinates, NINA.Astrometry';
 
   /// Encodes [data] as UTF-8 bytes of a N.I.N.A. Advanced Sequencer `.json`
   /// template.
@@ -165,53 +148,109 @@ abstract final class NinaExporter {
   /// Encodes [data] as a N.I.N.A. Advanced Sequencer `SequentialContainer`
   /// JSON string with one `DeepSkyObjectContainer` per target.
   static String encodeSequenceJson(ObservingSheetData data) {
-    final List<Map<String, Object>> items = <Map<String, Object>>[
-      for (final ExportTargetRow row in data.rows) _buildDsoContainer(row),
-    ];
+    final _IdAllocator ids = _IdAllocator();
+    final String rootId = ids.next();
 
-    final Map<String, Object> root = <String, Object>{
-      r'$type': 'NINA.Sequencer.Container.SequentialContainer, NINA.Sequencer',
+    final Map<String, Object?> root = <String, Object?>{
+      r'$id': rootId,
+      r'$type': _sequentialContainerType,
+      'Strategy': <String, Object>{
+        r'$id': ids.next(),
+        r'$type': _sequentialStrategyType,
+      },
       'Name': 'Star Note — ${data.plan.eveningDate.iso}',
+      'Conditions': _observableCollection(
+        ids: ids,
+        type: _conditionsCollectionType,
+        values: const <Object>[],
+      ),
       'IsExpanded': true,
-      'IsEnabled': true,
-      'Conditions': <Object>[],
-      'Triggers': <Object>[],
-      'Items': items,
+      'Items': _observableCollection(
+        ids: ids,
+        type: _itemsCollectionType,
+        values: <Object>[
+          for (final ExportTargetRow row in data.rows)
+            _buildDsoContainer(row, ids: ids, parentId: rootId),
+        ],
+      ),
+      'Triggers': _observableCollection(
+        ids: ids,
+        type: _triggersCollectionType,
+        values: const <Object>[],
+      ),
+      'Parent': null,
+      'ErrorBehavior': 0,
+      'Attempts': 1,
     };
 
     return '${_encoder.convert(root)}\n';
   }
 
-  static Map<String, Object> _buildDsoContainer(ExportTargetRow row) {
+  static Map<String, Object> _observableCollection({
+    required _IdAllocator ids,
+    required String type,
+    required List<Object> values,
+  }) => <String, Object>{
+    r'$id': ids.next(),
+    r'$type': type,
+    r'$values': values,
+  };
+
+  static Map<String, Object> _buildDsoContainer(
+    ExportTargetRow row, {
+    required _IdAllocator ids,
+    required String parentId,
+  }) {
     final NinaCoordinates coords = NinaCoordinates.fromRow(row);
     final String targetName = _targetDisplayName(row);
+    final String containerId = ids.next();
     return <String, Object>{
-      r'$type':
-          'NINA.Sequencer.Container.DeepSkyObjectContainer, NINA.Sequencer',
-      'Name': targetName,
-      'IsExpanded': true,
-      'IsEnabled': true,
-      'Conditions': <Object>[],
-      'Triggers': <Object>[],
-      'Items': <Object>[],
+      r'$id': containerId,
+      r'$type': _dsoContainerType,
       'Target': <String, Object>{
-        r'$type': 'NINA.Astrometry.InputTarget, NINA.Astrometry',
+        r'$id': ids.next(),
+        r'$type': _inputTargetType,
+        'Expanded': true,
         'TargetName': row.designation.trim(),
         'PositionAngle': 0.0,
         'InputCoordinates': <String, Object>{
-          r'$type': 'NINA.Astrometry.InputCoordinates, NINA.Astrometry',
+          r'$id': ids.next(),
+          r'$type': _inputCoordinatesType,
           'RAHours': coords.raHours,
           'RAMinutes': coords.raMinutes,
           'RASeconds': coords.raSeconds,
-          'DecDegrees': coords.negativeDec
-              ? -coords.decDegrees
-              : coords.decDegrees,
+          // NegativeDec precedes unsigned DecDegrees so deserializers apply
+          // the hemisphere sign cleanly (including -0°30′ declinations).
+          'NegativeDec': coords.negativeDec,
+          'DecDegrees': coords.decDegrees,
           'DecMinutes': coords.decMinutes,
           'DecSeconds': coords.decSeconds,
-          'NegativeDec': coords.negativeDec,
-          'Epoch': 'J2000',
         },
       },
+      'Strategy': <String, Object>{
+        r'$id': ids.next(),
+        r'$type': _sequentialStrategyType,
+      },
+      'Name': targetName,
+      'Conditions': _observableCollection(
+        ids: ids,
+        type: _conditionsCollectionType,
+        values: const <Object>[],
+      ),
+      'IsExpanded': true,
+      'Items': _observableCollection(
+        ids: ids,
+        type: _itemsCollectionType,
+        values: const <Object>[],
+      ),
+      'Triggers': _observableCollection(
+        ids: ids,
+        type: _triggersCollectionType,
+        values: const <Object>[],
+      ),
+      'Parent': <String, Object>{r'$ref': parentId},
+      'ErrorBehavior': 0,
+      'Attempts': 1,
     };
   }
 
@@ -223,23 +262,10 @@ abstract final class NinaExporter {
     }
     return '$designation - $name';
   }
+}
 
-  /// Escapes XML special characters for safe element text output.
-  static String escapeXml(String value) => value
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&apos;');
+class _IdAllocator {
+  int _next = 1;
 
-  static String _trimDecimal(double value) {
-    final String fixed = value.toStringAsFixed(2);
-    if (fixed.endsWith('.00')) {
-      return fixed.substring(0, fixed.length - 3);
-    }
-    if (fixed.endsWith('0')) {
-      return fixed.substring(0, fixed.length - 1);
-    }
-    return fixed;
-  }
+  String next() => (_next++).toString();
 }

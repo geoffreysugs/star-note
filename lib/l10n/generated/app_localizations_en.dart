@@ -2484,13 +2484,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Version 3.0 plain-text observing list with catalog IDs and notes.';
 
   @override
-  String get exportFormatNinaXmlTitle => 'N.I.N.A. target list (.xml)';
-
-  @override
-  String get exportFormatNinaXmlDesc =>
-      'Legacy CaptureSequenceViewModel XML with J2000 coordinates.';
-
-  @override
   String get exportFormatNinaJsonTitle => 'N.I.N.A. sequence (.json)';
 
   @override

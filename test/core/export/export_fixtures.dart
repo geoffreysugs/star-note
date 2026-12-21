@@ -159,6 +159,7 @@ ObservingSheetData buildTestSheetData({
         secondaryDesignation: t.candidate.secondaryDesignation,
         name: _testDisplayName(t.candidate, preferChinese: preferChinese),
         objectType: t.candidate.category.name,
+        kind: ExportObjectKind.fromCandidate(t.candidate),
         constellation: t.candidate.constellation,
         magnitude: t.magnitude,
         surfaceBrightness: t.surfaceBrightness,

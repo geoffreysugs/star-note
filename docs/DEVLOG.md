@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 64ed278（T5.11 匯出擴充：SkySafari 語言無關分類、Stellarium v2.0 欄位與去座標、N.I.N.A. JSON 結構修正與移除未驗證 XML）
+- **問題 1（中）SkySafari `ObjectID` 用在地化文字判斷導致行星狀星雲／彗星／中文亮星誤判**：
+  - `lib/core/export/export_models.dart` 新增 `ExportObjectKind`（`solarSystem`／`star`／`deepSky`）與 `ExportObjectKind.fromCandidate`，並於 `ExportTargetRow` 新增可選 `kind` 欄位；`lib/features/tonight/export_dialog.dart` 與 `test/core/export/export_fixtures.dart` 填入 `kind`。
+  - `lib/core/export/skysafari_exporter.dart` 改以 `row.kind` 決定 `ObjectID`（`1`/`2`/`4`），`kind == null` 時先排除 `planetary`/`行星狀` 再辨識太陽系（含彗星／小行星）與亮星／恆星；並將太陽系符號（如 `♃`）正規化為標準英文名（如 `Jupiter`）。
+  - 補齊 `Planetary nebula`／`行星狀星雲`→`4`、`亮星`→`2`、`Comet`／`彗星`→`1` 及同份清單中英文 `buildLocalizedSheetData` `ObjectID` 一致性測試。
+- **問題 2（中）與問題 4（低）Stellarium `.sol` 欄位對照與移除未用到的精確座標**：
+  - 查證 Stellarium 24.x `ObsListDialog`／`observingLists.json` v2.0 結構（`stellarium.org` 文件與 `src/gui/ObsListDialog.cpp`）：root 輸出 `defaultListOlud`、`observingLists`、`shortName`（`"Observing list for Stellarium"`）、`version`（`"2.0"`）；list 補 `sorting`；object 輸出 `constellation`、`dec`、`designation`、`fov`、`isVisibleMarker`、`jd`（`0`）、`landscapeID`、`location`（`""`）、`magnitude`、`name`、`nameI18n`、`objtype`、`ra`、`type`（`Planet`/`Star`/`Nebula`），並移除 `latitude`/`longitude`/`altitude` 避免外洩使用者座標。
+  - 新增對照夾具 `test/fixtures/stellarium_sol_schema.json`，測試比對 root／list／object 鍵集合完全符合，且原始輸出不含座標字串 `25.033`/`121.565`。
+- **問題 3（中）N.I.N.A. 舊版 XML 與進階序列器 JSON 結構**：
+  - 查證 N.I.N.A. 2.x/3.x 進階序列器 Newtonsoft.Json 序列化（`PreserveReferencesHandling = All`、`TypeNameHandling = All`）：`Items`/`Conditions`/`Triggers` 改以 `ObservableCollection`1[[...]], System.ObjectModel`＋`$values` 包裝，補齊 `$id`、`Parent.$ref`、`Strategy`（`SequentialStrategy`）、`ErrorBehavior`、`Attempts`；`InputCoordinates` 將 `NegativeDec` 置於無號 `DecDegrees`（0..90）之前（不再對 `DecDegrees` 取負號），支援 `-0° 30′` 等近赤道南天目標。
+  - 移除未經完整原始碼查證且已退居次要的舊版 XML（`ExportFormat.ninaXml`、`encodeTargetListXml*` 與三份 ARB `exportFormatNinaXml*` 並重跑 `flutter gen-l10n`），只保留進階序列器 JSON。
+  - 新增對照夾具 `test/fixtures/nina_sequence_schema.json` 與 `decDeg: -0.5`／鍵順序測試。
+- **尚未實機匯入驗證**：於 `docs/BLOCKERS.md` 新增 `B21` 追蹤 Stellarium、SkySafari 與 N.I.N.A. 實機匯入驗證，並同步更新 `docs/TASKS.md` T5.11 紀錄。
+- **驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1316/1316）全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 〔調整〕拆出被阻擋任務（T3.7、T3.8、T3.10）中無需使用者即可完成的部分
 - **原因**：主線無剩餘 `[ ]` 任務，僅剩 `T3.7`、`T3.8`（等 B5 Firebase 專案）與 `T3.10`（等 B15 開發人員模式／Windows 通知中心驗證）三個 `[!]` 任務。依 AGENTS.md 規則 7 與 `docs/ARCHITECTURE.md` §5，在使用者不在時先拆出介面、REST／原生通道實作、假實作、測試、安全規則草稿與設定文件，只將真正需要使用者帳號、設定檔或系統權限的驗證步驟留在 `[!]`。
 - **拆出 6 個主線 `[ ]` 任務（`docs/TASKS.md`）**：

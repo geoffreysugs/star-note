@@ -1,11 +1,17 @@
 import 'dart:convert' show jsonDecode, utf8;
+import 'dart:io' show File;
+import 'dart:ui' show Locale;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/export/export.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/features/tonight/export_dialog.dart';
+import 'package:star_note/l10n/generated/app_localizations.dart';
 
 import 'export_fixtures.dart';
 
@@ -23,12 +29,14 @@ TonightPlan _buildSamplePlan() {
     eveningDate: const LocalDate(2026, 12, 14),
     instrument: Instrument.telescope(apertureMm: 150),
     darkSky: SkyBrightness.fromBortle(4),
-    candidates: const <CatalogCandidate>[
-      CatalogCandidate(
+    candidates: <CatalogCandidate>[
+      CatalogCandidate.fromBody(Body.jupiter),
+      const CatalogCandidate(
         id: 'NGC1976',
         designation: 'M42',
         secondaryDesignation: 'NGC 1976',
         englishName: 'Orion Nebula',
+        chineseName: '獵戶座大星雲',
         category: TargetCategory.nebula,
         dsoType: 'HII',
         constellation: 'Ori',
@@ -41,11 +49,30 @@ TonightPlan _buildSamplePlan() {
         ),
         messierNumber: 42,
       ),
-      CatalogCandidate(
+      const CatalogCandidate(
+        id: 'NGC6720',
+        designation: 'M57',
+        secondaryDesignation: 'NGC 6720',
+        englishName: 'Ring Nebula',
+        chineseName: '環狀星雲',
+        category: TargetCategory.nebula,
+        dsoType: 'PN',
+        constellation: 'Lyr',
+        raHours: 18.8931,
+        decDeg: 33.0292,
+        photometry: TargetPhotometry(
+          magnitude: 8.8,
+          majorArcmin: 1.4,
+          minorArcmin: 1.0,
+        ),
+        messierNumber: 57,
+      ),
+      const CatalogCandidate(
         id: 'NGC0224',
         designation: 'M31',
         secondaryDesignation: 'NGC 224',
         englishName: 'Andromeda Galaxy',
+        chineseName: '仙女座星系',
         category: TargetCategory.galaxy,
         dsoType: 'G',
         constellation: 'And',
@@ -57,6 +84,29 @@ TonightPlan _buildSamplePlan() {
           minorArcmin: 63,
         ),
         messierNumber: 31,
+      ),
+      const CatalogCandidate(
+        id: 'HIP91262',
+        designation: 'HIP 91262',
+        englishName: 'Vega',
+        chineseName: '織女一',
+        category: TargetCategory.star,
+        constellation: 'Lyr',
+        raHours: 18.6156,
+        decDeg: 38.7837,
+        photometry: TargetPhotometry(magnitude: 0.03),
+      ),
+      const CatalogCandidate(
+        id: 'COMET_TEST',
+        designation: 'C/2026 A1',
+        englishName: 'Comet Test',
+        chineseName: '測試彗星',
+        category: TargetCategory.minorBody,
+        dsoType: 'Comet',
+        constellation: 'Ori',
+        raHours: 5.5,
+        decDeg: 10.0,
+        photometry: TargetPhotometry(magnitude: 6.5),
       ),
     ],
   );
@@ -72,19 +122,72 @@ ObservingSheetData _sheetWithRows(List<ExportTargetRow> rows) =>
       generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
     );
 
+ExportTargetRow _row({
+  required String designation,
+  required String name,
+  required String objectType,
+  ExportObjectKind? kind,
+  String? secondaryDesignation,
+  String? alternateName,
+  String? constellation,
+  double magnitude = 4.0,
+  String raJ2000 = '05h 35m 17.3s',
+  String decJ2000 = '-05° 23′ 28″',
+  double? raDeg,
+  double? decDeg,
+  String? note,
+}) => ExportTargetRow(
+  designation: designation,
+  secondaryDesignation: secondaryDesignation,
+  name: name,
+  alternateName: alternateName,
+  objectType: objectType,
+  kind: kind,
+  constellation: constellation,
+  magnitude: magnitude,
+  raJ2000: raJ2000,
+  decJ2000: decJ2000,
+  raDeg: raDeg,
+  decDeg: decDeg,
+  bestTime: '22:00',
+  altitudeDeg: 55,
+  azimuthDeg: 180,
+  compass: 'S',
+  peakAltitudeDeg: 60,
+  score: 90,
+  note: note,
+);
+
 void main() {
   group('StellariumExporter', () {
-    test('encodes valid .sol JSON matching ObsListDialog schema', () {
+    test('matches Stellarium 24.x ObsListDialog v2.0 schema fixture and omits site coordinates', () {
+      final Map<String, Object?> fixture = jsonDecode(
+        File('test/fixtures/stellarium_sol_schema.json').readAsStringSync(),
+      ) as Map<String, Object?>;
+      final String fixtureOlud = fixture['defaultListOlud']! as String;
+      final Map<String, Object?> fixtureLists =
+          fixture['observingLists']! as Map<String, Object?>;
+      final Map<String, Object?> fixtureList =
+          fixtureLists[fixtureOlud]! as Map<String, Object?>;
+      final Map<String, Object?> fixtureObj =
+          (fixtureList['objects']! as List<Object?>).first!
+              as Map<String, Object?>;
+
       final ObservingSheetData sheet = buildTestSheetData(
         plan: _buildSamplePlan(),
         equipmentLabel: '150 mm f/5',
-        scopeLabel: 'All visible (2)',
+        scopeLabel: 'All visible',
         labels: testExportLabelsEn,
       );
 
       final String raw = StellariumExporter.encodeString(sheet);
       final Map<String, Object?> decoded =
           jsonDecode(raw) as Map<String, Object?>;
+
+      // Root keys match reference fixture exactly.
+      expect(decoded.keys.toSet(), fixture.keys.toSet());
+      expect(decoded['shortName'], 'Observing list for Stellarium');
+      expect(decoded['version'], '2.0');
 
       final String olud = decoded['defaultListOlud']! as String;
       expect(
@@ -100,7 +203,9 @@ void main() {
           decoded['observingLists']! as Map<String, Object?>;
       expect(lists.containsKey(olud), isTrue);
 
+      // List keys match reference fixture exactly.
       final Map<String, Object?> list = lists[olud]! as Map<String, Object?>;
+      expect(list.keys.toSet(), fixtureList.keys.toSet());
       expect(list['name'], contains('2026-12-14'));
       expect(list['creation date'], '2026-12-14 12:00:00');
       expect(list['last edit'], '2026-12-14 12:00:00');
@@ -108,24 +213,70 @@ void main() {
       final List<Object?> objects = list['objects']! as List<Object?>;
       expect(objects.length, sheet.rows.length);
 
-      final Set<String> names = objects
-          .map((Object? o) => (o! as Map<String, Object?>)['name']! as String)
-          .toSet();
-      expect(names, containsAll(<String>['M 42', 'M 31']));
+      // Every object matches reference fixture key set and never leaks coordinates.
+      for (final Object? rawObj in objects) {
+        final Map<String, Object?> obj = rawObj! as Map<String, Object?>;
+        expect(obj.keys.toSet(), fixtureObj.keys.toSet());
+        expect(obj['location'], '');
+        expect(obj.containsKey('latitude'), isFalse);
+        expect(obj.containsKey('longitude'), isFalse);
+        expect(obj.containsKey('altitude'), isFalse);
+      }
 
-      final Map<String, Object?> firstObj =
-          objects.first! as Map<String, Object?>;
-      expect(firstObj['planet'], 'Earth');
-      expect(firstObj['useLocation'], isFalse);
-      expect(firstObj['useTime'], isFalse);
-      expect(firstObj['useFOV'], isFalse);
-      expect(firstObj['useLandscape'], isFalse);
-      // 2026-12-14 12:00:00 UTC corresponds to JD 2461389.0
-      expect(firstObj['jd'], closeTo(2461389.0, 0.01));
+      // Raw JSON must not leak the observer's coordinates (25.033 / 121.565).
+      expect(raw, isNot(contains('25.033')));
+      expect(raw, isNot(contains('121.565')));
+
+      final Map<String, Map<String, Object?>> byDesignation =
+          <String, Map<String, Object?>>{
+            for (final Object? o in objects)
+              ((o! as Map<String, Object?>)['designation']! as String):
+                  o as Map<String, Object?>,
+          };
+      expect(byDesignation.keys, containsAll(<String>['M 42', 'M 31']));
+      expect(byDesignation['M 42']!['type'], 'Nebula');
+      expect(byDesignation['M 42']!['constellation'], 'Ori');
+      expect(byDesignation['M 42']!['isVisibleMarker'], isFalse);
 
       // Deterministic across repeated exports.
       expect(StellariumExporter.encodeString(sheet), raw);
       expect(utf8.decode(StellariumExporter.encodeBytes(sheet)), raw);
+    });
+
+    test('maps ExportObjectKind to Stellarium type classes', () {
+      expect(
+        StellariumExporter.stellariumObjectType(
+          _row(
+            designation: 'Jupiter',
+            name: 'Jupiter',
+            objectType: 'Planet',
+            kind: ExportObjectKind.solarSystem,
+          ),
+        ),
+        'Planet',
+      );
+      expect(
+        StellariumExporter.stellariumObjectType(
+          _row(
+            designation: 'HIP 91262',
+            name: '織女一',
+            objectType: '亮星',
+            kind: ExportObjectKind.star,
+          ),
+        ),
+        'Star',
+      );
+      expect(
+        StellariumExporter.stellariumObjectType(
+          _row(
+            designation: 'M57',
+            name: '環狀星雲',
+            objectType: '行星狀星雲',
+            kind: ExportObjectKind.deepSky,
+          ),
+        ),
+        'Nebula',
+      );
     });
 
     test('normalizes compact catalog designations', () {
@@ -153,50 +304,32 @@ void main() {
 
   group('SkySafariExporter', () {
     test('encodes v3.0 .skylist blocks with catalog IDs and type codes', () {
-      final ObservingSheetData sheet = _sheetWithRows(const <ExportTargetRow>[
-        ExportTargetRow(
+      final ObservingSheetData sheet = _sheetWithRows(<ExportTargetRow>[
+        _row(
           designation: 'M42',
           secondaryDesignation: 'NGC1976',
           name: 'Orion Nebula',
           objectType: 'nebula',
-          magnitude: 4.0,
-          raJ2000: '05h 35m 17.3s',
-          decJ2000: '-05° 23′ 28″',
-          bestTime: '22:00',
-          altitudeDeg: 55,
-          azimuthDeg: 180,
-          compass: 'S',
-          peakAltitudeDeg: 60,
-          score: 90,
+          kind: ExportObjectKind.deepSky,
           note: 'Line one\nLine two\r\nLine three',
         ),
-        ExportTargetRow(
+        _row(
           designation: 'Vega',
           name: 'Vega',
           objectType: 'star',
+          kind: ExportObjectKind.star,
           magnitude: 0.0,
           raJ2000: '18h 36m 56.3s',
           decJ2000: '+38° 47′ 01″',
-          bestTime: '19:30',
-          altitudeDeg: 40,
-          azimuthDeg: 300,
-          compass: 'NW',
-          peakAltitudeDeg: 75,
-          score: 80,
         ),
-        ExportTargetRow(
+        _row(
           designation: 'Jupiter',
           name: 'Jupiter',
           objectType: 'planet',
+          kind: ExportObjectKind.solarSystem,
           magnitude: -2.5,
           raJ2000: '07h 00m 00.0s',
           decJ2000: '+22° 00′ 00″',
-          bestTime: '23:00',
-          altitudeDeg: 70,
-          azimuthDeg: 160,
-          compass: 'SSE',
-          peakAltitudeDeg: 80,
-          score: 95,
         ),
       ]);
 
@@ -215,6 +348,111 @@ void main() {
       expect('SkyObject=BeginObject'.allMatches(text).length, 3);
       expect('EndObject=SkyObject'.allMatches(text).length, 3);
       expect(utf8.decode(SkySafariExporter.encodeBytes(sheet)), text);
+    });
+
+    test('classifies planetary nebulae, Chinese stars, and comets correctly even when kind is null', () {
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(
+            designation: 'M57',
+            name: 'Ring Nebula',
+            objectType: 'Planetary nebula',
+          ),
+        ),
+        4,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(designation: 'M57', name: '環狀星雲', objectType: '行星狀星雲'),
+        ),
+        4,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(designation: 'HIP 91262', name: '織女一', objectType: '亮星'),
+        ),
+        2,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(
+            designation: 'C/2026 A1',
+            name: 'Comet Test',
+            objectType: 'Comet',
+          ),
+        ),
+        1,
+      );
+      expect(
+        SkySafariExporter.objectTypeCode(
+          _row(designation: 'C/2026 A1', name: '測試彗星', objectType: '彗星'),
+        ),
+        1,
+      );
+    });
+
+    test('produces identical ObjectID codes for English and Traditional Chinese localized sheets', () {
+      final TonightPlan plan = _buildSamplePlan();
+      final List<PlannedTarget> targets = plan.targets;
+      final EquipmentBook eqBook = EquipmentBook(
+        profiles: <EquipmentProfile>[
+          EquipmentProfile(
+            id: 'newton150',
+            name: '150 mm f/5',
+            opticsKind: OpticsKind.telescope,
+            apertureMm: 150,
+            focalLengthMm: 750,
+          ),
+        ],
+        selectedId: 'newton150',
+      );
+
+      const Locale enLocale = Locale('en');
+      const Locale zhLocale = Locale('zh', 'TW');
+      final ObservingSheetData enSheet = buildLocalizedSheetData(
+        plan: plan,
+        targets: targets,
+        equipmentBook: eqBook,
+        scopeLabel: 'All',
+        l10n: lookupAppLocalizations(enLocale),
+        locale: enLocale,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+      );
+      final ObservingSheetData zhSheet = buildLocalizedSheetData(
+        plan: plan,
+        targets: targets,
+        equipmentBook: eqBook,
+        scopeLabel: '全部',
+        l10n: lookupAppLocalizations(zhLocale),
+        locale: zhLocale,
+        generatedAtUtc: DateTime.utc(2026, 12, 14, 12),
+      );
+
+      final List<String> enIds = SkySafariExporter.encodeString(enSheet)
+          .split('\n')
+          .where((String l) => l.trim().startsWith('ObjectID='))
+          .toList();
+      final List<String> zhIds = SkySafariExporter.encodeString(zhSheet)
+          .split('\n')
+          .where((String l) => l.trim().startsWith('ObjectID='))
+          .toList();
+
+      expect(enIds, isNotEmpty);
+      expect(zhIds, equals(enIds));
+
+      // Spot-check M57 (planetary nebula) -> 4, Vega (star) -> 2,
+      // Jupiter & comet -> 1 in both locales.
+      final Map<String, int> zhCodeByDesig = <String, int>{
+        for (final ExportTargetRow r in zhSheet.rows)
+          SkySafariExporter.normalizeCatalogName(r.designation):
+              SkySafariExporter.objectTypeCode(r),
+      };
+      expect(zhCodeByDesig['M 57'], 4);
+      expect(zhCodeByDesig['M 42'], 4);
+      expect(zhCodeByDesig['M 31'], 4);
+      expect(zhCodeByDesig['HIP 91262'], 2);
+      expect(zhCodeByDesig['Jupiter'], 1);
+      expect(zhCodeByDesig['C/2026 A1'], 1);
     });
   });
 
@@ -264,19 +502,10 @@ void main() {
     test(
       'falls back to parsing raJ2000/decJ2000 strings when degrees are null',
       () {
-        const ExportTargetRow row = ExportTargetRow(
+        final ExportTargetRow row = _row(
           designation: 'M42',
           name: 'Orion Nebula',
           objectType: 'nebula',
-          magnitude: 4.0,
-          raJ2000: '05h 35m 17.3s',
-          decJ2000: '-05° 23′ 28″',
-          bestTime: '22:00',
-          altitudeDeg: 55,
-          azimuthDeg: 180,
-          compass: 'S',
-          peakAltitudeDeg: 60,
-          score: 90,
         );
         final NinaCoordinates coords = NinaCoordinates.fromRow(row);
         expect(coords.raHours, 5);
@@ -291,50 +520,24 @@ void main() {
   });
 
   group('NinaExporter', () {
-    test('encodes escaped legacy XML target list', () {
-      final ObservingSheetData sheet = _sheetWithRows(const <ExportTargetRow>[
-        ExportTargetRow(
-          designation: 'NGC 1976',
-          name: 'Orion & Trapezium <Core>',
-          objectType: 'nebula',
-          magnitude: 4.0,
-          raJ2000: '05h 35m 17.3s',
-          decJ2000: '-05° 23′ 28″',
-          raDeg: 83.8221,
-          decDeg: -5.3911,
-          bestTime: '22:00',
-          altitudeDeg: 55,
-          azimuthDeg: 180,
-          compass: 'S',
-          peakAltitudeDeg: 60,
-          score: 90,
-        ),
-      ]);
+    test('matches N.I.N.A. Advanced Sequencer JSON fixture with ObservableCollection wrappers', () {
+      final Map<String, Object?> fixture = jsonDecode(
+        File('test/fixtures/nina_sequence_schema.json').readAsStringSync(),
+      ) as Map<String, Object?>;
+      final Map<String, Object?> fixtureItems =
+          fixture['Items']! as Map<String, Object?>;
+      final Map<String, Object?> fixtureDso =
+          (fixtureItems[r'$values']! as List<Object?>).first!
+              as Map<String, Object?>;
+      final Map<String, Object?> fixtureTarget =
+          fixtureDso['Target']! as Map<String, Object?>;
+      final Map<String, Object?> fixtureCoords =
+          fixtureTarget['InputCoordinates']! as Map<String, Object?>;
 
-      final String xml = NinaExporter.encodeTargetListXml(sheet);
-      expect(xml, startsWith('<?xml version="1.0" encoding="utf-8"?>'));
-      expect(xml, contains('<ArrayOfCaptureSequenceViewModel'));
-      expect(xml, contains('<CaptureSequenceViewModel>'));
-      expect(
-        xml,
-        contains(
-          '<TargetName>NGC 1976 - Orion &amp; Trapezium &lt;Core&gt;</TargetName>',
-        ),
-      );
-      expect(xml, contains('<RAHours>5</RAHours>'));
-      expect(xml, contains('<RAMinutes>35</RAMinutes>'));
-      expect(xml, contains('<DecDegrees>5</DecDegrees>'));
-      expect(xml, contains('<NegativeDec>true</NegativeDec>'));
-      expect(xml, contains('<Exposures />'));
-      expect(xml, contains('</ArrayOfCaptureSequenceViewModel>'));
-      expect(utf8.decode(NinaExporter.encodeTargetListXmlBytes(sheet)), xml);
-    });
-
-    test('encodes valid Advanced Sequencer JSON template', () {
       final ObservingSheetData sheet = buildTestSheetData(
         plan: _buildSamplePlan(),
         equipmentLabel: '150 mm f/5',
-        scopeLabel: 'All visible (2)',
+        scopeLabel: 'All visible',
         labels: testExportLabelsEn,
       );
 
@@ -342,11 +545,28 @@ void main() {
       final Map<String, Object?> decoded =
           jsonDecode(raw) as Map<String, Object?>;
 
-      expect(
-        decoded[r'$type'],
-        'NINA.Sequencer.Container.SequentialContainer, NINA.Sequencer',
-      );
-      final List<Object?> items = decoded['Items']! as List<Object?>;
+      // Root keys and $type match fixture.
+      expect(decoded.keys.toSet(), fixture.keys.toSet());
+      expect(decoded[r'$type'], fixture[r'$type']);
+      expect(decoded['Parent'], isNull);
+
+      // Conditions, Items, Triggers use ObservableCollection + $values.
+      for (final String key in const <String>[
+        'Conditions',
+        'Items',
+        'Triggers',
+      ]) {
+        final Map<String, Object?> col = decoded[key]! as Map<String, Object?>;
+        final Map<String, Object?> refCol =
+            fixture[key]! as Map<String, Object?>;
+        expect(col.keys.toSet(), refCol.keys.toSet());
+        expect(col[r'$type'], refCol[r'$type']);
+        expect(col[r'$values'], isA<List<Object?>>());
+      }
+
+      final List<Object?> items =
+          (decoded['Items']! as Map<String, Object?>)[r'$values']!
+              as List<Object?>;
       expect(items.length, sheet.rows.length);
 
       final Map<String, Object?> m42Container = items
@@ -355,25 +575,76 @@ void main() {
             (Map<String, Object?> c) =>
                 (c['Target']! as Map<String, Object?>)['TargetName'] == 'M42',
           );
-      expect(
-        m42Container[r'$type'],
-        'NINA.Sequencer.Container.DeepSkyObjectContainer, NINA.Sequencer',
-      );
+      expect(m42Container.keys.toSet(), fixtureDso.keys.toSet());
+      expect(m42Container[r'$type'], fixtureDso[r'$type']);
+      expect(m42Container['Parent'], <String, Object?>{
+        r'$ref': decoded[r'$id'],
+      });
+
       final Map<String, Object?> target =
           m42Container['Target']! as Map<String, Object?>;
+      expect(target.keys.toSet(), fixtureTarget.keys.toSet());
+      expect(target[r'$type'], fixtureTarget[r'$type']);
+
       final Map<String, Object?> coords =
           target['InputCoordinates']! as Map<String, Object?>;
-      expect(coords['Epoch'], 'J2000');
+      expect(coords.keys.toSet(), fixtureCoords.keys.toSet());
+      expect(coords[r'$type'], fixtureCoords[r'$type']);
       expect(coords['RAHours'], 5);
       expect(coords['RAMinutes'], 35);
       expect(coords['NegativeDec'], isTrue);
-      expect(coords['DecDegrees'], -5);
+      // DecDegrees is unsigned magnitude (5, not -5).
+      expect(coords['DecDegrees'], 5);
+      expect(coords['DecMinutes'], 23);
+
+      // NegativeDec must appear before DecDegrees in JSON key order.
+      final List<String> coordKeys = coords.keys.toList();
+      expect(
+        coordKeys.indexOf('NegativeDec'),
+        lessThan(coordKeys.indexOf('DecDegrees')),
+      );
       expect(utf8.decode(NinaExporter.encodeSequenceJsonBytes(sheet)), raw);
+    });
+
+    test('serializes -0.5 deg declination with NegativeDec=true before DecDegrees=0', () {
+      final ObservingSheetData sheet = _sheetWithRows(<ExportTargetRow>[
+        _row(
+          designation: 'TEST-NEG0',
+          name: 'Near Equator South',
+          objectType: 'nebula',
+          raDeg: 90.0,
+          decDeg: -0.5,
+        ),
+      ]);
+
+      final String raw = NinaExporter.encodeSequenceJson(sheet);
+      final Map<String, Object?> decoded =
+          jsonDecode(raw) as Map<String, Object?>;
+      final List<Object?> items =
+          (decoded['Items']! as Map<String, Object?>)[r'$values']!
+              as List<Object?>;
+      final Map<String, Object?> container =
+          items.single! as Map<String, Object?>;
+      final Map<String, Object?> coords =
+          (container['Target']! as Map<String, Object?>)['InputCoordinates']!
+              as Map<String, Object?>;
+
+      expect(coords['RAHours'], 6);
+      expect(coords['RAMinutes'], 0);
+      expect(coords['RASeconds'], 0.0);
+      expect(coords['NegativeDec'], isTrue);
+      expect(coords['DecDegrees'], 0);
+      expect(coords['DecMinutes'], 30);
+      expect(coords['DecSeconds'], 0.0);
+      expect(
+        raw.indexOf('"NegativeDec"'),
+        lessThan(raw.indexOf('"DecDegrees"')),
+      );
     });
   });
 
   group('ExportFileNamer extensions', () {
-    test('swaps between csv, pdf, sol, skylist, xml, and json cleanly', () {
+    test('swaps between csv, pdf, sol, skylist, and json cleanly', () {
       expect(
         ExportFileNamer.normalizeFileName(
           'tonight.csv',
@@ -391,12 +662,8 @@ void main() {
       expect(
         ExportFileNamer.normalizeFileName(
           'tonight.skylist',
-          ExportFormat.ninaXml,
+          ExportFormat.ninaJson,
         ),
-        'tonight.xml',
-      );
-      expect(
-        ExportFileNamer.normalizeFileName('tonight.xml', ExportFormat.ninaJson),
         'tonight.json',
       );
       expect(

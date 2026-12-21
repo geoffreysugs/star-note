@@ -2378,13 +2378,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
 
   @override
-  String get exportFormatNinaXmlTitle => 'N.I.N.A. 目標清單 (.xml)';
-
-  @override
-  String get exportFormatNinaXmlDesc =>
-      '傳統 CaptureSequenceViewModel XML 格式，含 J2000 座標。';
-
-  @override
   String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';
 
   @override
@@ -7627,13 +7620,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
-
-  @override
-  String get exportFormatNinaXmlTitle => 'N.I.N.A. 目標清單 (.xml)';
-
-  @override
-  String get exportFormatNinaXmlDesc =>
-      '傳統 CaptureSequenceViewModel XML 格式，含 J2000 座標。';
 
   @override
   String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';

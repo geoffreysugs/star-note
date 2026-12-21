@@ -110,6 +110,7 @@ ObservingSheetData buildLocalizedSheetData({
         name: TonightFormat.displayName(t.candidate, l10n, locale),
         alternateName: TonightFormat.alternateName(t.candidate, locale),
         objectType: TonightFormat.objectTypeLabel(t.candidate, l10n),
+        kind: ExportObjectKind.fromCandidate(t.candidate),
         constellation: t.candidate.constellation,
         magnitude: t.magnitude,
         surfaceBrightness: t.surfaceBrightness,
@@ -314,7 +315,6 @@ class _ExportObservingListDialogState
   String? _externalFormatDesc(AppLocalizations l10n) => switch (_format) {
     ExportFormat.stellarium => l10n.exportFormatStellariumDesc,
     ExportFormat.skysafari => l10n.exportFormatSkySafariDesc,
-    ExportFormat.ninaXml => l10n.exportFormatNinaXmlDesc,
     ExportFormat.ninaJson => l10n.exportFormatNinaJsonDesc,
     ExportFormat.pdf || ExportFormat.csv || ExportFormat.json => null,
   };
@@ -386,8 +386,6 @@ class _ExportObservingListDialogState
           bytes = StellariumExporter.encodeBytes(sheet);
         case ExportFormat.skysafari:
           bytes = SkySafariExporter.encodeBytes(sheet);
-        case ExportFormat.ninaXml:
-          bytes = NinaExporter.encodeTargetListXmlBytes(sheet);
         case ExportFormat.ninaJson:
           bytes = NinaExporter.encodeSequenceJsonBytes(sheet);
         case ExportFormat.json:
@@ -531,11 +529,6 @@ class _ExportObservingListDialogState
                           ExportFormat.skysafari,
                           'export-format-skysafari',
                           l10n.exportFormatSkySafariTitle,
-                        ),
-                        (
-                          ExportFormat.ninaXml,
-                          'export-format-nina-xml',
-                          l10n.exportFormatNinaXmlTitle,
                         ),
                         (
                           ExportFormat.ninaJson,
