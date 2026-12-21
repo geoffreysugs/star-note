@@ -153,3 +153,4 @@
 - [x] 4a42266 處理審查 8d2fdd1（T5.9 尋星路線：起點亮星仰角過濾與低起點提示、批次計算高度、TargetDetailPage 傳遞地點與時間、位置角與天球方向文案與 5 項補測） → 2026-12-21-4a42266.md
 - [x] f926ed6 T5.10〔簡單〕 銀河指南（`lib/core/plan/milky_way.dart` 銀心升落中天／暗夜可用時段／月光干擾／銀河拱橋最佳時段與 12 個月季候總覽、`lib/features/events/milky_way_chart.dart` 核心高度曲線、`milky_way_page.dart` 與 `EventsPage` 入口、中英 ARB 42 鍵與 12 項單元／元件／360dp 145%／1440px／紅光零綠藍逐像素測試） → 2026-12-21-f926ed6.md
 - [ ] f0447de 處理審查 4a42266（`StarHopRoute.anchorRelaxedForAltitude`、`StarHopPlanner` 區分亮星過低放寬星等與稀疏天區、中英 ARB `starHopAnchorRelaxedAltitudeNotice`、`StarHopPage` 提示切換與單元／元件測試）
+- [ ] fe89f0d 處理審查 f926ed6（`MilkyWayCoreWindow.meanMoonlight` 與月光評等上限、三點拋物線中天內插、`MilkyWayPage` 方位在地化與 `SkyGlowAtlas` 非同步查詢、Skyfield DE421 台北／雪梨對照測試與元件測試） [important]
