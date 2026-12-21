@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.8〔簡單〕視野模擬（相機構圖框／目鏡真視野＋目錄星點＋可旋轉）
+- **核心模組**：
+  - `lib/core/imaging/fov_simulator.dart`（由 `lib/core/imaging/imaging.dart` 匯出）：
+    - `FovMode`（`camera`／`eyepiece`）、`FovStar`（含 `fromStarRow`）、`FovTargetShape` 與 `EyepieceFov`（計算倍率 `f / f_ep` 與真視野 `AFOV / M × 60′`）。
+    - `FovProjection`：以目標 `(centerRaDeg, centerDecDeg)` 為中心的切平面（gnomonic）投影，標準星圖方向（東左西右、北上），處理 0°/360° 赤經跨越、天極不發散與旋轉不變距；`filterStars` 由暗到亮排序供畫布覆蓋繪製；`displayRadiusArcmin` 依相機對角線／目鏡視野／大型目標自動取景。
+- **介面與接線**：
+  - `lib/features/imaging/fov_canvas.dart`：自繪天文台尋星圖（`surface` 背景、`rule` 同心角距圈與十字線、旋轉 N/E 刻度、目錄星點依星等縮放、目標橢圓、黃銅色相機矩形框角標或目鏡圓形視野環、底左角距比例尺），支援水平拖曳旋轉；全數色票取自 `Palette`，紅光模式零綠藍像素。
+  - `lib/features/imaging/fov_simulator_page.dart`：連動 `EquipmentScope` 讀取望遠鏡／目鏡／相機，支援相機與目鏡模式切換、目鏡焦距與 AFOV 預設選單、旋轉滑桿與 `0°`/`+90°` 快捷鍵、缺設備時以 400mm/80mm 全片幅參考值回退提示、從 `catalog.sqlite` 載入 ≤6.5 等星點（含載入失敗降級提示）與帳本讀數（視野範圍、倍率／取樣率、目標容納、目錄星數）。
+  - `lib/features/tonight/target_detail_page.dart`：於「手機指天」旁新增「視野模擬」入口按鈕。
+  - `lib/l10n/` 三份 ARB 補齊 24 組中英鍵並執行 `flutter gen-l10n`。
+- **DESIGN.md 審美檢查清單**：
+  - 去色只看灰階層次清楚（同心細線、亮度分級星點、角標與比例尺分明）；僅使用單一黃銅強調色 `palette.accent`；無裝飾性元素、所有刻度與星點皆由真實投影與目錄計算；數字採 `IBM Plex Mono` tabular figures 對齊；紅光模式經像素級測試驗證零綠藍像素；360dp 145% 與 1440px 皆無溢位。
+- **測試與驗證**：新增 `test/core/imaging/fov_simulator_test.dart`（10 項單元測試）與 `test/features/imaging/fov_simulator_page_test.dart`（6 項元件／響應式／紅光零綠藍逐像素測試）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1255/1255）全過。
+- **待注意**：純 Dart/Flutter 變更無原生更動，APK 建置由 autopilot 健康檢查於 `C:\star` 驗證；尚未實機截圖目視。
+
 ## 2026-12-21 — 處理審查 c01bc1b（T5.7 攝影計算核心：赤道儀曝光下限與 500 法則片幅係數）
 - **問題 1（中）赤道儀（無導星）快焦比＋重光害時 `minSubSec > maxSubSec`**：
   - `lib/core/imaging/imaging_math.dart`：`ExposureRecommendation.suggest` 的 `TrackingMode.equatorialMount` 分支改為 `minSubSec: math.min(recommended, math.max(5.0, recommended * 0.5))`，與 `untracked` 分支一致，確保 `skyCapSec < 5 s`（如 135mm f/2、Bortle 9）時不再出現最小曝光大於建議值／最大值。

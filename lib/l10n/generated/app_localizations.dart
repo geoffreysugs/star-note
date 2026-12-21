@@ -8962,6 +8962,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}, score {score}, {rating}'**
   String bestNightsCellSemantics(String date, int score, String rating);
+
+  /// Button on target detail page to open the field-of-view simulator.
+  ///
+  /// In en, this message translates to:
+  /// **'Field of view'**
+  String get fovSimOpenButton;
+
+  /// AppBar title of the field-of-view simulator page.
+  ///
+  /// In en, this message translates to:
+  /// **'Field of view'**
+  String get fovSimTitle;
+
+  /// Mode toggle label for rectangular camera sensor framing.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get fovSimModeCamera;
+
+  /// Mode toggle label for circular eyepiece field of view.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyepiece'**
+  String get fovSimModeEyepiece;
+
+  /// Hint shown when the active equipment has no telescope optics configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.'**
+  String get fovSimNoOpticsHint;
+
+  /// Hint shown when Camera mode is selected without a configured camera sensor.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera sensor is configured on the active equipment. Showing a full-frame (36×24 mm, 5.9 µm) reference sensor.'**
+  String get fovSimNoCameraHint;
+
+  /// Section label for selecting eyepiece focal length.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyepiece'**
+  String get fovSimEyepieceLabel;
+
+  /// Section label for selecting eyepiece apparent field of view.
+  ///
+  /// In en, this message translates to:
+  /// **'Apparent FOV'**
+  String get fovSimAfovLabel;
+
+  /// Label for the framing rotation control.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation'**
+  String get fovSimRotationLabel;
+
+  /// Quick button to reset rotation to 0 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'0°'**
+  String get fovSimRotateReset;
+
+  /// Quick button to rotate framing by 90 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'+90°'**
+  String get fovSimRotate90;
+
+  /// Subtle interaction hint below the FOV chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart or adjust the slider to rotate the frame.'**
+  String get fovSimDragHint;
+
+  /// Ledger row label for angular field width and height or diameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Field size'**
+  String get fovSimFovSizeLabel;
+
+  /// Ledger row label for eyepiece magnification.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnification'**
+  String get fovSimMagnificationLabel;
+
+  /// Ledger row label for camera plate scale in arcsec/pixel.
+  ///
+  /// In en, this message translates to:
+  /// **'Image scale'**
+  String get fovSimImageScaleLabel;
+
+  /// Ledger row label for pixel sampling assessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling'**
+  String get fovSimSamplingLabel;
+
+  /// Sampling status when plate scale suits typical seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Well matched'**
+  String get fovSimSamplingOptimal;
+
+  /// Sampling status when plate scale is very fine relative to seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversampled'**
+  String get fovSimSamplingOversampled;
+
+  /// Sampling status when plate scale is coarse relative to seeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Undersampled'**
+  String get fovSimSamplingUndersampled;
+
+  /// Ledger row label indicating whether the target fits inside the frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Target fit'**
+  String get fovSimFitsLabel;
+
+  /// Shown when the target fits inside the active field of view.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits comfortably'**
+  String get fovSimFitsYes;
+
+  /// Shown when the target exceeds the active field of view.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger than frame'**
+  String get fovSimFitsTight;
+
+  /// Ledger row label for number of plotted HYG catalog stars in view.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog stars'**
+  String get fovSimStarCountLabel;
+
+  /// Notice shown when catalog star loading fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load catalog stars. Showing the framing reticle without background stars.'**
+  String get fovSimLoadError;
+
+  /// Accessibility label for the FOV canvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Field-of-view simulation centered on {target}, rotated {deg} degrees, showing {stars} stars'**
+  String fovSimCanvasSemantics(String target, String deg, int stars);
 }
 
 class _AppLocalizationsDelegate

@@ -149,7 +149,7 @@
 - [ ] T5.5〔支線:data〕雙星與變星目錄（WDS 亮雙星、AAVSO VSX 亮變星預處理進 catalog.sqlite，含授權標示；評分模型支援分離角與變光）
 - [x] T5.6〔簡單〕 最佳夜晚日曆（`lib/core/plan/best_nights.dart` 實作 `BestNightsCalendar` 結合 `NightWindow`、`MoonState`（暗夜時段月出比例＋照度＋晨昏上限）與 `WeatherConditions.summarizeNight`（天氣 65%＋月相 35%；無預報時回退僅月相、處理極晝）；`lib/main.dart` 將 `OpenMeteoService` 改為抓取 `forecastDays: 14`；`lib/features/tonight/best_nights_page.dart` 實作 7／14 晚切換、最佳夜晚摘要橫幅、星期對齊 7 欄日曆格與細線分數條、選中日期詳細帳本與「查看這一晚的清單」跳轉並接線 `TonightPage` 日期列；中英三份 ARB 補齊與 15 項單元／元件／360dp 145%／紅光零綠藍逐像素測試）
 - [x] T5.7〔簡單〕 攝影計算（`lib/core/imaging/`：`FieldOfView` 相機＋望遠鏡視野／取樣率評估／目標構圖容納判斷、`NpfResult` 完整／簡化 NPF 與 500 法則及極區保護、`ExposureRecommendation` 無追蹤／赤道儀／導星曝光建議與 Bortle／窄頻濾鏡修正、`ImagingCalculator.analyze` 與 `EquipmentProfile` 連動；`test/core/imaging/imaging_math_test.dart` 15 項單元測試）
-- [ ] T5.8〔簡單〕 視野模擬（依望遠鏡＋目鏡或相機，以目錄星點自繪視野／構圖框，可旋轉；紅光測試）
+- [x] T5.8〔簡單〕 視野模擬（`lib/core/imaging/fov_simulator.dart`：切平面投影 `FovProjection`、目鏡真視野 `EyepieceFov`、星點篩選與顯示半徑計算；`lib/features/imaging/fov_canvas.dart`／`fov_simulator_page.dart`：自繪目錄星點／N-E 旋轉刻度／目標橢圓／比例尺與可旋轉相機框或目鏡圓形視野框，支援拖曳與滑桿旋轉、相機／目鏡切換、缺設備參考回退與紅光純淨；接線 `TargetDetailPage`；中英三份 ARB 與 16 項單元／元件／360dp 145%／1440px／紅光零綠藍逐像素測試）
 - [ ] T5.9 尋星路線（從亮星跳星的路線計算與圖示）
 - [ ] T5.10〔簡單〕 銀河指南（銀河核心升起時間、銀河拱橋最佳時段）
 - [ ] T5.11〔簡單〕 匯出擴充（Stellarium、SkySafari 清單與 N.I.N.A. 目標／序列檔；格式對照官方文件；測試）

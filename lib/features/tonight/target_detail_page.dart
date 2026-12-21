@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/imaging/imaging.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/content/target_notes_scope.dart';
@@ -16,6 +17,7 @@ import '../ai/ai_controller.dart';
 import '../ai/ai_guide_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
+import '../imaging/fov_simulator_page.dart';
 import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import '../tutorials/target_how_to_image_panel.dart';
@@ -250,6 +252,51 @@ class _TargetDetailBody extends StatelessWidget {
                     ),
                     child: Text(l10n.skyPointerButton),
                   ),
+                  if (target.candidate.raHours != null &&
+                      target.candidate.decDeg != null)
+                    OutlinedButton(
+                      key: const ValueKey<String>('target-detail-fov-button'),
+                      onPressed: () {
+                        final CatalogCandidate c = target.candidate;
+                        final String name = TonightFormat.displayName(
+                          c,
+                          l10n,
+                          locale,
+                        );
+                        final double? major = c.photometry?.majorArcmin;
+                        final FovTargetShape? shape =
+                            (major != null && major > 0)
+                            ? FovTargetShape(
+                                majorArcmin: major,
+                                minorArcmin: c.photometry?.minorArcmin,
+                                label: c.designation,
+                              )
+                            : null;
+                        unawaited(
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) => FovSimulatorPage(
+                                targetLabel: name == c.designation
+                                    ? name
+                                    : '${c.designation} $name',
+                                centerRaDeg: c.raHours! * 15.0,
+                                centerDecDeg: c.decDeg!,
+                                targetShape: shape,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(color: p.rule),
+                        foregroundColor: p.text,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                      ),
+                      child: Text(l10n.fovSimOpenButton),
+                    ),
                   if (hasAiKey)
                     OutlinedButton(
                       key: const ValueKey<String>(

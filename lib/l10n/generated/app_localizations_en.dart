@@ -5163,4 +5163,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String bestNightsCellSemantics(String date, int score, String rating) {
     return '$date, score $score, $rating';
   }
+
+  @override
+  String get fovSimOpenButton => 'Field of view';
+
+  @override
+  String get fovSimTitle => 'Field of view';
+
+  @override
+  String get fovSimModeCamera => 'Camera';
+
+  @override
+  String get fovSimModeEyepiece => 'Eyepiece';
+
+  @override
+  String get fovSimNoOpticsHint =>
+      'Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.';
+
+  @override
+  String get fovSimNoCameraHint =>
+      'No camera sensor is configured on the active equipment. Showing a full-frame (36×24 mm, 5.9 µm) reference sensor.';
+
+  @override
+  String get fovSimEyepieceLabel => 'Eyepiece';
+
+  @override
+  String get fovSimAfovLabel => 'Apparent FOV';
+
+  @override
+  String get fovSimRotationLabel => 'Rotation';
+
+  @override
+  String get fovSimRotateReset => '0°';
+
+  @override
+  String get fovSimRotate90 => '+90°';
+
+  @override
+  String get fovSimDragHint =>
+      'Drag across the chart or adjust the slider to rotate the frame.';
+
+  @override
+  String get fovSimFovSizeLabel => 'Field size';
+
+  @override
+  String get fovSimMagnificationLabel => 'Magnification';
+
+  @override
+  String get fovSimImageScaleLabel => 'Image scale';
+
+  @override
+  String get fovSimSamplingLabel => 'Sampling';
+
+  @override
+  String get fovSimSamplingOptimal => 'Well matched';
+
+  @override
+  String get fovSimSamplingOversampled => 'Oversampled';
+
+  @override
+  String get fovSimSamplingUndersampled => 'Undersampled';
+
+  @override
+  String get fovSimFitsLabel => 'Target fit';
+
+  @override
+  String get fovSimFitsYes => 'Fits comfortably';
+
+  @override
+  String get fovSimFitsTight => 'Larger than frame';
+
+  @override
+  String get fovSimStarCountLabel => 'Catalog stars';
+
+  @override
+  String get fovSimLoadError =>
+      'Could not load catalog stars. Showing the framing reticle without background stars.';
+
+  @override
+  String fovSimCanvasSemantics(String target, String deg, int stars) {
+    return 'Field-of-view simulation centered on $target, rotated $deg degrees, showing $stars stars';
+  }
 }

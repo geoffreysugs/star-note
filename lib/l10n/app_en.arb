@@ -7068,5 +7068,116 @@
         "type": "String"
       }
     }
+  },
+  "fovSimOpenButton": "Field of view",
+  "@fovSimOpenButton": {
+    "description": "Button on target detail page to open the field-of-view simulator."
+  },
+  "fovSimTitle": "Field of view",
+  "@fovSimTitle": {
+    "description": "AppBar title of the field-of-view simulator page."
+  },
+  "fovSimModeCamera": "Camera",
+  "@fovSimModeCamera": {
+    "description": "Mode toggle label for rectangular camera sensor framing."
+  },
+  "fovSimModeEyepiece": "Eyepiece",
+  "@fovSimModeEyepiece": {
+    "description": "Mode toggle label for circular eyepiece field of view."
+  },
+  "fovSimNoOpticsHint": "Add a telescope focal length and aperture in Equipment to match your gear. Showing a 400 mm / 80 mm reference view.",
+  "@fovSimNoOpticsHint": {
+    "description": "Hint shown when the active equipment has no telescope optics configured."
+  },
+  "fovSimNoCameraHint": "No camera sensor is configured on the active equipment. Showing a full-frame (36×24 mm, 5.9 µm) reference sensor.",
+  "@fovSimNoCameraHint": {
+    "description": "Hint shown when Camera mode is selected without a configured camera sensor."
+  },
+  "fovSimEyepieceLabel": "Eyepiece",
+  "@fovSimEyepieceLabel": {
+    "description": "Section label for selecting eyepiece focal length."
+  },
+  "fovSimAfovLabel": "Apparent FOV",
+  "@fovSimAfovLabel": {
+    "description": "Section label for selecting eyepiece apparent field of view."
+  },
+  "fovSimRotationLabel": "Rotation",
+  "@fovSimRotationLabel": {
+    "description": "Label for the framing rotation control."
+  },
+  "fovSimRotateReset": "0°",
+  "@fovSimRotateReset": {
+    "description": "Quick button to reset rotation to 0 degrees."
+  },
+  "fovSimRotate90": "+90°",
+  "@fovSimRotate90": {
+    "description": "Quick button to rotate framing by 90 degrees."
+  },
+  "fovSimDragHint": "Drag across the chart or adjust the slider to rotate the frame.",
+  "@fovSimDragHint": {
+    "description": "Subtle interaction hint below the FOV chart."
+  },
+  "fovSimFovSizeLabel": "Field size",
+  "@fovSimFovSizeLabel": {
+    "description": "Ledger row label for angular field width and height or diameter."
+  },
+  "fovSimMagnificationLabel": "Magnification",
+  "@fovSimMagnificationLabel": {
+    "description": "Ledger row label for eyepiece magnification."
+  },
+  "fovSimImageScaleLabel": "Image scale",
+  "@fovSimImageScaleLabel": {
+    "description": "Ledger row label for camera plate scale in arcsec/pixel."
+  },
+  "fovSimSamplingLabel": "Sampling",
+  "@fovSimSamplingLabel": {
+    "description": "Ledger row label for pixel sampling assessment."
+  },
+  "fovSimSamplingOptimal": "Well matched",
+  "@fovSimSamplingOptimal": {
+    "description": "Sampling status when plate scale suits typical seeing."
+  },
+  "fovSimSamplingOversampled": "Oversampled",
+  "@fovSimSamplingOversampled": {
+    "description": "Sampling status when plate scale is very fine relative to seeing."
+  },
+  "fovSimSamplingUndersampled": "Undersampled",
+  "@fovSimSamplingUndersampled": {
+    "description": "Sampling status when plate scale is coarse relative to seeing."
+  },
+  "fovSimFitsLabel": "Target fit",
+  "@fovSimFitsLabel": {
+    "description": "Ledger row label indicating whether the target fits inside the frame."
+  },
+  "fovSimFitsYes": "Fits comfortably",
+  "@fovSimFitsYes": {
+    "description": "Shown when the target fits inside the active field of view."
+  },
+  "fovSimFitsTight": "Larger than frame",
+  "@fovSimFitsTight": {
+    "description": "Shown when the target exceeds the active field of view."
+  },
+  "fovSimStarCountLabel": "Catalog stars",
+  "@fovSimStarCountLabel": {
+    "description": "Ledger row label for number of plotted HYG catalog stars in view."
+  },
+  "fovSimLoadError": "Could not load catalog stars. Showing the framing reticle without background stars.",
+  "@fovSimLoadError": {
+    "description": "Notice shown when catalog star loading fails."
+  },
+  "fovSimCanvasSemantics": "Field-of-view simulation centered on {target}, rotated {deg} degrees, showing {stars} stars",
+  "@fovSimCanvasSemantics": {
+    "description": "Accessibility label for the FOV canvas.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "deg": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
   }
 }

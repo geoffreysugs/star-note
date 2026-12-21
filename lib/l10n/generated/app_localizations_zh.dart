@@ -4898,6 +4898,83 @@ class AppLocalizationsZh extends AppLocalizations {
   String bestNightsCellSemantics(String date, int score, String rating) {
     return '$date，綜合評分 $score，$rating';
   }
+
+  @override
+  String get fovSimOpenButton => '視野模擬';
+
+  @override
+  String get fovSimTitle => '視野模擬';
+
+  @override
+  String get fovSimModeCamera => '相機';
+
+  @override
+  String get fovSimModeEyepiece => '目鏡';
+
+  @override
+  String get fovSimNoOpticsHint => '目前設備尚未填寫口徑與焦距，暫以 400 mm / 80 mm 參考望遠鏡顯示。';
+
+  @override
+  String get fovSimNoCameraHint => '目前設備尚未設定相機感光元件，暫以全片幅（36×24 mm、5.9 µm）參考。';
+
+  @override
+  String get fovSimEyepieceLabel => '目鏡焦距';
+
+  @override
+  String get fovSimAfovLabel => '視場角 (AFOV)';
+
+  @override
+  String get fovSimRotationLabel => '旋轉角度';
+
+  @override
+  String get fovSimRotateReset => '0°';
+
+  @override
+  String get fovSimRotate90 => '+90°';
+
+  @override
+  String get fovSimDragHint => '在圖面上左右拖曳或拉動滑桿，可旋轉構圖框。';
+
+  @override
+  String get fovSimFovSizeLabel => '視野範圍';
+
+  @override
+  String get fovSimMagnificationLabel => '倍率';
+
+  @override
+  String get fovSimImageScaleLabel => '取樣率';
+
+  @override
+  String get fovSimSamplingLabel => '取樣評估';
+
+  @override
+  String get fovSimSamplingOptimal => '適中';
+
+  @override
+  String get fovSimSamplingOversampled => '過採樣';
+
+  @override
+  String get fovSimSamplingUndersampled => '欠採樣';
+
+  @override
+  String get fovSimFitsLabel => '目標構圖';
+
+  @override
+  String get fovSimFitsYes => '可完整容納';
+
+  @override
+  String get fovSimFitsTight => '超出視野框';
+
+  @override
+  String get fovSimStarCountLabel => '目錄星數';
+
+  @override
+  String get fovSimLoadError => '無法載入星表資料，僅顯示構圖框與參考刻度。';
+
+  @override
+  String fovSimCanvasSemantics(String target, String deg, int stars) {
+    return '以 $target 為中心的視野模擬圖，旋轉 $deg 度，顯示 $stars 顆星點';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9792,5 +9869,82 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String bestNightsCellSemantics(String date, int score, String rating) {
     return '$date，綜合評分 $score，$rating';
+  }
+
+  @override
+  String get fovSimOpenButton => '視野模擬';
+
+  @override
+  String get fovSimTitle => '視野模擬';
+
+  @override
+  String get fovSimModeCamera => '相機';
+
+  @override
+  String get fovSimModeEyepiece => '目鏡';
+
+  @override
+  String get fovSimNoOpticsHint => '目前設備尚未填寫口徑與焦距，暫以 400 mm / 80 mm 參考望遠鏡顯示。';
+
+  @override
+  String get fovSimNoCameraHint => '目前設備尚未設定相機感光元件，暫以全片幅（36×24 mm、5.9 µm）參考。';
+
+  @override
+  String get fovSimEyepieceLabel => '目鏡焦距';
+
+  @override
+  String get fovSimAfovLabel => '視場角 (AFOV)';
+
+  @override
+  String get fovSimRotationLabel => '旋轉角度';
+
+  @override
+  String get fovSimRotateReset => '0°';
+
+  @override
+  String get fovSimRotate90 => '+90°';
+
+  @override
+  String get fovSimDragHint => '在圖面上左右拖曳或拉動滑桿，可旋轉構圖框。';
+
+  @override
+  String get fovSimFovSizeLabel => '視野範圍';
+
+  @override
+  String get fovSimMagnificationLabel => '倍率';
+
+  @override
+  String get fovSimImageScaleLabel => '取樣率';
+
+  @override
+  String get fovSimSamplingLabel => '取樣評估';
+
+  @override
+  String get fovSimSamplingOptimal => '適中';
+
+  @override
+  String get fovSimSamplingOversampled => '過採樣';
+
+  @override
+  String get fovSimSamplingUndersampled => '欠採樣';
+
+  @override
+  String get fovSimFitsLabel => '目標構圖';
+
+  @override
+  String get fovSimFitsYes => '可完整容納';
+
+  @override
+  String get fovSimFitsTight => '超出視野框';
+
+  @override
+  String get fovSimStarCountLabel => '目錄星數';
+
+  @override
+  String get fovSimLoadError => '無法載入星表資料，僅顯示構圖框與參考刻度。';
+
+  @override
+  String fovSimCanvasSemantics(String target, String deg, int stars) {
+    return '以 $target 為中心的視野模擬圖，旋轉 $deg 度，顯示 $stars 顆星點';
   }
 }
