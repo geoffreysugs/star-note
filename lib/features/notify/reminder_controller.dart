@@ -56,8 +56,10 @@ class ReminderController extends ChangeNotifier {
   NotificationPermissionStatus _notificationPermission =
       NotificationPermissionStatus.unsupported;
   NotificationDispatchResult? _lastDispatchResult;
+  Future<NotificationDispatchResult>? _inFlightDispatch;
   bool _loaded = false;
   bool _saveFailed = false;
+  bool _disposed = false;
 
   ReminderRuleSettings get settings => _settings;
   Set<String> get dismissedIds => Set<String>.unmodifiable(_dismissedIds);
@@ -154,20 +156,46 @@ class ReminderController extends ChangeNotifier {
 
   /// Dispatches due, non-dismissed, not-yet-delivered reminders through the
   /// configured [SystemNotificationDispatcher].
+  ///
+  /// Concurrent calls while a dispatch pass is already in flight share the
+  /// active future so the same reminder is never shown twice before delivered
+  /// IDs are persisted.
   Future<NotificationDispatchResult> dispatchDueNotifications({
     required NotificationPayloadBuilder payloadBuilder,
     DateTime? nowUtc,
-  }) async {
-    final NotificationDispatchResult result = await _bridge.dispatchDue(
-      items: _items,
-      nowUtc: nowUtc ?? _lastInput?.nowUtc ?? _clock().toUtc(),
+  }) {
+    final Future<NotificationDispatchResult>? active = _inFlightDispatch;
+    if (active != null) {
+      return active;
+    }
+    final Future<NotificationDispatchResult> future = _runDispatch(
       payloadBuilder: payloadBuilder,
-      enabled: _settings.systemNotificationsEnabled,
+      nowUtc: nowUtc,
     );
-    _lastDispatchResult = result;
-    _notificationPermission = result.permission;
-    notifyListeners();
-    return result;
+    _inFlightDispatch = future;
+    return future;
+  }
+
+  Future<NotificationDispatchResult> _runDispatch({
+    required NotificationPayloadBuilder payloadBuilder,
+    DateTime? nowUtc,
+  }) async {
+    try {
+      final NotificationDispatchResult result = await _bridge.dispatchDue(
+        items: _items,
+        nowUtc: nowUtc ?? _lastInput?.nowUtc ?? _clock().toUtc(),
+        payloadBuilder: payloadBuilder,
+        enabled: _settings.systemNotificationsEnabled,
+      );
+      _lastDispatchResult = result;
+      _notificationPermission = result.permission;
+      if (!_disposed) {
+        notifyListeners();
+      }
+      return result;
+    } finally {
+      _inFlightDispatch = null;
+    }
   }
 
   /// Posts a one-off test notification if supported and permitted.
@@ -305,6 +333,12 @@ class ReminderController extends ChangeNotifier {
       _settings,
       dismissedIds: _dismissedIds,
     );
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }
 

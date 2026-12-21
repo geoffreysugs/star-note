@@ -37,6 +37,12 @@ enum ReminderEventKind {
   planetaryTransit,
   other;
 
+  /// Whether viewing this event requires solar eye-safety precautions and a
+  /// certified solar filter.
+  bool get needsSolarSafety =>
+      this == ReminderEventKind.solarEclipse ||
+      this == ReminderEventKind.planetaryTransit;
+
   static ReminderEventKind? tryParse(String? raw) {
     if (raw == null) {
       return null;

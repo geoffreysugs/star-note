@@ -42,10 +42,7 @@ class ReminderCenterPage extends StatelessWidget {
   ) {
     final String title = _titleFor(l10n, item);
     final String? summary = _summaryFor(l10n, item, site);
-    final ReminderEventKind? eventKind = item.event?.kind;
-    final bool isSolarSafety =
-        eventKind == ReminderEventKind.solarEclipse ||
-        eventKind == ReminderEventKind.planetaryTransit;
+    final bool isSolarSafety = item.event?.kind.needsSolarSafety ?? false;
     final List<String> lines = <String>[
       ?summary,
       if (isSolarSafety) l10n.remindersSolarSafetyLine,
@@ -416,10 +413,7 @@ class _ReminderRow extends StatelessWidget {
     final String scheduled = l10n.remindersScheduledAt(
       _formatTime(item.scheduledAtUtc, site),
     );
-    final ReminderEventKind? eventKind = item.event?.kind;
-    final bool isSolarEvent =
-        eventKind == ReminderEventKind.solarEclipse ||
-        eventKind == ReminderEventKind.planetaryTransit;
+    final bool isSolarEvent = item.event?.kind.needsSolarSafety ?? false;
 
     return Container(
       key: ValueKey<String>('reminder-row-${item.id}'),

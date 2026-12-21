@@ -11,6 +11,7 @@ import '../../core/export/export.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/journal/journal_entry.dart';
+import '../../core/notify/notify.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/solar/solar_events.dart';
 import '../../core/weather/weather.dart';
@@ -33,6 +34,7 @@ import '../journal/journal_page.dart';
 import '../location/app_storage.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
+import '../notify/reminder_center_page.dart';
 import '../notify/reminder_controller.dart';
 import '../notify/reminder_input_builder.dart';
 import '../privacy/share_list_dialog.dart';
@@ -65,6 +67,7 @@ class TonightPage extends StatefulWidget {
     this.liveNow = true,
     this.exportWriter,
     this.pdfFontsLoader,
+    this.solarEventsProvider,
   });
 
   /// Injected for tests; created internally otherwise.
@@ -84,6 +87,10 @@ class TonightPage extends StatefulWidget {
 
   /// Optional PDF font loader override for tests.
   final Future<PdfFontBundle> Function()? pdfFontsLoader;
+
+  /// Optional override for computing upcoming solar events (for tests).
+  final SolarSpecialEvents? Function(ObservingSite site, DateTime nowUtc)?
+  solarEventsProvider;
 
   @override
   State<TonightPage> createState() => _TonightPageState();
@@ -190,10 +197,14 @@ class _TonightPageState extends State<TonightPage> {
   }
 
   void _syncReminders() {
+    if (!mounted) {
+      return;
+    }
     final ReminderController? reminders = _reminders;
     if (reminders == null) {
       return;
     }
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final ObservingSite? site = _sites?.value.selected;
     final DateTime nowUtc = (widget.now ?? _controller.nowUtc).toUtc();
     if (site == null) {
@@ -202,6 +213,14 @@ class _TonightPageState extends State<TonightPage> {
       _solarEventsCacheKey = null;
       _cachedSolarEvents = null;
       reminders.evaluate(buildReminderInput(nowUtc: nowUtc));
+      if (reminders.systemNotificationsEnabled) {
+        unawaited(
+          reminders.dispatchDueNotifications(
+            payloadBuilder: (ReminderItem item) =>
+                ReminderCenterPage.buildPayload(l10n, item, null),
+          ),
+        );
+      }
       return;
     }
 
@@ -243,6 +262,14 @@ class _TonightPageState extends State<TonightPage> {
         solarEvents: solarEvents,
       ),
     );
+    if (reminders.systemNotificationsEnabled) {
+      unawaited(
+        reminders.dispatchDueNotifications(
+          payloadBuilder: (ReminderItem item) =>
+              ReminderCenterPage.buildPayload(l10n, item, site),
+        ),
+      );
+    }
   }
 
   SolarSpecialEvents? _solarEventsFor(ObservingSite site, DateTime nowUtc) {
@@ -255,6 +282,12 @@ class _TonightPageState extends State<TonightPage> {
       return _cachedSolarEvents;
     }
     _solarEventsCacheKey = key;
+    final SolarSpecialEvents? Function(ObservingSite, DateTime)? provider =
+        widget.solarEventsProvider;
+    if (provider != null) {
+      _cachedSolarEvents = provider(site, nowUtc);
+      return _cachedSolarEvents;
+    }
     try {
       _cachedSolarEvents = SolarEventsService.upcoming(
         Observer(

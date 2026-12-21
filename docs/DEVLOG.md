@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 8273950（T3.10a 系統通知接線、防重入與測試）
+- **問題 1（`dispatchDueNotifications()` 接線與防重入）**：
+  - `TonightPage._syncReminders()`（`lib/features/tonight/tonight_page.dart`）於函式開頭確認 `mounted` 並同步取得 `AppLocalizations`，在兩處 `reminders.evaluate(...)` 之後若 `reminders.systemNotificationsEnabled` 為真，立即以 `unawaited(reminders.dispatchDueNotifications(...))` 透過 `ReminderCenterPage.buildPayload(l10n, item, site)` 派送到期提醒；`UnsupportedNotificationDispatcher` 下維持 no-op 不影響 Windows。另增可選 `solarEventsProvider` 供元件測試確定性注入天象。
+  - `ReminderController.dispatchDueNotifications()`（`lib/features/notify/reminder_controller.dart`）加入 `_inFlightDispatch` 防重入機制，併發呼叫共用同一個 `Future` 避免在 `saveDeliveredIds` 寫入前重複送出同一提醒，並於 `dispose()` 設定 `_disposed` 避免非同步完成後呼叫 `notifyListeners()`。
+- **備註整理**：於 `ReminderEventKind`（`lib/core/notify/reminder_models.dart`）抽出 `needsSolarSafety` getter，`ReminderCenterPage.buildPayload` 與 `_ReminderRow` 共用同一份太陽安全事件判斷。
+- **測試與驗證**：於 `test/features/notify/reminder_system_notifications_page_test.dart` 新增 3 項測試（併發 `dispatchDueNotifications` 防重入、`TonightPage` 開啟系統通知時派送含太陽安全警語之日食通知且重建去重、關閉開關時不派送）。`dart format`、`flutter analyze` 0 問題、`flutter test` 1431/1431 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 處理審查 574f6c6（T3.8b 雲端同步隱私修正、跨帳號合併確認與錯誤對應）
 - **問題 1（縮圖真正重新編碼並去除 EXIF／GPS）**：
   - `FileSyncThumbnailStore.readLocalThumbnail`（`lib/features/account/sync_controller.dart`）改以 `dart:ui`（`ImmutableBuffer` + `ImageDescriptor.encoded` + `instantiateCodec` + `ImageByteFormat.png`）依長邊 `256 → 192 → 128 → 96` 依序縮放並重新編碼為 PNG（直式以 `targetHeight`、橫式以 `targetWidth`、不放大原圖），取第一個 ≤ 64 KiB 之結果並回傳 `mimeType: 'image/png'`；原檔大小上限改沿用 `mediaStore.maxBytes`，絕不直接上傳原始檔案位元組，徹底去除 EXIF 相機與 GPS 資訊。
