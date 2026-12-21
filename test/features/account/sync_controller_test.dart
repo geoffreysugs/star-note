@@ -743,6 +743,141 @@ void main() {
       account.dispose();
     });
 
+    test('partial first sync failure still records owner UID and blocks next account without confirmation', () async {
+      final DateTime now = DateTime.utc(2026, 12, 21, 16, 45);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      await DatabaseSiteStore(db)
+          .save(SiteBook(sites: <ObservingSite>[_sampleSite()]));
+
+      final MemoryAccountService accountService = MemoryAccountService(
+        nowUtc: () => now,
+      );
+      final AccountController account = AccountController(
+        service: accountService,
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      final _PerUserMemorySyncRemote remote = _PerUserMemorySyncRemote(
+        () => account.user!.uid,
+      );
+      final SyncController sync = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+      );
+
+      // Account A signs up, has an existing cloud site, and fails on push
+      // right after pull writes A's cloud site into the local database.
+      await account.signUpWithEmail(
+        email: 'alice-partial@example.com',
+        password: 'password123',
+      );
+      final String aliceUid = account.user!.uid;
+      remote.bucketFor(aliceUid)
+        ..seedRecord(
+          SyncRecord(
+            collection: SyncCollection.sites,
+            id: 'alice-cloud-site',
+            updatedAtMs: now.millisecondsSinceEpoch,
+            payload: <String, Object?>{
+              'name': 'Alice Private Observatory',
+              'latitudeDeg': 24.2,
+              'longitudeDeg': 121.3,
+              'elevationM': 2800.0,
+              'timeZoneId': 'Asia/Taipei',
+              'timeZoneManual': false,
+              'unknownTimeZoneId': null,
+              'horizonJson': null,
+              'sortOrder': 1,
+            },
+          ),
+        )
+        ..pushError = const SyncRemoteException(
+          SyncErrorKind.offline,
+          'dropped mid-sync',
+        )
+        ..failCallsRemaining = 1;
+
+      await sync.load();
+      final SyncResult? partialRes = await sync.syncNow();
+      expect(partialRes, isNotNull);
+      expect(partialRes!.isSuccess, isFalse);
+      expect(partialRes.status, SyncStatus.offline);
+      expect(sync.lastSyncedOwnerUid, aliceUid);
+
+      // Confirm Alice's cloud site was already written locally before push failed.
+      final SiteBook localAfterPartial = await DatabaseSiteStore(db).load();
+      expect(
+        localAfterPartial.sites.map((ObservingSite s) => s.id),
+        contains('alice-cloud-site'),
+      );
+
+      // Alice signs out, Bob signs in -> must require merge confirmation and
+      // must NOT push Alice's data into Bob's cloud.
+      await account.signOut();
+      await Future<void>.delayed(Duration.zero);
+      await account.signUpWithEmail(
+        email: 'bob-partial@example.com',
+        password: 'password123',
+      );
+      final String bobUid = account.user!.uid;
+      expect(bobUid, isNot(aliceUid));
+      await Future<void>.delayed(Duration.zero);
+
+      expect(sync.hasAccountMismatch, isTrue);
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      expect(await sync.syncNow(), isNull);
+      expect(sync.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      expect(remote.recordCountFor(bobUid), 0);
+
+      // Even after recreating SyncController (simulating app restart), owner
+      // UID persisted to local.sync.owner_uid_v1 still blocks Bob.
+      final SyncController restarted = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+      );
+      await restarted.load();
+      expect(restarted.lastSyncedOwnerUid, aliceUid);
+      expect(restarted.uiStatus, SyncUiStatus.needsMergeConfirmation);
+      expect(await restarted.syncNow(), isNull);
+      expect(remote.recordCountFor(bobUid), 0);
+
+      // Bob explicitly confirms merge, but push fails midway: owner UID still
+      // updates to Bob so Bob is not prompted again on the subsequent retry.
+      remote.bucketFor(bobUid)
+        ..pushError = const SyncRemoteException(
+          SyncErrorKind.offline,
+          'transient failure after merge confirmation',
+        )
+        ..failCallsRemaining = 1;
+      final SyncResult? bobPartial = await restarted.syncNow(
+        confirmAccountMerge: true,
+      );
+      expect(bobPartial?.status, SyncStatus.offline);
+      expect(restarted.lastSyncedOwnerUid, bobUid);
+      expect(restarted.hasAccountMismatch, isFalse);
+
+      // Retry without confirmAccountMerge succeeds immediately once online.
+      remote.bucketFor(bobUid).pushError = null;
+      final SyncResult? bobRetry = await restarted.syncNow();
+      expect(bobRetry?.isSuccess, isTrue);
+      expect(remote.recordCountFor(bobUid), greaterThanOrEqualTo(1));
+
+      restarted.dispose();
+      sync.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
     test('AccountControllerTokenProvider maps cancelled/busy auth error to offline instead of unauthorized', () async {
       final DateTime now = DateTime.utc(2026, 12, 21, 17, 15);
       final Completer<void> signOutGate = Completer<void>();
@@ -1417,8 +1552,10 @@ class _PerUserMemorySyncRemote implements SyncRemote {
   final String Function() _currentUid;
   final Map<String, MemorySyncRemote> _byUid = <String, MemorySyncRemote>{};
 
-  MemorySyncRemote _bucket() =>
-      _byUid.putIfAbsent(_currentUid(), MemorySyncRemote.new);
+  MemorySyncRemote _bucket() => bucketFor(_currentUid());
+
+  MemorySyncRemote bucketFor(String uid) =>
+      _byUid.putIfAbsent(uid, MemorySyncRemote.new);
 
   int recordCountFor(String uid) => _byUid[uid]?.storedRecords.length ?? 0;
 

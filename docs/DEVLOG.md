@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 9961af6（同步前即記錄擁有者 UID，防止首次同步中途失敗跨帳號洩漏）
+- **問題 1（同步開始前先記錄 `local.sync.owner_uid_v1`）**：
+  - `SyncController.syncNow()`（`lib/features/account/sync_controller.dart`）將 `_ownerUid` 更新與 `local.sync.owner_uid_v1` 持久化移至通過跨帳號合併確認檢查之後、`engine.sync(force: true)` 呼叫之前，且先設 `_syncing = true` 並於非同步讀寫後檢查 `_disposed`／`_pendingResetAfterSync`／帳號切換防止競態。
+  - 由於 `SyncEngine.sync()` 會於拉取階段逐筆寫入本機資料庫並分批推送，即使首次同步中途斷線或失敗，擁有者 UID 已記為 `startUid`；原帳號登出、新帳號登入後必觸發 `SyncUiStatus.needsMergeConfirmation` 並擋下上傳，避免將前帳號已拉進本機的資料未經確認推進新帳號雲端。同時解決新帳號點「合併並同步」後中途失敗、下次重試又重複要求確認的問題。
+- **測試與驗證**：於 `test/features/account/sync_controller_test.dart` 新增 `partial first sync failure still records owner UID and blocks next account without confirmation` 測試，驗證帳號 A 首次同步拉進雲端地點後於 push 階段發生 `offline` 失敗時，仍記錄 `lastSyncedOwnerUid` 並跨重啟阻擋帳號 B 未經確認上傳，以及 B 確認合併後中途失敗再重試免重複確認。`dart format`、`flutter analyze` 0 問題、`flutter test` 1432/1432 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 處理審查 8273950（T3.10a 系統通知接線、防重入與測試）
 - **問題 1（`dispatchDueNotifications()` 接線與防重入）**：
   - `TonightPage._syncReminders()`（`lib/features/tonight/tonight_page.dart`）於函式開頭確認 `mounted` 並同步取得 `AppLocalizations`，在兩處 `reminders.evaluate(...)` 之後若 `reminders.systemNotificationsEnabled` 為真，立即以 `unawaited(reminders.dispatchDueNotifications(...))` 透過 `ReminderCenterPage.buildPayload(l10n, item, site)` 派送到期提醒；`UnsupportedNotificationDispatcher` 下維持 no-op 不影響 Windows。另增可選 `solarEventsProvider` 供元件測試確定性注入天象。

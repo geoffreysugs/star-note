@@ -623,6 +623,9 @@ class SyncController extends ChangeNotifier {
       } on Object {
         // Proceed with in-memory state if preference read fails.
       }
+      if (_disposed || _syncing || accountController.user?.uid != startUid) {
+        return null;
+      }
     }
 
     if (_ownerUid != null && _ownerUid != startUid && !confirmAccountMerge) {
@@ -632,9 +635,31 @@ class SyncController extends ChangeNotifier {
     }
 
     _syncing = true;
+    _mergePromptDismissed = false;
     _safeNotify();
 
     try {
+      // Record the owner UID before invoking engine.sync(): pull applies
+      // remote records incrementally and push runs in batches, so even an
+      // interrupted or failed sync mixes this device's local database with
+      // startUid's cloud data.
+      if (_ownerUid != startUid) {
+        _ownerUid = startUid;
+        try {
+          await _preferences.setString(_syncOwnerUidKey, startUid);
+        } on Object {
+          // Keep in-memory owner UID even if preference write fails.
+        }
+      }
+      if (_disposed) {
+        return null;
+      }
+      if (_pendingResetAfterSync || accountController.user?.uid != startUid) {
+        _pendingResetAfterSync = false;
+        await _resetMetadataOnly();
+        return null;
+      }
+
       final SyncResult result = await engine.sync(force: true);
       if (_disposed) {
         return result;
@@ -642,21 +667,12 @@ class SyncController extends ChangeNotifier {
 
       // If the user signed out or switched accounts while sync was in flight,
       // discard the stale result and clear sync metadata without touching local
-      // user data.
+      // user data. Keep _ownerUid as startUid because local data may already
+      // contain records pulled from startUid.
       if (_pendingResetAfterSync || accountController.user?.uid != startUid) {
         _pendingResetAfterSync = false;
         await _resetMetadataOnly();
         return result;
-      }
-
-      if (result.isSuccess) {
-        _ownerUid = startUid;
-        _mergePromptDismissed = false;
-        try {
-          await _preferences.setString(_syncOwnerUidKey, startUid);
-        } on Object {
-          // Keep in-memory owner UID even if preference write fails.
-        }
       }
 
       _lastResult = result;
