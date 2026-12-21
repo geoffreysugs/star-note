@@ -4893,6 +4893,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get satellitesTrackLegend => 'Solid: sunlit · Dashed: in shadow';
 
   @override
+  String get satellitesTrackNorth => 'N';
+
+  @override
+  String get satellitesTrackSouth => 'S';
+
+  @override
+  String get satellitesTrackEast => 'E';
+
+  @override
+  String get satellitesTrackWest => 'W';
+
+  @override
   String satellitesPassDurationMinSec(int min, int sec) {
     return '${min}m ${sec}s';
   }

@@ -26,7 +26,7 @@
 
 - 實作：`lib/core/events/satellites/satellite_coords.dart`（`SatelliteCoords`）。
 - **TEME → ECEF → 地平座標（SEZ）**：以 IAU 1982 GMST（Vallado `gstime`）將 TEME 狀態向量旋至地固座標，搭配 WGS84 參考橢球體計算觀測者位置，輸出方位角（真北順時針）、仰角、斜距（km）與視向速度（km/s）。
-- **太陽位置與地球本影檢查**：以純 Dart 天文年鑑太陽座標（精度 ~0.01°）計算太陽在 ECI 的方向向量，採圓柱本影模型（$R_\oplus = 6378.137\ \text{km}$）判斷衛星是否受陽光照射，並以觀測地太陽仰角 $\le -6^\circ$（民用暮光以下）界定可見過境。
+- **太陽位置與地球本影檢查**：以純 Dart 天文年鑑太陽座標（精度 ~0.01°）計算太陽在 ECI 的方向向量，採圓柱本影模型（$R_\oplus = 6378.137\ \text{km}$）判斷衛星是否受陽光照射。單一軌跡樣本必須**同時**滿足三個條件才計入可見區間：衛星受日照、該時刻觀測地太陽仰角 $\le -6^\circ$（民用暮光以下）、且衛星仰角不低於最小仰角門檻與該方位之當地地平線遮蔽高度。
 - **視星等估算**：採標準漫反射球相位函數（McCants / Molczan 慣例）搭配 Kasten–Young 大氣消光：
   $$m = m_{\text{std}} + 5\log_{10}\!\left(\frac{r}{1000\ \text{km}}\right) - 2.5\log_{10}\!\left(\sin\phi + (\pi - \phi)\cos\phi\right) + 0.12\,X$$
   其中 $m_{\text{std}}$ 為斜距 1000 km、相位角 $90^\circ$（50% 照明）之標準視星等（例如 ISS `-1.8`、天宮 `-0.5`、哈伯 `+1.5`），$X$ 為大氣質量。
@@ -35,8 +35,8 @@
 
 - 實作：`lib/core/events/satellites/satellite_pass.dart`（`SatellitePassPredictor`）。
 - 以 30 秒粗步階掃描（僅搜尋可見過境時自動跳過白天時段以加速計算），升起／落下時刻以二分法精算至 < 1 秒，最高仰角時刻以黃金分割法精算至 < 1 秒。
-- 沿過境軌跡取樣 25 點供極座標天空軌跡圖繪製，並找出確切日照區間與最亮視星等。
-- 若觀測地點設定了地平線遮蔽輪廓（`HorizonProfile`），最高點仍低於當地遮蔽高度的過境將自動過濾。
+- 沿過境軌跡取樣 25 點供極座標天空軌跡圖繪製，並僅從同時滿足日照、暮光夠暗與未遭地平線遮蔽之樣本求出可見起迄時段與最亮視星等。
+- 若觀測地點設定了地平線遮蔽輪廓（`HorizonProfile`）：在 `visibleOnly: true`（預設）時，若整場過境沒有任何同時滿足日照、天黑與高於當地遮蔽線的樣本即剔除；在 `visibleOnly: false`（顯示全部過境）時，保留以最高點高於當地遮蔽高度的過濾條件，並於樣本記錄 `obstructed` 供軌跡圖以淡色虛線呈現被遮蔽段落。
 - 全部計算透過 `compute()` 在背景 isolate 執行，不阻塞介面。
 
 ## 5. 參考值驗證（`test/fixtures/satellites_reference.json`）

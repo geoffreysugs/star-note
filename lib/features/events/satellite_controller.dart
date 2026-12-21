@@ -135,13 +135,22 @@ class SatelliteController extends ChangeNotifier {
     required bool visibleOnly,
     bool forceRefreshTle = false,
   }) async {
+    final TleCatalog? existingCatalog = _value.catalog;
+    final bool catalogStale =
+        existingCatalog == null ||
+        existingCatalog.satellites.isEmpty ||
+        nowUtc.toUtc().difference(existingCatalog.fetchedAtUtc) >=
+            _service.cacheTtl;
+
     final String baseKey = _requestKey(
       site: site,
       nowUtc: nowUtc,
       horizonDays: horizonDays,
       visibleOnly: visibleOnly,
+      catalog: existingCatalog,
     );
     if (!forceRefreshTle &&
+        !catalogStale &&
         _value.hasCatalog &&
         _value.computedKey == baseKey &&
         !_value.loadingTle &&
@@ -150,9 +159,9 @@ class SatelliteController extends ChangeNotifier {
     }
 
     final int token = ++_requestToken;
-    TleCatalog? catalog = _value.catalog;
+    TleCatalog? catalog = existingCatalog;
 
-    if (forceRefreshTle || catalog == null || catalog.satellites.isEmpty) {
+    if (forceRefreshTle || catalogStale) {
       _value = _value.copyWith(
         loadingTle: true,
         clearError: true,
@@ -183,21 +192,42 @@ class SatelliteController extends ChangeNotifier {
       }
     }
 
+    if (catalog == null || catalog.satellites.isEmpty) {
+      return;
+    }
+
+    final String computedKey = _requestKey(
+      site: site,
+      nowUtc: nowUtc,
+      horizonDays: horizonDays,
+      visibleOnly: visibleOnly,
+      catalog: catalog,
+    );
+
     _value = _value.copyWith(computingPasses: true);
     notifyListeners();
 
-    final List<SatellitePass> passes = await _passCompute(
-      catalog: catalog.satellites,
-      observer: Observer(
-        latitudeDeg: site.latitudeDeg,
-        longitudeDeg: site.longitudeDeg,
-        elevationM: site.elevationM,
-      ),
-      fromUtc: nowUtc.toUtc(),
-      horizon: Duration(days: horizonDays),
-      visibleOnly: visibleOnly,
-      horizonProfile: site.horizon,
-    );
+    final List<SatellitePass> passes;
+    try {
+      passes = await _passCompute(
+        catalog: catalog.satellites,
+        observer: Observer(
+          latitudeDeg: site.latitudeDeg,
+          longitudeDeg: site.longitudeDeg,
+          elevationM: site.elevationM,
+        ),
+        fromUtc: nowUtc.toUtc(),
+        horizon: Duration(days: horizonDays),
+        visibleOnly: visibleOnly,
+        horizonProfile: site.horizon,
+      );
+    } on Object {
+      if (token == _requestToken) {
+        _value = _value.copyWith(computingPasses: false);
+        notifyListeners();
+      }
+      return;
+    }
     if (token != _requestToken) {
       return;
     }
@@ -205,7 +235,7 @@ class SatelliteController extends ChangeNotifier {
     _value = _value.copyWith(
       passes: List<SatellitePass>.unmodifiable(passes),
       computingPasses: false,
-      computedKey: baseKey,
+      computedKey: computedKey,
     );
     notifyListeners();
   }
@@ -215,14 +245,16 @@ class SatelliteController extends ChangeNotifier {
     required DateTime nowUtc,
     required int horizonDays,
     required bool visibleOnly,
+    required TleCatalog? catalog,
   }) {
     final DateTime u = nowUtc.toUtc();
     // Bucket by 5-minute intervals so opening the page repeatedly doesn't
     // recompute unnecessarily while still staying current.
     final int bucket = u.millisecondsSinceEpoch ~/ 300000;
-    return '${site.id}|$bucket|$horizonDays|$visibleOnly|'
+    return '${site.id}|${site.latitudeDeg}|${site.longitudeDeg}|'
+        '${site.elevationM}|$bucket|$horizonDays|$visibleOnly|'
         '${site.horizon?.hashCode ?? 0}|'
-        '${_value.catalog?.fetchedAtUtc.millisecondsSinceEpoch ?? 0}';
+        '${catalog?.fetchedAtUtc.millisecondsSinceEpoch ?? 0}';
   }
 }
 

@@ -6669,6 +6669,22 @@
   "@satellitesTrackLegend": {
     "description": "Short legend beneath the polar sky-track chart."
   },
+  "satellitesTrackNorth": "N",
+  "@satellitesTrackNorth": {
+    "description": "Short north cardinal label on the satellite polar sky-track chart."
+  },
+  "satellitesTrackSouth": "S",
+  "@satellitesTrackSouth": {
+    "description": "Short south cardinal label on the satellite polar sky-track chart."
+  },
+  "satellitesTrackEast": "E",
+  "@satellitesTrackEast": {
+    "description": "Short east cardinal label on the satellite polar sky-track chart."
+  },
+  "satellitesTrackWest": "W",
+  "@satellitesTrackWest": {
+    "description": "Short west cardinal label on the satellite polar sky-track chart."
+  },
   "satellitesPassDurationMinSec": "{min}m {sec}s",
   "@satellitesPassDurationMinSec": {
     "description": "Pass duration formatted as minutes and seconds.",

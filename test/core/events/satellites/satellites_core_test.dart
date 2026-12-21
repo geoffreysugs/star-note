@@ -144,16 +144,192 @@ $hstL2
         expect(all.length, greaterThan(vis.length));
         for (final SatellitePass p in vis) {
           expect(p.isVisible, isTrue);
-          expect(p.sunElevationAtPeakDeg, lessThanOrEqualTo(-6.0));
           expect(p.visibleStartUtc, isNotNull);
           expect(p.visibleEndUtc, isNotNull);
           expect(p.peakMagnitude, isNotNull);
+          // At least one sample must be simultaneously sunlit and dark enough.
+          final bool hasObservableSample = p.samples.any(
+            (SatellitePassSample s) =>
+                s.sunlit &&
+                SatelliteCoords.sunElevationDeg(taipei, s.timeUtc) <= -6.0,
+          );
+          expect(hasObservableSample, isTrue);
           // ISS visible pass magnitude should be reasonably bright (-5 to +2).
           expect(p.peakMagnitude!, inInclusiveRange(-5.5, 2.5));
           expect(p.samples.length, greaterThan(5));
         }
       },
     );
+
+    test('horizonProfile excludes visible pass when sunlit segment is obstructed and peak is in shadow', () {
+      final DateTime start = DateTime.utc(2026, 6, 14, 12);
+
+      // Find a partially sunlit night pass across ISS/CSS/HST whose sunlit
+      // samples are strictly below the shadowed peak elevation.
+      final List<Tle> candidates = <Tle>[
+        TleParser.parse(issL1, issL2, name: 'ISS (ZARYA)'),
+        TleParser.parse(cssL1, cssL2, name: 'CSS (TIANHE)'),
+        TleParser.parse(hstL1, hstL2, name: 'HST'),
+      ];
+      Tle? targetTle;
+      SatellitePass? target;
+      double maxSunlitElev = -90.0;
+      for (final Tle tle in candidates) {
+        final List<SatellitePass> all = SatellitePassPredictor.predictPasses(
+          tle,
+          taipei,
+          start,
+          horizon: const Duration(days: 15),
+          visibleOnly: false,
+        );
+        for (final SatellitePass p in all) {
+          if (p.sunElevationAtPeakDeg > -6.0) {
+            continue;
+          }
+          final List<SatellitePassSample> sunlitSamples = p.samples
+              .where((SatellitePassSample s) => s.sunlit)
+              .toList();
+          final List<SatellitePassSample> shadowSamples = p.samples
+              .where((SatellitePassSample s) => !s.sunlit)
+              .toList();
+          if (sunlitSamples.isEmpty || shadowSamples.isEmpty) {
+            continue;
+          }
+          final double topSunlit = sunlitSamples
+              .map((SatellitePassSample s) => s.elevationDeg)
+              .reduce((double a, double b) => a > b ? a : b);
+          if (p.maxElevationDeg - topSunlit >= 2.0) {
+            targetTle = tle;
+            target = p;
+            maxSunlitElev = topSunlit;
+            break;
+          }
+        }
+        if (target != null) {
+          break;
+        }
+      }
+      expect(target, isNotNull);
+
+      // Place horizon mask above all sunlit samples, but below the shadowed peak.
+      final double maskDeg = (maxSunlitElev + target!.maxElevationDeg) / 2.0;
+      expect(maskDeg, lessThan(target.maxElevationDeg));
+      final HorizonProfile mask = HorizonProfile.uniform(maskDeg);
+
+      final DateTime winStart = target.riseTimeUtc.subtract(
+        const Duration(minutes: 5),
+      );
+      const Duration winDur = Duration(minutes: 30);
+
+      final List<SatellitePass> visibleWithMask =
+          SatellitePassPredictor.predictPasses(
+            targetTle!,
+            taipei,
+            winStart,
+            horizon: winDur,
+            horizonProfile: mask,
+          );
+      expect(visibleWithMask, isEmpty);
+
+      // With visibleOnly: false, peak is above the mask so pass is still
+      // reported, but marked not visible and sunlit samples flagged obstructed.
+      final List<SatellitePass> allWithMask =
+          SatellitePassPredictor.predictPasses(
+            targetTle,
+            taipei,
+            winStart,
+            horizon: winDur,
+            visibleOnly: false,
+            horizonProfile: mask,
+          );
+      expect(allWithMask.length, 1);
+      expect(allWithMask.single.isVisible, isFalse);
+      expect(allWithMask.single.visibleStartUtc, isNull);
+      expect(allWithMask.single.peakMagnitude, isNull);
+      expect(
+        allWithMask.single.samples
+            .where((SatellitePassSample s) => s.sunlit)
+            .every((SatellitePassSample s) => s.obstructed),
+        isTrue,
+      );
+    });
+
+    test('includes twilight-straddling pass when post-peak sunlit samples cross darkness threshold', () {
+      final DateTime start = DateTime.utc(2026, 6, 14, 10);
+      final List<Tle> candidates = <Tle>[
+        TleParser.parse(issL1, issL2, name: 'ISS (ZARYA)'),
+        TleParser.parse(cssL1, cssL2, name: 'CSS (TIANHE)'),
+        TleParser.parse(hstL1, hstL2, name: 'HST'),
+      ];
+
+      // Find a pass across ISS/CSS/HST where the Sun is setting during the
+      // pass (end darker than peak) and post-peak samples are sunlit.
+      Tle? targetTle;
+      SatellitePass? target;
+      double peakSunAlt = 0;
+      double endSunAlt = 0;
+      for (final Tle tle in candidates) {
+        final List<SatellitePass> all = SatellitePassPredictor.predictPasses(
+          tle,
+          taipei,
+          start,
+          horizon: const Duration(days: 15),
+          visibleOnly: false,
+        );
+        for (final SatellitePass p in all) {
+          final List<SatellitePassSample> postPeakSunlit = p.samples
+              .where(
+                (SatellitePassSample s) =>
+                    s.sunlit && s.timeUtc.isAfter(p.maxTimeUtc),
+              )
+              .toList();
+          if (postPeakSunlit.length < 3) {
+            continue;
+          }
+          final double sunAtPeak = SatelliteCoords.sunElevationDeg(
+            taipei,
+            p.maxTimeUtc,
+          );
+          final double sunAtLast = SatelliteCoords.sunElevationDeg(
+            taipei,
+            postPeakSunlit.last.timeUtc,
+          );
+          if (sunAtPeak - sunAtLast >= 0.05) {
+            targetTle = tle;
+            target = p;
+            peakSunAlt = sunAtPeak;
+            endSunAlt = sunAtLast;
+            break;
+          }
+        }
+        if (target != null) {
+          break;
+        }
+      }
+      expect(target, isNotNull);
+
+      // Set threshold between peak Sun altitude and post-peak Sun altitude
+      // (analogous to peak at -5.5 deg and second half below -6.0 deg).
+      final double threshold = (peakSunAlt + endSunAlt) / 2.0;
+      final DateTime winStart = target!.riseTimeUtc.subtract(
+        const Duration(minutes: 5),
+      );
+      final List<SatellitePass> vis = SatellitePassPredictor.predictPasses(
+        targetTle!,
+        taipei,
+        winStart,
+        horizon: const Duration(minutes: 30),
+        maxSunElevationDeg: threshold,
+      );
+      expect(vis.length, 1);
+      expect(vis.single.isVisible, isTrue);
+      expect(vis.single.sunElevationAtPeakDeg, greaterThan(threshold));
+      expect(vis.single.visibleStartUtc, isNotNull);
+      expect(
+        vis.single.visibleStartUtc!.isAfter(vis.single.maxTimeUtc),
+        isTrue,
+      );
+    });
 
     test(
       'horizonProfile excludes passes completely below local horizon mask',

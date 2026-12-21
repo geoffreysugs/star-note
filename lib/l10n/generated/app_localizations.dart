@@ -8495,6 +8495,30 @@ abstract class AppLocalizations {
   /// **'Solid: sunlit · Dashed: in shadow'**
   String get satellitesTrackLegend;
 
+  /// Short north cardinal label on the satellite polar sky-track chart.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get satellitesTrackNorth;
+
+  /// Short south cardinal label on the satellite polar sky-track chart.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get satellitesTrackSouth;
+
+  /// Short east cardinal label on the satellite polar sky-track chart.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get satellitesTrackEast;
+
+  /// Short west cardinal label on the satellite polar sky-track chart.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get satellitesTrackWest;
+
   /// Pass duration formatted as minutes and seconds.
   ///
   /// In en, this message translates to:

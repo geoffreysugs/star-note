@@ -14,6 +14,7 @@ final class SatellitePassSample {
     required this.elevationDeg,
     required this.rangeKm,
     required this.sunlit,
+    this.obstructed = false,
   });
 
   final DateTime timeUtc;
@@ -21,6 +22,10 @@ final class SatellitePassSample {
   final double elevationDeg;
   final double rangeKm;
   final bool sunlit;
+
+  /// True when the satellite is below the observer's local [HorizonProfile]
+  /// mask at this sample's azimuth.
+  final bool obstructed;
 }
 
 /// A predicted pass of an Earth-orbiting satellite above an observer's horizon.
@@ -66,20 +71,23 @@ final class SatellitePass {
   final DateTime setTimeUtc;
   final double setAzimuthDeg;
 
-  /// Whether the pass is optically visible (satellite sunlit during at least
-  /// part of the pass while the observer's Sun is below twilight threshold).
+  /// Whether the pass is optically visible: at least one trajectory sample is
+  /// simultaneously sunlit, with the observer's Sun below the twilight
+  /// threshold, and above both the minimum elevation and local horizon mask.
   final bool isVisible;
 
-  /// First UTC timestamp during the pass when the satellite is sunlit and
-  /// above the minimum elevation (null when never sunlit during the pass).
+  /// First UTC timestamp during the pass when the satellite is simultaneously
+  /// sunlit, in dark-enough twilight/night, and unobstructed above the minimum
+  /// elevation (null when never observable during the pass).
   final DateTime? visibleStartUtc;
 
-  /// Last UTC timestamp during the pass when the satellite is sunlit and
-  /// above the minimum elevation (null when never sunlit during the pass).
+  /// Last UTC timestamp during the pass when the satellite is simultaneously
+  /// sunlit, in dark-enough twilight/night, and unobstructed above the minimum
+  /// elevation (null when never observable during the pass).
   final DateTime? visibleEndUtc;
 
-  /// Brightest estimated apparent visual magnitude during the visible portion
-  /// of the pass (null when not sunlit).
+  /// Brightest estimated apparent visual magnitude during the observable
+  /// portion of the pass (null when not observable).
   final double? peakMagnitude;
 
   /// Observer's Sun elevation at [maxTimeUtc] (deg).
@@ -345,8 +353,11 @@ abstract final class SatellitePassPredictor {
       return null;
     }
 
-    // Respect optional user horizon mask: skip passes completely obstructed at peak.
-    if (horizonProfile != null) {
+    // When non-visible passes are also requested, preserve the peak-elevation
+    // horizon mask check so passes completely below the local horizon at peak
+    // are skipped. For visibleOnly passes, obstruction is enforced per sample
+    // simultaneously with sunlight and twilight darkness below.
+    if (!visibleOnly && horizonProfile != null) {
       final double maskDeg = horizonProfile.altitudeAt(maxLook.azimuthDeg);
       if (maxLook.elevationDeg < maskDeg) {
         return null;
@@ -359,9 +370,11 @@ abstract final class SatellitePassPredictor {
       maxUtc,
       sunEci: peakSun,
     );
-    final bool skyDarkEnough = sunAltAtPeak <= maxSunElevationDeg;
 
-    // Sample the pass for trajectory plot, sunlit window, and brightest magnitude.
+    // Sample the pass for trajectory plot, observable window, and brightest
+    // magnitude. A sample is observable only when sunlit, observer twilight is
+    // dark enough, and the satellite is above both minElevationDeg and any
+    // local horizon mask at that sample's azimuth.
     final int durSec = math.max(1, setUtc.difference(riseUtc).inSeconds);
     const int sampleCount = 24;
     final List<SatellitePassSample> samples = <SatellitePassSample>[];
@@ -387,6 +400,20 @@ abstract final class SatellitePassPredictor {
         st,
         sunEci: peakSun,
       );
+      final double maskDeg = horizonProfile?.altitudeAt(look.azimuthDeg) ?? 0.0;
+      final bool obstructed =
+          horizonProfile != null && look.elevationDeg < maskDeg;
+      final double minRequiredElev = math.max(minElevationDeg, maskDeg);
+      final double sunAlt = SatelliteCoords.sunElevationDeg(
+        observer,
+        st,
+        sunEci: peakSun,
+      );
+      final bool observable =
+          sunlit &&
+          sunAlt <= maxSunElevationDeg &&
+          look.elevationDeg >= minRequiredElev;
+
       samples.add(
         SatellitePassSample(
           timeUtc: st,
@@ -394,9 +421,10 @@ abstract final class SatellitePassPredictor {
           elevationDeg: look.elevationDeg,
           rangeKm: look.rangeKm,
           sunlit: sunlit,
+          obstructed: obstructed,
         ),
       );
-      if (sunlit) {
+      if (observable) {
         visStart ??= st;
         visEnd = st;
         final double mag = SatelliteCoords.estimateVisualMagnitude(
@@ -414,7 +442,7 @@ abstract final class SatellitePassPredictor {
       }
     }
 
-    final bool isVisible = skyDarkEnough && visStart != null && visEnd != null;
+    final bool isVisible = visStart != null && visEnd != null;
     if (visibleOnly && !isVisible) {
       return null;
     }

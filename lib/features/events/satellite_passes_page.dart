@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/events/satellites/satellites.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
+import '../../core/plan/tonight_plan.dart' show CompassDirection;
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
@@ -13,6 +14,7 @@ import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart' show RedLightToggleIcon;
+import '../tonight/tonight_format.dart';
 import 'events_format.dart';
 import 'satellite_controller.dart';
 
@@ -537,7 +539,7 @@ class _SatellitePassRow extends StatelessWidget {
     final String startTime = _formatHm(displayStart, site.timeZoneId);
     final String endTime = _formatHm(displayEnd, site.timeZoneId);
     final String maxAltStr =
-        '${pass.maxElevationDeg.round()}° ${_compassDir(pass.maxAzimuthDeg)}';
+        '${pass.maxElevationDeg.round()}° ${_compassDir(pass.maxAzimuthDeg, l10n)}';
     final String? magStr = pass.peakMagnitude == null
         ? null
         : '${pass.peakMagnitude!.toStringAsFixed(1)} mag';
@@ -660,14 +662,14 @@ class _PassDetailPanel extends StatelessWidget {
           label: l10n.satellitesDetailRise,
           value:
               '${_formatHms(pass.riseTimeUtc, site.timeZoneId)} · '
-              '${pass.riseAzimuthDeg.round()}° ${_compassDir(pass.riseAzimuthDeg)}',
+              '${pass.riseAzimuthDeg.round()}° ${_compassDir(pass.riseAzimuthDeg, l10n)}',
         ),
         const SizedBox(height: 4),
         _DetailLine(
           label: l10n.satellitesDetailMax,
           value:
               '${_formatHms(pass.maxTimeUtc, site.timeZoneId)} · '
-              '${pass.maxElevationDeg.toStringAsFixed(1)}° ${_compassDir(pass.maxAzimuthDeg)} · '
+              '${pass.maxElevationDeg.toStringAsFixed(1)}° ${_compassDir(pass.maxAzimuthDeg, l10n)} · '
               '${l10n.satellitesDetailRange(pass.maxRangeKm.round())}',
         ),
         const SizedBox(height: 4),
@@ -675,7 +677,7 @@ class _PassDetailPanel extends StatelessWidget {
           label: l10n.satellitesDetailSet,
           value:
               '${_formatHms(pass.setTimeUtc, site.timeZoneId)} · '
-              '${pass.setAzimuthDeg.round()}° ${_compassDir(pass.setAzimuthDeg)}',
+              '${pass.setAzimuthDeg.round()}° ${_compassDir(pass.setAzimuthDeg, l10n)}',
         ),
         const SizedBox(height: 4),
         _DetailLine(label: l10n.satellitesDetailDuration, value: durLabel),
@@ -709,6 +711,10 @@ class _PassDetailPanel extends StatelessWidget {
               samples: pass.samples,
               palette: p,
               labelStyle: sn.figures(size: 10).copyWith(color: p.muted),
+              northLabel: l10n.satellitesTrackNorth,
+              southLabel: l10n.satellitesTrackSouth,
+              eastLabel: l10n.satellitesTrackEast,
+              westLabel: l10n.satellitesTrackWest,
             ),
           ),
         ),
@@ -812,11 +818,19 @@ class _PolarPassTrackPainter extends CustomPainter {
     required this.samples,
     required this.palette,
     required this.labelStyle,
+    required this.northLabel,
+    required this.southLabel,
+    required this.eastLabel,
+    required this.westLabel,
   });
 
   final List<SatellitePassSample> samples;
   final Palette palette;
   final TextStyle labelStyle;
+  final String northLabel;
+  final String southLabel;
+  final String eastLabel;
+  final String westLabel;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -849,10 +863,10 @@ class _PolarPassTrackPainter extends CustomPainter {
     );
 
     // Cardinal ticks (N top, E left, S bottom, W right — looking up at the sky).
-    _drawLabel(canvas, 'N', Offset(center.dx, center.dy - radius - 8));
-    _drawLabel(canvas, 'S', Offset(center.dx, center.dy + radius + 8));
-    _drawLabel(canvas, 'E', Offset(center.dx - radius - 8, center.dy));
-    _drawLabel(canvas, 'W', Offset(center.dx + radius + 8, center.dy));
+    _drawLabel(canvas, northLabel, Offset(center.dx, center.dy - radius - 8));
+    _drawLabel(canvas, southLabel, Offset(center.dx, center.dy + radius + 8));
+    _drawLabel(canvas, eastLabel, Offset(center.dx - radius - 8, center.dy));
+    _drawLabel(canvas, westLabel, Offset(center.dx + radius + 8, center.dy));
 
     if (samples.length < 2) {
       return;
@@ -891,10 +905,13 @@ class _PolarPassTrackPainter extends CustomPainter {
     for (int i = 0; i < samples.length - 1; i++) {
       final Offset a = project(samples[i]);
       final Offset b = project(samples[i + 1]);
-      if (samples[i].sunlit || samples[i + 1].sunlit) {
+      final bool segVisible =
+          (samples[i].sunlit && !samples[i].obstructed) ||
+          (samples[i + 1].sunlit && !samples[i + 1].obstructed);
+      if (segVisible) {
         canvas.drawLine(a, b, sunlitPaint);
       } else {
-        // Dashed segment for eclipsed portion.
+        // Dashed segment for eclipsed or horizon-obstructed portion.
         final Offset mid = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
         canvas.drawLine(a, mid, shadowPaint);
       }
@@ -940,7 +957,12 @@ class _PolarPassTrackPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PolarPassTrackPainter oldDelegate) =>
-      oldDelegate.samples != samples || oldDelegate.palette != palette;
+      oldDelegate.samples != samples ||
+      oldDelegate.palette != palette ||
+      oldDelegate.northLabel != northLabel ||
+      oldDelegate.southLabel != southLabel ||
+      oldDelegate.eastLabel != eastLabel ||
+      oldDelegate.westLabel != westLabel;
 }
 
 class _OfflineEmptyView extends StatelessWidget {
@@ -1037,25 +1059,5 @@ String _formatHms(DateTime utc, String timeZoneId) {
       '${local.second.toString().padLeft(2, '0')}';
 }
 
-String _compassDir(double azDeg) {
-  const List<String> dirs = <String>[
-    'N',
-    'NNE',
-    'NE',
-    'ENE',
-    'E',
-    'ESE',
-    'SE',
-    'SSE',
-    'S',
-    'SSW',
-    'SW',
-    'WSW',
-    'W',
-    'WNW',
-    'NW',
-    'NNW',
-  ];
-  final double norm = ((azDeg % 360.0) + 360.0) % 360.0;
-  return dirs[((norm + 11.25) / 22.5).floor() % 16];
-}
+String _compassDir(double azDeg, AppLocalizations l10n) =>
+    TonightFormat.compassLabel(CompassDirection.fromAzimuth(azDeg), l10n);

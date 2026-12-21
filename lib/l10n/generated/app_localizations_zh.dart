@@ -4635,6 +4635,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
 
   @override
+  String get satellitesTrackNorth => '北';
+
+  @override
+  String get satellitesTrackSouth => '南';
+
+  @override
+  String get satellitesTrackEast => '東';
+
+  @override
+  String get satellitesTrackWest => '西';
+
+  @override
   String satellitesPassDurationMinSec(int min, int sec) {
     return '$min 分 $sec 秒';
   }
@@ -9268,6 +9280,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
+
+  @override
+  String get satellitesTrackNorth => '北';
+
+  @override
+  String get satellitesTrackSouth => '南';
+
+  @override
+  String get satellitesTrackEast => '東';
+
+  @override
+  String get satellitesTrackWest => '西';
 
   @override
   String satellitesPassDurationMinSec(int min, int sec) {

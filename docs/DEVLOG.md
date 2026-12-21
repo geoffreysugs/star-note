@@ -2,6 +2,21 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 3feebfb（T5.3 人造衛星過境：逐點可見與地平線遮蔽、長駐會期 TLE 自動更新、方位與極座標圖在地化）
+- **問題 1（中）逐樣本同時驗證日照、暮光與地平線遮蔽**：
+  - `lib/core/events/satellites/satellite_pass.dart`：`SatellitePassSample` 新增 `obstructed`（預設 `false`）；`_buildPass` 改於每個取樣點同時檢查 `sunlit`、`sunElevationDeg <= maxSunElevationDeg` 與 `elevationDeg >= max(minElevationDeg, horizonMask)`，僅由 `observable` 樣本計算 `visibleStartUtc`／`visibleEndUtc`／`peakMagnitude`，並以 `visStart != null && visEnd != null` 決定 `isVisible`；`visibleOnly == false` 時保留最高點遮蔽檢查。
+  - `lib/features/events/satellite_passes_page.dart`：極座標軌跡圖對被地平線遮蔽的樣本段亦以虛線淡色繪製。
+  - 同步更新 `docs/data/SATELLITES.md` §3、§4；`test/core/events/satellites/satellites_core_test.dart` 補齊「日照段全遭遮蔽且最高點在地影」與「最高點於亮暮光但後半段日照跨入暗夜」兩項案例。
+- **問題 2（中）長駐會期自動刷新 TLE、地點座標變更即時失效與 isolate 失敗復原**：
+  - `lib/features/events/satellite_controller.dart`：`ensureLoaded` 檢查 `nowUtc - catalog.fetchedAtUtc >= _service.cacheTtl` 以自動重抓過期快取；`_requestKey` 納入 `latitudeDeg`/`longitudeDeg`/`elevationM` 且於抓取後更新 `computedKey`；`_passCompute` 改以 `try/catch` 保護，失敗時重置 `computingPasses: false` 並保留舊結果。
+  - `test/features/events/satellite_passes_page_test.dart` 補齊 7 小時後自動刷新、同 ID 改座標立即重算、isolate 拋錯復原 3 項測試。
+- **問題 3（低）方位與極座標圖方向標示完整在地化**：
+  - `lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 新增 `satellitesTrackNorth`/`South`/`East`/`West`（北／南／東／西，N／S／E／W）並重跑 `flutter gen-l10n`。
+  - `lib/features/events/satellite_passes_page.dart`：`_compassDir` 改用 `TonightFormat.compassLabel(CompassDirection.fromAzimuth(az), l10n)`；`_PolarPassTrackPainter` 改接收 l10n 方向標籤並納入 `shouldRepaint`。
+  - `test/features/events/satellite_passes_page_test.dart` 補齊繁中介面不含 `SW`/`NW`/`NE`/`NNE` 縮寫且顯示中文方位之斷言。
+- **驗證**：`flutter gen-l10n`、`dart format`、`flutter analyze` 0 問題、目標測試 `test/core/events/satellites/` 與 `test/features/events/satellite_passes_page_test.dart` 25/25 全過、全套件 `flutter test` 1186/1186 全過、`flutter build windows --debug` 成功。
+- **待注意**：本次修正涉及過境可見判定演算法，已於 `QUEUE.md` 標記 `[important]`。下一個主線任務為 `T5.4` 彗星與小行星。
+
 ## 2026-12-21 — T5.3 人造衛星過境（純 Dart SGP4、CelesTrak TLE 快取與極座標天空軌跡過境預報）
 - **核心軌道與過境引擎（`lib/core/events/satellites/`）**：
   - `tle.dart`：實作 `Tle`、`TleParser`（支援 2LE/3LE、modulo-10 校驗碼、NORAD 編號一致性、隱含小數指數欄位與 1957–2056 曆元換算）及 `BrightSatelliteCatalog`（內建 ISS、天宮 CSS、哈伯與常見亮衛星標準視星等）。

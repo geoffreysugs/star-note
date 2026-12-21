@@ -489,4 +489,203 @@ void main() {
     }
     expect(badPixels, 0, reason: 'Red-light mode must have zero G/B pixels');
   });
+
+  testWidgets(
+    'Traditional Chinese detail view uses localized compass directions, not Latin abbreviations',
+    (WidgetTester tester) async {
+      final SiteController sites = await _loadedSites();
+      final SatelliteController satCtrl = _makeController(
+        fetchedAtUtc: DateTime.utc(2026, 6, 15, 9),
+      );
+      addTearDown(() {
+        sites.dispose();
+        satCtrl.dispose();
+      });
+
+      await tester.pumpWidget(
+        StarNoteApp(
+          localeController: LocaleController(const Locale('zh', 'TW')),
+          siteController: sites,
+          satelliteController: satCtrl,
+          home: SatellitePassesPage(now: DateTime.utc(2026, 6, 15, 10)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('ISS (ZARYA)'));
+      await tester.pumpAndSettle();
+
+      // ISS sample azimuths are 225° (西南方), 315° (西北方, shown in both row & detail), 45° (東北方).
+      expect(find.textContaining('西南方'), findsOneWidget);
+      expect(find.textContaining('西北方'), findsNWidgets(2));
+      expect(find.textContaining('東北方'), findsOneWidget);
+      expect(find.textContaining('225° SW'), findsNothing);
+      expect(find.textContaining('315° NW'), findsNothing);
+      expect(find.textContaining('45° NE'), findsNothing);
+      expect(find.textContaining('NNE'), findsNothing);
+    },
+  );
+
+  group('SatelliteController lifecycle & error resilience', () {
+    test(
+      'auto-refreshes TLEs after cacheTtl expires during long-running session',
+      () async {
+        int httpCalls = 0;
+        DateTime now = DateTime.utc(2026, 6, 15, 10);
+
+        Future<HttpReply> fakeGet(Uri uri, Map<String, String> headers) async {
+          httpCalls += 1;
+          return (
+            status: 200,
+            body: 'ISS (ZARYA)\n${_issTle.line1}\n${_issTle.line2}\n',
+          );
+        }
+
+        final SatelliteController ctrl = SatelliteController(
+          service: CelesTrakService(
+            get: fakeGet,
+            cacheStore: MemoryTleCacheStore(),
+            clock: () => now,
+          ),
+          passCompute: ({
+            required List<Tle> catalog,
+            required Observer observer,
+            required DateTime fromUtc,
+            required Duration horizon,
+            required bool visibleOnly,
+            HorizonProfile? horizonProfile,
+          }) async => _samplePasses(),
+        );
+        addTearDown(ctrl.dispose);
+
+        await ctrl.ensureLoaded(
+          site: _taipei,
+          nowUtc: now,
+          horizonDays: 3,
+          visibleOnly: true,
+        );
+        expect(httpCalls, 2);
+        expect(ctrl.value.catalog!.fetchedAtUtc, now);
+
+        // 1 hour later (within 6h TTL): no network call.
+        now = now.add(const Duration(hours: 1));
+        await ctrl.ensureLoaded(
+          site: _taipei,
+          nowUtc: now,
+          horizonDays: 3,
+          visibleOnly: true,
+        );
+        expect(httpCalls, 2);
+
+        // 7 hours after initial fetch (> 6h TTL): automatically refreshes.
+        now = now.add(const Duration(hours: 6));
+        await ctrl.ensureLoaded(
+          site: _taipei,
+          nowUtc: now,
+          horizonDays: 3,
+          visibleOnly: true,
+        );
+        expect(httpCalls, 4);
+        expect(ctrl.value.catalog!.fetchedAtUtc, now);
+      },
+    );
+
+    test('recomputes immediately when site coordinates change within same time bucket', () async {
+      int computeCalls = 0;
+      final DateTime now = DateTime.utc(2026, 6, 15, 10);
+      final SatelliteController ctrl = SatelliteController(
+        service: CelesTrakService(
+          cacheStore: MemoryTleCacheStore(
+            TleCatalog(fetchedAtUtc: now, satellites: <Tle>[_issTle]),
+          ),
+          clock: () => now,
+        ),
+        passCompute:
+            ({
+              required List<Tle> catalog,
+              required Observer observer,
+              required DateTime fromUtc,
+              required Duration horizon,
+              required bool visibleOnly,
+              HorizonProfile? horizonProfile,
+            }) async {
+              computeCalls += 1;
+              return _samplePasses();
+            },
+      );
+      addTearDown(ctrl.dispose);
+
+      await ctrl.ensureLoaded(
+        site: _taipei,
+        nowUtc: now,
+        horizonDays: 3,
+        visibleOnly: true,
+      );
+      expect(computeCalls, 1);
+
+      // Same site id and timestamp, different coordinates -> must recompute.
+      final ObservingSite moved = ObservingSite(
+        id: _taipei.id,
+        name: _taipei.name,
+        latitudeDeg: 24.1477,
+        longitudeDeg: 120.6736,
+        elevationM: 100,
+        timeZoneId: _taipei.timeZoneId,
+      );
+      await ctrl.ensureLoaded(
+        site: moved,
+        nowUtc: now,
+        horizonDays: 3,
+        visibleOnly: true,
+      );
+      expect(computeCalls, 2);
+    });
+
+    test('recovers computingPasses flag and preserves previous passes when isolate throws', () async {
+      bool shouldThrow = false;
+      final DateTime now = DateTime.utc(2026, 6, 15, 10);
+      final SatelliteController ctrl = SatelliteController(
+        service: CelesTrakService(
+          cacheStore: MemoryTleCacheStore(
+            TleCatalog(fetchedAtUtc: now, satellites: <Tle>[_issTle]),
+          ),
+          clock: () => now,
+        ),
+        passCompute:
+            ({
+              required List<Tle> catalog,
+              required Observer observer,
+              required DateTime fromUtc,
+              required Duration horizon,
+              required bool visibleOnly,
+              HorizonProfile? horizonProfile,
+            }) async {
+              if (shouldThrow) {
+                throw StateError('simulated isolate failure');
+              }
+              return _samplePasses();
+            },
+      );
+      addTearDown(ctrl.dispose);
+
+      await ctrl.ensureLoaded(
+        site: _taipei,
+        nowUtc: now,
+        horizonDays: 3,
+        visibleOnly: true,
+      );
+      expect(ctrl.value.passes.length, 2);
+      expect(ctrl.value.computingPasses, isFalse);
+
+      shouldThrow = true;
+      await ctrl.ensureLoaded(
+        site: _taipei,
+        nowUtc: now,
+        horizonDays: 7,
+        visibleOnly: true,
+      );
+      expect(ctrl.value.computingPasses, isFalse);
+      expect(ctrl.value.passes.length, 2);
+    });
+  });
 }
