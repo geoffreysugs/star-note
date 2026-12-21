@@ -172,3 +172,4 @@
 - [x] cd141c5 處理審查 8273950（`TonightPage._syncReminders` 接線 `dispatchDueNotifications`、`ReminderController` 防重入與 `dispose` 保護、`ReminderEventKind.needsSolarSafety` 與 3 項併發／元件測試） → 2026-12-21-cd141c5.md
 - [x] 3b182fc 處理審查 9961af6（`SyncController.syncNow` 於同步開始前即記錄並持久化 `local.sync.owner_uid_v1`，防止首次同步中途失敗跨帳號洩漏與重試重複提示） [important] → 2026-12-21-3b182fc.md
 - [x] dc51ea8 T3.8c 自動同步（啟動、回前景、本機變更 30 秒 debounce、nextRetryAt 到期自動重試，非 force 遵守退避與跨帳號合併確認） [important] → 2026-12-21-dc51ea8.md
+- [ ] 84fb0be 審查 dc51ea8 修正（隱私說明補列 firestore.googleapis.com 與帳號頁自動同步提示、onAppResumed 2 分鐘節流、OAuth 測試競態） [important]
