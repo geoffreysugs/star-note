@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/equipment/equipment_store.dart';
+import 'core/events/minor_bodies/minor_bodies.dart';
 import 'core/events/satellites/satellites.dart';
 import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
@@ -21,6 +22,7 @@ import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/events/minor_body_controller.dart';
 import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
@@ -124,6 +126,25 @@ Future<void> main() async {
           : FileTleCacheStore(satelliteCacheDir),
     ),
   );
+  final Directory? minorBodyCacheDir = tileCacheDir != null
+      ? Directory(
+          '${tileCacheDir.parent.path}${Platform.pathSeparator}mpc_cache',
+        )
+      : (storageDir == null
+            ? null
+            : Directory(
+                '${storageDir.path}${Platform.pathSeparator}mpc_cache',
+              ));
+  final MinorBodyController minorBodies = MinorBodyController(
+    service: MpcService(
+      cacheStore: minorBodyCacheDir == null
+          ? MemoryMpcCacheStore()
+          : FileMpcCacheStore(minorBodyCacheDir),
+    ),
+    preferences: userDb == null
+        ? MemoryPreferenceStore()
+        : DatabasePreferenceStore(userDb),
+  );
   final SolarController solar = SolarController(
     safetyStore: storageDir == null
         ? MemorySolarSafetyStore()
@@ -188,6 +209,11 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved AI key status not loaded: $e');
   }
+  try {
+    await minorBodies.loadPinned();
+  } on Object catch (e) {
+    debugPrint('Saved pinned minor bodies not loaded: $e');
+  }
   // Silent, throttled startup check; does nothing when unconfigured or offline.
   unawaited(update.checkOnStartup());
   runApp(
@@ -203,6 +229,7 @@ Future<void> main() async {
       reminderController: reminders,
       aiController: ai,
       satelliteController: satellites,
+      minorBodyController: minorBodies,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

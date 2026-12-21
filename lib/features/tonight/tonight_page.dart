@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/astro/types.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/events/minor_bodies/minor_bodies.dart';
 import '../../core/export/export.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
@@ -24,6 +25,7 @@ import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/equipment_presets_l10n.dart';
 import '../equipment/setup_wizard_page.dart';
+import '../events/minor_body_controller.dart';
 import '../journal/journal_controller.dart';
 import '../journal/journal_editor_page.dart';
 import '../journal/journal_format.dart';
@@ -96,6 +98,7 @@ class _TonightPageState extends State<TonightPage> {
   EquipmentController? _equipment;
   DisplayController? _display;
   ReminderController? _reminders;
+  MinorBodyController? _minorBodies;
   TonightPlan? _reminderPlan;
   String? _reminderPlanSiteId;
   String? _solarEventsCacheKey;
@@ -114,6 +117,9 @@ class _TonightPageState extends State<TonightPage> {
     final SiteController nextSites = LocationScope.of(context).sites;
     final EquipmentController nextEquipment = EquipmentScope.of(context);
     final DisplayController? nextDisplay = DisplayScope.maybeOf(context);
+    final MinorBodyController? nextMinorBodies = MinorBodyScope.maybeOf(
+      context,
+    );
     _reminders = ReminderScope.maybeRead(context);
 
     if (_sites != nextSites) {
@@ -131,6 +137,11 @@ class _TonightPageState extends State<TonightPage> {
       _display = nextDisplay;
       _display?.addListener(_onInputsChanged);
     }
+    if (_minorBodies != nextMinorBodies) {
+      _minorBodies?.removeListener(_onInputsChanged);
+      _minorBodies = nextMinorBodies;
+      _minorBodies?.addListener(_onInputsChanged);
+    }
     _syncPlan();
     _scheduleReminderSync();
   }
@@ -141,6 +152,7 @@ class _TonightPageState extends State<TonightPage> {
     _sites?.removeListener(_onInputsChanged);
     _equipment?.removeListener(_onInputsChanged);
     _display?.removeListener(_onInputsChanged);
+    _minorBodies?.removeListener(_onInputsChanged);
     if (_ownsController) {
       _controller.dispose();
     }
@@ -267,11 +279,14 @@ class _TonightPageState extends State<TonightPage> {
       return;
     }
     final bool weatherEnabled = _display?.value.weatherForecastEnabled ?? true;
+    final List<MinorBodyEntry> pinnedMinorBodies =
+        _minorBodies?.value.pinnedBodies ?? const <MinorBodyEntry>[];
     unawaited(
       _controller.syncInputs(
         site: site,
         instrument: eq.activeInstrument,
         weatherEnabled: weatherEnabled,
+        minorBodies: pinnedMinorBodies,
       ),
     );
   }

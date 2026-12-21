@@ -4650,6 +4650,145 @@ class AppLocalizationsZh extends AppLocalizations {
   String satellitesPassDurationMinSec(int min, int sec) {
     return '$min 分 $sec 秒';
   }
+
+  @override
+  String get targetTypeComet => '彗星';
+
+  @override
+  String get targetTypeAsteroid => '小行星';
+
+  @override
+  String get minorBodiesPageTitle => '彗星與小行星';
+
+  @override
+  String get minorBodiesEntryTitle => '彗星與小行星';
+
+  @override
+  String get minorBodiesEntrySubtitle =>
+      '依小行星中心（MPC）軌道根數本機推算位置與預估亮度，可加入今晚觀測清單。';
+
+  @override
+  String get minorBodiesEntryAction => '查看彗星與小行星';
+
+  @override
+  String get minorBodiesRefreshTooltip => '更新 MPC 軌道資料';
+
+  @override
+  String minorBodiesSourceAttribution(int comets, int asteroids) {
+    return '軌道來源：Minor Planet Center · $comets 顆彗星、$asteroids 顆小行星';
+  }
+
+  @override
+  String minorBodiesUpdatedAt(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String get minorBodiesBadgeCached => '本機快取';
+
+  @override
+  String get minorBodiesBadgeOfflineCache => '離線快取';
+
+  @override
+  String get minorBodiesBadgeRateLimited => '2 小時內已更新';
+
+  @override
+  String minorBodiesStaleWarning(int days) {
+    return '軌道資料已超過 $days 天，彗星位置與預估亮度可能偏差，連網後建議更新。';
+  }
+
+  @override
+  String get minorBodiesFilterAll => '全部';
+
+  @override
+  String get minorBodiesFilterComets => '彗星';
+
+  @override
+  String get minorBodiesFilterAsteroids => '小行星';
+
+  @override
+  String minorBodiesFilterPinned(int count) {
+    return '已加入清單 ($count)';
+  }
+
+  @override
+  String minorBodiesMagLimit(int mag) {
+    return '≤ $mag 等';
+  }
+
+  @override
+  String get minorBodiesAboveHorizonToggle => '僅顯示今晚地平線以上';
+
+  @override
+  String get minorBodiesLoadingElements => '正在下載 MPC 軌道資料...';
+
+  @override
+  String get minorBodiesComputing => '正在推算今晚位置與亮度...';
+
+  @override
+  String get minorBodiesOfflineEmptyTitle => '尚未下載軌道資料';
+
+  @override
+  String get minorBodiesOfflineEmptyBody =>
+      '連網一次下載小行星中心（MPC）的彗星與亮小行星軌道根數後，即可離線推算位置與亮度。';
+
+  @override
+  String get minorBodiesRetry => '重新嘗試';
+
+  @override
+  String get minorBodiesEmpty => '今晚沒有符合篩選條件的彗星或小行星，可放寬星等上限或關閉「僅顯示今晚地平線以上」。';
+
+  @override
+  String get minorBodiesAddToList => '加入清單';
+
+  @override
+  String get minorBodiesInList => '已在清單';
+
+  @override
+  String get minorBodiesBelowHorizonBadge => '地平線以下';
+
+  @override
+  String minorBodiesNearSunWarning(int deg) {
+    return '距太陽僅 $deg°，切勿在無合格太陽濾鏡下以望遠鏡或雙筒在太陽附近搜尋。';
+  }
+
+  @override
+  String minorBodiesPeakSummary(int alt, String dir, String time) {
+    return '最高 $alt° $dir · $time';
+  }
+
+  @override
+  String minorBodiesVisibleHours(String hours) {
+    return '高於 10° 約 $hours 小時';
+  }
+
+  @override
+  String get minorBodiesDetailRaDec => 'J2000 赤經／赤緯';
+
+  @override
+  String get minorBodiesDetailHelio => '日心距 (r)';
+
+  @override
+  String get minorBodiesDetailGeo => '地心距 (Δ)';
+
+  @override
+  String get minorBodiesDetailElongation => '距角';
+
+  @override
+  String get minorBodiesDetailPhase => '相位角';
+
+  @override
+  String get minorBodiesDetailEccentricity => '離心率 (e)';
+
+  @override
+  String minorBodiesDetailAu(String au) {
+    return '$au AU';
+  }
+
+  @override
+  String minorBodiesDetailDeg(String deg) {
+    return '$deg°';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9296,5 +9435,144 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String satellitesPassDurationMinSec(int min, int sec) {
     return '$min 分 $sec 秒';
+  }
+
+  @override
+  String get targetTypeComet => '彗星';
+
+  @override
+  String get targetTypeAsteroid => '小行星';
+
+  @override
+  String get minorBodiesPageTitle => '彗星與小行星';
+
+  @override
+  String get minorBodiesEntryTitle => '彗星與小行星';
+
+  @override
+  String get minorBodiesEntrySubtitle =>
+      '依小行星中心（MPC）軌道根數本機推算位置與預估亮度，可加入今晚觀測清單。';
+
+  @override
+  String get minorBodiesEntryAction => '查看彗星與小行星';
+
+  @override
+  String get minorBodiesRefreshTooltip => '更新 MPC 軌道資料';
+
+  @override
+  String minorBodiesSourceAttribution(int comets, int asteroids) {
+    return '軌道來源：Minor Planet Center · $comets 顆彗星、$asteroids 顆小行星';
+  }
+
+  @override
+  String minorBodiesUpdatedAt(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String get minorBodiesBadgeCached => '本機快取';
+
+  @override
+  String get minorBodiesBadgeOfflineCache => '離線快取';
+
+  @override
+  String get minorBodiesBadgeRateLimited => '2 小時內已更新';
+
+  @override
+  String minorBodiesStaleWarning(int days) {
+    return '軌道資料已超過 $days 天，彗星位置與預估亮度可能偏差，連網後建議更新。';
+  }
+
+  @override
+  String get minorBodiesFilterAll => '全部';
+
+  @override
+  String get minorBodiesFilterComets => '彗星';
+
+  @override
+  String get minorBodiesFilterAsteroids => '小行星';
+
+  @override
+  String minorBodiesFilterPinned(int count) {
+    return '已加入清單 ($count)';
+  }
+
+  @override
+  String minorBodiesMagLimit(int mag) {
+    return '≤ $mag 等';
+  }
+
+  @override
+  String get minorBodiesAboveHorizonToggle => '僅顯示今晚地平線以上';
+
+  @override
+  String get minorBodiesLoadingElements => '正在下載 MPC 軌道資料...';
+
+  @override
+  String get minorBodiesComputing => '正在推算今晚位置與亮度...';
+
+  @override
+  String get minorBodiesOfflineEmptyTitle => '尚未下載軌道資料';
+
+  @override
+  String get minorBodiesOfflineEmptyBody =>
+      '連網一次下載小行星中心（MPC）的彗星與亮小行星軌道根數後，即可離線推算位置與亮度。';
+
+  @override
+  String get minorBodiesRetry => '重新嘗試';
+
+  @override
+  String get minorBodiesEmpty => '今晚沒有符合篩選條件的彗星或小行星，可放寬星等上限或關閉「僅顯示今晚地平線以上」。';
+
+  @override
+  String get minorBodiesAddToList => '加入清單';
+
+  @override
+  String get minorBodiesInList => '已在清單';
+
+  @override
+  String get minorBodiesBelowHorizonBadge => '地平線以下';
+
+  @override
+  String minorBodiesNearSunWarning(int deg) {
+    return '距太陽僅 $deg°，切勿在無合格太陽濾鏡下以望遠鏡或雙筒在太陽附近搜尋。';
+  }
+
+  @override
+  String minorBodiesPeakSummary(int alt, String dir, String time) {
+    return '最高 $alt° $dir · $time';
+  }
+
+  @override
+  String minorBodiesVisibleHours(String hours) {
+    return '高於 10° 約 $hours 小時';
+  }
+
+  @override
+  String get minorBodiesDetailRaDec => 'J2000 赤經／赤緯';
+
+  @override
+  String get minorBodiesDetailHelio => '日心距 (r)';
+
+  @override
+  String get minorBodiesDetailGeo => '地心距 (Δ)';
+
+  @override
+  String get minorBodiesDetailElongation => '距角';
+
+  @override
+  String get minorBodiesDetailPhase => '相位角';
+
+  @override
+  String get minorBodiesDetailEccentricity => '離心率 (e)';
+
+  @override
+  String minorBodiesDetailAu(String au) {
+    return '$au AU';
+  }
+
+  @override
+  String minorBodiesDetailDeg(String deg) {
+    return '$deg°';
   }
 }

@@ -8524,6 +8524,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{min}m {sec}s'**
   String satellitesPassDurationMinSec(int min, int sec);
+
+  /// Object type label for a comet.
+  ///
+  /// In en, this message translates to:
+  /// **'Comet'**
+  String get targetTypeComet;
+
+  /// Object type label for an asteroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Asteroid'**
+  String get targetTypeAsteroid;
+
+  /// Title of the comets and asteroids ephemeris screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Comets & asteroids'**
+  String get minorBodiesPageTitle;
+
+  /// Entry row title on the Events page for comets and asteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'Comets & asteroids'**
+  String get minorBodiesEntryTitle;
+
+  /// Entry row subtitle on the Events page for comets and asteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'Local positions and estimated brightness from Minor Planet Center elements; pin targets to tonight\'s list.'**
+  String get minorBodiesEntrySubtitle;
+
+  /// Action button on the Events page to open comets and asteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'View minor bodies'**
+  String get minorBodiesEntryAction;
+
+  /// Tooltip for refreshing MPC orbital elements.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh MPC elements'**
+  String get minorBodiesRefreshTooltip;
+
+  /// Attribution and counts for cached MPC orbital elements.
+  ///
+  /// In en, this message translates to:
+  /// **'Elements: Minor Planet Center · {comets} comets, {asteroids} asteroids'**
+  String minorBodiesSourceAttribution(int comets, int asteroids);
+
+  /// Timestamp of the loaded MPC orbital elements.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String minorBodiesUpdatedAt(String time);
+
+  /// Tag indicating fresh local MPC cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached'**
+  String get minorBodiesBadgeCached;
+
+  /// Tag indicating older cached MPC elements shown offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline cache'**
+  String get minorBodiesBadgeOfflineCache;
+
+  /// Tag indicating manual MPC refresh was throttled.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated within 2 h'**
+  String get minorBodiesBadgeRateLimited;
+
+  /// Warning when cached MPC elements are older than 30 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements are {days} days old. Comet positions and brightness estimates may drift; refresh when online.'**
+  String minorBodiesStaleWarning(int days);
+
+  /// Filter chip showing both comets and asteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get minorBodiesFilterAll;
+
+  /// Filter chip showing comets only.
+  ///
+  /// In en, this message translates to:
+  /// **'Comets'**
+  String get minorBodiesFilterComets;
+
+  /// Filter chip showing asteroids only.
+  ///
+  /// In en, this message translates to:
+  /// **'Asteroids'**
+  String get minorBodiesFilterAsteroids;
+
+  /// Filter chip showing minor bodies pinned to tonight's observing list.
+  ///
+  /// In en, this message translates to:
+  /// **'In list ({count})'**
+  String minorBodiesFilterPinned(int count);
+
+  /// Magnitude cutoff chip label.
+  ///
+  /// In en, this message translates to:
+  /// **'≤ {mag} mag'**
+  String minorBodiesMagLimit(int mag);
+
+  /// Switch to hide comets and asteroids that stay below the local horizon.
+  ///
+  /// In en, this message translates to:
+  /// **'Above horizon tonight'**
+  String get minorBodiesAboveHorizonToggle;
+
+  /// Loading status while fetching MPC feeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading MPC orbital elements...'**
+  String get minorBodiesLoadingElements;
+
+  /// Loading status while computing ephemerides in a background isolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing tonight\'s positions and brightness...'**
+  String get minorBodiesComputing;
+
+  /// Empty state heading when offline with no local MPC cache.
+  ///
+  /// In en, this message translates to:
+  /// **'No orbital elements cached'**
+  String get minorBodiesOfflineEmptyTitle;
+
+  /// Empty state body when offline with no local MPC cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect once to download Minor Planet Center comet and bright asteroid elements; ephemerides are then computed offline.'**
+  String get minorBodiesOfflineEmptyBody;
+
+  /// Retry button on the comets and asteroids screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get minorBodiesRetry;
+
+  /// Empty state message when the filter yields no minor bodies.
+  ///
+  /// In en, this message translates to:
+  /// **'No comets or asteroids match this filter tonight. Try raising the magnitude limit or showing targets below the horizon.'**
+  String get minorBodiesEmpty;
+
+  /// Button to pin a comet or asteroid into tonight's observing list.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to list'**
+  String get minorBodiesAddToList;
+
+  /// Button state indicating the comet or asteroid is pinned in tonight's observing list.
+  ///
+  /// In en, this message translates to:
+  /// **'In list'**
+  String get minorBodiesInList;
+
+  /// Badge when a minor body does not clear the local horizon tonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Below horizon'**
+  String get minorBodiesBelowHorizonBadge;
+
+  /// Solar safety warning for comets or asteroids with solar elongation under 20 degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {deg}° of the Sun. Never sweep near the Sun with unfiltered optics.'**
+  String minorBodiesNearSunWarning(int deg);
+
+  /// Summary of peak altitude, compass direction, and local time for a minor body.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak {alt}° {dir} at {time}'**
+  String minorBodiesPeakSummary(int alt, String dir, String time);
+
+  /// Duration a minor body stays above 10 degrees and local horizon obstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h above 10°'**
+  String minorBodiesVisibleHours(String hours);
+
+  /// Label for J2000 equatorial coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'J2000 RA / Dec'**
+  String get minorBodiesDetailRaDec;
+
+  /// Label for heliocentric distance in AU.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun dist (r)'**
+  String get minorBodiesDetailHelio;
+
+  /// Label for geocentric/topocentric distance in AU.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth dist (Δ)'**
+  String get minorBodiesDetailGeo;
+
+  /// Label for solar elongation angle.
+  ///
+  /// In en, this message translates to:
+  /// **'Elongation'**
+  String get minorBodiesDetailElongation;
+
+  /// Label for Sun-body-observer phase angle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase angle'**
+  String get minorBodiesDetailPhase;
+
+  /// Label for orbital eccentricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Eccentricity (e)'**
+  String get minorBodiesDetailEccentricity;
+
+  /// Distance formatted in astronomical units.
+  ///
+  /// In en, this message translates to:
+  /// **'{au} AU'**
+  String minorBodiesDetailAu(String au);
+
+  /// Angle formatted in degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{deg}°'**
+  String minorBodiesDetailDeg(String deg);
 }
 
 class _AppLocalizationsDelegate

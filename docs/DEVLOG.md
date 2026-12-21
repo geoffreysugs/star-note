@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.4 彗星與小行星（MPC 軌道根數下載與快取、純 Dart 克卜勒曆書與亮度模型、加入今晚觀測清單）
+- **核心軌道與曆書引擎（`lib/core/events/minor_bodies/`）**：
+  - `mpc_elements.dart`：定義 `CometElements`、`AsteroidElements`、`MinorBodyEntry` 與 `MpcParser`，支援 MPC `Soft00Cmt.txt`/`CometEls.txt` 彗星格式與 `MPCORB.DAT`/`Soft00Bright.txt` 202 欄小行星格式、壓縮曆元（`K265V` 等）與壓縮編號解碼，跳過異常行並去重。
+  - `kepler_ephemeris.dart`：實作純 Dart 二體克卜勒曆書求解器（橢圓 Halley、拋物線與近拋物線 `|1-e|≤1e-4` Barker＋Stumpff 通用變數平滑跨越 `e=1`、雙曲線 Newton-Raphson），搭配 `AstroEngine.j2000Astrometric(Body.sun)` 取得站心日心向量、3 步光行時迭代與 `AstroEngine.fixedHorizon` 轉換地平座標；實作 MPC 彗星總星等公式與 IAU H–G（Bowell 1989）小行星星等，距太陽 `<20°` 標記 `isNearSun`。
+  - `mpc_service.dart`：`MpcService` 與 `FileMpcCacheStore` 串接 MPC HTTPS 彗星與當年亮小行星資料（年初 404 自動回退前一年），遵守 24 小時 TTL、2 小時手動節流、併發去重、8 MiB 上限、原子寫入 `mpc_elements_cache.json` 與離線舊快取降級。
+  - `minor_body_plan.dart`：`MinorBodyPlanner.evaluateNight` 以整夜太陽午夜曆書搭配批次 `fixedHorizon` 與 `HorizonProfile` 遮蔽評估最高仰角、最佳時間、高於 10° 時數並排序。
+- **清單整合與介面（`lib/core/plan/`、`lib/features/tonight/`、`lib/features/events/`、`lib/app.dart`、`lib/main.dart`）**：
+  - `tonight_plan.dart`、`tonight_controller.dart`、`tonight_page.dart`、`tonight_format.dart`：支援將已釘選之彗星與小行星傳入 `TonightPlanner.build`，依所選觀測日期之太陽午夜自動重算位置與預估亮度並納入評分、排程、時間軸、詳細頁與匯出，型別顯示為「彗星」／「小行星」。
+  - `minor_body_controller.dart`：`MinorBodyController`／`MinorBodyScope` 管理 MPC 下載、背景 `compute()` isolate 計算與 `PreferenceStore`（`local.minor_bodies.pinned_v1`）釘選持久化，更新 MPC 軌道時自動刷新已釘選天體的軌道根數。
+  - `minor_bodies_page.dart` 與 `events_page.dart`：新增「彗星與小行星」畫面與天象頁入口卡，提供全部／彗星／小行星／已加入清單與星等上限（≤10/13/16 等）及地平線以上篩選、一鍵「加入清單」切換、近太陽 `<20°` 訊號色安全警語與安全指南連結、30 天過期警示與展開式 J2000／日心距／地心距／相位角／離心率帳本。
+- **對照夾具、文件與多語系**：
+  - `tool/astro_reference/generate_minor_bodies.py` 以 Skyfield + JPL DE421 產生 36 組涵蓋橢圓／雙曲線／純拋物線／近拋物線彗星與（1）穀神星、（4）灶神星之對照夾具 `test/fixtures/minor_bodies_reference.json`；全數位置誤差 `< 1′`、星等誤差 `< 0.02 mag`。
+  - 新增 `docs/data/MINOR_BODIES.md`；中英三份 ARB 補齊 40 組鍵。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 灰階層次清楚：標題襯線、數據等寬對齊、細線區隔。
+  - [x] 單一強調色：僅使用黃銅色 `p.accent`（星等、選中篩選、已加入按鈕）；近太陽與過期警示使用訊號色 `p.signal`。
+  - [x] 無純裝飾元素、無漸層與卡片陰影。
+  - [x] 數字皆採 tabular figures 等寬對齊。
+  - [x] 紅光模式經逐像素測試驗證零綠藍像素（0 non-red pixels）。
+  - [x] 360dp 145% 特大字級與 1440px 寬螢幕中英雙語皆通過無溢位測試。
+- **驗證**：`flutter gen-l10n` 無未翻譯鍵、`dart format`、`flutter analyze` 0 問題、`test/core/events/minor_bodies/minor_bodies_test.dart`（7/7）與 `test/features/events/minor_bodies_page_test.dart`（5/5）與 `test/features/events/events_page_test.dart`（10/10）及全套件 `flutter test`（1198/1198）全過、`flutter build windows --debug` 成功。
+- **待注意**：本次新增天文計算引擎（純 Dart 克卜勒求解器與星等模型）與近太陽安全警語，將依 AGENTS.md 規則 6 於 `QUEUE.md` 標記 `[important]`。下一個主線任務為 `T5.6` 最佳夜晚日曆（`T5.5` 屬 `〔支線:data〕`）。
+
 ## 2026-12-21 — 處理審查 3feebfb（T5.3 人造衛星過境：逐點可見與地平線遮蔽、長駐會期 TLE 自動更新、方位與極座標圖在地化）
 - **問題 1（中）逐樣本同時驗證日照、暮光與地平線遮蔽**：
   - `lib/core/events/satellites/satellite_pass.dart`：`SatellitePassSample` 新增 `obstructed`（預設 `false`）；`_buildPass` 改於每個取樣點同時檢查 `sunlit`、`sunElevationDeg <= maxSunElevationDeg` 與 `elevationDeg >= max(minElevationDeg, horizonMask)`，僅由 `observable` 樣本計算 `visibleStartUtc`／`visibleEndUtc`／`peakMagnitude`，並以 `visStart != null && visEnd != null` 決定 `isVisible`；`visibleOnly == false` 時保留最高點遮蔽檢查。

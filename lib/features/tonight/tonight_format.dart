@@ -290,6 +290,8 @@ abstract final class TonightFormat {
       return l10n.targetTypePlanet;
     }
     return switch (candidate.dsoType) {
+      'Comet' => l10n.targetTypeComet,
+      'Asteroid' => l10n.targetTypeAsteroid,
       'G' => l10n.targetTypeGalaxy,
       'GPair' => l10n.targetTypeGalaxyPair,
       'GGroup' || 'GTrpl' => l10n.targetTypeGalaxyGroup,

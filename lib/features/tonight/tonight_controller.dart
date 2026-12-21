@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/data/catalog_database.dart';
 import '../../core/data/sky_glow_atlas.dart';
+import '../../core/events/minor_bodies/minor_bodies.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
@@ -164,6 +165,7 @@ class TonightController extends ValueNotifier<TonightState> {
 
   ObservingSite? _lastSite;
   Instrument? _lastInstrument;
+  List<MinorBodyEntry> _lastMinorBodies = const <MinorBodyEntry>[];
   int _generation = 0;
   int _weatherGeneration = 0;
   String? _weatherSiteKey;
@@ -186,6 +188,7 @@ class TonightController extends ValueNotifier<TonightState> {
     required Instrument instrument,
     bool force = false,
     bool weatherEnabled = true,
+    List<MinorBodyEntry>? minorBodies,
   }) async {
     if (_disposed) {
       return;
@@ -249,16 +252,24 @@ class TonightController extends ValueNotifier<TonightState> {
     final LocalDate targetDate =
         value.eveningDate ??
         LocalDate.forObservingInstant(nowUtc, site.timeZoneId);
+    final List<MinorBodyEntry> effectiveMinorBodies = minorBodies != null
+        ? List<MinorBodyEntry>.unmodifiable(minorBodies)
+        : _lastMinorBodies;
     final bool sameSite = _lastSite == site;
     final bool sameInstrument =
         _lastInstrument != null &&
         _sameInstrument(_lastInstrument!, instrument);
+    final bool sameMinorBodies = _sameMinorBodies(
+      _lastMinorBodies,
+      effectiveMinorBodies,
+    );
     final bool sameDate = value.plan?.eveningDate == targetDate;
     final bool effectiveForce =
         force || (weatherEnabledChanged && !weatherEnabled && hadWeatherData);
     if (!effectiveForce &&
         sameSite &&
         sameInstrument &&
+        sameMinorBodies &&
         sameDate &&
         value.plan != null) {
       return;
@@ -266,6 +277,7 @@ class TonightController extends ValueNotifier<TonightState> {
 
     _lastSite = site;
     _lastInstrument = instrument;
+    _lastMinorBodies = effectiveMinorBodies;
     final int gen = ++_generation;
     value = value.copyWith(loading: true, error: null, eveningDate: targetDate);
 
@@ -290,6 +302,7 @@ class TonightController extends ValueNotifier<TonightState> {
                 darkSky: sky.brightness,
                 skyGlowCovered: sky.covered,
                 candidates: candidates,
+                minorBodies: effectiveMinorBodies,
                 weatherForecast: activeForecast,
               ),
             )
@@ -300,6 +313,7 @@ class TonightController extends ValueNotifier<TonightState> {
               darkSky: sky.brightness,
               skyGlowCovered: sky.covered,
               candidates: candidates,
+              minorBodies: effectiveMinorBodies,
               weatherForecast: activeForecast,
             );
       if (_disposed || gen != _generation) {
@@ -500,6 +514,18 @@ class TonightController extends ValueNotifier<TonightState> {
       a.minMagnification == b.minMagnification &&
       a.maxMagnification == b.maxMagnification &&
       a.lightLossMag == b.lightLossMag;
+
+  static bool _sameMinorBodies(List<MinorBodyEntry> a, List<MinorBodyEntry> b) {
+    if (a.length != b.length) {
+      return false;
+    }
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   @override
   void dispose() {

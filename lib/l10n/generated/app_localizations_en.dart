@@ -4908,4 +4908,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String satellitesPassDurationMinSec(int min, int sec) {
     return '${min}m ${sec}s';
   }
+
+  @override
+  String get targetTypeComet => 'Comet';
+
+  @override
+  String get targetTypeAsteroid => 'Asteroid';
+
+  @override
+  String get minorBodiesPageTitle => 'Comets & asteroids';
+
+  @override
+  String get minorBodiesEntryTitle => 'Comets & asteroids';
+
+  @override
+  String get minorBodiesEntrySubtitle =>
+      'Local positions and estimated brightness from Minor Planet Center elements; pin targets to tonight\'s list.';
+
+  @override
+  String get minorBodiesEntryAction => 'View minor bodies';
+
+  @override
+  String get minorBodiesRefreshTooltip => 'Refresh MPC elements';
+
+  @override
+  String minorBodiesSourceAttribution(int comets, int asteroids) {
+    return 'Elements: Minor Planet Center · $comets comets, $asteroids asteroids';
+  }
+
+  @override
+  String minorBodiesUpdatedAt(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get minorBodiesBadgeCached => 'Cached';
+
+  @override
+  String get minorBodiesBadgeOfflineCache => 'Offline cache';
+
+  @override
+  String get minorBodiesBadgeRateLimited => 'Updated within 2 h';
+
+  @override
+  String minorBodiesStaleWarning(int days) {
+    return 'Orbital elements are $days days old. Comet positions and brightness estimates may drift; refresh when online.';
+  }
+
+  @override
+  String get minorBodiesFilterAll => 'All';
+
+  @override
+  String get minorBodiesFilterComets => 'Comets';
+
+  @override
+  String get minorBodiesFilterAsteroids => 'Asteroids';
+
+  @override
+  String minorBodiesFilterPinned(int count) {
+    return 'In list ($count)';
+  }
+
+  @override
+  String minorBodiesMagLimit(int mag) {
+    return '≤ $mag mag';
+  }
+
+  @override
+  String get minorBodiesAboveHorizonToggle => 'Above horizon tonight';
+
+  @override
+  String get minorBodiesLoadingElements =>
+      'Downloading MPC orbital elements...';
+
+  @override
+  String get minorBodiesComputing =>
+      'Computing tonight\'s positions and brightness...';
+
+  @override
+  String get minorBodiesOfflineEmptyTitle => 'No orbital elements cached';
+
+  @override
+  String get minorBodiesOfflineEmptyBody =>
+      'Connect once to download Minor Planet Center comet and bright asteroid elements; ephemerides are then computed offline.';
+
+  @override
+  String get minorBodiesRetry => 'Try again';
+
+  @override
+  String get minorBodiesEmpty =>
+      'No comets or asteroids match this filter tonight. Try raising the magnitude limit or showing targets below the horizon.';
+
+  @override
+  String get minorBodiesAddToList => 'Add to list';
+
+  @override
+  String get minorBodiesInList => 'In list';
+
+  @override
+  String get minorBodiesBelowHorizonBadge => 'Below horizon';
+
+  @override
+  String minorBodiesNearSunWarning(int deg) {
+    return 'Within $deg° of the Sun. Never sweep near the Sun with unfiltered optics.';
+  }
+
+  @override
+  String minorBodiesPeakSummary(int alt, String dir, String time) {
+    return 'Peak $alt° $dir at $time';
+  }
+
+  @override
+  String minorBodiesVisibleHours(String hours) {
+    return '$hours h above 10°';
+  }
+
+  @override
+  String get minorBodiesDetailRaDec => 'J2000 RA / Dec';
+
+  @override
+  String get minorBodiesDetailHelio => 'Sun dist (r)';
+
+  @override
+  String get minorBodiesDetailGeo => 'Earth dist (Δ)';
+
+  @override
+  String get minorBodiesDetailElongation => 'Elongation';
+
+  @override
+  String get minorBodiesDetailPhase => 'Phase angle';
+
+  @override
+  String get minorBodiesDetailEccentricity => 'Eccentricity (e)';
+
+  @override
+  String minorBodiesDetailAu(String au) {
+    return '$au AU';
+  }
+
+  @override
+  String minorBodiesDetailDeg(String deg) {
+    return '$deg°';
+  }
 }

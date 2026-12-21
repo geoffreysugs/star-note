@@ -11,6 +11,7 @@ import '../astro/time_span.dart';
 import '../astro/twilight_phases.dart';
 import '../astro/types.dart';
 import '../data/catalog_database.dart';
+import '../events/minor_bodies/minor_bodies.dart';
 import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
 import '../sky/observability.dart';
@@ -481,6 +482,7 @@ abstract final class TonightPlanner {
     required Instrument instrument,
     required SkyBrightness darkSky,
     required List<CatalogCandidate> candidates,
+    List<MinorBodyEntry> minorBodies = const <MinorBodyEntry>[],
     bool skyGlowCovered = true,
     double minAltitudeDeg = 10,
     WeatherForecast? weatherForecast,
@@ -591,14 +593,46 @@ abstract final class TonightPlanner {
     // 2. Partition solar-system vs fixed candidates.
     final List<CatalogCandidate> solarCandidates = <CatalogCandidate>[];
     final List<CatalogCandidate> fixedCandidates = <CatalogCandidate>[];
+    final Set<String> seenFixedIds = <String>{};
     for (final CatalogCandidate c in candidates) {
       if (c.isSolarSystem) {
         solarCandidates.add(c);
       } else if (c.raHours != null &&
           c.decDeg != null &&
           c.photometry != null) {
-        fixedCandidates.add(c);
+        if (seenFixedIds.add(c.id)) {
+          fixedCandidates.add(c);
+        }
       }
+    }
+
+    // 2b. Convert pinned comets & asteroids into candidates evaluated at
+    //     solar midnight so changing the evening date updates their position
+    //     and estimated brightness automatically.
+    for (final MinorBodyEntry entry in minorBodies) {
+      if (!seenFixedIds.add(entry.id)) {
+        continue;
+      }
+      final MinorBodyEphemeris ephem = KeplerEphemeris.compute(
+        entry,
+        night.solarMidnight,
+        observer,
+      );
+      if (!ephem.magnitude.isFinite) {
+        continue;
+      }
+      fixedCandidates.add(
+        CatalogCandidate(
+          id: entry.id,
+          designation: entry.designation,
+          englishName: entry.name != entry.designation ? entry.name : null,
+          category: TargetCategory.planet,
+          dsoType: entry.kind == MinorBodyKind.comet ? 'Comet' : 'Asteroid',
+          raHours: ephem.j2000.raHours,
+          decDeg: ephem.j2000.decDeg,
+          photometry: TargetPhotometry(magnitude: ephem.magnitude),
+        ),
+      );
     }
 
     final List<PlannedTarget> scoredTargets = <PlannedTarget>[];
@@ -742,7 +776,8 @@ abstract final class TonightPlanner {
         double bestScore = -1;
         Observability? bestObs;
 
-        final WeatherSensitivity sensitivity = c.category == TargetCategory.star
+        final WeatherSensitivity sensitivity =
+            c.category == TargetCategory.star || c.dsoType == 'Asteroid'
             ? WeatherSensitivity.star
             : WeatherSensitivity.deepSky;
         for (int i = 0; i < sampleCount; i++) {

@@ -25,6 +25,7 @@ import '../settings/display_page.dart' show RedLightToggleIcon;
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import 'events_format.dart';
 import 'messier_marathon.dart';
+import 'minor_bodies_page.dart';
 import 'satellite_passes_page.dart';
 
 /// Function signature for loading upcoming celestial events (injectable for
@@ -313,6 +314,19 @@ class _EventsPageState extends State<EventsPage> {
                                 MaterialPageRoute<void>(
                                   builder: (BuildContext _) =>
                                       SatellitePassesPage(now: widget.now),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                            child: _MinorBodiesEntryCard(
+                              onOpen: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (BuildContext _) =>
+                                      MinorBodiesPage(now: widget.now),
                                 ),
                               ),
                             ),
@@ -1085,6 +1099,66 @@ class _SatellitePassesEntryCard extends StatelessWidget {
             key: const ValueKey<String>('events-open-satellites'),
             onPressed: onOpen,
             child: Text(l10n.satellitesEntryAction),
+          );
+          if (constraints.maxWidth >= 520) {
+            return Row(
+              children: <Widget>[
+                Expanded(child: info),
+                const SizedBox(width: 12),
+                action,
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[info, const SizedBox(height: 6), action],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _MinorBodiesEntryCard extends StatelessWidget {
+  const _MinorBodiesEntryCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Container(
+      key: const ValueKey<String>('events-minor-bodies-card'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: BorderRadius.circular(3),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final Widget info = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                l10n.minorBodiesEntryTitle,
+                style: text.titleMedium?.copyWith(color: p.text),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                l10n.minorBodiesEntrySubtitle,
+                style: text.bodySmall?.copyWith(color: p.muted),
+              ),
+            ],
+          );
+          final Widget action = TextButton(
+            key: const ValueKey<String>('events-open-minor-bodies'),
+            onPressed: onOpen,
+            child: Text(l10n.minorBodiesEntryAction),
           );
           if (constraints.maxWidth >= 520) {
             return Row(

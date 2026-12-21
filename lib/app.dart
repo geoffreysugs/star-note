@@ -14,6 +14,7 @@ import 'core/settings/display_settings.dart';
 import 'core/weather/weather.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/events/minor_body_controller.dart';
 import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/location/site_controller.dart';
@@ -53,6 +54,7 @@ class StarNoteApp extends StatefulWidget {
     this.reminderController,
     this.aiController,
     this.satelliteController,
+    this.minorBodyController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -116,6 +118,10 @@ class StarNoteApp extends StatefulWidget {
   /// omitted. main.dart passes one backed by a local file cache.
   final SatelliteController? satelliteController;
 
+  /// Comets & asteroids MPC elements controller and pinned minor-body targets;
+  /// backed by memory cache when omitted. main.dart passes one backed by disk.
+  final MinorBodyController? minorBodyController;
+
   /// Reader for bundled Markdown content (e.g. `solar-safety` guide); defaults
   /// to `rootBundle.loadString`.
   final ContentReader? contentReader;
@@ -176,6 +182,8 @@ class _StarNoteAppState extends State<StarNoteApp> {
   late final AiController _ai = widget.aiController ?? (AiController()..load());
   late final SatelliteController _satellites =
       widget.satelliteController ?? SatelliteController();
+  late final MinorBodyController _minorBodies =
+      widget.minorBodyController ?? (MinorBodyController()..loadPinned());
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -233,6 +241,9 @@ class _StarNoteAppState extends State<StarNoteApp> {
     }
     if (widget.satelliteController == null) {
       _satellites.dispose();
+    }
+    if (widget.minorBodyController == null) {
+      _minorBodies.dispose();
     }
     super.dispose();
   }
@@ -302,7 +313,10 @@ class _StarNoteAppState extends State<StarNoteApp> {
                                     controller: _ai,
                                     child: SatelliteScope(
                                       controller: _satellites,
-                                      child: child ?? const SizedBox.shrink(),
+                                      child: MinorBodyScope(
+                                        controller: _minorBodies,
+                                        child: child ?? const SizedBox.shrink(),
+                                      ),
                                     ),
                                   ),
                                 ),

@@ -438,6 +438,8 @@ void main() {
         await tester.pumpAndSettle();
         final Finder safetyBtn = find.text('Read solar safety guide');
         expect(safetyBtn, findsOneWidget);
+        await tester.ensureVisible(safetyBtn);
+        await tester.pumpAndSettle();
         await tester.tap(safetyBtn);
         await tester.pumpAndSettle();
         expect(find.byType(SolarSafetyGuidePage), findsOneWidget);

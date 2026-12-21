@@ -6696,5 +6696,220 @@
         "type": "int"
       }
     }
+  },
+  "targetTypeComet": "Comet",
+  "@targetTypeComet": {
+    "description": "Object type label for a comet."
+  },
+  "targetTypeAsteroid": "Asteroid",
+  "@targetTypeAsteroid": {
+    "description": "Object type label for an asteroid."
+  },
+  "minorBodiesPageTitle": "Comets & asteroids",
+  "@minorBodiesPageTitle": {
+    "description": "Title of the comets and asteroids ephemeris screen."
+  },
+  "minorBodiesEntryTitle": "Comets & asteroids",
+  "@minorBodiesEntryTitle": {
+    "description": "Entry row title on the Events page for comets and asteroids."
+  },
+  "minorBodiesEntrySubtitle": "Local positions and estimated brightness from Minor Planet Center elements; pin targets to tonight's list.",
+  "@minorBodiesEntrySubtitle": {
+    "description": "Entry row subtitle on the Events page for comets and asteroids."
+  },
+  "minorBodiesEntryAction": "View minor bodies",
+  "@minorBodiesEntryAction": {
+    "description": "Action button on the Events page to open comets and asteroids."
+  },
+  "minorBodiesRefreshTooltip": "Refresh MPC elements",
+  "@minorBodiesRefreshTooltip": {
+    "description": "Tooltip for refreshing MPC orbital elements."
+  },
+  "minorBodiesSourceAttribution": "Elements: Minor Planet Center · {comets} comets, {asteroids} asteroids",
+  "@minorBodiesSourceAttribution": {
+    "description": "Attribution and counts for cached MPC orbital elements.",
+    "placeholders": {
+      "comets": {
+        "type": "int"
+      },
+      "asteroids": {
+        "type": "int"
+      }
+    }
+  },
+  "minorBodiesUpdatedAt": "Updated {time}",
+  "@minorBodiesUpdatedAt": {
+    "description": "Timestamp of the loaded MPC orbital elements.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "minorBodiesBadgeCached": "Cached",
+  "@minorBodiesBadgeCached": {
+    "description": "Tag indicating fresh local MPC cache."
+  },
+  "minorBodiesBadgeOfflineCache": "Offline cache",
+  "@minorBodiesBadgeOfflineCache": {
+    "description": "Tag indicating older cached MPC elements shown offline."
+  },
+  "minorBodiesBadgeRateLimited": "Updated within 2 h",
+  "@minorBodiesBadgeRateLimited": {
+    "description": "Tag indicating manual MPC refresh was throttled."
+  },
+  "minorBodiesStaleWarning": "Orbital elements are {days} days old. Comet positions and brightness estimates may drift; refresh when online.",
+  "@minorBodiesStaleWarning": {
+    "description": "Warning when cached MPC elements are older than 30 days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "minorBodiesFilterAll": "All",
+  "@minorBodiesFilterAll": {
+    "description": "Filter chip showing both comets and asteroids."
+  },
+  "minorBodiesFilterComets": "Comets",
+  "@minorBodiesFilterComets": {
+    "description": "Filter chip showing comets only."
+  },
+  "minorBodiesFilterAsteroids": "Asteroids",
+  "@minorBodiesFilterAsteroids": {
+    "description": "Filter chip showing asteroids only."
+  },
+  "minorBodiesFilterPinned": "In list ({count})",
+  "@minorBodiesFilterPinned": {
+    "description": "Filter chip showing minor bodies pinned to tonight's observing list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minorBodiesMagLimit": "≤ {mag} mag",
+  "@minorBodiesMagLimit": {
+    "description": "Magnitude cutoff chip label.",
+    "placeholders": {
+      "mag": {
+        "type": "int"
+      }
+    }
+  },
+  "minorBodiesAboveHorizonToggle": "Above horizon tonight",
+  "@minorBodiesAboveHorizonToggle": {
+    "description": "Switch to hide comets and asteroids that stay below the local horizon."
+  },
+  "minorBodiesLoadingElements": "Downloading MPC orbital elements...",
+  "@minorBodiesLoadingElements": {
+    "description": "Loading status while fetching MPC feeds."
+  },
+  "minorBodiesComputing": "Computing tonight's positions and brightness...",
+  "@minorBodiesComputing": {
+    "description": "Loading status while computing ephemerides in a background isolate."
+  },
+  "minorBodiesOfflineEmptyTitle": "No orbital elements cached",
+  "@minorBodiesOfflineEmptyTitle": {
+    "description": "Empty state heading when offline with no local MPC cache."
+  },
+  "minorBodiesOfflineEmptyBody": "Connect once to download Minor Planet Center comet and bright asteroid elements; ephemerides are then computed offline.",
+  "@minorBodiesOfflineEmptyBody": {
+    "description": "Empty state body when offline with no local MPC cache."
+  },
+  "minorBodiesRetry": "Try again",
+  "@minorBodiesRetry": {
+    "description": "Retry button on the comets and asteroids screen."
+  },
+  "minorBodiesEmpty": "No comets or asteroids match this filter tonight. Try raising the magnitude limit or showing targets below the horizon.",
+  "@minorBodiesEmpty": {
+    "description": "Empty state message when the filter yields no minor bodies."
+  },
+  "minorBodiesAddToList": "Add to list",
+  "@minorBodiesAddToList": {
+    "description": "Button to pin a comet or asteroid into tonight's observing list."
+  },
+  "minorBodiesInList": "In list",
+  "@minorBodiesInList": {
+    "description": "Button state indicating the comet or asteroid is pinned in tonight's observing list."
+  },
+  "minorBodiesBelowHorizonBadge": "Below horizon",
+  "@minorBodiesBelowHorizonBadge": {
+    "description": "Badge when a minor body does not clear the local horizon tonight."
+  },
+  "minorBodiesNearSunWarning": "Within {deg}° of the Sun. Never sweep near the Sun with unfiltered optics.",
+  "@minorBodiesNearSunWarning": {
+    "description": "Solar safety warning for comets or asteroids with solar elongation under 20 degrees.",
+    "placeholders": {
+      "deg": {
+        "type": "int"
+      }
+    }
+  },
+  "minorBodiesPeakSummary": "Peak {alt}° {dir} at {time}",
+  "@minorBodiesPeakSummary": {
+    "description": "Summary of peak altitude, compass direction, and local time for a minor body.",
+    "placeholders": {
+      "alt": {
+        "type": "int"
+      },
+      "dir": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "minorBodiesVisibleHours": "{hours} h above 10°",
+  "@minorBodiesVisibleHours": {
+    "description": "Duration a minor body stays above 10 degrees and local horizon obstruction.",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "minorBodiesDetailRaDec": "J2000 RA / Dec",
+  "@minorBodiesDetailRaDec": {
+    "description": "Label for J2000 equatorial coordinates."
+  },
+  "minorBodiesDetailHelio": "Sun dist (r)",
+  "@minorBodiesDetailHelio": {
+    "description": "Label for heliocentric distance in AU."
+  },
+  "minorBodiesDetailGeo": "Earth dist (Δ)",
+  "@minorBodiesDetailGeo": {
+    "description": "Label for geocentric/topocentric distance in AU."
+  },
+  "minorBodiesDetailElongation": "Elongation",
+  "@minorBodiesDetailElongation": {
+    "description": "Label for solar elongation angle."
+  },
+  "minorBodiesDetailPhase": "Phase angle",
+  "@minorBodiesDetailPhase": {
+    "description": "Label for Sun-body-observer phase angle."
+  },
+  "minorBodiesDetailEccentricity": "Eccentricity (e)",
+  "@minorBodiesDetailEccentricity": {
+    "description": "Label for orbital eccentricity."
+  },
+  "minorBodiesDetailAu": "{au} AU",
+  "@minorBodiesDetailAu": {
+    "description": "Distance formatted in astronomical units.",
+    "placeholders": {
+      "au": {
+        "type": "String"
+      }
+    }
+  },
+  "minorBodiesDetailDeg": "{deg}°",
+  "@minorBodiesDetailDeg": {
+    "description": "Angle formatted in degrees.",
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      }
+    }
   }
 }
