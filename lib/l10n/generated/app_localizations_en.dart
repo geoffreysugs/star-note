@@ -4890,7 +4890,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get satellitesTrackLegend => 'Solid: sunlit · Dashed: in shadow';
+  String get satellitesTrackLegend =>
+      'Solid: visible · Dashed: in shadow or blocked by horizon';
 
   @override
   String get satellitesTrackNorth => 'N';

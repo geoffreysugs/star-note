@@ -263,7 +263,8 @@ void main() {
       expect(find.text('Highest'), findsOneWidget);
       expect(find.text('Set'), findsOneWidget);
       expect(find.textContaining('450 km'), findsOneWidget);
-      expect(find.textContaining('Solid: sunlit'), findsOneWidget);
+      expect(find.textContaining('Solid: visible'), findsOneWidget);
+      expect(find.textContaining('blocked by horizon'), findsOneWidget);
     },
   );
 
@@ -523,6 +524,7 @@ void main() {
       expect(find.textContaining('315° NW'), findsNothing);
       expect(find.textContaining('45° NE'), findsNothing);
       expect(find.textContaining('NNE'), findsNothing);
+      expect(find.textContaining('遮蔽'), findsOneWidget);
     },
   );
 

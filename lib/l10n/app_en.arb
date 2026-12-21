@@ -6665,7 +6665,7 @@
       }
     }
   },
-  "satellitesTrackLegend": "Solid: sunlit · Dashed: in shadow",
+  "satellitesTrackLegend": "Solid: visible · Dashed: in shadow or blocked by horizon",
   "@satellitesTrackLegend": {
     "description": "Short legend beneath the polar sky-track chart."
   },

@@ -4632,7 +4632,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
+  String get satellitesTrackLegend => '實線：可見 · 虛線：地影中或被地平線遮蔽';
 
   @override
   String get satellitesTrackNorth => '北';
@@ -9418,7 +9418,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
+  String get satellitesTrackLegend => '實線：可見 · 虛線：地影中或被地平線遮蔽';
 
   @override
   String get satellitesTrackNorth => '北';

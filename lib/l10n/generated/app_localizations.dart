@@ -8492,7 +8492,7 @@ abstract class AppLocalizations {
   /// Short legend beneath the polar sky-track chart.
   ///
   /// In en, this message translates to:
-  /// **'Solid: sunlit · Dashed: in shadow'**
+  /// **'Solid: visible · Dashed: in shadow or blocked by horizon'**
   String get satellitesTrackLegend;
 
   /// Short north cardinal label on the satellite polar sky-track chart.

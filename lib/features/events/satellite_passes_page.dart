@@ -719,10 +719,13 @@ class _PassDetailPanel extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          l10n.satellitesTrackLegend,
-          style: text.bodySmall?.copyWith(fontSize: 11, color: p.muted),
-          textAlign: TextAlign.center,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 184),
+          child: Text(
+            l10n.satellitesTrackLegend,
+            style: text.bodySmall?.copyWith(fontSize: 11, color: p.muted),
+            textAlign: TextAlign.center,
+          ),
         ),
       ],
     );

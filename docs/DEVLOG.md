@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 927c8fd（衛星極座標軌跡圖圖例同步與寬度折行）
+- **問題 1（低）軌跡圖圖例未反映地平線遮蔽**：
+  - `lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb` 將 `satellitesTrackLegend` 更新為「實線：可見 · 虛線：地影中或被地平線遮蔽」／「Solid: visible · Dashed: in shadow or blocked by horizon」，並重跑 `flutter gen-l10n`。
+  - `lib/features/events/satellite_passes_page.dart`：為極座標圖下方圖例 `Text` 加上 `ConstrainedBox(maxWidth: 184)`，避免加長之英文圖例在 1440px 寬螢幕 145% 特大字級下撐爆水平列。
+  - `test/features/events/satellite_passes_page_test.dart`：更新英文圖例斷言（`Solid: visible`、`blocked by horizon`），並於繁中測試補上「遮蔽」斷言。
+- **驗證**：`flutter gen-l10n`、`dart format`、`flutter analyze` 0 問題、`test/features/events/satellite_passes_page_test.dart` 10/10 全過（含 360dp／1440px 145% 字級與紅光零綠藍像素檢查）、全套件 `flutter test` 1198/1198 全過、`flutter build windows --debug` 成功。
+- **待注意**：尚有一份 `status: open` 審查意見（`2026-12-21-3944809.md`）待下一輪處理。
+
 ## 2026-12-21 — T5.4 彗星與小行星（MPC 軌道根數下載與快取、純 Dart 克卜勒曆書與亮度模型、加入今晚觀測清單）
 - **核心軌道與曆書引擎（`lib/core/events/minor_bodies/`）**：
   - `mpc_elements.dart`：定義 `CometElements`、`AsteroidElements`、`MinorBodyEntry` 與 `MpcParser`，支援 MPC `Soft00Cmt.txt`/`CometEls.txt` 彗星格式與 `MPCORB.DAT`/`Soft00Bright.txt` 202 欄小行星格式、壓縮曆元（`K265V` 等）與壓縮編號解碼，跳過異常行並去重。

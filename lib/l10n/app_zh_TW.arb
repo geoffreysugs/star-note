@@ -1395,7 +1395,7 @@
   "satellitesDetailRange": "{km} 公里",
   "satellitesDetailTleAge": "軌道資料齡",
   "satellitesDetailTleAgeDays": "{days} 天",
-  "satellitesTrackLegend": "實線：日照可見 · 虛線：地影中",
+  "satellitesTrackLegend": "實線：可見 · 虛線：地影中或被地平線遮蔽",
   "satellitesTrackNorth": "北",
   "satellitesTrackSouth": "南",
   "satellitesTrackEast": "東",
