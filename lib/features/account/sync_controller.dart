@@ -370,6 +370,11 @@ class SyncController extends ChangeNotifier {
   /// automatic background sync.
   static const Duration defaultLocalChangeDebounce = Duration(seconds: 30);
 
+  /// Minimum interval between the start of the previous sync and a foreground
+  /// resume-triggered sync, preventing redundant requests on frequent desktop
+  /// focus switches or system picker dialogs.
+  static const Duration resumeSyncMinInterval = Duration(minutes: 2);
+
   static DateTime _defaultNowUtc() => DateTime.now().toUtc();
 
   final AccountController accountController;
@@ -405,6 +410,7 @@ class SyncController extends ChangeNotifier {
   bool _disposed = false;
   Timer? _debounceTimer;
   Timer? _retryTimer;
+  DateTime? _lastSyncStartedAtUtc;
   SyncStateSnapshot? _snapshot;
   SyncResult? _lastResult;
 
@@ -648,10 +654,19 @@ class SyncController extends ChangeNotifier {
   /// Invoked when the app returns to the foreground (`AppLifecycleState.resumed`).
   ///
   /// Triggers an automatic sync (`force: false`) so remote changes are pulled
-  /// and any expired retry/offline queue recovers immediately.
+  /// and any expired retry/offline queue recovers promptly, while throttling
+  /// repeated focus/resume events within [resumeSyncMinInterval] of the last
+  /// sync start.
   Future<SyncResult?> onAppResumed() {
     if (_disposed || !isAvailable || !isSignedIn) {
       return Future<SyncResult?>.value();
+    }
+    final DateTime? last = _lastSyncStartedAtUtc;
+    if (last != null) {
+      final Duration elapsed = _nowUtc().difference(last);
+      if (elapsed >= Duration.zero && elapsed < resumeSyncMinInterval) {
+        return Future<SyncResult?>.value();
+      }
     }
     return syncAuto();
   }
@@ -741,6 +756,7 @@ class SyncController extends ChangeNotifier {
 
     _cancelTimers();
     _resyncAfterCurrent = false;
+    _lastSyncStartedAtUtc = _nowUtc();
     _syncing = true;
     if (force) {
       _mergePromptDismissed = false;
@@ -911,6 +927,7 @@ class SyncController extends ChangeNotifier {
       // sync metadata while preserving all local user data and _ownerUid.
       _cancelTimers();
       _resyncAfterCurrent = false;
+      _lastSyncStartedAtUtc = null;
       _lastResult = null;
       _snapshot = null;
       _mergePromptDismissed = false;
@@ -926,6 +943,7 @@ class SyncController extends ChangeNotifier {
     if (prevUid == null && nextUid != null) {
       _cancelTimers();
       _resyncAfterCurrent = false;
+      _lastSyncStartedAtUtc = null;
       _lastResult = null;
       _mergePromptDismissed = false;
       unawaited(refreshState());
@@ -950,6 +968,7 @@ class SyncController extends ChangeNotifier {
     final SyncEngine? engine = _engine;
     _cancelTimers();
     _resyncAfterCurrent = false;
+    _lastSyncStartedAtUtc = null;
     _lastResult = null;
     _snapshot = null;
     if (engine != null) {

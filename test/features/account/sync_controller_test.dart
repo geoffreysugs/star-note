@@ -1015,6 +1015,11 @@ void main() {
           findsOneWidget,
         );
         expect(find.text(l10n.accountSyncStatusPending), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-auto-hint')),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.accountSyncAutoHint), findsOneWidget);
         expect(find.text(l10n.accountSyncLastSyncedNever), findsOneWidget);
         expect(
           find.byKey(const ValueKey<String>('account-sync-quota-note')),
@@ -1089,6 +1094,10 @@ void main() {
 
         expect(
           find.byKey(const ValueKey<String>('account-sync-panel')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('account-sync-auto-hint')),
           findsNothing,
         );
         expect(
@@ -1766,6 +1775,69 @@ void main() {
       expect(await sync.onAppResumed(), isNull);
       localSource.ping();
       expect(sync.hasPendingLocalChangeSync, isFalse);
+
+      sync.dispose();
+      privacy.dispose();
+      account.dispose();
+    });
+
+    test('onAppResumed throttles repeated foreground resumes within resumeSyncMinInterval while syncNow stays immediate', () async {
+      DateTime now = DateTime.utc(2026, 12, 21, 18);
+      final UserDatabase db = UserDatabase.inMemory(clock: () => now);
+      addTearDown(db.close);
+
+      final _CountingSyncRemote remote = _CountingSyncRemote();
+      final AccountController account = AccountController(
+        service: MemoryAccountService(nowUtc: () => now),
+        nowUtc: () => now,
+      );
+      final PrivacyController privacy = PrivacyController(
+        preferences: DatabasePreferenceStore(db),
+      );
+      final SyncController sync = SyncController(
+        accountController: account,
+        privacyController: privacy,
+        userDatabase: db,
+        remote: remote,
+        nowUtc: () => now,
+      );
+
+      await account.signUpWithEmail(
+        email: 'resume-throttle@example.com',
+        password: 'password123',
+      );
+      await sync.load();
+
+      // Initial startup sync runs and records _lastSyncStartedAtUtc.
+      final SyncResult? first = await sync.syncOnStartup();
+      expect(first?.isSuccess, isTrue);
+      expect(remote.pullCalls, 1);
+
+      // Immediate foreground resume is throttled.
+      expect(await sync.onAppResumed(), isNull);
+      expect(remote.pullCalls, 1);
+
+      // Just before the 2-minute window expires -> still throttled.
+      now = now.add(
+        SyncController.resumeSyncMinInterval - const Duration(seconds: 1),
+      );
+      expect(await sync.onAppResumed(), isNull);
+      expect(remote.pullCalls, 1);
+
+      // Manual syncNow() is not throttled by resumeSyncMinInterval.
+      final SyncResult? manual = await sync.syncNow();
+      expect(manual?.isSuccess, isTrue);
+      expect(remote.pullCalls, 2);
+
+      // Resume right after manual syncNow() is also throttled.
+      expect(await sync.onAppResumed(), isNull);
+      expect(remote.pullCalls, 2);
+
+      // Once resumeSyncMinInterval elapses -> onAppResumed runs sync.
+      now = now.add(SyncController.resumeSyncMinInterval);
+      final SyncResult? resumed = await sync.onAppResumed();
+      expect(resumed?.isSuccess, isTrue);
+      expect(remote.pullCalls, 3);
 
       sync.dispose();
       privacy.dispose();

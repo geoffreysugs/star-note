@@ -6146,7 +6146,7 @@ abstract class AppLocalizations {
   /// Privacy notice item body: external network requests.
   ///
   /// In en, this message translates to:
-  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
+  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBody;
 
   /// Privacy notice item title: keys and credentials.
@@ -10172,6 +10172,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 change waiting} other{{count} changes waiting}}'**
   String accountSyncPendingCount(int count);
+
+  /// Helper text explaining when automatic cloud sync runs while signed in.
+  ///
+  /// In en, this message translates to:
+  /// **'While signed in, sync runs automatically when the app starts, when you return to it, and about 30 seconds after a change.'**
+  String get accountSyncAutoHint;
 
   /// Helper text explaining that pending changes remain safe offline.
   ///

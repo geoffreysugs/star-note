@@ -161,6 +161,17 @@ void main() {
         find.textContaining('identitytoolkit.googleapis.com'),
         findsOneWidget,
       );
+      expect(find.textContaining('firestore.googleapis.com'), findsOneWidget);
+      for (final Locale locale in const <Locale>[
+        Locale('en'),
+        Locale('zh'),
+        Locale('zh', 'TW'),
+      ]) {
+        expect(
+          lookupAppLocalizations(locale).privacyNoticeNetworkBody,
+          contains('firestore.googleapis.com'),
+        );
+      }
     },
   );
 

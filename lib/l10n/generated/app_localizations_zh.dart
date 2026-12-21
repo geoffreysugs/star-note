@@ -3319,7 +3319,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -5549,6 +5549,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String accountSyncPendingCount(int count) {
     return '$count 筆待同步';
   }
+
+  @override
+  String get accountSyncAutoHint => '登入期間會自動同步：App 啟動、回到 App，以及資料變更約 30 秒後。';
 
   @override
   String get accountSyncOfflineQueueHint => '變更已安全寫入本機資料庫，待連上網路並同步後即會上傳。';
@@ -8940,7 +8943,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -11170,6 +11173,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String accountSyncPendingCount(int count) {
     return '$count 筆待同步';
   }
+
+  @override
+  String get accountSyncAutoHint => '登入期間會自動同步：App 啟動、回到 App，以及資料變更約 30 秒後。';
 
   @override
   String get accountSyncOfflineQueueHint => '變更已安全寫入本機資料庫，待連上網路並同步後即會上傳。';

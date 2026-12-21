@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 dc51ea8（補齊雲端同步隱私揭露與自動同步提示、回前景節流、修正 OAuth 測試競態）
+- **問題 1（隱私說明與帳號頁自動同步提示）**：
+  - 更新 `lib/l10n/app_en.arb`、`app_zh_TW.arb`、`app_zh.arb` 之 `privacyNoticeNetworkBody`，明確列出登入後雲端同步連線對象 `firestore.googleapis.com`、自動上傳時機（App 啟動、回到前景與資料變更約 30 秒後）、地點／日誌座標模糊化與原始照片不上傳。
+  - 新增 `accountSyncAutoHint` 多語系字串並於 `AccountPage`（`lib/features/account/account_page.dart`）同步面板狀態列下方以 `bodySmall`＋`p.muted` 顯示（未登入不顯示），並執行 `flutter gen-l10n`。
+- **問題 2（`onAppResumed()` 2 分鐘最小間隔節流）**：
+  - `SyncController`（`lib/features/account/sync_controller.dart`）新增 `resumeSyncMinInterval = Duration(minutes: 2)` 與 `_lastSyncStartedAtUtc`（於 `_runSync` 設 `_syncing = true` 時記錄，登出／切換帳號／重設時清除）；`onAppResumed()` 於距離上次同步開始未滿 2 分鐘時直接跳過並回傳 `null`（不影響手動 `syncNow()`、30 秒 debounce 與退避到期重試），避免桌面視窗頻繁切換焦點或開啟系統選檔器／權限對話框返回時重複請求。
+- **問題 3（修正 `pkce_and_oauth_test.dart` 回呼競態）**：
+  - `test/core/account/pkce_and_oauth_test.dart` 將 4 處 `unawaited(_sendLoopbackGet(...))` 改為保留 `Future<void>?` 並於 `flow.authenticate()` 完成後 `await`，消除伺服器回傳與用戶端讀完狀態碼之間的偶發競態。
+- **測試與驗證**：於 `test/features/privacy/privacy_page_test.dart` 驗證 `en`／`zh`／`zh_TW` 之 `privacyNoticeNetworkBody` 均包含 `firestore.googleapis.com`；於 `test/features/account/sync_controller_test.dart` 補齊 `accountSyncAutoHint` 顯示／登出隱藏斷言與 `onAppResumed` 2 分鐘節流測試。`dart format`、`flutter analyze` 0 問題、`flutter test` 1437/1437 全過、`flutter build windows --debug` 成功。
+
 ## 2026-12-21 — 完成 T3.8c：自動同步（啟動、回前景、本機變更 30 秒 debounce、退避到期自動重試）
 - **自動同步排程與安全邊界**（`lib/features/account/sync_controller.dart`）：
   - 抽出共用 `_runSync({required bool force, required bool confirmAccountMerge})`：`syncNow()` 維持 `force: true`；新增 `syncAuto()` 以 `force: false` 呼叫 `SyncEngine.sync(force: false)`，遵守退避視窗且絕不繞過跨帳號合併確認（亦不在背景觸發時重新彈出使用者已按「先不要」之提示），遇 `SyncErrorKind.unauthorized` 時停止自動重試直到重新登入或手動同步。

@@ -118,6 +118,7 @@ void main() {
         };
 
       Uri? launchedAuthUri;
+      Future<void>? callback;
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: transport,
         callbackTimeout: const Duration(seconds: 5),
@@ -128,14 +129,12 @@ void main() {
           );
           final String state = authUri.queryParameters['state']!;
           // Simulate browser redirect back to 127.0.0.1:<port>/callback.
-          unawaited(
-            _sendLoopbackGet(
-              redirectUri.replace(
-                queryParameters: <String, String>{
-                  'code': 'auth-code-999',
-                  'state': state,
-                },
-              ),
+          callback = _sendLoopbackGet(
+            redirectUri.replace(
+              queryParameters: <String, String>{
+                'code': 'auth-code-999',
+                'state': state,
+              },
             ),
           );
           return true;
@@ -146,6 +145,7 @@ void main() {
         clientId: 'test-client-id.apps.googleusercontent.com',
         clientSecret: 'test-desktop-secret',
       );
+      await callback;
 
       expect(result.isSuccess, isTrue);
       final GoogleOAuthTokens tokens = result.valueOrNull!;
@@ -203,6 +203,7 @@ void main() {
 
         int? wrongStateStatus;
         int? validStatus;
+        Future<void>? callbacks;
         final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
           transport: transport,
           callbackTimeout: const Duration(seconds: 5),
@@ -211,7 +212,7 @@ void main() {
               authUri.queryParameters['redirect_uri']!,
             );
             final String validState = authUri.queryParameters['state']!;
-            unawaited(() async {
+            callbacks = () async {
               final _LoopbackResponse badRes = await _sendLoopbackGet(
                 redirectUri.replace(
                   queryParameters: const <String, String>{
@@ -231,7 +232,7 @@ void main() {
                 ),
               );
               validStatus = okRes.statusCode;
-            }());
+            }();
             return true;
           },
         );
@@ -239,6 +240,7 @@ void main() {
         final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
           clientId: 'test-client-id',
         );
+        await callbacks;
         expect(result.isSuccess, isTrue);
         expect(result.valueOrNull!.idToken, 'google-id-after-stray');
         expect(wrongStateStatus, HttpStatus.badRequest);
@@ -264,6 +266,7 @@ void main() {
 
       int? missingStateStatus;
       int? wrongStateStatus;
+      Future<void>? callbacks;
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: transport,
         callbackTimeout: const Duration(seconds: 5),
@@ -272,7 +275,7 @@ void main() {
             authUri.queryParameters['redirect_uri']!,
           );
           final String validState = authUri.queryParameters['state']!;
-          unawaited(() async {
+          callbacks = () async {
             final _LoopbackResponse missingRes = await _sendLoopbackGet(
               redirectUri.replace(
                 queryParameters: const <String, String>{
@@ -300,7 +303,7 @@ void main() {
                 },
               ),
             );
-          }());
+          }();
           return true;
         },
       );
@@ -308,6 +311,7 @@ void main() {
       final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
         clientId: 'test-client-id',
       );
+      await callbacks;
       expect(result.isSuccess, isTrue);
       expect(result.valueOrNull!.idToken, 'google-id-after-forged-error');
       expect(missingStateStatus, HttpStatus.badRequest);
@@ -315,6 +319,7 @@ void main() {
     });
 
     test('maps access_denied callback with valid state to cancelled', () async {
+      Future<void>? callback;
       final LoopbackGoogleOAuthFlow flow = LoopbackGoogleOAuthFlow(
         transport: _RecordingAccountTransport(),
         callbackTimeout: const Duration(seconds: 5),
@@ -323,14 +328,12 @@ void main() {
             authUri.queryParameters['redirect_uri']!,
           );
           final String state = authUri.queryParameters['state']!;
-          unawaited(
-            _sendLoopbackGet(
-              redirectUri.replace(
-                queryParameters: <String, String>{
-                  'error': 'access_denied',
-                  'state': state,
-                },
-              ),
+          callback = _sendLoopbackGet(
+            redirectUri.replace(
+              queryParameters: <String, String>{
+                'error': 'access_denied',
+                'state': state,
+              },
             ),
           );
           return true;
@@ -340,6 +343,7 @@ void main() {
       final AccountResult<GoogleOAuthTokens> result = await flow.authenticate(
         clientId: 'test-client-id',
       );
+      await callback;
       expect(result.isFailure, isTrue);
       expect(result.errorOrNull!.code, AccountErrorCode.cancelled);
     });

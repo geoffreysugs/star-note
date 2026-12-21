@@ -912,6 +912,12 @@ class _SyncSection extends StatelessWidget {
             valueKey: const ValueKey<String>('account-sync-status'),
             valueStyle: tt.bodyMedium?.copyWith(color: statusColor),
           ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.accountSyncAutoHint,
+            key: const ValueKey<String>('account-sync-auto-hint'),
+            style: tt.bodySmall?.copyWith(color: p.muted),
+          ),
           const SizedBox(height: 10),
           _SyncLedgerRow(
             label: l10n.accountSyncLastSyncedLabel,

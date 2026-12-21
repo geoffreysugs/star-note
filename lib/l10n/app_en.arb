@@ -4760,7 +4760,7 @@
   "@privacyNoticeNetworkTitle": {
     "description": "Privacy notice item title: external network requests."
   },
-  "privacyNoticeNetworkBody": "Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight's summary with coordinates rounded to 0.01° and no site name).",
+  "privacyNoticeNetworkBody": "Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight's summary with coordinates rounded to 0.01° and no site name).",
   "@privacyNoticeNetworkBody": {
     "description": "Privacy notice item body: external network requests."
   },
@@ -7996,6 +7996,10 @@
         "type": "int"
       }
     }
+  },
+  "accountSyncAutoHint": "While signed in, sync runs automatically when the app starts, when you return to it, and about 30 seconds after a change.",
+  "@accountSyncAutoHint": {
+    "description": "Helper text explaining when automatic cloud sync runs while signed in."
   },
   "accountSyncOfflineQueueHint": "Changes are safely stored in your local database and will upload when you sync online.",
   "@accountSyncOfflineQueueHint": {
