@@ -162,3 +162,4 @@
 - [x] 7c11007 處理審查 16fe1aa（`FirebaseConfig.fromEnvironment` 與 `--dart-define-from-file` 發布注入、RFC 8252 loopback `state` 防護與多語系 HTML 跳脫回應頁） [important] → 2026-12-21-7c11007.md
 - [x] 939164c 處理審查 f2a3ece 與 7c11007（離線啟動維持登入、隱私連線清單補全、發布版停讀工作目錄 config/firebase.json、Google 登入可取消與白話文案） [important] → 2026-12-21-939164c.md
 - [x] c343626 T3.8a Firestore REST 遠端實作（FirestoreSyncRemote、Bearer ID Token 自動換發、分頁拉取／批次推送／LWW 樂觀鎖、64 KiB 縮圖上限）、firebase/firestore.rules、firebase/firestore.indexes.json 與 FIREBASE_SETUP 額度說明 [important] → 2026-12-21-c343626.md
+- [ ] 8107a46 處理審查 939164c（帳號頁開啟時背景自動更新過期工作階段、ensureFreshSession 並發去重與安全通知） [important]
