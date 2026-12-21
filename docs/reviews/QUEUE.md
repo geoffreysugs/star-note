@@ -148,3 +148,4 @@
 - [x] c01bc1b T5.7〔簡單〕 攝影計算核心（lib/core/imaging/：FieldOfView 視野與取樣率評估、NpfResult 完整／簡化 NPF 與 500 法則、ExposureRecommendation 曝光建議、ImagingCalculator 連動 EquipmentProfile 與 15 項單元測試） → 2026-12-21-c01bc1b.md
 - [x] 712d4f6 處理審查 c01bc1b（T5.7 赤道儀曝光下限夾值與建構子不變量、500 法則依感光元件推算片幅係數，補齊參數化與 APS-C 測試） → 2026-12-21-712d4f6.md
 - [x] 8c0933f T5.8〔簡單〕 視野模擬（lib/core/imaging/fov_simulator.dart 切平面投影與目鏡真視野、lib/features/imaging/fov_canvas.dart 與 fov_simulator_page.dart 自繪目錄星點與可旋轉相機/目鏡框、TargetDetailPage 入口、中英 ARB 與 16 項單元/元件/紅光逐像素測試） → 2026-12-21-8c0933f.md
+- [ ] 3333f81 處理審查 8c0933f（T5.8 視野模擬：拖曳旋轉 Slider 上界與 360° 讀數、星表位置角 PA 傳遞與無 PA 圓形回退、北／東方位在地化、缺設備文案與測試）
