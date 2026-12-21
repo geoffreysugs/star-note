@@ -6507,5 +6507,178 @@
         "type": "int"
       }
     }
+  },
+  "satellitesPageTitle": "Satellite passes",
+  "@satellitesPageTitle": {
+    "description": "App bar title for the artificial satellite passes page."
+  },
+  "satellitesEntryTitle": "Satellite passes",
+  "@satellitesEntryTitle": {
+    "description": "Title of the satellite passes entry card on the Events page."
+  },
+  "satellitesEntrySubtitle": "ISS, Tiangong, and bright satellite flyovers computed locally from CelesTrak orbital elements.",
+  "@satellitesEntrySubtitle": {
+    "description": "Short description on the Events page entry card for satellite passes."
+  },
+  "satellitesEntryAction": "View passes",
+  "@satellitesEntryAction": {
+    "description": "Action button label on the Events page entry card for satellite passes."
+  },
+  "satellitesRefreshTooltip": "Update orbital elements",
+  "@satellitesRefreshTooltip": {
+    "description": "Tooltip for the manual TLE refresh button."
+  },
+  "satellitesSourceAttribution": "Orbital elements: CelesTrak · {count} satellites",
+  "@satellitesSourceAttribution": {
+    "description": "Attribution and satellite count in the TLE status strip.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "satellitesUpdatedAt": "Updated {time}",
+  "@satellitesUpdatedAt": {
+    "description": "Timestamp of the last TLE fetch.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "satellitesBadgeCached": "Cached",
+  "@satellitesBadgeCached": {
+    "description": "Badge shown when TLE data was loaded from fresh local cache."
+  },
+  "satellitesBadgeOfflineCache": "Offline cache",
+  "@satellitesBadgeOfflineCache": {
+    "description": "Badge shown when network fetch failed and older cached TLEs are used."
+  },
+  "satellitesBadgeRateLimited": "Updated within 2 h",
+  "@satellitesBadgeRateLimited": {
+    "description": "Badge shown when a manual refresh respected CelesTrak's 2-hour update interval."
+  },
+  "satellitesStaleWarning": "Orbital elements are {days} days old; pass timing may drift by a few minutes. Refresh when online.",
+  "@satellitesStaleWarning": {
+    "description": "Warning shown when cached TLEs are older than 7 days.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "satellitesHorizon3": "3 days",
+  "@satellitesHorizon3": {
+    "description": "3-day satellite pass forecast horizon chip."
+  },
+  "satellitesHorizon7": "7 days",
+  "@satellitesHorizon7": {
+    "description": "7-day satellite pass forecast horizon chip."
+  },
+  "satellitesFilterAll": "All bright",
+  "@satellitesFilterAll": {
+    "description": "Filter chip showing all bright satellites."
+  },
+  "satellitesFilterStations": "Stations",
+  "@satellitesFilterStations": {
+    "description": "Filter chip showing space stations (ISS, Tiangong)."
+  },
+  "satellitesFilterBright": "Bright ≤ 2m",
+  "@satellitesFilterBright": {
+    "description": "Filter chip showing passes brighter than magnitude 2.0."
+  },
+  "satellitesVisibleOnlyToggle": "Visible passes only",
+  "@satellitesVisibleOnlyToggle": {
+    "description": "Toggle chip filtering to optically visible twilight/night sunlit passes."
+  },
+  "satellitesStationBadge": "Station",
+  "@satellitesStationBadge": {
+    "description": "Compact tag marking crewed space stations such as ISS and Tiangong."
+  },
+  "satellitesEclipsedBadge": "Not sunlit",
+  "@satellitesEclipsedBadge": {
+    "description": "Compact tag shown when visible-only is off and a pass is in Earth's shadow or daylight."
+  },
+  "satellitesLoadingTle": "Downloading CelesTrak orbital elements...",
+  "@satellitesLoadingTle": {
+    "description": "Loading label while fetching TLE data."
+  },
+  "satellitesComputing": "Computing satellite passes...",
+  "@satellitesComputing": {
+    "description": "Loading label while running SGP4 pass prediction."
+  },
+  "satellitesOfflineEmptyTitle": "Orbital elements not downloaded",
+  "@satellitesOfflineEmptyTitle": {
+    "description": "Heading shown when offline with no cached TLEs."
+  },
+  "satellitesOfflineEmptyBody": "Connect once to download CelesTrak orbital elements. Once cached, pass predictions run offline.",
+  "@satellitesOfflineEmptyBody": {
+    "description": "Explanation shown when offline with no cached TLEs."
+  },
+  "satellitesRetry": "Try again",
+  "@satellitesRetry": {
+    "description": "Retry button label when TLE download fails."
+  },
+  "satellitesEmpty": "No matching satellite passes in this window. Try 7 days or turn off Visible passes only.",
+  "@satellitesEmpty": {
+    "description": "Message shown when no passes match the current filters."
+  },
+  "satellitesDetailRise": "Rise",
+  "@satellitesDetailRise": {
+    "description": "Label for satellite pass rise time and azimuth."
+  },
+  "satellitesDetailMax": "Highest",
+  "@satellitesDetailMax": {
+    "description": "Label for satellite pass maximum elevation time, altitude, azimuth, and range."
+  },
+  "satellitesDetailSet": "Set",
+  "@satellitesDetailSet": {
+    "description": "Label for satellite pass set time and azimuth."
+  },
+  "satellitesDetailSunlit": "Sunlit window",
+  "@satellitesDetailSunlit": {
+    "description": "Label for the sunlit portion of a satellite pass."
+  },
+  "satellitesDetailDuration": "Duration",
+  "@satellitesDetailDuration": {
+    "description": "Label for satellite pass duration."
+  },
+  "satellitesDetailRange": "{km} km",
+  "@satellitesDetailRange": {
+    "description": "Slant range to satellite in kilometers.",
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "satellitesDetailTleAge": "Element age",
+  "@satellitesDetailTleAge": {
+    "description": "Label for TLE epoch age in the pass detail panel."
+  },
+  "satellitesDetailTleAgeDays": "{days} d",
+  "@satellitesDetailTleAgeDays": {
+    "description": "TLE age formatted in days.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "satellitesTrackLegend": "Solid: sunlit · Dashed: in shadow",
+  "@satellitesTrackLegend": {
+    "description": "Short legend beneath the polar sky-track chart."
+  },
+  "satellitesPassDurationMinSec": "{min}m {sec}s",
+  "@satellitesPassDurationMinSec": {
+    "description": "Pass duration formatted as minutes and seconds.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "sec": {
+        "type": "int"
+      }
+    }
   }
 }

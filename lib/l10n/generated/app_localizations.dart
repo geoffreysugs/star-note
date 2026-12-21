@@ -8290,6 +8290,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bright Moon ({pct}%); consider a closer New Moon night'**
   String eventsMarathonMoonBright(int pct);
+
+  /// App bar title for the artificial satellite passes page.
+  ///
+  /// In en, this message translates to:
+  /// **'Satellite passes'**
+  String get satellitesPageTitle;
+
+  /// Title of the satellite passes entry card on the Events page.
+  ///
+  /// In en, this message translates to:
+  /// **'Satellite passes'**
+  String get satellitesEntryTitle;
+
+  /// Short description on the Events page entry card for satellite passes.
+  ///
+  /// In en, this message translates to:
+  /// **'ISS, Tiangong, and bright satellite flyovers computed locally from CelesTrak orbital elements.'**
+  String get satellitesEntrySubtitle;
+
+  /// Action button label on the Events page entry card for satellite passes.
+  ///
+  /// In en, this message translates to:
+  /// **'View passes'**
+  String get satellitesEntryAction;
+
+  /// Tooltip for the manual TLE refresh button.
+  ///
+  /// In en, this message translates to:
+  /// **'Update orbital elements'**
+  String get satellitesRefreshTooltip;
+
+  /// Attribution and satellite count in the TLE status strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements: CelesTrak · {count} satellites'**
+  String satellitesSourceAttribution(int count);
+
+  /// Timestamp of the last TLE fetch.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String satellitesUpdatedAt(String time);
+
+  /// Badge shown when TLE data was loaded from fresh local cache.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached'**
+  String get satellitesBadgeCached;
+
+  /// Badge shown when network fetch failed and older cached TLEs are used.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline cache'**
+  String get satellitesBadgeOfflineCache;
+
+  /// Badge shown when a manual refresh respected CelesTrak's 2-hour update interval.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated within 2 h'**
+  String get satellitesBadgeRateLimited;
+
+  /// Warning shown when cached TLEs are older than 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements are {days} days old; pass timing may drift by a few minutes. Refresh when online.'**
+  String satellitesStaleWarning(String days);
+
+  /// 3-day satellite pass forecast horizon chip.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days'**
+  String get satellitesHorizon3;
+
+  /// 7-day satellite pass forecast horizon chip.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get satellitesHorizon7;
+
+  /// Filter chip showing all bright satellites.
+  ///
+  /// In en, this message translates to:
+  /// **'All bright'**
+  String get satellitesFilterAll;
+
+  /// Filter chip showing space stations (ISS, Tiangong).
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get satellitesFilterStations;
+
+  /// Filter chip showing passes brighter than magnitude 2.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright ≤ 2m'**
+  String get satellitesFilterBright;
+
+  /// Toggle chip filtering to optically visible twilight/night sunlit passes.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible passes only'**
+  String get satellitesVisibleOnlyToggle;
+
+  /// Compact tag marking crewed space stations such as ISS and Tiangong.
+  ///
+  /// In en, this message translates to:
+  /// **'Station'**
+  String get satellitesStationBadge;
+
+  /// Compact tag shown when visible-only is off and a pass is in Earth's shadow or daylight.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sunlit'**
+  String get satellitesEclipsedBadge;
+
+  /// Loading label while fetching TLE data.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading CelesTrak orbital elements...'**
+  String get satellitesLoadingTle;
+
+  /// Loading label while running SGP4 pass prediction.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing satellite passes...'**
+  String get satellitesComputing;
+
+  /// Heading shown when offline with no cached TLEs.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements not downloaded'**
+  String get satellitesOfflineEmptyTitle;
+
+  /// Explanation shown when offline with no cached TLEs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect once to download CelesTrak orbital elements. Once cached, pass predictions run offline.'**
+  String get satellitesOfflineEmptyBody;
+
+  /// Retry button label when TLE download fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get satellitesRetry;
+
+  /// Message shown when no passes match the current filters.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching satellite passes in this window. Try 7 days or turn off Visible passes only.'**
+  String get satellitesEmpty;
+
+  /// Label for satellite pass rise time and azimuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Rise'**
+  String get satellitesDetailRise;
+
+  /// Label for satellite pass maximum elevation time, altitude, azimuth, and range.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get satellitesDetailMax;
+
+  /// Label for satellite pass set time and azimuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get satellitesDetailSet;
+
+  /// Label for the sunlit portion of a satellite pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlit window'**
+  String get satellitesDetailSunlit;
+
+  /// Label for satellite pass duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get satellitesDetailDuration;
+
+  /// Slant range to satellite in kilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String satellitesDetailRange(int km);
+
+  /// Label for TLE epoch age in the pass detail panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Element age'**
+  String get satellitesDetailTleAge;
+
+  /// TLE age formatted in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d'**
+  String satellitesDetailTleAgeDays(String days);
+
+  /// Short legend beneath the polar sky-track chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid: sunlit · Dashed: in shadow'**
+  String get satellitesTrackLegend;
+
+  /// Pass duration formatted as minutes and seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}m {sec}s'**
+  String satellitesPassDurationMinSec(int min, int sec);
 }
 
 class _AppLocalizationsDelegate

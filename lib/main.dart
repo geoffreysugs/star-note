@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/equipment/equipment_store.dart';
+import 'core/events/satellites/satellites.dart';
 import 'core/geo/map_tiles.dart';
 import 'core/geo/site_store.dart';
 import 'core/secure/secure.dart';
@@ -20,6 +21,7 @@ import 'core/update/update_store.dart';
 import 'core/weather/weather.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
@@ -106,6 +108,22 @@ Future<void> main() async {
         ? MemoryWeatherCacheStore()
         : FileWeatherCacheStore(weatherCacheDir),
   );
+  final Directory? satelliteCacheDir = tileCacheDir != null
+      ? Directory(
+          '${tileCacheDir.parent.path}${Platform.pathSeparator}satellite_cache',
+        )
+      : (storageDir == null
+            ? null
+            : Directory(
+                '${storageDir.path}${Platform.pathSeparator}satellite_cache',
+              ));
+  final SatelliteController satellites = SatelliteController(
+    service: CelesTrakService(
+      cacheStore: satelliteCacheDir == null
+          ? MemoryTleCacheStore()
+          : FileTleCacheStore(satelliteCacheDir),
+    ),
+  );
   final SolarController solar = SolarController(
     safetyStore: storageDir == null
         ? MemorySolarSafetyStore()
@@ -184,6 +202,7 @@ Future<void> main() async {
       privacyController: privacy,
       reminderController: reminders,
       aiController: ai,
+      satelliteController: satellites,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

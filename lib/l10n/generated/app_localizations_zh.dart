@@ -4521,6 +4521,123 @@ class AppLocalizationsZh extends AppLocalizations {
   String eventsMarathonMoonBright(int pct) {
     return '月光較亮（照度 $pct%），建議另擇新月前後';
   }
+
+  @override
+  String get satellitesPageTitle => '人造衛星過境';
+
+  @override
+  String get satellitesEntryTitle => '人造衛星過境';
+
+  @override
+  String get satellitesEntrySubtitle => '以 CelesTrak 軌道根數本機推算國際太空站、天宮與亮衛星過境。';
+
+  @override
+  String get satellitesEntryAction => '查看過境預報';
+
+  @override
+  String get satellitesRefreshTooltip => '更新軌道資料';
+
+  @override
+  String satellitesSourceAttribution(int count) {
+    return '軌道來源：CelesTrak · $count 顆衛星';
+  }
+
+  @override
+  String satellitesUpdatedAt(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String get satellitesBadgeCached => '本機快取';
+
+  @override
+  String get satellitesBadgeOfflineCache => '離線快取';
+
+  @override
+  String get satellitesBadgeRateLimited => '2 小時內已更新';
+
+  @override
+  String satellitesStaleWarning(String days) {
+    return '軌道資料已超過 $days 天，過境時刻可能偏差數分鐘，連網後建議更新。';
+  }
+
+  @override
+  String get satellitesHorizon3 => '3 天';
+
+  @override
+  String get satellitesHorizon7 => '7 天';
+
+  @override
+  String get satellitesFilterAll => '全部亮星';
+
+  @override
+  String get satellitesFilterStations => '太空站';
+
+  @override
+  String get satellitesFilterBright => '明亮 ≤ 2 等';
+
+  @override
+  String get satellitesVisibleOnlyToggle => '僅顯示可見過境';
+
+  @override
+  String get satellitesStationBadge => '太空站';
+
+  @override
+  String get satellitesEclipsedBadge => '未受日照';
+
+  @override
+  String get satellitesLoadingTle => '正在下載 CelesTrak 軌道資料...';
+
+  @override
+  String get satellitesComputing => '正在計算衛星過境...';
+
+  @override
+  String get satellitesOfflineEmptyTitle => '尚未下載軌道資料';
+
+  @override
+  String get satellitesOfflineEmptyBody => '連網一次下載 CelesTrak 軌道根數後，即可離線推算過境時刻。';
+
+  @override
+  String get satellitesRetry => '重新嘗試';
+
+  @override
+  String get satellitesEmpty => '此範圍內沒有符合條件的衛星過境，可改看 7 天或關閉「僅顯示可見過境」。';
+
+  @override
+  String get satellitesDetailRise => '升起';
+
+  @override
+  String get satellitesDetailMax => '最高點';
+
+  @override
+  String get satellitesDetailSet => '落下';
+
+  @override
+  String get satellitesDetailSunlit => '日照時段';
+
+  @override
+  String get satellitesDetailDuration => '持續時間';
+
+  @override
+  String satellitesDetailRange(int km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get satellitesDetailTleAge => '軌道資料齡';
+
+  @override
+  String satellitesDetailTleAgeDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
+
+  @override
+  String satellitesPassDurationMinSec(int min, int sec) {
+    return '$min 分 $sec 秒';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9038,5 +9155,122 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String eventsMarathonMoonBright(int pct) {
     return '月光較亮（照度 $pct%），建議另擇新月前後';
+  }
+
+  @override
+  String get satellitesPageTitle => '人造衛星過境';
+
+  @override
+  String get satellitesEntryTitle => '人造衛星過境';
+
+  @override
+  String get satellitesEntrySubtitle => '以 CelesTrak 軌道根數本機推算國際太空站、天宮與亮衛星過境。';
+
+  @override
+  String get satellitesEntryAction => '查看過境預報';
+
+  @override
+  String get satellitesRefreshTooltip => '更新軌道資料';
+
+  @override
+  String satellitesSourceAttribution(int count) {
+    return '軌道來源：CelesTrak · $count 顆衛星';
+  }
+
+  @override
+  String satellitesUpdatedAt(String time) {
+    return '更新於 $time';
+  }
+
+  @override
+  String get satellitesBadgeCached => '本機快取';
+
+  @override
+  String get satellitesBadgeOfflineCache => '離線快取';
+
+  @override
+  String get satellitesBadgeRateLimited => '2 小時內已更新';
+
+  @override
+  String satellitesStaleWarning(String days) {
+    return '軌道資料已超過 $days 天，過境時刻可能偏差數分鐘，連網後建議更新。';
+  }
+
+  @override
+  String get satellitesHorizon3 => '3 天';
+
+  @override
+  String get satellitesHorizon7 => '7 天';
+
+  @override
+  String get satellitesFilterAll => '全部亮星';
+
+  @override
+  String get satellitesFilterStations => '太空站';
+
+  @override
+  String get satellitesFilterBright => '明亮 ≤ 2 等';
+
+  @override
+  String get satellitesVisibleOnlyToggle => '僅顯示可見過境';
+
+  @override
+  String get satellitesStationBadge => '太空站';
+
+  @override
+  String get satellitesEclipsedBadge => '未受日照';
+
+  @override
+  String get satellitesLoadingTle => '正在下載 CelesTrak 軌道資料...';
+
+  @override
+  String get satellitesComputing => '正在計算衛星過境...';
+
+  @override
+  String get satellitesOfflineEmptyTitle => '尚未下載軌道資料';
+
+  @override
+  String get satellitesOfflineEmptyBody => '連網一次下載 CelesTrak 軌道根數後，即可離線推算過境時刻。';
+
+  @override
+  String get satellitesRetry => '重新嘗試';
+
+  @override
+  String get satellitesEmpty => '此範圍內沒有符合條件的衛星過境，可改看 7 天或關閉「僅顯示可見過境」。';
+
+  @override
+  String get satellitesDetailRise => '升起';
+
+  @override
+  String get satellitesDetailMax => '最高點';
+
+  @override
+  String get satellitesDetailSet => '落下';
+
+  @override
+  String get satellitesDetailSunlit => '日照時段';
+
+  @override
+  String get satellitesDetailDuration => '持續時間';
+
+  @override
+  String satellitesDetailRange(int km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get satellitesDetailTleAge => '軌道資料齡';
+
+  @override
+  String satellitesDetailTleAgeDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String get satellitesTrackLegend => '實線：日照可見 · 虛線：地影中';
+
+  @override
+  String satellitesPassDurationMinSec(int min, int sec) {
+    return '$min 分 $sec 秒';
   }
 }

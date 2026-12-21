@@ -4775,4 +4775,125 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventsMarathonMoonBright(int pct) {
     return 'Bright Moon ($pct%); consider a closer New Moon night';
   }
+
+  @override
+  String get satellitesPageTitle => 'Satellite passes';
+
+  @override
+  String get satellitesEntryTitle => 'Satellite passes';
+
+  @override
+  String get satellitesEntrySubtitle =>
+      'ISS, Tiangong, and bright satellite flyovers computed locally from CelesTrak orbital elements.';
+
+  @override
+  String get satellitesEntryAction => 'View passes';
+
+  @override
+  String get satellitesRefreshTooltip => 'Update orbital elements';
+
+  @override
+  String satellitesSourceAttribution(int count) {
+    return 'Orbital elements: CelesTrak · $count satellites';
+  }
+
+  @override
+  String satellitesUpdatedAt(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String get satellitesBadgeCached => 'Cached';
+
+  @override
+  String get satellitesBadgeOfflineCache => 'Offline cache';
+
+  @override
+  String get satellitesBadgeRateLimited => 'Updated within 2 h';
+
+  @override
+  String satellitesStaleWarning(String days) {
+    return 'Orbital elements are $days days old; pass timing may drift by a few minutes. Refresh when online.';
+  }
+
+  @override
+  String get satellitesHorizon3 => '3 days';
+
+  @override
+  String get satellitesHorizon7 => '7 days';
+
+  @override
+  String get satellitesFilterAll => 'All bright';
+
+  @override
+  String get satellitesFilterStations => 'Stations';
+
+  @override
+  String get satellitesFilterBright => 'Bright ≤ 2m';
+
+  @override
+  String get satellitesVisibleOnlyToggle => 'Visible passes only';
+
+  @override
+  String get satellitesStationBadge => 'Station';
+
+  @override
+  String get satellitesEclipsedBadge => 'Not sunlit';
+
+  @override
+  String get satellitesLoadingTle =>
+      'Downloading CelesTrak orbital elements...';
+
+  @override
+  String get satellitesComputing => 'Computing satellite passes...';
+
+  @override
+  String get satellitesOfflineEmptyTitle => 'Orbital elements not downloaded';
+
+  @override
+  String get satellitesOfflineEmptyBody =>
+      'Connect once to download CelesTrak orbital elements. Once cached, pass predictions run offline.';
+
+  @override
+  String get satellitesRetry => 'Try again';
+
+  @override
+  String get satellitesEmpty =>
+      'No matching satellite passes in this window. Try 7 days or turn off Visible passes only.';
+
+  @override
+  String get satellitesDetailRise => 'Rise';
+
+  @override
+  String get satellitesDetailMax => 'Highest';
+
+  @override
+  String get satellitesDetailSet => 'Set';
+
+  @override
+  String get satellitesDetailSunlit => 'Sunlit window';
+
+  @override
+  String get satellitesDetailDuration => 'Duration';
+
+  @override
+  String satellitesDetailRange(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get satellitesDetailTleAge => 'Element age';
+
+  @override
+  String satellitesDetailTleAgeDays(String days) {
+    return '$days d';
+  }
+
+  @override
+  String get satellitesTrackLegend => 'Solid: sunlit · Dashed: in shadow';
+
+  @override
+  String satellitesPassDurationMinSec(int min, int sec) {
+    return '${min}m ${sec}s';
+  }
 }

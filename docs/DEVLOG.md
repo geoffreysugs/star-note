@@ -2,6 +2,29 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — T5.3 人造衛星過境（純 Dart SGP4、CelesTrak TLE 快取與極座標天空軌跡過境預報）
+- **核心軌道與過境引擎（`lib/core/events/satellites/`）**：
+  - `tle.dart`：實作 `Tle`、`TleParser`（支援 2LE/3LE、modulo-10 校驗碼、NORAD 編號一致性、隱含小數指數欄位與 1957–2056 曆元換算）及 `BrightSatelliteCatalog`（內建 ISS、天宮 CSS、哈伯與常見亮衛星標準視星等）。
+  - `sgp4.dart`：實作純 Dart Vallado（2006）WGS72 近地 SGP4 軌道傳播器（涵蓋標準阻力、低近地點 `isimp == 1` 與高離心率近地軌道），週期 ≥ 225 分鐘深空衛星明確回傳 `Sgp4Error.deepSpaceUnsupported`。
+  - `satellite_coords.dart`：實作 IAU 1982 GMST、WGS84 觀測者地固座標、TEME→ECEF→SEZ 方位／仰角／斜距／視向速度、純 Dart 太陽 ECI 位置、地球圓柱本影日照檢查與漫反射球相位視星等＋Kasten–Young 大氣消光估算。
+  - `satellite_pass.dart`：實作 `SatellitePassPredictor`（30 秒掃描＋僅可見過境日光跳過、二分法升落與黃金分割最高仰角精算、日照時段與最亮星等計算、25 點天空軌跡取樣與 `HorizonProfile` 當地地平線遮蔽過濾）。
+  - `celestrak_service.dart`：串接 CelesTrak `stations`＋`visual` HTTPS TLE 並合併去重、遵守 6 小時自動 TTL 與 2 小時手動刷新最小間隔、原子寫入 `satellites_tle_cache.json`、支援離線舊快取降級與型別化錯誤。
+- **介面與整合（`lib/features/events/`、`lib/app.dart`、`lib/main.dart`）**：
+  - `satellite_controller.dart`：`SatelliteController`／`SatelliteScope` 管理 TLE 下載與背景 `compute()` isolate 過境計算，於 `main.dart` 接線本機快取目錄。
+  - `satellite_passes_page.dart`：`SatellitePassesPage` 呈現 CelesTrak 來源／更新時間／超過 7 天過期警示、3／7 天切換、全部／太空站／≤2 等與僅可見過境篩選、星表帳本列表與展開式明細（含自繪極座標天空軌跡圖，實線標示日照、虛線標示地影）。
+  - `events_page.dart`：於近期天象頁加入精簡「人造衛星過境」入口卡，不擠壓既有事件列表版面。
+- **多語系與文件**：三份 ARB 新增 36 組 `satellites*` 鍵並重跑 `flutter gen-l10n`；新增 `docs/data/SATELLITES.md` 與 `tool/astro_reference/generate_satellites.py` → `test/fixtures/satellites_reference.json`。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 拿掉所有顏色看灰階，層次仍清楚（靠細線、襯線名稱與等寬數據區分）。
+  - [x] 僅單一強調色（黃銅色）；訊號色僅用於超過 7 天過期軌道資料與離線快取警示。
+  - [x] 無純裝飾元素，極座標軌跡圖完全對應 SGP4 真實取樣點與日照狀態。
+  - [x] 所有時間、仰角、方位角、星等、斜距與 NORAD 編號皆使用 `sn.figures` 等寬對齊。
+  - [x] 細線邊框、2–3px 小圓角、零陰影、無 emoji，符合觀測手帖風格。
+  - [x] 紅光模式逐像素驗證：`SatellitePassesPage`（含展開極座標軌跡圖）綠／藍通道皆為 0。
+  - [x] 手機 360dp（145% 字級，中英雙語）與 Windows 1440px 寬皆無溢位。
+- **驗證**：`flutter gen-l10n` 無未翻譯訊息、`dart format`、`flutter analyze` 0 問題、參考值對照（7 顆衛星 SGP4 誤差 < 10 m、36 組 Skyfield 地平座標 < 0.15° 與日照 100% 一致、50 場 Skyfield 過境時刻 ≤ 10 s）與單元／元件／紅光像素測試 19/19 全過、`test/features/events/` 16/16 全過（全套件 1180/1180）、`flutter build windows --debug` 成功。
+- **待注意**：SGP4 實作與過境預報屬演算法核心，已於 `QUEUE.md` 標記 `[important]`。下一個主線任務為 `T5.4` 彗星與小行星。
+
 ## 2026-12-21 — 處理審查 be63b3d（T5.2 天象頁太陽安全警語時機、衝日與月掩星標題文法、月掩星暗緣欄名與在地化分鐘數）
 - **問題 1（中）近太陽天象安全警語符合 `EVENTS.md` §7**：
   - `lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 更新 `eventsSunSafetyWarning`，明訂黃昏等太陽完全落至地平線下、清晨於日出前才可使用雙筒、尋星鏡或望遠鏡搜尋，太陽在地平線上時不可對準該帶天空。
