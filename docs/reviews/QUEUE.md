@@ -146,3 +146,4 @@
 - [x] 6c039d8 T5.6 最佳夜晚日曆：BestNightsCalendar 月相暗夜＋天氣評分、14 天 Open-Meteo 預報設定、BestNightsPage 日曆畫面與 TonightPage 跳轉接線、中英 l10n 與測試 → 2026-12-21-6c039d8.md
 - [x] 0ae35de 處理審查 6c039d8：最佳夜晚日曆天氣 80% 涵蓋率門檻、bestOf 優先有天氣夜晚、預報天數遞減權重（65/50/35%）與日曆格語意標籤 [important] → 2026-12-21-0ae35de.md
 - [x] c01bc1b T5.7〔簡單〕 攝影計算核心（lib/core/imaging/：FieldOfView 視野與取樣率評估、NpfResult 完整／簡化 NPF 與 500 法則、ExposureRecommendation 曝光建議、ImagingCalculator 連動 EquipmentProfile 與 15 項單元測試） → 2026-12-21-c01bc1b.md
+- [ ] 712d4f6 處理審查 c01bc1b（T5.7 赤道儀曝光下限夾值與建構子不變量、500 法則依感光元件推算片幅係數，補齊參數化與 APS-C 測試）
