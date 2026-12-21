@@ -19,15 +19,16 @@ Orbital elements are downloaded on demand over HTTPS from the **Minor Planet Cen
 - Observer heliocentric J2000 position is obtained from `AstroEngine.j2000Astrometric(Body.sun, time, observer)` with 3-step light-time iteration ($c = 173.14463268\text{ AU/day}$) and TT offset $\Delta T = 69.184\text{ s}$.
 - Topocentric horizontal coordinates (with atmospheric refraction) are computed via `AstroEngine.fixedHorizon`.
 
-## Magnitude Estimation
+## Magnitude & Surface-Brightness Estimation
 - **Comets (MPC total magnitude)**:
   $$m = H + 5\log_{10}(\Delta) + 2.5 K \log_{10}(r)$$
+  When scored in the Tonight observing plan, comets are treated as **extended objects** rather than point sources because total magnitude is spread across the coma. Star Note uses a conservative estimated coma angular diameter $\theta = \mathrm{clamp}(5.0 / \Delta,\, 2.0,\, 15.0)$ arcminutes (corresponding to a physical coma diameter of roughly $2 \times 10^5\text{ km}$, or $\approx 4.6'$ at $1\text{ AU}$). This is an approximation; actual coma size varies with activity and heliocentric distance.
 - **Asteroids (IAU H–G system, Bowell et al. 1989)**:
   $$m = H + 5\log_{10}(r\Delta) - 2.5\log_{10}\!\big((1 - G)\Phi_1(\beta) + G\Phi_2(\beta)\big)$$
-  with $\Phi_1(\beta) = \exp(-3.33 \tan(\beta/2)^{0.63})$ and $\Phi_2(\beta) = \exp(-1.87 \tan(\beta/2)^{1.22})$.
+  with $\Phi_1(\beta) = \exp(-3.33 \tan(\beta/2)^{0.63})$ and $\Phi_2(\beta) = \exp(-1.87 \tan(\beta/2)^{1.22})$. Asteroids are scored as point sources.
 
 ## Solar Safety
-Comets or asteroids with solar elongation $< 20^\circ$ are flagged (`isNearSun`) with a Signal-colored warning and a direct link to the offline solar safety guide.
+Comets or asteroids with solar elongation $< 20^\circ$ are flagged (`isNearSun` / `CatalogCandidate.needsSunSafetyWarning`) with a Signal-colored warning and a direct link to the offline solar safety guide on the Minor Bodies page, in the Tonight list row, and at the top of the Target Detail page.
 
 ## Verification
 `tool/astro_reference/generate_minor_bodies.py` generates 36 independent reference samples via **Skyfield + JPL DE421** covering elliptical (`12P/Pons-Brooks`), hyperbolic (`C/2023 A3`), pure parabolic ($e = 1.0$), and near-parabolic ($e = 0.99995$) comets plus `(1) Ceres` and `(4) Vesta` across Taipei and Sydney. `test/core/events/minor_bodies/minor_bodies_test.dart` verifies every sample matches within **< 1′** and **< 0.02 mag**.

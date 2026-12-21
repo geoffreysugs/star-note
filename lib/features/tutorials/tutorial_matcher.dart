@@ -50,6 +50,7 @@ class TargetTutorialMatcher {
             'troubleshooting-index',
           ],
         );
+      case TargetCategory.minorBody:
       case TargetCategory.galaxy:
       case TargetCategory.nebula:
       case TargetCategory.cluster:

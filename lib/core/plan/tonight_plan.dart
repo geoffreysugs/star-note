@@ -23,6 +23,7 @@ import 'night_schedule.dart';
 /// Broad target category used for filtering the nightly list.
 enum TargetCategory {
   planet,
+  minorBody,
   galaxy,
   nebula,
   cluster,
@@ -164,6 +165,7 @@ class CatalogCandidate {
     this.solarSystemBody,
     this.messierNumber,
     this.caldwellNumber,
+    this.solarElongationDeg,
   });
 
   factory CatalogCandidate.fromDso(DsoRow row) {
@@ -248,7 +250,17 @@ class CatalogCandidate {
   final int? messierNumber;
   final int? caldwellNumber;
 
+  /// Sun–Observer–Target angular separation in degrees when known (populated
+  /// for pinned comets and asteroids so the Tonight list can warn when the
+  /// target lies close to the Sun).
+  final double? solarElongationDeg;
+
   bool get isSolarSystem => solarSystemBody != null;
+
+  /// Whether this target is close enough to the Sun that sweeping for it with
+  /// unfiltered optics poses a solar-glare safety hazard.
+  bool get needsSunSafetyWarning =>
+      (solarElongationDeg ?? 180) < MinorBodyEphemeris.nearSunElongationDeg;
 
   static String _bodySymbol(Body body) => switch (body) {
     Body.mercury => '☿',
@@ -621,16 +633,34 @@ abstract final class TonightPlanner {
       if (!ephem.magnitude.isFinite) {
         continue;
       }
+      final TargetPhotometry photometry;
+      if (entry.kind == MinorBodyKind.comet) {
+        // Comets radiate from an extended coma rather than a stellar point;
+        // assume a conservative ~2e5 km physical coma (~4.6' at 1 AU) clamped
+        // to [2', 15'] so total magnitude does not overestimate visibility.
+        final double comaArcmin =
+            (ephem.geocentricAu.isFinite && ephem.geocentricAu > 0)
+            ? (5.0 / ephem.geocentricAu).clamp(2.0, 15.0)
+            : 5.0;
+        photometry = TargetPhotometry(
+          magnitude: ephem.magnitude,
+          majorArcmin: comaArcmin,
+          minorArcmin: comaArcmin,
+        );
+      } else {
+        photometry = TargetPhotometry(magnitude: ephem.magnitude);
+      }
       fixedCandidates.add(
         CatalogCandidate(
           id: entry.id,
           designation: entry.designation,
           englishName: entry.name != entry.designation ? entry.name : null,
-          category: TargetCategory.planet,
+          category: TargetCategory.minorBody,
           dsoType: entry.kind == MinorBodyKind.comet ? 'Comet' : 'Asteroid',
           raHours: ephem.j2000.raHours,
           decDeg: ephem.j2000.decDeg,
-          photometry: TargetPhotometry(magnitude: ephem.magnitude),
+          photometry: photometry,
+          solarElongationDeg: ephem.elongationDeg,
         ),
       );
     }

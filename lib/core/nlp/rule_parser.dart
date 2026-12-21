@@ -1094,6 +1094,13 @@ class ObservingQueryRuleParser {
         cat: TargetCategory.cluster,
       ),
       (
+        pattern: RegExp(
+          r'彗星|小行星|\b(?:comets?|asteroids?|minor\s+bod(?:y|ies))\b',
+          caseSensitive: false,
+        ),
+        cat: TargetCategory.minorBody,
+      ),
+      (
         pattern: RegExp(r'行星|\b(?:planets?|planetary)\b', caseSensitive: false),
         cat: TargetCategory.planet,
       ),

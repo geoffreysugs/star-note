@@ -887,6 +887,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightCategoryPlanet => '行星與月球';
 
   @override
+  String get tonightCategoryMinorBody => '彗星與小行星';
+
+  @override
+  String get tonightNearSunWarning => '靠近太陽：太陽完全落下後才可對準，不可掃到太陽';
+
+  @override
   String get tonightCategoryGalaxy => '星系';
 
   @override
@@ -5671,6 +5677,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightCategoryPlanet => '行星與月球';
+
+  @override
+  String get tonightCategoryMinorBody => '彗星與小行星';
+
+  @override
+  String get tonightNearSunWarning => '靠近太陽：太陽完全落下後才可對準，不可掃到太陽';
 
   @override
   String get tonightCategoryGalaxy => '星系';

@@ -1,3 +1,7 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
@@ -145,6 +149,7 @@ void main() {
     ObservingSite? site,
     ExperienceLevel level = ExperienceLevel.beginner,
     EquipmentProfile? profile,
+    List<CatalogCandidate>? candidates,
   }) async {
     final SiteController sites = SiteController(
       MemorySiteStore(
@@ -167,7 +172,7 @@ void main() {
     );
     await equipment.load();
     final TonightController tonight = TonightController(
-      dataSource: _FakeDataSource(_sampleCandidates()),
+      dataSource: _FakeDataSource(candidates ?? _sampleCandidates()),
       clock: () => fixedNow,
       useIsolate: false,
     );
@@ -248,6 +253,17 @@ void main() {
       expect(find.text('2026-12-14'), findsOneWidget);
 
       // Visible targets appear; faint galaxy is hidden by default.
+      final Finder listScroll = find
+          .descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+        200,
+        scrollable: listScroll,
+      );
       expect(
         find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
         findsOneWidget,
@@ -370,6 +386,145 @@ void main() {
       tester.view.physicalSize = const Size(1440, 900);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'TonightPage shows near-Sun warning on pinned minor body, separates minorBody filter, and passes red-light pixel check',
+    (WidgetTester tester) async {
+      final List<CatalogCandidate> candidates = <CatalogCandidate>[
+        ..._sampleCandidates(),
+        const CatalogCandidate(
+          id: 'comet:C/2026 NEAR',
+          designation: 'C/2026 NEAR',
+          englishName: 'Test Comet',
+          category: TargetCategory.minorBody,
+          dsoType: 'Comet',
+          raHours: 5.588,
+          decDeg: -5.391,
+          photometry: TargetPhotometry(
+            magnitude: 4.5,
+            majorArcmin: 5.0,
+            minorArcmin: 5.0,
+          ),
+          solarElongationDeg: 15.0,
+        ),
+      ];
+
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers(site: hehuanshan, candidates: candidates);
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      final AppearanceController appearance = AppearanceController(
+        Appearance.red,
+      );
+      addTearDown(appearance.dispose);
+
+      final GlobalKey boundaryKey = GlobalKey();
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 780),
+            textScaler: TextScaler.linear(1.45),
+          ),
+          child: RepaintBoundary(
+            key: boundaryKey,
+            child: StarNoteApp(
+              localeController: LocaleController(const Locale('zh', 'TW')),
+              appearanceController: appearance,
+              siteController: c.sites,
+              equipmentController: c.equipment,
+              home: TonightPage(
+                controller: c.tonight,
+                now: fixedNow,
+                liveNow: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch to minorBody filter so the pinned comet row is directly visible.
+      final Finder listScroll = find
+          .descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey<String>('tonight-cat-minorBody')),
+        200,
+        scrollable: listScroll,
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-cat-minorBody')),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(
+          const ValueKey<String>('tonight-near-sun-comet:C/2026 NEAR'),
+        ),
+        200,
+        scrollable: listScroll,
+      );
+      expect(
+        find.byKey(
+          const ValueKey<String>('tonight-near-sun-comet:C/2026 NEAR'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('靠近太陽：太陽完全落下後才可對準，不可掃到太陽'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Pixel-level red-light verification: zero green/blue pixels.
+      await tester.runAsync(() async {
+        final RenderRepaintBoundary boundary =
+            boundaryKey.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        final ui.Image image = await boundary.toImage();
+        final ByteData? bytes = await image.toByteData();
+        image.dispose();
+        expect(bytes, isNotNull);
+        final Uint8List rgba = bytes!.buffer.asUint8List();
+        int nonRedPixels = 0;
+        for (int i = 0; i < rgba.length; i += 4) {
+          if (rgba[i + 1] != 0 || rgba[i + 2] != 0) {
+            nonRedPixels++;
+          }
+        }
+        expect(nonRedPixels, 0);
+      });
+
+      // Switching to planets filter must exclude the comet.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('tonight-cat-planet')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey<String>('tonight-cat-planet')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('tonight-target-comet:C/2026 NEAR')),
+        findsNothing,
+      );
     },
   );
 }

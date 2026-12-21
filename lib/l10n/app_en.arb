@@ -1238,6 +1238,14 @@
   "@tonightCategoryPlanet": {
     "description": "Filter chip for planets and the Moon."
   },
+  "tonightCategoryMinorBody": "Comets & Asteroids",
+  "@tonightCategoryMinorBody": {
+    "description": "Filter chip for pinned comets and asteroids."
+  },
+  "tonightNearSunWarning": "Near the Sun: aim only after sunset, never sweep across the Sun",
+  "@tonightNearSunWarning": {
+    "description": "Compact solar safety warning shown on Tonight list rows for targets within 20 degrees of the Sun."
+  },
   "tonightCategoryGalaxy": "Galaxies",
   "@tonightCategoryGalaxy": {
     "description": "Filter chip for galaxies."

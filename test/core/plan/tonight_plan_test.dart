@@ -4,8 +4,10 @@ import 'dart:typed_data';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/astro/night.dart';
+import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/data/catalog_database.dart';
 import 'package:star_note/core/data/sky_glow_atlas.dart';
+import 'package:star_note/core/events/minor_bodies/minor_bodies.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
@@ -250,6 +252,147 @@ void main() {
       expect(plan.night.darkness, Darkness.polarDay);
       expect(plan.suitability, NightSuitability.daylight);
       expect(plan.suitabilityScore, 0);
+    });
+  });
+
+  group('Pinned comets & asteroids', () {
+    test('flags pinned minor body within 20 deg of the Sun with needsSunSafetyWarning', () {
+      // Circular orbit at q = 0.20 AU guarantees solar elongation <= arcsin(0.20)
+      // (~11.5 deg < 20 deg) on any date.
+      final double perihelionJd = MpcParser.dateTimeUtcToJdTt(
+        DateTime.utc(2026, 6, 15),
+      );
+      final CometElements nearSunComet = CometElements(
+        id: 'comet:C/2026 NEAR',
+        designation: 'C/2026 NEAR',
+        name: 'C/2026 NEAR (Test)',
+        perihelionJdTt: perihelionJd,
+        perihelionDistanceAu: 0.20,
+        eccentricity: 0.0,
+        argOfPerihelionDeg: 0.0,
+        ascendingNodeDeg: 0.0,
+        inclinationDeg: 0.0,
+        absMagnitude: 4.0,
+        slopeParameter: 4.0,
+      );
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 6, 15),
+        instrument: Instrument.binoculars(apertureMm: 50, magnification: 10),
+        darkSky: SkyBrightness.fromBortle(4),
+        candidates: const <CatalogCandidate>[],
+        minorBodies: <MinorBodyEntry>[MinorBodyEntry.comet(nearSunComet)],
+      );
+
+      final PlannedTarget target = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == nearSunComet.id,
+      );
+      expect(target.candidate.solarElongationDeg, isNotNull);
+      expect(
+        target.candidate.solarElongationDeg!,
+        lessThan(MinorBodyEphemeris.nearSunElongationDeg),
+      );
+      expect(target.candidate.needsSunSafetyWarning, isTrue);
+      expect(target.candidate.category, TargetCategory.minorBody);
+    });
+
+    test('scores comets as extended objects lower than a point source of equal total magnitude and separates minorBody from planet', () {
+      // Place a circular comet at q = 1.6 AU near opposition on 2026-12-14
+      // (Earth heliocentric ecliptic longitude is ~82 deg in mid-December).
+      final double perihelionJd = MpcParser.dateTimeUtcToJdTt(
+        DateTime.utc(2026, 12, 14),
+      );
+      final CometElements comet = CometElements(
+        id: 'comet:C/2026 OPP',
+        designation: 'C/2026 OPP',
+        name: 'C/2026 OPP (Test)',
+        perihelionJdTt: perihelionJd,
+        perihelionDistanceAu: 1.6,
+        eccentricity: 0.0,
+        argOfPerihelionDeg: 82.0,
+        ascendingNodeDeg: 0.0,
+        inclinationDeg: 0.0,
+        absMagnitude: 7.5,
+        slopeParameter: 4.0,
+      );
+      final MinorBodyEntry cometEntry = MinorBodyEntry.comet(comet);
+
+      // Compute the exact ephemeris at solar midnight so we can pair it with
+      // an identical-position, identical-magnitude point source.
+      final TonightPlan probePlan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: Instrument.telescope(apertureMm: 80),
+        darkSky: SkyBrightness.fromBortle(5),
+        candidates: const <CatalogCandidate>[],
+        minorBodies: <MinorBodyEntry>[cometEntry],
+      );
+      final Observer obs = Observer(
+        latitudeDeg: hehuanshan.latitudeDeg,
+        longitudeDeg: hehuanshan.longitudeDeg,
+        elevationM: hehuanshan.elevationM,
+      );
+      final MinorBodyEphemeris ephem = KeplerEphemeris.compute(
+        cometEntry,
+        probePlan.night.solarMidnight,
+        obs,
+      );
+
+      final CatalogCandidate pointTwin = CatalogCandidate(
+        id: 'point:twin',
+        designation: 'Point Twin',
+        category: TargetCategory.minorBody,
+        dsoType: 'Asteroid',
+        raHours: ephem.j2000.raHours,
+        decDeg: ephem.j2000.decDeg,
+        photometry: TargetPhotometry(magnitude: ephem.magnitude),
+        solarElongationDeg: ephem.elongationDeg,
+      );
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: Instrument.telescope(apertureMm: 80),
+        darkSky: SkyBrightness.fromBortle(5),
+        candidates: <CatalogCandidate>[
+          CatalogCandidate.fromBody(Body.jupiter),
+          pointTwin,
+        ],
+        minorBodies: <MinorBodyEntry>[cometEntry],
+      );
+
+      final PlannedTarget cometTarget = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == comet.id,
+      );
+      final PlannedTarget pointTarget = plan.targets.firstWhere(
+        (PlannedTarget t) => t.candidate.id == pointTwin.id,
+      );
+
+      expect(cometTarget.candidate.category, TargetCategory.minorBody);
+      expect(cometTarget.candidate.needsSunSafetyWarning, isFalse);
+      expect(cometTarget.candidate.photometry?.isExtended, isTrue);
+      expect(cometTarget.surfaceBrightness, isNotNull);
+      expect(pointTarget.candidate.photometry?.isExtended, isFalse);
+      expect(cometTarget.bestScore, lessThan(pointTarget.bestScore));
+
+      // Category filtering keeps comets/asteroids out of planets.
+      final List<PlannedTarget> planets = plan.query(
+        category: TargetCategory.planet,
+        onlyVisible: false,
+      );
+      expect(
+        planets.any((PlannedTarget t) => t.candidate.id == comet.id),
+        isFalse,
+      );
+      final List<PlannedTarget> minorBodies = plan.query(
+        category: TargetCategory.minorBody,
+        onlyVisible: false,
+      );
+      expect(
+        minorBodies.any((PlannedTarget t) => t.candidate.id == comet.id),
+        isTrue,
+      );
     });
   });
 }

@@ -614,4 +614,114 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'TargetDetailPage shows near-Sun safety banner with guide link and passes red-light pixel check',
+    (WidgetTester tester) async {
+      final ({
+        SiteController sites,
+        EquipmentController equipment,
+        TonightController tonight,
+      })
+      c = await buildControllers();
+      addTearDown(() {
+        c.sites.dispose();
+        c.equipment.dispose();
+        c.tonight.dispose();
+      });
+
+      const CatalogCandidate nearSunComet = CatalogCandidate(
+        id: 'comet:C/2026 TEST',
+        designation: 'C/2026 TEST',
+        englishName: 'Test Sun-Grazer',
+        category: TargetCategory.minorBody,
+        dsoType: 'Comet',
+        raHours: 5.588,
+        decDeg: -5.391,
+        photometry: TargetPhotometry(
+          magnitude: 5.2,
+          majorArcmin: 5.0,
+          minorArcmin: 5.0,
+        ),
+        solarElongationDeg: 14.2,
+      );
+
+      final TonightPlan plan = TonightPlanner.build(
+        site: hehuanshan,
+        eveningDate: const LocalDate(2026, 12, 14),
+        instrument: const Instrument.nakedEye(),
+        darkSky: SkyBrightness.fromBortle(3),
+        candidates: const <CatalogCandidate>[nearSunComet],
+      );
+      final PlannedTarget target = plan.targets.first;
+      expect(target.candidate.needsSunSafetyWarning, isTrue);
+
+      final AppearanceController appearance = AppearanceController(
+        Appearance.red,
+      );
+      addTearDown(appearance.dispose);
+
+      final GlobalKey boundaryKey = GlobalKey();
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 780),
+            textScaler: TextScaler.linear(1.45),
+          ),
+          child: RepaintBoundary(
+            key: boundaryKey,
+            child: StarNoteApp(
+              localeController: LocaleController(const Locale('zh', 'TW')),
+              appearanceController: appearance,
+              siteController: c.sites,
+              equipmentController: c.equipment,
+              home: TargetDetailPage(
+                target: target,
+                plan: plan,
+                now: fixedNow,
+                liveNow: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-near-sun-warning')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('14°'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('target-detail-solar-safety-link')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+
+      await tester.runAsync(() async {
+        final RenderRepaintBoundary boundary =
+            boundaryKey.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        final ui.Image image = await boundary.toImage();
+        final ByteData? bytes = await image.toByteData();
+        image.dispose();
+        expect(bytes, isNotNull);
+        final Uint8List rgba = bytes!.buffer.asUint8List();
+        int nonRedPixels = 0;
+        for (int i = 0; i < rgba.length; i += 4) {
+          if (rgba[i + 1] != 0 || rgba[i + 2] != 0) {
+            nonRedPixels++;
+          }
+        }
+        expect(nonRedPixels, 0);
+      });
+    },
+  );
 }

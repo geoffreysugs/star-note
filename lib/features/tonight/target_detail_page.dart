@@ -1,5 +1,6 @@
 import 'dart:async' show unawaited;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/target_notes.dart';
@@ -16,6 +17,7 @@ import '../ai/ai_guide_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
 import '../pointer/sky_pointer_page.dart';
+import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import '../tutorials/target_how_to_image_panel.dart';
 import 'tonight_format.dart';
 
@@ -178,6 +180,12 @@ class _TargetDetailBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
+              if (target.candidate.needsSunSafetyWarning) ...<Widget>[
+                _NearSunSafetyBanner(
+                  elongationDeg: target.candidate.solarElongationDeg ?? 0,
+                ),
+                const SizedBox(height: 12),
+              ],
               _HeaderPanel(
                 target: target,
                 eveningIso: plan.eveningDate.iso,
@@ -1198,6 +1206,57 @@ class _HourlyEphemerisTable extends StatelessWidget {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _NearSunSafetyBanner extends StatelessWidget {
+  const _NearSunSafetyBanner({required this.elongationDeg});
+
+  final double elongationDeg;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Container(
+      key: const ValueKey<String>('target-detail-near-sun-warning'),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border.all(color: p.signal, width: 1),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            l10n.minorBodiesNearSunWarning(elongationDeg.round()),
+            style: text.bodySmall?.copyWith(color: p.signal),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            key: const ValueKey<String>('target-detail-solar-safety-link'),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(0, 32),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (BuildContext _) =>
+                    SolarSafetyGuidePage(contentReader: rootBundle.loadString),
+              ),
+            ),
+            child: Text(
+              l10n.eventsOpenSolarSafety,
+              style: text.labelMedium?.copyWith(color: p.signal),
+            ),
+          ),
         ],
       ),
     );

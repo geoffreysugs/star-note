@@ -2,6 +2,25 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 3944809（T5.4 彗星與小行星：今晚清單近太陽警語、彗星延伸天體評分與 minorBody 分類）
+- **問題 1（中）釘選到「今晚清單」的彗星／小行星近太陽安全警語**：
+  - `lib/core/plan/tonight_plan.dart`：`CatalogCandidate` 新增選用欄位 `solarElongationDeg`（預設 `null`，不影響其他星表天體）與 `needsSunSafetyWarning`（`< MinorBodyEphemeris.nearSunElongationDeg`，即 `< 20°`）；於 2b 轉換釘選天體時帶入 `ephem.elongationDeg`。
+  - `lib/features/tonight/tonight_target_row.dart`：當 `needsSunSafetyWarning` 成立時，於摘要行下方顯示訊號色短警語 `tonightNearSunWarning`。
+  - `lib/features/tonight/target_detail_page.dart`：當 `needsSunSafetyWarning` 成立時，於頁面頂部顯示與天象頁一致之訊號色框警語（`minorBodiesNearSunWarning(deg)`）並附 `eventsOpenSolarSafety` 按鈕直開離線 `SolarSafetyGuidePage`。
+  - `lib/l10n/app_en.arb`、`app_zh.arb`、`app_zh_TW.arb` 新增 `tonightNearSunWarning` 與 `tonightCategoryMinorBody` 並重跑 `flutter gen-l10n`。
+- **問題 2（低）彗星延伸天體評分與獨立 `minorBody` 分類**：
+  - `lib/core/plan/tonight_plan.dart`：彗星改以延伸天體 `TargetPhotometry(magnitude: ephem.magnitude, majorArcmin: comaArcmin, minorArcmin: comaArcmin)` 評分，保守估計彗髮角徑 `clamp(5.0 / geocentricAu, 2.0, 15.0)` 角分（對應約 2×10⁵ km、1 AU 處約 4.6′）；小行星維持點光源。同步補充說明於 `docs/data/MINOR_BODIES.md`。
+  - 新增 `TargetCategory.minorBody` 並於 `tonight_format.dart`、`tonight_page.dart` 篩選列、`tutorial_matcher.dart`（歸入深空攝影流程）、`ai_query_parser.dart`、`rule_parser.dart`（置於「行星」前使「小行星」正確對應 `minorBody`）完整接線，使「行星與月球」篩選不再混入彗星與小行星。
+- **DESIGN.md 審美檢查清單**：
+  - [x] 警語僅使用訊號色 `p.signal` 搭配 1px 細線小圓角框，無漸層與陰影。
+  - [x] 360dp 145% 特大字級與 1440px 寬螢幕中英雙語皆無溢位。
+  - [x] `TonightPage` 與 `TargetDetailPage` 含近太陽警語狀態經逐像素紅光驗證零綠藍像素（0 non-red pixels）。
+- **測試與驗證**：
+  - `test/core/plan/tonight_plan_test.dart`：新增近太陽 `< 20°` 旗標測試、同總星等彗星評分低於點光源與 `planet`/`minorBody` 分類隔離測試。
+  - `test/features/tonight/tonight_page_test.dart` 與 `target_detail_test.dart`：新增今晚清單與詳細頁近太陽警語顯示、分類篩選隔離、360dp 145% 字級與紅光零綠藍逐像素測試。
+  - `flutter gen-l10n`、`dart format`、`flutter analyze` 0 問題、全套件 `flutter test`（1202/1202）全過、`flutter build windows --debug` 成功。
+- **待注意**：本次涉及太陽安全警語與彗星評分模型，依 AGENTS.md 規則 6 於 `QUEUE.md` 標記 `[important]`。所有 `status: open` 審查皆已處理完畢，下一輪主線接續 `T5.6`〔簡單〕最佳夜晚日曆。
+
 ## 2026-12-21 — 處理審查 927c8fd（衛星極座標軌跡圖圖例同步與寬度折行）
 - **問題 1（低）軌跡圖圖例未反映地平線遮蔽**：
   - `lib/l10n/app_zh_TW.arb`、`app_zh.arb`、`app_en.arb` 將 `satellitesTrackLegend` 更新為「實線：可見 · 虛線：地影中或被地平線遮蔽」／「Solid: visible · Dashed: in shadow or blocked by horizon」，並重跑 `flutter gen-l10n`。

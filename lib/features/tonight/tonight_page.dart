@@ -1203,6 +1203,7 @@ class _FilterSortBar extends StatelessWidget {
   static const List<TargetCategory?> _categories = <TargetCategory?>[
     null,
     TargetCategory.planet,
+    TargetCategory.minorBody,
     TargetCategory.galaxy,
     TargetCategory.nebula,
     TargetCategory.cluster,

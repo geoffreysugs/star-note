@@ -226,6 +226,12 @@ class AiObservingQueryParser {
     }
     return switch (value.trim().toLowerCase()) {
       'planet' || 'planets' => TargetCategory.planet,
+      'minor_body' ||
+      'minorbody' ||
+      'comet' ||
+      'comets' ||
+      'asteroid' ||
+      'asteroids' => TargetCategory.minorBody,
       'galaxy' || 'galaxies' => TargetCategory.galaxy,
       'nebula' || 'nebulae' => TargetCategory.nebula,
       'cluster' || 'clusters' => TargetCategory.cluster,

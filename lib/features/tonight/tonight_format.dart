@@ -89,6 +89,7 @@ abstract final class TonightFormat {
   ) => switch (category) {
     null => l10n.tonightCategoryAll,
     TargetCategory.planet => l10n.tonightCategoryPlanet,
+    TargetCategory.minorBody => l10n.tonightCategoryMinorBody,
     TargetCategory.galaxy => l10n.tonightCategoryGalaxy,
     TargetCategory.nebula => l10n.tonightCategoryNebula,
     TargetCategory.cluster => l10n.tonightCategoryCluster,
@@ -311,6 +312,7 @@ abstract final class TonightFormat {
         TargetCategory.cluster => l10n.targetTypeOpenCluster,
         TargetCategory.star => l10n.targetTypeStar,
         TargetCategory.planet => l10n.targetTypePlanet,
+        TargetCategory.minorBody => l10n.targetTypeComet,
       },
     };
   }

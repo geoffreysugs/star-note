@@ -1745,6 +1745,18 @@ abstract class AppLocalizations {
   /// **'Solar System'**
   String get tonightCategoryPlanet;
 
+  /// Filter chip for pinned comets and asteroids.
+  ///
+  /// In en, this message translates to:
+  /// **'Comets & Asteroids'**
+  String get tonightCategoryMinorBody;
+
+  /// Compact solar safety warning shown on Tonight list rows for targets within 20 degrees of the Sun.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the Sun: aim only after sunset, never sweep across the Sun'**
+  String get tonightNearSunWarning;
+
   /// Filter chip for galaxies.
   ///
   /// In en, this message translates to:

@@ -166,6 +166,14 @@ class TonightTargetRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (c.needsSunSafetyWarning) ...<Widget>[
+                      const SizedBox(height: 3),
+                      Text(
+                        l10n.tonightNearSunWarning,
+                        key: ValueKey<String>('tonight-near-sun-${c.id}'),
+                        style: text.bodySmall?.copyWith(color: p.signal),
+                      ),
+                    ],
                     const SizedBox(height: 3),
                     Text(
                       timeBadge,

@@ -916,6 +916,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tonightCategoryPlanet => 'Solar System';
 
   @override
+  String get tonightCategoryMinorBody => 'Comets & Asteroids';
+
+  @override
+  String get tonightNearSunWarning =>
+      'Near the Sun: aim only after sunset, never sweep across the Sun';
+
+  @override
   String get tonightCategoryGalaxy => 'Galaxies';
 
   @override

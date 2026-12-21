@@ -274,6 +274,8 @@
   "tonightTopPickSemantics": "{designation} {name}，最佳時間 {time}，評分 {score}",
   "tonightCategoryAll": "全部",
   "tonightCategoryPlanet": "行星與月球",
+  "tonightCategoryMinorBody": "彗星與小行星",
+  "tonightNearSunWarning": "靠近太陽：太陽完全落下後才可對準，不可掃到太陽",
   "tonightCategoryGalaxy": "星系",
   "tonightCategoryNebula": "星雲",
   "tonightCategoryCluster": "星團",
