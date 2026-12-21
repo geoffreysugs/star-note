@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 處理審查 c01bc1b（T5.7 攝影計算核心：赤道儀曝光下限與 500 法則片幅係數）
+- **問題 1（中）赤道儀（無導星）快焦比＋重光害時 `minSubSec > maxSubSec`**：
+  - `lib/core/imaging/imaging_math.dart`：`ExposureRecommendation.suggest` 的 `TrackingMode.equatorialMount` 分支改為 `minSubSec: math.min(recommended, math.max(5.0, recommended * 0.5))`，與 `untracked` 分支一致，確保 `skyCapSec < 5 s`（如 135mm f/2、Bortle 9）時不再出現最小曝光大於建議值／最大值。
+  - `ExposureRecommendation` 建構子加入 `assert(minSubSec > 0 && minSubSec <= recommendedSubSec && recommendedSubSec <= maxSubSec)` 保護不變量。
+- **問題 2（低）`ImagingCalculator.analyze` 500 法則未依感光元件推算片幅係數**：
+  - `ImagingCalculator.analyze` 將 `cropFactor` 參數改為可空 `double?`，未傳入時由 `profile.camera` 的感光元件對角線自動計算 `43.27 / sensorDiagonalMm` 並傳給 `NpfResult.compute`，顯式傳入時仍以呼叫端為準。
+- **測試與驗證**：`test/core/imaging/imaging_math_test.dart` 補齊跨 3 種 `TrackingMode` × 4 焦比 × 3 Bortle × 有／無窄頻濾鏡共 72 組邊界不變量測試（含 135mm f/2 Bortle 9 實例）及 APS-C `23.5 × 15.6` mm 自動片幅係數／顯式覆寫測試（共 17 項）。`dart format`、`flutter analyze` 0 問題、`flutter test` 全套件（1239/1239）全過。
+- **待注意**：純核心變更無 UI／原生更動，未重跑 Windows debug build。
+
 ## 2026-12-21 — T5.7〔簡單〕攝影計算核心（NPF 法則、建議曝光時間、相機視野）
 - **新增模組**：
   - `lib/core/imaging/imaging_math.dart` 與 `lib/core/imaging/imaging.dart`：

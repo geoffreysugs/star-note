@@ -300,7 +300,11 @@ class ExposureRecommendation {
     required this.limitReason,
     required this.bortleClass,
     required this.usesNarrowband,
-  });
+  }) : assert(
+         minSubSec > 0 &&
+             minSubSec <= recommendedSubSec &&
+             recommendedSubSec <= maxSubSec,
+       );
 
   /// Suggests a practical single sub-exposure duration for [focalRatio] and
   /// [focalLengthMm].
@@ -392,7 +396,7 @@ class ExposureRecommendation {
       final double recommended = math.min(trackingCapSec, skyCapSec);
       return ExposureRecommendation(
         recommendedSubSec: recommended,
-        minSubSec: math.max(5.0, recommended * 0.5),
+        minSubSec: math.min(recommended, math.max(5.0, recommended * 0.5)),
         maxSubSec: limitedByDrift
             ? math.min(skyCapSec, trackingCapSec * 1.25)
             : skyCapSec,
@@ -477,12 +481,16 @@ abstract final class ImagingCalculator {
   ///
   /// Missing optics or camera fields yield graceful `null` outputs with an
   /// explicit [ImagingReadiness] status rather than throwing.
+  ///
+  /// When [cropFactor] is omitted and a camera is configured, the 35 mm
+  /// equivalent crop factor is derived from the sensor diagonal
+  /// (`43.27 / diagonalMm`).
   static ImagingPlan analyze(
     EquipmentProfile profile, {
     double declinationDeg = 0,
     int bortleClass = 4,
     double npfToleranceFactor = 1.0,
-    double cropFactor = 1.0,
+    double? cropFactor,
     TrackingMode? trackingOverride,
   }) {
     final TrackingMode trackingMode =
@@ -524,13 +532,18 @@ abstract final class ImagingCalculator {
       sensorHeightMm: cam.sensorHeightMm,
       pixelSizeUm: cam.pixelSizeUm,
     );
+    final double sensorDiagonalMm = math.sqrt(
+      cam.sensorWidthMm * cam.sensorWidthMm +
+          cam.sensorHeightMm * cam.sensorHeightMm,
+    );
+    final double effectiveCropFactor = cropFactor ?? (43.27 / sensorDiagonalMm);
     final NpfResult npf = NpfResult.compute(
       focalRatio: fRatio,
       focalLengthMm: fl,
       pixelSizeUm: cam.pixelSizeUm,
       declinationDeg: declinationDeg,
       toleranceFactor: npfToleranceFactor,
-      cropFactor: cropFactor,
+      cropFactor: effectiveCropFactor,
     );
     final ExposureRecommendation exposure = ExposureRecommendation.suggest(
       focalRatio: fRatio,

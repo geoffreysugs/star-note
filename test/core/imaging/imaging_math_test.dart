@@ -303,6 +303,72 @@ void main() {
       expect(longFl.recommendedSubSec, lessThan(shortFl.recommendedSubSec));
       expect(longFl.limitReason, ExposureLimitReason.trackingDrift);
     });
+
+    test(
+      'maintains 0 < min <= recommended <= max across all modes and extremes',
+      () {
+        const List<double> focalRatios = <double>[1.4, 2.0, 4.0, 10.0];
+        const List<int> bortles = <int>[1, 5, 9];
+        const List<Set<ObservingFilter>> filterSets = <Set<ObservingFilter>>[
+          <ObservingFilter>{},
+          <ObservingFilter>{ObservingFilter.dualBand},
+        ];
+
+        for (final TrackingMode mode in TrackingMode.values) {
+          for (final double fRatio in focalRatios) {
+            const double fl = 135.0;
+            final NpfResult npf = NpfResult.compute(
+              focalRatio: fRatio,
+              focalLengthMm: fl,
+              pixelSizeUm: 3.76,
+            );
+            for (final int bortle in bortles) {
+              for (final Set<ObservingFilter> filters in filterSets) {
+                final ExposureRecommendation rec =
+                    ExposureRecommendation.suggest(
+                      focalRatio: fRatio,
+                      focalLengthMm: fl,
+                      trackingMode: mode,
+                      npf: npf,
+                      bortleClass: bortle,
+                      filters: filters,
+                    );
+                expect(
+                  rec.minSubSec,
+                  greaterThan(0),
+                  reason: '$mode f/$fRatio B$bortle $filters',
+                );
+                expect(
+                  rec.minSubSec,
+                  lessThanOrEqualTo(rec.recommendedSubSec),
+                  reason: '$mode f/$fRatio B$bortle $filters',
+                );
+                expect(
+                  rec.recommendedSubSec,
+                  lessThanOrEqualTo(rec.maxSubSec),
+                  reason: '$mode f/$fRatio B$bortle $filters',
+                );
+              }
+            }
+          }
+        }
+
+        // Fast lens on unguided tracker under heavy light pollution:
+        // skyCapSec = 12 * (2/4)^2 = 3.0 s (< 5 s floor).
+        final ExposureRecommendation fastCity = ExposureRecommendation.suggest(
+          focalRatio: 2.0,
+          focalLengthMm: 135,
+          trackingMode: TrackingMode.equatorialMount,
+          bortleClass: 9,
+        );
+        expect(fastCity.recommendedSubSec, closeTo(3.0, 1e-6));
+        expect(
+          fastCity.minSubSec,
+          lessThanOrEqualTo(fastCity.recommendedSubSec),
+        );
+        expect(fastCity.maxSubSec, closeTo(3.0, 1e-6));
+      },
+    );
   });
 
   group('ImagingCalculator with EquipmentProfile', () {
@@ -376,6 +442,30 @@ void main() {
         hasGuider: false,
       );
       expect(ImagingCalculator.trackingModeFor(tripod), TrackingMode.untracked);
+    });
+
+    test('derives crop factor from APS-C sensor diagonal when omitted', () {
+      final EquipmentProfile apscRig = EquipmentProfile(
+        id: 'apsc',
+        name: '80ED APS-C',
+        opticsKind: OpticsKind.telescope,
+        apertureMm: 80,
+        focalLengthMm: 480,
+        camera: CameraSpec(
+          sensorWidthMm: 23.5,
+          sensorHeightMm: 15.6,
+          pixelSizeUm: 3.76,
+        ),
+      );
+
+      final ImagingPlan autoCrop = ImagingCalculator.analyze(apscRig);
+      expect(autoCrop.npf!.rule500Seconds, closeTo(500 / (480 * 1.53), 0.02));
+
+      final ImagingPlan explicitFullFrame = ImagingCalculator.analyze(
+        apscRig,
+        cropFactor: 1.0,
+      );
+      expect(explicitFullFrame.npf!.rule500Seconds, closeTo(500 / 480, 1e-6));
     });
   });
 }
