@@ -160,3 +160,4 @@
 - [x] f2a3ece T3.7b 帳號介面與設定整合（`lib/features/account/` `AccountController`/`AccountScope`/`AccountPage`、`lib/app.dart`、`lib/main.dart`、`DisplayPage`／`AppShell` 接線、`privacyNoticeKeysBody` 改回現在式、中英三份 ARB 與 10 項元件／360dp 145%／1440px／紅光逐像素測試） [important] → 2026-12-21-f2a3ece.md
 - [x] e4f75b2 處理審查 91b19a7（N.I.N.A. 帶號 `DecDegrees`、測試夾具來源註記 `test/fixtures/README.md`、B21 補充與 `SkySafariExporter.inferKind` 退回比對收緊） → 2026-12-21-e4f75b2.md
 - [x] 7c11007 處理審查 16fe1aa（`FirebaseConfig.fromEnvironment` 與 `--dart-define-from-file` 發布注入、RFC 8252 loopback `state` 防護與多語系 HTML 跳脫回應頁） [important] → 2026-12-21-7c11007.md
+- [ ] 939164c 處理審查 f2a3ece 與 7c11007（離線啟動維持登入、隱私連線清單補全、發布版停讀工作目錄 config/firebase.json、Google 登入可取消與白話文案） [important]
