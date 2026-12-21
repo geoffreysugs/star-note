@@ -2,6 +2,18 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-21 — 〔調整〕拆出被阻擋任務（T3.7、T3.8、T3.10）中無需使用者即可完成的部分
+- **原因**：主線無剩餘 `[ ]` 任務，僅剩 `T3.7`、`T3.8`（等 B5 Firebase 專案）與 `T3.10`（等 B15 開發人員模式／Windows 通知中心驗證）三個 `[!]` 任務。依 AGENTS.md 規則 7 與 `docs/ARCHITECTURE.md` §5，在使用者不在時先拆出介面、REST／原生通道實作、假實作、測試、安全規則草稿與設定文件，只將真正需要使用者帳號、設定檔或系統權限的驗證步驟留在 `[!]`。
+- **拆出 6 個主線 `[ ]` 任務（`docs/TASKS.md`）**：
+  - `T3.7a` `[important]`：Firebase 帳號核心、`config/firebase.example.json` 範本、Identity Toolkit REST 與本機 PKCE loopback OAuth、`SecureStorage` 權杖管理、mock HTTP 測試與 `docs/FIREBASE_SETUP.md` 指引。
+  - `T3.7b` `[important]`：帳號介面（`AccountController`／`AccountPage`）、未設定 Firebase 離線提示、設定頁接線與 `privacyNoticeKeysBody` 更新。
+  - `T3.8a` `[important]`：Firestore REST v1 `SyncRemote` 實作、`firebase/firestore.rules` 與 `firebase/firestore.indexes.json` 草稿、用量估算文件與 mock HTTP／`SyncEngine` 測試。
+  - `T3.8b` `[important]`：雲端同步控制介面整合（串接帳號、`SyncEngine`、T3.6 座標模糊化與縮圖開關）。
+  - `T3.10a`〔簡單〕：系統通知抽象層（`SystemNotificationDispatcher`）、T3.9 提醒派送橋接與去重持久化、提醒中心介面整合。
+  - `T3.10b`〔簡單〕：Android 原生系統通知通道（`MainActivity.kt` `io.starnote/notifications`、`POST_NOTIFICATIONS` 與 mock 測試）。
+- **保留 `[!]`**：原 `T3.7`（填入 B5 設定檔與實機登入驗證）、`T3.8`（部署規則與雙裝置實機同步驗證）、`T3.10`（Windows 通知中心實作與實機驗證），並同步更新 `docs/BLOCKERS.md` B5 與 B15 說明。
+- **未更動**：不涉及產品範圍、安全／隱私原則或程式碼變更。
+
 ## 2026-12-21 — T5.11 匯出擴充（Stellarium、SkySafari 與 N.I.N.A.）
 - **核心匯出器（純 Dart）**：
   - `lib/core/export/stellarium_exporter.dart`：`StellariumExporter` 輸出符合 Stellarium `ObsListDialog` 結構的 `.sol` JSON（`defaultListOlud`、`observingLists`、決定性 UUID v4 格式 OLUD、時間戳、Julian Date、`M42`→`M 42` 星表編號正規化、`useLocation`/`useTime`/`useFOV`/`useLandscape` 預設 `false`）。
