@@ -142,5 +142,5 @@
 - [x] 3944809 T5.4 彗星與小行星（MPC 軌道根數下載與快取、純 Dart 二體克卜勒曆書與彗星／H-G 亮度模型、Skyfield+DE421 36 組對照測試、近太陽安全警語、加入今晚觀測清單） [important] → 2026-12-21-3944809.md
 - [x] 886b110 處理審查 927c8fd（衛星極座標軌跡圖圖例同步地平線遮蔽說明與 145% 字級折行） → 2026-12-21-886b110.md
 - [x] 07efa84 處理審查 3944809（釘選彗星與小行星之近太陽安全警語、彗髮延伸天體評分與 minorBody 分類） [important] → 2026-12-21-07efa84.md
-- [ ] 2ad784a 處理審查 07efa84（今晚清單近太陽安全警語補齊清晨日出前停止提醒與 360dp 145% 測試） [important]
-- [ ] 6c039d8 T5.6 最佳夜晚日曆：BestNightsCalendar 月相暗夜＋天氣評分、14 天 Open-Meteo 預報設定、BestNightsPage 日曆畫面與 TonightPage 跳轉接線、中英 l10n 與測試
+- [x] 2ad784a 處理審查 07efa84（今晚清單近太陽安全警語補齊清晨日出前停止提醒與 360dp 145% 測試） [important] → 2026-12-21-2ad784a.md
+- [x] 6c039d8 T5.6 最佳夜晚日曆：BestNightsCalendar 月相暗夜＋天氣評分、14 天 Open-Meteo 預報設定、BestNightsPage 日曆畫面與 TonightPage 跳轉接線、中英 l10n 與測試 → 2026-12-21-6c039d8.md
