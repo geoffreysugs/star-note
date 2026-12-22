@@ -3053,6 +3053,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalNotesHint => '看到了什麼？目鏡、細節、值得記下的事。';
 
   @override
+  String get journalSketchesHeading => '草圖';
+
+  @override
+  String get journalSketchesLocalNote => '草圖只存在這台裝置，不會上傳。';
+
+  @override
+  String get journalDrawSketch => '畫一張';
+
+  @override
+  String get journalAddSketchImage => '附加圖片檔';
+
+  @override
+  String get journalRemoveSketch => '移除草圖';
+
+  @override
+  String get journalSketchPickerTitle => '選一張草圖圖片';
+
+  @override
+  String get journalSketchTitle => '目鏡草圖';
+
+  @override
+  String get journalSketchPen => '畫筆';
+
+  @override
+  String get journalSketchEraser => '橡皮擦';
+
+  @override
+  String get journalSketchUndo => '復原';
+
+  @override
+  String get journalSketchDone => '收下草圖';
+
+  @override
+  String get journalSketchDiscardTitle => '丟掉這張草圖？';
+
+  @override
+  String get journalSketchDiscardBody => '這張圖還沒加到紀錄裡。';
+
+  @override
+  String journalSketchCount(int count) {
+    return '$count 張草圖';
+  }
+
+  @override
   String get journalPhotosHeading => '照片';
 
   @override
@@ -3113,7 +3157,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalDiscardTitle => '放棄修改？';
 
   @override
-  String get journalDiscardBody => '這次填的筆記、評分和新照片都不會保留。';
+  String get journalDiscardBody => '這次填的筆記、評分、新照片和草圖都不會保留。';
 
   @override
   String get journalDiscard => '放棄';
@@ -8931,6 +8975,50 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get journalNotesHint => '看到了什麼？目鏡、細節、值得記下的事。';
 
   @override
+  String get journalSketchesHeading => '草圖';
+
+  @override
+  String get journalSketchesLocalNote => '草圖只存在這台裝置，不會上傳。';
+
+  @override
+  String get journalDrawSketch => '畫一張';
+
+  @override
+  String get journalAddSketchImage => '附加圖片檔';
+
+  @override
+  String get journalRemoveSketch => '移除草圖';
+
+  @override
+  String get journalSketchPickerTitle => '選一張草圖圖片';
+
+  @override
+  String get journalSketchTitle => '目鏡草圖';
+
+  @override
+  String get journalSketchPen => '畫筆';
+
+  @override
+  String get journalSketchEraser => '橡皮擦';
+
+  @override
+  String get journalSketchUndo => '復原';
+
+  @override
+  String get journalSketchDone => '收下草圖';
+
+  @override
+  String get journalSketchDiscardTitle => '丟掉這張草圖？';
+
+  @override
+  String get journalSketchDiscardBody => '這張圖還沒加到紀錄裡。';
+
+  @override
+  String journalSketchCount(int count) {
+    return '$count 張草圖';
+  }
+
+  @override
   String get journalPhotosHeading => '照片';
 
   @override
@@ -8991,7 +9079,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get journalDiscardTitle => '放棄修改？';
 
   @override
-  String get journalDiscardBody => '這次填的筆記、評分和新照片都不會保留。';
+  String get journalDiscardBody => '這次填的筆記、評分、新照片和草圖都不會保留。';
 
   @override
   String get journalDiscard => '放棄';

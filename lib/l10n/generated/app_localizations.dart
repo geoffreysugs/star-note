@@ -5657,6 +5657,90 @@ abstract class AppLocalizations {
   /// **'What did you see? Eyepiece, details, anything worth remembering.'**
   String get journalNotesHint;
 
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Sketches'**
+  String get journalSketchesHeading;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Sketches stay on this device and are not uploaded.'**
+  String get journalSketchesLocalNote;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get journalDrawSketch;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Attach image'**
+  String get journalAddSketchImage;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Remove sketch'**
+  String get journalRemoveSketch;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sketch image'**
+  String get journalSketchPickerTitle;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Eyepiece sketch'**
+  String get journalSketchTitle;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Pen'**
+  String get journalSketchPen;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get journalSketchEraser;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get journalSketchUndo;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sketch'**
+  String get journalSketchDone;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this sketch?'**
+  String get journalSketchDiscardTitle;
+
+  /// Journal sketches
+  ///
+  /// In en, this message translates to:
+  /// **'The drawing has not been added to the entry.'**
+  String get journalSketchDiscardBody;
+
+  /// Number of sketches attached to an entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sketches'**
+  String journalSketchCount(int count);
+
   /// Editor heading of the photo attachments.
   ///
   /// In en, this message translates to:
@@ -5780,7 +5864,7 @@ abstract class AppLocalizations {
   /// Body of the discard-changes dialog.
   ///
   /// In en, this message translates to:
-  /// **'Notes, ratings and photos added here will not be kept.'**
+  /// **'Notes, ratings, photos and sketches added here will not be kept.'**
   String get journalDiscardBody;
 
   /// Confirm button of the discard-changes dialog.

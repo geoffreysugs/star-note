@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/astro/night.dart';
@@ -421,12 +423,29 @@ class JournalController extends ChangeNotifier {
     return true;
   }
 
+  /// Saves a drawing made in the app as a sketch attachment. Throws
+  /// [JournalMediaException] on failure.
+  Future<JournalAttachment> saveDrawing(Uint8List png) async {
+    final JournalMediaStore? store = media;
+    if (store == null) {
+      throw const JournalMediaException(JournalMediaError.unavailable);
+    }
+    final String id = newId();
+    return JournalAttachment(
+      id: id,
+      kind: JournalAttachmentKind.sketch,
+      localPath: await store.savePng(png, id: id),
+      capturedAtUtc: nowUtc,
+    );
+  }
+
   /// Lets the user pick a photo and copies it into the app folder. Returns
   /// the attachment to add to an entry, or `null` when cancelled. Throws
   /// [JournalMediaException] on failure.
   Future<JournalAttachment?> pickPhoto({
     String? pickerTitle,
     String? filterLabel,
+    JournalAttachmentKind kind = JournalAttachmentKind.photo,
   }) async {
     final JournalMediaStore? store = media;
     if (store == null) {
@@ -444,7 +463,7 @@ class JournalController extends ChangeNotifier {
       final String localPath = await store.importPhoto(picked.path, id: id);
       return JournalAttachment(
         id: id,
-        kind: JournalAttachmentKind.photo,
+        kind: kind,
         localPath: localPath,
         capturedAtUtc: nowUtc,
       );

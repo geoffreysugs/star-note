@@ -4371,6 +4371,67 @@
   "@journalNotesHint": {
     "description": "Hint text of the notes field."
   },
+  "journalSketchesHeading": "Sketches",
+  "@journalSketchesHeading": {
+    "description": "Journal sketches"
+  },
+  "journalSketchesLocalNote": "Sketches stay on this device and are not uploaded.",
+  "@journalSketchesLocalNote": {
+    "description": "Journal sketches"
+  },
+  "journalDrawSketch": "Draw",
+  "@journalDrawSketch": {
+    "description": "Journal sketches"
+  },
+  "journalAddSketchImage": "Attach image",
+  "@journalAddSketchImage": {
+    "description": "Journal sketches"
+  },
+  "journalRemoveSketch": "Remove sketch",
+  "@journalRemoveSketch": {
+    "description": "Journal sketches"
+  },
+  "journalSketchPickerTitle": "Choose a sketch image",
+  "@journalSketchPickerTitle": {
+    "description": "Journal sketches"
+  },
+  "journalSketchTitle": "Eyepiece sketch",
+  "@journalSketchTitle": {
+    "description": "Journal sketches"
+  },
+  "journalSketchPen": "Pen",
+  "@journalSketchPen": {
+    "description": "Journal sketches"
+  },
+  "journalSketchEraser": "Eraser",
+  "@journalSketchEraser": {
+    "description": "Journal sketches"
+  },
+  "journalSketchUndo": "Undo",
+  "@journalSketchUndo": {
+    "description": "Journal sketches"
+  },
+  "journalSketchDone": "Keep sketch",
+  "@journalSketchDone": {
+    "description": "Journal sketches"
+  },
+  "journalSketchDiscardTitle": "Discard this sketch?",
+  "@journalSketchDiscardTitle": {
+    "description": "Journal sketches"
+  },
+  "journalSketchDiscardBody": "The drawing has not been added to the entry.",
+  "@journalSketchDiscardBody": {
+    "description": "Journal sketches"
+  },
+  "journalSketchCount": "{count} sketches",
+  "@journalSketchCount": {
+    "description": "Number of sketches attached to an entry.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPhotosHeading": "Photos",
   "@journalPhotosHeading": {
     "description": "Editor heading of the photo attachments."
@@ -4451,7 +4512,7 @@
   "@journalDiscardTitle": {
     "description": "Title of the dialog shown when leaving the editor with unsaved changes."
   },
-  "journalDiscardBody": "Notes, ratings and photos added here will not be kept.",
+  "journalDiscardBody": "Notes, ratings, photos and sketches added here will not be kept.",
   "@journalDiscardBody": {
     "description": "Body of the discard-changes dialog."
   },

@@ -1,5 +1,6 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show File, FileSystemException;
+import 'dart:typed_data' show Uint8List;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -14,6 +15,7 @@ import '../equipment/equipment_controller.dart';
 import 'journal_controller.dart';
 import 'journal_format.dart';
 import 'journal_media.dart';
+import 'journal_sketch_page.dart';
 
 /// Edits one journal entry: time, seeing/transparency ratings, sky
 /// brightness (advanced), notes and local photos. The recorded snapshot
@@ -46,6 +48,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
   bool _closing = false;
   String? _saveError;
   String? _photoError;
+  String? _sketchError;
   String? _skyError;
 
   @override
@@ -248,18 +251,49 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     });
   }
 
-  Future<void> _addPhoto() async {
+  Future<void> _addPhoto() => _attach(
+    JournalAttachmentKind.photo,
+    () => _pick(JournalAttachmentKind.photo),
+  );
+
+  Future<void> _addSketchFile() => _attach(
+    JournalAttachmentKind.sketch,
+    () => _pick(JournalAttachmentKind.sketch),
+  );
+
+  Future<void> _drawSketch() => _attach(JournalAttachmentKind.sketch, () async {
+    final Uint8List? png = await Navigator.of(context).push(
+      MaterialPageRoute<Uint8List>(
+        builder: (BuildContext _) => const JournalSketchPage(),
+      ),
+    );
+    return png == null ? null : _journal!.saveDrawing(png);
+  });
+
+  Future<JournalAttachment?> _pick(JournalAttachmentKind kind) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return _journal!.pickPhoto(
+      pickerTitle: kind == JournalAttachmentKind.sketch
+          ? l10n.journalSketchPickerTitle
+          : l10n.journalPickerTitle,
+      filterLabel: l10n.journalPhotoFilterImages,
+      kind: kind,
+    );
+  }
+
+  Future<void> _attach(
+    JournalAttachmentKind kind,
+    Future<JournalAttachment?> Function() create,
+  ) async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() {
       _photoError = null;
+      _sketchError = null;
       _busy = true;
     });
     String? error;
     try {
-      final JournalAttachment? added = await _journal!.pickPhoto(
-        pickerTitle: l10n.journalPickerTitle,
-        filterLabel: l10n.journalPhotoFilterImages,
-      );
+      final JournalAttachment? added = await create();
       if (added != null) {
         _addedPaths.add(added.localPath);
         _attachments = <JournalAttachment>[..._attachments, added];
@@ -280,7 +314,11 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     }
     setState(() {
       _busy = false;
-      _photoError = error;
+      if (kind == JournalAttachmentKind.photo) {
+        _photoError = error;
+      } else {
+        _sketchError = error;
+      }
     });
   }
 
@@ -397,6 +435,15 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
                   media: _journal!.media,
                   error: _photoError,
                   onAdd: _busy ? null : () => unawaited(_addPhoto()),
+                  onRemove: (JournalAttachment a) => unawaited(_removePhoto(a)),
+                ),
+                const SizedBox(height: 20),
+                _SketchesSection(
+                  attachments: _attachments,
+                  media: _journal!.media,
+                  error: _sketchError,
+                  onDraw: _busy ? null : () => unawaited(_drawSketch()),
+                  onAddFile: _busy ? null : () => unawaited(_addSketchFile()),
                   onRemove: (JournalAttachment a) => unawaited(_removePhoto(a)),
                 ),
                 const SizedBox(height: 20),
@@ -680,6 +727,79 @@ class _PhotosSection extends StatelessWidget {
   }
 }
 
+/// Drawings of the view, drawn here or attached from a file. Stored, removed
+/// and kept on the device in the same way as photos.
+class _SketchesSection extends StatelessWidget {
+  const _SketchesSection({
+    required this.attachments,
+    required this.media,
+    required this.error,
+    required this.onDraw,
+    required this.onAddFile,
+    required this.onRemove,
+  });
+
+  final List<JournalAttachment> attachments;
+  final JournalMediaStore? media;
+  final String? error;
+  final VoidCallback? onDraw;
+  final VoidCallback? onAddFile;
+  final ValueChanged<JournalAttachment> onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(l10n.journalSketchesHeading, style: text.labelLarge),
+        const SizedBox(height: 2),
+        Text(
+          l10n.journalSketchesLocalNote,
+          style: text.bodySmall?.copyWith(color: p.muted),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          children: <Widget>[
+            for (final JournalAttachment a in attachments)
+              if (a.kind == JournalAttachmentKind.sketch)
+                _PhotoThumb(
+                  key: ValueKey<String>('journal-sketch-${a.id}'),
+                  attachment: a,
+                  file: media?.resolve(a.localPath) ?? File(a.localPath),
+                  onRemove: () => onRemove(a),
+                ),
+            OutlinedButton(
+              key: const ValueKey<String>('journal-draw-sketch'),
+              onPressed: media == null ? null : onDraw,
+              child: Text(l10n.journalDrawSketch),
+            ),
+            OutlinedButton(
+              key: const ValueKey<String>('journal-add-sketch'),
+              onPressed: onAddFile,
+              child: Text(l10n.journalAddSketchImage),
+            ),
+          ],
+        ),
+        if (error != null) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            error!,
+            key: const ValueKey<String>('journal-sketch-error'),
+            style: text.bodySmall?.copyWith(color: p.signal),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _PhotoThumb extends StatelessWidget {
   const _PhotoThumb({
     required this.attachment,
@@ -731,7 +851,9 @@ class _PhotoThumb extends StatelessWidget {
             RedLightFilter(
               child: Image.file(
                 file,
-                fit: BoxFit.cover,
+                fit: attachment.kind == JournalAttachmentKind.sketch
+                    ? BoxFit.contain
+                    : BoxFit.cover,
                 cacheWidth: 256,
                 errorBuilder: (BuildContext _, Object _, StackTrace? _) =>
                     placeholder,
@@ -746,7 +868,9 @@ class _PhotoThumb extends StatelessWidget {
               color: p.background.withValues(alpha: 0.85),
               child: IconButton(
                 key: ValueKey<String>('journal-remove-photo-${attachment.id}'),
-                tooltip: l10n.journalRemovePhoto,
+                tooltip: attachment.kind == JournalAttachmentKind.sketch
+                    ? l10n.journalRemoveSketch
+                    : l10n.journalRemovePhoto,
                 onPressed: onRemove,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.close, size: 16, color: p.text),

@@ -538,6 +538,7 @@ class JournalEntryRow extends StatelessWidget {
     final bool showDesignation = name != entry.target.designation;
     final String? excerpt = JournalFormat.notesExcerpt(entry.notes);
     final int photos = entry.photos.length;
+    final int sketches = entry.sketches.length;
     final bool advanced = experienceLevel == ExperienceLevel.advanced;
 
     final List<String> figures = <String>[
@@ -610,6 +611,13 @@ class JournalEntryRow extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     l10n.journalPhotoCount(photos),
+                    style: sn.figures(size: 12, muted: true),
+                  ),
+                ],
+                if (sketches > 0) ...<Widget>[
+                  const SizedBox(height: 3),
+                  Text(
+                    l10n.journalSketchCount(sketches),
                     style: sn.figures(size: 12, muted: true),
                   ),
                 ],

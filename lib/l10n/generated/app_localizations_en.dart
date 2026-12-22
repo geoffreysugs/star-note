@@ -3179,6 +3179,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'What did you see? Eyepiece, details, anything worth remembering.';
 
   @override
+  String get journalSketchesHeading => 'Sketches';
+
+  @override
+  String get journalSketchesLocalNote =>
+      'Sketches stay on this device and are not uploaded.';
+
+  @override
+  String get journalDrawSketch => 'Draw';
+
+  @override
+  String get journalAddSketchImage => 'Attach image';
+
+  @override
+  String get journalRemoveSketch => 'Remove sketch';
+
+  @override
+  String get journalSketchPickerTitle => 'Choose a sketch image';
+
+  @override
+  String get journalSketchTitle => 'Eyepiece sketch';
+
+  @override
+  String get journalSketchPen => 'Pen';
+
+  @override
+  String get journalSketchEraser => 'Eraser';
+
+  @override
+  String get journalSketchUndo => 'Undo';
+
+  @override
+  String get journalSketchDone => 'Keep sketch';
+
+  @override
+  String get journalSketchDiscardTitle => 'Discard this sketch?';
+
+  @override
+  String get journalSketchDiscardBody =>
+      'The drawing has not been added to the entry.';
+
+  @override
+  String journalSketchCount(int count) {
+    return '$count sketches';
+  }
+
+  @override
   String get journalPhotosHeading => 'Photos';
 
   @override
@@ -3246,7 +3292,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalDiscardBody =>
-      'Notes, ratings and photos added here will not be kept.';
+      'Notes, ratings, photos and sketches added here will not be kept.';
 
   @override
   String get journalDiscard => 'Discard';

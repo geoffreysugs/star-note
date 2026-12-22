@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart'
     show MethodChannel, MissingPluginException, PlatformException;
@@ -154,9 +155,7 @@ class JournalMediaStore {
   /// Copies [sourcePath] into the media folder as `<id>.<ext>` and returns
   /// the relative path to store in the journal entry.
   Future<String> importPhoto(String sourcePath, {required String id}) async {
-    if (id.isEmpty || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(id)) {
-      throw ArgumentError.value(id, 'id', 'must be [A-Za-z0-9_-]+');
-    }
+    _checkId(id);
     final String ext = extensionOf(sourcePath);
     if (!supportedExtensions.contains(ext)) {
       throw JournalMediaException(JournalMediaError.unsupportedType, ext);
@@ -174,13 +173,43 @@ class JournalMediaStore {
     if (length > maxBytes) {
       throw JournalMediaException(JournalMediaError.tooLarge, '$length');
     }
-    final String fileName = '$id.$ext';
+    return _write('$id.$ext', (File partial) async {
+      await source.copy(partial.path);
+    });
+  }
+
+  /// Writes a drawing made in the app as `<id>.png` in the media folder and
+  /// returns the relative path.
+  Future<String> savePng(Uint8List bytes, {required String id}) async {
+    _checkId(id);
+    if (bytes.length > maxBytes) {
+      throw JournalMediaException(
+        JournalMediaError.tooLarge,
+        '${bytes.length}',
+      );
+    }
+    return _write('$id.png', (File partial) async {
+      await partial.writeAsBytes(bytes, flush: true);
+    });
+  }
+
+  static void _checkId(String id) {
+    if (id.isEmpty || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(id)) {
+      throw ArgumentError.value(id, 'id', 'must be [A-Za-z0-9_-]+');
+    }
+  }
+
+  /// Fills `<fileName>.part` with [fill], then renames it into place.
+  Future<String> _write(
+    String fileName,
+    Future<void> Function(File partial) fill,
+  ) async {
     final Directory dir = mediaDirectory;
     final File target = File('${dir.path}${Platform.pathSeparator}$fileName');
     final File partial = File('${target.path}.part');
     try {
       await dir.create(recursive: true);
-      await source.copy(partial.path);
+      await fill(partial);
       if (target.existsSync()) {
         await target.delete();
       }
