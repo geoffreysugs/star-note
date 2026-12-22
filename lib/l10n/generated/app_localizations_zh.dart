@@ -6369,6 +6369,82 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get exposureHeading => '曝光起始值';
+
+  @override
+  String get exposureSingle => '單張曝光';
+
+  @override
+  String get exposureFrames => '張數';
+
+  @override
+  String get exposureTotal => '總時間';
+
+  @override
+  String get exposureUntracked => '不追蹤最長曝光';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count 張';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return '依 $equipment・波特爾 $bortle 級・$tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => '無追蹤';
+
+  @override
+  String get exposureTrackingEq => '赤道儀追蹤（未導星）';
+
+  @override
+  String get exposureTrackingGuided => '赤道儀追蹤＋自動導星';
+
+  @override
+  String get exposureLimitTrails => '再長，星星就會拖成線。';
+
+  @override
+  String get exposureLimitDrift => '沒有導星時，再長追蹤誤差可能會顯現。';
+
+  @override
+  String get exposureLimitSky => '再長主要只會讓天空背景變亮。';
+
+  @override
+  String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
+
+  @override
+  String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';
+
+  @override
+  String get exposureAddCamera => '要看曝光建議，請到「設備」加入望遠鏡或鏡頭，填上焦距和相機。';
+
+  @override
+  String get exposureVideoNote => '行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。';
+
+  @override
+  String get exposureStarNote => '亮星很容易過曝。從遠低於上限的秒數開始，縮短到星點不是一片死白為止。';
+
+  @override
+  String get exposureMilkyWayHeading => '廣角銀河曝光起始值';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio（示範鏡頭）';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12734,5 +12810,81 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
+  }
+
+  @override
+  String get exposureHeading => '曝光起始值';
+
+  @override
+  String get exposureSingle => '單張曝光';
+
+  @override
+  String get exposureFrames => '張數';
+
+  @override
+  String get exposureTotal => '總時間';
+
+  @override
+  String get exposureUntracked => '不追蹤最長曝光';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count 張';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return '依 $equipment・波特爾 $bortle 級・$tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => '無追蹤';
+
+  @override
+  String get exposureTrackingEq => '赤道儀追蹤（未導星）';
+
+  @override
+  String get exposureTrackingGuided => '赤道儀追蹤＋自動導星';
+
+  @override
+  String get exposureLimitTrails => '再長，星星就會拖成線。';
+
+  @override
+  String get exposureLimitDrift => '沒有導星時，再長追蹤誤差可能會顯現。';
+
+  @override
+  String get exposureLimitSky => '再長主要只會讓天空背景變亮。';
+
+  @override
+  String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
+
+  @override
+  String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';
+
+  @override
+  String get exposureAddCamera => '要看曝光建議，請到「設備」加入望遠鏡或鏡頭，填上焦距和相機。';
+
+  @override
+  String get exposureVideoNote => '行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。';
+
+  @override
+  String get exposureStarNote => '亮星很容易過曝。從遠低於上限的秒數開始，縮短到星點不是一片死白為止。';
+
+  @override
+  String get exposureMilkyWayHeading => '廣角銀河曝光起始值';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio（示範鏡頭）';
   }
 }

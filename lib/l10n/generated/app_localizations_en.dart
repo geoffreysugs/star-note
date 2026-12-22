@@ -6741,4 +6741,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return 'These numbers are not in your note: $numbers';
   }
+
+  @override
+  String get exposureHeading => 'Exposure starting points';
+
+  @override
+  String get exposureSingle => 'Single exposure';
+
+  @override
+  String get exposureFrames => 'Number of frames';
+
+  @override
+  String get exposureTotal => 'Total time';
+
+  @override
+  String get exposureUntracked => 'Longest without tracking';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return 'about $minutes min';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return 'For $equipment · Bortle $bortle · $tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => 'no tracking';
+
+  @override
+  String get exposureTrackingEq => 'equatorial mount, unguided';
+
+  @override
+  String get exposureTrackingGuided => 'equatorial mount, guided';
+
+  @override
+  String get exposureLimitTrails => 'Longer and the stars become trails.';
+
+  @override
+  String get exposureLimitDrift =>
+      'Longer and tracking error may show without guiding.';
+
+  @override
+  String get exposureLimitSky => 'Longer mostly brightens the sky background.';
+
+  @override
+  String get exposureLimitFilter =>
+      'Your narrowband filter darkens the sky, so frames can be longer.';
+
+  @override
+  String get exposureStartingNote =>
+      'These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.';
+
+  @override
+  String get exposureAddCamera =>
+      'To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.';
+
+  @override
+  String get exposureVideoNote =>
+      'Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.';
+
+  @override
+  String get exposureStarNote =>
+      'A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.';
+
+  @override
+  String get exposureMilkyWayHeading => 'Wide-field exposure starting points';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio (example lens)';
+  }
 }

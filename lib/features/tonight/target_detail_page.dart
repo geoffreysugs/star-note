@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/astro/types.dart';
 import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/imaging/imaging.dart';
@@ -18,6 +19,7 @@ import '../ai/ai_controller.dart';
 import '../ai/ai_guide_page.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_presets_l10n.dart';
+import '../imaging/exposure_advice_panel.dart';
 import '../imaging/fov_simulator_page.dart';
 import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
@@ -238,6 +240,15 @@ class _TargetDetailBody extends StatelessWidget {
                 ),
               const SizedBox(height: 20),
               TargetHowToImagePanel(candidate: target.candidate),
+              if (target.candidate.solarSystemBody != Body.sun &&
+                  !target.candidate.needsSunSafetyWarning) ...<Widget>[
+                const SizedBox(height: 12),
+                ExposureAdvicePanel(
+                  target: target,
+                  plan: plan,
+                  equipment: equipmentBook.selected,
+                ),
+              ],
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
