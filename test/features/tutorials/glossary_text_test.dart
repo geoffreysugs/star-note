@@ -30,6 +30,28 @@ Widget _app(Widget child) => StarNoteApp(
 );
 
 void main() {
+  testWidgets('a plain label can line up with a term beside it', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        const Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            GlossaryText('大氣質量'),
+            GlossaryText('月光', matchTermHeight: true),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('月光')).dy,
+      tester.getTopLeft(find.text('大氣質量')).dy,
+    );
+  });
+
   testWidgets('a term opens its entry and has a button for screen readers', (
     WidgetTester tester,
   ) async {

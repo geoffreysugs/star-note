@@ -1228,7 +1228,12 @@ abstract final class TonightPlanner {
     final _Scheduled scheduled = _schedule(grid, scoredTargets);
 
     final ({int score, NightSuitability rating}) suitability =
-        _evaluateSuitability(night: night, darkSky: darkSky, moon: moonSummary);
+        _evaluateSuitability(
+          night: night,
+          darkSky: darkSky,
+          moon: moonSummary,
+          weather: weatherSummary,
+        );
 
     return TonightPlan(
       site: site,
@@ -1348,10 +1353,15 @@ abstract final class TonightPlanner {
     return best;
   }
 
+  /// The night's verdict: darkness, site and Moon added up, then limited by
+  /// what would spoil the night however good the rest is. A bright Moon in the
+  /// dark hours rules out "excellent"; the weather score, when there is a
+  /// forecast, is an upper limit.
   static ({int score, NightSuitability rating}) _evaluateSuitability({
     required NightWindow night,
     required SkyBrightness darkSky,
     required MoonNightSummary moon,
+    NightWeatherSummary? weather,
   }) {
     if (night.darkness == Darkness.polarDay) {
       return (score: 0, rating: NightSuitability.daylight);
@@ -1367,7 +1377,11 @@ abstract final class TonightPlanner {
     final double moonPts = moon.isUpDuringDark
         ? 25.0 * (1.0 - 0.8 * moon.illuminatedFraction.clamp(0.0, 1.0))
         : 25.0;
-    final int total = (darknessPts + skyPts + moonPts).round().clamp(0, 100);
+    int total = (darknessPts + skyPts + moonPts).round().clamp(0, 100);
+    if (moon.isUpDuringDark && moon.illuminatedFraction >= 0.5) {
+      total = math.min(total, 74);
+    }
+    if (weather != null) total = math.min(total, weather.verdictScore);
     final NightSuitability rating = switch (total) {
       >= 75 => NightSuitability.excellent,
       >= 55 => NightSuitability.good,

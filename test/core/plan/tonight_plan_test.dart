@@ -12,6 +12,7 @@ import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/weather/weather.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -276,6 +277,70 @@ void main() {
           sawUnscheduled = true;
         }
       }
+    });
+
+    group('night verdict', () {
+      TonightPlan plan(LocalDate date, {double? cloudPct}) =>
+          TonightPlanner.build(
+            site: hehuanshan,
+            eveningDate: date,
+            instrument: const Instrument.nakedEye(),
+            darkSky: SkyBrightness.fromBortle(2),
+            candidates: TonightPlanner.solarSystemCandidates(),
+            weatherForecast: cloudPct == null
+                ? null
+                : WeatherForecast(
+                    latitudeDeg: hehuanshan.latitudeDeg,
+                    longitudeDeg: hehuanshan.longitudeDeg,
+                    fetchedAtUtc: DateTime.utc(date.year, date.month, date.day),
+                    hourly: <HourlyWeather>[
+                      for (int i = 0; i < 48; i++)
+                        HourlyWeather(
+                          timeUtc: DateTime.utc(
+                            date.year,
+                            date.month,
+                            date.day,
+                            i,
+                          ),
+                          cloudCoverPct: cloudPct,
+                          cloudLowPct: cloudPct,
+                          cloudMidPct: 0,
+                          cloudHighPct: 0,
+                          relativeHumidityPct: 50,
+                          dewPointC: 0,
+                          temperatureC: 10,
+                          windSpeedKmh: 5,
+                          windSpeed250hPaKmh: 35,
+                        ),
+                    ],
+                  ),
+          );
+
+      test('a moonless night at a dark site is excellent', () {
+        expect(
+          plan(const LocalDate(2026, 12, 9)).suitability,
+          NightSuitability.excellent,
+        );
+      });
+
+      test('a bright Moon rules out excellent', () {
+        final TonightPlan p = plan(const LocalDate(2026, 12, 22));
+        expect(p.moon.illuminatedFraction, greaterThan(0.9));
+        expect(p.suitability, NightSuitability.good);
+      });
+
+      test('the weather score is an upper limit', () {
+        final TonightPlan cloudy = plan(
+          const LocalDate(2026, 12, 9),
+          cloudPct: 95,
+        );
+        expect(cloudy.suitabilityScore, cloudy.weather!.verdictScore);
+        expect(cloudy.suitability, NightSuitability.poor);
+        expect(
+          plan(const LocalDate(2026, 12, 9), cloudPct: 0).suitability,
+          NightSuitability.excellent,
+        );
+      });
     });
 
     test('handles polar day without error', () {

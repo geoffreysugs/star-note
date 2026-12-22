@@ -681,7 +681,8 @@ class _LedgerRows extends StatelessWidget {
         for (int i = 0; i < rows.length; i++) ...<Widget>[
           if (i > 0) Divider(height: 12, color: p.rule),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
             children: <Widget>[
               Expanded(
                 flex: 2,

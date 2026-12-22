@@ -165,18 +165,21 @@ class TonightSummaryCard extends StatelessWidget {
                   value: darkText,
                   detail: darknessSub,
                   tabularValue: darkest != null,
+                  sideBySide: wide,
                 ),
                 _MetricCell(
                   label: l10n.tonightMoonLabel,
                   value: moonPrimary,
                   detail: moonSub,
                   tabularValue: true,
+                  sideBySide: wide,
                 ),
                 _MetricCell(
                   label: l10n.tonightSkyLabel,
                   value: skyPrimary,
                   detail: skySub,
                   tabularValue: true,
+                  sideBySide: wide,
                 ),
               ];
               if (wide) {
@@ -317,12 +320,14 @@ class _MetricCell extends StatelessWidget {
     required this.value,
     this.detail,
     this.tabularValue = false,
+    this.sideBySide = false,
   });
 
   final String label;
   final String value;
   final String? detail;
   final bool tabularValue;
+  final bool sideBySide;
 
   @override
   Widget build(BuildContext context) {
@@ -334,7 +339,11 @@ class _MetricCell extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
+          GlossaryText(
+            label,
+            style: text.labelSmall?.copyWith(color: p.muted),
+            matchTermHeight: sideBySide,
+          ),
           const SizedBox(height: 4),
           Text(
             value,
@@ -577,6 +586,7 @@ class _WeatherStrip extends StatelessWidget {
             Wrap(
               spacing: 14,
               runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 _WeatherFigure(
                   label: l10n.weatherCloudLabel,

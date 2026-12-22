@@ -760,7 +760,11 @@ class _DetailFigure extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
+        GlossaryText(
+          label,
+          style: text.labelSmall?.copyWith(color: p.muted),
+          matchTermHeight: true,
+        ),
         const SizedBox(height: 2),
         Text(value, style: sn.figures(size: 14).copyWith(color: p.text)),
       ],

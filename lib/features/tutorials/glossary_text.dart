@@ -40,10 +40,21 @@ String? glossaryIdFor(String label, AppLocalizations l10n) => <String, String>{
 /// A technical label that opens its glossary entry when tapped, marked by a
 /// dotted underline. A label without an entry is plain text.
 class GlossaryText extends StatelessWidget {
-  const GlossaryText(this.label, {this.style, super.key});
+  const GlossaryText(
+    this.label, {
+    this.style,
+    this.matchTermHeight = false,
+    super.key,
+  });
 
   final String label;
   final TextStyle? style;
+
+  /// Gives a label without an entry the height of a tappable one, so that
+  /// figures side by side line up.
+  final bool matchTermHeight;
+
+  static const double _minTapHeight = 40;
 
   static Glossary? _bundled;
 
@@ -65,7 +76,19 @@ class GlossaryText extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String? id = glossaryIdFor(label, l10n);
-    if (id == null) return Text(label, style: style);
+    if (id == null) {
+      final Widget plain = Text(label, style: style);
+      if (!matchTermHeight) return plain;
+      return ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: _minTapHeight),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: plain,
+        ),
+      );
+    }
     final Palette p = StarNoteTheme.of(context).palette;
     return Semantics(
       container: true,
@@ -78,7 +101,10 @@ class GlossaryText extends StatelessWidget {
         key: ValueKey<String>('glossary-term-$id'),
         onTap: () => unawaited(_open(context, id)),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+          constraints: const BoxConstraints(
+            minWidth: 40,
+            minHeight: _minTapHeight,
+          ),
           child: Align(
             alignment: Alignment.centerLeft,
             widthFactor: 1,

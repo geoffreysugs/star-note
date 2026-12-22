@@ -810,7 +810,11 @@ class _MetricCell extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        GlossaryText(label, style: TextStyle(fontSize: 11, color: p.muted)),
+        GlossaryText(
+          label,
+          style: TextStyle(fontSize: 11, color: p.muted),
+          matchTermHeight: true,
+        ),
         const SizedBox(height: 2),
         Text(
           value,
