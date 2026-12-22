@@ -77,6 +77,9 @@ class EquipmentController extends ValueNotifier<EquipmentBook> {
   Future<void> setExperienceLevel(ExperienceLevel level) =>
       _commit(value.withExperienceLevel(level));
 
+  /// Records that the first launch has happened, without other changes.
+  Future<void> markSetupCompleted() => _commit(value.withSetupCompleted());
+
   /// Persists the final state of the setup wizard in a single write.
   Future<void> completeSetup({
     required ExperienceLevel experienceLevel,

@@ -6424,4 +6424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String nlpTargetBelowHorizon(String target) {
     return '$target is not in the list: it stays below the horizon here during the hours planned.';
   }
+
+  @override
+  String get wizardSkip => 'Skip';
 }

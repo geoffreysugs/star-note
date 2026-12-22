@@ -6075,6 +6075,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String nlpTargetBelowHorizon(String target) {
     return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
   }
+
+  @override
+  String get wizardSkip => '略過';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12147,4 +12150,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String nlpTargetBelowHorizon(String target) {
     return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
   }
+
+  @override
+  String get wizardSkip => '略過';
 }

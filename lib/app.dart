@@ -19,6 +19,7 @@ import 'features/account/account_controller.dart';
 import 'features/account/sync_controller.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/equipment/first_run_wizard.dart';
 import 'features/events/minor_body_controller.dart';
 import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
@@ -71,6 +72,7 @@ class StarNoteApp extends StatefulWidget {
     this.mapTileProviderBuilder,
     this.deviceLocation,
     this.home,
+    this.firstRunWizard = false,
   });
 
   /// Injected for tests; the app creates its own otherwise.
@@ -167,11 +169,25 @@ class StarNoteApp extends StatefulWidget {
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
 
+  /// Opens the setup wizard by itself on the very first launch (main.dart).
+  final bool firstRunWizard;
+
   @override
   State<StarNoteApp> createState() => _StarNoteAppState();
 }
 
 class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
+  Widget _home() {
+    final Widget home =
+        widget.home ??
+        AppShell(
+          tonightController: widget.tonightController,
+          weatherService: widget.weatherService,
+          contentReader: widget.contentReader,
+        );
+    return widget.firstRunWizard ? FirstRunWizard(child: home) : home;
+  }
+
   late final LocaleController _locale =
       widget.localeController ?? LocaleController();
   late final DisplayController _display =
@@ -395,13 +411,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
               ),
             );
           },
-          home:
-              widget.home ??
-              AppShell(
-                tonightController: widget.tonightController,
-                weatherService: widget.weatherService,
-                contentReader: widget.contentReader,
-              ),
+          home: _home(),
         );
       },
     );

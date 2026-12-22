@@ -11102,6 +11102,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{target} is not in the list: it stays below the horizon here during the hours planned.'**
   String nlpTargetBelowHorizon(String target);
+
+  /// Button that closes the setup wizard on first launch
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get wizardSkip;
 }
 
 class _AppLocalizationsDelegate

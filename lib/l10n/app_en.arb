@@ -8633,5 +8633,9 @@
         "type": "String"
       }
     }
+  },
+  "wizardSkip": "Skip",
+  "@wizardSkip": {
+    "description": "Button that closes the setup wizard on first launch"
   }
 }

@@ -1828,5 +1828,6 @@
   "siteSkySqmError": "請輸入 10 到 23 之間的數字，例如 21.3。",
   "nlpTargetNoSite": "先設定觀測地點，才能打開 {target}。",
   "nlpTargetNotListed": "清單裡沒有 {target}。Star Note 收錄 12 等以內的深空天體、亮星、行星、雙星與變星。",
-  "nlpTargetBelowHorizon": "清單裡沒有 {target}：在這個地點、這段觀測時間它都在地平線下。"
+  "nlpTargetBelowHorizon": "清單裡沒有 {target}：在這個地點、這段觀測時間它都在地平線下。",
+  "wizardSkip": "略過"
 }
