@@ -21,7 +21,8 @@
 
 - [x] B4 GitHub 私人倉庫 — 已建立：https://github.com/geoffreysugs/star-note（自動接力每輪自動上傳）
 - [ ] B5 Firebase 專案（P3 帳號同步）：用你的 Google 帳號建立，然後直接在 App 的「顯示 → 帳號 → Firebase 設定」填入專案 ID 與網路 API 金鑰（2026-12-22 起不必再手動放設定檔）；前置程式、設定檔範本、安全規則草稿與設定步驟已拆成 `T3.7a`、`T3.7b`、`T3.8a`、`T3.8b` 先做，完成後再依 `docs/FIREBASE_SETUP.md` 填入設定並實機驗證 `T3.7`、`T3.8`。
-- [ ] B22 讓 Claude 在桌機操作 Star Note（T3.10 Windows 通知驗收）：在桌機的 Claude 桌面 App 開啟這個對話並送出一則訊息，再依畫面允許電腦操作；手機遠端無法做第一次設定。之後由 Claude 驗收，使用者不用自己測。
+- [x] B22 電腦操作已在 2026-12-22 開通，T3.10 部分驗收完成（結果見 DEVLOG）。
+- [ ] B24 Star Note 視窗全白：主機沒有接上或沒打開實體螢幕、用遠端桌面看時，視窗內容整片白（所有 Flutter 程式都一樣，見 flutter/flutter#190200）。請把主機的實體螢幕接上並打開，再開 Star Note 看是否正常；若仍全白請告訴 Claude。
 - [ ] B6 產生並備份 Android release 簽章金鑰（v1.0 發布前；對應 T2.12，Gradle 簽章設定與說明已完成於 `docs/RELEASE_ANDROID.md`）：
   1. 依 `docs/RELEASE_ANDROID.md` 第 2 節，在專案資料夾外執行 `keytool -genkeypair` 產生正式 `.jks` 金鑰庫。
   2. 將 `.jks` 與密碼離線備份到至少兩個安全位置（遺失金鑰將無法升級已安裝的 App）。

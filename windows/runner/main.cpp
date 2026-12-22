@@ -43,13 +43,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       static_cast<int>(work.top / scale) + (work_h - height) / 2);
   Win32Window::Size size(width, height);
 
-  // Window title follows the Windows display language. The Dart side owns
-  // all other strings; this is the only native one, shown before Flutter
-  // starts. "\u89C0\u661F\u624B\u5E16" is the Chinese product name.
-  const bool is_chinese =
-      PRIMARYLANGID(::GetUserDefaultUILanguage()) == LANG_CHINESE;
-  const wchar_t* title = is_chinese ? L"\u89C0\u661F\u624B\u5E16" : L"Star Note";
-  if (!window.Create(title, origin, size)) {
+  if (!window.Create(L"Star Note", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
