@@ -201,7 +201,8 @@ void main() {
       expect(entry.observedAtUtc, item.bestTime);
       expect(entry.observingDate, plan.eveningDate);
       expect(entry.target.observationKind, JournalObservationKind.spectrum);
-      expect(entry.skyMpsas, plan.darkSky.mpsas);
+      // Low altitude, moonlight and twilight only brighten the site's dark sky.
+      expect(entry.skyMpsas, inInclusiveRange(15.0, plan.darkSky.mpsas));
       expect((await journal.logSpectrum(plan: plan, item: item))!.id, entry.id);
     }
     expect(journal.entries, hasLength(7));
