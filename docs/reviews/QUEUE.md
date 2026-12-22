@@ -176,3 +176,4 @@
 - [x] 0ccf73d T3.10b Android 原生系統通知通道（AndroidManifest POST_NOTIFICATIONS、MainActivity io.starnote/notifications、AndroidNotificationDispatcher 與 main.dart 接線、mock MethodChannel 測試） → 2026-12-21-0ccf73d.md
 - [x] 9ac05a1 修正審查 0ccf73d（Android 通知雙固定頻道 starnote_reminders / starnote_solar_safety、頻道名稱多語系與單色狀態列小圖示） [important] → 2026-12-21-9ac05a1.md
 - [x] c0b3832 T3.10c〔簡單〕 Windows 原生系統通知通道（windows/runner/flutter_window.{h,cpp} Shell_NotifyIconW、WindowsNotificationDispatcher 與 createPlatformNotificationDispatcher Windows 啟用、mock MethodChannel 測試） → 2026-12-21-c0b3832.md
+- [ ] 9199a56 T4.6 教學中心第二批（DeepSkyStacker、ImPPG 太陽影像、RSpec、Stellarium 中英四篇；驗證器放行截圖待補標記）——請特別看太陽安全警語與軟體事實（DEVLOG 列有未核對項目） [important]
