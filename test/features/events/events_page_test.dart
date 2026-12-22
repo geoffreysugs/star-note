@@ -468,6 +468,46 @@ void main() {
       },
     );
 
+    testWidgets('lists a planet occultation with its contacts', (
+      WidgetTester tester,
+    ) async {
+      final CelestialEventsBundle bundle = CelestialEventsService.upcoming(
+        const Observer(latitudeDeg: 51.5, longitudeDeg: -0.11667),
+        DateTime.utc(2023, 11, 8),
+        horizon: const Duration(days: 3),
+      );
+      await _pumpEventsPage(
+        tester,
+        loader: (_, _, _, _) async => bundle,
+        now: DateTime.utc(2023, 11, 8),
+        size: const Size(360, 800),
+        textScale: 1.45,
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey<String>('events-filter-occultation')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(
+        find.byKey(const ValueKey<String>('events-filter-occultation')),
+      );
+      await tester.pumpAndSettle();
+      final Finder title = find.text('Moon occults Venus');
+      await tester.scrollUntilVisible(
+        title,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(title);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Do not point binoculars'), findsOneWidget);
+      await tester.tap(title);
+      await tester.pumpAndSettle();
+      expect(find.text('Disappears'), findsOneWidget);
+      expect(find.text('Reappears'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('shows no-site prompt when no site is selected', (
       WidgetTester tester,
     ) async {

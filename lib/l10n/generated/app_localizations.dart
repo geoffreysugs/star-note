@@ -11612,6 +11612,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These numbers are not in your note: {numbers}'**
   String journalTidyNewNumbers(String numbers);
+
+  /// Planet occultation: eventsDetailPartial
+  ///
+  /// In en, this message translates to:
+  /// **'Partial only'**
+  String get eventsDetailPartial;
+
+  /// Planet occultation: eventsDetailDisappears
+  ///
+  /// In en, this message translates to:
+  /// **'Disappears'**
+  String get eventsDetailDisappears;
+
+  /// Planet occultation: eventsDetailReappears
+  ///
+  /// In en, this message translates to:
+  /// **'Reappears'**
+  String get eventsDetailReappears;
+
+  /// Planet occultation: eventsDetailPlanetAltitude
+  ///
+  /// In en, this message translates to:
+  /// **'Planet altitude (start / end)'**
+  String get eventsDetailPlanetAltitude;
+
+  /// Planet occultation: eventsDaytimeOccultationWarning
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.'**
+  String get eventsDaytimeOccultationWarning;
+
+  /// Messier marathon observing order: marathonOrderTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Observing order'**
+  String get marathonOrderTitle;
+
+  /// Messier marathon observing order: marathonOrderPreviousDay
+  ///
+  /// In en, this message translates to:
+  /// **'Previous night'**
+  String get marathonOrderPreviousDay;
+
+  /// Messier marathon observing order: marathonOrderNextDay
+  ///
+  /// In en, this message translates to:
+  /// **'Next night'**
+  String get marathonOrderNextDay;
+
+  /// Messier marathon observing order: marathonOrderUseWindow
+  ///
+  /// In en, this message translates to:
+  /// **'Plan for the marathon window ({date})'**
+  String marathonOrderUseWindow(String date);
+
+  /// Messier marathon observing order: marathonOrderDark
+  ///
+  /// In en, this message translates to:
+  /// **'Dark sky {start} to {end}'**
+  String marathonOrderDark(String start, String end);
+
+  /// Messier marathon observing order: marathonOrderNoDark
+  ///
+  /// In en, this message translates to:
+  /// **'The sky does not get properly dark on this night.'**
+  String get marathonOrderNoDark;
+
+  /// Messier marathon observing order: marathonOrderCounts
+  ///
+  /// In en, this message translates to:
+  /// **'{visible} of {total} reachable · {logged} logged this night'**
+  String marathonOrderCounts(int visible, int total, int logged);
+
+  /// Messier marathon observing order: marathonOrderHow
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.'**
+  String get marathonOrderHow;
+
+  /// Messier marathon observing order: marathonOrderWindow
+  ///
+  /// In en, this message translates to:
+  /// **'{start}–{end}'**
+  String marathonOrderWindow(String start, String end);
+
+  /// Messier marathon observing order: marathonOrderTwilight
+  ///
+  /// In en, this message translates to:
+  /// **'bright twilight only, very hard'**
+  String get marathonOrderTwilight;
+
+  /// Messier marathon observing order: marathonOrderShort
+  ///
+  /// In en, this message translates to:
+  /// **'short window'**
+  String get marathonOrderShort;
+
+  /// Messier marathon observing order: marathonOrderLatitude
+  ///
+  /// In en, this message translates to:
+  /// **'never high enough from this latitude'**
+  String get marathonOrderLatitude;
+
+  /// Messier marathon observing order: marathonOrderNotTonight
+  ///
+  /// In en, this message translates to:
+  /// **'not up while it is dark on this date'**
+  String get marathonOrderNotTonight;
+
+  /// Messier marathon observing order: marathonOrderSeenBefore
+  ///
+  /// In en, this message translates to:
+  /// **'logged before'**
+  String get marathonOrderSeenBefore;
+
+  /// Messier marathon observing order: marathonOrderLogged
+  ///
+  /// In en, this message translates to:
+  /// **'Logged this night'**
+  String get marathonOrderLogged;
+
+  /// Messier marathon observing order: marathonOrderHidden
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible on this night'**
+  String get marathonOrderHidden;
 }
 
 class _AppLocalizationsDelegate

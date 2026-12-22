@@ -6369,6 +6369,79 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get eventsDetailPartial => '只遮住一部分';
+
+  @override
+  String get eventsDetailDisappears => '掩入';
+
+  @override
+  String get eventsDetailReappears => '復出';
+
+  @override
+  String get eventsDetailPlanetAltitude => '行星仰角（開始／結束）';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      '這次掩星有一部分發生在白天。不要把雙筒或望遠鏡指向太陽附近；要找行星時，先站到建築物的陰影裡、讓太陽完全被擋住，沒有把握就不要看。';
+
+  @override
+  String get marathonOrderTitle => '觀測順序';
+
+  @override
+  String get marathonOrderPreviousDay => '前一晚';
+
+  @override
+  String get marathonOrderNextDay => '後一晚';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return '改排馬拉松季節（$date）';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return '天黑時段 $start 到 $end';
+  }
+
+  @override
+  String get marathonOrderNoDark => '這一晚天空不會真正變黑。';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$total 個中可看到 $visible 個 · 這一晚已記錄 $logged 個';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      '最先看不到的排最前面。時間是建議值，以高出地平線 5° 以上估算；打勾來自觀測日誌中這一晚的紀錄。';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => '只能在微亮天色中找，很難';
+
+  @override
+  String get marathonOrderShort => '時間很短';
+
+  @override
+  String get marathonOrderLatitude => '這個緯度看不到';
+
+  @override
+  String get marathonOrderNotTonight => '這一晚天黑時看不到';
+
+  @override
+  String get marathonOrderSeenBefore => '以前看過';
+
+  @override
+  String get marathonOrderLogged => '這一晚已記錄';
+
+  @override
+  String get marathonOrderHidden => '這一晚看不到';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12735,4 +12808,77 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get eventsDetailPartial => '只遮住一部分';
+
+  @override
+  String get eventsDetailDisappears => '掩入';
+
+  @override
+  String get eventsDetailReappears => '復出';
+
+  @override
+  String get eventsDetailPlanetAltitude => '行星仰角（開始／結束）';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      '這次掩星有一部分發生在白天。不要把雙筒或望遠鏡指向太陽附近；要找行星時，先站到建築物的陰影裡、讓太陽完全被擋住，沒有把握就不要看。';
+
+  @override
+  String get marathonOrderTitle => '觀測順序';
+
+  @override
+  String get marathonOrderPreviousDay => '前一晚';
+
+  @override
+  String get marathonOrderNextDay => '後一晚';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return '改排馬拉松季節（$date）';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return '天黑時段 $start 到 $end';
+  }
+
+  @override
+  String get marathonOrderNoDark => '這一晚天空不會真正變黑。';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$total 個中可看到 $visible 個 · 這一晚已記錄 $logged 個';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      '最先看不到的排最前面。時間是建議值，以高出地平線 5° 以上估算；打勾來自觀測日誌中這一晚的紀錄。';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => '只能在微亮天色中找，很難';
+
+  @override
+  String get marathonOrderShort => '時間很短';
+
+  @override
+  String get marathonOrderLatitude => '這個緯度看不到';
+
+  @override
+  String get marathonOrderNotTonight => '這一晚天黑時看不到';
+
+  @override
+  String get marathonOrderSeenBefore => '以前看過';
+
+  @override
+  String get marathonOrderLogged => '這一晚已記錄';
+
+  @override
+  String get marathonOrderHidden => '這一晚看不到';
 }
