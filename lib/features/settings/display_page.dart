@@ -1,7 +1,10 @@
 import 'dart:async' show unawaited;
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/sensors/screen_keep_awake.dart';
 import '../../core/settings/display_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
@@ -13,6 +16,7 @@ import '../ai/ai_settings_page.dart';
 import '../privacy/privacy_controller.dart';
 import '../privacy/privacy_page.dart';
 import 'display_controller.dart';
+import 'screen_wake_controller.dart';
 import 'update_widgets.dart';
 
 /// Display preferences screen: night / paper / red-light appearance,
@@ -22,6 +26,16 @@ class DisplayPage extends StatelessWidget {
 
   static const double _maxColumnWidth = 680;
 
+  /// Desktop systems, where a keyboard is the normal thing.
+  static bool get _hasKeyboard => switch (defaultTargetPlatform) {
+    TargetPlatform.windows ||
+    TargetPlatform.linux ||
+    TargetPlatform.macOS => true,
+    TargetPlatform.android ||
+    TargetPlatform.iOS ||
+    TargetPlatform.fuchsia => false,
+  };
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -30,6 +44,9 @@ class DisplayPage extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme tt = Theme.of(context).textTheme;
 
+    final ScreenWakeController? wake = ScreenKeepAwake.isSupported
+        ? ScreenWakeScope.maybeOf(context)
+        : null;
     final AccountController? account = AccountScope.showsEntries(context)
         ? AccountScope.maybeOf(context)
         : null;
@@ -116,6 +133,10 @@ class DisplayPage extends StatelessWidget {
                         onChanged: (double value) =>
                             unawaited(controller.setRedBrightness(value)),
                       ),
+                    ],
+                    if (wake != null) ...<Widget>[
+                      const SizedBox(height: 16),
+                      _KeepAwakePanel(controller: wake),
                     ],
                     const SizedBox(height: 24),
                     _SectionHeading(label: l10n.displayTextSizeHeading),
@@ -423,6 +444,12 @@ class DisplayPage extends StatelessWidget {
                         ),
                       ),
                     ],
+                    if (_hasKeyboard) ...<Widget>[
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.keyboardHelpHeading),
+                      const SizedBox(height: 8),
+                      const _KeyboardHelp(),
+                    ],
                     const SizedBox(height: 24),
                     const AboutUpdateSection(),
                   ],
@@ -432,6 +459,106 @@ class DisplayPage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Android only: whether red-light mode keeps the screen on.
+class _KeepAwakePanel extends StatelessWidget {
+  const _KeepAwakePanel({required this.controller});
+
+  final ScreenWakeController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(l10n.displayKeepAwakeTitle, style: tt.titleSmall),
+                ),
+                const SizedBox(width: 12),
+                Switch(
+                  key: const ValueKey<String>('display-keep-awake-switch'),
+                  value: controller.keepAwakeInRedMode,
+                  onChanged: (bool value) =>
+                      unawaited(controller.setKeepAwakeInRedMode(value)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(l10n.displayKeepAwakeNote, style: tt.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _KeyboardHelp extends StatelessWidget {
+  const _KeyboardHelp();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    final List<(String, String)> rows = <(String, String)>[
+      (l10n.keyboardHelpMoveKeys, l10n.keyboardHelpMove),
+      (l10n.keyboardHelpActivateKeys, l10n.keyboardHelpActivate),
+      ('Esc', l10n.keyboardHelpBack),
+      ('Ctrl+1', l10n.tonightNavLabel),
+      ('Ctrl+2', l10n.solarNavLabel),
+      ('Ctrl+3', l10n.spectrumNavLabel),
+      ('Ctrl+4', l10n.tutorialsNavLabel),
+      ('Ctrl+R', l10n.keyboardHelpRedLight),
+    ];
+    return Container(
+      key: const ValueKey<String>('display-keyboard-help'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (final (String keys, String action) in rows)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: MergeSemantics(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      flex: 2,
+                      child: Text(keys, style: sn.figures(size: 12)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(flex: 3, child: Text(action, style: tt.bodySmall)),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 4),
+          Text(l10n.keyboardHelpNote, style: tt.bodySmall),
+        ],
+      ),
     );
   }
 }

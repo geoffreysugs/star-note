@@ -713,17 +713,28 @@ class _SeasonOverviewTable extends StatelessWidget {
                         Flexible(
                           flex: 3,
                           fit: FlexFit.tight,
-                          child: Text(
-                            '${m.year}-${m.month.toString().padLeft(2, '0')}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.bodySmall?.copyWith(
-                              fontFamily: 'IBMPlexMono',
-                              fontFeatures: const <FontFeature>[
-                                FontFeature.tabularFigures(),
-                              ],
-                              color: active ? p.accent : p.text,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                '${m.year}-${m.month.toString().padLeft(2, '0')}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.bodySmall?.copyWith(
+                                  fontFamily: 'IBMPlexMono',
+                                  fontFeatures: const <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                  color: active ? p.accent : p.text,
+                                ),
+                              ),
+                              Text(
+                                _ratingLabel(l10n, m.rating),
+                                style: text.labelSmall?.copyWith(
+                                  color: p.muted,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         Expanded(

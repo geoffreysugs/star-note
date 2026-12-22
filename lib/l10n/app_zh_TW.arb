@@ -2004,5 +2004,16 @@
   "marathonOrderLogged": "這一晚已記錄",
   "marathonOrderHidden": "這一晚看不到",
   "remindersClearTomorrowTitle": "明晚天晴又沒什麼月光",
-  "remindersClearTomorrowSummary": "預報：雲量 {cloud}% · 月面照度 {moon}% · 約 {hours} 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。"
+  "remindersClearTomorrowSummary": "預報：雲量 {cloud}% · 月面照度 {moon}% · 約 {hours} 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。",
+  "displayKeepAwakeTitle": "紅光模式時螢幕不熄滅",
+  "displayKeepAwakeNote": "紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。",
+  "journalStreakMilestoneReached": "已達成",
+  "keyboardHelpHeading": "鍵盤操作",
+  "keyboardHelpMoveKeys": "Tab、Shift+Tab",
+  "keyboardHelpMove": "移到下一個或上一個按鈕",
+  "keyboardHelpActivateKeys": "Enter、空白鍵",
+  "keyboardHelpActivate": "按下外框標示的按鈕",
+  "keyboardHelpBack": "關閉小視窗，或回上一頁",
+  "keyboardHelpRedLight": "開關紅光模式",
+  "keyboardHelpNote": "Ctrl+1 到 Ctrl+4 在主畫面使用。在輸入框打字時，Ctrl 快速鍵不會作用。"
 }

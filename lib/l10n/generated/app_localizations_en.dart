@@ -7072,4 +7072,39 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return 'Forecast: cloud $cloud% · Moon $moon% · ~$hours h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.';
   }
+
+  @override
+  String get displayKeepAwakeTitle => 'Keep screen on in red light';
+
+  @override
+  String get displayKeepAwakeNote =>
+      'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.';
+
+  @override
+  String get journalStreakMilestoneReached => 'Reached';
+
+  @override
+  String get keyboardHelpHeading => 'Keyboard';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab, Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => 'Move to the next or previous control';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter, Space';
+
+  @override
+  String get keyboardHelpActivate => 'Press the outlined control';
+
+  @override
+  String get keyboardHelpBack => 'Close a window, or go back';
+
+  @override
+  String get keyboardHelpRedLight => 'Red light on or off';
+
+  @override
+  String get keyboardHelpNote =>
+      'Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.';
 }

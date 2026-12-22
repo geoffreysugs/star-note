@@ -25,6 +25,7 @@ import '../spectrum/spectrum_page.dart';
 import '../tonight/tonight_controller.dart';
 import '../tonight/tonight_page.dart';
 import '../tutorials/tutorials_page.dart';
+import 'app_keyboard.dart';
 import 'section_icons.dart';
 
 export 'section_icons.dart' show AppSection, SectionGlyph;
@@ -100,6 +101,23 @@ class _AppShellState extends State<AppShell> {
   late AppSection _active = widget.initialSection;
   late final Set<AppSection> _visited = <AppSection>{widget.initialSection};
 
+  KeyboardSections? _keyboard;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _keyboard = KeyboardSectionsScope.maybeOf(context);
+    _keyboard?.select = _selectSection;
+  }
+
+  @override
+  void dispose() {
+    if (_keyboard?.select == _selectSection) {
+      _keyboard?.select = null;
+    }
+    super.dispose();
+  }
+
   void _selectSection(AppSection section) {
     if (_active == section) {
       return;
@@ -152,12 +170,15 @@ class _AppShellState extends State<AppShell> {
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           final bool showRail = constraints.maxWidth >= kShellRailBreakpoint;
-          final Widget content = IndexedStack(
-            index: _active.index,
-            children: <Widget>[
-              for (final AppSection section in AppSection.values)
-                _buildSection(section),
-            ],
+          // Its own group, so Tab finishes the rail before the page.
+          final Widget content = FocusTraversalGroup(
+            child: IndexedStack(
+              index: _active.index,
+              children: <Widget>[
+                for (final AppSection section in AppSection.values)
+                  _buildSection(section),
+              ],
+            ),
           );
 
           return AppShellScope(

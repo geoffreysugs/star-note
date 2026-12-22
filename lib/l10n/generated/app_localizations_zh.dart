@@ -6683,6 +6683,40 @@ class AppLocalizationsZh extends AppLocalizations {
   ) {
     return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
   }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
+
+  @override
+  String get keyboardHelpHeading => '鍵盤操作';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab、Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => '移到下一個或上一個按鈕';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter、空白鍵';
+
+  @override
+  String get keyboardHelpActivate => '按下外框標示的按鈕';
+
+  @override
+  String get keyboardHelpBack => '關閉小視窗，或回上一頁';
+
+  @override
+  String get keyboardHelpRedLight => '開關紅光模式';
+
+  @override
+  String get keyboardHelpNote => 'Ctrl+1 到 Ctrl+4 在主畫面使用。在輸入框打字時，Ctrl 快速鍵不會作用。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -13363,4 +13397,38 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   ) {
     return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
   }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
+
+  @override
+  String get keyboardHelpHeading => '鍵盤操作';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab、Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => '移到下一個或上一個按鈕';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter、空白鍵';
+
+  @override
+  String get keyboardHelpActivate => '按下外框標示的按鈕';
+
+  @override
+  String get keyboardHelpBack => '關閉小視窗，或回上一頁';
+
+  @override
+  String get keyboardHelpRedLight => '開關紅光模式';
+
+  @override
+  String get keyboardHelpNote => 'Ctrl+1 到 Ctrl+4 在主畫面使用。在輸入框打字時，Ctrl 快速鍵不會作用。';
 }

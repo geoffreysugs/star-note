@@ -43,6 +43,10 @@ class _InlineSource implements SkyGlowTileSource {
     requests.add('$zoom/$x/$y');
     return renderSkyGlowTile(_atlas, zoom: zoom, x: x, y: y, palette: palette);
   }
+
+  @override
+  SkyGlowSample sample(double latitudeDeg, double longitudeDeg) =>
+      _atlas.sample(latitudeDeg, longitudeDeg);
 }
 
 class _NoTiles extends TileProvider {
@@ -140,6 +144,11 @@ void main() {
     await settle(tester);
     expect(find.byKey(_layer), findsOneWidget);
     expect(find.byKey(_legend), findsOneWidget);
+    // The class at the chosen point is also given in words.
+    expect(
+      find.text('Bortle ${_atlas.sample(24.137, 121.275).brightness.bortle}'),
+      findsOneWidget,
+    );
     expect(find.text('No data'), findsOneWidget);
     expect(find.text('8–9'), findsOneWidget);
     expect(find.textContaining('Falchi'), findsOneWidget);
