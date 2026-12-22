@@ -29,6 +29,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CACHE = ROOT / "tool" / ".cache" / "catalog"
+SPECTRAL_FIXES = ROOT / "tool" / "catalog" / "spectral_fixes.csv"
 NAMES_ZH = ROOT / "tool" / "catalog" / "names_zh.csv"
 OUT_DSO = ROOT / "assets" / "data" / "dso.json"
 OUT_STARS = ROOT / "assets" / "data" / "stars.json"
@@ -262,8 +263,16 @@ def sort_key(rec: dict) -> tuple:
     return (2, 0, rec["id"])
 
 
+def load_spectral_fixes() -> dict[int, tuple[str, str]]:
+    """HYG id -> (HYG spectral type, corrected spectral type)."""
+    with SPECTRAL_FIXES.open(encoding="utf-8", newline="") as f:
+        rows = csv.DictReader(line for line in f if not line.startswith("#"))
+        return {int(r["id"]): (r["hyg_sp"], r["sp"]) for r in rows}
+
+
 def build_stars(names_zh: dict[str, dict[str, object]]) -> tuple[list[dict], dict]:
     path = fetch("hygdata_v41.csv")
+    fixes = load_spectral_fixes()
     stars = []
     with path.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
@@ -289,6 +298,11 @@ def build_stars(names_zh: dict[str, dict[str, object]]) -> tuple[list[dict], dic
             rec["mag"] = mag
             if row["spect"]:
                 rec["sp"] = row["spect"]
+            if rec["id"] in fixes:
+                old, new = fixes.pop(rec["id"])
+                if row["spect"] != old:
+                    sys.exit(f"spectral_fixes.csv: HYG {rec['id']} is {row['spect']!r}, not {old!r}")
+                rec["sp"] = new
             if row["ci"]:
                 rec["bv"] = float(row["ci"])
             if row["pmra"] and row["pmdec"]:
@@ -297,6 +311,8 @@ def build_stars(names_zh: dict[str, dict[str, object]]) -> tuple[list[dict], dic
             if row["var"]:
                 rec["var"] = row["var"]
             stars.append(rec)
+    if fixes:
+        sys.exit(f"spectral_fixes.csv: unknown stars {sorted(fixes)}")
     stars.sort(key=lambda r: (r["mag"], r["id"]))
 
     # Components of a double star can share one proper name (e.g. "p Eridani");

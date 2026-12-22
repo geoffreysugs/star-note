@@ -202,6 +202,21 @@ void main() {
       }
     });
 
+    test(
+      'spectral types that contradict the star colour are corrected',
+      () async {
+        final Map<String?, String?> types = <String?, String?>{
+          for (final StarRow s in await db.starsBrighterThan(3.6)) s.name: s.sp,
+        };
+        expect(types['Capella'], startsWith('G'));
+        expect(types['Dubhe'], startsWith('K'));
+        expect(types['Almach'], startsWith('K'));
+        expect(types['Izar'], startsWith('K'));
+        expect(types['Mebsuta'], startsWith('G'));
+        expect(types['Sadalbari'], startsWith('G'));
+      },
+    );
+
     test('is read-only', () async {
       await expectLater(
         db.customStatement("DELETE FROM meta WHERE key = 'epoch'"),

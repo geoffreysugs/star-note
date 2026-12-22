@@ -17,6 +17,8 @@ sources require.
 - 中文名稱 / Chinese names: `tool/catalog/names_zh.csv`（本專案整理，`zhDraft: true` 表示尚未人工校對），同樣以 CC BY-SA 4.0 釋出。
   部分恆星的中國星官名取自 Stellarium v26.3 的中國星空文化（`skycultures/chinese`，CC BY-SA 4.0，https://github.com/Stellarium/stellarium），由簡體轉為繁體。
   Some Chinese star names come from the Chinese sky culture of Stellarium v26.3 (`skycultures/chinese`, CC BY-SA 4.0), converted to Traditional Chinese.
+- 24 顆恆星的光譜型更正（`tool/catalog/spectral_fixes.csv`）取自 Bright Star Catalogue, 5th Revised Ed. (Hoffleit & Warren 1991)。
+  Spectral types of 24 stars are corrected from the Bright Star Catalogue, 5th Revised Ed. (Hoffleit & Warren 1991).
 - 授權全文 / License text: https://creativecommons.org/licenses/by-sa/4.0/
 
 ## 雙星與變星 / Double and variable stars
