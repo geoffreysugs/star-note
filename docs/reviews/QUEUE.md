@@ -179,3 +179,4 @@
 - [ ] 9199a56 T4.6 教學中心第二批（DeepSkyStacker、ImPPG 太陽影像、RSpec、Stellarium 中英四篇；驗證器放行截圖待補標記）——請特別看太陽安全警語與軟體事實（DEVLOG 列有未核對項目） [important]
 - [ ] a9626a5 App 內填寫自己的 Firebase 專案（UserFirebaseConfigStore 安全儲存、載入優先順序、FirebaseSettingsPage、變更前先登出、firestore.rules 打包進 App） [important]
 - [ ] 01aea85 T4.7 新手學習區（名詞小辭典、教學 `term:` 連結、「第一次觀測」中英教學）——請核對名詞解釋事實與白天對尋星鏡的太陽警語 [important]
+- [ ] 510a56e T5.5a 雙星與變星目錄（VizieR WDS／VSX 預處理、catalog.sqlite 結構版本 2、雙星分離評分與變星亮度估計、授權標示） [important]
