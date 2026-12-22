@@ -6751,4 +6751,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalStreakMilestoneReached => 'Reached';
+
+  @override
+  String get keyboardHelpHeading => 'Keyboard';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab, Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => 'Move to the next or previous control';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter, Space';
+
+  @override
+  String get keyboardHelpActivate => 'Press the outlined control';
+
+  @override
+  String get keyboardHelpBack => 'Close a window, or go back';
+
+  @override
+  String get keyboardHelpRedLight => 'Red light on or off';
+
+  @override
+  String get keyboardHelpNote =>
+      'Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.';
 }

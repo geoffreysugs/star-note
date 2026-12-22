@@ -1,5 +1,7 @@
 import 'dart:async' show unawaited;
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/sensors/screen_keep_awake.dart';
@@ -23,6 +25,16 @@ class DisplayPage extends StatelessWidget {
   const DisplayPage({super.key});
 
   static const double _maxColumnWidth = 680;
+
+  /// Desktop systems, where a keyboard is the normal thing.
+  static bool get _hasKeyboard => switch (defaultTargetPlatform) {
+    TargetPlatform.windows ||
+    TargetPlatform.linux ||
+    TargetPlatform.macOS => true,
+    TargetPlatform.android ||
+    TargetPlatform.iOS ||
+    TargetPlatform.fuchsia => false,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -432,6 +444,12 @@ class DisplayPage extends StatelessWidget {
                         ),
                       ),
                     ],
+                    if (_hasKeyboard) ...<Widget>[
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.keyboardHelpHeading),
+                      const SizedBox(height: 8),
+                      const _KeyboardHelp(),
+                    ],
                     const SizedBox(height: 24),
                     const AboutUpdateSection(),
                   ],
@@ -485,6 +503,61 @@ class _KeepAwakePanel extends StatelessWidget {
             Text(l10n.displayKeepAwakeNote, style: tt.bodySmall),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _KeyboardHelp extends StatelessWidget {
+  const _KeyboardHelp();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final StarNoteTheme sn = StarNoteTheme.of(context);
+    final Palette p = sn.palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    final List<(String, String)> rows = <(String, String)>[
+      (l10n.keyboardHelpMoveKeys, l10n.keyboardHelpMove),
+      (l10n.keyboardHelpActivateKeys, l10n.keyboardHelpActivate),
+      ('Esc', l10n.keyboardHelpBack),
+      ('Ctrl+1', l10n.tonightNavLabel),
+      ('Ctrl+2', l10n.solarNavLabel),
+      ('Ctrl+3', l10n.spectrumNavLabel),
+      ('Ctrl+4', l10n.tutorialsNavLabel),
+      ('Ctrl+R', l10n.keyboardHelpRedLight),
+    ];
+    return Container(
+      key: const ValueKey<String>('display-keyboard-help'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (final (String keys, String action) in rows)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: MergeSemantics(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      flex: 2,
+                      child: Text(keys, style: sn.figures(size: 12)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(flex: 3, child: Text(action, style: tt.bodySmall)),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 4),
+          Text(l10n.keyboardHelpNote, style: tt.bodySmall),
+        ],
       ),
     );
   }

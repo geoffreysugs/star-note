@@ -9170,5 +9170,37 @@
   "journalStreakMilestoneReached": "Reached",
   "@journalStreakMilestoneReached": {
     "description": "Screen reader label of the tick on a reached solar streak milestone"
+  },
+  "keyboardHelpHeading": "Keyboard",
+  "@keyboardHelpHeading": {
+    "description": "Display page: heading of the keyboard help"
+  },
+  "keyboardHelpMoveKeys": "Tab, Shift+Tab",
+  "@keyboardHelpMoveKeys": {
+    "description": "Keys that move the focus"
+  },
+  "keyboardHelpMove": "Move to the next or previous control",
+  "@keyboardHelpMove": {
+    "description": "What Tab does"
+  },
+  "keyboardHelpActivateKeys": "Enter, Space",
+  "@keyboardHelpActivateKeys": {
+    "description": "Keys that press the focused control"
+  },
+  "keyboardHelpActivate": "Press the outlined control",
+  "@keyboardHelpActivate": {
+    "description": "What Enter does"
+  },
+  "keyboardHelpBack": "Close a window, or go back",
+  "@keyboardHelpBack": {
+    "description": "What Escape does"
+  },
+  "keyboardHelpRedLight": "Red light on or off",
+  "@keyboardHelpRedLight": {
+    "description": "What Ctrl+R does"
+  },
+  "keyboardHelpNote": "Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.",
+  "@keyboardHelpNote": {
+    "description": "Limits of the shortcuts"
   }
 }

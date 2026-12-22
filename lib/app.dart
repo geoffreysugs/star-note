@@ -32,6 +32,7 @@ import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
 import 'features/settings/screen_wake_controller.dart';
 import 'features/settings/update_controller.dart';
+import 'features/shell/app_keyboard.dart';
 import 'features/shell/app_shell.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/spectrum/spectrum_controller.dart';
@@ -239,6 +240,8 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
+  final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
+
   late final MapLayerController _mapLayers =
       widget.mapLayerController ?? MapLayerController();
 
@@ -340,6 +343,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
       builder: (BuildContext context, Widget? _) {
         final DisplaySettings display = _display.value;
         return MaterialApp(
+          navigatorKey: _navigator,
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context).appTitle,
@@ -366,7 +370,11 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
             final TextScaler effectiveScaler = display.textSize
                 .resolveTextScaler(media.textScaler);
             final ReminderMonitor? monitor = widget.reminderMonitor;
-            final Widget content = child ?? const SizedBox.shrink();
+            final Widget content = AppKeyboard(
+              navigatorKey: _navigator,
+              display: _display,
+              child: child ?? const SizedBox.shrink(),
+            );
             return MediaQuery(
               data: media.copyWith(textScaler: effectiveScaler),
               child: _screenWakeLayer(
