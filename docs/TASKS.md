@@ -164,3 +164,16 @@
 - [x] T5.11〔簡單〕 匯出擴充（Stellarium、SkySafari 清單與 N.I.N.A. 目標／序列檔；格式對照官方文件；測試）（`lib/core/export/` 新增 `ExportObjectKind` 語言無關分類、`StellariumExporter`（Stellarium 24.x `ObsListDialog` v2.0 `.sol` JSON、含 `shortName`/`version`/`designation`/`type`/`nameI18n`/`objtype`/`ra`/`dec`/`magnitude`/`constellation`/`isVisibleMarker`、`M42`→`M 42` 與行星符號展開且不寫入地點座標）、`SkySafariExporter`（v3.0 `.skylist`、`ObjectID` 依 `ExportObjectKind` 映射且排除行星狀星雲誤判）、`NinaExporter`／`NinaCoordinates`（N.I.N.A. 2.x/3.x 進階序列器 `SequentialContainer`／`DeepSkyObjectContainer` JSON，含 `ObservableCollection`＋`$values`、`$id`/`$ref` 及 `NegativeDec` 置於無號 `DecDegrees` 之前；已移除未驗證之舊版 XML）；`ExportFormat`／`ExportFileNamer`／`AndroidSafExportWriter` 補齊 `.sol`／`.skylist`／`.json` 與 MIME；`lib/features/tonight/export_dialog.dart` 於 CSV 下方以緊湊 `ChoiceChip` 群組整合三種格式；中英三份 ARB 6 組鍵、`test/fixtures/stellarium_sol_schema.json`、`test/fixtures/nina_sequence_schema.json` 與 13 項單元／元件測試；實機軟體匯入驗證見 BLOCKERS B21）
 - [x] T5.12 預產解說擴充到 NGC 亮天體（格式同 T2.5，中英雙深度，通過語氣檢查）（`target_notes.json` 新增 123 筆 `dso`：全部 109 個考德威爾天體＋14 個亮 NGC／IC／麥哲倫雲目標；來源在 `tool/content/dso_notes_*.txt`，`merge_dso_notes.py` 合併）
 - [x] T5.13〔簡單〕 補亮星中文名（清單的雙星／變星仍有只顯示英文名的亮星，例如 Porrima、Cih、Propus；在 `tool/catalog/names_zh.csv` 依可查證的來源補上，重建 `catalog.sqlite` 並加測試；查不到可靠名稱的保留英文）（依 Stellarium v26.3 中國星空文化以 HIP 比對補 108 顆，`tool/catalog/list_unnamed_stars.py` 列出缺名者與對照；NotoSerifTC 子集重建）
+
+## P6 補齊計畫缺口
+2026-12-22 拿 PROJECT_PLAN 對照程式後發現沒做、但先前沒有列成任務的項目。順序可調整。
+
+- [ ] T6.1 提醒補齊天象種類（目前「天象開始前提醒」只接日食與水星／金星凌日；補流星雨極大、合月／合相、月食等 `lib/core/events/` 已算得出的天象，以及太空站過境前 10 分鐘。計畫 §4.14）
+- [ ] T6.2 提醒的定時與背景檢查（目前只在夜空頁更新時計算。Windows：App 開著時定時檢查；Android：背景排程，App 沒開也能通知。計畫 §4.14）
+- [ ] T6.3 行星與月面細節（木星四大衛星位置、大紅斑時刻、土星環傾角、月面地標；要有對照測試。計畫 §4.3）[important]
+- [ ] T6.4 夜空清單可排除已看過的目標（依觀測日誌。計畫 §4.1）
+- [ ] T6.5 進階模式可調評分權重（計畫 §4.7）[important]
+- [ ] T6.6 行星光譜（甲烷帶）等延伸光譜目標（計畫 §4.6）
+- [ ] T6.7 目標參考照片（需可合法使用的來源與出處標示。計畫 §4.4）
+- [ ] T6.8 教學內容線上更新（計畫 §4.10；發布位置要等 B14，可先做下載、驗證與快取）
+- [ ] T6.9 教學截圖（15 篇目前都沒有圖片；需在各軟體自行拍攝。計畫 §4.10）
