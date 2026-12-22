@@ -462,8 +462,18 @@ class AccountScope extends InheritedNotifier<AccountController> {
   const AccountScope({
     required AccountController controller,
     required super.child,
+    this.entriesVisible = kAccountsEnabled,
     super.key,
   }) : super(notifier: controller);
+
+  /// Whether screens show ways into, and mentions of, accounts and sync.
+  final bool entriesVisible;
+
+  static bool showsEntries(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<AccountScope>()
+          ?.entriesVisible ??
+      false;
 
   static AccountController of(BuildContext context) {
     final AccountScope? scope = context

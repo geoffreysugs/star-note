@@ -5855,6 +5855,26 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get variableStarSource =>
       '資料：AAVSO International Variable Star Index (VSX)，經 CDS VizieR。';
+
+  @override
+  String get privacySettingsEntryDescLocal => '分享時的地點隱私、白話隱私說明與已匯入清單。';
+
+  @override
+  String get privacyNoticeSitesBodyLocal => '分享清單預設不包含地點名稱與座標，除非你自己選擇加入。';
+
+  @override
+  String get privacyNoticePhotosBodyLocal => '附加的照片與草圖會複製到 App 私有資料夾，不會上傳。';
+
+  @override
+  String get privacyNoticeKeysTitleLocal => 'API 金鑰';
+
+  @override
+  String get privacyNoticeKeysBodyLocal =>
+      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。';
+
+  @override
+  String get privacyNoticeNetworkBodyLocal =>
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -11707,4 +11727,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get variableStarSource =>
       '資料：AAVSO International Variable Star Index (VSX)，經 CDS VizieR。';
+
+  @override
+  String get privacySettingsEntryDescLocal => '分享時的地點隱私、白話隱私說明與已匯入清單。';
+
+  @override
+  String get privacyNoticeSitesBodyLocal => '分享清單預設不包含地點名稱與座標，除非你自己選擇加入。';
+
+  @override
+  String get privacyNoticePhotosBodyLocal => '附加的照片與草圖會複製到 App 私有資料夾，不會上傳。';
+
+  @override
+  String get privacyNoticeKeysTitleLocal => 'API 金鑰';
+
+  @override
+  String get privacyNoticeKeysBodyLocal =>
+      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。';
+
+  @override
+  String get privacyNoticeNetworkBodyLocal =>
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO 資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
 }

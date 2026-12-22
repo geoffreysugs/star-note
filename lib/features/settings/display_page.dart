@@ -30,7 +30,9 @@ class DisplayPage extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme tt = Theme.of(context).textTheme;
 
-    final AccountController? account = AccountScope.maybeOf(context);
+    final AccountController? account = AccountScope.showsEntries(context)
+        ? AccountScope.maybeOf(context)
+        : null;
     final String accountSubtitle = account == null
         ? l10n.accountSettingsEntryDesc
         : (account.isSignedIn
@@ -347,7 +349,9 @@ class DisplayPage extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      l10n.privacySettingsEntryDesc,
+                                      account == null
+                                          ? l10n.privacySettingsEntryDescLocal
+                                          : l10n.privacySettingsEntryDesc,
                                       style: tt.bodySmall,
                                     ),
                                   ],

@@ -111,10 +111,12 @@ Future<void> main() async {
   final UserFirebaseConfigStore userFirebaseConfig = UserFirebaseConfigStore(
     secureStorage,
   );
-  final FirebaseConfigLoadResult userConfigResult = await userFirebaseConfig
-      .load();
-  final FirebaseConfigLoadResult firebaseConfigResult =
-      userConfigResult.status == FirebaseConfigLoadStatus.notConfigured
+  final FirebaseConfigLoadResult userConfigResult = kAccountsEnabled
+      ? await userFirebaseConfig.load()
+      : const FirebaseConfigLoadResult.notConfigured();
+  final FirebaseConfigLoadResult firebaseConfigResult = !kAccountsEnabled
+      ? userConfigResult
+      : userConfigResult.status == FirebaseConfigLoadStatus.notConfigured
       ? await const FirebaseConfigLoader().loadFromCandidates(configCandidates)
       : userConfigResult;
   if (firebaseConfigResult.status == FirebaseConfigLoadStatus.invalid) {

@@ -193,9 +193,9 @@ class _AppShellState extends State<AppShell> {
                               _pushUtilityPage(const EquipmentPage()),
                           onOpenDisplay: () =>
                               _pushUtilityPage(const DisplayPage()),
-                          onOpenAccount: AccountScope.maybeOf(context) == null
-                              ? null
-                              : () => _pushUtilityPage(const AccountPage()),
+                          onOpenAccount: AccountScope.showsEntries(context)
+                              ? () => _pushUtilityPage(const AccountPage())
+                              : null,
                           onOpenPrivacy: PrivacyScope.maybeOf(context) == null
                               ? null
                               : () => _pushUtilityPage(const PrivacyPage()),
@@ -298,7 +298,7 @@ class AppShellUtilityMenu extends StatelessWidget {
             value: _UtilityAction.display,
             child: Text(l10n.displayTitle),
           ),
-          if (AccountScope.maybeOf(context) != null)
+          if (AccountScope.showsEntries(context))
             PopupMenuItem<_UtilityAction>(
               key: const ValueKey<String>('shell-menu-account'),
               value: _UtilityAction.account,

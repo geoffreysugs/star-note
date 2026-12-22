@@ -10718,6 +10718,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data: AAVSO International Variable Star Index (VSX), via CDS VizieR.'**
   String get variableStarSource;
+
+  /// Variant of privacySettingsEntryDesc used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Location privacy when sharing, plain-language privacy notice, and imported lists.'**
+  String get privacySettingsEntryDescLocal;
+
+  /// Variant of privacyNoticeSitesBody used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared observing lists omit site names and coordinates unless you opt in.'**
+  String get privacyNoticeSitesBodyLocal;
+
+  /// Variant of privacyNoticePhotosBody used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached photos and sketches are copied into the app\'s private folder and are never uploaded.'**
+  String get privacyNoticePhotosBodyLocal;
+
+  /// Variant of privacyNoticeKeysTitle used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get privacyNoticeKeysTitleLocal;
+
+  /// Variant of privacyNoticeKeysBody used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'If you enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never written to settings or log files. It is sent only to api.anthropic.com when you use the guide.'**
+  String get privacyNoticeKeysBodyLocal;
+
+  /// Variant of privacyNoticeNetworkBody used while accounts and cloud sync are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
+  String get privacyNoticeNetworkBodyLocal;
 }
 
 class _AppLocalizationsDelegate

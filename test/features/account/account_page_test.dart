@@ -24,12 +24,14 @@ void main() {
   Widget buildApp({
     required Widget home,
     required AccountController accountController,
+    bool accountsEnabled = true,
     DisplayController? displayController,
     Locale locale = const Locale('en'),
     Key? appKey,
   }) {
     return StarNoteApp(
       key: appKey ?? ValueKey<int>(identityHashCode(accountController)),
+      accountsEnabled: accountsEnabled,
       localeController: LocaleController(locale),
       displayController: displayController ?? DisplayController(),
       accountController: accountController,
@@ -801,6 +803,48 @@ void main() {
         controller.dispose();
       },
     );
+
+    testWidgets('hidden accounts leave no entry in the shell or settings', (
+      WidgetTester tester,
+    ) async {
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final AccountController controller = AccountController();
+      addTearDown(controller.dispose);
+
+      tester.view.physicalSize = const Size(1440, 900);
+      await tester.pumpWidget(
+        buildApp(
+          home: const DisplayPage(),
+          accountController: controller,
+          accountsEnabled: kAccountsEnabled,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final AppLocalizations l10n = AppLocalizations.of(
+        tester.element(find.byType(DisplayPage)),
+      );
+      expect(
+        find.byKey(const ValueKey<String>('display-account-entry')),
+        findsNothing,
+      );
+      expect(find.text(l10n.privacySettingsEntryDescLocal), findsOneWidget);
+
+      await tester.pumpWidget(
+        buildApp(
+          appKey: const ValueKey<String>('hidden-shell'),
+          home: const AppShell(liveNow: false),
+          accountController: controller,
+          accountsEnabled: kAccountsEnabled,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('shell-rail-account')),
+        findsNothing,
+      );
+      expect(find.text(l10n.accountTitle), findsNothing);
+    });
 
     testWidgets('DisplayPage and AppShell integrate AccountPage navigation', (
       WidgetTester tester,

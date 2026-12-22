@@ -99,7 +99,9 @@ void main() {
     PrivacyController? privacyController,
     DisplayController? displayController,
     Locale? locale,
+    bool accountsEnabled = false,
   }) => StarNoteApp(
+    accountsEnabled: accountsEnabled,
     localeController: LocaleController(locale ?? const Locale('en')),
     privacyController: privacyController,
     displayController: displayController,
@@ -114,7 +116,11 @@ void main() {
       await privacy.load();
 
       await tester.pumpWidget(
-        wrapApp(home: const PrivacyPage(), privacyController: privacy),
+        wrapApp(
+          home: const PrivacyPage(),
+          privacyController: privacy,
+          accountsEnabled: true,
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -174,6 +180,40 @@ void main() {
       }
     },
   );
+
+  testWidgets('PrivacyPage never mentions sync or sign-in while hidden', (
+    WidgetTester tester,
+  ) async {
+    for (final Locale locale in const <Locale>[
+      Locale('en'),
+      Locale('zh', 'TW'),
+    ]) {
+      await tester.pumpWidget(
+        KeyedSubtree(
+          key: ValueKey<Locale>(locale),
+          child: wrapApp(home: const PrivacyPage(), locale: locale),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey<String>('privacy-sync-fuzz-switch')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('privacy-share-default-omit')),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          RegExp(
+            'firebase|firestore|googleapis|sync|sign|同步|登入|雲端',
+            caseSensitive: false,
+          ),
+        ),
+        findsNothing,
+      );
+    }
+  });
 
   test('PrivacyController invokes onSyncPrecisionTightened only when precision becomes coarser', () async {
     int requeueCalls = 0;

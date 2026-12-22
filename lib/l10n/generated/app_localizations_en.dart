@@ -6191,4 +6191,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get variableStarSource =>
       'Data: AAVSO International Variable Star Index (VSX), via CDS VizieR.';
+
+  @override
+  String get privacySettingsEntryDescLocal =>
+      'Location privacy when sharing, plain-language privacy notice, and imported lists.';
+
+  @override
+  String get privacyNoticeSitesBodyLocal =>
+      'Shared observing lists omit site names and coordinates unless you opt in.';
+
+  @override
+  String get privacyNoticePhotosBodyLocal =>
+      'Attached photos and sketches are copied into the app\'s private folder and are never uploaded.';
+
+  @override
+  String get privacyNoticeKeysTitleLocal => 'API key';
+
+  @override
+  String get privacyNoticeKeysBodyLocal =>
+      'If you enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never written to settings or log files. It is sent only to api.anthropic.com when you use the guide.';
+
+  @override
+  String get privacyNoticeNetworkBodyLocal =>
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA/SDO solar feeds on the Solar tab, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
 }

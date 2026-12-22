@@ -6,6 +6,7 @@ import '../../core/privacy/privacy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../account/account_controller.dart';
 import 'privacy_controller.dart';
 import 'share_list_dialog.dart';
 import 'share_list_picker.dart';
@@ -52,6 +53,7 @@ class PrivacyPage extends StatelessWidget {
           sample.precision,
         );
 
+        final bool showSync = AccountScope.showsEntries(context);
         return Scaffold(
           appBar: AppBar(title: Text(l10n.privacyTitle)),
           body: SingleChildScrollView(
@@ -78,80 +80,87 @@ class PrivacyPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: Text(
-                                  l10n.privacySyncFuzzTitle,
-                                  style: tt.titleSmall,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Switch(
-                                key: const ValueKey<String>(
-                                  'privacy-sync-fuzz-switch',
-                                ),
-                                value: settings.fuzzSyncCoordinates,
-                                onChanged: (bool value) => unawaited(
-                                  controller.setFuzzSyncCoordinates(value),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          Text(l10n.privacySyncFuzzDesc, style: tt.bodySmall),
-                          if (settings.fuzzSyncCoordinates) ...<Widget>[
-                            const SizedBox(height: 12),
-                            Text(
-                              l10n.privacySyncPrecisionLabel,
-                              style: tt.labelMedium?.copyWith(color: p.muted),
-                            ),
-                            const SizedBox(height: 8),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
+                          if (showSync) ...<Widget>[
+                            Row(
                               children: <Widget>[
-                                for (final CoordinatePrecision precision
-                                    in const <CoordinatePrecision>[
-                                      CoordinatePrecision.approx50km,
-                                      CoordinatePrecision.approx10km,
-                                      CoordinatePrecision.approx1km,
-                                      CoordinatePrecision.exact,
-                                    ])
-                                  _ChoiceChip(
-                                    key: ValueKey<String>(
-                                      'privacy-sync-precision-${precision.name}',
-                                    ),
-                                    label: precisionLabel(precision, l10n),
-                                    selected:
-                                        settings.syncCoordinatePrecision ==
-                                        precision,
-                                    onTap: () => unawaited(
-                                      controller.setSyncCoordinatePrecision(
-                                        precision,
-                                      ),
-                                    ),
+                                Expanded(
+                                  child: Text(
+                                    l10n.privacySyncFuzzTitle,
+                                    style: tt.titleSmall,
                                   ),
+                                ),
+                                const SizedBox(width: 12),
+                                Switch(
+                                  key: const ValueKey<String>(
+                                    'privacy-sync-fuzz-switch',
+                                  ),
+                                  value: settings.fuzzSyncCoordinates,
+                                  onChanged: (bool value) => unawaited(
+                                    controller.setFuzzSyncCoordinates(value),
+                                  ),
+                                ),
                               ],
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              l10n.privacySyncPrecisionReuploadHint,
-                              key: const ValueKey<String>(
-                                'privacy-reupload-hint',
+                            const SizedBox(height: 4),
+                            Text(l10n.privacySyncFuzzDesc, style: tt.bodySmall),
+                            if (settings.fuzzSyncCoordinates) ...<Widget>[
+                              const SizedBox(height: 12),
+                              Text(
+                                l10n.privacySyncPrecisionLabel,
+                                style: tt.labelMedium?.copyWith(color: p.muted),
                               ),
-                              style: tt.bodySmall?.copyWith(color: p.muted),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: <Widget>[
+                                  for (final CoordinatePrecision precision
+                                      in const <CoordinatePrecision>[
+                                        CoordinatePrecision.approx50km,
+                                        CoordinatePrecision.approx10km,
+                                        CoordinatePrecision.approx1km,
+                                        CoordinatePrecision.exact,
+                                      ])
+                                    _ChoiceChip(
+                                      key: ValueKey<String>(
+                                        'privacy-sync-precision-${precision.name}',
+                                      ),
+                                      label: precisionLabel(precision, l10n),
+                                      selected:
+                                          settings.syncCoordinatePrecision ==
+                                          precision,
+                                      onTap: () => unawaited(
+                                        controller.setSyncCoordinatePrecision(
+                                          precision,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                l10n.privacySyncPrecisionReuploadHint,
+                                key: const ValueKey<String>(
+                                  'privacy-reupload-hint',
+                                ),
+                                style: tt.bodySmall?.copyWith(color: p.muted),
+                              ),
+                            ],
+                            const SizedBox(height: 10),
+                            Text(
+                              l10n.privacyFuzzPreviewLabel(
+                                sampleFrom,
+                                sampleTo,
+                              ),
+                              key: const ValueKey<String>(
+                                'privacy-fuzz-preview',
+                              ),
+                              style: sn.figures(size: 12, muted: true),
                             ),
+                            const SizedBox(height: 14),
+                            Divider(height: 1, thickness: 1, color: p.rule),
+                            const SizedBox(height: 14),
                           ],
-                          const SizedBox(height: 10),
-                          Text(
-                            l10n.privacyFuzzPreviewLabel(sampleFrom, sampleTo),
-                            key: const ValueKey<String>('privacy-fuzz-preview'),
-                            style: sn.figures(size: 12, muted: true),
-                          ),
-                          const SizedBox(height: 14),
-                          Divider(height: 1, thickness: 1, color: p.rule),
-                          const SizedBox(height: 14),
                           Text(
                             l10n.privacyShareDefaultLabel,
                             style: tt.labelMedium?.copyWith(color: p.muted),
@@ -204,22 +213,32 @@ class PrivacyPage extends StatelessWidget {
                           Divider(height: 1, thickness: 1, color: p.rule),
                           _NoticeRow(
                             title: l10n.privacyNoticeSitesTitle,
-                            body: l10n.privacyNoticeSitesBody,
+                            body: showSync
+                                ? l10n.privacyNoticeSitesBody
+                                : l10n.privacyNoticeSitesBodyLocal,
                           ),
                           Divider(height: 1, thickness: 1, color: p.rule),
                           _NoticeRow(
                             title: l10n.privacyNoticePhotosTitle,
-                            body: l10n.privacyNoticePhotosBody,
+                            body: showSync
+                                ? l10n.privacyNoticePhotosBody
+                                : l10n.privacyNoticePhotosBodyLocal,
                           ),
                           Divider(height: 1, thickness: 1, color: p.rule),
                           _NoticeRow(
                             title: l10n.privacyNoticeNetworkTitle,
-                            body: l10n.privacyNoticeNetworkBody,
+                            body: showSync
+                                ? l10n.privacyNoticeNetworkBody
+                                : l10n.privacyNoticeNetworkBodyLocal,
                           ),
                           Divider(height: 1, thickness: 1, color: p.rule),
                           _NoticeRow(
-                            title: l10n.privacyNoticeKeysTitle,
-                            body: l10n.privacyNoticeKeysBody,
+                            title: showSync
+                                ? l10n.privacyNoticeKeysTitle
+                                : l10n.privacyNoticeKeysTitleLocal,
+                            body: showSync
+                                ? l10n.privacyNoticeKeysBody
+                                : l10n.privacyNoticeKeysBodyLocal,
                           ),
                         ],
                       ),

@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_map/flutter_map.dart' show TileProvider;
 import 'package:material_ui/material_ui.dart';
 
+import 'core/account/account.dart' show kAccountsEnabled;
 import 'core/content/tutorial_library.dart';
 import 'core/equipment/equipment_store.dart';
 import 'core/geo/device_location.dart';
@@ -56,6 +57,7 @@ class StarNoteApp extends StatefulWidget {
     this.journalController,
     this.privacyController,
     this.accountController,
+    this.accountsEnabled = kAccountsEnabled,
     this.syncController,
     this.reminderController,
     this.aiController,
@@ -116,6 +118,9 @@ class StarNoteApp extends StatefulWidget {
   /// omitted. main.dart passes one backed by local `firebase.json` + secure
   /// storage.
   final AccountController? accountController;
+
+  /// Shows account and cloud sync entries; tests turn it on explicitly.
+  final bool accountsEnabled;
 
   /// Optional cloud sync controller; offline no-op when omitted. main.dart
   /// wires it to `UserDatabase`, `PrivacyController`, and `FirestoreSyncRemote`
@@ -346,6 +351,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
                                 controller: _privacy,
                                 child: AccountScope(
                                   controller: _account,
+                                  entriesVisible: widget.accountsEnabled,
                                   child: SyncScope(
                                     controller: _sync,
                                     child: ReminderScope(
