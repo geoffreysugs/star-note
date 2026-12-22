@@ -1271,6 +1271,8 @@ class _FilterSortBar extends StatelessWidget {
     TargetCategory.nebula,
     TargetCategory.cluster,
     TargetCategory.star,
+    TargetCategory.doubleStar,
+    TargetCategory.variableStar,
   ];
 
   @override

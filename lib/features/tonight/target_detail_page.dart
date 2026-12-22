@@ -7,6 +7,7 @@ import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/imaging/imaging.dart';
 import '../../core/plan/tonight_plan.dart';
+import '../../core/plan/visual_stars.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/content/target_notes_scope.dart';
 import '../../ui/format/sky_format.dart';
@@ -209,6 +210,14 @@ class _TargetDetailBody extends StatelessWidget {
                 now: now,
                 liveNow: liveNow,
               ),
+              if (target.doublePair != null) ...<Widget>[
+                const SizedBox(height: 20),
+                _DoubleStarSection(target: target),
+              ],
+              if (target.candidate.variable != null) ...<Widget>[
+                const SizedBox(height: 20),
+                _VariableStarSection(target: target),
+              ],
               const SizedBox(height: 20),
               if (isAdvanced)
                 _AdvancedLedger(
@@ -920,7 +929,7 @@ class _BeginnerLedger extends StatelessWidget {
       ),
       (
         label: l10n.targetDetailMagnitude,
-        value: SkyFormat.signed(target.magnitude),
+        value: TonightFormat.magnitudeText(target, l10n),
         tabular: true,
       ),
       if (sizeText != null)
@@ -1029,7 +1038,7 @@ class _AdvancedLedger extends StatelessWidget {
       (label: l10n.tonightAdvAirmass, value: airmassText, tabular: true),
       (
         label: l10n.targetDetailMagnitude,
-        value: SkyFormat.signed(target.magnitude),
+        value: TonightFormat.magnitudeText(target, l10n),
         tabular: true,
       ),
       if (sbText != null)
@@ -1061,8 +1070,160 @@ class _AdvancedLedger extends StatelessWidget {
   }
 }
 
+/// Catalogue figures for the pair this setup shows best.
+class _DoubleStarSection extends StatelessWidget {
+  const _DoubleStarSection({required this.target});
+
+  final PlannedTarget target;
+
+  static String _pairName(DoublePair p) =>
+      p.component == null ? p.disc : '${p.disc} ${p.component}';
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final DoublePair pair = target.doublePair!;
+    final List<DoublePair> others = <DoublePair>[
+      for (final DoublePair p in target.candidate.doublePairs)
+        if (!identical(p, pair)) p,
+    ];
+    return _SourcedSection(
+      source: l10n.doubleStarSource,
+      section: _LedgerSection(
+        key: const ValueKey<String>('target-detail-double'),
+        heading: '${l10n.targetDetailDoubleHeading} · ${_pairName(pair)}',
+        rows: <({String label, String value, bool tabular})>[
+          (
+            label: l10n.targetDetailSeparation,
+            value: '${TonightFormat.separation(pair.separationArcsec)}″',
+            tabular: true,
+          ),
+          if (pair.positionAngleDeg != null)
+            (
+              label: l10n.targetDetailPositionAngle,
+              value: '${pair.positionAngleDeg!.round()}°',
+              tabular: true,
+            ),
+          (
+            label: l10n.targetDetailPairMagnitudes,
+            value:
+                '${pair.mag1.toStringAsFixed(1)} / '
+                '${pair.mag2.toStringAsFixed(1)}',
+            tabular: true,
+          ),
+          if (pair.year != null)
+            (
+              label: l10n.targetDetailMeasured,
+              value: '${pair.year}',
+              tabular: true,
+            ),
+          (
+            label: l10n.targetDetailSplit,
+            value: target.splitsDoublePair
+                ? l10n.targetDetailSplitYes
+                : l10n.targetDetailSplitNo,
+            tabular: false,
+          ),
+          if (others.isNotEmpty)
+            (
+              label: l10n.targetDetailOtherPairs,
+              value: others
+                  .map(
+                    (DoublePair p) =>
+                        '${_pairName(p)}  '
+                        '${TonightFormat.separation(p.separationArcsec)}″',
+                  )
+                  .join('\n'),
+              tabular: true,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VariableStarSection extends StatelessWidget {
+  const _VariableStarSection({required this.target});
+
+  final PlannedTarget target;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final VariableInfo v = target.candidate.variable!;
+    final bool phased = target.variableEstimate?.phased ?? false;
+    return _SourcedSection(
+      caveat: phased ? l10n.variableEstimateCaveat : null,
+      source: l10n.variableStarSource,
+      section: _LedgerSection(
+        key: const ValueKey<String>('target-detail-variable'),
+        heading:
+            '${l10n.targetDetailVariableHeading} · '
+            '${VisualStars.greekName(v.name)}',
+        rows: <({String label, String value, bool tabular})>[
+          (
+            label: l10n.targetDetailRange,
+            value: TonightFormat.variableRange(v, l10n),
+            tabular: true,
+          ),
+          (
+            label: l10n.targetDetailTonight,
+            value: phased
+                ? l10n.variableEstimateValue(
+                    SkyFormat.signed(target.variableEstimate!.magnitude),
+                  )
+                : l10n.variableNoEstimate,
+            tabular: false,
+          ),
+          (label: l10n.targetDetailVariableType, value: v.type, tabular: true),
+          if (v.periodDays != null)
+            (
+              label: l10n.targetDetailPeriod,
+              value: l10n.targetDetailPeriodDays(
+                v.periodDays!.toStringAsFixed(v.periodDays! < 10 ? 3 : 0),
+              ),
+              tabular: true,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A ledger section with an optional caveat and its data source underneath.
+class _SourcedSection extends StatelessWidget {
+  const _SourcedSection({
+    required this.section,
+    required this.source,
+    this.caveat,
+  });
+
+  final Widget section;
+  final String source;
+  final String? caveat;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextStyle? style = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: p.muted);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        section,
+        if (caveat != null) ...<Widget>[
+          const SizedBox(height: 6),
+          Text(caveat!, style: style),
+        ],
+        const SizedBox(height: 6),
+        Text(source, style: style),
+      ],
+    );
+  }
+}
+
 class _LedgerSection extends StatelessWidget {
-  const _LedgerSection({required this.heading, required this.rows});
+  const _LedgerSection({super.key, required this.heading, required this.rows});
 
   final String heading;
   final List<({String label, String value, bool tabular})> rows;

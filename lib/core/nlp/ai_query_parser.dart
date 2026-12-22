@@ -72,7 +72,7 @@ class AiObservingQueryParser {
         '- "time_of_day": "night" | "daytime" | "unspecified"\n'
         '- "module": "night_sky" | "solar" | "spectrum" | null\n'
         '- "place_name": string or null\n'
-        '- "category": "planet" | "galaxy" | "nebula" | "cluster" | "star" | null\n'
+        '- "category": "planet" | "galaxy" | "nebula" | "cluster" | "star" | "double_star" | "variable_star" | null\n'
         '- "target_hint": string or null\n\n'
         'User query: $trimmed';
 
@@ -236,6 +236,8 @@ class AiObservingQueryParser {
       'nebula' || 'nebulae' => TargetCategory.nebula,
       'cluster' || 'clusters' => TargetCategory.cluster,
       'star' || 'stars' => TargetCategory.star,
+      'double_star' || 'double_stars' => TargetCategory.doubleStar,
+      'variable_star' || 'variable_stars' => TargetCategory.variableStar,
       _ => null,
     };
   }

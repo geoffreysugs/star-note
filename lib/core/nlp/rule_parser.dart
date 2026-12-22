@@ -1105,9 +1105,17 @@ class ObservingQueryRuleParser {
         cat: TargetCategory.planet,
       ),
       (
+        pattern: RegExp(r'雙星|双星|\bdouble\s+stars?\b', caseSensitive: false),
+        cat: TargetCategory.doubleStar,
+      ),
+      (
+        pattern: RegExp(r'變星|变星|\bvariable\s+stars?\b', caseSensitive: false),
+        cat: TargetCategory.variableStar,
+      ),
+      (
         pattern: RegExp(
-          r'恆星|恒星|亮星|雙星|双星|變星|变星|'
-          r'\b(?:bright\s+stars?|double\s+stars?|variable\s+stars?|stars?)\b',
+          r'恆星|恒星|亮星|'
+          r'\b(?:bright\s+stars?|stars?)\b',
           caseSensitive: false,
         ),
         cat: TargetCategory.star,

@@ -191,7 +191,14 @@ abstract final class TargetRecommender {
 
     // Only recommend targets that clear tonight's visibility threshold.
     final List<PlannedTarget> candidates = plan.targets
-        .where((PlannedTarget t) => t.isVisible)
+        .where(
+          (PlannedTarget t) =>
+              t.isVisible &&
+              (t.isListedUnderAll ||
+                  preferences.preferredCategories.contains(
+                    t.candidate.category,
+                  )),
+        )
         .toList(growable: false);
     if (candidates.isEmpty) {
       return const <TargetRecommendation>[];

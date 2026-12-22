@@ -94,7 +94,34 @@ abstract final class TonightFormat {
     TargetCategory.nebula => l10n.tonightCategoryNebula,
     TargetCategory.cluster => l10n.tonightCategoryCluster,
     TargetCategory.star => l10n.tonightCategoryStar,
+    TargetCategory.doubleStar => l10n.tonightCategoryDoubleStar,
+    TargetCategory.variableStar => l10n.tonightCategoryVariableStar,
   };
+
+  /// Separation in arcseconds, one decimal below 10″.
+  static String separation(double arcsec) =>
+      arcsec < 10 ? arcsec.toStringAsFixed(1) : '${arcsec.round()}';
+
+  /// Catalogued magnitude range of a variable.
+  static String variableRange(VariableInfo v, AppLocalizations l10n) =>
+      l10n.variableRangeValue(
+        v.maxMagnitude.toStringAsFixed(1),
+        v.minMagnitude.toStringAsFixed(1),
+      );
+
+  /// Magnitude for the ledgers. A variable never shows a bare number: an
+  /// estimate is labelled, and without a cycle the range is shown.
+  static String magnitudeText(PlannedTarget target, AppLocalizations l10n) {
+    final VariableInfo? v = target.candidate.variable;
+    final bool phased = target.variableEstimate?.phased ?? false;
+    if (v != null && phased) {
+      return l10n.variableEstimateValue(SkyFormat.signed(target.magnitude));
+    }
+    if (v != null && target.candidate.category == TargetCategory.variableStar) {
+      return variableRange(v, l10n);
+    }
+    return SkyFormat.signed(target.magnitude);
+  }
 
   static String sortLabel(TonightSort sort, AppLocalizations l10n) =>
       switch (sort) {
@@ -314,6 +341,8 @@ abstract final class TonightFormat {
         TargetCategory.star => l10n.targetTypeStar,
         TargetCategory.planet => l10n.targetTypePlanet,
         TargetCategory.minorBody => l10n.targetTypeComet,
+        TargetCategory.doubleStar => l10n.targetTypeDoubleStar,
+        TargetCategory.variableStar => l10n.targetTypeVariableStar,
       },
     };
   }
@@ -482,7 +511,18 @@ abstract final class TonightFormat {
     AppLocalizations l10n,
   ) {
     final String type = objectTypeLabel(target.candidate, l10n);
-    final String? size = angularSize(target.candidate.photometry);
+    final DoublePair? pair = target.doublePair;
+    final VariableInfo? variable = target.candidate.variable;
+    final String? size = switch (target.candidate.category) {
+      TargetCategory.doubleStar when pair != null => l10n.targetCardSeparation(
+        separation(pair.separationArcsec),
+      ),
+      TargetCategory.variableStar when variable != null => variableRange(
+        variable,
+        l10n,
+      ),
+      _ => angularSize(target.candidate.photometry),
+    };
     final ({DateTime time, double altitudeDeg})? transit = nightTransit(
       target,
       night,
@@ -557,6 +597,14 @@ abstract final class TonightFormat {
     if (target.candidate.category == TargetCategory.star) {
       return l10n.targetExpectStar;
     }
+    if (target.candidate.category == TargetCategory.doubleStar) {
+      return target.splitsDoublePair
+          ? l10n.targetExpectDouble
+          : l10n.targetExpectDoubleUnsplit;
+    }
+    if (target.candidate.category == TargetCategory.variableStar) {
+      return l10n.targetExpectVariable;
+    }
     if (target.bestScore >= 75) {
       return l10n.targetExpectDsoEasy;
     }
@@ -579,7 +627,9 @@ abstract final class TonightFormat {
     if (!target.isVisible) {
       return l10n.targetExpectBelowLimit;
     }
-    if (target.candidate.category == TargetCategory.star) {
+    if (target.candidate.category == TargetCategory.star ||
+        target.candidate.category == TargetCategory.doubleStar ||
+        target.candidate.category == TargetCategory.variableStar) {
       return null;
     }
     if (target.bestScore < 55) {

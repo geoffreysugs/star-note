@@ -10526,6 +10526,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These values are kept only in this device\'s system secure storage. Enter them again on each device.'**
   String get firebaseSettingsStorageNote;
+
+  /// Filter chip for double stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubles'**
+  String get tonightCategoryDoubleStar;
+
+  /// Filter chip for variable stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Variables'**
+  String get tonightCategoryVariableStar;
+
+  /// Object type label.
+  ///
+  /// In en, this message translates to:
+  /// **'Double star'**
+  String get targetTypeDoubleStar;
+
+  /// Object type label.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable star'**
+  String get targetTypeVariableStar;
+
+  /// Object type in exported lists, saying the magnitude is an estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable star (estimated brightness)'**
+  String get targetTypeVariableEstimated;
+
+  /// Angular separation of a double star in a card summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}″ apart'**
+  String targetCardSeparation(String value);
+
+  /// What to expect from a double star.
+  ///
+  /// In en, this message translates to:
+  /// **'Two stars side by side. Compare their brightness and colour.'**
+  String get targetExpectDouble;
+
+  /// Shown when a double star cannot be resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'This setup cannot split the pair in typical seeing, so it shows as one star.'**
+  String get targetExpectDoubleUnsplit;
+
+  /// What to do with a variable star.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it with nearby stars of known brightness, then look again on a later night.'**
+  String get targetExpectVariable;
+
+  /// Estimated magnitude of a variable star.
+  ///
+  /// In en, this message translates to:
+  /// **'about {magnitude} (estimated)'**
+  String variableEstimateValue(String magnitude);
+
+  /// Magnitude range of a variable star.
+  ///
+  /// In en, this message translates to:
+  /// **'{brightest} to {faintest} mag'**
+  String variableRangeValue(String brightest, String faintest);
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Double star'**
+  String get targetDetailDoubleHeading;
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable star'**
+  String get targetDetailVariableHeading;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Separation'**
+  String get targetDetailSeparation;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Position angle (N through E)'**
+  String get targetDetailPositionAngle;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnitudes of the two'**
+  String get targetDetailPairMagnitudes;
+
+  /// Row label for the year of the measurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured in'**
+  String get targetDetailMeasured;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Other components'**
+  String get targetDetailOtherPairs;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'With this setup'**
+  String get targetDetailSplit;
+
+  /// Row value.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be split'**
+  String get targetDetailSplitYes;
+
+  /// Row value.
+  ///
+  /// In en, this message translates to:
+  /// **'Too close to split'**
+  String get targetDetailSplitNo;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Variability type (VSX)'**
+  String get targetDetailVariableType;
+
+  /// Row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get targetDetailPeriod;
+
+  /// Row value.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String targetDetailPeriodDays(String days);
+
+  /// Row label for the magnitude range.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get targetDetailRange;
+
+  /// Row label for tonight's brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get targetDetailTonight;
+
+  /// Row value when brightness cannot be estimated.
+  ///
+  /// In en, this message translates to:
+  /// **'No regular cycle to estimate from'**
+  String get variableNoEstimate;
+
+  /// Caveat under variable star data.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from the catalogued period. The real brightness and eclipse times can differ a lot, so do not treat this as a forecast.'**
+  String get variableEstimateCaveat;
+
+  /// Data attribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Data: Washington Double Star Catalog (US Naval Observatory), via CDS VizieR.'**
+  String get doubleStarSource;
+
+  /// Data attribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Data: AAVSO International Variable Star Index (VSX), via CDS VizieR.'**
+  String get variableStarSource;
 }
 
 class _AppLocalizationsDelegate

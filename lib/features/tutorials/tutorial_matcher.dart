@@ -42,6 +42,7 @@ class TargetTutorialMatcher {
 
     switch (candidate.category) {
       case TargetCategory.planet:
+      case TargetCategory.doubleStar:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.planetary,
           primaryTutorialId: 'sharpcap-basics',
@@ -64,6 +65,7 @@ class TargetTutorialMatcher {
           ],
         );
       case TargetCategory.star:
+      case TargetCategory.variableStar:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.starSpectroscopy,
           primaryTutorialId: 'bass-spectroscopy',

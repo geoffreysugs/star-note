@@ -41,7 +41,9 @@ enum ExportObjectKind {
         candidate.category == TargetCategory.minorBody) {
       return ExportObjectKind.solarSystem;
     }
-    if (candidate.category == TargetCategory.star) {
+    if (candidate.category == TargetCategory.star ||
+        candidate.category == TargetCategory.doubleStar ||
+        candidate.category == TargetCategory.variableStar) {
       return ExportObjectKind.star;
     }
     return ExportObjectKind.deepSky;

@@ -6078,4 +6078,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get firebaseSettingsStorageNote =>
       'These values are kept only in this device\'s system secure storage. Enter them again on each device.';
+
+  @override
+  String get tonightCategoryDoubleStar => 'Doubles';
+
+  @override
+  String get tonightCategoryVariableStar => 'Variables';
+
+  @override
+  String get targetTypeDoubleStar => 'Double star';
+
+  @override
+  String get targetTypeVariableStar => 'Variable star';
+
+  @override
+  String get targetTypeVariableEstimated =>
+      'Variable star (estimated brightness)';
+
+  @override
+  String targetCardSeparation(String value) {
+    return '$value″ apart';
+  }
+
+  @override
+  String get targetExpectDouble =>
+      'Two stars side by side. Compare their brightness and colour.';
+
+  @override
+  String get targetExpectDoubleUnsplit =>
+      'This setup cannot split the pair in typical seeing, so it shows as one star.';
+
+  @override
+  String get targetExpectVariable =>
+      'Compare it with nearby stars of known brightness, then look again on a later night.';
+
+  @override
+  String variableEstimateValue(String magnitude) {
+    return 'about $magnitude (estimated)';
+  }
+
+  @override
+  String variableRangeValue(String brightest, String faintest) {
+    return '$brightest to $faintest mag';
+  }
+
+  @override
+  String get targetDetailDoubleHeading => 'Double star';
+
+  @override
+  String get targetDetailVariableHeading => 'Variable star';
+
+  @override
+  String get targetDetailSeparation => 'Separation';
+
+  @override
+  String get targetDetailPositionAngle => 'Position angle (N through E)';
+
+  @override
+  String get targetDetailPairMagnitudes => 'Magnitudes of the two';
+
+  @override
+  String get targetDetailMeasured => 'Measured in';
+
+  @override
+  String get targetDetailOtherPairs => 'Other components';
+
+  @override
+  String get targetDetailSplit => 'With this setup';
+
+  @override
+  String get targetDetailSplitYes => 'Can be split';
+
+  @override
+  String get targetDetailSplitNo => 'Too close to split';
+
+  @override
+  String get targetDetailVariableType => 'Variability type (VSX)';
+
+  @override
+  String get targetDetailPeriod => 'Period';
+
+  @override
+  String targetDetailPeriodDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get targetDetailRange => 'Range';
+
+  @override
+  String get targetDetailTonight => 'Tonight';
+
+  @override
+  String get variableNoEstimate => 'No regular cycle to estimate from';
+
+  @override
+  String get variableEstimateCaveat =>
+      'Estimated from the catalogued period. The real brightness and eclipse times can differ a lot, so do not treat this as a forecast.';
+
+  @override
+  String get doubleStarSource =>
+      'Data: Washington Double Star Catalog (US Naval Observatory), via CDS VizieR.';
+
+  @override
+  String get variableStarSource =>
+      'Data: AAVSO International Variable Star Index (VSX), via CDS VizieR.';
 }

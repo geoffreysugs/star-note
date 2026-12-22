@@ -5749,6 +5749,106 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get firebaseSettingsStorageNote => '這些設定只存在這台裝置的系統安全儲存區，每台裝置都要各填一次。';
+
+  @override
+  String get tonightCategoryDoubleStar => '雙星';
+
+  @override
+  String get tonightCategoryVariableStar => '變星';
+
+  @override
+  String get targetTypeDoubleStar => '雙星';
+
+  @override
+  String get targetTypeVariableStar => '變星';
+
+  @override
+  String get targetTypeVariableEstimated => '變星（亮度為估計）';
+
+  @override
+  String targetCardSeparation(String value) {
+    return '角距 $value″';
+  }
+
+  @override
+  String get targetExpectDouble => '兩顆星緊鄰在一起，可以比比看亮度和顏色。';
+
+  @override
+  String get targetExpectDoubleUnsplit => '這套器材在一般視寧度下分不開，只會看到一顆星。';
+
+  @override
+  String get targetExpectVariable => '和附近亮度已知的星比一比，隔幾晚再看一次。';
+
+  @override
+  String variableEstimateValue(String magnitude) {
+    return '約 $magnitude（估計）';
+  }
+
+  @override
+  String variableRangeValue(String brightest, String faintest) {
+    return '$brightest 到 $faintest 等';
+  }
+
+  @override
+  String get targetDetailDoubleHeading => '雙星資料';
+
+  @override
+  String get targetDetailVariableHeading => '變星資料';
+
+  @override
+  String get targetDetailSeparation => '角距';
+
+  @override
+  String get targetDetailPositionAngle => '位置角（北往東）';
+
+  @override
+  String get targetDetailPairMagnitudes => '兩星亮度';
+
+  @override
+  String get targetDetailMeasured => '量測年份';
+
+  @override
+  String get targetDetailOtherPairs => '其他成分';
+
+  @override
+  String get targetDetailSplit => '用這套器材';
+
+  @override
+  String get targetDetailSplitYes => '可以分開';
+
+  @override
+  String get targetDetailSplitNo => '太近，分不開';
+
+  @override
+  String get targetDetailVariableType => '光變類型（VSX）';
+
+  @override
+  String get targetDetailPeriod => '週期';
+
+  @override
+  String targetDetailPeriodDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String get targetDetailRange => '光變範圍';
+
+  @override
+  String get targetDetailTonight => '今晚亮度';
+
+  @override
+  String get variableNoEstimate => '沒有規律週期，無法估計';
+
+  @override
+  String get variableEstimateCaveat => '依星表週期推算，實際亮度和食甚時間可能差很多，請不要當作預報。';
+
+  @override
+  String get doubleStarSource =>
+      '資料：Washington Double Star Catalog（美國海軍天文台），經 CDS VizieR。';
+
+  @override
+  String get variableStarSource =>
+      '資料：AAVSO International Variable Star Index (VSX)，經 CDS VizieR。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -11495,4 +11595,104 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get firebaseSettingsStorageNote => '這些設定只存在這台裝置的系統安全儲存區，每台裝置都要各填一次。';
+
+  @override
+  String get tonightCategoryDoubleStar => '雙星';
+
+  @override
+  String get tonightCategoryVariableStar => '變星';
+
+  @override
+  String get targetTypeDoubleStar => '雙星';
+
+  @override
+  String get targetTypeVariableStar => '變星';
+
+  @override
+  String get targetTypeVariableEstimated => '變星（亮度為估計）';
+
+  @override
+  String targetCardSeparation(String value) {
+    return '角距 $value″';
+  }
+
+  @override
+  String get targetExpectDouble => '兩顆星緊鄰在一起，可以比比看亮度和顏色。';
+
+  @override
+  String get targetExpectDoubleUnsplit => '這套器材在一般視寧度下分不開，只會看到一顆星。';
+
+  @override
+  String get targetExpectVariable => '和附近亮度已知的星比一比，隔幾晚再看一次。';
+
+  @override
+  String variableEstimateValue(String magnitude) {
+    return '約 $magnitude（估計）';
+  }
+
+  @override
+  String variableRangeValue(String brightest, String faintest) {
+    return '$brightest 到 $faintest 等';
+  }
+
+  @override
+  String get targetDetailDoubleHeading => '雙星資料';
+
+  @override
+  String get targetDetailVariableHeading => '變星資料';
+
+  @override
+  String get targetDetailSeparation => '角距';
+
+  @override
+  String get targetDetailPositionAngle => '位置角（北往東）';
+
+  @override
+  String get targetDetailPairMagnitudes => '兩星亮度';
+
+  @override
+  String get targetDetailMeasured => '量測年份';
+
+  @override
+  String get targetDetailOtherPairs => '其他成分';
+
+  @override
+  String get targetDetailSplit => '用這套器材';
+
+  @override
+  String get targetDetailSplitYes => '可以分開';
+
+  @override
+  String get targetDetailSplitNo => '太近，分不開';
+
+  @override
+  String get targetDetailVariableType => '光變類型（VSX）';
+
+  @override
+  String get targetDetailPeriod => '週期';
+
+  @override
+  String targetDetailPeriodDays(String days) {
+    return '$days 天';
+  }
+
+  @override
+  String get targetDetailRange => '光變範圍';
+
+  @override
+  String get targetDetailTonight => '今晚亮度';
+
+  @override
+  String get variableNoEstimate => '沒有規律週期，無法估計';
+
+  @override
+  String get variableEstimateCaveat => '依星表週期推算，實際亮度和食甚時間可能差很多，請不要當作預報。';
+
+  @override
+  String get doubleStarSource =>
+      '資料：Washington Double Star Catalog（美國海軍天文台），經 CDS VizieR。';
+
+  @override
+  String get variableStarSource =>
+      '資料：AAVSO International Variable Star Index (VSX)，經 CDS VizieR。';
 }

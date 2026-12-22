@@ -14,11 +14,16 @@ import '../data/catalog_database.dart';
 import '../events/minor_bodies/minor_bodies.dart';
 import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
+import '../sky/double_star.dart';
 import '../sky/observability.dart';
 import '../sky/sky_brightness.dart';
 import '../sky/sky_model.dart';
+import '../sky/variable_star.dart';
 import '../weather/weather.dart';
 import 'night_schedule.dart';
+import 'visual_stars.dart';
+
+export 'visual_stars.dart' show DoublePair, VariableInfo;
 
 /// Broad target category used for filtering the nightly list.
 enum TargetCategory {
@@ -27,7 +32,9 @@ enum TargetCategory {
   galaxy,
   nebula,
   cluster,
-  star;
+  star,
+  doubleStar,
+  variableStar;
 
   /// Maps an OpenNGC object type code to a [TargetCategory].
   static TargetCategory fromDsoType(String type) => switch (type) {
@@ -166,6 +173,8 @@ class CatalogCandidate {
     this.messierNumber,
     this.caldwellNumber,
     this.solarElongationDeg,
+    this.doublePairs = const <DoublePair>[],
+    this.variable,
   });
 
   factory CatalogCandidate.fromDso(DsoRow row) {
@@ -256,7 +265,49 @@ class CatalogCandidate {
   /// target lies close to the Sun).
   final double? solarElongationDeg;
 
+  /// Measured pairs when the star is a catalogued double.
+  final List<DoublePair> doublePairs;
+
+  /// Light range when the star is a catalogued variable.
+  final VariableInfo? variable;
+
   bool get isSolarSystem => solarSystemBody != null;
+
+  /// Whether this comes from the bright-star list, so it stays listed under
+  /// every target even when it is also a double or variable.
+  bool get isBrightStar => id.startsWith('HYG');
+
+  /// Whether the list filtered to [filter] includes this target.
+  bool matchesCategory(TargetCategory filter) => switch (filter) {
+    TargetCategory.star => category == TargetCategory.star || isBrightStar,
+    TargetCategory.variableStar => variable != null,
+    _ => category == filter,
+  };
+
+  CatalogCandidate copyWith({
+    TargetCategory? category,
+    List<DoublePair>? doublePairs,
+    VariableInfo? variable,
+  }) => CatalogCandidate(
+    id: id,
+    designation: designation,
+    category: category ?? this.category,
+    secondaryDesignation: secondaryDesignation,
+    englishName: englishName,
+    chineseName: chineseName,
+    dsoType: dsoType,
+    constellation: constellation,
+    spectralType: spectralType,
+    raHours: raHours,
+    decDeg: decDeg,
+    photometry: photometry,
+    solarSystemBody: solarSystemBody,
+    messierNumber: messierNumber,
+    caldwellNumber: caldwellNumber,
+    solarElongationDeg: solarElongationDeg,
+    doublePairs: doublePairs ?? this.doublePairs,
+    variable: variable ?? this.variable,
+  );
 
   /// Whether this target is close enough to the Sun that sweeping for it with
   /// unfiltered optics poses a solar-glare safety hazard.
@@ -319,6 +370,9 @@ class PlannedTarget {
     this.peakTime,
     this.scheduled,
     this.scheduleIndex,
+    this.doublePair,
+    this.splitsDoublePair = false,
+    this.variableEstimate,
   });
 
   final CatalogCandidate candidate;
@@ -339,6 +393,49 @@ class PlannedTarget {
   final TargetTrack track;
   final ScheduledObservation? scheduled;
   final int? scheduleIndex;
+
+  /// The pair this instrument shows best, for a double star.
+  final DoublePair? doublePair;
+
+  /// Whether [doublePair] can be seen as two stars in typical seeing.
+  final bool splitsDoublePair;
+
+  /// Estimated brightness around local midnight, for a variable star.
+  final VariableEstimate? variableEstimate;
+
+  /// Whether the unfiltered list shows this target. The double and variable
+  /// catalogues hold over a thousand faint entries, so only the ones in the
+  /// schedule (and bright stars) appear outside their own filters.
+  bool get isListedUnderAll =>
+      (candidate.category != TargetCategory.doubleStar &&
+          candidate.category != TargetCategory.variableStar) ||
+      candidate.isBrightStar ||
+      isScheduled;
+
+  PlannedTarget withSchedule(ScheduledObservation entry, int index) =>
+      PlannedTarget(
+        candidate: candidate,
+        raHours: raHours,
+        decDeg: decDeg,
+        magnitude: magnitude,
+        surfaceBrightness: surfaceBrightness,
+        bestScore: bestScore,
+        bestTime: bestTime,
+        bestPosition: bestPosition,
+        bestAirmass: bestAirmass,
+        bestSkyMpsas: bestSkyMpsas,
+        bestMarginMag: bestMarginMag,
+        bestLimitingFactor: bestLimitingFactor,
+        peakAltitudeDeg: peakAltitudeDeg,
+        peakTime: peakTime,
+        visibleSpans: visibleSpans,
+        track: track,
+        scheduled: entry,
+        scheduleIndex: index,
+        doublePair: doublePair,
+        splitsDoublePair: splitsDoublePair,
+        variableEstimate: variableEstimate,
+      );
 
   bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
   bool get isScheduled => scheduled != null;
@@ -410,7 +507,9 @@ class TonightPlan {
   }) {
     final List<PlannedTarget> list = <PlannedTarget>[
       for (final PlannedTarget t in targets)
-        if ((category == null || t.candidate.category == category) &&
+        if ((category == null
+                ? t.isListedUnderAll
+                : t.candidate.matchesCategory(category)) &&
             (!onlyVisible || t.isVisible))
           t,
     ];
@@ -465,6 +564,15 @@ abstract final class TonightPlanner {
   /// scheduler so planning finishes in a few milliseconds.
   static const int maxScheduledCandidates = 24;
 
+  /// Most doubles and variables the schedule considers, so they do not crowd
+  /// out everything else.
+  static const int maxScheduledDoubles = 3;
+  static const int maxScheduledVariables = 2;
+
+  /// Faintest primary (doubles) and maximum (variables) loaded.
+  static const double maxDoubleMag = 6.5;
+  static const double maxVariableMag = 7;
+
   /// Standard solar-system targets included in every night plan.
   static List<CatalogCandidate> solarSystemCandidates() => <CatalogCandidate>[
     CatalogCandidate.fromBody(Body.moon),
@@ -480,10 +588,21 @@ abstract final class TonightPlanner {
   }) async {
     final List<DsoRow> dsos = await db.dsoCandidates(maxMag: maxDsoMag);
     final List<StarRow> stars = await db.starsBrighterThan(maxStarMag);
+    final List<CatalogCandidate> visualStars = VisualStars.merge(
+      brightStars: <CatalogCandidate>[
+        for (final StarRow s in stars) CatalogCandidate.fromStar(s),
+      ],
+      doubles: await db.doubleStarsBrighterThan(maxDoubleMag),
+      variables: await db.variableStarsBrighterThan(maxVariableMag),
+      namingStars: <CatalogCandidate>[
+        for (final StarRow s in await db.starsBrighterThan(maxDoubleMag))
+          CatalogCandidate.fromStar(s),
+      ],
+    );
     return <CatalogCandidate>[
       ...solarSystemCandidates(),
       for (final DsoRow r in dsos) CatalogCandidate.fromDso(r),
-      for (final StarRow s in stars) CatalogCandidate.fromStar(s),
+      ...visualStars,
     ];
   }
 
@@ -795,52 +914,96 @@ abstract final class TonightPlanner {
           continue;
         }
 
-        final CatalogCandidate c = fixedCandidates[k];
-        final TargetPhotometry photo = c.photometry!;
+        CatalogCandidate c = fixedCandidates[k];
+        TargetPhotometry photo = c.photometry!;
         final Equatorial eq = eqs[k];
-        final List<double> scores = List<double>.filled(sampleCount, 0);
-        final List<Horizontal> positions = List<Horizontal>.filled(
-          sampleCount,
-          const Horizontal(0, -90),
-        );
-        int bestIdx = 0;
-        double bestScore = -1;
-        Observability? bestObs;
+        final List<Horizontal> positions = <Horizontal>[
+          for (int i = 0; i < sampleCount; i++)
+            Horizontal(azByStep[i][k], altByStep[i][k]),
+        ];
+
+        final VariableInfo? variable = c.variable;
+        final VariableEstimate? estimate = variable == null
+            ? null
+            : VariableStarModel.estimate(
+                type: variable.type,
+                maxMagnitude: variable.maxMagnitude,
+                minMagnitude: variable.minMagnitude,
+                periodDays: variable.periodDays,
+                epochJulian: variable.epochJulian,
+                time: night.solarMidnight,
+              );
+        // A bright star keeps its catalogue magnitude when there is no cycle
+        // to estimate from.
+        if (estimate != null && (estimate.phased || !c.isBrightStar)) {
+          photo = TargetPhotometry(magnitude: estimate.magnitude);
+        }
 
         final WeatherSensitivity sensitivity =
-            c.category == TargetCategory.star || c.dsoType == 'Asteroid'
+            c.category == TargetCategory.star ||
+                c.category == TargetCategory.doubleStar ||
+                c.category == TargetCategory.variableStar ||
+                c.dsoType == 'Asteroid'
             ? WeatherSensitivity.star
             : WeatherSensitivity.deepSky;
-        for (int i = 0; i < sampleCount; i++) {
-          final double alt = altByStep[i][k];
-          final double az = azByStep[i][k];
-          positions[i] = Horizontal(az, alt);
-          final Observability obs = ObservabilityModel.score(
+        final DoublePair? pair = c.doublePairs.isEmpty
+            ? null
+            : VisualStars.bestPair(c.doublePairs, instrument);
+
+        _Series? series;
+        if (pair != null) {
+          final _Series split = _Series(
+            positions,
+            (int i) => ObservabilityModel.scoreDoubleStar(
+              primaryMagnitude: pair.mag1,
+              secondaryMagnitude: pair.mag2,
+              separationArcsec: pair.separationArcsec,
+              altitudeDeg: positions[i].altitudeDeg,
+              darkSky: darkSky,
+              sunAltitudeDeg: sunAlt[i],
+              instrument: instrument,
+              moon: _moonGeometry(moonStates[i], eq),
+              minAltitudeDeg: minAltitudeDeg,
+              horizonAltitudeDeg:
+                  site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
+              weather: weatherByStep[i],
+            ),
+          );
+          // A bright star or a variable is still worth listing as a single
+          // star when tonight's setup cannot show the pair.
+          if (split.best.score >= visibleThreshold ||
+              (!c.isBrightStar && variable == null)) {
+            series = split;
+            c = c.copyWith(category: TargetCategory.doubleStar);
+          }
+        }
+        if (series == null &&
+            variable != null &&
+            c.category != TargetCategory.variableStar) {
+          c = c.copyWith(category: TargetCategory.variableStar);
+        }
+        series ??= _Series(
+          positions,
+          (int i) => ObservabilityModel.score(
             target: photo,
-            altitudeDeg: alt,
+            altitudeDeg: positions[i].altitudeDeg,
             darkSky: darkSky,
             sunAltitudeDeg: sunAlt[i],
             instrument: instrument,
             moon: _moonGeometry(moonStates[i], eq),
             minAltitudeDeg: minAltitudeDeg,
-            horizonAltitudeDeg: site.horizon?.altitudeAt(az) ?? 0,
+            horizonAltitudeDeg:
+                site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
-          );
-          scores[i] = obs.score;
-          if (obs.score > bestScore ||
-              (obs.score == bestScore &&
-                  alt > positions[bestIdx].altitudeDeg)) {
-            bestScore = obs.score;
-            bestIdx = i;
-            bestObs = obs;
-          }
-        }
+          ),
+        );
 
-        final Observability resolvedBest = bestObs!;
+        final Observability resolvedBest = series.best;
+        final int bestIdx = series.bestIndex;
         final TargetTrack track = TargetTrack(
           id: c.id,
-          scores: scores,
+          scores: series.scores,
           positions: positions,
         );
         scoredTargets.add(
@@ -848,7 +1011,21 @@ abstract final class TonightPlanner {
             candidate: c,
             raHours: eq.raHours,
             decDeg: eq.decDeg,
-            magnitude: photo.magnitude,
+            // A pair is listed at its primary's magnitude.
+            magnitude:
+                c.category == TargetCategory.doubleStar && !c.isBrightStar
+                ? c.photometry!.magnitude
+                : photo.magnitude,
+            doublePair: pair,
+            splitsDoublePair:
+                pair != null &&
+                DoubleStarResolution.factor(
+                      separationArcsec: pair.separationArcsec,
+                      deltaMagnitude: pair.deltaMagnitude,
+                      instrument: instrument,
+                    ) >=
+                    0.5,
+            variableEstimate: estimate,
             surfaceBrightness: photo.isExtended
                 ? photo.meanSurfaceBrightness
                 : null,
@@ -864,7 +1041,7 @@ abstract final class TonightPlanner {
             visibleSpans: TimeSpan.aboveThreshold(
               start: grid.start,
               step: grid.step,
-              values: scores,
+              values: series.scores,
               threshold: visibleThreshold,
             ),
             track: track,
@@ -883,8 +1060,19 @@ abstract final class TonightPlanner {
           return cmp != 0 ? cmp : a.candidate.id.compareTo(b.candidate.id);
         });
 
+    int doubles = 0;
+    int variables = 0;
+    final List<PlannedTarget> schedulable = <PlannedTarget>[
+      for (final PlannedTarget t in visiblePool)
+        if (switch (t.candidate.category) {
+          TargetCategory.doubleStar => ++doubles <= maxScheduledDoubles,
+          TargetCategory.variableStar => ++variables <= maxScheduledVariables,
+          _ => true,
+        })
+          t,
+    ];
     final List<TargetTrack> scheduleTracks = <TargetTrack>[
-      for (final PlannedTarget t in visiblePool.take(maxScheduledCandidates))
+      for (final PlannedTarget t in schedulable.take(maxScheduledCandidates))
         t.track,
     ];
     final NightSchedule schedule = scheduleTracks.isEmpty
@@ -903,27 +1091,8 @@ abstract final class TonightPlanner {
 
     final List<PlannedTarget> finalTargets = <PlannedTarget>[
       for (final PlannedTarget t in scoredTargets)
-        if (scheduledById.containsKey(t.candidate.id))
-          PlannedTarget(
-            candidate: t.candidate,
-            raHours: t.raHours,
-            decDeg: t.decDeg,
-            magnitude: t.magnitude,
-            surfaceBrightness: t.surfaceBrightness,
-            bestScore: t.bestScore,
-            bestTime: t.bestTime,
-            bestPosition: t.bestPosition,
-            bestAirmass: t.bestAirmass,
-            bestSkyMpsas: t.bestSkyMpsas,
-            bestMarginMag: t.bestMarginMag,
-            bestLimitingFactor: t.bestLimitingFactor,
-            peakAltitudeDeg: t.peakAltitudeDeg,
-            peakTime: t.peakTime,
-            visibleSpans: t.visibleSpans,
-            track: t.track,
-            scheduled: scheduledById[t.candidate.id]!.entry,
-            scheduleIndex: scheduledById[t.candidate.id]!.index,
-          )
+        if (scheduledById[t.candidate.id] case final hit?)
+          t.withSchedule(hit.entry, hit.index)
         else
           t,
     ];
@@ -936,7 +1105,7 @@ abstract final class TonightPlanner {
         if (byId.containsKey(e.id)) byId[e.id]!,
     ];
     if (topRecommendations.isEmpty) {
-      topRecommendations.addAll(visiblePool.take(3));
+      topRecommendations.addAll(schedulable.take(3));
     }
 
     final ({int score, NightSuitability rating}) suitability =
@@ -957,7 +1126,9 @@ abstract final class TonightPlanner {
       schedule: schedule,
       targets: List<PlannedTarget>.unmodifiable(finalTargets),
       topRecommendations: List<PlannedTarget>.unmodifiable(topRecommendations),
-      visibleCount: visiblePool.length,
+      visibleCount: finalTargets
+          .where((PlannedTarget t) => t.isVisible && t.isListedUnderAll)
+          .length,
       weather: weatherSummary,
     );
   }
@@ -1013,4 +1184,27 @@ abstract final class TonightPlanner {
     };
     return (score: total, rating: rating);
   }
+}
+
+/// Scores of one fixed target across the night grid, with the best sample
+/// (highest score, then highest altitude).
+class _Series {
+  _Series(List<Horizontal> positions, Observability Function(int) sample)
+    : scores = List<double>.filled(positions.length, 0) {
+    for (int i = 0; i < positions.length; i++) {
+      final Observability obs = sample(i);
+      scores[i] = obs.score;
+      if (i == 0 ||
+          obs.score > best.score ||
+          (obs.score == best.score &&
+              positions[i].altitudeDeg > positions[bestIndex].altitudeDeg)) {
+        bestIndex = i;
+        best = obs;
+      }
+    }
+  }
+
+  final List<double> scores;
+  int bestIndex = 0;
+  late Observability best;
 }
