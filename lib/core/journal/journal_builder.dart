@@ -1,8 +1,11 @@
 import '../astro/night.dart';
 import '../astro/types.dart';
 import '../equipment/equipment_profile.dart';
+import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
 import '../plan/tonight_plan.dart';
+import '../spectrum/spectral_catalog.dart';
+import '../spectrum/spectrum_plan.dart';
 import '../weather/weather_conditions.dart';
 import '../weather/weather_models.dart';
 import 'journal_entry.dart';
@@ -96,5 +99,91 @@ abstract final class JournalEntryBuilder {
       notes: notes,
       attachments: attachments,
     );
+  }
+
+  /// Target of every solar entry; the same id the planner gives the Sun.
+  static JournalTarget sunTarget() => JournalTarget(
+    id: 'body:${Body.sun.name}',
+    designation: '\u2609',
+    observationKind: JournalObservationKind.solar,
+  );
+
+  /// Builds a solar observation at [site] on the local calendar day [date].
+  ///
+  /// The caller must have passed the solar safety gate. No sky brightness is
+  /// recorded for a daytime session.
+  static JournalEntry fromSolar({
+    required String id,
+    required ObservingSite site,
+    required LocalDate date,
+    required DateTime observedAtUtc,
+    required MoonState moonState,
+    EquipmentProfile? equipment,
+    WeatherForecast? weatherForecast,
+  }) => JournalEntry(
+    id: id,
+    observedAtUtc: observedAtUtc,
+    observingDate: date,
+    target: sunTarget(),
+    site: JournalSiteSnapshot.fromSite(site),
+    equipment: _equipmentOf(equipment),
+    moon: JournalMoonSnapshot.fromMoonState(moonState),
+    weather: _weatherAt(weatherForecast, observedAtUtc),
+  );
+
+  /// Target of a spectroscopic entry. Only stars keep a spectral type, which
+  /// is what the spectral-class achievement counts.
+  static JournalTarget spectrumTarget(SpectralTargetSpec spec) {
+    final bool nebula = spec.category.isEmissionNebula;
+    return JournalTarget(
+      id: spec.id,
+      designation: spec.designation,
+      secondaryDesignation: spec.secondaryDesignation,
+      englishName: spec.englishName,
+      chineseName: spec.chineseName,
+      category: nebula ? TargetCategory.nebula : TargetCategory.star,
+      spectralType: nebula || spec.spectralType.isEmpty
+          ? null
+          : spec.spectralType,
+      observationKind: JournalObservationKind.spectrum,
+    );
+  }
+
+  /// Builds a spectroscopic observation of [item] from [plan].
+  static JournalEntry fromSpectrumTarget({
+    required String id,
+    required SpectrumPlan plan,
+    required PlannedSpectrumTarget item,
+    required DateTime observedAtUtc,
+    required MoonState moonState,
+    EquipmentProfile? equipment,
+    WeatherForecast? weatherForecast,
+  }) => JournalEntry(
+    id: id,
+    observedAtUtc: observedAtUtc,
+    observingDate: plan.eveningDate,
+    target: spectrumTarget(item.target),
+    site: JournalSiteSnapshot.fromSite(plan.site),
+    equipment: _equipmentOf(equipment),
+    moon: JournalMoonSnapshot.fromMoonState(moonState),
+    weather: _weatherAt(weatherForecast, observedAtUtc),
+    skyMpsas: plan.darkSky.mpsas,
+  );
+
+  static JournalEquipmentSnapshot _equipmentOf(EquipmentProfile? equipment) =>
+      equipment == null
+      ? JournalEquipmentSnapshot(name: '\u2014')
+      : JournalEquipmentSnapshot.fromProfile(equipment);
+
+  static JournalWeatherSnapshot? _weatherAt(
+    WeatherForecast? forecast,
+    DateTime atUtc,
+  ) {
+    final HourlyWeather? hourly = forecast?.sampleAt(atUtc.toUtc());
+    return hourly == null
+        ? null
+        : JournalWeatherSnapshot.fromHourlyConditions(
+            WeatherConditions.evaluateHour(hourly),
+          );
   }
 }

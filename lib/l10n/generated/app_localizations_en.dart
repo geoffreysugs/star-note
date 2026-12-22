@@ -3039,6 +3039,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalLogAction => 'Log';
 
   @override
+  String get journalLogObservation => 'Log this observation';
+
+  @override
+  String get journalOpenLogged => 'Open the journal entry';
+
+  @override
   String get journalLoggedAction => 'Logged';
 
   @override

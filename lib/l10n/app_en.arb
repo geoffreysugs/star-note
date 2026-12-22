@@ -4171,6 +4171,14 @@
   "@journalLogAction": {
     "description": "Button on a Night list row that logs the target in the journal."
   },
+  "journalLogObservation": "Log this observation",
+  "@journalLogObservation": {
+    "description": "Button that records an observation in the journal"
+  },
+  "journalOpenLogged": "Open the journal entry",
+  "@journalOpenLogged": {
+    "description": "Same button once an entry exists for that date"
+  },
   "journalLoggedAction": "Logged",
   "@journalLoggedAction": {
     "description": "Night list row button state when the target is already logged for that night."

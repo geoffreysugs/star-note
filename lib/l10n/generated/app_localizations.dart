@@ -5411,6 +5411,18 @@ abstract class AppLocalizations {
   /// **'Log'**
   String get journalLogAction;
 
+  /// Button that records an observation in the journal
+  ///
+  /// In en, this message translates to:
+  /// **'Log this observation'**
+  String get journalLogObservation;
+
+  /// Same button once an entry exists for that date
+  ///
+  /// In en, this message translates to:
+  /// **'Open the journal entry'**
+  String get journalOpenLogged;
+
   /// Night list row button state when the target is already logged for that night.
   ///
   /// In en, this message translates to:

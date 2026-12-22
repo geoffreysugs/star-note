@@ -2,8 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/astro/night.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/geo/observing_site.dart';
 import '../../core/journal/journal.dart';
 import '../../core/plan/tonight_plan.dart';
+import '../../core/solar/solar_day.dart';
+import '../../core/solar/solar_safety.dart';
+import '../../core/spectrum/spectrum_plan.dart';
 import '../../core/weather/weather_models.dart';
 import 'journal_media.dart';
 
@@ -21,6 +25,7 @@ class JournalController extends ChangeNotifier {
     DateTime Function()? clock,
     MoonStateProvider? moonProvider,
     this.sessionOnly = false,
+    this.cachedForecast,
   }) : store = store ?? MemoryJournalStore(),
        picker = picker ?? const NativeJournalPhotoPicker(),
        _clock = clock ?? DateTime.now,
@@ -35,6 +40,14 @@ class JournalController extends ChangeNotifier {
 
   /// True when entries are kept only until the app closes.
   final bool sessionOnly;
+
+  /// The weather forecast already stored on this device for a location, if
+  /// any. Never goes to the network.
+  final Future<WeatherForecast?> Function(
+    double latitudeDeg,
+    double longitudeDeg,
+  )?
+  cachedForecast;
 
   final String Function()? _newId;
   final DateTime Function() _clock;
@@ -117,11 +130,18 @@ class JournalController extends ChangeNotifier {
   bool isLogging(String targetId, LocalDate date) =>
       _quickLogging.contains(_logKey(targetId, date));
 
-  /// The newest entry for [targetId] on observing night [date], if any.
-  JournalEntry? entryForTarget(String targetId, LocalDate date) {
+  /// The newest entry for [targetId] on observing night [date], if any; with
+  /// [kind], only entries of that session type.
+  JournalEntry? entryForTarget(
+    String targetId,
+    LocalDate date, {
+    JournalObservationKind? kind,
+  }) {
     final String id = targetId.toLowerCase();
     for (final JournalEntry e in _entries) {
-      if (e.observingDate == date && e.target.id.toLowerCase() == id) {
+      if (e.observingDate == date &&
+          e.target.id.toLowerCase() == id &&
+          (kind == null || e.target.observationKind == kind)) {
         return e;
       }
     }
@@ -182,12 +202,7 @@ class JournalController extends ChangeNotifier {
     if (existing != null) {
       return existing;
     }
-    final String key = _logKey(target.candidate.id, plan.eveningDate);
-    if (!_quickLogging.add(key)) {
-      return null;
-    }
-    _notify();
-    try {
+    return _logOnce(target.candidate.id, plan.eveningDate, () async {
       final DateTime at = quickLogTime(plan, target);
       // Exact Moon at the logged instant; if the ephemeris cannot give a valid
       // sample the builder falls back to the plan's night summary.
@@ -204,7 +219,7 @@ class JournalController extends ChangeNotifier {
       }
       // The entry belongs to the night the user is looking at, even when "now"
       // is past the 06:00 cutoff but still before sunrise at high latitude.
-      final JournalEntry entry = JournalEntryBuilder.fromTonightTarget(
+      return JournalEntryBuilder.fromTonightTarget(
         id: newId(),
         plan: plan,
         target: target,
@@ -213,8 +228,136 @@ class JournalController extends ChangeNotifier {
         weatherForecast: weatherForecast,
         moonState: moon,
       ).copyWith(observingDate: plan.eveningDate);
+    });
+  }
+
+  /// Whether the Sun of [window] can have been observed yet: not during polar
+  /// night, and not before sunrise on the current day or a later one.
+  bool canLogSolar(SolarDayWindow window) =>
+      window.daylight != SolarDaylight.polarNight &&
+      !nowUtc.isBefore(window.sunrise ?? window.start);
+
+  /// Records a solar observation on [date]: stamped now while the Sun is up in
+  /// [window], otherwise at that day's solar noon. Refused (`null`) unless
+  /// [safety] passes the solar safety gate. Returns the existing solar entry
+  /// when [date] already has one.
+  Future<JournalEntry?> logSolar({
+    required ObservingSite site,
+    required SolarDayWindow window,
+    required LocalDate date,
+    required SolarSafetyAssessment safety,
+    EquipmentProfile? equipment,
+  }) async {
+    if (!safety.allowsTelescopeRecommendations || !canLogSolar(window)) {
+      return null;
+    }
+    final JournalTarget sun = JournalEntryBuilder.sunTarget();
+    final JournalEntry? existing = entryForTarget(
+      sun.id,
+      date,
+      kind: JournalObservationKind.solar,
+    );
+    if (existing != null) {
+      return existing;
+    }
+    return _logOnce(sun.id, date, () async {
+      final DateTime now = nowUtc;
+      final bool sunUp =
+          !now.isBefore(window.sunrise ?? window.start) &&
+          !now.isAfter(window.sunset ?? window.end);
+      final DateTime at = sunUp ? now : window.solarNoon.time.toUtc();
+      final JournalSiteSnapshot place = JournalSiteSnapshot.fromSite(site);
+      return JournalEntryBuilder.fromSolar(
+        id: newId(),
+        site: site,
+        date: date,
+        observedAtUtc: at,
+        moonState: _moonProvider(at, place.observer),
+        equipment: equipment,
+        weatherForecast: await _forecastFor(site, at),
+      );
+    });
+  }
+
+  /// Records a spectroscopic observation of [item]: stamped now during the
+  /// night of [plan], otherwise at the target's best time. Returns the
+  /// existing spectrum entry when that night already has one.
+  Future<JournalEntry?> logSpectrum({
+    required SpectrumPlan plan,
+    required PlannedSpectrumTarget item,
+    EquipmentProfile? equipment,
+  }) async {
+    final JournalEntry? existing = entryForTarget(
+      item.target.id,
+      plan.eveningDate,
+      kind: JournalObservationKind.spectrum,
+    );
+    if (existing != null) {
+      return existing;
+    }
+    return _logOnce(item.target.id, plan.eveningDate, () async {
+      final DateTime now = nowUtc;
+      final bool tonight =
+          !now.isBefore(plan.viewport.start.toUtc()) &&
+          !now.isAfter(plan.viewport.end.toUtc());
+      final DateTime at = tonight ? now : item.bestTime.toUtc();
+      return JournalEntryBuilder.fromSpectrumTarget(
+        id: newId(),
+        plan: plan,
+        item: item,
+        observedAtUtc: at,
+        moonState: _moonProvider(
+          at,
+          JournalSiteSnapshot.fromSite(plan.site).observer,
+        ),
+        equipment: equipment,
+        weatherForecast: await _forecastFor(plan.site, at),
+      );
+    });
+  }
+
+  /// The stored forecast for [site], only if it was fetched within a day of
+  /// [atUtc]; an older one says little about the sky that was observed.
+  Future<WeatherForecast?> _forecastFor(
+    ObservingSite site,
+    DateTime atUtc,
+  ) async {
+    try {
+      final WeatherForecast? forecast = await cachedForecast?.call(
+        site.latitudeDeg,
+        site.longitudeDeg,
+      );
+      if (forecast == null ||
+          atUtc.difference(forecast.fetchedAtUtc).abs() >
+              const Duration(days: 1)) {
+        return null;
+      }
+      return forecast;
+    } on Object catch (e) {
+      debugPrint('Stored forecast not read: $e');
+      return null;
+    }
+  }
+
+  /// Builds and saves one entry, ignoring repeat calls for the same target and
+  /// date while the first is still in flight.
+  Future<JournalEntry?> _logOnce(
+    String targetId,
+    LocalDate date,
+    Future<JournalEntry> Function() build,
+  ) async {
+    final String key = _logKey(targetId, date);
+    if (!_quickLogging.add(key)) {
+      return null;
+    }
+    _notify();
+    try {
+      final JournalEntry entry = await build();
       final bool ok = await save(entry);
       return ok ? entry : null;
+    } on Object catch (e) {
+      debugPrint('Journal entry not built: $e');
+      return null;
     } finally {
       _quickLogging.remove(key);
       _notify();

@@ -882,6 +882,8 @@
   "journalCalendarNoEntries": "這晚沒有紀錄。",
   "journalCalendarDaySemantics": "{date}，{count} 筆紀錄",
   "journalLogAction": "記錄",
+  "journalLogObservation": "記到觀測日誌",
+  "journalOpenLogged": "打開已記的日誌",
   "journalLoggedAction": "已記錄",
   "journalLogTooltip": "記入觀測日誌",
   "journalLoggedTooltip": "這晚已記錄，開啟紀錄",

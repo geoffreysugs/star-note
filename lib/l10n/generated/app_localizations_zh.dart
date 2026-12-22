@@ -2918,6 +2918,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalLogAction => '記錄';
 
   @override
+  String get journalLogObservation => '記到觀測日誌';
+
+  @override
+  String get journalOpenLogged => '打開已記的日誌';
+
+  @override
   String get journalLoggedAction => '已記錄';
 
   @override
@@ -8788,6 +8794,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get journalLogAction => '記錄';
+
+  @override
+  String get journalLogObservation => '記到觀測日誌';
+
+  @override
+  String get journalOpenLogged => '打開已記的日誌';
 
   @override
   String get journalLoggedAction => '已記錄';
