@@ -107,6 +107,83 @@ void main() {
       }
     });
 
+    test('double_star table matches doubles.json field by field', () async {
+      final List<_Rec> json = _objects('assets/data/doubles.json');
+      final Map<String, DoubleStarRow> rows = <String, DoubleStarRow>{
+        for (final DoubleStarRow r in await db.select(db.doubleStar).get())
+          r.id: r,
+      };
+      expect(rows.length, json.length);
+      for (final _Rec j in json) {
+        final String why = j['id']! as String;
+        final DoubleStarRow r = rows[why]!;
+        expect(r.wds, j['wds'], reason: why);
+        expect(r.disc, j['disc'], reason: why);
+        expect(r.comp, j['comp'], reason: why);
+        expect(r.ra, _real(j, 'ra'), reason: why);
+        expect(r.dec, _real(j, 'dec'), reason: why);
+        expect(r.mag1, _real(j, 'mag1'), reason: why);
+        expect(r.mag2, _real(j, 'mag2'), reason: why);
+        expect(r.sep, _real(j, 'sep'), reason: why);
+        expect(r.pa, _real(j, 'pa'), reason: why);
+        expect(r.year, j['year'], reason: why);
+        expect(r.sp, j['sp'], reason: why);
+      }
+    });
+
+    test('variable_star table matches variables.json field by field', () async {
+      final List<_Rec> json = _objects('assets/data/variables.json');
+      final Map<String, VariableStarRow> rows = <String, VariableStarRow>{
+        for (final VariableStarRow r in await db.select(db.variableStar).get())
+          r.id: r,
+      };
+      expect(rows.length, json.length);
+      for (final _Rec j in json) {
+        final String why = j['id']! as String;
+        final VariableStarRow r = rows[why]!;
+        expect(r.name, j['name'], reason: why);
+        expect(r.type, j['type'], reason: why);
+        expect(r.ra, _real(j, 'ra'), reason: why);
+        expect(r.dec, _real(j, 'dec'), reason: why);
+        expect(r.maxMag, _real(j, 'max'), reason: why);
+        expect(r.minMag, _real(j, 'min'), reason: why);
+        expect(r.period, _real(j, 'period'), reason: why);
+        expect(r.epoch, _real(j, 'epoch'), reason: why);
+        expect(r.sp, j['sp'], reason: why);
+      }
+    });
+
+    test(
+      'double and variable stars come brightest first within limit',
+      () async {
+        final List<DoubleStarRow> doubles = await db.doubleStarsBrighterThan(
+          3.5,
+        );
+        expect(doubles.first.disc, 'AGC 1'); // Sirius
+        expect(
+          doubles.any(
+            (DoubleStarRow d) => d.disc == 'STFA 43' && d.sep == 34.3,
+          ),
+          isTrue, // Albireo
+        );
+        for (int i = 1; i < doubles.length; i++) {
+          expect(doubles[i].mag1, inInclusiveRange(doubles[i - 1].mag1, 3.5));
+        }
+        final List<VariableStarRow> variables = await db
+            .variableStarsBrighterThan(2.5);
+        expect(
+          variables.map((VariableStarRow v) => v.name),
+          contains('bet Per'),
+        );
+        for (int i = 1; i < variables.length; i++) {
+          expect(
+            variables[i].maxMag,
+            inInclusiveRange(variables[i - 1].maxMag, 2.5),
+          );
+        }
+      },
+    );
+
     test('Messier and Caldwell lookups', () async {
       final DsoRow? m42 = await db.messierObject(42);
       expect(m42?.id, 'NGC1976');

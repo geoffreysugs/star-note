@@ -9,7 +9,7 @@ This step gets the grating and material ready.
 - A common starter set is a Star Analyser 100 (100 lines/mm, fits a 1.25-inch filter cell) and a camera. With a filter wheel, the maker recommends the Star Analyser 200.
 - Start with a bright A-type star such as Vega. Its hydrogen Balmer lines are strong and easiest to calibrate.
 - Keep both the zero order (the star's own image) and the first-order spectrum in frame, so the zero order can serve as your origin.
-- Do not overexpose: neither the spectrum nor the zero order may saturate.
+- The spectrum must not saturate. The zero order is much brighter; slight saturation there is fine as long as you can still find its centre.
 
 Get the trial from the [official download page](https://www.rspec-astro.com/setupdownload/).
 

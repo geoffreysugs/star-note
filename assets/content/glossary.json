@@ -248,8 +248,8 @@
       "id": "messier",
       "term": { "zh_TW": "梅西爾天體", "en": "Messier object" },
       "definition": {
-        "zh_TW": "18 世紀法國天文學家 Messier 整理的 110 個天體清單，編號如 M42。多數用小型望遠鏡就看得到，適合入門。",
-        "en": "A list of 110 objects compiled by the 18th-century French astronomer Charles Messier, numbered like M42. Most show in a small telescope, so they make good first targets."
+        "zh_TW": "以 18 世紀法國天文學家 Messier 的星表為基礎的清單，加上後人增補共 110 個，編號如 M42。多數用小型望遠鏡就看得到，適合入門。",
+        "en": "A list based on the catalogue of the 18th-century French astronomer Charles Messier, 110 objects with later additions, numbered like M42. Most show in a small telescope, so they make good first targets."
       },
       "related": ["deep-sky-object"]
     },

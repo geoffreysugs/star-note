@@ -61,6 +61,9 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
   bool _busy = true;
   bool _obscure = true;
   String? _savedProjectId;
+
+  /// Something is saved but cannot be read back as a valid project.
+  bool _savedDamaged = false;
   _FirebaseFeedback? _feedback;
 
   @override
@@ -87,6 +90,7 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
       // Only the project ID is shown again; keys stay in secure storage.
       _savedProjectId = result.config?.projectId;
       _projectId.text = _savedProjectId ?? '';
+      _savedDamaged = result.status == FirebaseConfigLoadStatus.invalid;
       _busy = false;
     });
   }
@@ -107,6 +111,7 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
     await _change(account, _FirebaseFeedback.saved, () async {
       await widget.store.save(config);
       _savedProjectId = config.projectId;
+      _savedDamaged = false;
       _projectId.text = config.projectId;
       _clearSecrets();
     });
@@ -151,6 +156,7 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
     await _change(account, _FirebaseFeedback.deleted, () async {
       await widget.store.delete();
       _savedProjectId = null;
+      _savedDamaged = false;
       _projectId.clear();
       _clearSecrets();
     });
@@ -158,7 +164,8 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
 
   /// Runs [write] after signing out: a session from the old project is
   /// meaningless in the new one, and signing out also resets sync cursors so
-  /// the new project receives every local record.
+  /// the new project receives every local record. If signing out fails,
+  /// nothing is written and the error is shown.
   Future<void> _change(
     AccountController account,
     _FirebaseFeedback success,
@@ -170,10 +177,11 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
     });
     _FirebaseFeedback outcome = success;
     try {
-      if (account.isSignedIn) {
-        await account.signOut();
+      if (account.isSignedIn && !await account.signOut()) {
+        outcome = _FirebaseFeedback.storageError;
+      } else {
+        await write();
       }
-      await write();
     } on SecureStorageException {
       outcome = _FirebaseFeedback.storageError;
     }
@@ -272,12 +280,18 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
                 Text(l10n.firebaseSettingsIntro, style: tt.bodyMedium),
                 const SizedBox(height: 16),
                 Text(
-                  saved == null
+                  _savedDamaged
+                      ? l10n.accountStatusInvalidConfigTitle
+                      : saved == null
                       ? l10n.firebaseSettingsStatusNotSet
                       : l10n.firebaseSettingsStatusSaved(saved),
                   key: const ValueKey<String>('firebase-settings-status'),
                   style: tt.bodyMedium?.copyWith(
-                    color: saved == null ? p.muted : p.good,
+                    color: _savedDamaged
+                        ? p.signal
+                        : saved == null
+                        ? p.muted
+                        : p.good,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -343,7 +357,7 @@ class _FirebaseSettingsPageState extends State<FirebaseSettingsPage> {
                                   : l10n.aiSettingsKeyHide,
                             ),
                           ),
-                          if (saved != null)
+                          if (saved != null || _savedDamaged)
                             TextButton(
                               key: const ValueKey<String>(
                                 'firebase-settings-delete',

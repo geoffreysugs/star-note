@@ -6,7 +6,7 @@ ImPPG is an open-source (GPL v3 or later) image processor. Deconvolution, unshar
 
 This step makes sure the images were taken safely and are worth processing.
 
-> **Safety**: when imaging the Sun, a certified solar filter must be fitted on the objective end of the telescope, and the finder capped or removed. Read [Solar observing safety](tutorial:solar-safety) before you record. This guide only processes images already captured.
+> **Safety**: when imaging the Sun, an ordinary telescope must have a certified solar filter on its objective end; a hydrogen-alpha telescope or filter set must be fully assembled as the maker instructs, with no part missing. Cap or remove the finder. Read [Solar observing safety](tutorial:solar-safety) before you record. This guide only processes images already captured.
 
 - Unsharpened 16-bit TIFFs stacked in AutoStakkert! work best. ImPPG also reads FITS, PNG, BMP, JPEG and TGA.
 - Do not deconvolve an image already sharpened elsewhere; noise and halos double up.
@@ -40,7 +40,7 @@ This step adjusts medium-scale contrast.
 This step decides how brightness maps to the output.
 
 - Surface texture: a gentle S-curve adds midtone contrast.
-- Prominences: they are far dimmer than the disc. Lift the shadow part of the curve until they show, without turning the disc into flat white.
+- Prominences: only hydrogen-alpha equipment records them; white-light images do not contain any. They are far dimmer than the disc. Lift the shadow part of the curve until they show, without turning the disc into flat white.
 - To keep both, process twice (once for the disc, once for prominences) and composite in another image editor.
 
 ## Alignment and batch processing
@@ -49,7 +49,7 @@ This step turns a whole session into a consistent series.
 
 1. Tune settings on one representative image and save them with **File → Save settings**.
 2. Use **File → Batch processing** to apply the same settings to the whole set.
-3. If the images are shifted relative to each other, use ImPPG's image alignment; choose solar limb alignment for full-disc or limb views.
+3. If the images are shifted relative to each other, use **Tools → Align image sequence...**; choose solar limb alignment for full-disc or limb views.
 4. Output 16-bit TIFF to keep the tonal range, and convert later if you make an animation.
 
 <!-- screenshot: the batch processing file selection window -->

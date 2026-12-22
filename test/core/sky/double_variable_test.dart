@@ -166,6 +166,8 @@ void main() {
       expect(VariableBehaviour.fromType('DCEPS'), VariableBehaviour.pulsating);
       expect(VariableBehaviour.fromType('RRAB'), VariableBehaviour.pulsating);
       expect(VariableBehaviour.fromType('M:'), VariableBehaviour.pulsating);
+      // kappa Pavonis is catalogued as plain CW.
+      expect(VariableBehaviour.fromType('CW'), VariableBehaviour.pulsating);
       expect(VariableBehaviour.fromType('SRB'), VariableBehaviour.irregular);
       expect(VariableBehaviour.fromType('GCAS'), VariableBehaviour.irregular);
     });

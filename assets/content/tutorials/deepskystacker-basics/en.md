@@ -8,7 +8,7 @@ This step sorts your material. A wrongly sorted set gives a worse result than no
 
 - **Lights**: frames of the object itself, in camera RAW.
 - **Darks**: cap on, same exposure, ISO or gain, and temperature as the lights.
-- **Flats**: an evenly lit source (for example a white T-shirt over the lens, pointed at the sky), without changing focal length, focus or camera angle.
+- **Flats**: an evenly lit source (for example a white T-shirt over the lens, pointed at the sky), without changing focal length, focus or camera angle. If you shoot them in daylight keep well away from the Sun and never sweep the tube across it.
 - **Bias (DSS calls them offset)**: cap on, at the shortest shutter speed.
 - **Dark flats**: cap on, same exposure as the flats. They remove noise from the flats.
 

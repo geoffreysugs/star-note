@@ -8,7 +8,7 @@ This step confirms which files you have and what each type of calibration frame 
 
 - **Lights**: the actual exposures of your target. At least 20; more frames means less noise.
 - **Darks**: lens cap on, with the **same exposure time, gain (ISO) and temperature** as the lights. They correct hot pixels and dark current. 15–30 is a good number. With a cooled camera, use the same set-point; with an uncooled camera, shoot them the same night at a similar air temperature.
-- **Flats**: an evenly lit surface (a flat panel, or a white T-shirt stretched over the tube in daylight). They correct vignetting and dust shadows. **Do not touch focus, camera rotation or filters**; shooting them right after the lights is safest. Expose so the histogram peak sits near the middle (roughly one third to one half). 15–30 frames.
+- **Flats**: an evenly lit surface (a flat panel, or a white T-shirt stretched over the tube in daylight). They correct vignetting and dust shadows. **Do not touch focus, camera rotation or filters**; shooting them right after the lights is safest. If you shoot them in daylight keep well away from the Sun and never sweep the tube across it. Expose so the histogram peak sits near the middle (roughly one third to one half). 15–30 frames.
 - **Biases**: lens cap on, at the camera's shortest exposure and the same gain as the flats. They record the fixed readout signal. 30 or more.
 - **File format**: camera RAW (CR2, CR3, NEF, ARW, etc.) or FITS. Do not use JPEG; it has already been processed in-camera and cannot be calibrated properly.
 

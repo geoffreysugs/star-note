@@ -21,6 +21,12 @@ class _FailingWriteStorage extends MemorySecureStorage {
   }
 }
 
+class _FailingSignOutService extends MemoryAccountService {
+  @override
+  Future<AccountResult<void>> signOut() async =>
+      const AccountFailure<void>(AccountError(AccountErrorCode.storageError));
+}
+
 Finder _key(String name) => find.byKey(ValueKey<String>(name));
 
 void main() {
@@ -225,6 +231,55 @@ void main() {
       expect((await store.load()).isConfigured, isFalse);
       expect(account.isSignedIn, isFalse);
       expect(find.text(l10n.firebaseSettingsFeedbackDeleted), findsOneWidget);
+    });
+
+    testWidgets('keeps the old project when signing out fails', (
+      WidgetTester tester,
+    ) async {
+      final UserFirebaseConfigStore store = UserFirebaseConfigStore(
+        MemorySecureStorage(),
+      );
+      await store.save(config);
+      final (AccountController account, AppLocalizations l10n) = await open(
+        tester,
+        store,
+        service: _FailingSignOutService(),
+      );
+      await account.signUpWithEmail(
+        email: 'observer@example.org',
+        password: 'test-password',
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        _key('firebase-settings-project-id'),
+        'other-project',
+      );
+      await tester.enterText(_key('firebase-settings-web-api-key'), 'k');
+      await tapKey(tester, 'firebase-settings-save');
+
+      expect((await store.load()).config, config);
+      expect(
+        find.text(l10n.firebaseSettingsFeedbackStorageError),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a damaged saved value is reported and can be deleted', (
+      WidgetTester tester,
+    ) async {
+      final MemorySecureStorage storage = MemorySecureStorage();
+      await storage.write(SecureStorageKeys.firebaseUserConfig, '{broken');
+      final (_, AppLocalizations l10n) = await open(
+        tester,
+        UserFirebaseConfigStore(storage),
+      );
+      expect(find.text(l10n.accountStatusInvalidConfigTitle), findsOneWidget);
+
+      await tapKey(tester, 'firebase-settings-delete');
+      await tapKey(tester, 'firebase-settings-delete-confirm');
+      expect(await storage.read(SecureStorageKeys.firebaseUserConfig), isNull);
+      expect(find.text(l10n.firebaseSettingsStatusNotSet), findsOneWidget);
     });
 
     testWidgets('copies the bundled rules and opens the console', (

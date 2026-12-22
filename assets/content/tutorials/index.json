@@ -218,7 +218,7 @@
           "title": { "zh_TW": "Siril 官方教學（英文）", "en": "Official Siril tutorials" }
         }
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-22",
       "solar": false
     },
     {
@@ -259,7 +259,7 @@
       "software": [],
       "requires": ["sharpcap-basics", "phd2-basics", "nina-basics", "astap-basics", "siril-deep-sky"],
       "links": [],
-      "updated": "2026-12-13",
+      "updated": "2026-12-22",
       "solar": false
     },
     {

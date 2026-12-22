@@ -25,7 +25,14 @@ enum VariableBehaviour {
     // colon marks an uncertain classification.
     final String main = type.split(RegExp(r'[+/|]')).first.replaceAll(':', '');
     if (main == 'EA') return VariableBehaviour.eclipsing;
-    if (const <String>{'M', 'DCEP', 'DCEPS', 'CWA', 'CWB'}.contains(main) ||
+    if (const <String>{
+          'M',
+          'DCEP',
+          'DCEPS',
+          'CW',
+          'CWA',
+          'CWB',
+        }.contains(main) ||
         main.startsWith('RR')) {
       return VariableBehaviour.pulsating;
     }

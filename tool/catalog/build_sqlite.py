@@ -205,7 +205,7 @@ def main() -> None:
         con.close()
     tmp.replace(OUT)
     print(f"{OUT.relative_to(ROOT)}: schema {SCHEMA_VERSION}, data {meta['data_version']}, "
-          f"{len(dso)} dso, {len(stars)} stars, {len(doubles)} doubles, {len(variables)} variables,{OUT.stat().st_size / 1024:.0f} KiB")
+          f"{len(dso)} dso, {len(stars)} stars, {len(doubles)} doubles, {len(variables)} variables, {OUT.stat().st_size / 1024:.0f} KiB")
 
 
 if __name__ == "__main__":

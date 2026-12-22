@@ -19,7 +19,7 @@ Get the equipment steady and comfortable to use.
 
 1. Open the tripod on flat, firm ground, level it and tighten every clamp.
 2. Hold the tube while you mount it and let go only once it is locked.
-3. Leave the telescope outside for 20 to 30 minutes so the optics approach air temperature and the image settles.
+3. Leave the telescope outside for 20 to 30 minutes so the optics approach air temperature and the image settles. While the Sun is up, keep the caps on both the telescope and the finder.
 4. Insert the longest eyepiece (the largest mm number). That gives the lowest [magnification](term:magnification) and the widest [field of view](term:field-of-view).
 
 With an [equatorial mount](term:equatorial-mount), point the polar axis roughly at the celestial pole (north, in the northern hemisphere). For visual use, roughly is enough.

@@ -66,7 +66,7 @@ This step plans the whole night so a single press of Start runs it. What makes M
 
 This step captures the calibration frames used during stacking to remove noise, vignetting and dust shadows. For the background, see [Deep-sky processing with Siril](tutorial:siril-deep-sky).
 
-- **Flats**: shoot them **before taking the scope apart, rotating the camera or refocusing**; change any of these and the flats no longer match. Use a flat panel, or a white cloth over the aperture pointed at an evenly lit sky after dawn. Put the histogram peak near the middle and take 20–30 frames.
+- **Flats**: shoot them **before taking the scope apart, rotating the camera or refocusing**; change any of these and the flats no longer match. Use a flat panel, or a white cloth over the aperture pointed at an evenly lit sky after dawn, well away from the Sun; never sweep the tube across it. Put the histogram peak near the middle and take 20–30 frames.
 - **Darks**: with the cap on, shoot at **the same temperature, gain, offset and exposure time as the lights**. The long and short sets each need their own darks, 20–30 frames each. With a cooled camera you can build a dark library and reuse it.
 - **Bias** or **dark flats**: these calibrate the flats. Pick one and take 30–50 frames.
 - Finally, the sequence's End section stops guiding, parks the mount and warms the camera. Let the camera reach room temperature before packing it away so it does not fog up.
