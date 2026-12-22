@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show MethodCall;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
@@ -204,6 +205,41 @@ void main() {
     expect(weatherRequests, 0);
     await (await monitorFor(weatherEnabled: true)).refresh();
     expect(weatherRequests, 1);
+  });
+
+  test('hands Android the fields ReminderScheduler.kt reads', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    MethodCall? sent;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(AndroidReminderBackgroundScheduler.channel, (
+          MethodCall call,
+        ) async {
+          sent = call;
+          return null;
+        });
+    await const AndroidReminderBackgroundScheduler().sync(
+      enabled: true,
+      reminders: <ScheduledReminder>[
+        ScheduledReminder(
+          payload: const NotificationPayload(id: 'a', title: 't', body: 'b'),
+          fireAtUtc: start,
+          expiresAtUtc: start.add(const Duration(hours: 1)),
+        ),
+      ],
+    );
+
+    expect(sent!.method, 'sync');
+    final Map<Object?, Object?> args = sent!.arguments as Map<Object?, Object?>;
+    expect(args['enabled'], isTrue);
+    expect(
+      (args['reminders']! as List<Object?>).single,
+      allOf(
+        containsPair('id', 'a'),
+        containsPair('fireAtMs', start.millisecondsSinceEpoch),
+        containsPair('expiresAtMs', start.millisecondsSinceEpoch + 3600000),
+        containsPair('isSolarSafety', false),
+      ),
+    );
   });
 
   test('station passes come from recent orbit data only', () {

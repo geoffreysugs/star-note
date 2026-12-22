@@ -3,10 +3,7 @@ package io.starnote.app
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -47,6 +44,11 @@ import javax.crypto.spec.GCMParameterSpec
 
 class MainActivity : FlutterActivity() {
     companion object {
+        /** True while the activity is on screen (see [ReminderJobService]). */
+        @Volatile
+        var isVisible = false
+            private set
+
         private const val REQ_CODE_LOCATION = 1042
         private const val REQ_CODE_EXPORT_DOCUMENT = 1043
         private const val REQ_CODE_PICK_IMAGE = 1044
@@ -54,9 +56,6 @@ class MainActivity : FlutterActivity() {
         private const val REQ_CODE_NOTIFICATIONS = 1046
         private const val PREFS_NOTIFICATIONS = "starnote_notifications"
         private const val KEY_NOTIF_ASKED_BEFORE = "asked_before"
-        private const val REMINDER_CHANNEL_ID = "starnote_reminders"
-        private const val SOLAR_SAFETY_CHANNEL_ID = "starnote_solar_safety"
-        private const val NOTIFICATION_TAG_ID = 0
         // Matches JournalMediaStore.defaultMaxBytes on the Dart side.
         private const val MAX_IMPORT_BYTES = 40L * 1024L * 1024L
         // Matches SharedObservingList.maxImportBytes on the Dart side.
@@ -112,6 +111,16 @@ class MainActivity : FlutterActivity() {
     private var lastMagAccuracy = SensorManager.SENSOR_STATUS_UNRELIABLE
     private var lastOrientationEmitMs = 0L
     private var currentDeclinationDeg: Double? = null
+
+    override fun onStart() {
+        super.onStart()
+        isVisible = true
+    }
+
+    override fun onStop() {
+        isVisible = false
+        super.onStop()
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -247,23 +256,21 @@ class MainActivity : FlutterActivity() {
 
         // Local observing reminders backed by Android NotificationManager and
         // NotificationChannel (lib/core/notify/android_notification_dispatcher.dart).
-        notificationManager()?.let(::ensureNotificationChannels)
+        notificationManager()?.let { ReminderNotifications.ensureChannels(this, it) }
+        ReminderChannels.registerBackground(
+            applicationContext,
+            flutterEngine.dartExecutor.binaryMessenger,
+        ) {}
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.starnote/notifications")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "checkPermission" -> result.success(notificationPermissionStatus())
                     "requestPermission" -> handleRequestNotificationPermission(result)
-                    "show" -> handleShowNotification(
-                        id = call.argument<String>("id"),
-                        title = call.argument<String>("title"),
-                        body = call.argument<String>("body"),
-                        isSolarSafety = call.argument<Boolean>("isSolarSafety") ?: false,
-                        result = result,
-                    )
+                    "show" -> ReminderChannels.show(this, call, result)
                     "cancel" -> {
                         val id = call.argument<String>("id")
                         if (!id.isNullOrEmpty()) {
-                            notificationManager()?.cancel(id, NOTIFICATION_TAG_ID)
+                            notificationManager()?.cancel(id, ReminderNotifications.NOTIFICATION_TAG_ID)
                         }
                         result.success(null)
                     }
@@ -1022,97 +1029,6 @@ class MainActivity : FlutterActivity() {
             shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
         val permanentlyDenied = !rationaleAfter && (rationaleBefore || askedBefore)
         callback.success(if (permanentlyDenied) "permanentlyDenied" else "denied")
-    }
-
-    private fun ensureNotificationChannels(manager: NotificationManager) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return
-        }
-        val remindersChannel = NotificationChannel(
-            REMINDER_CHANNEL_ID,
-            getString(R.string.notification_channel_reminders),
-            NotificationManager.IMPORTANCE_DEFAULT,
-        ).apply {
-            description = getString(R.string.notification_channel_reminders_desc)
-        }
-        val solarSafetyChannel = NotificationChannel(
-            SOLAR_SAFETY_CHANNEL_ID,
-            getString(R.string.notification_channel_solar_safety),
-            NotificationManager.IMPORTANCE_HIGH,
-        ).apply {
-            description = getString(R.string.notification_channel_solar_safety_desc)
-        }
-        // Calling createNotificationChannels repeatedly safely updates
-        // localized names/descriptions on locale changes while preserving the
-        // fixed importance assigned when each channel was first created.
-        manager.createNotificationChannels(listOf(remindersChannel, solarSafetyChannel))
-    }
-
-    @SuppressLint("MissingPermission")
-    @Suppress("DEPRECATION")
-    private fun handleShowNotification(
-        id: String?,
-        title: String?,
-        body: String?,
-        isSolarSafety: Boolean,
-        result: MethodChannel.Result,
-    ) {
-        if (id.isNullOrEmpty() || title == null || body == null) {
-            result.error("invalid_args", "Missing id, title, or body", null)
-            return
-        }
-        if (!hasPostNotificationsPermission() || !areNotificationsEnabled()) {
-            result.success(false)
-            return
-        }
-        val manager = notificationManager()
-        if (manager == null) {
-            result.success(false)
-            return
-        }
-        ensureNotificationChannels(manager)
-        val resolvedChannelId = if (isSolarSafety) {
-            SOLAR_SAFETY_CHANNEL_ID
-        } else {
-            REMINDER_CHANNEL_ID
-        }
-
-        val launchIntent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        } else {
-            PendingIntent.FLAG_UPDATE_CURRENT
-        }
-        val contentIntent = PendingIntent.getActivity(this, 0, launchIntent, pendingFlags)
-
-        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Notification.Builder(this, resolvedChannelId)
-        } else {
-            Notification.Builder(this)
-                .setPriority(
-                    if (isSolarSafety) Notification.PRIORITY_HIGH else Notification.PRIORITY_DEFAULT,
-                )
-        }
-        val notification = builder
-            .setSmallIcon(R.drawable.ic_stat_star_note)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(Notification.BigTextStyle().bigText(body))
-            .setCategory(Notification.CATEGORY_REMINDER)
-            .setAutoCancel(true)
-            .setContentIntent(contentIntent)
-            .build()
-
-        try {
-            manager.notify(id, NOTIFICATION_TAG_ID, notification)
-            result.success(true)
-        } catch (_: SecurityException) {
-            result.success(false)
-        } catch (_: Exception) {
-            result.success(false)
-        }
     }
 
     private fun openAppSettings(): Boolean = try {
