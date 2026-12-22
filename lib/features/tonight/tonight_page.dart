@@ -1,6 +1,7 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,7 @@ import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/journal/journal_entry.dart';
 import '../../core/notify/notify.dart';
+import '../../core/plan/recommendations.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/solar/solar_events.dart';
 import '../../core/weather/weather.dart';
@@ -48,6 +50,7 @@ import '../tutorials/tutorials_page.dart';
 import 'best_nights_page.dart';
 import 'export_dialog.dart';
 import 'natural_query_bar.dart';
+import 'observing_prefs_controller.dart';
 import 'recommendations_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
@@ -325,6 +328,28 @@ class _TonightPageState extends State<TonightPage> {
     );
   }
 
+  TonightPlan? _fullPlan;
+  Set<String> _hiddenIds = const <String>{};
+  TonightPlan? _shownPlan;
+
+  /// The plan to show and the ids left out of it. Rescheduling is only redone
+  /// when the plan or the hidden set changes.
+  ({TonightPlan? plan, Set<String> ids}) _hidden(
+    TonightPlan? plan,
+    JournalController? journal,
+  ) {
+    final bool hide = ObservingPrefsScope.maybeOf(context)?.hideLogged ?? false;
+    final Set<String> ids = plan == null || journal == null || !hide
+        ? const <String>{}
+        : TargetRecommender.observedTargetIds(plan.targets, journal.entries);
+    if (!identical(plan, _fullPlan) || !setEquals(ids, _hiddenIds)) {
+      _fullPlan = plan;
+      _hiddenIds = ids;
+      _shownPlan = plan?.without(ids);
+    }
+    return (plan: _shownPlan, ids: _hiddenIds);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -338,6 +363,7 @@ class _TonightPageState extends State<TonightPage> {
         equipment,
         _controller,
         ?journal,
+        ?ObservingPrefsScope.maybeOf(context),
       ]),
       builder: (BuildContext context, Widget? _) {
         final ObservingSite? site = sites.value.selected;
@@ -590,6 +616,7 @@ class _TonightPageState extends State<TonightPage> {
                             now: widget.now,
                           )
                         : _TonightBody(
+                            hidden: _hidden(state.plan, journal),
                             site: site,
                             equipmentBook: eqBook,
                             state: state,
@@ -736,6 +763,7 @@ class _TonightBody extends StatelessWidget {
     required this.equipmentBook,
     required this.state,
     required this.controller,
+    required this.hidden,
     this.now,
     this.liveNow = true,
     this.exportWriter,
@@ -746,6 +774,9 @@ class _TonightBody extends StatelessWidget {
   final EquipmentBook equipmentBook;
   final TonightState state;
   final TonightController controller;
+
+  /// The plan without the hidden targets, and their ids.
+  final ({TonightPlan? plan, Set<String> ids}) hidden;
   final DateTime? now;
   final bool liveNow;
   final ExportWriter? exportWriter;
@@ -840,8 +871,23 @@ class _TonightBody extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    final TonightPlan? plan = state.plan;
-    final List<PlannedTarget> filtered = state.filteredTargets;
+    final TonightPlan? plan = hidden.plan;
+    final List<PlannedTarget> filtered =
+        plan?.query(
+          category: state.category,
+          onlyVisible: state.onlyVisible,
+          sort: state.sort,
+        ) ??
+        const <PlannedTarget>[];
+    // How many of the current list are left out, not of the whole catalogue.
+    final int hiddenCount = hidden.ids.isEmpty
+        ? 0
+        : state.filteredTargets
+              .where((PlannedTarget t) => hidden.ids.contains(t.candidate.id))
+              .length;
+    final ObservingPrefsController? prefs = ObservingPrefsScope.maybeOf(
+      context,
+    );
     final LocalDate todayLocal = LocalDate.forObservingInstant(
       controller.nowUtc,
       site.timeZoneId,
@@ -951,6 +997,9 @@ class _TonightBody extends StatelessWidget {
                     onSelectTarget: controller.selectTarget,
                     now: now,
                     liveNow: liveNow,
+                    topPicksEmptyText: hidden.ids.isEmpty
+                        ? null
+                        : l10n.tonightTopPicksAllLogged,
                     weatherResult: state.weatherResult,
                     weatherLoading: state.weatherLoading,
                     weatherEnabled: controller.hasWeatherService
@@ -980,6 +1029,11 @@ class _TonightBody extends StatelessWidget {
                     onlyVisible: state.onlyVisible,
                     sort: state.sort,
                     count: filtered.length,
+                    hideLogged: prefs?.hideLogged ?? false,
+                    hiddenCount: hiddenCount,
+                    onHideLoggedChanged: prefs == null || journal == null
+                        ? null
+                        : (bool v) => unawaited(prefs.setHideLogged(v)),
                     onCategoryChanged: controller.setCategory,
                     onOnlyVisibleChanged: (bool v) =>
                         controller.setOnlyVisible(onlyVisible: v),
@@ -1076,7 +1130,30 @@ class _TonightBody extends StatelessWidget {
               ),
 
               // Target list or empty-filter message.
-              if (filtered.isEmpty)
+              if (filtered.isEmpty && hiddenCount > 0)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      key: const ValueKey<String>('tonight-all-logged'),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          l10n.tonightAllLoggedHidden(hiddenCount),
+                          style: text.bodyMedium?.copyWith(color: p.muted),
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          key: const ValueKey<String>('tonight-show-logged'),
+                          onPressed: () =>
+                              unawaited(prefs?.setHideLogged(false)),
+                          child: Text(l10n.tonightShowLogged),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else if (filtered.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(24),
@@ -1245,6 +1322,9 @@ class _FilterSortBar extends StatelessWidget {
     required this.onlyVisible,
     required this.sort,
     required this.count,
+    required this.hideLogged,
+    required this.hiddenCount,
+    required this.onHideLoggedChanged,
     required this.onCategoryChanged,
     required this.onOnlyVisibleChanged,
     required this.onSortChanged,
@@ -1258,6 +1338,9 @@ class _FilterSortBar extends StatelessWidget {
   final bool onlyVisible;
   final TonightSort sort;
   final int count;
+  final bool hideLogged;
+  final int hiddenCount;
+  final ValueChanged<bool>? onHideLoggedChanged;
   final ValueChanged<TargetCategory?> onCategoryChanged;
   final ValueChanged<bool> onOnlyVisibleChanged;
   final ValueChanged<TonightSort> onSortChanged;
@@ -1317,6 +1400,7 @@ class _FilterSortBar extends StatelessWidget {
           children: <Widget>[
             Wrap(
               spacing: 8,
+              runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 FilterChip(
@@ -1334,6 +1418,18 @@ class _FilterSortBar extends StatelessWidget {
                   ),
                   onSelected: onOnlyVisibleChanged,
                 ),
+                if (onHideLoggedChanged != null)
+                  FilterChip(
+                    key: const ValueKey<String>('tonight-hide-logged-toggle'),
+                    label: Text(l10n.tonightFilterHideLogged),
+                    selected: hideLogged,
+                    showCheckmark: false,
+                    side: BorderSide(color: hideLogged ? p.accent : p.rule),
+                    labelStyle: text.labelMedium?.copyWith(
+                      color: hideLogged ? p.accent : p.text,
+                    ),
+                    onSelected: onHideLoggedChanged,
+                  ),
                 PopupMenuButton<TonightSort>(
                   key: const ValueKey<String>('tonight-sort-button'),
                   onSelected: onSortChanged,
@@ -1384,6 +1480,12 @@ class _FilterSortBar extends StatelessWidget {
                   l10n.tonightTargetCount(count),
                   style: sn.figures(size: 12, muted: true),
                 ),
+                if (hiddenCount > 0)
+                  Text(
+                    l10n.tonightHiddenCount(hiddenCount),
+                    key: const ValueKey<String>('tonight-hidden-count'),
+                    style: sn.figures(size: 12, muted: true),
+                  ),
                 if (onOpenRecommendations != null)
                   OutlinedButton(
                     key: const ValueKey<String>(

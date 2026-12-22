@@ -911,6 +911,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightFilterShowAll => '含偏暗目標';
 
   @override
+  String get tonightFilterHideLogged => '隱藏看過的';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '已隱藏 $count 個看過的';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return '這份清單裡的目標都記在觀測日誌了（隱藏 $count 個）。';
+  }
+
+  @override
+  String get tonightShowLogged => '顯示看過的目標';
+
+  @override
+  String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
+
+  @override
   String get tonightSortLabel => '排序';
 
   @override
@@ -6781,6 +6800,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightFilterShowAll => '含偏暗目標';
+
+  @override
+  String get tonightFilterHideLogged => '隱藏看過的';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '已隱藏 $count 個看過的';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return '這份清單裡的目標都記在觀測日誌了（隱藏 $count 個）。';
+  }
+
+  @override
+  String get tonightShowLogged => '顯示看過的目標';
+
+  @override
+  String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
 
   @override
   String get tonightSortLabel => '排序';

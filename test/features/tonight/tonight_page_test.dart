@@ -13,10 +13,13 @@ import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/store/preference_store.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/journal/journal_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/tonight/observing_prefs_controller.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
 import 'package:star_note/features/tonight/tonight_summary_card.dart';
@@ -525,4 +528,126 @@ void main() {
       );
     },
   );
+
+  testWidgets('hiding logged targets filters the list and is remembered', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final ({
+      SiteController sites,
+      EquipmentController equipment,
+      TonightController tonight,
+    })
+    c = await buildControllers(site: hehuanshan);
+    final PreferenceStore store = MemoryPreferenceStore();
+    final ObservingPrefsController prefs = ObservingPrefsController(
+      store: store,
+    );
+    final JournalController journal = JournalController();
+    await journal.load();
+    final AppearanceController appearance = AppearanceController(
+      Appearance.red,
+    );
+    addTearDown(() {
+      c.sites.dispose();
+      c.equipment.dispose();
+      c.tonight.dispose();
+      prefs.dispose();
+      journal.dispose();
+      appearance.dispose();
+    });
+
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 780),
+          textScaler: TextScaler.linear(1.45),
+        ),
+        child: StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          appearanceController: appearance,
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          journalController: journal,
+          observingPrefsController: prefs,
+          home: TonightPage(
+            controller: c.tonight,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Log M42 and Jupiter; the plan's own night context fills the entry.
+    final TonightPlan plan = c.tonight.value.plan!;
+    for (final String id in <String>['NGC1976', 'body:jupiter']) {
+      await journal.quickLog(
+        plan: plan,
+        target: plan.targets.firstWhere(
+          (PlannedTarget t) => t.candidate.id == id,
+        ),
+      );
+    }
+    await tester.pumpAndSettle();
+
+    final Finder listScroll = find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    final Finder toggle = find.byKey(
+      const ValueKey<String>('tonight-hide-logged-toggle'),
+    );
+    Future<void> tapInList(Finder finder) async {
+      await tester.scrollUntilVisible(finder, 120, scrollable: listScroll);
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    expect(prefs.hideLogged, isFalse);
+    await tapInList(toggle);
+    expect(prefs.hideLogged, isTrue);
+    expect(find.text('1 logged hidden'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final ObservingPrefsController reloaded = ObservingPrefsController(
+      store: store,
+    );
+    addTearDown(reloaded.dispose);
+    await reloaded.load();
+    expect(reloaded.hideLogged, isTrue);
+
+    // The nebula filter now holds only the logged M42.
+    c.tonight.setCategory(TargetCategory.nebula);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      findsNothing,
+    );
+    await tapInList(find.byKey(const ValueKey<String>('tonight-show-logged')));
+    expect(prefs.hideLogged, isFalse);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      120,
+      scrollable: listScroll,
+    );
+
+    // Planets are never hidden.
+    await prefs.setHideLogged(true);
+    c.tonight.setCategory(TargetCategory.planet);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('tonight-target-body:jupiter')),
+      120,
+      scrollable: listScroll,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

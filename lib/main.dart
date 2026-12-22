@@ -40,6 +40,7 @@ import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
+import 'features/tonight/observing_prefs_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
 
@@ -87,6 +88,9 @@ Future<void> main() async {
             );
           },
         );
+  final ObservingPrefsController observingPrefs = ObservingPrefsController(
+    store: userDb == null ? null : DatabasePreferenceStore(userDb),
+  );
   final SystemNotificationDispatcher notificationDispatcher =
       createPlatformNotificationDispatcher();
   final ReminderController reminders = userDb == null
@@ -287,6 +291,7 @@ Future<void> main() async {
   } on Object catch (e) {
     debugPrint('Saved display settings not loaded: $e');
   }
+  await observingPrefs.load();
   try {
     await solar.loadSafety();
   } on Object catch (e) {
@@ -352,6 +357,7 @@ Future<void> main() async {
       aiController: ai,
       satelliteController: satellites,
       minorBodyController: minorBodies,
+      observingPrefsController: observingPrefs,
       timeZones: timeZones,
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),

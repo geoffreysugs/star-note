@@ -32,6 +32,7 @@ import 'features/settings/update_controller.dart';
 import 'features/shell/app_shell.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/spectrum/spectrum_controller.dart';
+import 'features/tonight/observing_prefs_controller.dart';
 import 'features/tonight/tonight_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
@@ -63,6 +64,7 @@ class StarNoteApp extends StatefulWidget {
     this.aiController,
     this.satelliteController,
     this.minorBodyController,
+    this.observingPrefsController,
     this.contentReader,
     this.timeZones,
     this.placeSearch,
@@ -87,6 +89,9 @@ class StarNoteApp extends StatefulWidget {
 
   /// Saved equipment profiles and experience level; in memory when omitted.
   final EquipmentController? equipmentController;
+
+  /// Remembered night list choices; in memory when omitted.
+  final ObservingPrefsController? observingPrefsController;
 
   /// Nightly observing plan controller; created internally when omitted.
   final TonightController? tonightController;
@@ -211,6 +216,8 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
       widget.satelliteController ?? SatelliteController();
   late final MinorBodyController _minorBodies =
       widget.minorBodyController ?? (MinorBodyController()..loadPinned());
+  late final ObservingPrefsController _observingPrefs =
+      widget.observingPrefsController ?? ObservingPrefsController();
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
@@ -287,6 +294,9 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
     if (widget.minorBodyController == null) {
       _minorBodies.dispose();
     }
+    if (widget.observingPrefsController == null) {
+      _observingPrefs.dispose();
+    }
     super.dispose();
   }
 
@@ -362,9 +372,12 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
                                           controller: _satellites,
                                           child: MinorBodyScope(
                                             controller: _minorBodies,
-                                            child:
-                                                child ??
-                                                const SizedBox.shrink(),
+                                            child: ObservingPrefsScope(
+                                              controller: _observingPrefs,
+                                              child:
+                                                  child ??
+                                                  const SizedBox.shrink(),
+                                            ),
                                           ),
                                         ),
                                       ),

@@ -1793,6 +1793,36 @@ abstract class AppLocalizations {
   /// **'Include faint'**
   String get tonightFilterShowAll;
 
+  /// Filter toggle leaving out targets already in the observing journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide logged'**
+  String get tonightFilterHideLogged;
+
+  /// How many targets of the current list are hidden because they are in the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} logged hidden'**
+  String tonightHiddenCount(int count);
+
+  /// Empty state when hiding logged targets leaves nothing to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in this list is already in your journal ({count} hidden).'**
+  String tonightAllLoggedHidden(int count);
+
+  /// Button that turns off hiding logged targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Show logged targets'**
+  String get tonightShowLogged;
+
+  /// Summary card message when hiding logged targets leaves no top pick.
+  ///
+  /// In en, this message translates to:
+  /// **'No top picks left after hiding logged targets.'**
+  String get tonightTopPicksAllLogged;
+
   /// Label for the target sort control.
   ///
   /// In en, this message translates to:

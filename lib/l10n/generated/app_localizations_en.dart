@@ -941,6 +941,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tonightFilterShowAll => 'Include faint';
 
   @override
+  String get tonightFilterHideLogged => 'Hide logged';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '$count logged hidden';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return 'Everything in this list is already in your journal ($count hidden).';
+  }
+
+  @override
+  String get tonightShowLogged => 'Show logged targets';
+
+  @override
+  String get tonightTopPicksAllLogged =>
+      'No top picks left after hiding logged targets.';
+
+  @override
   String get tonightSortLabel => 'Sort';
 
   @override

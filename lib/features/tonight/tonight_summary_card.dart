@@ -19,6 +19,7 @@ class TonightSummaryCard extends StatelessWidget {
     this.onSelectTarget,
     this.now,
     this.liveNow = true,
+    this.topPicksEmptyText,
     this.weatherResult,
     this.weatherLoading = false,
     this.weatherEnabled = true,
@@ -31,6 +32,9 @@ class TonightSummaryCard extends StatelessWidget {
   final ValueChanged<String>? onSelectTarget;
   final DateTime? now;
   final bool liveNow;
+
+  /// Replaces the usual message when there is no top pick.
+  final String? topPicksEmptyText;
   final WeatherFetchResult? weatherResult;
   final bool weatherLoading;
   final bool weatherEnabled;
@@ -239,7 +243,7 @@ class TonightSummaryCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 if (plan.topRecommendations.isEmpty)
                   Text(
-                    l10n.tonightTopPicksNone,
+                    topPicksEmptyText ?? l10n.tonightTopPicksNone,
                     style: text.bodySmall?.copyWith(color: p.muted),
                   )
                 else

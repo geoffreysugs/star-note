@@ -1270,6 +1270,36 @@
   "@tonightFilterShowAll": {
     "description": "Filter toggle showing all above-horizon targets including faint ones."
   },
+  "tonightFilterHideLogged": "Hide logged",
+  "@tonightFilterHideLogged": {
+    "description": "Filter toggle leaving out targets already in the observing journal."
+  },
+  "tonightHiddenCount": "{count} logged hidden",
+  "@tonightHiddenCount": {
+    "description": "How many targets of the current list are hidden because they are in the journal.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightAllLoggedHidden": "Everything in this list is already in your journal ({count} hidden).",
+  "@tonightAllLoggedHidden": {
+    "description": "Empty state when hiding logged targets leaves nothing to show.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightShowLogged": "Show logged targets",
+  "@tonightShowLogged": {
+    "description": "Button that turns off hiding logged targets."
+  },
+  "tonightTopPicksAllLogged": "No top picks left after hiding logged targets.",
+  "@tonightTopPicksAllLogged": {
+    "description": "Summary card message when hiding logged targets leaves no top pick."
+  },
   "tonightSortLabel": "Sort",
   "@tonightSortLabel": {
     "description": "Label for the target sort control."
