@@ -439,6 +439,17 @@ LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               WPARAM const wparam,
                               LPARAM const lparam) noexcept {
+  // Explorer broadcasts this after it restarts, when every tray icon is gone.
+  // It can also be sent while the icon still exists (e.g. a DPI change), so
+  // remove any leftover first; otherwise NIM_ADD would fail as a duplicate.
+  static const UINT taskbar_created_message =
+      RegisterWindowMessageW(L"TaskbarCreated");
+  if (taskbar_created_message != 0 && message == taskbar_created_message &&
+      notify_icon_added_) {
+    RemoveNotifyIcon();
+    EnsureNotifyIconAdded();
+  }
+
   // Give Flutter, including plugins, an opportunity to handle window messages.
   if (flutter_controller_) {
     std::optional<LRESULT> result =
@@ -451,7 +462,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
 
   switch (message) {
     case kTrayIconCallbackMessage:
-      if (LOWORD(lparam) == NIN_BALLOONUSERCLICK) {
+      // Clicking the balloon, clicking the icon, or choosing it by keyboard.
+      if (LOWORD(lparam) == NIN_BALLOONUSERCLICK ||
+          LOWORD(lparam) == NIN_SELECT || LOWORD(lparam) == NIN_KEYSELECT) {
         if (IsIconic(hwnd)) {
           ShowWindow(hwnd, SW_RESTORE);
         } else {
@@ -488,6 +501,7 @@ bool FlutterWindow::EnsureNotifyIconAdded() {
   nid.uVersion = NOTIFYICON_VERSION_4;
   Shell_NotifyIconW(NIM_SETVERSION, &nid);
   notify_icon_added_ = true;
+  notify_icon_hwnd_ = nid.hWnd;
   return true;
 }
 
@@ -497,10 +511,11 @@ void FlutterWindow::RemoveNotifyIcon() {
   }
   NOTIFYICONDATAW nid = {};
   nid.cbSize = sizeof(NOTIFYICONDATAW);
-  nid.hWnd = GetHandle();
+  nid.hWnd = notify_icon_hwnd_;
   nid.uID = kTrayIconId;
   Shell_NotifyIconW(NIM_DELETE, &nid);
   notify_icon_added_ = false;
+  notify_icon_hwnd_ = nullptr;
   active_notification_id_.clear();
 }
 
@@ -515,7 +530,7 @@ bool FlutterWindow::ShowBalloonNotification(const std::string& id,
   const std::wstring wide_body = Utf8ToWide(body);
   NOTIFYICONDATAW nid = {};
   nid.cbSize = sizeof(NOTIFYICONDATAW);
-  nid.hWnd = GetHandle();
+  nid.hWnd = notify_icon_hwnd_;
   nid.uID = kTrayIconId;
   nid.uFlags = NIF_INFO;
   CopyUtf16Truncated(nid.szInfoTitle, ARRAYSIZE(nid.szInfoTitle),
@@ -524,7 +539,16 @@ bool FlutterWindow::ShowBalloonNotification(const std::string& id,
   nid.dwInfoFlags =
       is_solar_safety ? NIIF_WARNING : (NIIF_INFO | NIIF_RESPECT_QUIET_TIME);
   if (!Shell_NotifyIconW(NIM_MODIFY, &nid)) {
-    return false;
+    // The shell may have lost the icon; register it again and retry once so a
+    // solar safety reminder is not dropped silently.
+    RemoveNotifyIcon();
+    if (!EnsureNotifyIconAdded()) {
+      return false;
+    }
+    nid.hWnd = notify_icon_hwnd_;
+    if (!Shell_NotifyIconW(NIM_MODIFY, &nid)) {
+      return false;
+    }
   }
   active_notification_id_ = id;
   return true;
@@ -540,7 +564,7 @@ void FlutterWindow::ClearBalloonNotification(bool only_if_active_matches,
   }
   NOTIFYICONDATAW nid = {};
   nid.cbSize = sizeof(NOTIFYICONDATAW);
-  nid.hWnd = GetHandle();
+  nid.hWnd = notify_icon_hwnd_;
   nid.uID = kTrayIconId;
   nid.uFlags = NIF_INFO;
   nid.szInfoTitle[0] = L'\0';

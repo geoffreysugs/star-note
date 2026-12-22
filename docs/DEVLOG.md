@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — 處理審查 c0b3832（Windows 系統匣通知）〔審查修正:Claude〕
+- **關閉視窗後圖示殘留**：`Win32Window` 收到 `WM_DESTROY` 會先清空 `window_handle_` 才呼叫 `OnDestroy()`，`NIM_DELETE` 因此拿到空的 `hWnd`。改為記住註冊圖示時的視窗 `notify_icon_hwnd_`，更新與刪除都用它。
+- **Explorer 重新啟動後通知失效**：處理 `TaskbarCreated` 廣播重新註冊圖示；`NIM_MODIFY` 失敗時也會重新註冊並重試一次。兩處都先 `NIM_DELETE` 再 `NIM_ADD`，因為圖示還在時（例如 DPI 改變也會廣播）直接 `NIM_ADD` 會失敗。
+- **點系統匣圖示沒反應**：`NIN_SELECT`、`NIN_KEYSELECT` 與點通知一樣會喚起視窗。
+- **Dart 重複程式**：Android／Windows 共用 `MethodChannelNotificationDispatcher`；`createPlatformNotificationDispatcher()` 移到 `platform_notification_dispatcher.dart`。公開 API 不變。
+- **待注意**：原生部分沒有自動測試，只確認能編譯；圖示移除、重新啟動「Windows 檔案總管」後仍能通知、點圖示喚起視窗，已加進 `T3.10` 實機驗收項目。
+- **測試與驗證**：`dart format`、`flutter analyze` 0 問題、`flutter test` 1451/1451 全過（沿用既有通知測試，沒有新增）、`flutter build windows --debug` 成功。
+
 ## 2026-12-22 — 改由 Claude 開發：Sonnet 5.6 寫、Opus 5.6 審查並修改〔調整〕〔開發:Claude〕
 - 使用者決定最後階段的寫程式與審查都交給 Claude：Sonnet 5.6 寫程式，Opus 5.6 審查並同時修改。agy 的 Gemini 週額度要到 12-27 才重置，主線從 12-21 晚上起都在等。
 - `autopilot.ps1`：預設 `-Dev claude`，新增 `-ClaudeDevModel`（`claude-sonnet-5-6`）與 `-ClaudeModel`（`claude-opus-5-6`，審查與除錯），`-AgyReviewModel` 預設改為空（不再用 agy 審查）；Gemini 跨模型審查改成要加 `-GeminiReview` 才開。Claude 開發時的提示詞不再要求「盡量用完額度」。

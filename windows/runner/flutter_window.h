@@ -53,6 +53,10 @@ class FlutterWindow : public Win32Window {
 
   // Whether the tray notification icon is currently registered.
   bool notify_icon_added_ = false;
+  // Window the tray icon was registered with. Kept separately because
+  // Win32Window clears its handle before OnDestroy() runs on WM_DESTROY, and
+  // the shell can only find the icon by its original window.
+  HWND notify_icon_hwnd_ = nullptr;
   // Identifier of the most recently shown tray balloon notification.
   std::string active_notification_id_;
 
