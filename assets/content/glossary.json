@@ -1,0 +1,320 @@
+{
+  "formatVersion": 1,
+  "terms": [
+    {
+      "id": "seeing",
+      "term": { "zh_TW": "視寧度", "en": "Seeing" },
+      "definition": {
+        "zh_TW": "大氣擾動讓星像抖動、模糊的程度。視寧度好時，高倍下的行星邊緣清晰穩定；差時像隔著一層流水。它和天空透不透明是兩回事。",
+        "en": "How much turbulence in the air makes a star image shake and blur. In good seeing a planet stays sharp at high power; in poor seeing it looks as if seen through running water. It is a different thing from transparency."
+      },
+      "related": ["transparency"]
+    },
+    {
+      "id": "transparency",
+      "term": { "zh_TW": "透明度", "en": "Transparency" },
+      "definition": {
+        "zh_TW": "天空讓星光通過的程度。薄雲、濕氣和塵霾會降低透明度，看暗星雲和星系時影響最大。",
+        "en": "How much starlight gets through the sky. Thin cloud, humidity and haze reduce it, which hurts faint nebulae and galaxies most."
+      },
+      "related": ["seeing", "light-pollution"]
+    },
+    {
+      "id": "dark-adaptation",
+      "term": { "zh_TW": "暗適應", "en": "Dark adaptation" },
+      "definition": {
+        "zh_TW": "眼睛在黑暗中逐漸變敏感的過程。大部分效果需要 20 到 30 分鐘，看一次手機白光就會倒退很多。",
+        "en": "The eye slowly becoming more sensitive in the dark. Most of the gain takes 20 to 30 minutes, and one look at a white phone screen undoes much of it."
+      },
+      "related": ["red-light", "averted-vision"]
+    },
+    {
+      "id": "averted-vision",
+      "term": { "zh_TW": "眼角餘光法", "en": "Averted vision" },
+      "definition": {
+        "zh_TW": "看暗天體時，視線稍微偏向旁邊，用視網膜中對弱光較敏感的區域接收它。",
+        "en": "Looking slightly to one side of a faint object so its light falls on a part of the retina that is more sensitive in dim light."
+      },
+      "related": ["dark-adaptation"]
+    },
+    {
+      "id": "red-light",
+      "term": { "zh_TW": "紅光手電筒", "en": "Red torch" },
+      "definition": {
+        "zh_TW": "觀測時用的暗紅光。紅光對暗適應的干擾比白光小很多，但太亮一樣會破壞暗適應。",
+        "en": "A dim red light used while observing. It disturbs dark adaptation far less than white light, but a bright one still spoils it."
+      },
+      "related": ["dark-adaptation"]
+    },
+    {
+      "id": "magnitude",
+      "term": { "zh_TW": "星等", "en": "Magnitude" },
+      "definition": {
+        "zh_TW": "天體亮度的刻度，數字越小越亮。相差 5 等代表亮度相差 100 倍。星雲、星系的星等是整個面積加總的亮度，實際看起來比同星等的恆星淡。",
+        "en": "The brightness scale: smaller numbers are brighter, and 5 magnitudes is a factor of 100. A nebula's or galaxy's figure adds up its whole area, so it looks fainter than a star of the same magnitude."
+      },
+      "related": ["limiting-magnitude"]
+    },
+    {
+      "id": "limiting-magnitude",
+      "term": { "zh_TW": "極限星等", "en": "Limiting magnitude" },
+      "definition": {
+        "zh_TW": "在目前的天空和器材下，勉強看得到的最暗星等。",
+        "en": "The faintest magnitude you can just see with your equipment under the current sky."
+      },
+      "related": ["magnitude", "aperture", "light-pollution"]
+    },
+    {
+      "id": "light-pollution",
+      "term": { "zh_TW": "光害", "en": "Light pollution" },
+      "definition": {
+        "zh_TW": "路燈和建築燈光把夜空照亮，蓋過暗的天體。月光也有類似效果。",
+        "en": "Street and building lights brightening the night sky and drowning faint objects. Moonlight does something similar."
+      },
+      "related": ["bortle", "transparency"]
+    },
+    {
+      "id": "bortle",
+      "term": { "zh_TW": "波特爾暗空分級", "en": "Bortle scale" },
+      "definition": {
+        "zh_TW": "描述觀測地天空有多暗的九級分類，1 級最暗，9 級是市中心。",
+        "en": "A nine-step description of how dark a site is: class 1 is the darkest, class 9 is a city centre."
+      },
+      "related": ["light-pollution"]
+    },
+    {
+      "id": "aperture",
+      "term": { "zh_TW": "口徑", "en": "Aperture" },
+      "definition": {
+        "zh_TW": "望遠鏡或雙筒主鏡片（主鏡）的直徑。口徑越大，收的光越多，能分辨的細節也越細。",
+        "en": "The diameter of the main lens or mirror. A larger one gathers more light and can resolve finer detail."
+      },
+      "related": ["focal-ratio", "limiting-magnitude"]
+    },
+    {
+      "id": "focal-length",
+      "term": { "zh_TW": "焦距", "en": "Focal length" },
+      "definition": {
+        "zh_TW": "鏡片或鏡面把平行光聚到一點所需的距離，通常以 mm 標示。望遠鏡焦距越長，同一支目鏡的倍率越高、視野越窄。",
+        "en": "The distance over which a lens or mirror brings parallel light to a point, given in mm. With the same eyepiece, a longer telescope focal length means more power and a narrower view."
+      },
+      "related": ["magnification", "focal-ratio"]
+    },
+    {
+      "id": "focal-ratio",
+      "term": { "zh_TW": "焦比", "en": "Focal ratio" },
+      "definition": {
+        "zh_TW": "焦距除以口徑，寫成 f/5、f/10。拍攝時 f 數越小，延展天體在相同曝光時間內記錄得越亮。",
+        "en": "Focal length divided by aperture, written f/5 or f/10. In imaging, a smaller number records extended objects brighter in the same exposure time."
+      },
+      "related": ["aperture", "focal-length"]
+    },
+    {
+      "id": "magnification",
+      "term": { "zh_TW": "倍率", "en": "Magnification" },
+      "definition": {
+        "zh_TW": "望遠鏡焦距除以目鏡焦距。倍率高不代表看得清楚，先用低倍找目標。",
+        "en": "Telescope focal length divided by eyepiece focal length. More power does not mean a clearer view; find targets at low power first."
+      },
+      "related": ["focal-length", "exit-pupil", "field-of-view"]
+    },
+    {
+      "id": "exit-pupil",
+      "term": { "zh_TW": "出瞳", "en": "Exit pupil" },
+      "definition": {
+        "zh_TW": "從目鏡射出的光束直徑，等於口徑除以倍率。比眼睛瞳孔大的部分會浪費掉。",
+        "en": "The width of the light beam leaving the eyepiece: aperture divided by magnification. Whatever is wider than your pupil is wasted."
+      },
+      "related": ["magnification", "aperture"]
+    },
+    {
+      "id": "field-of-view",
+      "term": { "zh_TW": "視野", "en": "Field of view" },
+      "definition": {
+        "zh_TW": "一次能看到的天空範圍，用角度表示。滿月約 0.5°。",
+        "en": "The patch of sky visible at once, measured as an angle. The full Moon is about 0.5° across."
+      },
+      "related": ["magnification"]
+    },
+    {
+      "id": "finder",
+      "term": { "zh_TW": "尋星鏡", "en": "Finder" },
+      "definition": {
+        "zh_TW": "裝在主鏡筒上的小望遠鏡或紅點瞄準器，視野大，用來先把目標對準。要先和主鏡調到指向同一處。",
+        "en": "A small telescope or red-dot sight on the main tube with a wide view, used to aim first. It must be aligned with the main telescope."
+      },
+      "related": ["field-of-view", "star-hopping"]
+    },
+    {
+      "id": "collimation",
+      "term": { "zh_TW": "光軸校正", "en": "Collimation" },
+      "definition": {
+        "zh_TW": "把鏡片和鏡面調到同一條光軸上。反射鏡常需要做，沒校好時星點會歪斜、不銳利。",
+        "en": "Adjusting the optics to share one axis. Reflectors need it often; when it is off, stars look lopsided and soft."
+      },
+      "related": ["aperture"]
+    },
+    {
+      "id": "alt-az-mount",
+      "term": { "zh_TW": "經緯台", "en": "Alt-az mount" },
+      "definition": {
+        "zh_TW": "可以上下、左右轉動的腳架座，直覺好用。追蹤天體時兩個方向都要調。",
+        "en": "A mount that moves up-down and left-right. It is intuitive, but following an object needs both motions."
+      },
+      "related": ["equatorial-mount"]
+    },
+    {
+      "id": "equatorial-mount",
+      "term": { "zh_TW": "赤道儀", "en": "Equatorial mount" },
+      "definition": {
+        "zh_TW": "有一根轉軸對準天極的腳架座，只要繞那一軸轉動就能跟上天體。長時間曝光通常需要它。",
+        "en": "A mount with one axis pointed at the celestial pole, so turning that axis alone follows the sky. Long exposures usually need one."
+      },
+      "related": ["alt-az-mount", "polar-alignment"]
+    },
+    {
+      "id": "polar-alignment",
+      "term": { "zh_TW": "極軸校正", "en": "Polar alignment" },
+      "definition": {
+        "zh_TW": "把赤道儀的極軸對準天球極點。北半球在北極星附近，但不完全重合。",
+        "en": "Pointing an equatorial mount's polar axis at the celestial pole. In the north it is near Polaris, but not exactly on it."
+      },
+      "related": ["equatorial-mount"]
+    },
+    {
+      "id": "altitude",
+      "term": { "zh_TW": "仰角", "en": "Altitude" },
+      "definition": {
+        "zh_TW": "天體離地平線的角度，0° 在地平線，90° 在頭頂。越低，受大氣和光害影響越大。",
+        "en": "The angle of an object above the horizon: 0° on the horizon, 90° overhead. The lower it is, the more air and light pollution get in the way."
+      },
+      "related": ["azimuth", "zenith"]
+    },
+    {
+      "id": "azimuth",
+      "term": { "zh_TW": "方位角", "en": "Azimuth" },
+      "definition": {
+        "zh_TW": "從正北往東量的水平方向角：北 0°、東 90°、南 180°、西 270°。",
+        "en": "The horizontal direction measured from north through east: north 0°, east 90°, south 180°, west 270°."
+      },
+      "related": ["altitude"]
+    },
+    {
+      "id": "zenith",
+      "term": { "zh_TW": "天頂", "en": "Zenith" },
+      "definition": {
+        "zh_TW": "正頭頂的那一點。",
+        "en": "The point straight overhead."
+      },
+      "related": ["altitude", "meridian"]
+    },
+    {
+      "id": "meridian",
+      "term": { "zh_TW": "子午線", "en": "Meridian" },
+      "definition": {
+        "zh_TW": "從正北經過天頂到正南的弧線。天體通過它時大致位於當晚最高處。",
+        "en": "The line from due north through the zenith to due south. An object crossing it is about as high as it gets."
+      },
+      "related": ["zenith", "altitude"]
+    },
+    {
+      "id": "twilight",
+      "term": { "zh_TW": "曙暮光", "en": "Twilight" },
+      "definition": {
+        "zh_TW": "日出前、日落後天空仍有亮光的時段。太陽在地平線下超過 18° 後（天文曙暮光結束）天空才算全暗。",
+        "en": "The time before sunrise and after sunset when the sky is still lit. It is fully dark once the Sun is more than 18° below the horizon (end of astronomical twilight)."
+      },
+      "related": ["light-pollution"]
+    },
+    {
+      "id": "moon-phase",
+      "term": { "zh_TW": "月相", "en": "Moon phase" },
+      "definition": {
+        "zh_TW": "月球被照亮部分的形狀。滿月前後天空很亮，不適合看暗星雲；弦月時明暗交界處的坑洞最清楚。",
+        "en": "The shape of the lit part of the Moon. Around full Moon the sky is bright and poor for faint nebulae; near the quarters, craters along the shadow line show best."
+      },
+      "related": ["light-pollution"]
+    },
+    {
+      "id": "deep-sky-object",
+      "term": { "zh_TW": "深空天體", "en": "Deep-sky object" },
+      "definition": {
+        "zh_TW": "太陽系以外、不是單顆恆星的目標，例如星雲、星團、星系。",
+        "en": "A target beyond the solar system that is not a single star: nebulae, clusters and galaxies."
+      },
+      "related": ["messier", "nebula", "galaxy"]
+    },
+    {
+      "id": "messier",
+      "term": { "zh_TW": "梅西爾天體", "en": "Messier object" },
+      "definition": {
+        "zh_TW": "18 世紀法國天文學家 Messier 整理的 110 個天體清單，編號如 M42。多數用小型望遠鏡就看得到，適合入門。",
+        "en": "A list of 110 objects compiled by the 18th-century French astronomer Charles Messier, numbered like M42. Most show in a small telescope, so they make good first targets."
+      },
+      "related": ["deep-sky-object"]
+    },
+    {
+      "id": "nebula",
+      "term": { "zh_TW": "星雲", "en": "Nebula" },
+      "definition": {
+        "zh_TW": "太空中的氣體和塵埃雲，有的自己發光，有的反射星光，有的遮住背景光。",
+        "en": "A cloud of gas and dust in space. Some glow, some reflect starlight and some block the light behind them."
+      },
+      "related": ["deep-sky-object", "planetary-nebula"]
+    },
+    {
+      "id": "planetary-nebula",
+      "term": { "zh_TW": "行星狀星雲", "en": "Planetary nebula" },
+      "definition": {
+        "zh_TW": "老年恆星拋出的氣體殼層。名字來自小望遠鏡裡像行星的圓盤外觀，和行星無關。",
+        "en": "A shell of gas thrown off by an ageing star. The name comes from its planet-like disc in small telescopes; it has nothing to do with planets."
+      },
+      "related": ["nebula"]
+    },
+    {
+      "id": "galaxy",
+      "term": { "zh_TW": "星系", "en": "Galaxy" },
+      "definition": {
+        "zh_TW": "由大量恆星、氣體和暗物質組成的系統。我們的銀河就是其中一個。多數在目鏡裡只是淡淡的光斑。",
+        "en": "A system of huge numbers of stars, gas and dark matter; the Milky Way is one. Most look like faint smudges in an eyepiece."
+      },
+      "related": ["deep-sky-object"]
+    },
+    {
+      "id": "open-cluster",
+      "term": { "zh_TW": "疏散星團", "en": "Open cluster" },
+      "definition": {
+        "zh_TW": "同一團氣體雲中一起誕生、排列鬆散的一群恆星，例如昴宿星團。",
+        "en": "A loose group of stars born together from one gas cloud, such as the Pleiades."
+      },
+      "related": ["globular-cluster"]
+    },
+    {
+      "id": "globular-cluster",
+      "term": { "zh_TW": "球狀星團", "en": "Globular cluster" },
+      "definition": {
+        "zh_TW": "數萬到上百萬顆老恆星緊密聚成的球形星團。",
+        "en": "A tight ball of tens of thousands to millions of old stars."
+      },
+      "related": ["open-cluster"]
+    },
+    {
+      "id": "double-star",
+      "term": { "zh_TW": "雙星", "en": "Double star" },
+      "definition": {
+        "zh_TW": "看起來很靠近的兩顆星。有些真的互繞，有些只是方向相近。",
+        "en": "Two stars that appear very close. Some really orbit each other; others just lie in nearly the same direction."
+      },
+      "related": ["seeing"]
+    },
+    {
+      "id": "star-hopping",
+      "term": { "zh_TW": "星橋法", "en": "Star hopping" },
+      "definition": {
+        "zh_TW": "從認得的亮星出發，沿著星點排列一步步移到目標。",
+        "en": "Starting at a bright star you know and stepping along star patterns to reach the target."
+      },
+      "related": ["finder", "field-of-view"]
+    }
+  ]
+}

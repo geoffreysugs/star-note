@@ -1,10 +1,14 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/content/glossary.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/theme/red_light_filter.dart';
+import 'glossary_views.dart';
 import 'tutorial_markdown.dart';
 
 /// Callback invoked when the user taps an internal `tutorial:<id>` link.
@@ -386,6 +390,7 @@ class _TutorialInlineTextState extends State<TutorialInlineText> {
     final Palette p = sn.palette;
     final List<InlineSpanToken> tokens = parseInlineMarkdown(widget.source);
     final List<InlineSpan> spans = <InlineSpan>[];
+    final Glossary? glossary = GlossaryScope.maybeOf(context);
 
     for (final InlineSpanToken token in tokens) {
       switch (token.kind) {
@@ -429,6 +434,28 @@ class _TutorialInlineTextState extends State<TutorialInlineText> {
                 color: p.accent,
                 decoration: TextDecoration.underline,
                 decorationColor: p.accent,
+              ),
+              recognizer: recognizer,
+            ),
+          );
+        case InlineSpanKind.termLink:
+          final String? id = token.target;
+          if (glossary == null || id == null || glossary.byId(id) == null) {
+            spans.add(TextSpan(text: token.text));
+            break;
+          }
+          final TapGestureRecognizer recognizer = TapGestureRecognizer()
+            ..onTap = () => unawaited(showGlossaryTerm(context, glossary, id));
+          _recognizers.add(recognizer);
+          // Dotted underline: explains in place, unlike a page link.
+          spans.add(
+            TextSpan(
+              text: token.text,
+              style: widget.baseStyle.copyWith(
+                decoration: TextDecoration.underline,
+                decorationStyle: TextDecorationStyle.dotted,
+                decorationColor: p.accent,
+                decorationThickness: 2,
               ),
               recognizer: recognizer,
             ),

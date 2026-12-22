@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../../core/content/glossary.dart';
 import '../../core/content/tutorial.dart';
 import '../../core/content/tutorial_library.dart';
 
@@ -172,6 +173,12 @@ class TutorialsController extends ValueNotifier<TutorialsState> {
       _loadFuture = null;
     }
   }
+
+  Glossary? _glossary;
+
+  /// The bundled glossary, parsed once.
+  Future<Glossary> loadGlossary() async =>
+      _glossary ??= await Glossary.load(_contentReader);
 
   Future<String> loadDocument(String id, ContentLang lang) async {
     final String cacheKey = '$id:${lang.code}';

@@ -3760,6 +3760,34 @@
   "@tutorialsNavLabel": {
     "description": "Short navigation label for the tutorial centre."
   },
+  "glossaryTitle": "Glossary",
+  "@glossaryTitle": {
+    "description": "Title of the astronomy glossary screen and its entry row."
+  },
+  "glossaryEntrySummary": "Plain explanations of common observing words.",
+  "@glossaryEntrySummary": {
+    "description": "Subtitle of the glossary entry row in the tutorial centre."
+  },
+  "glossarySearchHint": "Search terms (English or Chinese)",
+  "@glossarySearchHint": {
+    "description": "Hint in the glossary search field."
+  },
+  "glossaryEmpty": "No matching terms.",
+  "@glossaryEmpty": {
+    "description": "Shown when the glossary search matches nothing."
+  },
+  "glossaryRelated": "Related",
+  "@glossaryRelated": {
+    "description": "Label before related glossary terms."
+  },
+  "glossaryClose": "Close",
+  "@glossaryClose": {
+    "description": "Button closing a glossary explanation dialog."
+  },
+  "glossaryLoadFailed": "Could not load the glossary.",
+  "@glossaryLoadFailed": {
+    "description": "Error when the bundled glossary cannot be read."
+  },
   "tutorialsPageTitle": "Tutorial centre",
   "@tutorialsPageTitle": {
     "description": "AppBar title for the tutorial centre screen."

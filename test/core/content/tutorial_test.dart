@@ -337,7 +337,7 @@ void main() {
         'cap/en.md:5: image needs alt text describing it',
         startsWith('cap/en.md:6: image "images/Missing.PNG" must be'),
         'cap/en.md:7: image "images/missing.png" does not exist',
-        'cap/en.md:8: link "http://example.com" must be https://… or tutorial:<id>',
+        'cap/en.md:8: link "http://example.com" must be https://…, tutorial:<id> or term:<id>',
         'cap/en.md:9: links to unknown tutorial "ghost"',
         'cap/en.md:10: link needs text',
         'cap/en.md: only one # heading (the title)',

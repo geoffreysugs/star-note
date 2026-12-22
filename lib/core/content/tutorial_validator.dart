@@ -137,6 +137,7 @@ final RegExp _imagePath = RegExp(
   required String markdown,
   required Set<String> knownIds,
   required bool Function(String relativePath) assetExists,
+  Set<String> knownTermIds = const <String>{},
 }) {
   final String where = '${entry.id}/${lang.code}.md';
   final List<String> problems = <String>[];
@@ -203,11 +204,16 @@ final RegExp _imagePath = RegExp(
         if (!knownIds.contains(id)) {
           problems.add('$at: links to unknown tutorial "$id"');
         }
+      } else if (target.startsWith('term:')) {
+        final String id = target.substring('term:'.length);
+        if (!knownTermIds.contains(id)) {
+          problems.add('$at: links to unknown glossary term "$id"');
+        }
       } else {
         final Uri? uri = Uri.tryParse(target);
         if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
           problems.add(
-            '$at: link "$target" must be https://… or tutorial:<id>',
+            '$at: link "$target" must be https://…, tutorial:<id> or term:<id>',
           );
         }
         if (text.trim().isEmpty) problems.add('$at: link needs text');

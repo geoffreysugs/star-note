@@ -2628,6 +2628,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tutorialsNavLabel => '教學';
 
   @override
+  String get glossaryTitle => '名詞小辭典';
+
+  @override
+  String get glossaryEntrySummary => '查看觀測常用名詞的解釋。';
+
+  @override
+  String get glossarySearchHint => '搜尋名詞（中文或英文）';
+
+  @override
+  String get glossaryEmpty => '沒有符合的名詞。';
+
+  @override
+  String get glossaryRelated => '相關名詞';
+
+  @override
+  String get glossaryClose => '關閉';
+
+  @override
+  String get glossaryLoadFailed => '無法載入名詞小辭典。';
+
+  @override
   String get tutorialsPageTitle => '教學中心';
 
   @override
@@ -8344,6 +8365,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tutorialsNavLabel => '教學';
+
+  @override
+  String get glossaryTitle => '名詞小辭典';
+
+  @override
+  String get glossaryEntrySummary => '查看觀測常用名詞的解釋。';
+
+  @override
+  String get glossarySearchHint => '搜尋名詞（中文或英文）';
+
+  @override
+  String get glossaryEmpty => '沒有符合的名詞。';
+
+  @override
+  String get glossaryRelated => '相關名詞';
+
+  @override
+  String get glossaryClose => '關閉';
+
+  @override
+  String get glossaryLoadFailed => '無法載入名詞小辭典。';
 
   @override
   String get tutorialsPageTitle => '教學中心';

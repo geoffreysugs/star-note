@@ -11,6 +11,7 @@ import '../../ui/theme/palette.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../shell/app_shell.dart';
+import 'glossary_page.dart';
 import 'tutorial_detail_page.dart';
 import 'tutorials_controller.dart';
 import 'tutorials_format.dart';
@@ -70,6 +71,14 @@ class _TutorialsPageState extends State<TutorialsPage> {
           linkOpener: widget.linkOpener,
           imageBuilder: widget.imageBuilder,
         ),
+      ),
+    );
+  }
+
+  void _openGlossary() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext _) => GlossaryPage(controller: _controller),
       ),
     );
   }
@@ -140,6 +149,7 @@ class _TutorialsPageState extends State<TutorialsPage> {
           final List<TutorialEntry> filtered = state.filtered(lang);
           final List<TutorialEntry> shortcuts = <TutorialEntry>[
             for (final String id in const <String>[
+              'first-observation',
               'm42-tonight',
               'troubleshooting-index',
               solarSafetyId,
@@ -175,6 +185,10 @@ class _TutorialsPageState extends State<TutorialsPage> {
                         lang: lang,
                         onOpenTutorial: _openTutorial,
                       ),
+                    ],
+                    if (!state.hasActiveFilters) ...<Widget>[
+                      const SizedBox(height: 12),
+                      _GlossaryEntryRow(onTap: _openGlossary),
                     ],
                     const SizedBox(height: 20),
                     Row(
@@ -256,6 +270,55 @@ class _TutorialsPageState extends State<TutorialsPage> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _GlossaryEntryRow extends StatelessWidget {
+  const _GlossaryEntryRow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Material(
+      color: p.surface,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: p.rule),
+        borderRadius: BorderRadius.circular(AppTheme.radius),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: const ValueKey<String>('tutorials-open-glossary'),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      l10n.glossaryTitle,
+                      style: text.titleSmall?.copyWith(color: p.text),
+                    ),
+                    Text(
+                      l10n.glossaryEntrySummary,
+                      style: text.bodySmall?.copyWith(color: p.muted),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 18, color: p.muted),
+            ],
+          ),
+        ),
       ),
     );
   }

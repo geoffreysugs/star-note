@@ -60,7 +60,9 @@ flutter:
     # Tutorial centre (docs/CONTENT_GUIDE.md). Flutter does not include
     # sub-folders, so every tutorial folder (and its images/) is listed here;
     # test/core/content/tutorial_assets_test.dart fails if one is missing.
+    - assets/content/glossary.json
     - assets/content/tutorials/
+    - assets/content/tutorials/first-observation/
     - assets/content/tutorials/solar-safety/
     - assets/content/tutorials/sharpcap-basics/
     - assets/content/tutorials/phd2-basics/

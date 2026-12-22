@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/content/glossary.dart';
 import 'package:star_note/core/content/tutorial.dart';
 import 'package:star_note/core/content/tutorial_library.dart';
 import 'package:star_note/core/content/tutorial_validator.dart';
@@ -28,6 +29,10 @@ void main() {
     final Set<String> ids = <String>{
       for (final TutorialEntry t in library.tutorials) t.id,
     };
+    final Glossary glossary = await Glossary.load(readFile);
+    final Set<String> termIds = <String>{
+      for (final GlossaryTerm g in glossary.terms) g.id,
+    };
     final List<String> problems = <String>[];
     for (final TutorialEntry t in library.tutorials) {
       final Map<ContentLang, DocumentOutline> outlines =
@@ -43,6 +48,7 @@ void main() {
           lang: lang,
           markdown: await file.readAsString(),
           knownIds: ids,
+          knownTermIds: termIds,
           assetExists: (String rel) =>
               File('$tutorialsRoot/${t.id}/$rel').existsSync(),
         );

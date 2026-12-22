@@ -2,6 +2,27 @@
   "formatVersion": 1,
   "tutorials": [
     {
+      "id": "first-observation",
+      "title": { "zh_TW": "第一次觀測", "en": "Your first night observing" },
+      "summary": {
+        "zh_TW": "第一次帶望遠鏡出門：架設、對好尋星鏡、對焦、讓眼睛適應黑暗，以及要注意的安全事項。",
+        "en": "Your first session with a telescope: set it up, align the finder, focus, let your eyes adapt to the dark, and stay safe."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 20,
+      "software": [],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://science.nasa.gov/skywatching/",
+          "title": { "zh_TW": "NASA：觀星指南", "en": "NASA: Skywatching" }
+        }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
       "id": "solar-safety",
       "title": { "zh_TW": "太陽觀測安全指南", "en": "Solar observing safety" },
       "summary": {

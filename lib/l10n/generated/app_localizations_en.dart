@@ -2738,6 +2738,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialsNavLabel => 'Tutorials';
 
   @override
+  String get glossaryTitle => 'Glossary';
+
+  @override
+  String get glossaryEntrySummary =>
+      'Plain explanations of common observing words.';
+
+  @override
+  String get glossarySearchHint => 'Search terms (English or Chinese)';
+
+  @override
+  String get glossaryEmpty => 'No matching terms.';
+
+  @override
+  String get glossaryRelated => 'Related';
+
+  @override
+  String get glossaryClose => 'Close';
+
+  @override
+  String get glossaryLoadFailed => 'Could not load the glossary.';
+
+  @override
   String get tutorialsPageTitle => 'Tutorial centre';
 
   @override

@@ -3,12 +3,14 @@ import 'dart:async' show unawaited;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/content/glossary.dart';
 import '../../core/content/tutorial.dart';
 import '../../core/content/tutorial_library.dart';
 import '../../core/update/external_link.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'glossary_views.dart';
 import 'tutorial_markdown.dart';
 import 'tutorial_markdown_view.dart';
 import 'tutorials_controller.dart';
@@ -112,7 +114,15 @@ class _TutorialDetailPageState extends State<TutorialDetailPage> {
       );
     }
     final String markdown = await _controller.loadDocument(entry.id, lang);
+    // Without a glossary the words stay plain text; the article still reads.
+    Glossary? glossary;
+    try {
+      glossary = await _controller.loadGlossary();
+    } on Object catch (e) {
+      debugPrint('glossary unavailable: $e');
+    }
     return _LoadedTutorial(
+      glossary: glossary,
       library: lib,
       entry: entry,
       lang: lang,
@@ -275,7 +285,10 @@ class _TutorialDetailPageState extends State<TutorialDetailPage> {
                 ),
               ],
               const SizedBox(height: 18),
-              _buildDocumentContent(loaded),
+              GlossaryScope(
+                glossary: loaded.glossary,
+                child: _buildDocumentContent(loaded),
+              ),
               if (entry.links.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 24),
                 _OfficialLinksPanel(
@@ -358,12 +371,14 @@ class _LoadedTutorial {
     required this.entry,
     required this.lang,
     required this.markdown,
+    this.glossary,
   });
 
   final TutorialLibrary library;
   final TutorialEntry entry;
   final ContentLang lang;
   final String markdown;
+  final Glossary? glossary;
 }
 
 class _TutorialHeaderLedger extends StatelessWidget {

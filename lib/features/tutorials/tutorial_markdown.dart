@@ -46,7 +46,15 @@ class TutorialBlock {
 }
 
 /// Inline Markdown span kinds supported by `docs/CONTENT_GUIDE.md` §3.
-enum InlineSpanKind { text, bold, italic, code, tutorialLink, externalLink }
+enum InlineSpanKind {
+  text,
+  bold,
+  italic,
+  code,
+  tutorialLink,
+  termLink,
+  externalLink,
+}
 
 /// One inline span inside a paragraph, list item, or quote.
 class InlineSpanToken {
@@ -55,7 +63,8 @@ class InlineSpanToken {
   final InlineSpanKind kind;
   final String text;
 
-  /// Tutorial id for [InlineSpanKind.tutorialLink], or `https://...` URL for
+  /// Tutorial id for [InlineSpanKind.tutorialLink], glossary id for
+  /// [InlineSpanKind.termLink], or `https://...` URL for
   /// [InlineSpanKind.externalLink].
   final String? target;
 }
@@ -386,6 +395,14 @@ List<InlineSpanToken> parseInlineMarkdown(String source) {
             kind: InlineSpanKind.tutorialLink,
             text: linkLabel,
             target: linkTarget.substring('tutorial:'.length),
+          ),
+        );
+      } else if (linkTarget.startsWith('term:')) {
+        tokens.add(
+          InlineSpanToken(
+            kind: InlineSpanKind.termLink,
+            text: linkLabel,
+            target: linkTarget.substring('term:'.length),
           ),
         );
       } else if (linkTarget.startsWith('https://')) {

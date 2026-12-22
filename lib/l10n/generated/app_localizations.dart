@@ -4883,6 +4883,48 @@ abstract class AppLocalizations {
   /// **'Tutorials'**
   String get tutorialsNavLabel;
 
+  /// Title of the astronomy glossary screen and its entry row.
+  ///
+  /// In en, this message translates to:
+  /// **'Glossary'**
+  String get glossaryTitle;
+
+  /// Subtitle of the glossary entry row in the tutorial centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain explanations of common observing words.'**
+  String get glossaryEntrySummary;
+
+  /// Hint in the glossary search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search terms (English or Chinese)'**
+  String get glossarySearchHint;
+
+  /// Shown when the glossary search matches nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching terms.'**
+  String get glossaryEmpty;
+
+  /// Label before related glossary terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Related'**
+  String get glossaryRelated;
+
+  /// Button closing a glossary explanation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get glossaryClose;
+
+  /// Error when the bundled glossary cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the glossary.'**
+  String get glossaryLoadFailed;
+
   /// AppBar title for the tutorial centre screen.
   ///
   /// In en, this message translates to:

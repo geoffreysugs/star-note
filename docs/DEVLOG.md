@@ -2,6 +2,14 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — T4.7 新手學習區
+- 名詞小辭典 `assets/content/glossary.json`（中英各一組解釋與相關詞；`lib/core/content/glossary.dart` 解析即驗證）。教學中心多一個「名詞小辭典」入口，可用中英文搜尋。
+- 教學內文新增 `[詞](term:<id>)` 語法：虛線黃銅底線，點了原地跳出解釋；驗證器檢查 id 存在。目前只有新的「第一次觀測」用到，舊教學未回頭標註。
+- 新教學 `first-observation`（架設、尋星鏡、對焦、暗適應、安全、出發前清單），列在現場快速入口第一個。
+- 審美檢查：只用黃銅強調色與細線表格版面，無裝飾元素；沿用主題色（紅光像素測試涵蓋含新入口列的教學中心，辭典頁與對話框沒有另做像素測試）；360dp＋145% 教學內頁與對話框無溢出。沒有在真的視窗上看過，1440px 未針對辭典頁另測。
+- 待注意：名詞解釋與 NASA 觀星連結由開發者撰寫／選定，未上網核對，請審查時看事實。
+- 驗證：`flutter analyze` 無警告；全套 `flutter test` 只有一項舊的篩選期望值失敗，更新後 `test/features/tutorials`、`test/core/content` 全過（全套未再重跑）。未跑 `flutter build windows`。
+
 ## 2026-12-22 — App 內可填自己的 Firebase 專案〔對話修正:Claude〕
 - 使用者決定：目前不做商用，需要 API 金鑰的功能由使用者自行填入，功能與填寫畫面一起做。盤點後只有兩項需要金鑰：Claude AI（已有填寫畫面）與 Firebase 帳號同步（原本只能手動放設定檔），這次補上後者。
 - 新增 `UserFirebaseConfigStore`（存系統安全儲存區）與 `FirebaseSettingsPage`（顯示 → 帳號 → Firebase 設定）：專案 ID、網路 API 金鑰、選填的 Google 登入兩欄；儲存後不再顯示金鑰；附建立步驟、開啟主控台、複製安全規則（`firebase/firestore.rules` 打包進 App）。
