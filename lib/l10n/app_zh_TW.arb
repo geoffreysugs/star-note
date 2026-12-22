@@ -1128,7 +1128,7 @@
   "remindersEclipseKindAnnular": "環食",
   "remindersEclipseKindPartial": "偏食",
   "remindersEclipseKindHybrid": "全環食",
-  "remindersRuleClearNewMoon": "今晚晴朗且接近新月",
+  "remindersRuleClearNewMoon": "今晚或明晚晴朗且接近新月",
   "remindersRuleClearNewMoonHint": "雲量 ≤ {cloud}%、月照度 ≤ {moon}%",
   "remindersRuleEventStarting": "天象開始前提醒",
   "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 {days} 天內）；太空站過境提前 10 分鐘",
@@ -1934,5 +1934,7 @@
   "marathonOrderNotTonight": "這一晚天黑時看不到",
   "marathonOrderSeenBefore": "以前看過",
   "marathonOrderLogged": "這一晚已記錄",
-  "marathonOrderHidden": "這一晚看不到"
+  "marathonOrderHidden": "這一晚看不到",
+  "remindersClearTomorrowTitle": "明晚天晴又沒什麼月光",
+  "remindersClearTomorrowSummary": "預報：雲量 {cloud}% · 月面照度 {moon}% · 約 {hours} 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。"
 }

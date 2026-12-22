@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart' show MethodCall;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +45,29 @@ final ObservingSite _taipei = ObservingSite(
   elevationM: 20,
   timeZoneId: 'Asia/Taipei',
 );
+
+/// An Open-Meteo answer with the same cloud cover for three days.
+String _openMeteo(DateTime now, double cloud) {
+  final DateTime first = DateTime.utc(now.year, now.month, now.day);
+  List<num> all(num v) => List<num>.filled(72, v);
+  return jsonEncode(<String, Object?>{
+    'latitude': 25.033,
+    'longitude': 121.565,
+    'hourly': <String, Object?>{
+      'time': <String>[
+        for (int i = 0; i < 72; i++)
+          first.add(Duration(hours: i)).toIso8601String().substring(0, 16),
+      ],
+      'cloud_cover': all(cloud),
+      'cloud_cover_low': all(cloud),
+      'cloud_cover_mid': all(0),
+      'cloud_cover_high': all(0),
+      'relative_humidity_2m': all(55),
+      'dew_point_2m': all(12),
+      'wind_speed_10m': all(8),
+    },
+  });
+}
 
 void main() {
   late DateTime now;
@@ -240,6 +265,64 @@ void main() {
         containsPair('isSolarSafety', false),
       ),
     );
+  });
+
+  test('compares with the forecast it saw last, across restarts', () async {
+    // The Tonight page shares this cache and may refresh it at any time.
+    final MemoryWeatherCacheStore cache = MemoryWeatherCacheStore();
+    final MemoryPreferenceStore preferences = MemoryPreferenceStore();
+    double cloud = 90;
+    OpenMeteoService service() => OpenMeteoService(
+      clock: () => now,
+      cacheStore: cache,
+      get: (Uri _, Map<String, String> _) async =>
+          (status: 200, body: _openMeteo(now, cloud)),
+    );
+    Future<ReminderMonitor> run() async {
+      final SiteController sites = SiteController(
+        MemorySiteStore(
+          SiteBook(sites: <ObservingSite>[_taipei], selectedId: _taipei.id),
+        ),
+      );
+      await sites.load();
+      final ReminderController reminders = ReminderController(
+        preferences: preferences,
+        notificationDispatcher: dispatcher,
+        clock: () => now,
+      );
+      await reminders.load();
+      await reminders.setSystemNotificationsEnabled(true);
+      await reminders.setClearNewMoonEnabled(false);
+      await reminders.setEventStartingEnabled(false);
+      final ReminderMonitor monitor = ReminderMonitor(
+        reminders: reminders,
+        sites: sites,
+        display: DisplayController(),
+        weather: service(),
+        scheduler: scheduler,
+        clock: () => now,
+      )..localizations = lookupAppLocalizations(const Locale('en'));
+      await monitor.refresh();
+      return monitor;
+    }
+
+    await run();
+    expect(dispatcher.shown, isEmpty);
+
+    // It clears, and the Tonight page fetches that first.
+    now = start.add(const Duration(hours: 2));
+    cloud = 5;
+    await service().fetch(
+      latitudeDeg: _taipei.latitudeDeg,
+      longitudeDeg: _taipei.longitudeDeg,
+    );
+    await run();
+    expect(dispatcher.shown.single.id, startsWith('weather-improving:'));
+
+    // Another start: still listed, not sent again.
+    final ReminderMonitor third = await run();
+    expect(third.reminders.items.single.id, dispatcher.shown.single.id);
+    expect(dispatcher.shown, hasLength(1));
   });
 
   test('station passes come from recent orbit data only', () {

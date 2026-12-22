@@ -25,6 +25,16 @@ abstract final class ReminderEngine {
       items.add(clearNewMoon);
     }
 
+    final ReminderItem? tomorrow = _evalClearTomorrow(
+      input,
+      settings,
+      dismissedIds,
+    );
+    // Both are keyed by the night's date: never two notices for one night.
+    if (tomorrow != null && tomorrow.id != clearNewMoon?.id) {
+      items.add(tomorrow);
+    }
+
     items.addAll(_evalEvents(input, settings, dismissedIds));
 
     final ReminderItem? improving = _evalWeatherImproving(
@@ -157,8 +167,7 @@ abstract final class ReminderEngine {
       return null;
     }
 
-    final String id =
-        'clear-new-moon:${input.siteId ?? 'default'}:${_utcDateKey(nightStart)}';
+    final String id = _clearNightId(input, nightStart);
     final DateTime leadAt = nightStart.subtract(settings.clearNewMoonLeadTime);
     final DateTime scheduledAt = leadAt.isBefore(input.nowUtc)
         ? input.nowUtc
@@ -178,6 +187,65 @@ abstract final class ReminderEngine {
       isDismissed: dismissedIds.contains(id),
     );
   }
+
+  /// The day-ahead version of [_evalClearNewMoon]. It shares the night's ID,
+  /// so a night announced today is not announced again tomorrow.
+  static ReminderItem? _evalClearTomorrow(
+    ReminderEvaluationInput input,
+    ReminderRuleSettings settings,
+    Set<String> dismissedIds,
+  ) {
+    final DateTime? nightStart = input.tomorrowStartUtc;
+    final DateTime? nightEnd = input.tomorrowEndUtc;
+    final DateTime? until = input.tomorrowNoticeUntilUtc;
+    final double? moonIllum = input.tomorrowMoonIlluminationPct;
+    final WeatherForecast? forecast = input.forecast;
+    if (!settings.clearNewMoonEnabled ||
+        nightStart == null ||
+        nightEnd == null ||
+        until == null ||
+        moonIllum == null ||
+        forecast == null ||
+        !input.nowUtc.isBefore(until) ||
+        moonIllum > settings.clearNewMoonMaxMoonIllumPct) {
+      return null;
+    }
+    final NightWeatherSummary? summary = WeatherConditions.summarizeNight(
+      forecast,
+      fromUtc: nightStart,
+      toUtc: nightEnd,
+    );
+    if (summary == null ||
+        summary.meanCloudPct > settings.clearNewMoonMaxCloudPct ||
+        summary.clearHours < settings.clearNewMoonMinClearHours) {
+      return null;
+    }
+    final String id = _clearNightId(input, nightStart);
+    // The same time of day as tonight's notice, one day earlier.
+    final DateTime leadAt = nightStart
+        .subtract(const Duration(days: 1))
+        .subtract(settings.clearNewMoonLeadTime);
+    return ReminderItem(
+      id: id,
+      kind: ReminderRuleKind.clearNewMoon,
+      scheduledAtUtc: leadAt.isBefore(input.nowUtc) ? input.nowUtc : leadAt,
+      siteId: input.siteId,
+      siteName: input.siteName,
+      windowStartUtc: nightStart,
+      windowEndUtc: nightEnd,
+      cloudPct: summary.meanCloudPct,
+      moonIllumPct: moonIllum,
+      clearHours: summary.clearHours,
+      isDismissed: dismissedIds.contains(id),
+      isTomorrow: true,
+      expiresAtUtc: until,
+    );
+  }
+
+  static String _clearNightId(
+    ReminderEvaluationInput input,
+    DateTime nightStart,
+  ) => 'clear-new-moon:${input.siteId ?? 'default'}:${_utcDateKey(nightStart)}';
 
   static List<ReminderItem> _evalEvents(
     ReminderEvaluationInput input,
@@ -261,6 +329,11 @@ abstract final class ReminderEngine {
       toUtc: nightEnd,
     );
     if (current == null || previous == null) {
+      return null;
+    }
+    // A stored forecast may end partway through the night; the average of
+    // what is left says nothing about the whole of it.
+    if (previous.sampleCount * 4 < current.sampleCount * 3) {
       return null;
     }
 

@@ -6890,7 +6890,7 @@ abstract class AppLocalizations {
   /// Toggle label for the clear new-moon rule.
   ///
   /// In en, this message translates to:
-  /// **'Clear night near new moon'**
+  /// **'Clear night near new moon, tonight or tomorrow'**
   String get remindersRuleClearNewMoon;
 
   /// Threshold hint for the clear new-moon rule.
@@ -11738,6 +11738,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not visible on this night'**
   String get marathonOrderHidden;
+
+  /// Title of the day-ahead clear night reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow night looks clear and moonless'**
+  String get remindersClearTomorrowTitle;
+
+  /// Day-ahead clear night reminder body.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast: cloud {cloud}% · Moon {moon}% · ~{hours} h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.'**
+  String remindersClearTomorrowSummary(String cloud, String moon, String hours);
 }
 
 class _AppLocalizationsDelegate

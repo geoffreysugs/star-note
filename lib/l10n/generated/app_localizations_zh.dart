@@ -3740,7 +3740,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚或明晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -6442,6 +6442,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get marathonOrderHidden => '這一晚看不到';
+
+  @override
+  String get remindersClearTomorrowTitle => '明晚天晴又沒什麼月光';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10179,7 +10191,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚或明晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -12881,4 +12893,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get marathonOrderHidden => '這一晚看不到';
+
+  @override
+  String get remindersClearTomorrowTitle => '明晚天晴又沒什麼月光';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
+  }
 }

@@ -594,7 +594,10 @@ String _permissionSubtitle(
 
 String _titleFor(AppLocalizations l10n, ReminderItem item) =>
     switch (item.kind) {
-      ReminderRuleKind.clearNewMoon => l10n.remindersClearNewMoonTitle,
+      ReminderRuleKind.clearNewMoon =>
+        item.isTomorrow
+            ? l10n.remindersClearTomorrowTitle
+            : l10n.remindersClearNewMoonTitle,
       ReminderRuleKind.weatherImproving => l10n.remindersWeatherImprovingTitle,
       ReminderRuleKind.eventStarting => _eventTitle(l10n, item.event),
     };
@@ -649,7 +652,10 @@ String? _summaryFor(
 ) {
   switch (item.kind) {
     case ReminderRuleKind.clearNewMoon:
-      return l10n.remindersClearNewMoonSummary(
+      final String Function(String, String, String) summary = item.isTomorrow
+          ? l10n.remindersClearTomorrowSummary
+          : l10n.remindersClearNewMoonSummary;
+      return summary(
         _num(item.cloudPct ?? 0),
         _num(item.moonIllumPct ?? 0),
         (item.clearHours ?? 0).toStringAsFixed(1),

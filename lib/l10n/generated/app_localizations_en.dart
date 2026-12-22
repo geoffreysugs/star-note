@@ -3953,7 +3953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersEclipseKindHybrid => 'Hybrid';
 
   @override
-  String get remindersRuleClearNewMoon => 'Clear night near new moon';
+  String get remindersRuleClearNewMoon =>
+      'Clear night near new moon, tonight or tomorrow';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -6815,4 +6816,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get marathonOrderHidden => 'Not visible on this night';
+
+  @override
+  String get remindersClearTomorrowTitle =>
+      'Tomorrow night looks clear and moonless';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return 'Forecast: cloud $cloud% · Moon $moon% · ~$hours h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.';
+  }
 }
