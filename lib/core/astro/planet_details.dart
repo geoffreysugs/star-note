@@ -221,9 +221,12 @@ double jupiterCentralMeridianII(DateTime time, Observer observer) {
 ///
 /// * Longitude: 87° (±0.5°) measured on 2026-05-08 20:16 UTC, Sharnbrook
 ///   Observatory, https://www.petergarbett.com/ (read 2026-12-22).
-/// * Drift: +1.75° per 30 days, the rate Sky & Telescope's transit calculator
-///   uses from JUPOS trends,
-///   https://skyandtelescope.org/observing/interactive-sky-watching-tools/transit-times-of-jupiters-great-red-spot/
+/// * Drift: +1.75° per 30 days, the rate reported for Sky & Telescope's transit
+///   calculator. Its page refused automated reading, so this was read from
+///   search results and from https://tools.davidastro.com/en/tools/jupiter-grs-transit-calculator
+///   (2026-12-22). The two measurements here (79° to 87°, 158 days) give
+///   +1.5°, and Project Pluto's table uses about +1.3°
+///   (https://projectpluto.com/grs_lon.txt).
 /// * Cross-check: BAA Jupiter Section report 2025/26 no.4 (JUPOS and ALPO-Japan
 ///   measurements) gives 79° on 2025-12-01,
 ///   https://britastro.org/wp-content/uploads/2025/12/Jup_2025dec_Report-no-4.pdf
