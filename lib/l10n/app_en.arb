@@ -8368,5 +8368,164 @@
   "mapSkyGlowFailed": "The light pollution data could not be loaded.",
   "@mapSkyGlowFailed": {
     "description": "Shown when the bundled grid cannot be read."
+  },
+  "aboutTitle": "About and licences",
+  "@aboutTitle": {
+    "description": "Title of the about page and its menu entry."
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "App version line.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutIntro": "Star Note is free and not for commercial use. It is built on the work below.",
+  "@aboutIntro": {
+    "description": "Introduction above the credits."
+  },
+  "aboutPackageLicences": "Licence texts for packages and fonts",
+  "@aboutPackageLicences": {
+    "description": "Button opening the Flutter licence page."
+  },
+  "aboutDataHeading": "Data included in the app",
+  "@aboutDataHeading": {
+    "description": "Credits section heading."
+  },
+  "aboutOnlineHeading": "Online services",
+  "@aboutOnlineHeading": {
+    "description": "Credits section heading."
+  },
+  "aboutSoftwareHeading": "Code and fonts",
+  "@aboutSoftwareHeading": {
+    "description": "Credits section heading."
+  },
+  "aboutLicence": "Licence: {licence}",
+  "@aboutLicence": {
+    "description": "Licence line of a credit.",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLicenceNotStated": "Licence: none on record. Credited here; see the provider for its terms.",
+  "@aboutLicenceNotStated": {
+    "description": "Licence line when no licence is recorded."
+  },
+  "aboutLinkFailed": "Could not open the browser. Go to {url}",
+  "@aboutLinkFailed": {
+    "description": "Shown when a credit link cannot be opened.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "creditOpenNgc": "Deep-sky catalogue (Messier, NGC, IC). Reformatted, filtered and given Chinese names; the result is shared under the same licence.",
+  "@creditOpenNgc": {
+    "description": "Credit note."
+  },
+  "creditHyg": "Bright stars and their spectral types. Reformatted, filtered and given Chinese names; shared under the same licence.",
+  "@creditHyg": {
+    "description": "Credit note."
+  },
+  "creditStellarium": "Some Chinese star names, from the Chinese sky culture, converted to Traditional Chinese.",
+  "@creditStellarium": {
+    "description": "Credit note."
+  },
+  "creditBsc": "Corrections to the spectral types of 24 stars.",
+  "@creditBsc": {
+    "description": "Credit note."
+  },
+  "creditWds": "Double stars, filtered from the catalogue maintained at the U.S. Naval Observatory. Used non-commercially.",
+  "@creditWds": {
+    "description": "Credit note."
+  },
+  "creditVsx": "Variable stars, filtered from the database operated at AAVSO. Used non-commercially.",
+  "@creditVsx": {
+    "description": "Credit note."
+  },
+  "creditVizier": "This research has made use of the VizieR catalogue access tool, which supplied the double and variable star extracts.",
+  "@creditVizier": {
+    "description": "Credit note."
+  },
+  "creditSkyGlow": "Light-pollution grid, reduced from 30 arc-seconds to 3 arc-minutes. Non-commercial use only.",
+  "@creditSkyGlow": {
+    "description": "Credit note."
+  },
+  "creditTimeZoneBoundaries": "Finds the time zone for coordinates. Boundaries are derived from OpenStreetMap, © OpenStreetMap contributors.",
+  "@creditTimeZoneBoundaries": {
+    "description": "Credit note."
+  },
+  "creditIana": "Time zone and daylight saving rules.",
+  "@creditIana": {
+    "description": "Credit note."
+  },
+  "creditImo": "Meteor shower parameters.",
+  "@creditImo": {
+    "description": "Credit note."
+  },
+  "creditHerschel": "The object list behind the Herschel 400 progress. Taken from Wikipedia tables and the League's printed manual.",
+  "@creditHerschel": {
+    "description": "Credit note."
+  },
+  "creditOsm": "Map tiles in the map picker. © OpenStreetMap contributors.",
+  "@creditOsm": {
+    "description": "Credit note."
+  },
+  "creditNominatim": "Place-name search. Place data © OpenStreetMap contributors.",
+  "@creditNominatim": {
+    "description": "Credit note."
+  },
+  "creditOpenMeteo": "Weather forecasts. Weather data by Open-Meteo.com.",
+  "@creditOpenMeteo": {
+    "description": "Credit note."
+  },
+  "creditNoaa": "Sunspot regions and solar X-ray flares.",
+  "@creditNoaa": {
+    "description": "Credit note."
+  },
+  "creditSdo": "Reference images of the Sun.",
+  "@creditSdo": {
+    "description": "Credit note."
+  },
+  "creditGong": "Hydrogen-alpha reference image of the Sun.",
+  "@creditGong": {
+    "description": "Credit note."
+  },
+  "creditCelesTrak": "Orbital elements for satellite passes.",
+  "@creditCelesTrak": {
+    "description": "Credit note."
+  },
+  "creditMpc": "Orbital elements of comets and asteroids.",
+  "@creditMpc": {
+    "description": "Credit note."
+  },
+  "creditClaude": "The optional AI guide, with your own key.",
+  "@creditClaude": {
+    "description": "Credit note."
+  },
+  "creditAstronomyEngine": "Positions of the Sun, Moon and planets, rise and set times.",
+  "@creditAstronomyEngine": {
+    "description": "Credit note."
+  },
+  "creditSgp4": "Method for predicting satellite positions, reimplemented in this app.",
+  "@creditSgp4": {
+    "description": "Credit note."
+  },
+  "creditFontFraunces": "Headings in Latin script.",
+  "@creditFontFraunces": {
+    "description": "Credit note."
+  },
+  "creditFontPlex": "Body text and figures.",
+  "@creditFontPlex": {
+    "description": "Credit note."
+  },
+  "creditFontNotoSerif": "Chinese headings.",
+  "@creditFontNotoSerif": {
+    "description": "Credit note."
   }
 }

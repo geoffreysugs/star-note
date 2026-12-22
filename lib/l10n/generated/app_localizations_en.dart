@@ -6232,4 +6232,134 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapSkyGlowFailed =>
       'The light pollution data could not be loaded.';
+
+  @override
+  String get aboutTitle => 'About and licences';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutIntro =>
+      'Star Note is free and not for commercial use. It is built on the work below.';
+
+  @override
+  String get aboutPackageLicences => 'Licence texts for packages and fonts';
+
+  @override
+  String get aboutDataHeading => 'Data included in the app';
+
+  @override
+  String get aboutOnlineHeading => 'Online services';
+
+  @override
+  String get aboutSoftwareHeading => 'Code and fonts';
+
+  @override
+  String aboutLicence(String licence) {
+    return 'Licence: $licence';
+  }
+
+  @override
+  String get aboutLicenceNotStated =>
+      'Licence: none on record. Credited here; see the provider for its terms.';
+
+  @override
+  String aboutLinkFailed(String url) {
+    return 'Could not open the browser. Go to $url';
+  }
+
+  @override
+  String get creditOpenNgc =>
+      'Deep-sky catalogue (Messier, NGC, IC). Reformatted, filtered and given Chinese names; the result is shared under the same licence.';
+
+  @override
+  String get creditHyg =>
+      'Bright stars and their spectral types. Reformatted, filtered and given Chinese names; shared under the same licence.';
+
+  @override
+  String get creditStellarium =>
+      'Some Chinese star names, from the Chinese sky culture, converted to Traditional Chinese.';
+
+  @override
+  String get creditBsc => 'Corrections to the spectral types of 24 stars.';
+
+  @override
+  String get creditWds =>
+      'Double stars, filtered from the catalogue maintained at the U.S. Naval Observatory. Used non-commercially.';
+
+  @override
+  String get creditVsx =>
+      'Variable stars, filtered from the database operated at AAVSO. Used non-commercially.';
+
+  @override
+  String get creditVizier =>
+      'This research has made use of the VizieR catalogue access tool, which supplied the double and variable star extracts.';
+
+  @override
+  String get creditSkyGlow =>
+      'Light-pollution grid, reduced from 30 arc-seconds to 3 arc-minutes. Non-commercial use only.';
+
+  @override
+  String get creditTimeZoneBoundaries =>
+      'Finds the time zone for coordinates. Boundaries are derived from OpenStreetMap, © OpenStreetMap contributors.';
+
+  @override
+  String get creditIana => 'Time zone and daylight saving rules.';
+
+  @override
+  String get creditImo => 'Meteor shower parameters.';
+
+  @override
+  String get creditHerschel =>
+      'The object list behind the Herschel 400 progress. Taken from Wikipedia tables and the League\'s printed manual.';
+
+  @override
+  String get creditOsm =>
+      'Map tiles in the map picker. © OpenStreetMap contributors.';
+
+  @override
+  String get creditNominatim =>
+      'Place-name search. Place data © OpenStreetMap contributors.';
+
+  @override
+  String get creditOpenMeteo =>
+      'Weather forecasts. Weather data by Open-Meteo.com.';
+
+  @override
+  String get creditNoaa => 'Sunspot regions and solar X-ray flares.';
+
+  @override
+  String get creditSdo => 'Reference images of the Sun.';
+
+  @override
+  String get creditGong => 'Hydrogen-alpha reference image of the Sun.';
+
+  @override
+  String get creditCelesTrak => 'Orbital elements for satellite passes.';
+
+  @override
+  String get creditMpc => 'Orbital elements of comets and asteroids.';
+
+  @override
+  String get creditClaude => 'The optional AI guide, with your own key.';
+
+  @override
+  String get creditAstronomyEngine =>
+      'Positions of the Sun, Moon and planets, rise and set times.';
+
+  @override
+  String get creditSgp4 =>
+      'Method for predicting satellite positions, reimplemented in this app.';
+
+  @override
+  String get creditFontFraunces => 'Headings in Latin script.';
+
+  @override
+  String get creditFontPlex => 'Body text and figures.';
+
+  @override
+  String get creditFontNotoSerif => 'Chinese headings.';
 }

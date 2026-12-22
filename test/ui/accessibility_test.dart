@@ -34,6 +34,7 @@ import 'package:star_note/features/notify/reminder_center_page.dart';
 import 'package:star_note/features/notify/reminder_controller.dart';
 import 'package:star_note/features/privacy/privacy_controller.dart';
 import 'package:star_note/features/privacy/privacy_page.dart';
+import 'package:star_note/features/settings/about_page.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/display_page.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
@@ -385,6 +386,7 @@ void main() {
           ),
           (name: 'PrivacyPage', page: const PrivacyPage(), solar: b.solarReady),
           (name: 'DisplayPage', page: const DisplayPage(), solar: b.solarReady),
+          (name: 'AboutPage', page: const AboutPage(), solar: b.solarReady),
           (
             name: 'LocationsPage',
             page: LocationsPage(now: _fixedNow),
