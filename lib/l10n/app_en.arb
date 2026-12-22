@@ -9353,5 +9353,9 @@
         "type": "String"
       }
     }
+  },
+  "glossaryExplainHint": "Explain this term",
+  "@glossaryExplainHint": {
+    "description": "Screen-reader hint on a tappable term"
   }
 }

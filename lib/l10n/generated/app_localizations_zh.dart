@@ -6494,6 +6494,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String starColourPrimaryOnly(String colour) {
     return '主星$colour；星表沒有伴星顏色';
   }
+
+  @override
+  String get glossaryExplainHint => '查看名詞解釋';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12985,4 +12988,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String starColourPrimaryOnly(String colour) {
     return '主星$colour；星表沒有伴星顏色';
   }
+
+  @override
+  String get glossaryExplainHint => '查看名詞解釋';
 }

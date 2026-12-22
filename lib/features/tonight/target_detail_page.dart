@@ -25,6 +25,7 @@ import '../imaging/fov_simulator_page.dart';
 import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import '../starhop/star_hop_page.dart';
+import '../tutorials/glossary_text.dart';
 import '../tutorials/target_how_to_image_panel.dart';
 import 'difficulty_badge.dart';
 import 'planet_moon_section.dart';
@@ -1342,7 +1343,15 @@ class _LedgerSection extends StatelessWidget {
               in rows) ...<Widget>[
             Divider(height: AppTheme.hairline, color: p.rule),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              // A tappable term is already tall enough to need no padding.
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical:
+                    glossaryIdFor(row.label, AppLocalizations.of(context)) ==
+                        null
+                    ? 9
+                    : 0,
+              ),
               child: _KeyValueRow(
                 label: row.label,
                 value: row.value,
@@ -1385,7 +1394,10 @@ class _KeyValueRow extends StatelessWidget {
       children: <Widget>[
         ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 108, maxWidth: 150),
-          child: Text(label, style: text.bodySmall?.copyWith(color: p.muted)),
+          child: GlossaryText(
+            label,
+            style: text.bodySmall?.copyWith(color: p.muted),
+          ),
         ),
         const SizedBox(width: 12),
         Expanded(

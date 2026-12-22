@@ -315,6 +315,96 @@
         "en": "Starting at a bright star you know and stepping along star patterns to reach the target."
       },
       "related": ["finder", "field-of-view"]
+    },
+    {
+      "id": "airmass",
+      "term": { "zh_TW": "大氣質量", "en": "Air mass" },
+      "definition": {
+        "zh_TW": "星光穿過的大氣厚度，以天頂方向為 1。高度 30 度時約是 2；數字越大，星光越暗、越紅，也越不穩定。",
+        "en": "How much air the light passes through, counted as 1 straight overhead. At 30 degrees altitude it is about 2; the larger it is, the dimmer, redder and shakier the star."
+      },
+      "related": ["altitude", "seeing"]
+    },
+    {
+      "id": "surface-brightness",
+      "term": { "zh_TW": "表面亮度", "en": "Surface brightness" },
+      "definition": {
+        "zh_TW": "面狀天體平均每一小塊天空有多亮，單位是星等每平方角秒，數字越大越暗。兩個總星等相同的星系，面積大的那個比較難看到。",
+        "en": "How bright an extended object is per patch of sky on average, in magnitudes per square arcsecond; a larger number is fainter. Of two galaxies with the same total magnitude, the bigger one is harder to see."
+      },
+      "related": ["magnitude", "light-pollution"]
+    },
+    {
+      "id": "position-angle",
+      "term": { "zh_TW": "方位角（雙星）", "en": "Position angle" },
+      "definition": {
+        "zh_TW": "伴星相對主星的方向，從北起向東量：0 度在北，90 度在東。它和地平座標的方位角不是同一件事。",
+        "en": "The direction of the companion from the main star, measured from north through east: 0 degrees is north, 90 is east. It is not the same as azimuth."
+      },
+      "related": ["double-star", "azimuth"]
+    },
+    {
+      "id": "angular-separation",
+      "term": { "zh_TW": "角距", "en": "Angular separation" },
+      "definition": {
+        "zh_TW": "天上兩個目標之間的夾角。滿月的視直徑約半度；雙星常用角秒表示，1 度等於 3600 角秒。",
+        "en": "The angle between two things on the sky. The full Moon is about half a degree across; double stars are given in arcseconds, and 1 degree is 3600 arcseconds."
+      },
+      "related": ["double-star"]
+    },
+    {
+      "id": "apparent-diameter",
+      "term": { "zh_TW": "視直徑", "en": "Apparent diameter" },
+      "definition": {
+        "zh_TW": "天體在天上看起來有多大，用角度表示。行星通常只有幾角秒到幾十角秒，離地球越近看起來越大。",
+        "en": "How large an object looks on the sky, given as an angle. Planets are usually a few to a few tens of arcseconds, and look larger when closer to Earth."
+      },
+      "related": ["angular-separation", "magnification"]
+    },
+    {
+      "id": "spectral-type",
+      "term": { "zh_TW": "光譜型", "en": "Spectral type" },
+      "definition": {
+        "zh_TW": "依光譜特徵替恆星分類，常見順序是 O B A F G K M，由熱到冷，顏色大致由藍到紅。後面的數字和羅馬數字是更細的溫度與光度分級。",
+        "en": "A class given to a star from its spectrum. The usual order O B A F G K M runs from hot to cool, roughly blue to red. The digit and Roman numeral that follow refine temperature and luminosity."
+      },
+      "related": ["color-index"]
+    },
+    {
+      "id": "color-index",
+      "term": { "zh_TW": "色指數", "en": "Colour index" },
+      "definition": {
+        "zh_TW": "同一顆星在藍色濾鏡與黃綠色濾鏡下的星等差（B−V）。數值小或負的偏藍，數值大的偏紅。",
+        "en": "The difference in a star’s magnitude through a blue and a yellow-green filter (B−V). Small or negative values are bluish, large values reddish."
+      },
+      "related": ["spectral-type", "magnitude"]
+    },
+    {
+      "id": "sunspot",
+      "term": { "zh_TW": "太陽黑子", "en": "Sunspot" },
+      "definition": {
+        "zh_TW": "太陽表面磁場很強、溫度較低而顯得暗的區域。只能透過合格的太陽濾鏡或投影法觀察，絕不可直接看太陽。",
+        "en": "A darker, cooler patch on the Sun where the magnetic field is strong. View it only through a certified solar filter or by projection; never look straight at the Sun."
+      },
+      "related": ["solar-filter"]
+    },
+    {
+      "id": "solar-flare",
+      "term": { "zh_TW": "太陽閃焰", "en": "Solar flare" },
+      "definition": {
+        "zh_TW": "太陽表面短時間的劇烈能量釋放，依 X 射線強度分為 A、B、C、M、X 級，每一級大約是前一級的十倍。",
+        "en": "A sudden release of energy on the Sun, classed A, B, C, M and X by X-ray strength, each about ten times the one before."
+      },
+      "related": ["sunspot"]
+    },
+    {
+      "id": "solar-filter",
+      "term": { "zh_TW": "太陽濾鏡", "en": "Solar filter" },
+      "definition": {
+        "zh_TW": "裝在望遠鏡或鏡頭最前端、把陽光減到安全程度的合格濾鏡。裝在目鏡端的濾鏡會破裂，不可使用；使用前要檢查有沒有破洞或刮傷。",
+        "en": "A certified filter fitted over the front of the telescope or lens that cuts sunlight to a safe level. Eyepiece filters can crack and must not be used; check for holes and scratches every time."
+      },
+      "related": ["sunspot", "aperture"]
     }
   ]
 }

@@ -11834,6 +11834,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'brighter star {colour}; no catalogue colour for the other'**
   String starColourPrimaryOnly(String colour);
+
+  /// Screen-reader hint on a tappable term
+  ///
+  /// In en, this message translates to:
+  /// **'Explain this term'**
+  String get glossaryExplainHint;
 }
 
 class _AppLocalizationsDelegate

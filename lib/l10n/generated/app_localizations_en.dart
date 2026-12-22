@@ -6872,4 +6872,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String starColourPrimaryOnly(String colour) {
     return 'brighter star $colour; no catalogue colour for the other';
   }
+
+  @override
+  String get glossaryExplainHint => 'Explain this term';
 }

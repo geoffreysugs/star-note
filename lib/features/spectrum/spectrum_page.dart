@@ -22,6 +22,7 @@ import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../shell/app_shell.dart';
 import '../tonight/tonight_format.dart';
+import '../tutorials/glossary_text.dart';
 import 'reference_spectrum_chart.dart';
 import 'spectrum_controller.dart';
 import 'spectrum_detail_page.dart';
@@ -809,7 +810,7 @@ class _MetricCell extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text(label, style: TextStyle(fontSize: 11, color: p.muted)),
+        GlossaryText(label, style: TextStyle(fontSize: 11, color: p.muted)),
         const SizedBox(height: 2),
         Text(
           value,

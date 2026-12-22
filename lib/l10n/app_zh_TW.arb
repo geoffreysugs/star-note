@@ -1950,5 +1950,6 @@
   "starColourOrange": "橙色",
   "starColourRed": "橙紅色",
   "starColourPair": "{primary}配{companion}",
-  "starColourPrimaryOnly": "主星{colour}；星表沒有伴星顏色"
+  "starColourPrimaryOnly": "主星{colour}；星表沒有伴星顏色",
+  "glossaryExplainHint": "查看名詞解釋"
 }

@@ -6,6 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/timeline/timeline.dart';
+import '../tutorials/glossary_text.dart';
 import 'tonight_format.dart';
 
 /// Editorial summary panel at the top of the Tonight screen:
@@ -330,7 +331,7 @@ class _MetricCell extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(label, style: text.labelSmall?.copyWith(color: p.muted)),
+          GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
           const SizedBox(height: 4),
           Text(
             value,
@@ -672,6 +673,19 @@ class _WeatherFigure extends StatelessWidget {
     final StarNoteTheme sn = StarNoteTheme.of(context);
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
+    final TextStyle valueStyle = sn
+        .figures(size: 12)
+        .copyWith(color: highlightSignal ? p.signal : p.text);
+    if (glossaryIdFor(label, AppLocalizations.of(context)) != null) {
+      return Wrap(
+        spacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
+          Text(value, style: valueStyle),
+        ],
+      );
+    }
     return Text.rich(
       TextSpan(
         children: <InlineSpan>[
@@ -679,12 +693,7 @@ class _WeatherFigure extends StatelessWidget {
             text: '$label ',
             style: text.labelSmall?.copyWith(color: p.muted),
           ),
-          TextSpan(
-            text: value,
-            style: sn
-                .figures(size: 12)
-                .copyWith(color: highlightSignal ? p.signal : p.text),
-          ),
+          TextSpan(text: value, style: valueStyle),
         ],
       ),
     );
