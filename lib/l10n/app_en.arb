@@ -9306,5 +9306,204 @@
   "siteDiscardBody": "The location you filled in has not been saved.",
   "@siteDiscardBody": {
     "description": "Asked when leaving the site editor with unsaved input."
+  },
+  "exposureHeading": "Exposure starting points",
+  "@exposureHeading": {
+    "description": "Exposure advice"
+  },
+  "exposureSingle": "Single exposure",
+  "@exposureSingle": {
+    "description": "Exposure advice"
+  },
+  "exposureFrames": "Number of frames",
+  "@exposureFrames": {
+    "description": "Exposure advice"
+  },
+  "exposureTotal": "Total time",
+  "@exposureTotal": {
+    "description": "Exposure advice"
+  },
+  "exposureUntracked": "Longest without tracking",
+  "@exposureUntracked": {
+    "description": "Exposure advice"
+  },
+  "exposureSeconds": "{seconds} s",
+  "@exposureSeconds": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "exposureCount": "{count}",
+  "@exposureCount": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureMinutes": "about {minutes} min",
+  "@exposureMinutes": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureBasis": "For {equipment} · Bortle {bortle} · {tracking}",
+  "@exposureBasis": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      },
+      "bortle": {
+        "type": "int"
+      },
+      "tracking": {
+        "type": "String"
+      }
+    }
+  },
+  "exposureTrackingNone": "no tracking",
+  "@exposureTrackingNone": {
+    "description": "Exposure advice"
+  },
+  "exposureTrackingEq": "equatorial mount, unguided",
+  "@exposureTrackingEq": {
+    "description": "Exposure advice"
+  },
+  "exposureTrackingGuided": "equatorial mount, guided",
+  "@exposureTrackingGuided": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitTrails": "Longer and the stars become trails.",
+  "@exposureLimitTrails": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitDrift": "Longer and tracking error may show without guiding.",
+  "@exposureLimitDrift": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitSky": "Longer mostly brightens the sky background.",
+  "@exposureLimitSky": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitFilter": "Your narrowband filter darkens the sky, so frames can be longer.",
+  "@exposureLimitFilter": {
+    "description": "Exposure advice"
+  },
+  "exposureStartingNote": "These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.",
+  "@exposureStartingNote": {
+    "description": "Exposure advice"
+  },
+  "exposureAddCamera": "To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.",
+  "@exposureAddCamera": {
+    "description": "Exposure advice"
+  },
+  "exposureVideoNote": "Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.",
+  "@exposureVideoNote": {
+    "description": "Exposure advice"
+  },
+  "exposureStarNote": "A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.",
+  "@exposureStarNote": {
+    "description": "Exposure advice"
+  },
+  "exposureMilkyWayHeading": "Wide-field exposure starting points",
+  "@exposureMilkyWayHeading": {
+    "description": "Exposure advice"
+  },
+  "exposureMilkyWayExample": "{focal} mm f/{ratio} (example lens)",
+  "@exposureMilkyWayExample": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "focal": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "targetDetailApparentDiameter": "Apparent diameter",
+  "@targetDetailApparentDiameter": {
+    "description": "Target detail"
+  },
+  "targetDetailPhaseLit": "Phase (lit)",
+  "@targetDetailPhaseLit": {
+    "description": "Target detail"
+  },
+  "targetDetailMoonSeparation": "From the Moon",
+  "@targetDetailMoonSeparation": {
+    "description": "Target detail"
+  },
+  "targetDetailColour": "Colour",
+  "@targetDetailColour": {
+    "description": "Target detail"
+  },
+  "targetDetailColourIndex": "Colour index B−V",
+  "@targetDetailColourIndex": {
+    "description": "Target detail"
+  },
+  "targetDetailColourContrast": "Colour contrast",
+  "@targetDetailColourContrast": {
+    "description": "Target detail"
+  },
+  "starColourBlue": "blue",
+  "@starColourBlue": {
+    "description": "Target detail"
+  },
+  "starColourBlueWhite": "blue-white",
+  "@starColourBlueWhite": {
+    "description": "Target detail"
+  },
+  "starColourWhite": "white",
+  "@starColourWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellowWhite": "yellow-white",
+  "@starColourYellowWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellow": "yellow",
+  "@starColourYellow": {
+    "description": "Target detail"
+  },
+  "starColourOrange": "orange",
+  "@starColourOrange": {
+    "description": "Target detail"
+  },
+  "starColourRed": "orange-red",
+  "@starColourRed": {
+    "description": "Target detail"
+  },
+  "starColourPair": "{primary} and {companion}",
+  "@starColourPair": {
+    "description": "Target detail",
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "companion": {
+        "type": "String"
+      }
+    }
+  },
+  "starColourPrimaryOnly": "brighter star {colour}; no catalogue colour for the other",
+  "@starColourPrimaryOnly": {
+    "description": "Target detail",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "glossaryExplainHint": "Explain this term",
+  "@glossaryExplainHint": {
+    "description": "Screen-reader hint on a tappable term"
   }
 }

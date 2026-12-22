@@ -11792,6 +11792,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The location you filled in has not been saved.'**
   String get siteDiscardBody;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure starting points'**
+  String get exposureHeading;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Single exposure'**
+  String get exposureSingle;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Number of frames'**
+  String get exposureFrames;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get exposureTotal;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longest without tracking'**
+  String get exposureUntracked;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String exposureSeconds(String seconds);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String exposureCount(int count);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'about {minutes} min'**
+  String exposureMinutes(int minutes);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'For {equipment} · Bortle {bortle} · {tracking}'**
+  String exposureBasis(String equipment, int bortle, String tracking);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'no tracking'**
+  String get exposureTrackingNone;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'equatorial mount, unguided'**
+  String get exposureTrackingEq;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'equatorial mount, guided'**
+  String get exposureTrackingGuided;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer and the stars become trails.'**
+  String get exposureLimitTrails;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer and tracking error may show without guiding.'**
+  String get exposureLimitDrift;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer mostly brightens the sky background.'**
+  String get exposureLimitSky;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Your narrowband filter darkens the sky, so frames can be longer.'**
+  String get exposureLimitFilter;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.'**
+  String get exposureStartingNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.'**
+  String get exposureAddCamera;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.'**
+  String get exposureVideoNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.'**
+  String get exposureStarNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Wide-field exposure starting points'**
+  String get exposureMilkyWayHeading;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{focal} mm f/{ratio} (example lens)'**
+  String exposureMilkyWayExample(String focal, String ratio);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Apparent diameter'**
+  String get targetDetailApparentDiameter;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Phase (lit)'**
+  String get targetDetailPhaseLit;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'From the Moon'**
+  String get targetDetailMoonSeparation;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get targetDetailColour;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour index B−V'**
+  String get targetDetailColourIndex;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour contrast'**
+  String get targetDetailColourContrast;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue'**
+  String get starColourBlue;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue-white'**
+  String get starColourBlueWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'white'**
+  String get starColourWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow-white'**
+  String get starColourYellowWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow'**
+  String get starColourYellow;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange'**
+  String get starColourOrange;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange-red'**
+  String get starColourRed;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'{primary} and {companion}'**
+  String starColourPair(String primary, String companion);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'brighter star {colour}; no catalogue colour for the other'**
+  String starColourPrimaryOnly(String colour);
+
+  /// Screen-reader hint on a tappable term
+  ///
+  /// In en, this message translates to:
+  /// **'Explain this term'**
+  String get glossaryExplainHint;
 }
 
 class _AppLocalizationsDelegate

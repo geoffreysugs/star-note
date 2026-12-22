@@ -18,6 +18,7 @@ class DoublePair {
     this.component,
     this.positionAngleDeg,
     this.year,
+    this.spectralType,
   });
 
   factory DoublePair.fromRow(DoubleStarRow row) => DoublePair(
@@ -28,6 +29,7 @@ class DoublePair {
     separationArcsec: row.sep,
     positionAngleDeg: row.pa,
     year: row.year,
+    spectralType: row.sp,
   );
 
   /// Discoverer code, e.g. `STF 205`.
@@ -44,6 +46,9 @@ class DoublePair {
 
   /// Year of the measurement.
   final int? year;
+
+  /// WDS spectral type; names both components only when written `A+B`.
+  final String? spectralType;
 
   double get deltaMagnitude => (mag2 - mag1).abs();
 }

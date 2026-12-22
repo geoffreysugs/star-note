@@ -27,6 +27,7 @@ import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../shell/app_shell.dart';
 import '../tonight/tonight_format.dart';
+import '../tutorials/glossary_text.dart';
 import 'solar_altitude_chart.dart';
 import 'solar_controller.dart';
 import 'solar_format.dart';
@@ -822,7 +823,7 @@ class _FilterGateAndTargetsPanel extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
+                GlossaryText(
                   l10n.solarActiveFiltersLabel,
                   style: text.labelSmall?.copyWith(color: p.muted),
                 ),
@@ -1611,7 +1612,7 @@ class _MetricCell extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(label, style: text.labelSmall?.copyWith(color: p.muted)),
+          GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
           const SizedBox(height: 4),
           Text(
             value,

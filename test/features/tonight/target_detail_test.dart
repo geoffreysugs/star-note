@@ -146,6 +146,10 @@ void main() {
       expect(find.textContaining('Emission nebula'), findsOneWidget);
 
       // Tap M42 row -> opens TargetDetailPage and selects target.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(
         find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
       );

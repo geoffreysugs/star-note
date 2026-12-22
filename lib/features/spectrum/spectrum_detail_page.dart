@@ -22,6 +22,7 @@ import '../journal/journal_log_button.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../tonight/tonight_format.dart';
+import '../tutorials/glossary_text.dart';
 import 'reference_spectrum_chart.dart';
 import 'spectrum_format.dart';
 
@@ -684,7 +685,7 @@ class _LedgerRows extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 flex: 2,
-                child: Text(
+                child: GlossaryText(
                   rows[i].$1,
                   style: tt.bodySmall?.copyWith(color: p.muted),
                 ),
