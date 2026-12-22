@@ -811,7 +811,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tonightSetupPromptBody =>
-      '設定地點與器材後，Star Note就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
+      '設定地點與器材後，Star Note 就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
 
   @override
   String get tonightDefaultEquipment => '肉眼（預設）';
@@ -2202,7 +2202,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateDialogNoNotes => '此版本未附帶更新說明。';
 
   @override
-  String get updateDialogSafetyNote => 'Star Note僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
+  String get updateDialogSafetyNote => 'Star Note 僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
 
   @override
   String get updateOpenDownload => '開啟下載頁';
@@ -6683,7 +6683,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightSetupPromptBody =>
-      '設定地點與器材後，Star Note就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
+      '設定地點與器材後，Star Note 就能計算晨昏蒙影、光害等級，並只列出你的設備看得到的目標。';
 
   @override
   String get tonightDefaultEquipment => '肉眼（預設）';
@@ -8074,7 +8074,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get updateDialogNoNotes => '此版本未附帶更新說明。';
 
   @override
-  String get updateDialogSafetyNote => 'Star Note僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
+  String get updateDialogSafetyNote => 'Star Note 僅提供外部下載頁面連結，不會自動下載或執行任何檔案。';
 
   @override
   String get updateOpenDownload => '開啟下載頁';

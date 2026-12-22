@@ -187,6 +187,36 @@ void main() {
     },
   );
 
+  testWidgets('Failed link message offers a copy action and then goes away', (
+    WidgetTester tester,
+  ) async {
+    final TutorialsController controller = TutorialsController(
+      contentReader: _diskReader,
+    );
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      _wrapApp(
+        home: TutorialDetailPage(
+          tutorialId: 'sharpcap-basics',
+          controller: controller,
+          linkOpener: ExternalLinkOpener(
+            customLauncher: (Uri uri) async => false,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('SharpCap 官方下載頁'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('SharpCap 官方下載頁'));
+    await tester.pumpAndSettle();
+    expect(find.text('複製網址'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('複製網址'), findsNothing);
+  });
+
   testWidgets(
     'Workflow view renders numbered steps, interactive checklist, and toggles to full article',
     (WidgetTester tester) async {

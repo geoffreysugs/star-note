@@ -314,6 +314,33 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
+  testWidgets('Logged bar goes away so it cannot cover the editor buttons', (
+    WidgetTester tester,
+  ) async {
+    await _pump(
+      tester,
+      home: TonightPage(
+        controller: _tonight(),
+        now: journalNow,
+        liveNow: false,
+      ),
+    );
+    final Finder log = find.byKey(
+      const ValueKey<String>('tonight-log-NGC1976'),
+    );
+    final Finder snack = find.byKey(
+      const ValueKey<String>('tonight-logged-snack'),
+    );
+    await _show(tester, log);
+    await tester.tap(log);
+    await tester.pumpAndSettle();
+    expect(snack, findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(snack, findsNothing);
+  });
+
   testWidgets('Double-tapping Log button while saving records only one entry', (
     WidgetTester tester,
   ) async {

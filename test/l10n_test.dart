@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
@@ -36,6 +38,16 @@ void main() {
         const Locale('zh', 'TW'),
       );
     });
+  });
+
+  test('Chinese text keeps a space around the app name', () {
+    final RegExp missingSpace = RegExp(
+      '[\u4e00-\u9fff]Star Note|Star Note[\u4e00-\u9fff]',
+    );
+    for (final String name in <String>['app_zh.arb', 'app_zh_TW.arb']) {
+      final String arb = File('lib/l10n/$name').readAsStringSync();
+      expect(missingSpace.allMatches(arb), isEmpty, reason: name);
+    }
   });
 
   testWidgets('switching language updates visible text', (

@@ -153,6 +153,7 @@ class _TutorialDetailPageState extends State<TutorialDetailPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.tutorialsOpenLinkFailed),
+          persist: false,
           action: SnackBarAction(
             label: l10n.tutorialsCopyLink,
             onPressed: () => unawaited(_copyUrl(url)),

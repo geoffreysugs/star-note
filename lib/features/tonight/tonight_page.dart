@@ -812,6 +812,9 @@ class _TonightBody extends StatelessWidget {
     messenger.showSnackBar(
       SnackBar(
         key: const ValueKey<String>('tonight-logged-snack'),
+        // A bar with an action stays forever by default and would cover the
+        // editor's Save and Delete buttons.
+        persist: false,
         content: Text(
           l10n.journalLoggedSnack(
             TonightFormat.displayName(target.candidate, l10n, locale),
