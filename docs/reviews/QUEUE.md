@@ -176,7 +176,7 @@
 - [x] 0ccf73d T3.10b Android 原生系統通知通道（AndroidManifest POST_NOTIFICATIONS、MainActivity io.starnote/notifications、AndroidNotificationDispatcher 與 main.dart 接線、mock MethodChannel 測試） → 2026-12-21-0ccf73d.md
 - [x] 9ac05a1 修正審查 0ccf73d（Android 通知雙固定頻道 starnote_reminders / starnote_solar_safety、頻道名稱多語系與單色狀態列小圖示） [important] → 2026-12-21-9ac05a1.md
 - [x] c0b3832 T3.10c〔簡單〕 Windows 原生系統通知通道（windows/runner/flutter_window.{h,cpp} Shell_NotifyIconW、WindowsNotificationDispatcher 與 createPlatformNotificationDispatcher Windows 啟用、mock MethodChannel 測試） → 2026-12-21-c0b3832.md
-- [ ] 9199a56 T4.6 教學中心第二批（DeepSkyStacker、ImPPG 太陽影像、RSpec、Stellarium 中英四篇；驗證器放行截圖待補標記）——請特別看太陽安全警語與軟體事實（DEVLOG 列有未核對項目） [important]
-- [ ] a9626a5 App 內填寫自己的 Firebase 專案（UserFirebaseConfigStore 安全儲存、載入優先順序、FirebaseSettingsPage、變更前先登出、firestore.rules 打包進 App） [important]
-- [ ] 01aea85 T4.7 新手學習區（名詞小辭典、教學 `term:` 連結、「第一次觀測」中英教學）——請核對名詞解釋事實與白天對尋星鏡的太陽警語 [important]
-- [ ] 510a56e T5.5a 雙星與變星目錄（VizieR WDS／VSX 預處理、catalog.sqlite 結構版本 2、雙星分離評分與變星亮度估計、授權標示） [important]
+- [x] 9199a56 T4.6 教學中心第二批（DeepSkyStacker、ImPPG 太陽影像、RSpec、Stellarium 中英四篇；驗證器放行截圖待補標記）——請特別看太陽安全警語與軟體事實（DEVLOG 列有未核對項目） [important] → 2026-12-22-9199a56.md
+- [x] a9626a5 App 內填寫自己的 Firebase 專案（UserFirebaseConfigStore 安全儲存、載入優先順序、FirebaseSettingsPage、變更前先登出、firestore.rules 打包進 App） [important] → 2026-12-22-a9626a5.md
+- [x] 01aea85 T4.7 新手學習區（名詞小辭典、教學 `term:` 連結、「第一次觀測」中英教學）——請核對名詞解釋事實與白天對尋星鏡的太陽警語 [important] → 2026-12-22-01aea85.md
+- [x] 510a56e T5.5a 雙星與變星目錄（VizieR WDS／VSX 預處理、catalog.sqlite 結構版本 2、雙星分離評分與變星亮度估計、授權標示） [important] → 2026-12-22-510a56e.md
