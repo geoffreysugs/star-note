@@ -42,7 +42,8 @@ class _TonightEventsStripState extends State<TonightEventsStrip> {
       return widget.bundleOverride;
     }
     final String key =
-        '${widget.plan.site.id}:${widget.plan.night.start.toUtc().toIso8601String()}';
+        '${widget.plan.site.id}:${widget.plan.night.start.toUtc().toIso8601String()}:'
+        '${widget.plan.darkSky.mpsas}';
     if (_cacheKey == key) {
       return _cachedBundle;
     }

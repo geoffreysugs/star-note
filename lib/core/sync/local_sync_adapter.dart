@@ -543,6 +543,7 @@ class LocalSyncAdapter {
               _optString(p, 'unknownTimeZoneId'),
             ),
             horizonJson: Value<String?>(horizonJson),
+            skyOverride: Value<String?>(_optString(p, 'skyOverride')),
             sortOrder: Value<int>(_optInt(p, 'sortOrder') ?? 0),
             updatedAt: Value<int>(record.updatedAtMs),
             deletedAt: const Value<int?>(null),
@@ -848,6 +849,7 @@ class LocalSyncAdapter {
                 if (row.unknownTimeZoneId != null)
                   'unknownTimeZoneId': row.unknownTimeZoneId,
                 if (row.horizonJson != null) 'horizonJson': row.horizonJson,
+                if (row.skyOverride != null) 'skyOverride': row.skyOverride,
                 'sortOrder': row.sortOrder,
               },
       );

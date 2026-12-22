@@ -16,7 +16,10 @@ import 'equipment_presets_l10n.dart';
 
 /// Three-step setup wizard: Location → Equipment → Experience level.
 class SetupWizardPage extends StatefulWidget {
-  const SetupWizardPage({super.key, this.onCompleted});
+  const SetupWizardPage({super.key, this.onCompleted, this.firstRun = false});
+
+  /// Opened by itself on the first launch: offers a visible way out.
+  final bool firstRun;
 
   /// Called after saving when embedded rather than pushed onto a navigator.
   final VoidCallback? onCompleted;
@@ -117,7 +120,19 @@ class _SetupWizardPageState extends State<SetupWizardPage> {
     final TextTheme text = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.wizardTitle)),
+      appBar: AppBar(
+        title: Text(l10n.wizardTitle),
+        actions: <Widget>[
+          if (widget.firstRun)
+            TextButton(
+              key: const ValueKey<String>('wizard-skip'),
+              onPressed: _saving
+                  ? null
+                  : () => Navigator.of(context).maybePop(),
+              child: Text(l10n.wizardSkip),
+            ),
+        ],
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),

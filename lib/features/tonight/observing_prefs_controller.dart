@@ -12,6 +12,11 @@ class ObservingPrefsController extends ChangeNotifier {
 
   static const String scoreWeightsKey = 'tonight.scoreWeights';
 
+  static const String listLimitKey = 'tonight.listLimit';
+
+  /// Choices for how many targets the list shows; 0 is all of them.
+  static const List<int> listLimits = <int>[10, 20, 50, 0];
+
   final PreferenceStore _store;
   Future<void> _writeQueue = Future<void>.value();
   bool _disposed = false;
@@ -20,6 +25,11 @@ class ObservingPrefsController extends ChangeNotifier {
 
   /// Whether targets already in the observing journal leave the night list.
   bool get hideLogged => _hideLogged;
+
+  int _listLimit = 0;
+
+  /// Most targets shown after filtering; 0 shows all.
+  int get listLimit => _listLimit;
 
   ScoreWeights _weights = ScoreWeights.standard;
 
@@ -32,6 +42,9 @@ class ObservingPrefsController extends ChangeNotifier {
     try {
       _hideLogged = await _store.getBool(hideLoggedKey) ?? false;
       _weights = ScoreWeights.parse(await _store.getString(scoreWeightsKey));
+      final int limit =
+          int.tryParse(await _store.getString(listLimitKey) ?? '') ?? 0;
+      _listLimit = listLimits.contains(limit) ? limit : 0;
     } on Object catch (e) {
       debugPrint('Observing preferences not loaded: $e');
     }
@@ -47,6 +60,17 @@ class ObservingPrefsController extends ChangeNotifier {
     return _write(() => _store.setBool(hideLoggedKey, value));
   }
 
+  Future<void> setListLimit(int value) {
+    if (_listLimit == value || !listLimits.contains(value)) {
+      return _writeQueue;
+    }
+    _listLimit = value;
+    _notify();
+    return _write(
+      () => _store.setString(listLimitKey, value == 0 ? null : '$value'),
+    );
+  }
+
   Future<void> setWeights(ScoreWeights value) {
     if (_weights == value) {
       return _writeQueue;
@@ -56,7 +80,7 @@ class ObservingPrefsController extends ChangeNotifier {
     return _write(
       () => _store.setString(
         scoreWeightsKey,
-        value.isDefault ? null : value.toJsonString(),
+        value == ScoreWeights.standard ? null : value.toJsonString(),
       ),
     );
   }

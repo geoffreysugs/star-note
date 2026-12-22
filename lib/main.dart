@@ -340,6 +340,7 @@ Future<void> main() async {
   unawaited(sync.syncOnStartup());
   runApp(
     StarNoteApp(
+      firstRunWizard: true,
       displayController: display,
       siteController: sites,
       equipmentController: equipment,

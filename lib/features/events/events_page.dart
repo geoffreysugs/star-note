@@ -152,7 +152,8 @@ class _EventsPageState extends State<EventsPage> {
         ? site.timeZoneId
         : 'Etc/UTC';
     final LocalDate today = LocalDate.forObservingInstant(_nowUtc, zoneId);
-    return '${site.id}:${today.iso}:$_horizonDays';
+    return '${site.id}:${today.iso}:$_horizonDays:'
+        '${site.skyOverride?.userStorage}';
   }
 
   void _ensureLoaded({bool force = false}) {
@@ -187,7 +188,12 @@ class _EventsPageState extends State<EventsPage> {
     final String requestedKey = key!;
 
     unawaited(
-      run(observer, _nowUtc, Duration(days: _horizonDays), null).then(
+      run(
+        observer,
+        _nowUtc,
+        Duration(days: _horizonDays),
+        site.skyOverride,
+      ).then(
         (CelestialEventsBundle bundle) {
           if (!mounted || _loadedKey != requestedKey) {
             return;

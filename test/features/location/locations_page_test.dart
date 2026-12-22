@@ -184,6 +184,36 @@ void main() {
     expect(find.text('Enter a name.'), findsNothing);
   });
 
+  testWidgets('leaving a filled form asks first', (WidgetTester tester) async {
+    await pumpApp(tester);
+    await openLocations(tester);
+    await tester.tap(find.widgetWithText(TextButton, 'Add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field(SiteField.name), 'Home');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
+
+    await tester.tap(find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('site-discard')));
+    await tester.pumpAndSettle();
+    expect(field(SiteField.name), findsNothing);
+    expect(store.saves, 0);
+
+    // An untouched form closes without a question.
+    await tester.tap(find.widgetWithText(TextButton, 'Add'));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsNothing);
+    expect(field(SiteField.name), findsNothing);
+  });
+
   testWidgets('time zone set by hand', (WidgetTester tester) async {
     await pumpApp(tester);
     await openLocations(tester);
@@ -208,6 +238,10 @@ void main() {
     expect(store.saves, 0);
 
     await tester.enterText(field(SiteField.timeZone), ' Asia/Tokyo ');
+    await tester.pump();
+    await tester.ensureVisible(
+      find.text('Asia/Tokyo  UTC+09:00', skipOffstage: false),
+    );
     await tester.pump();
     expect(find.text('Asia/Tokyo  UTC+09:00'), findsOneWidget);
     await tapVisible(tester, find.widgetWithText(FilledButton, 'Save'));

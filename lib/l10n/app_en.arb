@@ -9158,5 +9158,153 @@
         "type": "String"
       }
     }
+  },
+  "tonightPickDate": "Choose a date",
+  "@tonightPickDate": {
+    "description": "Tooltip of the observing date button."
+  },
+  "tonightRangeButton": "Observing hours",
+  "@tonightRangeButton": {
+    "description": "Button that limits the plan to part of the night."
+  },
+  "tonightRangeActive": "Observing hours {range}",
+  "@tonightRangeActive": {
+    "description": "The active custom time range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightRangeClear": "Use the whole night",
+  "@tonightRangeClear": {
+    "description": "Clears the custom time range."
+  },
+  "rangeDialogHelp": "Only this part of the night is scored and scheduled. It may cross midnight.",
+  "@rangeDialogHelp": {
+    "description": "Explains the time range."
+  },
+  "rangeDialogStart": "Start (HH:MM)",
+  "@rangeDialogStart": {
+    "description": "Time range start field."
+  },
+  "rangeDialogEnd": "End (HH:MM)",
+  "@rangeDialogEnd": {
+    "description": "Time range end field."
+  },
+  "rangeDialogInvalid": "Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.",
+  "@rangeDialogInvalid": {
+    "description": "Invalid time range."
+  },
+  "rangeDialogApply": "Apply",
+  "@rangeDialogApply": {
+    "description": "Applies the time range."
+  },
+  "rangeStatusDaylight": "The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.",
+  "@rangeStatusDaylight": {
+    "description": "Time range entirely in daylight."
+  },
+  "rangeStatusTwilight": "The sky is not fully dark during these hours. Only the brighter targets are worth trying.",
+  "@rangeStatusTwilight": {
+    "description": "Time range outside the darkest period."
+  },
+  "rangeStatusSkipped": "The clocks change that night and these hours do not exist. The whole night is shown.",
+  "@rangeStatusSkipped": {
+    "description": "Time range removed by daylight saving."
+  },
+  "tonightListLimit": "List length",
+  "@tonightListLimit": {
+    "description": "Control for how many targets are listed."
+  },
+  "tonightListLimitAll": "All",
+  "@tonightListLimitAll": {
+    "description": "No list length limit."
+  },
+  "tonightTargetCountLimited": "{shown} of {total} targets",
+  "@tonightTargetCountLimited": {
+    "description": "Target count when the list is cut short.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightSkyManual": "set by you",
+  "@tonightSkyManual": {
+    "description": "Marks a sky brightness the user entered."
+  },
+  "siteSkyTitle": "Light pollution",
+  "@siteSkyTitle": {
+    "description": "Site editor section."
+  },
+  "siteSkyHelp": "Automatic uses the light-pollution map. Set your own if you know this sky better.",
+  "@siteSkyHelp": {
+    "description": "Explains the sky brightness setting."
+  },
+  "siteSkyAuto": "Use automatic",
+  "@siteSkyAuto": {
+    "description": "Use the atlas value."
+  },
+  "siteSkyBortle": "Bortle class",
+  "@siteSkyBortle": {
+    "description": "Set a Bortle class."
+  },
+  "siteSkySqm": "Meter reading",
+  "@siteSkySqm": {
+    "description": "Set a sky quality meter reading."
+  },
+  "siteSkySqmField": "mag/arcsec² (larger is darker)",
+  "@siteSkySqmField": {
+    "description": "Sky brightness field."
+  },
+  "siteSkySqmError": "Enter a number between 10 and 23, for example 21.3.",
+  "@siteSkySqmError": {
+    "description": "Invalid sky brightness."
+  },
+  "nlpTargetNoSite": "Set an observing location to open {target}.",
+  "@nlpTargetNoSite": {
+    "description": "A named target cannot be opened without a site.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpTargetNotListed": "{target} is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.",
+  "@nlpTargetNotListed": {
+    "description": "A named target is not catalogued.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpTargetBelowHorizon": "{target} is not in the list: it stays below the horizon here during the hours planned.",
+  "@nlpTargetBelowHorizon": {
+    "description": "A named target never rises.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardSkip": "Skip",
+  "@wizardSkip": {
+    "description": "Button that closes the setup wizard on first launch"
+  },
+  "scoreWeightPreference": "Preferred types",
+  "@scoreWeightPreference": {
+    "description": "Slider name for how much chosen target types are favoured"
+  },
+  "scoreWeightPreferenceHelp": "Raises the chosen types when they can be seen. 0 turns this off.",
+  "@scoreWeightPreferenceHelp": {
+    "description": "Help under the preference slider"
+  },
+  "siteDiscardBody": "The location you filled in has not been saved.",
+  "@siteDiscardBody": {
+    "description": "Asked when leaving the site editor with unsaved input."
   }
 }

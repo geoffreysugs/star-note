@@ -44,6 +44,7 @@ import 'best_nights_page.dart';
 import 'export_dialog.dart';
 import 'natural_query_bar.dart';
 import 'observing_prefs_controller.dart';
+import 'observing_range_controls.dart';
 import 'recommendations_page.dart';
 import 'score_weights_page.dart';
 import 'target_detail_page.dart';
@@ -667,7 +668,8 @@ class _TonightBody extends StatelessWidget {
       return;
     }
     final JournalEntry? saved = await journal.quickLog(
-      plan: plan,
+      // "Now" counts as during the night even outside the chosen hours.
+      plan: plan.acrossWholeNight,
       target: target,
       equipment: equipmentBook.selected,
       weatherForecast: state.weatherEnabled
@@ -746,6 +748,13 @@ class _TonightBody extends StatelessWidget {
     );
     final LocalDate activeDate = state.eveningDate ?? todayLocal;
     final bool isTonight = activeDate == todayLocal;
+    final int limit = prefs?.listLimit ?? 0;
+    final List<PlannedTarget> shown = limit == 0 || filtered.length <= limit
+        ? filtered
+        : filtered.sublist(0, limit);
+    final String? rangeMessage = plan == null
+        ? null
+        : rangeStatusMessage(plan.rangeStatus, l10n);
     final JournalController? journal = JournalScope.maybeOf(context);
     final AiController? ai = AiScope.maybeOf(context);
     final bool hasAiKey = ai != null && ai.hasApiKey;
@@ -775,6 +784,42 @@ class _TonightBody extends StatelessWidget {
                   onPrev: controller.previousNight,
                   onNext: controller.nextNight,
                   onResetTonight: controller.resetToTonight,
+                  onPickDate: () async {
+                    final DateTime first = DateTime(1900);
+                    final DateTime last = DateTime(2100, 12, 31);
+                    DateTime initial = DateTime(
+                      activeDate.year,
+                      activeDate.month,
+                      activeDate.day,
+                    );
+                    if (initial.isBefore(first)) initial = first;
+                    if (initial.isAfter(last)) initial = last;
+                    final DateTime? picked = await showDatePicker(
+                      context: context,
+                      initialDate: initial,
+                      firstDate: first,
+                      lastDate: last,
+                    );
+                    if (picked != null && context.mounted) {
+                      unawaited(
+                        controller.setDate(
+                          LocalDate(picked.year, picked.month, picked.day),
+                        ),
+                      );
+                    }
+                  },
+                  timeRange: state.timeRange,
+                  onPickRange: () async {
+                    final ObservingTimeRange? range =
+                        await showObservingRangeDialog(
+                          context,
+                          initial: state.timeRange,
+                        );
+                    if (range != null && context.mounted) {
+                      unawaited(controller.setTimeRange(range));
+                    }
+                  },
+                  onClearRange: () => unawaited(controller.setTimeRange(null)),
                   onOpenBestNights: () async {
                     final LocalDate? picked = await Navigator.of(context)
                         .push<LocalDate>(
@@ -798,6 +843,22 @@ class _TonightBody extends StatelessWidget {
                 ),
               ),
             ),
+
+            if (rangeMessage != null)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: Text(
+                    rangeMessage,
+                    key: const ValueKey<String>('tonight-range-status'),
+                    style: text.bodyMedium?.copyWith(
+                      color: plan!.rangeStatus == RangeStatus.daylight
+                          ? p.signal
+                          : p.muted,
+                    ),
+                  ),
+                ),
+              ),
 
             if (state.loading && plan == null)
               SliverFillRemaining(
@@ -880,7 +941,12 @@ class _TonightBody extends StatelessWidget {
                     selectedCategory: state.category,
                     onlyVisible: state.onlyVisible,
                     sort: state.sort,
-                    count: filtered.length,
+                    count: shown.length,
+                    total: filtered.length,
+                    listLimit: limit,
+                    onListLimitChanged: prefs == null
+                        ? null
+                        : (int v) => unawaited(prefs.setListLimit(v)),
                     hideLogged: prefs?.hideLogged ?? false,
                     hiddenCount: hiddenCount,
                     onHideLoggedChanged: prefs == null || journal == null
@@ -906,7 +972,7 @@ class _TonightBody extends StatelessWidget {
                       showExportObservingListDialog(
                         context,
                         plan: plan,
-                        currentTargets: filtered,
+                        currentTargets: shown,
                         equipmentBook: equipmentBook,
                         writer: exportWriter,
                         pdfFontsLoader: pdfFontsLoader,
@@ -938,7 +1004,7 @@ class _TonightBody extends StatelessWidget {
                           site: plan.site,
                           eveningDateIso: plan.eveningDate.iso,
                           scheduledCount: scheduled.length,
-                          currentCount: filtered.length,
+                          currentCount: shown.length,
                           allVisibleCount: allVisible.length,
                           writer:
                               exportWriter ??
@@ -951,7 +1017,7 @@ class _TonightBody extends StatelessWidget {
                           buildSheet: (ExportScope scope) {
                             final List<PlannedTarget> targets = switch (scope) {
                               ExportScope.scheduledOnly => scheduled,
-                              ExportScope.currentList => filtered,
+                              ExportScope.currentList => shown,
                               ExportScope.allVisible => allVisible,
                             };
                             final String scopeLabel = switch (scope) {
@@ -1017,7 +1083,8 @@ class _TonightBody extends StatelessWidget {
                     ),
                   ),
                 )
-              else if (filtered.isEmpty)
+              else if (filtered.isEmpty &&
+                  plan.rangeStatus != RangeStatus.daylight)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(24),
@@ -1031,9 +1098,9 @@ class _TonightBody extends StatelessWidget {
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                   sliver: SliverList.builder(
-                    itemCount: filtered.length,
+                    itemCount: shown.length,
                     itemBuilder: (BuildContext context, int index) {
-                      final PlannedTarget target = filtered[index];
+                      final PlannedTarget target = shown[index];
                       return TonightTargetRow(
                         target: target,
                         night: plan.night,
@@ -1095,6 +1162,10 @@ class _ContextBar extends StatelessWidget {
     required this.onNext,
     required this.onResetTonight,
     required this.onOpenBestNights,
+    required this.onPickDate,
+    required this.timeRange,
+    required this.onPickRange,
+    required this.onClearRange,
   });
 
   final ObservingSite site;
@@ -1105,6 +1176,10 @@ class _ContextBar extends StatelessWidget {
   final VoidCallback onNext;
   final VoidCallback onResetTonight;
   final VoidCallback onOpenBestNights;
+  final VoidCallback onPickDate;
+  final ObservingTimeRange? timeRange;
+  final VoidCallback onPickRange;
+  final VoidCallback onClearRange;
 
   @override
   Widget build(BuildContext context) {
@@ -1125,8 +1200,8 @@ class _ContextBar extends StatelessWidget {
       runSpacing: 8,
       children: <Widget>[
         // Date stepper.
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
             IconButton(
               key: const ValueKey<String>('tonight-prev-night'),
@@ -1135,7 +1210,27 @@ class _ContextBar extends StatelessWidget {
               icon: const Icon(Icons.chevron_left, size: 20),
               visualDensity: VisualDensity.compact,
             ),
-            Text(activeDate.iso, style: sn.figures(size: 14)),
+            Tooltip(
+              message: l10n.tonightPickDate,
+              child: TextButton(
+                key: const ValueKey<String>('tonight-pick-date'),
+                onPressed: onPickDate,
+                style: TextButton.styleFrom(
+                  foregroundColor: p.text,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  minimumSize: const Size(0, 40),
+                ),
+                child: Text(
+                  activeDate.iso,
+                  style: sn
+                      .figures(size: 14)
+                      .copyWith(
+                        decoration: TextDecoration.underline,
+                        decorationColor: p.rule,
+                      ),
+                ),
+              ),
+            ),
             IconButton(
               key: const ValueKey<String>('tonight-next-night'),
               tooltip: l10n.tonightNextNight,
@@ -1150,6 +1245,27 @@ class _ContextBar extends StatelessWidget {
               icon: const Icon(Icons.calendar_month_outlined, size: 18),
               visualDensity: VisualDensity.compact,
             ),
+            // Observing hours: an icon until set, then the range itself.
+            if (timeRange == null)
+              IconButton(
+                key: const ValueKey<String>('tonight-range-button'),
+                tooltip: l10n.tonightRangeButton,
+                onPressed: onPickRange,
+                icon: const Icon(Icons.schedule, size: 20),
+                visualDensity: VisualDensity.compact,
+              )
+            else ...<Widget>[
+              TextButton(
+                key: const ValueKey<String>('tonight-range-button'),
+                onPressed: onPickRange,
+                child: Text(l10n.tonightRangeActive(timeRange!.label)),
+              ),
+              TextButton(
+                key: const ValueKey<String>('tonight-range-clear'),
+                onPressed: onClearRange,
+                child: Text(l10n.tonightRangeClear),
+              ),
+            ],
             if (!isTonight)
               TextButton(
                 onPressed: onResetTonight,
@@ -1186,6 +1302,9 @@ class _FilterSortBar extends StatelessWidget {
     required this.onlyVisible,
     required this.sort,
     required this.count,
+    required this.total,
+    required this.listLimit,
+    required this.onListLimitChanged,
     required this.hideLogged,
     required this.hiddenCount,
     required this.onHideLoggedChanged,
@@ -1204,6 +1323,11 @@ class _FilterSortBar extends StatelessWidget {
   final bool onlyVisible;
   final TonightSort sort;
   final int count;
+
+  /// Targets matching the filters, before the list length limit.
+  final int total;
+  final int listLimit;
+  final ValueChanged<int>? onListLimitChanged;
   final bool hideLogged;
   final int hiddenCount;
   final ValueChanged<bool>? onHideLoggedChanged;
@@ -1298,16 +1422,42 @@ class _FilterSortBar extends StatelessWidget {
                     ),
                     onSelected: onHideLoggedChanged,
                   ),
-                PopupMenuButton<TonightSort>(
+                // Sort order and list length share one menu.
+                PopupMenuButton<Object>(
                   key: const ValueKey<String>('tonight-sort-button'),
-                  onSelected: onSortChanged,
+                  onSelected: (Object v) {
+                    if (v is TonightSort) onSortChanged(v);
+                    if (v is int) onListLimitChanged?.call(v);
+                  },
                   itemBuilder: (BuildContext context) =>
-                      <PopupMenuEntry<TonightSort>>[
+                      <PopupMenuEntry<Object>>[
                         for (final TonightSort s in TonightSort.values)
-                          PopupMenuItem<TonightSort>(
+                          PopupMenuItem<Object>(
                             value: s,
                             child: Text(TonightFormat.sortLabel(s, l10n)),
                           ),
+                        if (onListLimitChanged !=
+                            null) ...<PopupMenuEntry<Object>>[
+                          const PopupMenuDivider(),
+                          PopupMenuItem<Object>(
+                            enabled: false,
+                            height: 32,
+                            child: Text(
+                              l10n.tonightListLimit,
+                              style: text.labelSmall?.copyWith(color: p.muted),
+                            ),
+                          ),
+                          for (final int n
+                              in ObservingPrefsController.listLimits)
+                            CheckedPopupMenuItem<Object>(
+                              key: ValueKey<String>('tonight-limit-$n'),
+                              value: n,
+                              checked: n == listLimit,
+                              child: Text(
+                                n == 0 ? l10n.tonightListLimitAll : '$n',
+                              ),
+                            ),
+                        ],
                       ],
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -1345,7 +1495,9 @@ class _FilterSortBar extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 Text(
-                  l10n.tonightTargetCount(count),
+                  count < total
+                      ? l10n.tonightTargetCountLimited(count, total)
+                      : l10n.tonightTargetCount(total),
                   style: sn.figures(size: 12, muted: true),
                 ),
                 if (hiddenCount > 0)

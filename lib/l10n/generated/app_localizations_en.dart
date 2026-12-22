@@ -6741,4 +6741,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return 'These numbers are not in your note: $numbers';
   }
+
+  @override
+  String get tonightPickDate => 'Choose a date';
+
+  @override
+  String get tonightRangeButton => 'Observing hours';
+
+  @override
+  String tonightRangeActive(String range) {
+    return 'Observing hours $range';
+  }
+
+  @override
+  String get tonightRangeClear => 'Use the whole night';
+
+  @override
+  String get rangeDialogHelp =>
+      'Only this part of the night is scored and scheduled. It may cross midnight.';
+
+  @override
+  String get rangeDialogStart => 'Start (HH:MM)';
+
+  @override
+  String get rangeDialogEnd => 'End (HH:MM)';
+
+  @override
+  String get rangeDialogInvalid =>
+      'Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.';
+
+  @override
+  String get rangeDialogApply => 'Apply';
+
+  @override
+  String get rangeStatusDaylight =>
+      'The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.';
+
+  @override
+  String get rangeStatusTwilight =>
+      'The sky is not fully dark during these hours. Only the brighter targets are worth trying.';
+
+  @override
+  String get rangeStatusSkipped =>
+      'The clocks change that night and these hours do not exist. The whole night is shown.';
+
+  @override
+  String get tonightListLimit => 'List length';
+
+  @override
+  String get tonightListLimitAll => 'All';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '$shown of $total targets';
+  }
+
+  @override
+  String get tonightSkyManual => 'set by you';
+
+  @override
+  String get siteSkyTitle => 'Light pollution';
+
+  @override
+  String get siteSkyHelp =>
+      'Automatic uses the light-pollution map. Set your own if you know this sky better.';
+
+  @override
+  String get siteSkyAuto => 'Use automatic';
+
+  @override
+  String get siteSkyBortle => 'Bortle class';
+
+  @override
+  String get siteSkySqm => 'Meter reading';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec² (larger is darker)';
+
+  @override
+  String get siteSkySqmError =>
+      'Enter a number between 10 and 23, for example 21.3.';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return 'Set an observing location to open $target.';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '$target is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '$target is not in the list: it stays below the horizon here during the hours planned.';
+  }
+
+  @override
+  String get wizardSkip => 'Skip';
+
+  @override
+  String get scoreWeightPreference => 'Preferred types';
+
+  @override
+  String get scoreWeightPreferenceHelp =>
+      'Raises the chosen types when they can be seen. 0 turns this off.';
+
+  @override
+  String get siteDiscardBody =>
+      'The location you filled in has not been saved.';
 }

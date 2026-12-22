@@ -6369,6 +6369,107 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get tonightPickDate => '選日期';
+
+  @override
+  String get tonightRangeButton => '觀測時段';
+
+  @override
+  String tonightRangeActive(String range) {
+    return '觀測時段 $range';
+  }
+
+  @override
+  String get tonightRangeClear => '改回整晚';
+
+  @override
+  String get rangeDialogHelp => '只在這段時間內評分和排行程，可以跨過午夜。';
+
+  @override
+  String get rangeDialogStart => '開始時間（時:分）';
+
+  @override
+  String get rangeDialogEnd => '結束時間（時:分）';
+
+  @override
+  String get rangeDialogInvalid => '請輸入像 20:00 的時間。結束要比開始晚至少 30 分鐘，而且不能跨過中午。';
+
+  @override
+  String get rangeDialogApply => '套用';
+
+  @override
+  String get rangeStatusDaylight =>
+      '這段時間太陽一直在地平線上，所以不列夜空目標。請改選晚一點的時間；白天觀測請用「太陽」頁。';
+
+  @override
+  String get rangeStatusTwilight => '這段時間天還沒全黑，只適合看比較亮的目標。';
+
+  @override
+  String get rangeStatusSkipped => '那一晚時鐘調整，沒有這段時間，以下顯示整晚。';
+
+  @override
+  String get tonightListLimit => '清單長度';
+
+  @override
+  String get tonightListLimitAll => '全部';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '顯示 $shown／共 $total 個目標';
+  }
+
+  @override
+  String get tonightSkyManual => '手動設定';
+
+  @override
+  String get siteSkyTitle => '光害';
+
+  @override
+  String get siteSkyHelp => '自動會用光害地圖。如果你更清楚這裡的天空，可以自己設定。';
+
+  @override
+  String get siteSkyAuto => '使用自動值';
+
+  @override
+  String get siteSkyBortle => '波特爾等級';
+
+  @override
+  String get siteSkySqm => '亮度讀值';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec²（數字越大越暗）';
+
+  @override
+  String get siteSkySqmError => '請輸入 10 到 23 之間的數字，例如 21.3。';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return '先設定觀測地點，才能打開 $target。';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '清單裡沒有 $target。Star Note 收錄 12 等以內的深空天體、亮星、行星、雙星與變星。';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
+  }
+
+  @override
+  String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
+
+  @override
+  String get siteDiscardBody => '這次填的地點資料還沒儲存。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12735,4 +12836,105 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get tonightPickDate => '選日期';
+
+  @override
+  String get tonightRangeButton => '觀測時段';
+
+  @override
+  String tonightRangeActive(String range) {
+    return '觀測時段 $range';
+  }
+
+  @override
+  String get tonightRangeClear => '改回整晚';
+
+  @override
+  String get rangeDialogHelp => '只在這段時間內評分和排行程，可以跨過午夜。';
+
+  @override
+  String get rangeDialogStart => '開始時間（時:分）';
+
+  @override
+  String get rangeDialogEnd => '結束時間（時:分）';
+
+  @override
+  String get rangeDialogInvalid => '請輸入像 20:00 的時間。結束要比開始晚至少 30 分鐘，而且不能跨過中午。';
+
+  @override
+  String get rangeDialogApply => '套用';
+
+  @override
+  String get rangeStatusDaylight =>
+      '這段時間太陽一直在地平線上，所以不列夜空目標。請改選晚一點的時間；白天觀測請用「太陽」頁。';
+
+  @override
+  String get rangeStatusTwilight => '這段時間天還沒全黑，只適合看比較亮的目標。';
+
+  @override
+  String get rangeStatusSkipped => '那一晚時鐘調整，沒有這段時間，以下顯示整晚。';
+
+  @override
+  String get tonightListLimit => '清單長度';
+
+  @override
+  String get tonightListLimitAll => '全部';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '顯示 $shown／共 $total 個目標';
+  }
+
+  @override
+  String get tonightSkyManual => '手動設定';
+
+  @override
+  String get siteSkyTitle => '光害';
+
+  @override
+  String get siteSkyHelp => '自動會用光害地圖。如果你更清楚這裡的天空，可以自己設定。';
+
+  @override
+  String get siteSkyAuto => '使用自動值';
+
+  @override
+  String get siteSkyBortle => '波特爾等級';
+
+  @override
+  String get siteSkySqm => '亮度讀值';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec²（數字越大越暗）';
+
+  @override
+  String get siteSkySqmError => '請輸入 10 到 23 之間的數字，例如 21.3。';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return '先設定觀測地點，才能打開 $target。';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '清單裡沒有 $target。Star Note 收錄 12 等以內的深空天體、亮星、行星、雙星與變星。';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
+  }
+
+  @override
+  String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
+
+  @override
+  String get siteDiscardBody => '這次填的地點資料還沒儲存。';
 }

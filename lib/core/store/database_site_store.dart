@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import '../geo/horizon_profile.dart';
 import '../geo/observing_site.dart';
 import '../geo/site_store.dart';
+import '../sky/sky_brightness.dart';
 import 'user_database.dart';
 
 /// SQLite-backed [SiteStore] over [UserDatabase].
@@ -158,6 +159,7 @@ class DatabaseSiteStore implements SiteStore {
               timeZoneManual: Value<bool>(site.timeZoneManual),
               unknownTimeZoneId: Value<String?>(site.unknownTimeZoneId),
               horizonJson: Value<String?>(_encodeHorizon(site.horizon)),
+              skyOverride: Value<String?>(site.skyOverride?.userStorage),
               sortOrder: Value<int>(i),
               updatedAt: Value<int>(now),
               deletedAt: const Value<int?>(null),
@@ -200,6 +202,7 @@ class DatabaseSiteStore implements SiteStore {
       row.timeZoneManual == site.timeZoneManual &&
       row.unknownTimeZoneId == site.unknownTimeZoneId &&
       row.horizonJson == _encodeHorizon(site.horizon) &&
+      row.skyOverride == site.skyOverride?.userStorage &&
       row.sortOrder == sortOrder;
 
   static String? _encodeHorizon(HorizonProfile? horizon) =>
@@ -222,6 +225,7 @@ class DatabaseSiteStore implements SiteStore {
     horizon: row.horizonJson == null
         ? null
         : HorizonProfile.parseJsonString(row.horizonJson!),
+    skyOverride: SkyBrightness.tryParseUser(row.skyOverride),
     onZoneReplaced: onZoneReplaced,
   );
 }

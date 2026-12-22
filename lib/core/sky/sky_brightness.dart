@@ -58,6 +58,28 @@ class SkyBrightness {
     );
   }
 
+  /// Reads a value written by [userStorage]; null for anything else.
+  static SkyBrightness? tryParseUser(String? stored) {
+    if (stored == null) return null;
+    final int colon = stored.indexOf(':');
+    if (colon < 0) return null;
+    final String kind = stored.substring(0, colon);
+    final double? v = double.tryParse(stored.substring(colon + 1));
+    if (v == null || !v.isFinite) return null;
+    if (kind == 'bortle' && v == v.roundToDouble() && v >= 1 && v <= 9) {
+      return SkyBrightness.fromBortle(v.round());
+    }
+    if (kind == 'sqm' && v > 10 && v < 23) return SkyBrightness.fromSqm(v);
+    return null;
+  }
+
+  /// How a value the user entered is saved; null for atlas values.
+  String? get userStorage => switch (source) {
+    SkyBrightnessSource.atlas => null,
+    SkyBrightnessSource.userBortle => 'bortle:$bortle',
+    SkyBrightnessSource.userSqm => 'sqm:$mpsas',
+  };
+
   /// Natural zenith sky brightness with no light pollution, mag/arcsec².
   /// The reference level of the Falchi et al. (2016) atlas.
   static const double naturalMpsas = 22.0;
