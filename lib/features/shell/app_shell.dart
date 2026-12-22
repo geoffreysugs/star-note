@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/tutorial_library.dart';
@@ -341,10 +342,11 @@ class AppShellUtilityMenu extends StatelessWidget {
           value: _UtilityAction.wizard,
           child: Text(l10n.homeOpenWizard),
         ),
-        PopupMenuItem<_UtilityAction>(
-          value: _UtilityAction.ephemeris,
-          child: Text(l10n.ephemerisOpen),
-        ),
+        if (kDebugMode)
+          PopupMenuItem<_UtilityAction>(
+            value: _UtilityAction.ephemeris,
+            child: Text(l10n.ephemerisOpen),
+          ),
         PopupMenuItem<_UtilityAction>(
           key: const ValueKey<String>('shell-menu-about'),
           value: _UtilityAction.about,
@@ -538,13 +540,14 @@ class _ObservatoryRail extends StatelessWidget {
                               label: l10n.homeOpenWizard,
                               onTap: onOpenWizard,
                             ),
-                            _RailUtilityTile(
-                              key: const ValueKey<String>(
-                                'shell-rail-ephemeris',
+                            if (kDebugMode)
+                              _RailUtilityTile(
+                                key: const ValueKey<String>(
+                                  'shell-rail-ephemeris',
+                                ),
+                                label: l10n.ephemerisOpen,
+                                onTap: onOpenEphemeris,
                               ),
-                              label: l10n.ephemerisOpen,
-                              onTap: onOpenEphemeris,
-                            ),
                             _RailUtilityTile(
                               key: const ValueKey<String>('shell-rail-about'),
                               label: l10n.aboutTitle,

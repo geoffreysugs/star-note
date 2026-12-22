@@ -1,7 +1,7 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show kDebugMode, setEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/equipment/equipment_profile.dart';
@@ -447,10 +447,11 @@ class _TonightPageState extends State<TonightPage> {
                               value: _HeaderAction.wizard,
                               child: Text(l10n.homeOpenWizard),
                             ),
-                            PopupMenuItem<_HeaderAction>(
-                              value: _HeaderAction.ephemeris,
-                              child: Text(l10n.ephemerisOpen),
-                            ),
+                            if (kDebugMode)
+                              PopupMenuItem<_HeaderAction>(
+                                value: _HeaderAction.ephemeris,
+                                child: Text(l10n.ephemerisOpen),
+                              ),
                           ],
                     ),
                   ],
@@ -592,14 +593,15 @@ class _EmptySiteView extends StatelessWidget {
                     ),
                     child: Text(l10n.homeChooseLocation),
                   ),
-                  TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (BuildContext _) => const EphemerisPage(),
+                  if (kDebugMode)
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext _) => const EphemerisPage(),
+                        ),
                       ),
+                      child: Text(l10n.ephemerisOpen),
                     ),
-                    child: Text(l10n.ephemerisOpen),
-                  ),
                 ],
               ),
             ],
