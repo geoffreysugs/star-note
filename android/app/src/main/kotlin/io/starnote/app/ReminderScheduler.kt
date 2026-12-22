@@ -13,8 +13,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Reminders whose time is already known become inexact alarms (no exact-alarm
- * permission, so Android may deliver them some minutes late). A periodic job
+ * Reminders whose time is already known become exact alarms. A periodic job
  * re-runs the rules, which is how weather reminders arrive with the app closed.
  */
 object ReminderScheduler {
@@ -85,7 +84,13 @@ object ReminderScheduler {
             }
             val at = maxOf(entry.optLong("fireAtMs"), now)
             val intent = alarmIntent(context, entry.optString("id"))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // An inexact alarm may fire up to an hour late, after a space
+            // station pass is over.
+            val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                alarms.canScheduleExactAlarms()
+            if (exact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
             } else {
                 alarms.set(AlarmManager.RTC_WAKEUP, at, intent)

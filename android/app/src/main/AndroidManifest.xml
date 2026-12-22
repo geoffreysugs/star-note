@@ -11,8 +11,14 @@
     <!-- Local observing reminders (Android 13+). Requested only when the user
          enables system notifications in the Reminder Center. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- Restores scheduled reminders after a restart. No exact-alarm
-         permission: reminder alarms are inexact. -->
+    <!-- Reminders must arrive on time: a space station pass lasts minutes.
+         Both are granted at install; SCHEDULE_EXACT_ALARM is for Android 12,
+         which does not know USE_EXACT_ALARM. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32"/>
+    <!-- Restores scheduled reminders after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="@string/app_name"
