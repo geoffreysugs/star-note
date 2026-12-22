@@ -54,6 +54,7 @@ class AccountController extends ChangeNotifier {
   AccountController({
     AccountService? service,
     this.configLoadResult,
+    this.userConfigStore,
     this.sessionOnly = false,
     DateTime Function()? nowUtc,
   }) : _service =
@@ -70,6 +71,10 @@ class AccountController extends ChangeNotifier {
 
   /// Result from loading the local untracked `firebase.json` config, if any.
   final FirebaseConfigLoadResult? configLoadResult;
+
+  /// Where users save their own Firebase project, or `null` when this app
+  /// instance cannot store one.
+  final UserFirebaseConfigStore? userConfigStore;
 
   final DateTime Function() _nowUtc;
 

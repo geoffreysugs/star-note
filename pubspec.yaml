@@ -55,6 +55,8 @@ flutter:
     - assets/data/skyglow.bin
     # Pre-generated target observing notes (Messier, spectral stars, etc.).
     - assets/data/target_notes.json
+    # Firestore rules users copy into their own Firebase project.
+    - firebase/firestore.rules
     # Tutorial centre (docs/CONTENT_GUIDE.md). Flutter does not include
     # sub-folders, so every tutorial folder (and its images/) is listed here;
     # test/core/content/tutorial_assets_test.dart fails if one is missing.

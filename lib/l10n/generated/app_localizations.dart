@@ -9684,7 +9684,7 @@ abstract class AppLocalizations {
   /// Subtitle on DisplayPage for the account entry when Firebase is unconfigured.
   ///
   /// In en, this message translates to:
-  /// **'Offline mode (account not enabled in this build)'**
+  /// **'Offline mode (Firebase not set up)'**
   String get accountSettingsEntryOffline;
 
   /// Section heading for account status on AccountPage.
@@ -9702,19 +9702,19 @@ abstract class AppLocalizations {
   /// Plain explanation when account features are not configured.
   ///
   /// In en, this message translates to:
-  /// **'Account features are not enabled in this build. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.'**
+  /// **'Accounts and sync are optional and need your own free Firebase project. Without one, observing plans, solar safety tools, spectroscopy lists, journals, and exports all work offline.'**
   String get accountStatusOfflineBody;
 
   /// Status title when a local account configuration file failed validation.
   ///
   /// In en, this message translates to:
-  /// **'Account configuration could not be read'**
+  /// **'Firebase settings could not be read'**
   String get accountStatusInvalidConfigTitle;
 
   /// Explanation when account configuration is invalid.
   ///
   /// In en, this message translates to:
-  /// **'The account configuration file is invalid, so account features are temporarily disabled. All other features continue working offline.'**
+  /// **'The Firebase settings are invalid, so account features are temporarily disabled. All other features continue working offline.'**
   String get accountStatusInvalidConfigBody;
 
   /// Status text when Firebase is configured and no user is signed in.
@@ -9960,7 +9960,7 @@ abstract class AppLocalizations {
   /// Error text for AccountErrorCode.notConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Account features are not enabled in this build.'**
+  /// **'Set up Firebase to use account features.'**
   String get accountErrorNotConfigured;
 
   /// Error text for AccountErrorCode.invalidEmail.
@@ -10020,7 +10020,7 @@ abstract class AppLocalizations {
   /// Error text for AccountErrorCode.oauthNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Google sign-in is not enabled in this build.'**
+  /// **'Google sign-in is not set up.'**
   String get accountErrorOAuthNotConfigured;
 
   /// Error text for AccountErrorCode.oauthFailed.
@@ -10310,6 +10310,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Firebase Spark free plan provides 50,000 reads and 20,000 writes per day, plus 1 GiB of storage. Typical personal observing lists and logs use a tiny fraction; enabling thumbnails uses more reads and storage. If daily quota is reached, sync pauses until reset and local data stays intact.'**
   String get accountSyncQuotaBody;
+
+  /// Button on the account page that opens the user's own Firebase project settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase settings'**
+  String get firebaseSettingsEntryAction;
+
+  /// Title of the Firebase settings page.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase settings'**
+  String get firebaseSettingsTitle;
+
+  /// Explains that accounts use the user's own Firebase project.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in and sync run on a Firebase project you own. The free plan is enough for personal use and needs no credit card.'**
+  String get firebaseSettingsIntro;
+
+  /// Status when no Firebase project is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'No project saved yet.'**
+  String get firebaseSettingsStatusNotSet;
+
+  /// Status showing the saved Firebase project ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved project: {projectId}'**
+  String firebaseSettingsStatusSaved(String projectId);
+
+  /// Label for the Firebase project ID field.
+  ///
+  /// In en, this message translates to:
+  /// **'Project ID'**
+  String get firebaseSettingsProjectIdLabel;
+
+  /// Label for the Firebase Web API key field.
+  ///
+  /// In en, this message translates to:
+  /// **'Web API key'**
+  String get firebaseSettingsWebApiKeyLabel;
+
+  /// Explains the optional Google OAuth fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: only needed for signing in with Google. Leave empty to use email sign-in.'**
+  String get firebaseSettingsGoogleOptional;
+
+  /// Label for the Google OAuth client ID field.
+  ///
+  /// In en, this message translates to:
+  /// **'Google client ID'**
+  String get firebaseSettingsClientIdLabel;
+
+  /// Label for the Google OAuth client secret field.
+  ///
+  /// In en, this message translates to:
+  /// **'Google client secret'**
+  String get firebaseSettingsClientSecretLabel;
+
+  /// Button that saves the Firebase settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save settings'**
+  String get firebaseSettingsSaveAction;
+
+  /// Button that deletes the saved Firebase settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete settings'**
+  String get firebaseSettingsDeleteAction;
+
+  /// Title of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Firebase settings?'**
+  String get firebaseSettingsDeleteDialogTitle;
+
+  /// Body of the delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out and sync will stop. Observing data on this device and in your Firebase project is kept.'**
+  String get firebaseSettingsDeleteDialogBody;
+
+  /// Feedback after saving Firebase settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Restart Star Note to sign in.'**
+  String get firebaseSettingsFeedbackSaved;
+
+  /// Feedback after deleting Firebase settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted. Restart Star Note to finish.'**
+  String get firebaseSettingsFeedbackDeleted;
+
+  /// Validation error for the project ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the project ID: lowercase letters, digits, and hyphens only, such as star-note-12345.'**
+  String get firebaseSettingsFeedbackInvalidProjectId;
+
+  /// Validation error for the Web API key.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the Web API key without spaces.'**
+  String get firebaseSettingsFeedbackInvalidWebApiKey;
+
+  /// Validation error for the Google OAuth fields.
+  ///
+  /// In en, this message translates to:
+  /// **'The Google client ID and secret cannot contain spaces.'**
+  String get firebaseSettingsFeedbackInvalidGoogleClient;
+
+  /// Error when secure storage fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The system secure storage rejected the change. Nothing was saved to a plain file.'**
+  String get firebaseSettingsFeedbackStorageError;
+
+  /// Feedback after copying Firestore rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Security rules copied.'**
+  String get firebaseSettingsFeedbackRulesCopied;
+
+  /// Error when the Firebase console link cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the browser. Go to {url}'**
+  String firebaseSettingsFeedbackLinkFailed(String url);
+
+  /// Heading above the setup steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up a project'**
+  String get firebaseSettingsStepsHeading;
+
+  /// Numbered steps for creating a Firebase project.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open the Firebase console and create a project. Google Analytics is not needed.\n2. In Authentication, turn on Email/Password.\n3. Create a Firestore database in production mode, then paste the security rules into its Rules tab and publish.\n4. In Project settings, copy the project ID and Web API key into the fields above.'**
+  String get firebaseSettingsStepsBody;
+
+  /// Button that opens the Firebase console in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Firebase console'**
+  String get firebaseSettingsOpenConsoleAction;
+
+  /// Button that copies the Firestore security rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy security rules'**
+  String get firebaseSettingsCopyRulesAction;
+
+  /// Explains where the settings are stored.
+  ///
+  /// In en, this message translates to:
+  /// **'These values are kept only in this device\'s system secure storage. Enter them again on each device.'**
+  String get firebaseSettingsStorageNote;
 }
 
 class _AppLocalizationsDelegate

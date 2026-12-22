@@ -53,9 +53,10 @@ Star Note 遵循 RFC 8252，以系統瀏覽器搭配本機 `127.0.0.1` 隨機埠
 ## 5. 注入設定值（不進 git）
 
 Star Note 啟動時依序載入設定：
-1. **本機覆寫檔**（選用）：Windows `%APPDATA%\io.starnote\Star Note\firebase.json`（任何建置），以及專案根目錄 `config/firebase.json`（僅 debug 建置）。
-2. **建置時注入值**（Windows 與 Android 正式發布建議做法）：透過 Flutter `--dart-define-from-file` 注入。
-3. **兩者皆無**：以純離線模式正常運作，不影響任何觀測功能。
+1. **App 內填寫的設定**（一般使用者的做法）：「顯示 → 帳號 → Firebase 設定」填入專案 ID 與網路 API 金鑰（Google 登入的兩欄選填），存在作業系統的安全儲存區，重新開啟 App 後生效。每台裝置各填一次；填過之後會蓋過下面兩種來源，刪除後恢復。
+2. **本機覆寫檔**（選用）：Windows `%APPDATA%\io.starnote\Star Note\firebase.json`（任何建置），以及專案根目錄 `config/firebase.json`（僅 debug 建置）。
+3. **建置時注入值**（只適合自己用的版本；目前公開版不內建任何專案或金鑰）：透過 Flutter `--dart-define-from-file` 注入。
+4. **都沒有**：以純離線模式正常運作，不影響任何觀測功能。
 
 ### 5.1 發布建置注入（Windows 與 Android 通用）
 

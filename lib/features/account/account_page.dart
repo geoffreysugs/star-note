@@ -10,6 +10,7 @@ import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../privacy/privacy_page.dart';
 import 'account_controller.dart';
+import 'firebase_settings_page.dart';
 import 'sync_controller.dart';
 
 enum _AuthFormMode { signIn, signUp }
@@ -362,6 +363,27 @@ class _AccountPageState extends State<AccountPage> {
                         child: Text(
                           l10n.accountSyncSignedOutNotice,
                           style: tt.bodySmall,
+                        ),
+                      ),
+                    ],
+                    if (controller.userConfigStore
+                        case final UserFirebaseConfigStore store) ...<Widget>[
+                      const SizedBox(height: 16),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: OutlinedButton(
+                          key: const ValueKey<String>(
+                            'account-firebase-settings-button',
+                          ),
+                          onPressed: busy
+                              ? null
+                              : () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (BuildContext _) =>
+                                        FirebaseSettingsPage(store: store),
+                                  ),
+                                ),
+                          child: Text(l10n.firebaseSettingsEntryAction),
                         ),
                       ),
                     ],

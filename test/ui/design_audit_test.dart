@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/account/account.dart';
 import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/equipment/equipment_presets.dart';
 import 'package:star_note/core/equipment/equipment_profile.dart';
@@ -15,11 +16,13 @@ import 'package:star_note/core/geo/horizon_profile.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
+import 'package:star_note/core/secure/secure.dart';
 import 'package:star_note/core/sensors/sensors.dart';
 import 'package:star_note/core/sky/observability.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/core/solar/solar_activity.dart';
 import 'package:star_note/core/solar/solar_safety.dart';
+import 'package:star_note/features/account/firebase_settings_page.dart';
 import 'package:star_note/features/ai/ai_guide_page.dart';
 import 'package:star_note/features/ai/ai_settings_page.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
@@ -701,6 +704,9 @@ void main() {
 
           for (final Widget page in <Widget>[
             const AiSettingsPage(),
+            FirebaseSettingsPage(
+              store: UserFirebaseConfigStore(MemorySecureStorage()),
+            ),
             AiGuidePage(plan: plan, contentReader: _diskReader),
             RecommendationsPage(plan: plan),
             HorizonEditorPage(
@@ -843,6 +849,12 @@ void main() {
                 page: ReminderCenterPage(now: _fixedNow),
               ),
               (name: 'AiSettingsPage', page: const AiSettingsPage()),
+              (
+                name: 'FirebaseSettingsPage',
+                page: FirebaseSettingsPage(
+                  store: UserFirebaseConfigStore(MemorySecureStorage()),
+                ),
+              ),
               (
                 name: 'AiGuidePage',
                 page: AiGuidePage(plan: plan, contentReader: _diskReader),

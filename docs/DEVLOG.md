@@ -2,6 +2,15 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — App 內可填自己的 Firebase 專案〔對話修正:Claude〕
+- 使用者決定：目前不做商用，需要 API 金鑰的功能由使用者自行填入，功能與填寫畫面一起做。盤點後只有兩項需要金鑰：Claude AI（已有填寫畫面）與 Firebase 帳號同步（原本只能手動放設定檔），這次補上後者。
+- 新增 `UserFirebaseConfigStore`（存系統安全儲存區）與 `FirebaseSettingsPage`（顯示 → 帳號 → Firebase 設定）：專案 ID、網路 API 金鑰、選填的 Google 登入兩欄；儲存後不再顯示金鑰；附建立步驟、開啟主控台、複製安全規則（`firebase/firestore.rules` 打包進 App）。
+- 載入順序：App 內填寫 → 本機設定檔 → 建置注入 → 離線。變更或刪除設定時會先登出，讓同步游標歸零。帳號與同步物件在啟動時建立，所以要重新開啟 App 才生效。
+- 「這個版本未啟用帳號功能」等字串改成「尚未設定 Firebase」。
+- 審美檢查：只用既有黃銅／狀態色與面板樣式，無裝飾元素；紅光模式無非紅色像素、各尺寸版面與 360dp＋145% 字級無溢出（自動測試，中英）。沒有在真的視窗上用眼睛看過。
+- 待注意：沒有真的 Firebase 專案，登入與同步仍未實際連線驗證（T3.7、T3.8）。`T3.10` 改由 Claude 在桌機驗收，等使用者在桌機的 Claude App 開啟電腦操作（BLOCKERS B22）。
+- 驗證：`flutter analyze` 0 問題、`flutter test` 1464/1464 全過，之後加進 `design_audit_test.dart` 的新頁面另外跑過；`flutter build windows --debug` 成功。
+
 ## 2026-12-22 T4.6 教學中心第二批（Claude Sonnet 5.6）
 - 新增四篇中英教學：DeepSkyStacker 深空疊圖（6.3.0）、ImPPG 太陽影像處理（2.1.0，`solar: true`，前置安全指南）、RSpec 光譜入門、Stellarium 清單互通（26.3）。總數 14 篇。
 - 驗證器允許單獨一行的 `<!-- screenshot: ... -->`（閱讀頁本來就會畫佔位框，但先前被「禁 HTML」規則擋掉），並要求中英數量相同；CONTENT_GUIDE 同步。

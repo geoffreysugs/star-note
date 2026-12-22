@@ -5297,7 +5297,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get accountSettingsEntryOffline => '離線模式（這個版本未啟用帳號功能）';
+  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
 
   @override
   String get accountStatusHeading => '帳號狀態';
@@ -5307,13 +5307,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get accountStatusOfflineBody =>
-      '這個版本未啟用帳號功能。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+      '帳號與同步是選用功能，需要你自己的免費 Firebase 專案。不設定也沒關係，夜空清單、太陽觀測、光譜、觀測日誌與匯出功能都可以離線使用。';
 
   @override
-  String get accountStatusInvalidConfigTitle => '無法讀取帳號設定檔';
+  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定';
 
   @override
-  String get accountStatusInvalidConfigBody => '帳號設定檔內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
+  String get accountStatusInvalidConfigBody =>
+      'Firebase 設定內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
 
   @override
   String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
@@ -5440,7 +5441,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get accountErrorNotConfigured => '這個版本未啟用帳號功能。';
+  String get accountErrorNotConfigured => '尚未設定 Firebase，無法使用帳號功能。';
 
   @override
   String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
@@ -5470,7 +5471,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountErrorCancelled => '已取消登入。';
 
   @override
-  String get accountErrorOAuthNotConfigured => '這個版本未啟用 Google 登入。';
+  String get accountErrorOAuthNotConfigured => '尚未設定 Google 登入。';
 
   @override
   String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';
@@ -5627,6 +5628,99 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get accountSyncQuotaBody =>
       'Firebase Spark 免費方案每日提供 50,000 次讀取、20,000 次寫入與 1 GiB 儲存空間。一般個人觀測清單與日誌只會用掉極小比例；開啟照片縮圖會增加讀取與空間用量。若達每日上限，同步會暫停直到額度重置，本機資料不受影響。';
+
+  @override
+  String get firebaseSettingsEntryAction => 'Firebase 設定';
+
+  @override
+  String get firebaseSettingsTitle => 'Firebase 設定';
+
+  @override
+  String get firebaseSettingsIntro =>
+      '登入與同步使用你自己的 Firebase 專案。個人使用免費方案就夠，不需要信用卡。';
+
+  @override
+  String get firebaseSettingsStatusNotSet => '尚未儲存專案。';
+
+  @override
+  String firebaseSettingsStatusSaved(String projectId) {
+    return '已儲存的專案：$projectId';
+  }
+
+  @override
+  String get firebaseSettingsProjectIdLabel => '專案 ID';
+
+  @override
+  String get firebaseSettingsWebApiKeyLabel => '網路 API 金鑰';
+
+  @override
+  String get firebaseSettingsGoogleOptional =>
+      '選填：只有要用 Google 登入時才需要。留空就用電子郵件登入。';
+
+  @override
+  String get firebaseSettingsClientIdLabel => 'Google 用戶端 ID';
+
+  @override
+  String get firebaseSettingsClientSecretLabel => 'Google 用戶端密鑰';
+
+  @override
+  String get firebaseSettingsSaveAction => '儲存設定';
+
+  @override
+  String get firebaseSettingsDeleteAction => '刪除設定';
+
+  @override
+  String get firebaseSettingsDeleteDialogTitle => '刪除 Firebase 設定？';
+
+  @override
+  String get firebaseSettingsDeleteDialogBody =>
+      '會登出帳號並停止同步。這台裝置與你 Firebase 專案裡的觀測資料都會保留。';
+
+  @override
+  String get firebaseSettingsFeedbackSaved => '已儲存。重新開啟 Star Note 後就能登入。';
+
+  @override
+  String get firebaseSettingsFeedbackDeleted => '已刪除。重新開啟 Star Note 後生效。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidProjectId =>
+      '請檢查專案 ID：只能有小寫英文、數字與連字號，例如 star-note-12345。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidWebApiKey =>
+      '請填入網路 API 金鑰，中間不能有空白。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidGoogleClient =>
+      'Google 用戶端 ID 與密鑰中間不能有空白。';
+
+  @override
+  String get firebaseSettingsFeedbackStorageError =>
+      '系統安全儲存區拒絕這次變更。設定沒有寫進任何一般檔案。';
+
+  @override
+  String get firebaseSettingsFeedbackRulesCopied => '已複製安全規則。';
+
+  @override
+  String firebaseSettingsFeedbackLinkFailed(String url) {
+    return '無法開啟瀏覽器，請自行前往 $url';
+  }
+
+  @override
+  String get firebaseSettingsStepsHeading => '建立專案的步驟';
+
+  @override
+  String get firebaseSettingsStepsBody =>
+      '1. 開啟 Firebase 主控台並建立專案，不需要 Google Analytics。\n2. 在 Authentication 啟用「電子郵件/密碼」。\n3. 以正式版模式建立 Firestore 資料庫，把安全規則貼到「規則」分頁並發布。\n4. 在專案設定找到專案 ID 與網路 API 金鑰，填到上面的欄位。';
+
+  @override
+  String get firebaseSettingsOpenConsoleAction => '開啟 Firebase 主控台';
+
+  @override
+  String get firebaseSettingsCopyRulesAction => '複製安全規則';
+
+  @override
+  String get firebaseSettingsStorageNote => '這些設定只存在這台裝置的系統安全儲存區，每台裝置都要各填一次。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10921,7 +11015,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get accountSettingsEntryOffline => '離線模式（這個版本未啟用帳號功能）';
+  String get accountSettingsEntryOffline => '離線模式（尚未設定 Firebase）';
 
   @override
   String get accountStatusHeading => '帳號狀態';
@@ -10931,13 +11025,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get accountStatusOfflineBody =>
-      '這個版本未啟用帳號功能。夜空清單、太陽觀測、光譜、觀測日誌與匯出功能皆可完全離線使用，不受影響。';
+      '帳號與同步是選用功能，需要你自己的免費 Firebase 專案。不設定也沒關係，夜空清單、太陽觀測、光譜、觀測日誌與匯出功能都可以離線使用。';
 
   @override
-  String get accountStatusInvalidConfigTitle => '無法讀取帳號設定檔';
+  String get accountStatusInvalidConfigTitle => '無法讀取 Firebase 設定';
 
   @override
-  String get accountStatusInvalidConfigBody => '帳號設定檔內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
+  String get accountStatusInvalidConfigBody =>
+      'Firebase 設定內容有誤，帳號功能暫時停用；其他功能照常離線使用。';
 
   @override
   String get accountStatusSignedOut => '尚未登入。登入為選用功能，可繼續離線使用。';
@@ -11064,7 +11159,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get accountErrorNotConfigured => '這個版本未啟用帳號功能。';
+  String get accountErrorNotConfigured => '尚未設定 Firebase，無法使用帳號功能。';
 
   @override
   String get accountErrorInvalidEmail => '請輸入有效的電子郵件地址。';
@@ -11094,7 +11189,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get accountErrorCancelled => '已取消登入。';
 
   @override
-  String get accountErrorOAuthNotConfigured => '這個版本未啟用 Google 登入。';
+  String get accountErrorOAuthNotConfigured => '尚未設定 Google 登入。';
 
   @override
   String get accountErrorOAuthFailed => '無法完成 Google 登入驗證，請再試一次。';
@@ -11251,4 +11346,97 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get accountSyncQuotaBody =>
       'Firebase Spark 免費方案每日提供 50,000 次讀取、20,000 次寫入與 1 GiB 儲存空間。一般個人觀測清單與日誌只會用掉極小比例；開啟照片縮圖會增加讀取與空間用量。若達每日上限，同步會暫停直到額度重置，本機資料不受影響。';
+
+  @override
+  String get firebaseSettingsEntryAction => 'Firebase 設定';
+
+  @override
+  String get firebaseSettingsTitle => 'Firebase 設定';
+
+  @override
+  String get firebaseSettingsIntro =>
+      '登入與同步使用你自己的 Firebase 專案。個人使用免費方案就夠，不需要信用卡。';
+
+  @override
+  String get firebaseSettingsStatusNotSet => '尚未儲存專案。';
+
+  @override
+  String firebaseSettingsStatusSaved(String projectId) {
+    return '已儲存的專案：$projectId';
+  }
+
+  @override
+  String get firebaseSettingsProjectIdLabel => '專案 ID';
+
+  @override
+  String get firebaseSettingsWebApiKeyLabel => '網路 API 金鑰';
+
+  @override
+  String get firebaseSettingsGoogleOptional =>
+      '選填：只有要用 Google 登入時才需要。留空就用電子郵件登入。';
+
+  @override
+  String get firebaseSettingsClientIdLabel => 'Google 用戶端 ID';
+
+  @override
+  String get firebaseSettingsClientSecretLabel => 'Google 用戶端密鑰';
+
+  @override
+  String get firebaseSettingsSaveAction => '儲存設定';
+
+  @override
+  String get firebaseSettingsDeleteAction => '刪除設定';
+
+  @override
+  String get firebaseSettingsDeleteDialogTitle => '刪除 Firebase 設定？';
+
+  @override
+  String get firebaseSettingsDeleteDialogBody =>
+      '會登出帳號並停止同步。這台裝置與你 Firebase 專案裡的觀測資料都會保留。';
+
+  @override
+  String get firebaseSettingsFeedbackSaved => '已儲存。重新開啟 Star Note 後就能登入。';
+
+  @override
+  String get firebaseSettingsFeedbackDeleted => '已刪除。重新開啟 Star Note 後生效。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidProjectId =>
+      '請檢查專案 ID：只能有小寫英文、數字與連字號，例如 star-note-12345。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidWebApiKey =>
+      '請填入網路 API 金鑰，中間不能有空白。';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidGoogleClient =>
+      'Google 用戶端 ID 與密鑰中間不能有空白。';
+
+  @override
+  String get firebaseSettingsFeedbackStorageError =>
+      '系統安全儲存區拒絕這次變更。設定沒有寫進任何一般檔案。';
+
+  @override
+  String get firebaseSettingsFeedbackRulesCopied => '已複製安全規則。';
+
+  @override
+  String firebaseSettingsFeedbackLinkFailed(String url) {
+    return '無法開啟瀏覽器，請自行前往 $url';
+  }
+
+  @override
+  String get firebaseSettingsStepsHeading => '建立專案的步驟';
+
+  @override
+  String get firebaseSettingsStepsBody =>
+      '1. 開啟 Firebase 主控台並建立專案，不需要 Google Analytics。\n2. 在 Authentication 啟用「電子郵件/密碼」。\n3. 以正式版模式建立 Firestore 資料庫，把安全規則貼到「規則」分頁並發布。\n4. 在專案設定找到專案 ID 與網路 API 金鑰，填到上面的欄位。';
+
+  @override
+  String get firebaseSettingsOpenConsoleAction => '開啟 Firebase 主控台';
+
+  @override
+  String get firebaseSettingsCopyRulesAction => '複製安全規則';
+
+  @override
+  String get firebaseSettingsStorageNote => '這些設定只存在這台裝置的系統安全儲存區，每台裝置都要各填一次。';
 }

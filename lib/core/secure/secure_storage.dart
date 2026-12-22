@@ -14,6 +14,9 @@ abstract final class SecureStorageKeys {
 
   /// Firebase Auth refresh token (T3.7).
   static const String accountRefreshToken = 'account_refresh_token';
+
+  /// User-entered Firebase project configuration as JSON.
+  static const String firebaseUserConfig = 'firebase_user_config';
 }
 
 /// Typed failure reasons for [SecureStorageException].

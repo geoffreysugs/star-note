@@ -107,8 +107,16 @@ Future<void> main() async {
     storageDir: storageDir,
     includeWorkingDirectory: kDebugMode,
   );
+  // A project the user entered in the app wins over files and build defines.
+  final UserFirebaseConfigStore userFirebaseConfig = UserFirebaseConfigStore(
+    secureStorage,
+  );
+  final FirebaseConfigLoadResult userConfigResult = await userFirebaseConfig
+      .load();
   final FirebaseConfigLoadResult firebaseConfigResult =
-      await const FirebaseConfigLoader().loadFromCandidates(configCandidates);
+      userConfigResult.status == FirebaseConfigLoadStatus.notConfigured
+      ? await const FirebaseConfigLoader().loadFromCandidates(configCandidates)
+      : userConfigResult;
   if (firebaseConfigResult.status == FirebaseConfigLoadStatus.invalid) {
     debugPrint(
       'Firebase config invalid (${firebaseConfigResult.sourcePath}): '
@@ -143,6 +151,7 @@ Future<void> main() async {
       ),
     ),
     configLoadResult: firebaseConfigResult,
+    userConfigStore: userFirebaseConfig,
     sessionOnly: userDb == null,
   );
   final Directory? solarCacheDir = tileCacheDir != null

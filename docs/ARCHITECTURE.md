@@ -73,7 +73,7 @@ lib/
 
 **帳號與同步（P3）**：Firebase 照計畫，但走 REST API（Identity Toolkit + Firestore REST），不依賴 FlutterFire 外掛；
 本機資料庫是唯一真實來源（離線優先），同步層把變更（`updatedAt`、刪除墓碑）推拉到遠端，衝突以「每筆最後寫入者勝」，日誌照片只同步縮圖（可選）。
-Firebase 專案設定檔與金鑰不進 git（B5）。
+Firebase 專案由使用者自備：在 App 內填入（`UserFirebaseConfigStore`，存安全儲存區，優先於設定檔與建置注入值），重新開啟後生效；設定檔與金鑰不進 git（B5）。
 
 **AI（P4）**：數字只來自計算引擎，AI 只負責解讀與文字；提示裡放引擎算好的數據，要求不得自行產生位置與時間。
 金鑰只存本機安全儲存，不上傳；太陽相關回答一律附安全提醒；無金鑰時用規則式推薦。

@@ -7,3 +7,4 @@ export 'firebase_config.dart';
 export 'google_oauth_loopback.dart';
 export 'memory_account_service.dart';
 export 'pkce.dart';
+export 'user_firebase_config_store.dart';

@@ -43,6 +43,20 @@ class FirebaseConfig {
   static final RegExp _projectIdPattern = RegExp(r'^[a-z0-9][a-z0-9-]{4,62}$');
   static final RegExp _whitespacePattern = RegExp(r'\s');
 
+  /// Whether [value] is a plausible, non-placeholder Firebase project ID.
+  static bool isValidProjectId(String value) {
+    final String v = value.trim();
+    return !_isPlaceholder(v) && _projectIdPattern.hasMatch(v);
+  }
+
+  /// Whether [value] is a non-empty, non-placeholder Web API key.
+  static bool isValidWebApiKey(String value) {
+    final String v = value.trim();
+    return v.isNotEmpty &&
+        !_isPlaceholder(v) &&
+        !_whitespacePattern.hasMatch(v);
+  }
+
   /// Reads build-time Firebase configuration from `--dart-define` /
   /// `--dart-define-from-file` environment values.
   ///
@@ -110,12 +124,12 @@ class FirebaseConfig {
       fallbackKey: envWebApiKeyKey,
     );
 
-    if (_isPlaceholder(projectId) || !_projectIdPattern.hasMatch(projectId)) {
+    if (!isValidProjectId(projectId)) {
       throw const FormatException(
         'Firebase projectId must be a valid lowercase project identifier.',
       );
     }
-    if (_isPlaceholder(webApiKey) || _whitespacePattern.hasMatch(webApiKey)) {
+    if (!isValidWebApiKey(webApiKey)) {
       throw const FormatException('Firebase webApiKey is missing or invalid.');
     }
 

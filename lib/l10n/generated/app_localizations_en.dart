@@ -5583,7 +5583,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSettingsEntryOffline =>
-      'Offline mode (account not enabled in this build)';
+      'Offline mode (Firebase not set up)';
 
   @override
   String get accountStatusHeading => 'Account status';
@@ -5593,15 +5593,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountStatusOfflineBody =>
-      'Account features are not enabled in this build. All observing plans, solar safety tools, spectroscopy lists, journals, and exports remain fully available offline.';
+      'Accounts and sync are optional and need your own free Firebase project. Without one, observing plans, solar safety tools, spectroscopy lists, journals, and exports all work offline.';
 
   @override
   String get accountStatusInvalidConfigTitle =>
-      'Account configuration could not be read';
+      'Firebase settings could not be read';
 
   @override
   String get accountStatusInvalidConfigBody =>
-      'The account configuration file is invalid, so account features are temporarily disabled. All other features continue working offline.';
+      'The Firebase settings are invalid, so account features are temporarily disabled. All other features continue working offline.';
 
   @override
   String get accountStatusSignedOut => 'Not signed in. Sign in is optional.';
@@ -5735,7 +5735,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountErrorNotConfigured =>
-      'Account features are not enabled in this build.';
+      'Set up Firebase to use account features.';
 
   @override
   String get accountErrorInvalidEmail => 'Enter a valid email address.';
@@ -5771,8 +5771,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountErrorCancelled => 'Sign-in was cancelled.';
 
   @override
-  String get accountErrorOAuthNotConfigured =>
-      'Google sign-in is not enabled in this build.';
+  String get accountErrorOAuthNotConfigured => 'Google sign-in is not set up.';
 
   @override
   String get accountErrorOAuthFailed =>
@@ -5954,4 +5953,100 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountSyncQuotaBody =>
       'Firebase Spark free plan provides 50,000 reads and 20,000 writes per day, plus 1 GiB of storage. Typical personal observing lists and logs use a tiny fraction; enabling thumbnails uses more reads and storage. If daily quota is reached, sync pauses until reset and local data stays intact.';
+
+  @override
+  String get firebaseSettingsEntryAction => 'Firebase settings';
+
+  @override
+  String get firebaseSettingsTitle => 'Firebase settings';
+
+  @override
+  String get firebaseSettingsIntro =>
+      'Sign-in and sync run on a Firebase project you own. The free plan is enough for personal use and needs no credit card.';
+
+  @override
+  String get firebaseSettingsStatusNotSet => 'No project saved yet.';
+
+  @override
+  String firebaseSettingsStatusSaved(String projectId) {
+    return 'Saved project: $projectId';
+  }
+
+  @override
+  String get firebaseSettingsProjectIdLabel => 'Project ID';
+
+  @override
+  String get firebaseSettingsWebApiKeyLabel => 'Web API key';
+
+  @override
+  String get firebaseSettingsGoogleOptional =>
+      'Optional: only needed for signing in with Google. Leave empty to use email sign-in.';
+
+  @override
+  String get firebaseSettingsClientIdLabel => 'Google client ID';
+
+  @override
+  String get firebaseSettingsClientSecretLabel => 'Google client secret';
+
+  @override
+  String get firebaseSettingsSaveAction => 'Save settings';
+
+  @override
+  String get firebaseSettingsDeleteAction => 'Delete settings';
+
+  @override
+  String get firebaseSettingsDeleteDialogTitle => 'Delete Firebase settings?';
+
+  @override
+  String get firebaseSettingsDeleteDialogBody =>
+      'You will be signed out and sync will stop. Observing data on this device and in your Firebase project is kept.';
+
+  @override
+  String get firebaseSettingsFeedbackSaved =>
+      'Saved. Restart Star Note to sign in.';
+
+  @override
+  String get firebaseSettingsFeedbackDeleted =>
+      'Deleted. Restart Star Note to finish.';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidProjectId =>
+      'Check the project ID: lowercase letters, digits, and hyphens only, such as star-note-12345.';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidWebApiKey =>
+      'Enter the Web API key without spaces.';
+
+  @override
+  String get firebaseSettingsFeedbackInvalidGoogleClient =>
+      'The Google client ID and secret cannot contain spaces.';
+
+  @override
+  String get firebaseSettingsFeedbackStorageError =>
+      'The system secure storage rejected the change. Nothing was saved to a plain file.';
+
+  @override
+  String get firebaseSettingsFeedbackRulesCopied => 'Security rules copied.';
+
+  @override
+  String firebaseSettingsFeedbackLinkFailed(String url) {
+    return 'Could not open the browser. Go to $url';
+  }
+
+  @override
+  String get firebaseSettingsStepsHeading => 'Setting up a project';
+
+  @override
+  String get firebaseSettingsStepsBody =>
+      '1. Open the Firebase console and create a project. Google Analytics is not needed.\n2. In Authentication, turn on Email/Password.\n3. Create a Firestore database in production mode, then paste the security rules into its Rules tab and publish.\n4. In Project settings, copy the project ID and Web API key into the fields above.';
+
+  @override
+  String get firebaseSettingsOpenConsoleAction => 'Open Firebase console';
+
+  @override
+  String get firebaseSettingsCopyRulesAction => 'Copy security rules';
+
+  @override
+  String get firebaseSettingsStorageNote =>
+      'These values are kept only in this device\'s system secure storage. Enter them again on each device.';
 }
