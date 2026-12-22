@@ -240,6 +240,17 @@ line B
       );
       expect(vega.kind, TargetImagingKind.starSpectroscopy);
       expect(vega.primaryTutorialId, 'bass-spectroscopy');
+
+      // Listed as a double when the setup shows its companion.
+      TargetImagingKind doubleKind(String id) => TargetTutorialMatcher.match(
+        _candidate(
+          id: id,
+          designation: id,
+          category: TargetCategory.doubleStar,
+        ),
+      ).kind;
+      expect(doubleKind('HYG91262'), TargetImagingKind.starSpectroscopy);
+      expect(doubleKind('WDS00000+0000'), TargetImagingKind.planetary);
     });
   });
 

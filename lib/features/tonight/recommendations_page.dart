@@ -378,7 +378,9 @@ class _RecommendationRow extends StatelessWidget {
                   style: text.bodySmall?.copyWith(color: p.muted),
                 ),
                 Text(
-                  'mag ${target.magnitude.toStringAsFixed(1)}',
+                  c.variable == null
+                      ? 'mag ${target.magnitude.toStringAsFixed(1)}'
+                      : TonightFormat.variableRange(c.variable!, l10n),
                   style: sn.figures(size: 12, muted: true),
                 ),
                 Text(

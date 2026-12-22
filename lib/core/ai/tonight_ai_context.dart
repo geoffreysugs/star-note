@@ -416,7 +416,7 @@ abstract final class TonightAiContextBuilder {
       ..write(t.candidate.dsoType != null ? '/${t.candidate.dsoType}' : '')
       ..write('): score ${t.bestScore.round()}/100, ')
       ..write('mag ${t.magnitude.toStringAsFixed(1)}')
-      ..write(t.candidate.variable != null ? ' (estimated), ' : ', ')
+      ..write(t.magnitudeEstimated ? ' (estimated), ' : ', ')
       ..write('peak ${t.peakAltitudeDeg.round()}°');
     if (t.peakTime != null) {
       buf.write(' at ${_formatLocalClock(t.peakTime!, tz)}');
@@ -459,9 +459,13 @@ abstract final class TonightAiContextBuilder {
         'Name: $name (id: ${c.id}, category: ${c.category.name}'
         '${c.dsoType != null ? ', type: ${c.dsoType}' : ''}'
         '${c.constellation != null ? ', constellation: ${c.constellation}' : ''})';
+    final String magNote = c.variable == null
+        ? ''
+        : t.magnitudeEstimated
+        ? ' (estimated, variable star)'
+        : ' (catalogue value, variable star)';
     final String magLine =
-        'Magnitude: ${t.magnitude.toStringAsFixed(1)}'
-        '${c.variable != null ? ' (estimated, variable star)' : ''}'
+        'Magnitude: ${t.magnitude.toStringAsFixed(1)}$magNote'
         '${t.surfaceBrightness != null ? ', surface brightness: ${t.surfaceBrightness!.toStringAsFixed(1)} mag/arcsec²' : ''}';
     final String scoreLine =
         'Observability score: ${t.bestScore.round()}/100 '

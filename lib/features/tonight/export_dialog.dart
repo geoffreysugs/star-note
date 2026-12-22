@@ -109,9 +109,11 @@ ObservingSheetData buildLocalizedSheetData({
         secondaryDesignation: t.candidate.secondaryDesignation,
         name: TonightFormat.displayName(t.candidate, l10n, locale),
         alternateName: TonightFormat.alternateName(t.candidate, locale),
-        objectType: t.candidate.category == TargetCategory.variableStar
-            ? l10n.targetTypeVariableEstimated
-            : TonightFormat.objectTypeLabel(t.candidate, l10n),
+        objectType: !t.magnitudeEstimated
+            ? TonightFormat.objectTypeLabel(t.candidate, l10n)
+            : t.candidate.category == TargetCategory.doubleStar
+            ? l10n.targetTypeDoubleEstimated
+            : l10n.targetTypeVariableEstimated,
         kind: ExportObjectKind.fromCandidate(t.candidate),
         constellation: t.candidate.constellation,
         magnitude: t.magnitude,

@@ -89,7 +89,7 @@ A small telescope shows a grainy glow that splits into many stars at medium powe
 An open cluster around a billion years old, discovered by Caroline Herschel.
 It resolves well from 100 mm, with a brighter foreground star at the edge of the field.
 @NGC2362
-大犬座中圍繞著亮星天狼東南方 τ CMa 的小星團。
+大犬座中圍繞著亮星 τ CMa 的小星團。
 低倍像一顆亮星，放大後周圍冒出一群細星。
 A small cluster around the bright star tau Canis Majoris.
 At low power it looks like one star; magnification brings out a swarm of faint ones around it.
@@ -116,7 +116,7 @@ Binoculars may catch it under dark skies; a telescope shows an oval haze with tw
 A late-type spiral in the M81 group, rich in star-forming regions.
 Large apertures show bright knots in the arms, which appear as pink patches in images.
 @NGC2419
-天貓座中非常遙遠的球狀星團，有星際流浪者之稱。
+天貓座中非常遙遠的球狀星團，有星系際流浪者之稱。
 只能看到微弱的小圓斑，需要中等以上口徑。
 A very distant globular cluster in Lynx, nicknamed the Intergalactic Wanderer.
 It shows only as a faint small spot and needs a moderate aperture.

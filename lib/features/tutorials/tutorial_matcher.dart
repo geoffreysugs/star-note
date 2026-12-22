@@ -42,7 +42,7 @@ class TargetTutorialMatcher {
 
     switch (candidate.category) {
       case TargetCategory.planet:
-      case TargetCategory.doubleStar:
+      case TargetCategory.doubleStar when !candidate.isBrightStar:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.planetary,
           primaryTutorialId: 'sharpcap-basics',
@@ -64,7 +64,10 @@ class TargetTutorialMatcher {
             'troubleshooting-index',
           ],
         );
+      // A bright star such as Vega stays a spectroscopy target even when
+      // tonight's setup also shows its companion.
       case TargetCategory.star:
+      case TargetCategory.doubleStar:
       case TargetCategory.variableStar:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.starSpectroscopy,

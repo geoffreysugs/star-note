@@ -373,6 +373,7 @@ class PlannedTarget {
     this.doublePair,
     this.splitsDoublePair = false,
     this.variableEstimate,
+    this.magnitudeEstimated = false,
   });
 
   final CatalogCandidate candidate;
@@ -402,6 +403,17 @@ class PlannedTarget {
 
   /// Estimated brightness around local midnight, for a variable star.
   final VariableEstimate? variableEstimate;
+
+  /// Whether [magnitude] comes from [variableEstimate] and not a catalogue.
+  final bool magnitudeEstimated;
+
+  /// Whether tonight's setup shows [doublePair] as two stars: wide enough, and
+  /// the companion bright enough. When the companion is lost, the target is
+  /// scored as a single star or is not visible at all.
+  bool get showsDoublePair =>
+      splitsDoublePair &&
+      isVisible &&
+      candidate.category == TargetCategory.doubleStar;
 
   /// Whether the unfiltered list shows this target. The double and variable
   /// catalogues hold over a thousand faint entries, so only the ones in the
@@ -435,6 +447,7 @@ class PlannedTarget {
         doublePair: doublePair,
         splitsDoublePair: splitsDoublePair,
         variableEstimate: variableEstimate,
+        magnitudeEstimated: magnitudeEstimated,
       );
 
   bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
@@ -935,7 +948,9 @@ abstract final class TonightPlanner {
               );
         // A bright star keeps its catalogue magnitude when there is no cycle
         // to estimate from.
-        if (estimate != null && (estimate.phased || !c.isBrightStar)) {
+        final bool useEstimate =
+            estimate != null && (estimate.phased || !c.isBrightStar);
+        if (useEstimate) {
           photo = TargetPhotometry(magnitude: estimate.magnitude);
         }
 
@@ -946,29 +961,40 @@ abstract final class TonightPlanner {
                 c.dsoType == 'Asteroid'
             ? WeatherSensitivity.star
             : WeatherSensitivity.deepSky;
-        final DoublePair? pair = c.doublePairs.isEmpty
-            ? null
-            : VisualStars.bestPair(c.doublePairs, instrument);
+        _Series scorePair(DoublePair p) => _Series(
+          positions,
+          (int i) => ObservabilityModel.scoreDoubleStar(
+            primaryMagnitude: p.mag1,
+            secondaryMagnitude: p.mag2,
+            separationArcsec: p.separationArcsec,
+            altitudeDeg: positions[i].altitudeDeg,
+            darkSky: darkSky,
+            sunAltitudeDeg: sunAlt[i],
+            instrument: instrument,
+            moon: _moonGeometry(moonStates[i], eq),
+            minAltitudeDeg: minAltitudeDeg,
+            horizonAltitudeDeg:
+                site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
+            weather: weatherByStep[i],
+          ),
+        );
 
+        DoublePair? pair;
         _Series? series;
-        if (pair != null) {
-          final _Series split = _Series(
-            positions,
-            (int i) => ObservabilityModel.scoreDoubleStar(
-              primaryMagnitude: pair.mag1,
-              secondaryMagnitude: pair.mag2,
-              separationArcsec: pair.separationArcsec,
-              altitudeDeg: positions[i].altitudeDeg,
-              darkSky: darkSky,
-              sunAltitudeDeg: sunAlt[i],
-              instrument: instrument,
-              moon: _moonGeometry(moonStates[i], eq),
-              minAltitudeDeg: minAltitudeDeg,
-              horizonAltitudeDeg:
-                  site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
-              weather: weatherByStep[i],
-            ),
-          );
+        if (c.doublePairs.isNotEmpty) {
+          // The best-separated pair may have a companion that is too faint
+          // tonight, so the pair with the highest score wins (61 Cygni in
+          // binoculars). Ties keep the best-separated one.
+          pair = VisualStars.bestPair(c.doublePairs, instrument);
+          _Series split = scorePair(pair);
+          for (final DoublePair other in c.doublePairs) {
+            if (identical(other, pair)) continue;
+            final _Series candidate = scorePair(other);
+            if (candidate.best.score > split.best.score) {
+              pair = other;
+              split = candidate;
+            }
+          }
           // A bright star or a variable is still worth listing as a single
           // star when tonight's setup cannot show the pair.
           if (split.best.score >= visibleThreshold ||
@@ -1006,16 +1032,16 @@ abstract final class TonightPlanner {
           scores: series.scores,
           positions: positions,
         );
+        // A pair is listed at its primary's magnitude.
+        final bool listsPrimary =
+            c.category == TargetCategory.doubleStar && !c.isBrightStar;
         scoredTargets.add(
           PlannedTarget(
             candidate: c,
             raHours: eq.raHours,
             decDeg: eq.decDeg,
-            // A pair is listed at its primary's magnitude.
-            magnitude:
-                c.category == TargetCategory.doubleStar && !c.isBrightStar
-                ? c.photometry!.magnitude
-                : photo.magnitude,
+            magnitude: listsPrimary ? c.photometry!.magnitude : photo.magnitude,
+            magnitudeEstimated: useEstimate && !listsPrimary,
             doublePair: pair,
             splitsDoublePair:
                 pair != null &&

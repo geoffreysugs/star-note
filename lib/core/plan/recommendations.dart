@@ -195,8 +195,8 @@ abstract final class TargetRecommender {
           (PlannedTarget t) =>
               t.isVisible &&
               (t.isListedUnderAll ||
-                  preferences.preferredCategories.contains(
-                    t.candidate.category,
+                  preferences.preferredCategories.any(
+                    t.candidate.matchesCategory,
                   )),
         )
         .toList(growable: false);
@@ -227,9 +227,13 @@ abstract final class TargetRecommender {
       }
 
       final TargetCategory cat = target.candidate.category;
-      if (preferences.preferredCategories.contains(cat)) {
+      // A star can be bright, double and variable at the same time.
+      final TargetCategory? preferred = preferences.preferredCategories
+          .where(target.candidate.matchesCategory)
+          .firstOrNull;
+      if (preferred != null) {
         rankScore += _explicitCategoryBonus;
-        matchedFavoriteCategory = cat;
+        matchedFavoriteCategory = preferred;
         reasons.add(RecommendationReasonKind.favoriteCategory);
       } else if (hasJournal && maxCategoryCount > 0) {
         final int catCount = history.categoryCounts[cat] ?? 0;

@@ -6096,6 +6096,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Variable star (estimated brightness)';
 
   @override
+  String get targetTypeDoubleEstimated => 'Double star (estimated brightness)';
+
+  @override
   String targetCardSeparation(String value) {
     return '$value″ apart';
   }
@@ -6153,6 +6156,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetDetailSplitNo => 'Too close to split';
 
   @override
+  String get targetDetailSplitFaint =>
+      'Wide enough, but the companion is not visible tonight';
+
+  @override
   String get targetDetailVariableType => 'Variability type (VSX)';
 
   @override
@@ -6170,7 +6177,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetDetailTonight => 'Tonight';
 
   @override
-  String get variableNoEstimate => 'No regular cycle to estimate from';
+  String get variableNoEstimate =>
+      'Cannot be estimated from the catalogue data';
 
   @override
   String get variableEstimateCaveat =>

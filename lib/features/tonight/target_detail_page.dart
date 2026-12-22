@@ -1119,8 +1119,10 @@ class _DoubleStarSection extends StatelessWidget {
             ),
           (
             label: l10n.targetDetailSplit,
-            value: target.splitsDoublePair
+            value: target.showsDoublePair
                 ? l10n.targetDetailSplitYes
+                : target.splitsDoublePair
+                ? l10n.targetDetailSplitFaint
                 : l10n.targetDetailSplitNo,
             tabular: false,
           ),

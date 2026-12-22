@@ -56,7 +56,9 @@ Set<int> _collectArbExportAndTonightChars() {
       if (entry.key.startsWith('@')) {
         continue;
       }
-      if (!entry.key.startsWith('export') && !entry.key.startsWith('tonight')) {
+      if (!entry.key.startsWith('export') &&
+          !entry.key.startsWith('tonight') &&
+          !entry.key.startsWith('targetType')) {
         continue;
       }
       final Object? value = entry.value;

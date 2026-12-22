@@ -404,7 +404,7 @@ class _AdvancedDetails extends StatelessWidget {
     final String altAz =
         '${SkyFormat.signedDeg(target.effectivePosition.altitudeDeg)} / '
         '${SkyFormat.azimuth(target.effectivePosition.azimuthDeg)}';
-    final String magText = SkyFormat.signed(target.magnitude);
+    final String magText = TonightFormat.magnitudeText(target, l10n);
     final String? sbText = target.surfaceBrightness?.toStringAsFixed(1);
     final String airmassText = target.bestAirmass == null
         ? SkyFormat.none

@@ -10557,6 +10557,12 @@ abstract class AppLocalizations {
   /// **'Variable star (estimated brightness)'**
   String get targetTypeVariableEstimated;
 
+  /// Object type in exported lists for a double star whose magnitude is an estimate because it also varies.
+  ///
+  /// In en, this message translates to:
+  /// **'Double star (estimated brightness)'**
+  String get targetTypeDoubleEstimated;
+
   /// Angular separation of a double star in a card summary.
   ///
   /// In en, this message translates to:
@@ -10653,6 +10659,12 @@ abstract class AppLocalizations {
   /// **'Too close to split'**
   String get targetDetailSplitNo;
 
+  /// Row value when the separation is fine but the fainter star cannot be seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide enough, but the companion is not visible tonight'**
+  String get targetDetailSplitFaint;
+
   /// Row label.
   ///
   /// In en, this message translates to:
@@ -10686,7 +10698,7 @@ abstract class AppLocalizations {
   /// Row value when brightness cannot be estimated.
   ///
   /// In en, this message translates to:
-  /// **'No regular cycle to estimate from'**
+  /// **'Cannot be estimated from the catalogue data'**
   String get variableNoEstimate;
 
   /// Caveat under variable star data.

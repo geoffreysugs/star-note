@@ -110,17 +110,14 @@ abstract final class TonightFormat {
       );
 
   /// Magnitude for the ledgers. A variable never shows a bare number: an
-  /// estimate is labelled, and without a cycle the range is shown.
+  /// estimate is labelled, and otherwise the range is shown.
   static String magnitudeText(PlannedTarget target, AppLocalizations l10n) {
     final VariableInfo? v = target.candidate.variable;
+    if (v == null) return SkyFormat.signed(target.magnitude);
     final bool phased = target.variableEstimate?.phased ?? false;
-    if (v != null && phased) {
-      return l10n.variableEstimateValue(SkyFormat.signed(target.magnitude));
-    }
-    if (v != null && target.candidate.category == TargetCategory.variableStar) {
-      return variableRange(v, l10n);
-    }
-    return SkyFormat.signed(target.magnitude);
+    return phased && target.magnitudeEstimated
+        ? l10n.variableEstimateValue(SkyFormat.signed(target.magnitude))
+        : variableRange(v, l10n);
   }
 
   static String sortLabel(TonightSort sort, AppLocalizations l10n) =>

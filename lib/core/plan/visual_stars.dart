@@ -224,15 +224,17 @@ abstract final class VisualStars {
     'eta': 'η', 'tet': 'θ', 'iot': 'ι', 'kap': 'κ', 'lam': 'λ', 'mu': 'μ',
     'nu': 'ν', 'ksi': 'ξ', 'omi': 'ο', 'pi': 'π', 'rho': 'ρ', 'sig': 'σ',
     'tau': 'τ', 'ups': 'υ', 'phi': 'φ', 'chi': 'χ', 'psi': 'ψ', 'ome': 'ω',
+    'khi': 'χ', // VSX spells chi this way.
   };
 
-  /// Rewrites a VSX Bayer name such as `alf Ori` as `α Ori`; other names are
-  /// returned unchanged.
+  /// Rewrites a VSX Bayer name such as `alf Ori` or `psi 1 Aur` as `α Ori` or
+  /// `ψ¹ Aur`, and drops the padding dot of `u. Her`. Other names are returned
+  /// unchanged.
   static String greekName(String name) {
-    final RegExpMatch? m = RegExp(r'^([a-z]+)\.?(?:0?(\d))? (\w+)$')
+    final RegExpMatch? m = RegExp(r'^([a-z]+)\.?(?: ?0?(\d))? (\w+)$')
         .firstMatch(name);
     final String? letter = m == null ? null : _greek[m.group(1)];
-    if (letter == null) return name;
+    if (letter == null) return name.replaceFirst('. ', ' ');
     const String digits = '⁰¹²³⁴⁵⁶⁷⁸⁹';
     final String? n = m!.group(2);
     return '$letter${n == null ? '' : digits[int.parse(n)]} ${m.group(3)}';

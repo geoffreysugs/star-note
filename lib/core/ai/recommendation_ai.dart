@@ -191,7 +191,8 @@ class RecommendationAiService {
           .join(', ');
       targetLines.add(
         '- id=${c.id} | ${c.designation} ($name) | category=${c.category.name} '
-        '| mag=${t.magnitude.toStringAsFixed(1)} '
+        '| mag=${t.magnitude.toStringAsFixed(1)}'
+        '${t.magnitudeEstimated ? ' (estimated)' : ''} '
         '| score=${t.bestScore.round()}/100 '
         '| peakAlt=${t.peakAltitudeDeg.round()}° '
         '| bestTime=$localBest '

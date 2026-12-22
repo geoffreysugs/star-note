@@ -5766,6 +5766,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetTypeVariableEstimated => '變星（亮度為估計）';
 
   @override
+  String get targetTypeDoubleEstimated => '雙星（亮度為估計）';
+
+  @override
   String targetCardSeparation(String value) {
     return '角距 $value″';
   }
@@ -5820,6 +5823,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetDetailSplitNo => '太近，分不開';
 
   @override
+  String get targetDetailSplitFaint => '角距夠寬，但今晚看不到伴星';
+
+  @override
   String get targetDetailVariableType => '光變類型（VSX）';
 
   @override
@@ -5837,7 +5843,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get targetDetailTonight => '今晚亮度';
 
   @override
-  String get variableNoEstimate => '沒有規律週期，無法估計';
+  String get variableNoEstimate => '依星表資料無法估計';
 
   @override
   String get variableEstimateCaveat => '依星表週期推算，實際亮度和食甚時間可能差很多，請不要當作預報。';
@@ -11612,6 +11618,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetTypeVariableEstimated => '變星（亮度為估計）';
 
   @override
+  String get targetTypeDoubleEstimated => '雙星（亮度為估計）';
+
+  @override
   String targetCardSeparation(String value) {
     return '角距 $value″';
   }
@@ -11666,6 +11675,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetDetailSplitNo => '太近，分不開';
 
   @override
+  String get targetDetailSplitFaint => '角距夠寬，但今晚看不到伴星';
+
+  @override
   String get targetDetailVariableType => '光變類型（VSX）';
 
   @override
@@ -11683,7 +11695,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get targetDetailTonight => '今晚亮度';
 
   @override
-  String get variableNoEstimate => '沒有規律週期，無法估計';
+  String get variableNoEstimate => '依星表資料無法估計';
 
   @override
   String get variableEstimateCaveat => '依星表週期推算，實際亮度和食甚時間可能差很多，請不要當作預報。';
