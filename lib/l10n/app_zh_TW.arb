@@ -670,6 +670,8 @@
   "updateOpenLinkFailed": "無法自動開啟瀏覽器，請複製下方連結手動前往。",
   "updateSettingsReadFailed": "無法讀取先前的版本檢查設定，已改名保留並回復預設值。",
   "updateSettingsSaveFailed": "無法儲存版本檢查設定。",
+  "tonightLimitingResolution": "太近分不開",
+  "targetLimitExplainResolution": "兩顆星靠得太近，這套器材分不開。提高倍率、加大口徑或等氣流穩定會有幫助。",
   "tonightLimitingWeather": "天氣受限",
   "targetLimitExplainWeather": "預報顯示雲量、水氣霾害或氣流不穩，會降低此目標的可見程度。",
   "weatherSummaryLabel": "天氣條件",

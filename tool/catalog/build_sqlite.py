@@ -15,6 +15,7 @@ Versioning:
 
 Usage (from repo root, standard library only):
     python tool/catalog/build_catalog.py   # when sources or names_zh.csv change
+    python -I tool/catalog/build_doubles_variables.py   # to refresh WDS / VSX
     python tool/catalog/build_sqlite.py
 """
 
@@ -28,9 +29,11 @@ import sqlite3
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 IN_DSO = ROOT / "assets" / "data" / "dso.json"
 IN_STARS = ROOT / "assets" / "data" / "stars.json"
+IN_DOUBLES = ROOT / "assets" / "data" / "doubles.json"
+IN_VARIABLES = ROOT / "assets" / "data" / "variables.json"
 OUT = ROOT / "assets" / "data" / "catalog.sqlite"
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 SCHEMA = """
 CREATE TABLE meta (
@@ -85,12 +88,44 @@ CREATE TABLE star (
 );
 CREATE INDEX star_mag ON star (mag);
 CREATE INDEX star_hip ON star (hip) WHERE hip IS NOT NULL;
+
+CREATE TABLE double_star (
+  id TEXT NOT NULL PRIMARY KEY,
+  wds TEXT NOT NULL,
+  disc TEXT NOT NULL,
+  comp TEXT,
+  ra REAL NOT NULL,
+  dec REAL NOT NULL,
+  mag1 REAL NOT NULL,
+  mag2 REAL NOT NULL,
+  sep REAL NOT NULL,
+  pa REAL,
+  year INTEGER,
+  sp TEXT
+);
+CREATE INDEX double_star_mag1 ON double_star (mag1);
+
+CREATE TABLE variable_star (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL,
+  ra REAL NOT NULL,
+  dec REAL NOT NULL,
+  max REAL NOT NULL,
+  min REAL NOT NULL,
+  period REAL,
+  epoch REAL,
+  sp TEXT
+);
+CREATE INDEX variable_star_max ON variable_star (max);
 """
 
 DSO_COLUMNS = ["id", "des", "messier", "caldwell", "type", "ra", "dec", "con", "maj", "min", "pa",
                "vmag", "bmag", "sb", "hubble", "names", "zh", "zh_alt", "zh_draft"]
 STAR_COLUMNS = ["id", "hip", "hr", "hd", "name", "bayer", "flam", "con", "ra", "dec", "mag", "sp",
                 "bv", "pmra", "pmdec", "var", "zh", "zh_alt", "zh_draft"]
+DOUBLE_COLUMNS = ["id", "wds", "disc", "comp", "ra", "dec", "mag1", "mag2", "sep", "pa", "year", "sp"]
+VARIABLE_COLUMNS = ["id", "name", "type", "ra", "dec", "max", "min", "period", "epoch", "sp"]
 # JSON key -> column, where they differ.
 RENAMED = {"m": "messier", "c": "caldwell", "zhAlt": "zh_alt", "zhDraft": "zh_draft"}
 # String lists are stored as compact JSON arrays (the Dart side maps them back).
@@ -103,7 +138,7 @@ def load(path: pathlib.Path) -> tuple[dict, list[dict]]:
 
 
 def row(rec: dict, columns: list[str]) -> tuple:
-    values: dict[str, object] = {"zh_draft": 0}
+    values: dict[str, object] = {"zh_draft": 0} if "zh_draft" in columns else {}
     for key, value in rec.items():
         col = RENAMED.get(key, key)
         if col not in columns:
@@ -124,12 +159,21 @@ def data_version(*parts: object) -> str:
 def main() -> None:
     dso_meta, dso = load(IN_DSO)
     star_meta, stars = load(IN_STARS)
-    if dso_meta["count"] != len(dso) or star_meta["count"] != len(stars):
-        raise SystemExit("meta.count does not match the number of records; rerun build_catalog.py")
+    double_meta, doubles = load(IN_DOUBLES)
+    variable_meta, variables = load(IN_VARIABLES)
+    for source, records in ((dso_meta, dso), (star_meta, stars), (double_meta, doubles),
+                            (variable_meta, variables)):
+        if source["count"] != len(records):
+            raise SystemExit("meta.count does not match the number of records; rebuild the JSON")
 
     meta = {
         "schema_version": str(SCHEMA_VERSION),
-        "data_version": data_version(dso_meta, dso, star_meta, stars),
+        "data_version": data_version(dso_meta, dso, star_meta, stars, double_meta, doubles,
+                                     variable_meta, variables),
+        "double_source": f"{double_meta['source']} {double_meta['version']}",
+        "double_count": str(len(doubles)),
+        "variable_source": f"{variable_meta['source']} {variable_meta['version']}",
+        "variable_count": str(len(variables)),
         "dso_source": f"{dso_meta['source']} {dso_meta['version']}",
         "dso_license": dso_meta["license"],
         "dso_count": str(len(dso)),
@@ -150,6 +194,10 @@ def main() -> None:
                         (row(r, DSO_COLUMNS) for r in dso))
         con.executemany(f"INSERT INTO star VALUES ({','.join('?' * len(STAR_COLUMNS))})",
                         (row(r, STAR_COLUMNS) for r in stars))
+        con.executemany(f"INSERT INTO double_star VALUES ({','.join('?' * len(DOUBLE_COLUMNS))})",
+                        (row(r, DOUBLE_COLUMNS) for r in doubles))
+        con.executemany(f"INSERT INTO variable_star VALUES ({','.join('?' * len(VARIABLE_COLUMNS))})",
+                        (row(r, VARIABLE_COLUMNS) for r in variables))
         con.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         con.commit()
         con.execute("VACUUM")
@@ -157,7 +205,7 @@ def main() -> None:
         con.close()
     tmp.replace(OUT)
     print(f"{OUT.relative_to(ROOT)}: schema {SCHEMA_VERSION}, data {meta['data_version']}, "
-          f"{len(dso)} dso, {len(stars)} stars, {OUT.stat().st_size / 1024:.0f} KiB")
+          f"{len(dso)} dso, {len(stars)} stars, {len(doubles)} doubles, {len(variables)} variables,{OUT.stat().st_size / 1024:.0f} KiB")
 
 
 if __name__ == "__main__":

@@ -179,6 +179,7 @@ abstract final class TonightFormat {
     LimitingFactor.skyBrightness => l10n.tonightLimitingSky,
     LimitingFactor.aperture => l10n.tonightLimitingAperture,
     LimitingFactor.weather => l10n.tonightLimitingWeather,
+    LimitingFactor.resolution => l10n.tonightLimitingResolution,
   };
 
   static String weatherVerdictLabel(
@@ -600,6 +601,7 @@ abstract final class TonightFormat {
     LimitingFactor.skyBrightness => l10n.targetLimitExplainSky,
     LimitingFactor.aperture => l10n.targetLimitExplainAperture,
     LimitingFactor.weather => l10n.targetLimitExplainWeather,
+    LimitingFactor.resolution => l10n.targetLimitExplainResolution,
   };
 
   /// Computes horizon rise and set instants from [track] on [grid] using

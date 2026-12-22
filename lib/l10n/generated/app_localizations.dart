@@ -4139,6 +4139,18 @@ abstract class AppLocalizations {
   /// **'Could not save update settings to disk.'**
   String get updateSettingsSaveFailed;
 
+  /// Short tag when a double star is too close for the current instrument.
+  ///
+  /// In en, this message translates to:
+  /// **'Too close to split'**
+  String get tonightLimitingResolution;
+
+  /// Explanation on the target detail page when a double star cannot be split.
+  ///
+  /// In en, this message translates to:
+  /// **'The two stars are too close to separate with this instrument. Higher magnification, more aperture or steadier air would help.'**
+  String get targetLimitExplainResolution;
+
   /// Short tag when clouds, haze, or poor seeing limit a target's observability.
   ///
   /// In en, this message translates to:

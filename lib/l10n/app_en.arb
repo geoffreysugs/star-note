@@ -3174,6 +3174,14 @@
   "@updateSettingsSaveFailed": {
     "description": "Notice when writing update.json failed."
   },
+  "tonightLimitingResolution": "Too close to split",
+  "@tonightLimitingResolution": {
+    "description": "Short tag when a double star is too close for the current instrument."
+  },
+  "targetLimitExplainResolution": "The two stars are too close to separate with this instrument. Higher magnification, more aperture or steadier air would help.",
+  "@targetLimitExplainResolution": {
+    "description": "Explanation on the target detail page when a double star cannot be split."
+  },
   "tonightLimitingWeather": "Weather",
   "@tonightLimitingWeather": {
     "description": "Short tag when clouds, haze, or poor seeing limit a target's observability."

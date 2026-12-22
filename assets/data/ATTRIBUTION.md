@@ -16,6 +16,26 @@ sources require.
   `catalog.sqlite`, the file the app bundles, is the two JSON files packed into SQLite by `tool/catalog/build_sqlite.py`; same sources and license.
 - 中文名稱 / Chinese names: `tool/catalog/names_zh.csv`（本專案整理，`zhDraft: true` 表示尚未人工校對），同樣以 CC BY-SA 4.0 釋出。
 - 授權全文 / License text: https://creativecommons.org/licenses/by-sa/4.0/
+
+## 雙星與變星 / Double and variable stars
+
+`doubles.json`、`variables.json`（並打包進 `catalog.sqlite`）由 `tool/catalog/build_doubles_variables.py`
+經 CDS VizieR 服務下載、篩選後產生。**這兩個來源不是 CC BY-SA**，不在上面的授權範圍內。
+
+`doubles.json` and `variables.json` (also packed into `catalog.sqlite`) are filtered extracts retrieved through the
+CDS VizieR service. **They are not covered by the CC BY-SA statement above.**
+
+| 檔案 File | 來源 Source | 版本 Version |
+|---|---|---|
+| `doubles.json` | Washington Double Star Catalog (Mason, B. D. et al.), U.S. Naval Observatory — VizieR B/wds | 2026-12-22 |
+| `variables.json` | AAVSO International Variable Star Index, VSX (Watson, C. L. et al.) — VizieR B/vsx | 2026-12-22 |
+
+- This research has made use of the Washington Double Star Catalog maintained at the U.S. Naval Observatory.
+- This research has made use of the International Variable Star Index (VSX) database, operated at AAVSO, Cambridge, Massachusetts, USA.
+- This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France.
+- 兩者都沒有附上明確的開放授權條款；目前依學術引用慣例標示出處，僅供非商業使用。公開發布前需確認（BLOCKERS B23）。
+  Neither catalog states an explicit open licence; they are credited as is customary and used non-commercially.
+
 ## 光害地圖 / Light-pollution grid
 
 `skyglow.bin` 由 `tool/skyglow/build_skyglow.py` 從下列資料縮減而成（30″ → 3′ 格網，每格取中位數，量化為 1 byte），

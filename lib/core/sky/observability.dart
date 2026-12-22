@@ -17,6 +17,7 @@
 import 'dart:math' as math;
 
 import '../astro/types.dart' show airmass;
+import 'double_star.dart';
 import 'sky_brightness.dart';
 import 'sky_model.dart';
 
@@ -178,6 +179,10 @@ enum LimitingFactor {
 
   /// Clouds, haze, or poor seeing degrade visibility.
   weather,
+
+  /// The two stars of a double are too close to be split with this
+  /// instrument (or in this seeing).
+  resolution,
 }
 
 /// How strongly a target depends on seeing vs. transparency and clouds.
@@ -330,6 +335,60 @@ abstract final class ObservabilityModel {
       limitingMagnitude: lm,
       limitingFactor: effectiveLimit,
       weatherFactor: wFactor,
+    );
+  }
+
+  /// Scores a double star: both components must be visible and far enough
+  /// apart to be seen as two. Visibility is judged on the fainter component.
+  static Observability scoreDoubleStar({
+    required double primaryMagnitude,
+    required double secondaryMagnitude,
+    required double separationArcsec,
+    required double altitudeDeg,
+    required SkyBrightness darkSky,
+    required double sunAltitudeDeg,
+    required Instrument instrument,
+    MoonGeometry? moon,
+    double minAltitudeDeg = 10,
+    double horizonAltitudeDeg = 0,
+    double extinctionK = defaultExtinctionK,
+    WeatherCondition? weather,
+  }) {
+    final Observability base = score(
+      target: TargetPhotometry(
+        magnitude: math.max(primaryMagnitude, secondaryMagnitude),
+      ),
+      altitudeDeg: altitudeDeg,
+      darkSky: darkSky,
+      sunAltitudeDeg: sunAltitudeDeg,
+      instrument: instrument,
+      moon: moon,
+      minAltitudeDeg: minAltitudeDeg,
+      horizonAltitudeDeg: horizonAltitudeDeg,
+      extinctionK: extinctionK,
+      weather: weather,
+      weatherSensitivity: WeatherSensitivity.star,
+    );
+    // Below the horizon there is nothing to split.
+    if (base.marginMag == null) return base;
+    final double split = DoubleStarResolution.factor(
+      separationArcsec: separationArcsec,
+      deltaMagnitude: (secondaryMagnitude - primaryMagnitude).abs(),
+      instrument: instrument,
+      seeing: weather?.seeing,
+    );
+    final bool tooClose =
+        split < 0.5 && base.limitingFactor == LimitingFactor.none;
+    return Observability(
+      score: base.score * split,
+      altitudeDeg: base.altitudeDeg,
+      marginMag: base.marginMag,
+      sky: base.sky,
+      limitingMagnitude: base.limitingMagnitude,
+      limitingFactor: tooClose
+          ? LimitingFactor.resolution
+          : base.limitingFactor,
+      weatherFactor: base.weatherFactor,
     );
   }
 

@@ -2223,6 +2223,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
 
   @override
+  String get tonightLimitingResolution => '太近分不開';
+
+  @override
+  String get targetLimitExplainResolution =>
+      '兩顆星靠得太近，這套器材分不開。提高倍率、加大口徑或等氣流穩定會有幫助。';
+
+  @override
   String get tonightLimitingWeather => '天氣受限';
 
   @override
@@ -7960,6 +7967,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get updateSettingsSaveFailed => '無法儲存版本檢查設定。';
+
+  @override
+  String get tonightLimitingResolution => '太近分不開';
+
+  @override
+  String get targetLimitExplainResolution =>
+      '兩顆星靠得太近，這套器材分不開。提高倍率、加大口徑或等氣流穩定會有幫助。';
 
   @override
   String get tonightLimitingWeather => '天氣受限';

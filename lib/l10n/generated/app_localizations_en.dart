@@ -2322,6 +2322,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save update settings to disk.';
 
   @override
+  String get tonightLimitingResolution => 'Too close to split';
+
+  @override
+  String get targetLimitExplainResolution =>
+      'The two stars are too close to separate with this instrument. Higher magnification, more aperture or steadier air would help.';
+
+  @override
   String get tonightLimitingWeather => 'Weather';
 
   @override

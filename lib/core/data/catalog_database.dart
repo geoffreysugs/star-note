@@ -127,6 +127,71 @@ class Star extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+/// Double-star pairs from the Washington Double Star Catalog.
+@DataClassName('DoubleStarRow')
+class DoubleStar extends Table {
+  TextColumn get id => text()();
+
+  /// WDS coordinate designation, e.g. `19307+2758`.
+  TextColumn get wds => text()();
+
+  /// Discoverer code, e.g. `STF 205`.
+  TextColumn get disc => text()();
+
+  /// Component letters, e.g. `AB`; `null` for a simple pair.
+  TextColumn get comp => text().nullable()();
+
+  /// J2000 position of the primary, degrees.
+  RealColumn get ra => real()();
+  RealColumn get dec => real()();
+
+  /// Magnitudes of the two components.
+  RealColumn get mag1 => real()();
+  RealColumn get mag2 => real()();
+
+  /// Latest measured separation, arcseconds.
+  RealColumn get sep => real()();
+
+  /// Latest measured position angle, degrees East of North.
+  RealColumn get pa => real().nullable()();
+
+  /// Year of that measurement.
+  IntColumn get year => integer().nullable()();
+  TextColumn get sp => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Bright variable stars from the AAVSO International Variable Star Index.
+@DataClassName('VariableStarRow')
+class VariableStar extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+
+  /// VSX variability type, e.g. `M`, `DCEP`, `EA/SD`.
+  TextColumn get type => text()();
+
+  /// J2000 position, degrees.
+  RealColumn get ra => real()();
+  RealColumn get dec => real()();
+
+  /// Brightest and faintest magnitude of the usual range.
+  RealColumn get maxMag => real().named('max')();
+  RealColumn get minMag => real().named('min')();
+
+  /// Period, days.
+  RealColumn get period => real().nullable()();
+
+  /// Julian date of maximum light (of minimum for eclipsing and rotating
+  /// types).
+  RealColumn get epoch => real().nullable()();
+  TextColumn get sp => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 /// The packed catalog does not match the code reading it.
 class CatalogVersionException implements Exception {
   const CatalogVersionException(this.found, this.expected);
@@ -147,7 +212,7 @@ typedef CatalogInfo = ({
   int starCount,
 });
 
-@DriftDatabase(tables: <Type>[Meta, Dso, Star])
+@DriftDatabase(tables: <Type>[Meta, Dso, Star, DoubleStar, VariableStar])
 class CatalogDatabase extends _$CatalogDatabase {
   CatalogDatabase._(super.executor, this._vfs);
 
@@ -177,7 +242,7 @@ class CatalogDatabase extends _$CatalogDatabase {
   }
 
   /// Bumped together with SCHEMA_VERSION in tool/catalog/build_sqlite.py.
-  static const int expectedSchemaVersion = 1;
+  static const int expectedSchemaVersion = 2;
 
   static const String assetPath = 'assets/data/catalog.sqlite';
   static const String _fileName = '/catalog.sqlite';
@@ -239,6 +304,26 @@ class CatalogDatabase extends _$CatalogDatabase {
             ..orderBy(<OrderClauseGenerator<Star>>[
               (Star t) => OrderingTerm.asc(t.mag),
               (Star t) => OrderingTerm.asc(t.id),
+            ]))
+          .get();
+
+  /// Pairs whose primary is at or brighter than [limit], brightest first.
+  Future<List<DoubleStarRow>> doubleStarsBrighterThan(double limit) =>
+      (select(doubleStar)
+            ..where((DoubleStar t) => t.mag1.isSmallerOrEqualValue(limit))
+            ..orderBy(<OrderClauseGenerator<DoubleStar>>[
+              (DoubleStar t) => OrderingTerm.asc(t.mag1),
+              (DoubleStar t) => OrderingTerm.asc(t.id),
+            ]))
+          .get();
+
+  /// Variables that reach [limit] or brighter at maximum, brightest first.
+  Future<List<VariableStarRow>> variableStarsBrighterThan(double limit) =>
+      (select(variableStar)
+            ..where((VariableStar t) => t.maxMag.isSmallerOrEqualValue(limit))
+            ..orderBy(<OrderClauseGenerator<VariableStar>>[
+              (VariableStar t) => OrderingTerm.asc(t.maxMag),
+              (VariableStar t) => OrderingTerm.asc(t.id),
             ]))
           .get();
 

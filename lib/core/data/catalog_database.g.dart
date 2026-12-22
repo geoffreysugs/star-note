@@ -2206,17 +2206,1284 @@ class StarCompanion extends UpdateCompanion<StarRow> {
   }
 }
 
+class $DoubleStarTable extends DoubleStar
+    with TableInfo<$DoubleStarTable, DoubleStarRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DoubleStarTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _wdsMeta = const VerificationMeta('wds');
+  @override
+  late final GeneratedColumn<String> wds = GeneratedColumn<String>(
+    'wds',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _discMeta = const VerificationMeta('disc');
+  @override
+  late final GeneratedColumn<String> disc = GeneratedColumn<String>(
+    'disc',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _compMeta = const VerificationMeta('comp');
+  @override
+  late final GeneratedColumn<String> comp = GeneratedColumn<String>(
+    'comp',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _raMeta = const VerificationMeta('ra');
+  @override
+  late final GeneratedColumn<double> ra = GeneratedColumn<double>(
+    'ra',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _decMeta = const VerificationMeta('dec');
+  @override
+  late final GeneratedColumn<double> dec = GeneratedColumn<double>(
+    'dec',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mag1Meta = const VerificationMeta('mag1');
+  @override
+  late final GeneratedColumn<double> mag1 = GeneratedColumn<double>(
+    'mag1',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mag2Meta = const VerificationMeta('mag2');
+  @override
+  late final GeneratedColumn<double> mag2 = GeneratedColumn<double>(
+    'mag2',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sepMeta = const VerificationMeta('sep');
+  @override
+  late final GeneratedColumn<double> sep = GeneratedColumn<double>(
+    'sep',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paMeta = const VerificationMeta('pa');
+  @override
+  late final GeneratedColumn<double> pa = GeneratedColumn<double>(
+    'pa',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _yearMeta = const VerificationMeta('year');
+  @override
+  late final GeneratedColumn<int> year = GeneratedColumn<int>(
+    'year',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spMeta = const VerificationMeta('sp');
+  @override
+  late final GeneratedColumn<String> sp = GeneratedColumn<String>(
+    'sp',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    wds,
+    disc,
+    comp,
+    ra,
+    dec,
+    mag1,
+    mag2,
+    sep,
+    pa,
+    year,
+    sp,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'double_star';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DoubleStarRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('wds')) {
+      context.handle(
+        _wdsMeta,
+        wds.isAcceptableOrUnknown(data['wds']!, _wdsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wdsMeta);
+    }
+    if (data.containsKey('disc')) {
+      context.handle(
+        _discMeta,
+        disc.isAcceptableOrUnknown(data['disc']!, _discMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_discMeta);
+    }
+    if (data.containsKey('comp')) {
+      context.handle(
+        _compMeta,
+        comp.isAcceptableOrUnknown(data['comp']!, _compMeta),
+      );
+    }
+    if (data.containsKey('ra')) {
+      context.handle(_raMeta, ra.isAcceptableOrUnknown(data['ra']!, _raMeta));
+    } else if (isInserting) {
+      context.missing(_raMeta);
+    }
+    if (data.containsKey('dec')) {
+      context.handle(
+        _decMeta,
+        dec.isAcceptableOrUnknown(data['dec']!, _decMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_decMeta);
+    }
+    if (data.containsKey('mag1')) {
+      context.handle(
+        _mag1Meta,
+        mag1.isAcceptableOrUnknown(data['mag1']!, _mag1Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_mag1Meta);
+    }
+    if (data.containsKey('mag2')) {
+      context.handle(
+        _mag2Meta,
+        mag2.isAcceptableOrUnknown(data['mag2']!, _mag2Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_mag2Meta);
+    }
+    if (data.containsKey('sep')) {
+      context.handle(
+        _sepMeta,
+        sep.isAcceptableOrUnknown(data['sep']!, _sepMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sepMeta);
+    }
+    if (data.containsKey('pa')) {
+      context.handle(_paMeta, pa.isAcceptableOrUnknown(data['pa']!, _paMeta));
+    }
+    if (data.containsKey('year')) {
+      context.handle(
+        _yearMeta,
+        year.isAcceptableOrUnknown(data['year']!, _yearMeta),
+      );
+    }
+    if (data.containsKey('sp')) {
+      context.handle(_spMeta, sp.isAcceptableOrUnknown(data['sp']!, _spMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DoubleStarRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DoubleStarRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      wds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}wds'],
+      )!,
+      disc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}disc'],
+      )!,
+      comp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comp'],
+      ),
+      ra: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}ra'],
+      )!,
+      dec: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}dec'],
+      )!,
+      mag1: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}mag1'],
+      )!,
+      mag2: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}mag2'],
+      )!,
+      sep: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}sep'],
+      )!,
+      pa: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}pa'],
+      ),
+      year: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}year'],
+      ),
+      sp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sp'],
+      ),
+    );
+  }
+
+  @override
+  $DoubleStarTable createAlias(String alias) {
+    return $DoubleStarTable(attachedDatabase, alias);
+  }
+}
+
+class DoubleStarRow extends DataClass implements Insertable<DoubleStarRow> {
+  final String id;
+
+  /// WDS coordinate designation, e.g. `19307+2758`.
+  final String wds;
+
+  /// Discoverer code, e.g. `STF 205`.
+  final String disc;
+
+  /// Component letters, e.g. `AB`; `null` for a simple pair.
+  final String? comp;
+
+  /// J2000 position of the primary, degrees.
+  final double ra;
+  final double dec;
+
+  /// Magnitudes of the two components.
+  final double mag1;
+  final double mag2;
+
+  /// Latest measured separation, arcseconds.
+  final double sep;
+
+  /// Latest measured position angle, degrees East of North.
+  final double? pa;
+
+  /// Year of that measurement.
+  final int? year;
+  final String? sp;
+  const DoubleStarRow({
+    required this.id,
+    required this.wds,
+    required this.disc,
+    this.comp,
+    required this.ra,
+    required this.dec,
+    required this.mag1,
+    required this.mag2,
+    required this.sep,
+    this.pa,
+    this.year,
+    this.sp,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['wds'] = Variable<String>(wds);
+    map['disc'] = Variable<String>(disc);
+    if (!nullToAbsent || comp != null) {
+      map['comp'] = Variable<String>(comp);
+    }
+    map['ra'] = Variable<double>(ra);
+    map['dec'] = Variable<double>(dec);
+    map['mag1'] = Variable<double>(mag1);
+    map['mag2'] = Variable<double>(mag2);
+    map['sep'] = Variable<double>(sep);
+    if (!nullToAbsent || pa != null) {
+      map['pa'] = Variable<double>(pa);
+    }
+    if (!nullToAbsent || year != null) {
+      map['year'] = Variable<int>(year);
+    }
+    if (!nullToAbsent || sp != null) {
+      map['sp'] = Variable<String>(sp);
+    }
+    return map;
+  }
+
+  DoubleStarCompanion toCompanion(bool nullToAbsent) {
+    return DoubleStarCompanion(
+      id: Value(id),
+      wds: Value(wds),
+      disc: Value(disc),
+      comp: comp == null && nullToAbsent ? const Value.absent() : Value(comp),
+      ra: Value(ra),
+      dec: Value(dec),
+      mag1: Value(mag1),
+      mag2: Value(mag2),
+      sep: Value(sep),
+      pa: pa == null && nullToAbsent ? const Value.absent() : Value(pa),
+      year: year == null && nullToAbsent ? const Value.absent() : Value(year),
+      sp: sp == null && nullToAbsent ? const Value.absent() : Value(sp),
+    );
+  }
+
+  factory DoubleStarRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DoubleStarRow(
+      id: serializer.fromJson<String>(json['id']),
+      wds: serializer.fromJson<String>(json['wds']),
+      disc: serializer.fromJson<String>(json['disc']),
+      comp: serializer.fromJson<String?>(json['comp']),
+      ra: serializer.fromJson<double>(json['ra']),
+      dec: serializer.fromJson<double>(json['dec']),
+      mag1: serializer.fromJson<double>(json['mag1']),
+      mag2: serializer.fromJson<double>(json['mag2']),
+      sep: serializer.fromJson<double>(json['sep']),
+      pa: serializer.fromJson<double?>(json['pa']),
+      year: serializer.fromJson<int?>(json['year']),
+      sp: serializer.fromJson<String?>(json['sp']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'wds': serializer.toJson<String>(wds),
+      'disc': serializer.toJson<String>(disc),
+      'comp': serializer.toJson<String?>(comp),
+      'ra': serializer.toJson<double>(ra),
+      'dec': serializer.toJson<double>(dec),
+      'mag1': serializer.toJson<double>(mag1),
+      'mag2': serializer.toJson<double>(mag2),
+      'sep': serializer.toJson<double>(sep),
+      'pa': serializer.toJson<double?>(pa),
+      'year': serializer.toJson<int?>(year),
+      'sp': serializer.toJson<String?>(sp),
+    };
+  }
+
+  DoubleStarRow copyWith({
+    String? id,
+    String? wds,
+    String? disc,
+    Value<String?> comp = const Value.absent(),
+    double? ra,
+    double? dec,
+    double? mag1,
+    double? mag2,
+    double? sep,
+    Value<double?> pa = const Value.absent(),
+    Value<int?> year = const Value.absent(),
+    Value<String?> sp = const Value.absent(),
+  }) => DoubleStarRow(
+    id: id ?? this.id,
+    wds: wds ?? this.wds,
+    disc: disc ?? this.disc,
+    comp: comp.present ? comp.value : this.comp,
+    ra: ra ?? this.ra,
+    dec: dec ?? this.dec,
+    mag1: mag1 ?? this.mag1,
+    mag2: mag2 ?? this.mag2,
+    sep: sep ?? this.sep,
+    pa: pa.present ? pa.value : this.pa,
+    year: year.present ? year.value : this.year,
+    sp: sp.present ? sp.value : this.sp,
+  );
+  DoubleStarRow copyWithCompanion(DoubleStarCompanion data) {
+    return DoubleStarRow(
+      id: data.id.present ? data.id.value : this.id,
+      wds: data.wds.present ? data.wds.value : this.wds,
+      disc: data.disc.present ? data.disc.value : this.disc,
+      comp: data.comp.present ? data.comp.value : this.comp,
+      ra: data.ra.present ? data.ra.value : this.ra,
+      dec: data.dec.present ? data.dec.value : this.dec,
+      mag1: data.mag1.present ? data.mag1.value : this.mag1,
+      mag2: data.mag2.present ? data.mag2.value : this.mag2,
+      sep: data.sep.present ? data.sep.value : this.sep,
+      pa: data.pa.present ? data.pa.value : this.pa,
+      year: data.year.present ? data.year.value : this.year,
+      sp: data.sp.present ? data.sp.value : this.sp,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DoubleStarRow(')
+          ..write('id: $id, ')
+          ..write('wds: $wds, ')
+          ..write('disc: $disc, ')
+          ..write('comp: $comp, ')
+          ..write('ra: $ra, ')
+          ..write('dec: $dec, ')
+          ..write('mag1: $mag1, ')
+          ..write('mag2: $mag2, ')
+          ..write('sep: $sep, ')
+          ..write('pa: $pa, ')
+          ..write('year: $year, ')
+          ..write('sp: $sp')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, wds, disc, comp, ra, dec, mag1, mag2, sep, pa, year, sp);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DoubleStarRow &&
+          other.id == this.id &&
+          other.wds == this.wds &&
+          other.disc == this.disc &&
+          other.comp == this.comp &&
+          other.ra == this.ra &&
+          other.dec == this.dec &&
+          other.mag1 == this.mag1 &&
+          other.mag2 == this.mag2 &&
+          other.sep == this.sep &&
+          other.pa == this.pa &&
+          other.year == this.year &&
+          other.sp == this.sp);
+}
+
+class DoubleStarCompanion extends UpdateCompanion<DoubleStarRow> {
+  final Value<String> id;
+  final Value<String> wds;
+  final Value<String> disc;
+  final Value<String?> comp;
+  final Value<double> ra;
+  final Value<double> dec;
+  final Value<double> mag1;
+  final Value<double> mag2;
+  final Value<double> sep;
+  final Value<double?> pa;
+  final Value<int?> year;
+  final Value<String?> sp;
+  final Value<int> rowid;
+  const DoubleStarCompanion({
+    this.id = const Value.absent(),
+    this.wds = const Value.absent(),
+    this.disc = const Value.absent(),
+    this.comp = const Value.absent(),
+    this.ra = const Value.absent(),
+    this.dec = const Value.absent(),
+    this.mag1 = const Value.absent(),
+    this.mag2 = const Value.absent(),
+    this.sep = const Value.absent(),
+    this.pa = const Value.absent(),
+    this.year = const Value.absent(),
+    this.sp = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DoubleStarCompanion.insert({
+    required String id,
+    required String wds,
+    required String disc,
+    this.comp = const Value.absent(),
+    required double ra,
+    required double dec,
+    required double mag1,
+    required double mag2,
+    required double sep,
+    this.pa = const Value.absent(),
+    this.year = const Value.absent(),
+    this.sp = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       wds = Value(wds),
+       disc = Value(disc),
+       ra = Value(ra),
+       dec = Value(dec),
+       mag1 = Value(mag1),
+       mag2 = Value(mag2),
+       sep = Value(sep);
+  static Insertable<DoubleStarRow> custom({
+    Expression<String>? id,
+    Expression<String>? wds,
+    Expression<String>? disc,
+    Expression<String>? comp,
+    Expression<double>? ra,
+    Expression<double>? dec,
+    Expression<double>? mag1,
+    Expression<double>? mag2,
+    Expression<double>? sep,
+    Expression<double>? pa,
+    Expression<int>? year,
+    Expression<String>? sp,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (wds != null) 'wds': wds,
+      if (disc != null) 'disc': disc,
+      if (comp != null) 'comp': comp,
+      if (ra != null) 'ra': ra,
+      if (dec != null) 'dec': dec,
+      if (mag1 != null) 'mag1': mag1,
+      if (mag2 != null) 'mag2': mag2,
+      if (sep != null) 'sep': sep,
+      if (pa != null) 'pa': pa,
+      if (year != null) 'year': year,
+      if (sp != null) 'sp': sp,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DoubleStarCompanion copyWith({
+    Value<String>? id,
+    Value<String>? wds,
+    Value<String>? disc,
+    Value<String?>? comp,
+    Value<double>? ra,
+    Value<double>? dec,
+    Value<double>? mag1,
+    Value<double>? mag2,
+    Value<double>? sep,
+    Value<double?>? pa,
+    Value<int?>? year,
+    Value<String?>? sp,
+    Value<int>? rowid,
+  }) {
+    return DoubleStarCompanion(
+      id: id ?? this.id,
+      wds: wds ?? this.wds,
+      disc: disc ?? this.disc,
+      comp: comp ?? this.comp,
+      ra: ra ?? this.ra,
+      dec: dec ?? this.dec,
+      mag1: mag1 ?? this.mag1,
+      mag2: mag2 ?? this.mag2,
+      sep: sep ?? this.sep,
+      pa: pa ?? this.pa,
+      year: year ?? this.year,
+      sp: sp ?? this.sp,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (wds.present) {
+      map['wds'] = Variable<String>(wds.value);
+    }
+    if (disc.present) {
+      map['disc'] = Variable<String>(disc.value);
+    }
+    if (comp.present) {
+      map['comp'] = Variable<String>(comp.value);
+    }
+    if (ra.present) {
+      map['ra'] = Variable<double>(ra.value);
+    }
+    if (dec.present) {
+      map['dec'] = Variable<double>(dec.value);
+    }
+    if (mag1.present) {
+      map['mag1'] = Variable<double>(mag1.value);
+    }
+    if (mag2.present) {
+      map['mag2'] = Variable<double>(mag2.value);
+    }
+    if (sep.present) {
+      map['sep'] = Variable<double>(sep.value);
+    }
+    if (pa.present) {
+      map['pa'] = Variable<double>(pa.value);
+    }
+    if (year.present) {
+      map['year'] = Variable<int>(year.value);
+    }
+    if (sp.present) {
+      map['sp'] = Variable<String>(sp.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DoubleStarCompanion(')
+          ..write('id: $id, ')
+          ..write('wds: $wds, ')
+          ..write('disc: $disc, ')
+          ..write('comp: $comp, ')
+          ..write('ra: $ra, ')
+          ..write('dec: $dec, ')
+          ..write('mag1: $mag1, ')
+          ..write('mag2: $mag2, ')
+          ..write('sep: $sep, ')
+          ..write('pa: $pa, ')
+          ..write('year: $year, ')
+          ..write('sp: $sp, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $VariableStarTable extends VariableStar
+    with TableInfo<$VariableStarTable, VariableStarRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VariableStarTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _raMeta = const VerificationMeta('ra');
+  @override
+  late final GeneratedColumn<double> ra = GeneratedColumn<double>(
+    'ra',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _decMeta = const VerificationMeta('dec');
+  @override
+  late final GeneratedColumn<double> dec = GeneratedColumn<double>(
+    'dec',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _maxMagMeta = const VerificationMeta('maxMag');
+  @override
+  late final GeneratedColumn<double> maxMag = GeneratedColumn<double>(
+    'max',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minMagMeta = const VerificationMeta('minMag');
+  @override
+  late final GeneratedColumn<double> minMag = GeneratedColumn<double>(
+    'min',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodMeta = const VerificationMeta('period');
+  @override
+  late final GeneratedColumn<double> period = GeneratedColumn<double>(
+    'period',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _epochMeta = const VerificationMeta('epoch');
+  @override
+  late final GeneratedColumn<double> epoch = GeneratedColumn<double>(
+    'epoch',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _spMeta = const VerificationMeta('sp');
+  @override
+  late final GeneratedColumn<String> sp = GeneratedColumn<String>(
+    'sp',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    type,
+    ra,
+    dec,
+    maxMag,
+    minMag,
+    period,
+    epoch,
+    sp,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'variable_star';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VariableStarRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('ra')) {
+      context.handle(_raMeta, ra.isAcceptableOrUnknown(data['ra']!, _raMeta));
+    } else if (isInserting) {
+      context.missing(_raMeta);
+    }
+    if (data.containsKey('dec')) {
+      context.handle(
+        _decMeta,
+        dec.isAcceptableOrUnknown(data['dec']!, _decMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_decMeta);
+    }
+    if (data.containsKey('max')) {
+      context.handle(
+        _maxMagMeta,
+        maxMag.isAcceptableOrUnknown(data['max']!, _maxMagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_maxMagMeta);
+    }
+    if (data.containsKey('min')) {
+      context.handle(
+        _minMagMeta,
+        minMag.isAcceptableOrUnknown(data['min']!, _minMagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_minMagMeta);
+    }
+    if (data.containsKey('period')) {
+      context.handle(
+        _periodMeta,
+        period.isAcceptableOrUnknown(data['period']!, _periodMeta),
+      );
+    }
+    if (data.containsKey('epoch')) {
+      context.handle(
+        _epochMeta,
+        epoch.isAcceptableOrUnknown(data['epoch']!, _epochMeta),
+      );
+    }
+    if (data.containsKey('sp')) {
+      context.handle(_spMeta, sp.isAcceptableOrUnknown(data['sp']!, _spMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  VariableStarRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VariableStarRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      ra: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}ra'],
+      )!,
+      dec: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}dec'],
+      )!,
+      maxMag: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}max'],
+      )!,
+      minMag: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}min'],
+      )!,
+      period: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}period'],
+      ),
+      epoch: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}epoch'],
+      ),
+      sp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sp'],
+      ),
+    );
+  }
+
+  @override
+  $VariableStarTable createAlias(String alias) {
+    return $VariableStarTable(attachedDatabase, alias);
+  }
+}
+
+class VariableStarRow extends DataClass implements Insertable<VariableStarRow> {
+  final String id;
+  final String name;
+
+  /// VSX variability type, e.g. `M`, `DCEP`, `EA/SD`.
+  final String type;
+
+  /// J2000 position, degrees.
+  final double ra;
+  final double dec;
+
+  /// Brightest and faintest magnitude of the usual range.
+  final double maxMag;
+  final double minMag;
+
+  /// Period, days.
+  final double? period;
+
+  /// Julian date of maximum light (of minimum for eclipsing and rotating
+  /// types).
+  final double? epoch;
+  final String? sp;
+  const VariableStarRow({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.ra,
+    required this.dec,
+    required this.maxMag,
+    required this.minMag,
+    this.period,
+    this.epoch,
+    this.sp,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['type'] = Variable<String>(type);
+    map['ra'] = Variable<double>(ra);
+    map['dec'] = Variable<double>(dec);
+    map['max'] = Variable<double>(maxMag);
+    map['min'] = Variable<double>(minMag);
+    if (!nullToAbsent || period != null) {
+      map['period'] = Variable<double>(period);
+    }
+    if (!nullToAbsent || epoch != null) {
+      map['epoch'] = Variable<double>(epoch);
+    }
+    if (!nullToAbsent || sp != null) {
+      map['sp'] = Variable<String>(sp);
+    }
+    return map;
+  }
+
+  VariableStarCompanion toCompanion(bool nullToAbsent) {
+    return VariableStarCompanion(
+      id: Value(id),
+      name: Value(name),
+      type: Value(type),
+      ra: Value(ra),
+      dec: Value(dec),
+      maxMag: Value(maxMag),
+      minMag: Value(minMag),
+      period: period == null && nullToAbsent
+          ? const Value.absent()
+          : Value(period),
+      epoch: epoch == null && nullToAbsent
+          ? const Value.absent()
+          : Value(epoch),
+      sp: sp == null && nullToAbsent ? const Value.absent() : Value(sp),
+    );
+  }
+
+  factory VariableStarRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VariableStarRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      type: serializer.fromJson<String>(json['type']),
+      ra: serializer.fromJson<double>(json['ra']),
+      dec: serializer.fromJson<double>(json['dec']),
+      maxMag: serializer.fromJson<double>(json['maxMag']),
+      minMag: serializer.fromJson<double>(json['minMag']),
+      period: serializer.fromJson<double?>(json['period']),
+      epoch: serializer.fromJson<double?>(json['epoch']),
+      sp: serializer.fromJson<String?>(json['sp']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'type': serializer.toJson<String>(type),
+      'ra': serializer.toJson<double>(ra),
+      'dec': serializer.toJson<double>(dec),
+      'maxMag': serializer.toJson<double>(maxMag),
+      'minMag': serializer.toJson<double>(minMag),
+      'period': serializer.toJson<double?>(period),
+      'epoch': serializer.toJson<double?>(epoch),
+      'sp': serializer.toJson<String?>(sp),
+    };
+  }
+
+  VariableStarRow copyWith({
+    String? id,
+    String? name,
+    String? type,
+    double? ra,
+    double? dec,
+    double? maxMag,
+    double? minMag,
+    Value<double?> period = const Value.absent(),
+    Value<double?> epoch = const Value.absent(),
+    Value<String?> sp = const Value.absent(),
+  }) => VariableStarRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    ra: ra ?? this.ra,
+    dec: dec ?? this.dec,
+    maxMag: maxMag ?? this.maxMag,
+    minMag: minMag ?? this.minMag,
+    period: period.present ? period.value : this.period,
+    epoch: epoch.present ? epoch.value : this.epoch,
+    sp: sp.present ? sp.value : this.sp,
+  );
+  VariableStarRow copyWithCompanion(VariableStarCompanion data) {
+    return VariableStarRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      type: data.type.present ? data.type.value : this.type,
+      ra: data.ra.present ? data.ra.value : this.ra,
+      dec: data.dec.present ? data.dec.value : this.dec,
+      maxMag: data.maxMag.present ? data.maxMag.value : this.maxMag,
+      minMag: data.minMag.present ? data.minMag.value : this.minMag,
+      period: data.period.present ? data.period.value : this.period,
+      epoch: data.epoch.present ? data.epoch.value : this.epoch,
+      sp: data.sp.present ? data.sp.value : this.sp,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VariableStarRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('ra: $ra, ')
+          ..write('dec: $dec, ')
+          ..write('maxMag: $maxMag, ')
+          ..write('minMag: $minMag, ')
+          ..write('period: $period, ')
+          ..write('epoch: $epoch, ')
+          ..write('sp: $sp')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, type, ra, dec, maxMag, minMag, period, epoch, sp);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VariableStarRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.type == this.type &&
+          other.ra == this.ra &&
+          other.dec == this.dec &&
+          other.maxMag == this.maxMag &&
+          other.minMag == this.minMag &&
+          other.period == this.period &&
+          other.epoch == this.epoch &&
+          other.sp == this.sp);
+}
+
+class VariableStarCompanion extends UpdateCompanion<VariableStarRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> type;
+  final Value<double> ra;
+  final Value<double> dec;
+  final Value<double> maxMag;
+  final Value<double> minMag;
+  final Value<double?> period;
+  final Value<double?> epoch;
+  final Value<String?> sp;
+  final Value<int> rowid;
+  const VariableStarCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.type = const Value.absent(),
+    this.ra = const Value.absent(),
+    this.dec = const Value.absent(),
+    this.maxMag = const Value.absent(),
+    this.minMag = const Value.absent(),
+    this.period = const Value.absent(),
+    this.epoch = const Value.absent(),
+    this.sp = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VariableStarCompanion.insert({
+    required String id,
+    required String name,
+    required String type,
+    required double ra,
+    required double dec,
+    required double maxMag,
+    required double minMag,
+    this.period = const Value.absent(),
+    this.epoch = const Value.absent(),
+    this.sp = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       type = Value(type),
+       ra = Value(ra),
+       dec = Value(dec),
+       maxMag = Value(maxMag),
+       minMag = Value(minMag);
+  static Insertable<VariableStarRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? type,
+    Expression<double>? ra,
+    Expression<double>? dec,
+    Expression<double>? maxMag,
+    Expression<double>? minMag,
+    Expression<double>? period,
+    Expression<double>? epoch,
+    Expression<String>? sp,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
+      if (ra != null) 'ra': ra,
+      if (dec != null) 'dec': dec,
+      if (maxMag != null) 'max': maxMag,
+      if (minMag != null) 'min': minMag,
+      if (period != null) 'period': period,
+      if (epoch != null) 'epoch': epoch,
+      if (sp != null) 'sp': sp,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VariableStarCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? type,
+    Value<double>? ra,
+    Value<double>? dec,
+    Value<double>? maxMag,
+    Value<double>? minMag,
+    Value<double?>? period,
+    Value<double?>? epoch,
+    Value<String?>? sp,
+    Value<int>? rowid,
+  }) {
+    return VariableStarCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      ra: ra ?? this.ra,
+      dec: dec ?? this.dec,
+      maxMag: maxMag ?? this.maxMag,
+      minMag: minMag ?? this.minMag,
+      period: period ?? this.period,
+      epoch: epoch ?? this.epoch,
+      sp: sp ?? this.sp,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (ra.present) {
+      map['ra'] = Variable<double>(ra.value);
+    }
+    if (dec.present) {
+      map['dec'] = Variable<double>(dec.value);
+    }
+    if (maxMag.present) {
+      map['max'] = Variable<double>(maxMag.value);
+    }
+    if (minMag.present) {
+      map['min'] = Variable<double>(minMag.value);
+    }
+    if (period.present) {
+      map['period'] = Variable<double>(period.value);
+    }
+    if (epoch.present) {
+      map['epoch'] = Variable<double>(epoch.value);
+    }
+    if (sp.present) {
+      map['sp'] = Variable<String>(sp.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VariableStarCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('ra: $ra, ')
+          ..write('dec: $dec, ')
+          ..write('maxMag: $maxMag, ')
+          ..write('minMag: $minMag, ')
+          ..write('period: $period, ')
+          ..write('epoch: $epoch, ')
+          ..write('sp: $sp, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$CatalogDatabase extends GeneratedDatabase {
   _$CatalogDatabase(QueryExecutor e) : super(e);
   $CatalogDatabaseManager get managers => $CatalogDatabaseManager(this);
   late final $MetaTable meta = $MetaTable(this);
   late final $DsoTable dso = $DsoTable(this);
   late final $StarTable star = $StarTable(this);
+  late final $DoubleStarTable doubleStar = $DoubleStarTable(this);
+  late final $VariableStarTable variableStar = $VariableStarTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [meta, dso, star];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    meta,
+    dso,
+    star,
+    doubleStar,
+    variableStar,
+  ];
 }
 
 typedef $$MetaTableCreateCompanionBuilder = MetaCompanion Function({
@@ -3285,6 +4552,656 @@ typedef $$StarTableProcessedTableManager =
       StarRow,
       PrefetchHooks Function()
     >;
+typedef $$DoubleStarTableCreateCompanionBuilder = DoubleStarCompanion Function({
+  required String id,
+  required String wds,
+  required String disc,
+  Value<String?> comp,
+  required double ra,
+  required double dec,
+  required double mag1,
+  required double mag2,
+  required double sep,
+  Value<double?> pa,
+  Value<int?> year,
+  Value<String?> sp,
+  Value<int> rowid,
+});
+typedef $$DoubleStarTableUpdateCompanionBuilder = DoubleStarCompanion Function({
+  Value<String> id,
+  Value<String> wds,
+  Value<String> disc,
+  Value<String?> comp,
+  Value<double> ra,
+  Value<double> dec,
+  Value<double> mag1,
+  Value<double> mag2,
+  Value<double> sep,
+  Value<double?> pa,
+  Value<int?> year,
+  Value<String?> sp,
+  Value<int> rowid,
+});
+
+class $$DoubleStarTableFilterComposer
+    extends Composer<_$CatalogDatabase, $DoubleStarTable> {
+  $$DoubleStarTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get wds => $composableBuilder(
+    column: $table.wds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get disc => $composableBuilder(
+    column: $table.disc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get comp => $composableBuilder(
+    column: $table.comp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get ra => $composableBuilder(
+    column: $table.ra,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get dec => $composableBuilder(
+    column: $table.dec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get mag1 => $composableBuilder(
+    column: $table.mag1,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get mag2 => $composableBuilder(
+    column: $table.mag2,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get sep => $composableBuilder(
+    column: $table.sep,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get pa => $composableBuilder(
+    column: $table.pa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get year => $composableBuilder(
+    column: $table.year,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sp => $composableBuilder(
+    column: $table.sp,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DoubleStarTableOrderingComposer
+    extends Composer<_$CatalogDatabase, $DoubleStarTable> {
+  $$DoubleStarTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get wds => $composableBuilder(
+    column: $table.wds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get disc => $composableBuilder(
+    column: $table.disc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get comp => $composableBuilder(
+    column: $table.comp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get ra => $composableBuilder(
+    column: $table.ra,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get dec => $composableBuilder(
+    column: $table.dec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get mag1 => $composableBuilder(
+    column: $table.mag1,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get mag2 => $composableBuilder(
+    column: $table.mag2,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get sep => $composableBuilder(
+    column: $table.sep,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get pa => $composableBuilder(
+    column: $table.pa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get year => $composableBuilder(
+    column: $table.year,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sp => $composableBuilder(
+    column: $table.sp,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DoubleStarTableAnnotationComposer
+    extends Composer<_$CatalogDatabase, $DoubleStarTable> {
+  $$DoubleStarTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get wds =>
+      $composableBuilder(column: $table.wds, builder: (column) => column);
+
+  GeneratedColumn<String> get disc =>
+      $composableBuilder(column: $table.disc, builder: (column) => column);
+
+  GeneratedColumn<String> get comp =>
+      $composableBuilder(column: $table.comp, builder: (column) => column);
+
+  GeneratedColumn<double> get ra =>
+      $composableBuilder(column: $table.ra, builder: (column) => column);
+
+  GeneratedColumn<double> get dec =>
+      $composableBuilder(column: $table.dec, builder: (column) => column);
+
+  GeneratedColumn<double> get mag1 =>
+      $composableBuilder(column: $table.mag1, builder: (column) => column);
+
+  GeneratedColumn<double> get mag2 =>
+      $composableBuilder(column: $table.mag2, builder: (column) => column);
+
+  GeneratedColumn<double> get sep =>
+      $composableBuilder(column: $table.sep, builder: (column) => column);
+
+  GeneratedColumn<double> get pa =>
+      $composableBuilder(column: $table.pa, builder: (column) => column);
+
+  GeneratedColumn<int> get year =>
+      $composableBuilder(column: $table.year, builder: (column) => column);
+
+  GeneratedColumn<String> get sp =>
+      $composableBuilder(column: $table.sp, builder: (column) => column);
+}
+
+class $$DoubleStarTableTableManager
+    extends
+        RootTableManager<
+          _$CatalogDatabase,
+          $DoubleStarTable,
+          DoubleStarRow,
+          $$DoubleStarTableFilterComposer,
+          $$DoubleStarTableOrderingComposer,
+          $$DoubleStarTableAnnotationComposer,
+          $$DoubleStarTableCreateCompanionBuilder,
+          $$DoubleStarTableUpdateCompanionBuilder,
+          (
+            DoubleStarRow,
+            BaseReferences<_$CatalogDatabase, $DoubleStarTable, DoubleStarRow>,
+          ),
+          DoubleStarRow,
+          PrefetchHooks Function()
+        > {
+  $$DoubleStarTableTableManager(_$CatalogDatabase db, $DoubleStarTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DoubleStarTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DoubleStarTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DoubleStarTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> wds = const Value.absent(),
+                Value<String> disc = const Value.absent(),
+                Value<String?> comp = const Value.absent(),
+                Value<double> ra = const Value.absent(),
+                Value<double> dec = const Value.absent(),
+                Value<double> mag1 = const Value.absent(),
+                Value<double> mag2 = const Value.absent(),
+                Value<double> sep = const Value.absent(),
+                Value<double?> pa = const Value.absent(),
+                Value<int?> year = const Value.absent(),
+                Value<String?> sp = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DoubleStarCompanion(
+                id: id,
+                wds: wds,
+                disc: disc,
+                comp: comp,
+                ra: ra,
+                dec: dec,
+                mag1: mag1,
+                mag2: mag2,
+                sep: sep,
+                pa: pa,
+                year: year,
+                sp: sp,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String wds,
+                required String disc,
+                Value<String?> comp = const Value.absent(),
+                required double ra,
+                required double dec,
+                required double mag1,
+                required double mag2,
+                required double sep,
+                Value<double?> pa = const Value.absent(),
+                Value<int?> year = const Value.absent(),
+                Value<String?> sp = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DoubleStarCompanion.insert(
+                id: id,
+                wds: wds,
+                disc: disc,
+                comp: comp,
+                ra: ra,
+                dec: dec,
+                mag1: mag1,
+                mag2: mag2,
+                sep: sep,
+                pa: pa,
+                year: year,
+                sp: sp,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DoubleStarTable, DoubleStarRow>(table),
+                  BaseReferences<
+                    _$CatalogDatabase,
+                    $DoubleStarTable,
+                    DoubleStarRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DoubleStarTableProcessedTableManager =
+    ProcessedTableManager<
+      _$CatalogDatabase,
+      $DoubleStarTable,
+      DoubleStarRow,
+      $$DoubleStarTableFilterComposer,
+      $$DoubleStarTableOrderingComposer,
+      $$DoubleStarTableAnnotationComposer,
+      $$DoubleStarTableCreateCompanionBuilder,
+      $$DoubleStarTableUpdateCompanionBuilder,
+      (
+        DoubleStarRow,
+        BaseReferences<_$CatalogDatabase, $DoubleStarTable, DoubleStarRow>,
+      ),
+      DoubleStarRow,
+      PrefetchHooks Function()
+    >;
+typedef $$VariableStarTableCreateCompanionBuilder =
+    VariableStarCompanion Function({
+      required String id,
+      required String name,
+      required String type,
+      required double ra,
+      required double dec,
+      required double maxMag,
+      required double minMag,
+      Value<double?> period,
+      Value<double?> epoch,
+      Value<String?> sp,
+      Value<int> rowid,
+    });
+typedef $$VariableStarTableUpdateCompanionBuilder =
+    VariableStarCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> type,
+      Value<double> ra,
+      Value<double> dec,
+      Value<double> maxMag,
+      Value<double> minMag,
+      Value<double?> period,
+      Value<double?> epoch,
+      Value<String?> sp,
+      Value<int> rowid,
+    });
+
+class $$VariableStarTableFilterComposer
+    extends Composer<_$CatalogDatabase, $VariableStarTable> {
+  $$VariableStarTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get ra => $composableBuilder(
+    column: $table.ra,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get dec => $composableBuilder(
+    column: $table.dec,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get maxMag => $composableBuilder(
+    column: $table.maxMag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get minMag => $composableBuilder(
+    column: $table.minMag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get period => $composableBuilder(
+    column: $table.period,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get epoch => $composableBuilder(
+    column: $table.epoch,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sp => $composableBuilder(
+    column: $table.sp,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$VariableStarTableOrderingComposer
+    extends Composer<_$CatalogDatabase, $VariableStarTable> {
+  $$VariableStarTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get ra => $composableBuilder(
+    column: $table.ra,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get dec => $composableBuilder(
+    column: $table.dec,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get maxMag => $composableBuilder(
+    column: $table.maxMag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get minMag => $composableBuilder(
+    column: $table.minMag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get period => $composableBuilder(
+    column: $table.period,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get epoch => $composableBuilder(
+    column: $table.epoch,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sp => $composableBuilder(
+    column: $table.sp,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$VariableStarTableAnnotationComposer
+    extends Composer<_$CatalogDatabase, $VariableStarTable> {
+  $$VariableStarTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<double> get ra =>
+      $composableBuilder(column: $table.ra, builder: (column) => column);
+
+  GeneratedColumn<double> get dec =>
+      $composableBuilder(column: $table.dec, builder: (column) => column);
+
+  GeneratedColumn<double> get maxMag =>
+      $composableBuilder(column: $table.maxMag, builder: (column) => column);
+
+  GeneratedColumn<double> get minMag =>
+      $composableBuilder(column: $table.minMag, builder: (column) => column);
+
+  GeneratedColumn<double> get period =>
+      $composableBuilder(column: $table.period, builder: (column) => column);
+
+  GeneratedColumn<double> get epoch =>
+      $composableBuilder(column: $table.epoch, builder: (column) => column);
+
+  GeneratedColumn<String> get sp =>
+      $composableBuilder(column: $table.sp, builder: (column) => column);
+}
+
+class $$VariableStarTableTableManager
+    extends
+        RootTableManager<
+          _$CatalogDatabase,
+          $VariableStarTable,
+          VariableStarRow,
+          $$VariableStarTableFilterComposer,
+          $$VariableStarTableOrderingComposer,
+          $$VariableStarTableAnnotationComposer,
+          $$VariableStarTableCreateCompanionBuilder,
+          $$VariableStarTableUpdateCompanionBuilder,
+          (
+            VariableStarRow,
+            BaseReferences<
+              _$CatalogDatabase,
+              $VariableStarTable,
+              VariableStarRow
+            >,
+          ),
+          VariableStarRow,
+          PrefetchHooks Function()
+        > {
+  $$VariableStarTableTableManager(
+    _$CatalogDatabase db,
+    $VariableStarTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VariableStarTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VariableStarTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VariableStarTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<double> ra = const Value.absent(),
+                Value<double> dec = const Value.absent(),
+                Value<double> maxMag = const Value.absent(),
+                Value<double> minMag = const Value.absent(),
+                Value<double?> period = const Value.absent(),
+                Value<double?> epoch = const Value.absent(),
+                Value<String?> sp = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VariableStarCompanion(
+                id: id,
+                name: name,
+                type: type,
+                ra: ra,
+                dec: dec,
+                maxMag: maxMag,
+                minMag: minMag,
+                period: period,
+                epoch: epoch,
+                sp: sp,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required String type,
+                required double ra,
+                required double dec,
+                required double maxMag,
+                required double minMag,
+                Value<double?> period = const Value.absent(),
+                Value<double?> epoch = const Value.absent(),
+                Value<String?> sp = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VariableStarCompanion.insert(
+                id: id,
+                name: name,
+                type: type,
+                ra: ra,
+                dec: dec,
+                maxMag: maxMag,
+                minMag: minMag,
+                period: period,
+                epoch: epoch,
+                sp: sp,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VariableStarTable, VariableStarRow>(table),
+                  BaseReferences<
+                    _$CatalogDatabase,
+                    $VariableStarTable,
+                    VariableStarRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$VariableStarTableProcessedTableManager =
+    ProcessedTableManager<
+      _$CatalogDatabase,
+      $VariableStarTable,
+      VariableStarRow,
+      $$VariableStarTableFilterComposer,
+      $$VariableStarTableOrderingComposer,
+      $$VariableStarTableAnnotationComposer,
+      $$VariableStarTableCreateCompanionBuilder,
+      $$VariableStarTableUpdateCompanionBuilder,
+      (
+        VariableStarRow,
+        BaseReferences<_$CatalogDatabase, $VariableStarTable, VariableStarRow>,
+      ),
+      VariableStarRow,
+      PrefetchHooks Function()
+    >;
 
 class $CatalogDatabaseManager {
   final _$CatalogDatabase _db;
@@ -3292,4 +5209,8 @@ class $CatalogDatabaseManager {
   $$MetaTableTableManager get meta => $$MetaTableTableManager(_db, _db.meta);
   $$DsoTableTableManager get dso => $$DsoTableTableManager(_db, _db.dso);
   $$StarTableTableManager get star => $$StarTableTableManager(_db, _db.star);
+  $$DoubleStarTableTableManager get doubleStar =>
+      $$DoubleStarTableTableManager(_db, _db.doubleStar);
+  $$VariableStarTableTableManager get variableStar =>
+      $$VariableStarTableTableManager(_db, _db.variableStar);
 }
