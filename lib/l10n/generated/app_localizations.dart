@@ -10754,6 +10754,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBodyLocal;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Jupiter\'s moons'**
+  String get jupiterMoonsHeading;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Time shown'**
+  String get jupiterTimeLabel;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagram of Jupiter and its four large moons'**
+  String get jupiterDiagramLabel;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'North up, east left, as in the sky seen by eye. A telescope may flip or mirror this.'**
+  String get jupiterOrientation;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Io'**
+  String get jupiterMoonIo;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Europa'**
+  String get jupiterMoonEuropa;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ganymede'**
+  String get jupiterMoonGanymede;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Callisto'**
+  String get jupiterMoonCallisto;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'East {radii}'**
+  String jupiterMoonEast(String radii);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'West {radii}'**
+  String jupiterMoonWest(String radii);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'In front of the disc'**
+  String get jupiterMoonTransit;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind the disc, hidden'**
+  String get jupiterMoonOcculted;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'In Jupiter\'s shadow, dark'**
+  String get jupiterMoonEclipsed;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Distances are from Jupiter\'s centre, in Jupiter radii.'**
+  String get jupiterRadiiNote;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Great Red Spot at mid-disc'**
+  String get redSpotHeading;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Jupiter {altitude}° up'**
+  String redSpotTransit(int altitude);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'No crossing between sunset and sunrise while Jupiter is above the horizon.'**
+  String get redSpotNone;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are approximate and may be off by 10 minutes or more: the spot drifts. Based on System II longitude {longitude}° measured on {date}, drifting {drift}° every 30 days. It can be seen for about 50 minutes either side.'**
+  String redSpotCaveat(int longitude, String date, String drift);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'No times shown: the spot\'s longitude in this version was measured on {date}, too long before or after this night to be reliable.'**
+  String redSpotStale(String date);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturn\'s rings'**
+  String get saturnRingsHeading;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilt towards us'**
+  String get saturnTiltLabel;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Face shown'**
+  String get saturnFaceLabel;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'North face'**
+  String get saturnFaceNorth;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'South face'**
+  String get saturnFaceSouth;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearly edge-on: the rings show as a thin line or not at all.'**
+  String get saturnEdgeOn;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmarks near the terminator'**
+  String get moonFeaturesHeading;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'For {time}, when the Moon is highest in the dark sky.'**
+  String moonFeaturesTime(String time);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon does not rise 10° above the horizon in the dark tonight.'**
+  String get moonFeaturesMoonDown;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the listed landmarks is near the terminator tonight.'**
+  String get moonFeaturesNone;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun {altitude}° up there, just after local sunrise'**
+  String moonFeatureSunrise(int altitude);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun {altitude}° up there, before local sunset'**
+  String moonFeatureSunset(int altitude);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction, select, n{North part of the disc} s{South part of the disc} e{East part of the disc} w{West part of the disc} ne{North-east part of the disc} nw{North-west part of the disc} se{South-east part of the disc} sw{South-west part of the disc} other{Middle of the disc}}'**
+  String moonFeaturePlace(String direction);
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions are as seen by eye: north up, east left. A telescope may flip or mirror them. Low Sun means long shadows.'**
+  String get moonFeaturesOrientation;
+
+  /// Jupiter, Saturn and Moon details on the target page.
+  ///
+  /// In en, this message translates to:
+  /// **'Names and coordinates: IAU/USGS Gazetteer of Planetary Nomenclature.'**
+  String get moonFeaturesSource;
 }
 
 class _AppLocalizationsDelegate

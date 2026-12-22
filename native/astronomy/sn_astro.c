@@ -11,7 +11,12 @@
  *     SN_ERR_* (< 0). Outputs are untouched on failure.
  */
 
+#include <math.h>
+
 #include "astronomy.h"
+
+/* Speed of light, AU per day. */
+#define C_AUDAY 173.1446326846693
 
 #if defined(_WIN32)
 #define SN_API __declspec(dllexport)
@@ -34,7 +39,7 @@ static int valid_body(int body) {
 }
 
 /* Library version marker so Dart can verify it loaded the expected build. */
-SN_API int sn_version(void) { return 3; }
+SN_API int sn_version(void) { return 4; }
 
 /*
  * Topocentric position of a solar-system body.
@@ -402,5 +407,79 @@ SN_API int sn_body_j2000_astrometric(int body, double ut, double lat,
   out[0] = equ.ra;
   out[1] = equ.dec;
   out[2] = equ.dist;
+  return 0;
+}
+
+/*
+ * Vector from the observer to a body in the J2000 equatorial system (EQJ),
+ * astrometric: the body is where it was when the light now arriving left it.
+ * (The Moon's 1.3 s light time is ignored by Astronomy_GeoVector.)
+ * out[0..2] x, y, z (AU); out[3] one-way light time (days).
+ */
+SN_API int sn_body_vector(int body, double ut, double lat, double lon,
+                          double elev, double *out) {
+  if (!valid_body(body) || out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut);
+  astro_vector_t geo =
+      Astronomy_GeoVector((astro_body_t)body, t, NO_ABERRATION);
+  if (geo.status != ASTRO_SUCCESS) return (int)geo.status;
+  astro_vector_t obs = Astronomy_ObserverVector(
+      &t, make_observer(lat, lon, elev), EQUATOR_J2000);
+  if (obs.status != ASTRO_SUCCESS) return (int)obs.status;
+  out[0] = geo.x - obs.x;
+  out[1] = geo.y - obs.y;
+  out[2] = geo.z - obs.z;
+  out[3] =
+      sqrt(out[0] * out[0] + out[1] * out[1] + out[2] * out[2]) / C_AUDAY;
+  return 0;
+}
+
+/* Heliocentric EQJ position (AU) of a body at `ut`. out[0..2] x, y, z. */
+SN_API int sn_helio_vector(int body, double ut, double *out) {
+  if (!valid_body(body) || out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_vector_t v =
+      Astronomy_HelioVector((astro_body_t)body, Astronomy_TimeFromDays(ut));
+  if (v.status != ASTRO_SUCCESS) return (int)v.status;
+  out[0] = v.x;
+  out[1] = v.y;
+  out[2] = v.z;
+  return 0;
+}
+
+/*
+ * IAU rotation axis of a body at `ut` (pass the light emission time).
+ * out[0..2] north pole unit vector (EQJ); out[3] prime meridian angle W (deg,
+ * not reduced; System III for Jupiter); out[4] TT days since J2000.
+ */
+SN_API int sn_rotation_axis(int body, double ut, double *out) {
+  if (!valid_body(body) || out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_time_t t = Astronomy_TimeFromDays(ut);
+  astro_axis_t a = Astronomy_RotationAxis((astro_body_t)body, &t);
+  if (a.status != ASTRO_SUCCESS) return (int)a.status;
+  out[0] = a.north.x;
+  out[1] = a.north.y;
+  out[2] = a.north.z;
+  out[3] = a.spin;
+  out[4] = t.tt;
+  return 0;
+}
+
+/*
+ * Jovicentric EQJ positions (AU) of Io, Europa, Ganymede and Callisto at `ut`
+ * (pass the light emission time). out[0..11] = x, y, z per moon.
+ */
+SN_API int sn_jupiter_moons(double ut, double *out) {
+  if (out == 0) return SN_ERR_BAD_ARGUMENT;
+  astro_jupiter_moons_t m = Astronomy_JupiterMoons(Astronomy_TimeFromDays(ut));
+  const astro_state_vector_t *v[4] = {&m.io, &m.europa, &m.ganymede,
+                                      &m.callisto};
+  for (int i = 0; i < 4; ++i) {
+    if (v[i]->status != ASTRO_SUCCESS) return (int)v[i]->status;
+  }
+  for (int i = 0; i < 4; ++i) {
+    out[3 * i] = v[i]->x;
+    out[3 * i + 1] = v[i]->y;
+    out[3 * i + 2] = v[i]->z;
+  }
   return 0;
 }
