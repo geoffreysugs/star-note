@@ -16,6 +16,7 @@ import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
 import '../sky/double_star.dart';
 import '../sky/observability.dart';
+import '../sky/score_weights.dart';
 import '../sky/sky_brightness.dart';
 import '../sky/sky_model.dart';
 import '../sky/variable_star.dart';
@@ -672,6 +673,7 @@ abstract final class TonightPlanner {
     bool skyGlowCovered = true,
     double minAltitudeDeg = 10,
     WeatherForecast? weatherForecast,
+    ScoreWeights weights = ScoreWeights.standard,
   }) {
     final Observer observer = Observer(
       latitudeDeg: site.latitudeDeg,
@@ -889,6 +891,7 @@ abstract final class TonightPlanner {
               site.horizon?.altitudeAt(pos.horizontal.azimuthDeg) ?? 0,
           weather: weatherByStep[i],
           weatherSensitivity: WeatherSensitivity.planetary,
+          weights: weights,
         );
         scores[i] = obs.score;
         obsList.add(obs);
@@ -1017,6 +1020,7 @@ abstract final class TonightPlanner {
             horizonAltitudeDeg:
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
+            weights: weights,
           ),
         );
 
@@ -1063,6 +1067,7 @@ abstract final class TonightPlanner {
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
+            weights: weights,
           ),
         );
 

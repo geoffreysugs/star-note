@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/sky/score_weights.dart';
 import '../../core/store/preference_store.dart';
 
 /// Choices about the night list that are remembered between runs.
@@ -8,6 +9,8 @@ class ObservingPrefsController extends ChangeNotifier {
     : _store = store ?? MemoryPreferenceStore();
 
   static const String hideLoggedKey = 'tonight.hideLogged';
+
+  static const String scoreWeightsKey = 'tonight.scoreWeights';
 
   final PreferenceStore _store;
   Future<void> _writeQueue = Future<void>.value();
@@ -18,11 +21,17 @@ class ObservingPrefsController extends ChangeNotifier {
   /// Whether targets already in the observing journal leave the night list.
   bool get hideLogged => _hideLogged;
 
+  ScoreWeights _weights = ScoreWeights.standard;
+
+  /// Custom score weights; used in advanced mode only.
+  ScoreWeights get weights => _weights;
+
   /// Reads the saved choices. Never throws: unreadable data keeps the
   /// defaults.
   Future<void> load() async {
     try {
       _hideLogged = await _store.getBool(hideLoggedKey) ?? false;
+      _weights = ScoreWeights.parse(await _store.getString(scoreWeightsKey));
     } on Object catch (e) {
       debugPrint('Observing preferences not loaded: $e');
     }
@@ -36,6 +45,20 @@ class ObservingPrefsController extends ChangeNotifier {
     _hideLogged = value;
     _notify();
     return _write(() => _store.setBool(hideLoggedKey, value));
+  }
+
+  Future<void> setWeights(ScoreWeights value) {
+    if (_weights == value) {
+      return _writeQueue;
+    }
+    _weights = value;
+    _notify();
+    return _write(
+      () => _store.setString(
+        scoreWeightsKey,
+        value.isDefault ? null : value.toJsonString(),
+      ),
+    );
   }
 
   Future<void> _write(Future<void> Function() save) =>

@@ -1300,6 +1300,70 @@
   "@tonightTopPicksAllLogged": {
     "description": "Summary card message when hiding logged targets leaves no top pick."
   },
+  "scoreWeightsButton": "Score weights",
+  "@scoreWeightsButton": {
+    "description": "Button opening the score weight sliders."
+  },
+  "scoreWeightsCustomButton": "Score weights: custom",
+  "@scoreWeightsCustomButton": {
+    "description": "Same button when the weights differ from the default."
+  },
+  "scoreWeightsTitle": "Score weights",
+  "@scoreWeightsTitle": {
+    "description": "Title of the score weights page."
+  },
+  "scoreWeightsIntro": "1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.",
+  "@scoreWeightsIntro": {
+    "description": "Explains the sliders."
+  },
+  "scoreWeightsCustomNotice": "Scores are using your weights.",
+  "@scoreWeightsCustomNotice": {
+    "description": "Shown on the weights page when not default."
+  },
+  "scoreWeightAltitude": "Altitude and air mass",
+  "@scoreWeightAltitude": {
+    "description": "Weight name."
+  },
+  "scoreWeightAltitudeHelp": "Penalty for targets low in the sky.",
+  "@scoreWeightAltitudeHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightSky": "Sky brightness",
+  "@scoreWeightSky": {
+    "description": "Weight name."
+  },
+  "scoreWeightSkyHelp": "Light pollution, moonlight and twilight.",
+  "@scoreWeightSkyHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightEquipment": "Equipment capability",
+  "@scoreWeightEquipment": {
+    "description": "Weight name."
+  },
+  "scoreWeightEquipmentHelp": "How easily your instrument shows the target under a dark sky.",
+  "@scoreWeightEquipmentHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightWeather": "Weather",
+  "@scoreWeightWeather": {
+    "description": "Weight name."
+  },
+  "scoreWeightWeatherHelp": "Cloud, transparency and seeing. Full overcast still scores 0.",
+  "@scoreWeightWeatherHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightDifficulty": "Prefer easy targets",
+  "@scoreWeightDifficulty": {
+    "description": "Weight name."
+  },
+  "scoreWeightDifficultyHelp": "Lowers targets that are only just visible. 0 is off.",
+  "@scoreWeightDifficultyHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightsReset": "Reset to defaults",
+  "@scoreWeightsReset": {
+    "description": "Button restoring the default weights."
+  },
   "tonightSortLabel": "Sort",
   "@tonightSortLabel": {
     "description": "Label for the target sort control."

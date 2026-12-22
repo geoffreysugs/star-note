@@ -930,6 +930,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
 
   @override
+  String get scoreWeightsButton => '評分權重';
+
+  @override
+  String get scoreWeightsCustomButton => '評分權重：已調整';
+
+  @override
+  String get scoreWeightsTitle => '評分權重';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 是原本的算法，0 表示不考慮這一項，2 表示加倍重視。算起來看不到的目標，分數不會比原本高。新手模式一律用原本的分數。';
+
+  @override
+  String get scoreWeightsCustomNotice => '目前分數套用了你調整的權重。';
+
+  @override
+  String get scoreWeightAltitude => '高度與大氣厚度';
+
+  @override
+  String get scoreWeightAltitudeHelp => '目標位置偏低時扣多少分。';
+
+  @override
+  String get scoreWeightSky => '天空亮度';
+
+  @override
+  String get scoreWeightSkyHelp => '光害、月光與晨昏天光。';
+
+  @override
+  String get scoreWeightEquipment => '設備能力';
+
+  @override
+  String get scoreWeightEquipmentHelp => '在暗空下，你的設備看這個目標有多輕鬆。';
+
+  @override
+  String get scoreWeightWeather => '天氣';
+
+  @override
+  String get scoreWeightWeatherHelp => '雲量、透明度與視寧度。全天陰雲仍是 0 分。';
+
+  @override
+  String get scoreWeightDifficulty => '偏好好找的目標';
+
+  @override
+  String get scoreWeightDifficultyHelp => '降低勉強才看得到的目標分數；0 為關閉。';
+
+  @override
+  String get scoreWeightsReset => '恢復預設';
+
+  @override
   String get tonightSortLabel => '排序';
 
   @override
@@ -6819,6 +6868,55 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
+
+  @override
+  String get scoreWeightsButton => '評分權重';
+
+  @override
+  String get scoreWeightsCustomButton => '評分權重：已調整';
+
+  @override
+  String get scoreWeightsTitle => '評分權重';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 是原本的算法，0 表示不考慮這一項，2 表示加倍重視。算起來看不到的目標，分數不會比原本高。新手模式一律用原本的分數。';
+
+  @override
+  String get scoreWeightsCustomNotice => '目前分數套用了你調整的權重。';
+
+  @override
+  String get scoreWeightAltitude => '高度與大氣厚度';
+
+  @override
+  String get scoreWeightAltitudeHelp => '目標位置偏低時扣多少分。';
+
+  @override
+  String get scoreWeightSky => '天空亮度';
+
+  @override
+  String get scoreWeightSkyHelp => '光害、月光與晨昏天光。';
+
+  @override
+  String get scoreWeightEquipment => '設備能力';
+
+  @override
+  String get scoreWeightEquipmentHelp => '在暗空下，你的設備看這個目標有多輕鬆。';
+
+  @override
+  String get scoreWeightWeather => '天氣';
+
+  @override
+  String get scoreWeightWeatherHelp => '雲量、透明度與視寧度。全天陰雲仍是 0 分。';
+
+  @override
+  String get scoreWeightDifficulty => '偏好好找的目標';
+
+  @override
+  String get scoreWeightDifficultyHelp => '降低勉強才看得到的目標分數；0 為關閉。';
+
+  @override
+  String get scoreWeightsReset => '恢復預設';
 
   @override
   String get tonightSortLabel => '排序';

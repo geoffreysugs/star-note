@@ -1823,6 +1823,102 @@ abstract class AppLocalizations {
   /// **'No top picks left after hiding logged targets.'**
   String get tonightTopPicksAllLogged;
 
+  /// Button opening the score weight sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights'**
+  String get scoreWeightsButton;
+
+  /// Same button when the weights differ from the default.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights: custom'**
+  String get scoreWeightsCustomButton;
+
+  /// Title of the score weights page.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights'**
+  String get scoreWeightsTitle;
+
+  /// Explains the sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.'**
+  String get scoreWeightsIntro;
+
+  /// Shown on the weights page when not default.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores are using your weights.'**
+  String get scoreWeightsCustomNotice;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude and air mass'**
+  String get scoreWeightAltitude;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty for targets low in the sky.'**
+  String get scoreWeightAltitudeHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky brightness'**
+  String get scoreWeightSky;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution, moonlight and twilight.'**
+  String get scoreWeightSkyHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment capability'**
+  String get scoreWeightEquipment;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'How easily your instrument shows the target under a dark sky.'**
+  String get scoreWeightEquipmentHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get scoreWeightWeather;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud, transparency and seeing. Full overcast still scores 0.'**
+  String get scoreWeightWeatherHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer easy targets'**
+  String get scoreWeightDifficulty;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowers targets that are only just visible. 0 is off.'**
+  String get scoreWeightDifficultyHelp;
+
+  /// Button restoring the default weights.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get scoreWeightsReset;
+
   /// Label for the target sort control.
   ///
   /// In en, this message translates to:

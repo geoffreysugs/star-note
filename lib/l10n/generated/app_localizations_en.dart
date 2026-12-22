@@ -961,6 +961,58 @@ class AppLocalizationsEn extends AppLocalizations {
       'No top picks left after hiding logged targets.';
 
   @override
+  String get scoreWeightsButton => 'Score weights';
+
+  @override
+  String get scoreWeightsCustomButton => 'Score weights: custom';
+
+  @override
+  String get scoreWeightsTitle => 'Score weights';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.';
+
+  @override
+  String get scoreWeightsCustomNotice => 'Scores are using your weights.';
+
+  @override
+  String get scoreWeightAltitude => 'Altitude and air mass';
+
+  @override
+  String get scoreWeightAltitudeHelp => 'Penalty for targets low in the sky.';
+
+  @override
+  String get scoreWeightSky => 'Sky brightness';
+
+  @override
+  String get scoreWeightSkyHelp => 'Light pollution, moonlight and twilight.';
+
+  @override
+  String get scoreWeightEquipment => 'Equipment capability';
+
+  @override
+  String get scoreWeightEquipmentHelp =>
+      'How easily your instrument shows the target under a dark sky.';
+
+  @override
+  String get scoreWeightWeather => 'Weather';
+
+  @override
+  String get scoreWeightWeatherHelp =>
+      'Cloud, transparency and seeing. Full overcast still scores 0.';
+
+  @override
+  String get scoreWeightDifficulty => 'Prefer easy targets';
+
+  @override
+  String get scoreWeightDifficultyHelp =>
+      'Lowers targets that are only just visible. 0 is off.';
+
+  @override
+  String get scoreWeightsReset => 'Reset to defaults';
+
+  @override
   String get tonightSortLabel => 'Sort';
 
   @override

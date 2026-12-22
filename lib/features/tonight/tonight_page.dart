@@ -15,6 +15,7 @@ import '../../core/journal/journal_entry.dart';
 import '../../core/notify/notify.dart';
 import '../../core/plan/recommendations.dart';
 import '../../core/plan/tonight_plan.dart';
+import '../../core/sky/score_weights.dart';
 import '../../core/solar/solar_events.dart';
 import '../../core/weather/weather.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -52,6 +53,7 @@ import 'export_dialog.dart';
 import 'natural_query_bar.dart';
 import 'observing_prefs_controller.dart';
 import 'recommendations_page.dart';
+import 'score_weights_page.dart';
 import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_events_strip.dart';
@@ -110,6 +112,7 @@ class _TonightPageState extends State<TonightPage> {
   DisplayController? _display;
   ReminderController? _reminders;
   MinorBodyController? _minorBodies;
+  ObservingPrefsController? _prefs;
   TonightPlan? _reminderPlan;
   String? _reminderPlanSiteId;
   String? _solarEventsCacheKey;
@@ -129,6 +132,9 @@ class _TonightPageState extends State<TonightPage> {
     final EquipmentController nextEquipment = EquipmentScope.of(context);
     final DisplayController? nextDisplay = DisplayScope.maybeOf(context);
     final MinorBodyController? nextMinorBodies = MinorBodyScope.maybeOf(
+      context,
+    );
+    final ObservingPrefsController? nextPrefs = ObservingPrefsScope.maybeOf(
       context,
     );
     _reminders = ReminderScope.maybeRead(context);
@@ -153,6 +159,11 @@ class _TonightPageState extends State<TonightPage> {
       _minorBodies = nextMinorBodies;
       _minorBodies?.addListener(_onInputsChanged);
     }
+    if (_prefs != nextPrefs) {
+      _prefs?.removeListener(_onInputsChanged);
+      _prefs = nextPrefs;
+      _prefs?.addListener(_onInputsChanged);
+    }
     _syncPlan();
     _scheduleReminderSync();
   }
@@ -164,6 +175,7 @@ class _TonightPageState extends State<TonightPage> {
     _equipment?.removeListener(_onInputsChanged);
     _display?.removeListener(_onInputsChanged);
     _minorBodies?.removeListener(_onInputsChanged);
+    _prefs?.removeListener(_onInputsChanged);
     if (_ownsController) {
       _controller.dispose();
     }
@@ -324,6 +336,10 @@ class _TonightPageState extends State<TonightPage> {
         instrument: eq.activeInstrument,
         weatherEnabled: weatherEnabled,
         minorBodies: pinnedMinorBodies,
+        // Beginner mode always uses the standard score.
+        weights: eq.experienceLevel == ExperienceLevel.advanced
+            ? _prefs?.weights ?? ScoreWeights.standard
+            : ScoreWeights.standard,
       ),
     );
   }
@@ -1038,6 +1054,18 @@ class _TonightBody extends StatelessWidget {
                     onOnlyVisibleChanged: (bool v) =>
                         controller.setOnlyVisible(onlyVisible: v),
                     onSortChanged: controller.setSort,
+                    customWeights: !(prefs?.weights.isDefault ?? true),
+                    onOpenWeights:
+                        prefs == null ||
+                            equipmentBook.experienceLevel !=
+                                ExperienceLevel.advanced
+                        ? null
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (BuildContext _) =>
+                                  const ScoreWeightsPage(),
+                            ),
+                          ),
                     onExport: () => unawaited(
                       showExportObservingListDialog(
                         context,
@@ -1330,6 +1358,8 @@ class _FilterSortBar extends StatelessWidget {
     required this.onSortChanged,
     required this.onExport,
     required this.onShare,
+    required this.customWeights,
+    this.onOpenWeights,
     this.onOpenRecommendations,
     this.onOpenAiGuide,
   });
@@ -1346,6 +1376,8 @@ class _FilterSortBar extends StatelessWidget {
   final ValueChanged<TonightSort> onSortChanged;
   final VoidCallback onExport;
   final VoidCallback onShare;
+  final bool customWeights;
+  final VoidCallback? onOpenWeights;
   final VoidCallback? onOpenRecommendations;
   final VoidCallback? onOpenAiGuide;
 
@@ -1485,6 +1517,27 @@ class _FilterSortBar extends StatelessWidget {
                     l10n.tonightHiddenCount(hiddenCount),
                     key: const ValueKey<String>('tonight-hidden-count'),
                     style: sn.figures(size: 12, muted: true),
+                  ),
+                if (onOpenWeights != null)
+                  OutlinedButton(
+                    key: const ValueKey<String>('tonight-weights-button'),
+                    onPressed: onOpenWeights,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color: customWeights ? p.accent : p.rule,
+                      ),
+                      foregroundColor: customWeights ? p.accent : p.text,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      minimumSize: const Size(0, 32),
+                    ),
+                    child: Text(
+                      customWeights
+                          ? l10n.scoreWeightsCustomButton
+                          : l10n.scoreWeightsButton,
+                    ),
                   ),
                 if (onOpenRecommendations != null)
                   OutlinedButton(
