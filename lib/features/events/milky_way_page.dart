@@ -11,6 +11,7 @@ import '../../core/sky/sky_brightness.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../imaging/exposure_advice_panel.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
@@ -393,6 +394,8 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
                   ),
                 ],
               ),
+            const SizedBox(height: 22),
+            MilkyWayExposureAdvice(bortle: plan.bortle),
             const SizedBox(height: 22),
             _SectionHeader(title: l10n.milkyWaySeasonHeading),
             const SizedBox(height: 4),
