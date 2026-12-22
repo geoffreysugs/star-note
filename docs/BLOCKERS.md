@@ -20,7 +20,7 @@
 ## 之後才需要（到時會再提醒）
 
 - [x] B4 GitHub 私人倉庫 — 已建立：https://github.com/geoffreysugs/star-note（自動接力每輪自動上傳）
-- [ ] B5 Firebase 專案（P3 帳號同步）：用你的 Google 帳號建立，然後直接在 App 的「顯示 → 帳號 → Firebase 設定」填入專案 ID 與網路 API 金鑰（2026-12-22 起不必再手動放設定檔）；前置程式、設定檔範本、安全規則草稿與設定步驟已拆成 `T3.7a`、`T3.7b`、`T3.8a`、`T3.8b` 先做，完成後再依 `docs/FIREBASE_SETUP.md` 填入設定並實機驗證 `T3.7`、`T3.8`。
+- [x] B5（擱置，使用者 2026-12-22：不打算用帳號，不用建專案；程式保留、不移除）Firebase 專案（P3 帳號同步）：用你的 Google 帳號建立，然後直接在 App 的「顯示 → 帳號 → Firebase 設定」填入專案 ID 與網路 API 金鑰（2026-12-22 起不必再手動放設定檔）；前置程式、設定檔範本、安全規則草稿與設定步驟已拆成 `T3.7a`、`T3.7b`、`T3.8a`、`T3.8b` 先做，完成後再依 `docs/FIREBASE_SETUP.md` 填入設定並實機驗證 `T3.7`、`T3.8`。
 - [x] B22 電腦操作已在 2026-12-22 開通，T3.10 部分驗收完成（結果見 DEVLOG）。
 - [ ] B24 Star Note 視窗全白：主機沒有接上或沒打開實體螢幕、用遠端桌面看時，視窗內容整片白（所有 Flutter 程式都一樣，見 flutter/flutter#190200）。請把主機的實體螢幕接上並打開，再開 Star Note 看是否正常；若仍全白請告訴 Claude。
 - [ ] B6 產生並備份 Android release 簽章金鑰（v1.0 發布前；對應 T2.12，Gradle 簽章設定與說明已完成於 `docs/RELEASE_ANDROID.md`）：
