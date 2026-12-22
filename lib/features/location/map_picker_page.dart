@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/data/sky_glow_atlas.dart';
 import '../../core/geo/map_tiles.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_grid.dart';
@@ -175,6 +176,9 @@ class _MapPickerPageState extends State<MapPickerPage> {
     final String? zone = _zoneLabel;
     final bool skyGlow = _layers.skyGlow;
     final SkyGlowTileSource? glowSource = _layers.skyGlowSource;
+    final SkyGlowSample? glow = skyGlow && picked != null
+        ? glowSource?.sample(picked.latitudeDeg, picked.longitudeDeg)
+        : null;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.mapPickTitle)),
@@ -387,6 +391,14 @@ class _MapPickerPageState extends State<MapPickerPage> {
                         Text(
                           zone,
                           key: const ValueKey<String>('mapPickedZone'),
+                          style: sn.figures(size: 12, muted: true),
+                        ),
+                      ],
+                      if (glow != null && glow.covered) ...<Widget>[
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.tonightSkyBortle(glow.brightness.bortle),
+                          key: const ValueKey<String>('mapPickedBortle'),
                           style: sn.figures(size: 12, muted: true),
                         ),
                       ],

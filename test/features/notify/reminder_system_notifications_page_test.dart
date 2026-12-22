@@ -133,6 +133,14 @@ void main() {
 
       expect(dispatcher.requestCalls, 1);
       expect(requestBtn, findsNothing);
+      expect(ctrl.systemNotificationsEnabled, isTrue);
+
+      // The whole row works as the switch.
+      final Finder rowText = find.text('Send system notifications');
+      await tester.ensureVisible(rowText);
+      await tester.tap(rowText);
+      await tester.pumpAndSettle();
+      expect(ctrl.systemNotificationsEnabled, isFalse);
 
       final Finder testBtn = find.byKey(
         const ValueKey<String>('reminder-send-test'),

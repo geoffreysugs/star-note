@@ -109,6 +109,17 @@ class $UserSitesTable extends UserSites
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _skyOverrideMeta = const VerificationMeta(
+    'skyOverride',
+  );
+  @override
+  late final GeneratedColumn<String> skyOverride = GeneratedColumn<String>(
+    'sky_override',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sortOrderMeta = const VerificationMeta(
     'sortOrder',
   );
@@ -154,6 +165,7 @@ class $UserSitesTable extends UserSites
     timeZoneManual,
     unknownTimeZoneId,
     horizonJson,
+    skyOverride,
     sortOrder,
     updatedAt,
     deletedAt,
@@ -251,6 +263,15 @@ class $UserSitesTable extends UserSites
         ),
       );
     }
+    if (data.containsKey('sky_override')) {
+      context.handle(
+        _skyOverrideMeta,
+        skyOverride.isAcceptableOrUnknown(
+          data['sky_override']!,
+          _skyOverrideMeta,
+        ),
+      );
+    }
     if (data.containsKey('sort_order')) {
       context.handle(
         _sortOrderMeta,
@@ -316,6 +337,10 @@ class $UserSitesTable extends UserSites
         DriftSqlType.string,
         data['${effectivePrefix}horizon_json'],
       ),
+      skyOverride: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sky_override'],
+      ),
       sortOrder: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
@@ -349,6 +374,10 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
 
   /// Optional JSON-encoded [HorizonProfile] (azimuth → obstruction altitude).
   final String? horizonJson;
+
+  /// Sky brightness set by the user (`bortle:4`, `sqm:21.3`); null uses the
+  /// light-pollution atlas.
+  final String? skyOverride;
   final int sortOrder;
 
   /// Last modification timestamp in UTC epoch milliseconds.
@@ -366,6 +395,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     required this.timeZoneManual,
     this.unknownTimeZoneId,
     this.horizonJson,
+    this.skyOverride,
     required this.sortOrder,
     required this.updatedAt,
     this.deletedAt,
@@ -385,6 +415,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     }
     if (!nullToAbsent || horizonJson != null) {
       map['horizon_json'] = Variable<String>(horizonJson);
+    }
+    if (!nullToAbsent || skyOverride != null) {
+      map['sky_override'] = Variable<String>(skyOverride);
     }
     map['sort_order'] = Variable<int>(sortOrder);
     map['updated_at'] = Variable<int>(updatedAt);
@@ -409,6 +442,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       horizonJson: horizonJson == null && nullToAbsent
           ? const Value.absent()
           : Value(horizonJson),
+      skyOverride: skyOverride == null && nullToAbsent
+          ? const Value.absent()
+          : Value(skyOverride),
       sortOrder: Value(sortOrder),
       updatedAt: Value(updatedAt),
       deletedAt: deletedAt == null && nullToAbsent
@@ -434,6 +470,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
         json['unknownTimeZoneId'],
       ),
       horizonJson: serializer.fromJson<String?>(json['horizonJson']),
+      skyOverride: serializer.fromJson<String?>(json['skyOverride']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
@@ -452,6 +489,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       'timeZoneManual': serializer.toJson<bool>(timeZoneManual),
       'unknownTimeZoneId': serializer.toJson<String?>(unknownTimeZoneId),
       'horizonJson': serializer.toJson<String?>(horizonJson),
+      'skyOverride': serializer.toJson<String?>(skyOverride),
       'sortOrder': serializer.toJson<int>(sortOrder),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'deletedAt': serializer.toJson<int?>(deletedAt),
@@ -468,6 +506,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     bool? timeZoneManual,
     Value<String?> unknownTimeZoneId = const Value.absent(),
     Value<String?> horizonJson = const Value.absent(),
+    Value<String?> skyOverride = const Value.absent(),
     int? sortOrder,
     int? updatedAt,
     Value<int?> deletedAt = const Value.absent(),
@@ -483,6 +522,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
         ? unknownTimeZoneId.value
         : this.unknownTimeZoneId,
     horizonJson: horizonJson.present ? horizonJson.value : this.horizonJson,
+    skyOverride: skyOverride.present ? skyOverride.value : this.skyOverride,
     sortOrder: sortOrder ?? this.sortOrder,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -512,6 +552,9 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
       horizonJson: data.horizonJson.present
           ? data.horizonJson.value
           : this.horizonJson,
+      skyOverride: data.skyOverride.present
+          ? data.skyOverride.value
+          : this.skyOverride,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
@@ -530,6 +573,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
           ..write('timeZoneManual: $timeZoneManual, ')
           ..write('unknownTimeZoneId: $unknownTimeZoneId, ')
           ..write('horizonJson: $horizonJson, ')
+          ..write('skyOverride: $skyOverride, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt')
@@ -548,6 +592,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
     timeZoneManual,
     unknownTimeZoneId,
     horizonJson,
+    skyOverride,
     sortOrder,
     updatedAt,
     deletedAt,
@@ -565,6 +610,7 @@ class UserSiteRow extends DataClass implements Insertable<UserSiteRow> {
           other.timeZoneManual == this.timeZoneManual &&
           other.unknownTimeZoneId == this.unknownTimeZoneId &&
           other.horizonJson == this.horizonJson &&
+          other.skyOverride == this.skyOverride &&
           other.sortOrder == this.sortOrder &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt);
@@ -580,6 +626,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
   final Value<bool> timeZoneManual;
   final Value<String?> unknownTimeZoneId;
   final Value<String?> horizonJson;
+  final Value<String?> skyOverride;
   final Value<int> sortOrder;
   final Value<int> updatedAt;
   final Value<int?> deletedAt;
@@ -594,6 +641,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     this.timeZoneManual = const Value.absent(),
     this.unknownTimeZoneId = const Value.absent(),
     this.horizonJson = const Value.absent(),
+    this.skyOverride = const Value.absent(),
     this.sortOrder = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
@@ -609,6 +657,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     this.timeZoneManual = const Value.absent(),
     this.unknownTimeZoneId = const Value.absent(),
     this.horizonJson = const Value.absent(),
+    this.skyOverride = const Value.absent(),
     this.sortOrder = const Value.absent(),
     required int updatedAt,
     this.deletedAt = const Value.absent(),
@@ -630,6 +679,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     Expression<bool>? timeZoneManual,
     Expression<String>? unknownTimeZoneId,
     Expression<String>? horizonJson,
+    Expression<String>? skyOverride,
     Expression<int>? sortOrder,
     Expression<int>? updatedAt,
     Expression<int>? deletedAt,
@@ -645,6 +695,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
       if (timeZoneManual != null) 'time_zone_manual': timeZoneManual,
       if (unknownTimeZoneId != null) 'unknown_time_zone_id': unknownTimeZoneId,
       if (horizonJson != null) 'horizon_json': horizonJson,
+      if (skyOverride != null) 'sky_override': skyOverride,
       if (sortOrder != null) 'sort_order': sortOrder,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
@@ -662,6 +713,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     Value<bool>? timeZoneManual,
     Value<String?>? unknownTimeZoneId,
     Value<String?>? horizonJson,
+    Value<String?>? skyOverride,
     Value<int>? sortOrder,
     Value<int>? updatedAt,
     Value<int?>? deletedAt,
@@ -677,6 +729,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
       timeZoneManual: timeZoneManual ?? this.timeZoneManual,
       unknownTimeZoneId: unknownTimeZoneId ?? this.unknownTimeZoneId,
       horizonJson: horizonJson ?? this.horizonJson,
+      skyOverride: skyOverride ?? this.skyOverride,
       sortOrder: sortOrder ?? this.sortOrder,
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
@@ -714,6 +767,9 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
     if (horizonJson.present) {
       map['horizon_json'] = Variable<String>(horizonJson.value);
     }
+    if (skyOverride.present) {
+      map['sky_override'] = Variable<String>(skyOverride.value);
+    }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
     }
@@ -741,6 +797,7 @@ class UserSitesCompanion extends UpdateCompanion<UserSiteRow> {
           ..write('timeZoneManual: $timeZoneManual, ')
           ..write('unknownTimeZoneId: $unknownTimeZoneId, ')
           ..write('horizonJson: $horizonJson, ')
+          ..write('skyOverride: $skyOverride, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
@@ -4685,6 +4742,7 @@ typedef $$UserSitesTableCreateCompanionBuilder = UserSitesCompanion Function({
   Value<bool> timeZoneManual,
   Value<String?> unknownTimeZoneId,
   Value<String?> horizonJson,
+  Value<String?> skyOverride,
   Value<int> sortOrder,
   required int updatedAt,
   Value<int?> deletedAt,
@@ -4700,6 +4758,7 @@ typedef $$UserSitesTableUpdateCompanionBuilder = UserSitesCompanion Function({
   Value<bool> timeZoneManual,
   Value<String?> unknownTimeZoneId,
   Value<String?> horizonJson,
+  Value<String?> skyOverride,
   Value<int> sortOrder,
   Value<int> updatedAt,
   Value<int?> deletedAt,
@@ -4757,6 +4816,11 @@ class $$UserSitesTableFilterComposer
 
   ColumnFilters<String> get horizonJson => $composableBuilder(
     column: $table.horizonJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get skyOverride => $composableBuilder(
+    column: $table.skyOverride,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4830,6 +4894,11 @@ class $$UserSitesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get skyOverride => $composableBuilder(
+    column: $table.skyOverride,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
     builder: (column) => ColumnOrderings(column),
@@ -4896,6 +4965,11 @@ class $$UserSitesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get skyOverride => $composableBuilder(
+    column: $table.skyOverride,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
@@ -4946,6 +5020,7 @@ class $$UserSitesTableTableManager
                 Value<bool> timeZoneManual = const Value.absent(),
                 Value<String?> unknownTimeZoneId = const Value.absent(),
                 Value<String?> horizonJson = const Value.absent(),
+                Value<String?> skyOverride = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
@@ -4960,6 +5035,7 @@ class $$UserSitesTableTableManager
                 timeZoneManual: timeZoneManual,
                 unknownTimeZoneId: unknownTimeZoneId,
                 horizonJson: horizonJson,
+                skyOverride: skyOverride,
                 sortOrder: sortOrder,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
@@ -4976,6 +5052,7 @@ class $$UserSitesTableTableManager
                 Value<bool> timeZoneManual = const Value.absent(),
                 Value<String?> unknownTimeZoneId = const Value.absent(),
                 Value<String?> horizonJson = const Value.absent(),
+                Value<String?> skyOverride = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
                 required int updatedAt,
                 Value<int?> deletedAt = const Value.absent(),
@@ -4990,6 +5067,7 @@ class $$UserSitesTableTableManager
                 timeZoneManual: timeZoneManual,
                 unknownTimeZoneId: unknownTimeZoneId,
                 horizonJson: horizonJson,
+                skyOverride: skyOverride,
                 sortOrder: sortOrder,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,

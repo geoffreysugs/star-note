@@ -5377,7 +5377,7 @@
   "@remindersEclipseKindHybrid": {
     "description": "Hybrid solar eclipse label."
   },
-  "remindersRuleClearNewMoon": "Clear night near new moon",
+  "remindersRuleClearNewMoon": "Clear night near new moon, tonight or tomorrow",
   "@remindersRuleClearNewMoon": {
     "description": "Toggle label for the clear new-moon rule."
   },
@@ -9164,8 +9164,543 @@
   "targetPhotoDeepSkyCaveat": "A camera took this with a long exposure; your eye at the eyepiece sees much less, mostly without colour.",
   "targetPhotoSolarCaveat": "Taken by a camera on a spacecraft or telescope; at the eyepiece you see it much smaller, with far less detail.",
   "targetPhotoCredit": "Photo: {author} · {licence} (scaled down)",
-  "@targetPhotoCredit": {"placeholders": {"author": {"type": "String"}, "licence": {"type": "String"}}},
+  "@targetPhotoCredit": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
   "photoCreditsTitle": "Reference photo credits",
   "photoCreditsIntro": "Author, licence and source page of each photo. All photos were scaled down and re-encoded. Photos marked CC BY-SA, including these smaller copies, are shared alike: if you pass one on or adapt it, credit the author and use the same licence.",
-  "creditTargetPhotos": "Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence."
+  "creditTargetPhotos": "Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.",
+  "tonightPickDate": "Choose a date",
+  "@tonightPickDate": {
+    "description": "Tooltip of the observing date button."
+  },
+  "tonightRangeButton": "Observing hours",
+  "@tonightRangeButton": {
+    "description": "Button that limits the plan to part of the night."
+  },
+  "tonightRangeActive": "Observing hours {range}",
+  "@tonightRangeActive": {
+    "description": "The active custom time range.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "tonightRangeClear": "Use the whole night",
+  "@tonightRangeClear": {
+    "description": "Clears the custom time range."
+  },
+  "rangeDialogHelp": "Only this part of the night is scored and scheduled. It may cross midnight.",
+  "@rangeDialogHelp": {
+    "description": "Explains the time range."
+  },
+  "rangeDialogStart": "Start (HH:MM)",
+  "@rangeDialogStart": {
+    "description": "Time range start field."
+  },
+  "rangeDialogEnd": "End (HH:MM)",
+  "@rangeDialogEnd": {
+    "description": "Time range end field."
+  },
+  "rangeDialogInvalid": "Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.",
+  "@rangeDialogInvalid": {
+    "description": "Invalid time range."
+  },
+  "rangeDialogApply": "Apply",
+  "@rangeDialogApply": {
+    "description": "Applies the time range."
+  },
+  "rangeStatusDaylight": "The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.",
+  "@rangeStatusDaylight": {
+    "description": "Time range entirely in daylight."
+  },
+  "rangeStatusTwilight": "The sky is not fully dark during these hours. Only the brighter targets are worth trying.",
+  "@rangeStatusTwilight": {
+    "description": "Time range outside the darkest period."
+  },
+  "rangeStatusSkipped": "The clocks change that night and these hours do not exist. The whole night is shown.",
+  "@rangeStatusSkipped": {
+    "description": "Time range removed by daylight saving."
+  },
+  "tonightListLimit": "List length",
+  "@tonightListLimit": {
+    "description": "Control for how many targets are listed."
+  },
+  "tonightListLimitAll": "All",
+  "@tonightListLimitAll": {
+    "description": "No list length limit."
+  },
+  "tonightTargetCountLimited": "{shown} of {total} targets",
+  "@tonightTargetCountLimited": {
+    "description": "Target count when the list is cut short.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightSkyManual": "set by you",
+  "@tonightSkyManual": {
+    "description": "Marks a sky brightness the user entered."
+  },
+  "siteSkyTitle": "Light pollution",
+  "@siteSkyTitle": {
+    "description": "Site editor section."
+  },
+  "siteSkyHelp": "Automatic uses the light-pollution map. Set your own if you know this sky better.",
+  "@siteSkyHelp": {
+    "description": "Explains the sky brightness setting."
+  },
+  "siteSkyAuto": "Use automatic",
+  "@siteSkyAuto": {
+    "description": "Use the atlas value."
+  },
+  "siteSkyBortle": "Bortle class",
+  "@siteSkyBortle": {
+    "description": "Set a Bortle class."
+  },
+  "siteSkySqm": "Meter reading",
+  "@siteSkySqm": {
+    "description": "Set a sky quality meter reading."
+  },
+  "siteSkySqmField": "mag/arcsec² (larger is darker)",
+  "@siteSkySqmField": {
+    "description": "Sky brightness field."
+  },
+  "siteSkySqmError": "Enter a number between 10 and 23, for example 21.3.",
+  "@siteSkySqmError": {
+    "description": "Invalid sky brightness."
+  },
+  "nlpTargetNoSite": "Set an observing location to open {target}.",
+  "@nlpTargetNoSite": {
+    "description": "A named target cannot be opened without a site.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpTargetNotListed": "{target} is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.",
+  "@nlpTargetNotListed": {
+    "description": "A named target is not catalogued.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nlpTargetBelowHorizon": "{target} is not in the list: it stays below the horizon here during the hours planned.",
+  "@nlpTargetBelowHorizon": {
+    "description": "A named target never rises.",
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardSkip": "Skip",
+  "@wizardSkip": {
+    "description": "Button that closes the setup wizard on first launch"
+  },
+  "scoreWeightPreference": "Preferred types",
+  "@scoreWeightPreference": {
+    "description": "Slider name for how much chosen target types are favoured"
+  },
+  "scoreWeightPreferenceHelp": "Raises the chosen types when they can be seen. 0 turns this off.",
+  "@scoreWeightPreferenceHelp": {
+    "description": "Help under the preference slider"
+  },
+  "siteDiscardBody": "The location you filled in has not been saved.",
+  "@siteDiscardBody": {
+    "description": "Asked when leaving the site editor with unsaved input."
+  },
+  "exposureHeading": "Exposure starting points",
+  "@exposureHeading": {
+    "description": "Exposure advice"
+  },
+  "exposureSingle": "Single exposure",
+  "@exposureSingle": {
+    "description": "Exposure advice"
+  },
+  "exposureFrames": "Number of frames",
+  "@exposureFrames": {
+    "description": "Exposure advice"
+  },
+  "exposureTotal": "Total time",
+  "@exposureTotal": {
+    "description": "Exposure advice"
+  },
+  "exposureUntracked": "Longest without tracking",
+  "@exposureUntracked": {
+    "description": "Exposure advice"
+  },
+  "exposureSeconds": "{seconds} s",
+  "@exposureSeconds": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "exposureCount": "{count}",
+  "@exposureCount": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureMinutes": "about {minutes} min",
+  "@exposureMinutes": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "exposureBasis": "For {equipment} · Bortle {bortle} · {tracking}",
+  "@exposureBasis": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      },
+      "bortle": {
+        "type": "int"
+      },
+      "tracking": {
+        "type": "String"
+      }
+    }
+  },
+  "exposureTrackingNone": "no tracking",
+  "@exposureTrackingNone": {
+    "description": "Exposure advice"
+  },
+  "exposureTrackingEq": "equatorial mount, unguided",
+  "@exposureTrackingEq": {
+    "description": "Exposure advice"
+  },
+  "exposureTrackingGuided": "equatorial mount, guided",
+  "@exposureTrackingGuided": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitTrails": "Longer and the stars become trails.",
+  "@exposureLimitTrails": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitDrift": "Longer and tracking error may show without guiding.",
+  "@exposureLimitDrift": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitSky": "Longer mostly brightens the sky background.",
+  "@exposureLimitSky": {
+    "description": "Exposure advice"
+  },
+  "exposureLimitFilter": "Your narrowband filter darkens the sky, so frames can be longer.",
+  "@exposureLimitFilter": {
+    "description": "Exposure advice"
+  },
+  "exposureStartingNote": "These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.",
+  "@exposureStartingNote": {
+    "description": "Exposure advice"
+  },
+  "exposureAddCamera": "To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.",
+  "@exposureAddCamera": {
+    "description": "Exposure advice"
+  },
+  "exposureVideoNote": "Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.",
+  "@exposureVideoNote": {
+    "description": "Exposure advice"
+  },
+  "exposureStarNote": "A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.",
+  "@exposureStarNote": {
+    "description": "Exposure advice"
+  },
+  "exposureMilkyWayHeading": "Wide-field exposure starting points",
+  "@exposureMilkyWayHeading": {
+    "description": "Exposure advice"
+  },
+  "exposureMilkyWayExample": "{focal} mm f/{ratio} (example lens)",
+  "@exposureMilkyWayExample": {
+    "description": "Exposure advice",
+    "placeholders": {
+      "focal": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "targetDetailApparentDiameter": "Apparent diameter",
+  "@targetDetailApparentDiameter": {
+    "description": "Target detail"
+  },
+  "targetDetailPhaseLit": "Phase (lit)",
+  "@targetDetailPhaseLit": {
+    "description": "Target detail"
+  },
+  "targetDetailMoonSeparation": "From the Moon",
+  "@targetDetailMoonSeparation": {
+    "description": "Target detail"
+  },
+  "targetDetailColour": "Colour",
+  "@targetDetailColour": {
+    "description": "Target detail"
+  },
+  "targetDetailColourIndex": "Colour index B−V",
+  "@targetDetailColourIndex": {
+    "description": "Target detail"
+  },
+  "targetDetailColourContrast": "Colour contrast",
+  "@targetDetailColourContrast": {
+    "description": "Target detail"
+  },
+  "starColourBlue": "blue",
+  "@starColourBlue": {
+    "description": "Target detail"
+  },
+  "starColourBlueWhite": "blue-white",
+  "@starColourBlueWhite": {
+    "description": "Target detail"
+  },
+  "starColourWhite": "white",
+  "@starColourWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellowWhite": "yellow-white",
+  "@starColourYellowWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellow": "yellow",
+  "@starColourYellow": {
+    "description": "Target detail"
+  },
+  "starColourOrange": "orange",
+  "@starColourOrange": {
+    "description": "Target detail"
+  },
+  "starColourRed": "orange-red",
+  "@starColourRed": {
+    "description": "Target detail"
+  },
+  "starColourPair": "{primary} and {companion}",
+  "@starColourPair": {
+    "description": "Target detail",
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "companion": {
+        "type": "String"
+      }
+    }
+  },
+  "starColourPrimaryOnly": "brighter star {colour}; no catalogue colour for the other",
+  "@starColourPrimaryOnly": {
+    "description": "Target detail",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "glossaryExplainHint": "Explain this term",
+  "@glossaryExplainHint": {
+    "description": "Screen-reader hint on a tappable term"
+  },
+  "eventsDetailPartial": "Partial only",
+  "@eventsDetailPartial": {
+    "description": "Planet occultation: eventsDetailPartial"
+  },
+  "eventsDetailDisappears": "Disappears",
+  "@eventsDetailDisappears": {
+    "description": "Planet occultation: eventsDetailDisappears"
+  },
+  "eventsDetailReappears": "Reappears",
+  "@eventsDetailReappears": {
+    "description": "Planet occultation: eventsDetailReappears"
+  },
+  "eventsDetailPlanetAltitude": "Planet altitude (start / end)",
+  "@eventsDetailPlanetAltitude": {
+    "description": "Planet occultation: eventsDetailPlanetAltitude"
+  },
+  "eventsDaytimeOccultationWarning": "Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.",
+  "@eventsDaytimeOccultationWarning": {
+    "description": "Planet occultation: eventsDaytimeOccultationWarning"
+  },
+  "marathonOrderTitle": "Observing order",
+  "@marathonOrderTitle": {
+    "description": "Messier marathon observing order: marathonOrderTitle"
+  },
+  "marathonOrderPreviousDay": "Previous night",
+  "@marathonOrderPreviousDay": {
+    "description": "Messier marathon observing order: marathonOrderPreviousDay"
+  },
+  "marathonOrderNextDay": "Next night",
+  "@marathonOrderNextDay": {
+    "description": "Messier marathon observing order: marathonOrderNextDay"
+  },
+  "marathonOrderUseWindow": "Plan for the marathon window ({date})",
+  "@marathonOrderUseWindow": {
+    "description": "Messier marathon observing order: marathonOrderUseWindow",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderDark": "Dark sky {start} to {end}",
+  "@marathonOrderDark": {
+    "description": "Messier marathon observing order: marathonOrderDark",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderNoDark": "The sky does not get properly dark on this night.",
+  "@marathonOrderNoDark": {
+    "description": "Messier marathon observing order: marathonOrderNoDark"
+  },
+  "marathonOrderCounts": "{visible} of {total} reachable · {logged} logged this night",
+  "@marathonOrderCounts": {
+    "description": "Messier marathon observing order: marathonOrderCounts",
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "logged": {
+        "type": "int"
+      }
+    }
+  },
+  "marathonOrderHow": "Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.",
+  "@marathonOrderHow": {
+    "description": "Messier marathon observing order: marathonOrderHow"
+  },
+  "marathonOrderWindow": "{start}–{end}",
+  "@marathonOrderWindow": {
+    "description": "Messier marathon observing order: marathonOrderWindow",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderTwilight": "bright twilight only, very hard",
+  "@marathonOrderTwilight": {
+    "description": "Messier marathon observing order: marathonOrderTwilight"
+  },
+  "marathonOrderShort": "short window",
+  "@marathonOrderShort": {
+    "description": "Messier marathon observing order: marathonOrderShort"
+  },
+  "marathonOrderLatitude": "never high enough from this latitude",
+  "@marathonOrderLatitude": {
+    "description": "Messier marathon observing order: marathonOrderLatitude"
+  },
+  "marathonOrderNotTonight": "not up while it is dark on this date",
+  "@marathonOrderNotTonight": {
+    "description": "Messier marathon observing order: marathonOrderNotTonight"
+  },
+  "marathonOrderSeenBefore": "logged before",
+  "@marathonOrderSeenBefore": {
+    "description": "Messier marathon observing order: marathonOrderSeenBefore"
+  },
+  "marathonOrderLogged": "Logged this night",
+  "@marathonOrderLogged": {
+    "description": "Messier marathon observing order: marathonOrderLogged"
+  },
+  "marathonOrderHidden": "Not visible on this night",
+  "@marathonOrderHidden": {
+    "description": "Messier marathon observing order: marathonOrderHidden"
+  },
+  "remindersClearTomorrowTitle": "Tomorrow night looks clear and moonless",
+  "@remindersClearTomorrowTitle": {
+    "description": "Title of the day-ahead clear night reminder."
+  },
+  "remindersClearTomorrowSummary": "Forecast: cloud {cloud}% · Moon {moon}% · ~{hours} h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.",
+  "@remindersClearTomorrowSummary": {
+    "description": "Day-ahead clear night reminder body.",
+    "placeholders": {
+      "cloud": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "displayKeepAwakeTitle": "Keep screen on in red light",
+  "@displayKeepAwakeTitle": {
+    "description": "Display page: switch title"
+  },
+  "displayKeepAwakeNote": "While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.",
+  "@displayKeepAwakeNote": {
+    "description": "Display page: what the switch does, including battery use"
+  },
+  "journalStreakMilestoneReached": "Reached",
+  "@journalStreakMilestoneReached": {
+    "description": "Screen reader label of the tick on a reached solar streak milestone"
+  },
+  "keyboardHelpHeading": "Keyboard",
+  "@keyboardHelpHeading": {
+    "description": "Display page: heading of the keyboard help"
+  },
+  "keyboardHelpMoveKeys": "Tab, Shift+Tab",
+  "@keyboardHelpMoveKeys": {
+    "description": "Keys that move the focus"
+  },
+  "keyboardHelpMove": "Move to the next or previous control",
+  "@keyboardHelpMove": {
+    "description": "What Tab does"
+  },
+  "keyboardHelpActivateKeys": "Enter, Space",
+  "@keyboardHelpActivateKeys": {
+    "description": "Keys that press the focused control"
+  },
+  "keyboardHelpActivate": "Press the outlined control",
+  "@keyboardHelpActivate": {
+    "description": "What Enter does"
+  },
+  "keyboardHelpBack": "Close a window, or go back",
+  "@keyboardHelpBack": {
+    "description": "What Escape does"
+  },
+  "keyboardHelpRedLight": "Red light on or off",
+  "@keyboardHelpRedLight": {
+    "description": "What Ctrl+R does"
+  },
+  "keyboardHelpNote": "Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.",
+  "@keyboardHelpNote": {
+    "description": "Limits of the shortcuts"
+  }
 }

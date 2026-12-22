@@ -111,6 +111,22 @@ final class LunarOccultationEventItem extends CelestialEventItem {
   final LunarOccultationEvent event;
 }
 
+/// Listed with the star occultations: same kind, different target.
+final class PlanetOccultationEventItem extends CelestialEventItem {
+  PlanetOccultationEventItem(this.event)
+    : super(
+        id:
+            'occ:${event.planet.name}:'
+            '${_dayKey(event.closestApproachUtc)}',
+        kind: CelestialEventKind.lunarOccultation,
+        peakUtc: event.closestApproachUtc,
+        startUtc: event.immersionStartUtc,
+        endUtc: event.emersionEndUtc,
+      );
+
+  final PlanetOccultationEvent event;
+}
+
 final class LunarEclipseEventItem extends CelestialEventItem {
   LunarEclipseEventItem(this.event)
     : super(
@@ -145,6 +161,8 @@ class CelestialEventsBundle {
     required List<MaxElongationEvent> maxElongations,
     required List<LunarOccultationEvent> lunarOccultations,
     required List<LunarEclipseEvent> lunarEclipses,
+    List<PlanetOccultationEvent> planetOccultations =
+        const <PlanetOccultationEvent>[],
   }) : fromUtc = fromUtc.toUtc(),
        toUtc = toUtc.toUtc(),
        meteorShowers = List<MeteorShowerEvent>.unmodifiable(meteorShowers),
@@ -160,6 +178,9 @@ class CelestialEventsBundle {
          lunarOccultations,
        ),
        lunarEclipses = List<LunarEclipseEvent>.unmodifiable(lunarEclipses),
+       planetOccultations = List<PlanetOccultationEvent>.unmodifiable(
+         planetOccultations,
+       ),
        allChronological = List<CelestialEventItem>.unmodifiable(
          _mergeChronological(
            meteorShowers: meteorShowers,
@@ -169,6 +190,7 @@ class CelestialEventsBundle {
            maxElongations: maxElongations,
            lunarOccultations: lunarOccultations,
            lunarEclipses: lunarEclipses,
+           planetOccultations: planetOccultations,
          ),
        );
 
@@ -183,6 +205,7 @@ class CelestialEventsBundle {
   final List<MaxElongationEvent> maxElongations;
   final List<LunarOccultationEvent> lunarOccultations;
   final List<LunarEclipseEvent> lunarEclipses;
+  final List<PlanetOccultationEvent> planetOccultations;
 
   /// All events merged and sorted chronologically by [CelestialEventItem.peakUtc].
   final List<CelestialEventItem> allChronological;
@@ -197,6 +220,7 @@ class CelestialEventsBundle {
     required List<MaxElongationEvent> maxElongations,
     required List<LunarOccultationEvent> lunarOccultations,
     required List<LunarEclipseEvent> lunarEclipses,
+    required List<PlanetOccultationEvent> planetOccultations,
   }) {
     final List<CelestialEventItem> items = <CelestialEventItem>[
       for (final MeteorShowerEvent e in meteorShowers) MeteorShowerEventItem(e),
@@ -210,6 +234,8 @@ class CelestialEventsBundle {
       for (final LunarOccultationEvent e in lunarOccultations)
         LunarOccultationEventItem(e),
       for (final LunarEclipseEvent e in lunarEclipses) LunarEclipseEventItem(e),
+      for (final PlanetOccultationEvent e in planetOccultations)
+        PlanetOccultationEventItem(e),
     ];
     items.sort((CelestialEventItem a, CelestialEventItem b) {
       final int cmp = a.peakUtc.compareTo(b.peakUtc);
@@ -275,6 +301,13 @@ abstract final class CelestialEventsService {
         start,
         end,
         requireVisible: requireLunarEclipseVisible,
+      ),
+      planetOccultations: PlanetOccultationCalculator.search(
+        observer,
+        start,
+        end,
+        requireAboveHorizon: requireOccultationAboveHorizon,
+        minSunElongationDeg: minSunElongationDeg,
       ),
     );
   }
@@ -391,6 +424,12 @@ abstract final class CelestialEventsService {
         start,
         end,
         requireVisible: true,
+      ),
+      planetOccultations: PlanetOccultationCalculator.search(
+        observer,
+        start,
+        end,
+        minSunElongationDeg: minSunElongationDeg,
       ),
     );
   }

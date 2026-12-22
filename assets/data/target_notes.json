@@ -4278,8 +4278,8 @@
         }
       },
       "story": {
-        "zh_TW": "1685 年一位耶穌會神父觀測到它是雙星，是歷史上第二個被認出的雙星系統。",
-        "en": "A Jesuit priest saw in 1685 that it is double, only the second star system recognised as binary."
+        "zh_TW": "1685 年一位耶穌會神父就觀測到它是雙星，是很早被認出的雙星之一。",
+        "en": "A Jesuit priest saw in 1685 that it is double, one of the earliest double stars recognised."
       }
     },
     {
@@ -7992,11 +7992,11 @@
       "beginner": {
         "zh_TW": {
           "summary": "大小和地球相近的行星，全球籠罩著厚厚的硫酸雲，是夜空中最亮的行星。",
-          "observing": "肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。"
+          "observing": "肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。它常離太陽不遠，太陽在地平線上時不要用望遠鏡掃視尋找。"
         },
         "en": {
           "summary": "A planet close to Earth in size, wrapped in thick sulfuric acid clouds, and the brightest planet in our sky.",
-          "observing": "To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon."
+          "observing": "To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon. It is often near the Sun, so never sweep for it while the Sun is up."
         }
       },
       "advanced": {
@@ -8271,8 +8271,8 @@
       "aliases": ["γ Leo"],
       "kind": "double",
       "story": {
-        "zh_TW": "威廉·赫歇爾在 1792 年發現這顆星其實是兩顆。",
-        "en": "William Herschel discovered its double nature in 1792."
+        "zh_TW": "威廉·赫歇爾在 18 世紀後期發現這顆星其實是兩顆。",
+        "en": "William Herschel discovered its double nature in the late 18th century."
       },
       "beginner": {
         "zh_TW": {

@@ -254,10 +254,9 @@ void main() {
               fail('Missing occultation of HIP $hip at $siteName near $refMid'),
         );
 
-        // Near-grazing chords amplify small (~10") ephemeris differences into
-        // slightly larger limb-contact timing shifts; closest approach is < 60s
-        // and limb contacts are within 90s (120s for grazing chords).
-        final int limbTolSec = match.isGrazing ? 120 : 90;
+        // Largest difference found: 10 s. Without the star's aberration it
+        // was 66 s.
+        const int limbTolSec = 20;
         expect(
           match.immersionUtc.difference(refImm).abs().inSeconds,
           lessThan(limbTolSec),
@@ -265,7 +264,7 @@ void main() {
         );
         expect(
           match.closestApproachUtc.difference(refMid).abs().inSeconds,
-          lessThan(60),
+          lessThan(20),
           reason: 'HIP $hip ($siteName) closest approach diff',
         );
         expect(
@@ -275,7 +274,7 @@ void main() {
         );
         expect(
           (match.closestSeparationArcmin - refSepArcmin).abs(),
-          lessThan(0.25),
+          lessThan(0.05),
           reason: 'HIP $hip ($siteName) closest separation diff',
         );
         expect(

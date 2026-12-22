@@ -3740,7 +3740,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚或明晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -6397,6 +6397,354 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get creditTargetPhotos =>
       '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
+
+  @override
+  String get tonightPickDate => '選日期';
+
+  @override
+  String get tonightRangeButton => '觀測時段';
+
+  @override
+  String tonightRangeActive(String range) {
+    return '觀測時段 $range';
+  }
+
+  @override
+  String get tonightRangeClear => '改回整晚';
+
+  @override
+  String get rangeDialogHelp => '只在這段時間內評分和排行程，可以跨過午夜。';
+
+  @override
+  String get rangeDialogStart => '開始時間（時:分）';
+
+  @override
+  String get rangeDialogEnd => '結束時間（時:分）';
+
+  @override
+  String get rangeDialogInvalid => '請輸入像 20:00 的時間。結束要比開始晚至少 30 分鐘，而且不能跨過中午。';
+
+  @override
+  String get rangeDialogApply => '套用';
+
+  @override
+  String get rangeStatusDaylight =>
+      '這段時間太陽一直在地平線上，所以不列夜空目標。請改選晚一點的時間；白天觀測請用「太陽」頁。';
+
+  @override
+  String get rangeStatusTwilight => '這段時間天還沒全黑，只適合看比較亮的目標。';
+
+  @override
+  String get rangeStatusSkipped => '那一晚時鐘調整，沒有這段時間，以下顯示整晚。';
+
+  @override
+  String get tonightListLimit => '清單長度';
+
+  @override
+  String get tonightListLimitAll => '全部';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '顯示 $shown／共 $total 個目標';
+  }
+
+  @override
+  String get tonightSkyManual => '手動設定';
+
+  @override
+  String get siteSkyTitle => '光害';
+
+  @override
+  String get siteSkyHelp => '自動會用光害地圖。如果你更清楚這裡的天空，可以自己設定。';
+
+  @override
+  String get siteSkyAuto => '使用自動值';
+
+  @override
+  String get siteSkyBortle => '波特爾等級';
+
+  @override
+  String get siteSkySqm => '亮度讀值';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec²（數字越大越暗）';
+
+  @override
+  String get siteSkySqmError => '請輸入 10 到 23 之間的數字，例如 21.3。';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return '先設定觀測地點，才能打開 $target。';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '清單裡沒有 $target。Star Note 收錄 12 等以內的深空天體、亮星、行星、雙星與變星。';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
+  }
+
+  @override
+  String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
+
+  @override
+  String get siteDiscardBody => '這次填的地點資料還沒儲存。';
+
+  @override
+  String get exposureHeading => '曝光起始值';
+
+  @override
+  String get exposureSingle => '單張曝光';
+
+  @override
+  String get exposureFrames => '張數';
+
+  @override
+  String get exposureTotal => '總時間';
+
+  @override
+  String get exposureUntracked => '不追蹤最長曝光';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count 張';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return '依 $equipment・波特爾 $bortle 級・$tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => '無追蹤';
+
+  @override
+  String get exposureTrackingEq => '赤道儀追蹤（未導星）';
+
+  @override
+  String get exposureTrackingGuided => '赤道儀追蹤＋自動導星';
+
+  @override
+  String get exposureLimitTrails => '再長，星星就會拖成線。';
+
+  @override
+  String get exposureLimitDrift => '沒有導星時，再長追蹤誤差可能會顯現。';
+
+  @override
+  String get exposureLimitSky => '再長主要只會讓天空背景變亮。';
+
+  @override
+  String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
+
+  @override
+  String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';
+
+  @override
+  String get exposureAddCamera => '要看曝光建議，請到「設備」加入望遠鏡或鏡頭，填上焦距和相機。';
+
+  @override
+  String get exposureVideoNote => '行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。';
+
+  @override
+  String get exposureStarNote => '亮星很容易過曝。從遠低於上限的秒數開始，縮短到星點不是一片死白為止。';
+
+  @override
+  String get exposureMilkyWayHeading => '廣角銀河曝光起始值';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio（示範鏡頭）';
+  }
+
+  @override
+  String get targetDetailApparentDiameter => '視直徑';
+
+  @override
+  String get targetDetailPhaseLit => '相位（受光）';
+
+  @override
+  String get targetDetailMoonSeparation => '與月亮角距';
+
+  @override
+  String get targetDetailColour => '顏色';
+
+  @override
+  String get targetDetailColourIndex => '色指數 B−V';
+
+  @override
+  String get targetDetailColourContrast => '顏色對比';
+
+  @override
+  String get starColourBlue => '藍色';
+
+  @override
+  String get starColourBlueWhite => '藍白色';
+
+  @override
+  String get starColourWhite => '白色';
+
+  @override
+  String get starColourYellowWhite => '黃白色';
+
+  @override
+  String get starColourYellow => '黃色';
+
+  @override
+  String get starColourOrange => '橙色';
+
+  @override
+  String get starColourRed => '橙紅色';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary配$companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return '主星$colour；星表沒有伴星顏色';
+  }
+
+  @override
+  String get glossaryExplainHint => '查看名詞解釋';
+
+  @override
+  String get eventsDetailPartial => '只遮住一部分';
+
+  @override
+  String get eventsDetailDisappears => '掩入';
+
+  @override
+  String get eventsDetailReappears => '復出';
+
+  @override
+  String get eventsDetailPlanetAltitude => '行星仰角（開始／結束）';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      '這次掩星有一部分發生在白天。不要把雙筒或望遠鏡指向太陽附近；要找行星時，先站到建築物的陰影裡、讓太陽完全被擋住，沒有把握就不要看。';
+
+  @override
+  String get marathonOrderTitle => '觀測順序';
+
+  @override
+  String get marathonOrderPreviousDay => '前一晚';
+
+  @override
+  String get marathonOrderNextDay => '後一晚';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return '改排馬拉松季節（$date）';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return '天黑時段 $start 到 $end';
+  }
+
+  @override
+  String get marathonOrderNoDark => '這一晚天空不會真正變黑。';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$total 個中可看到 $visible 個 · 這一晚已記錄 $logged 個';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      '最先看不到的排最前面。時間是建議值，以高出地平線 5° 以上估算；打勾來自觀測日誌中這一晚的紀錄。';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => '只能在微亮天色中找，很難';
+
+  @override
+  String get marathonOrderShort => '時間很短';
+
+  @override
+  String get marathonOrderLatitude => '這個緯度看不到';
+
+  @override
+  String get marathonOrderNotTonight => '這一晚天黑時看不到';
+
+  @override
+  String get marathonOrderSeenBefore => '以前看過';
+
+  @override
+  String get marathonOrderLogged => '這一晚已記錄';
+
+  @override
+  String get marathonOrderHidden => '這一晚看不到';
+
+  @override
+  String get remindersClearTomorrowTitle => '明晚天晴又沒什麼月光';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
+  }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
+
+  @override
+  String get keyboardHelpHeading => '鍵盤操作';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab、Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => '移到下一個或上一個按鈕';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter、空白鍵';
+
+  @override
+  String get keyboardHelpActivate => '按下外框標示的按鈕';
+
+  @override
+  String get keyboardHelpBack => '關閉小視窗，或回上一頁';
+
+  @override
+  String get keyboardHelpRedLight => '開關紅光模式';
+
+  @override
+  String get keyboardHelpNote => 'Ctrl+1 到 Ctrl+4 在主畫面使用。在輸入框打字時，Ctrl 快速鍵不會作用。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -10134,7 +10482,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remindersEclipseKindHybrid => '全環食';
 
   @override
-  String get remindersRuleClearNewMoon => '今晚晴朗且接近新月';
+  String get remindersRuleClearNewMoon => '今晚或明晚晴朗且接近新月';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -12791,4 +13139,352 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get creditTargetPhotos =>
       '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
+
+  @override
+  String get tonightPickDate => '選日期';
+
+  @override
+  String get tonightRangeButton => '觀測時段';
+
+  @override
+  String tonightRangeActive(String range) {
+    return '觀測時段 $range';
+  }
+
+  @override
+  String get tonightRangeClear => '改回整晚';
+
+  @override
+  String get rangeDialogHelp => '只在這段時間內評分和排行程，可以跨過午夜。';
+
+  @override
+  String get rangeDialogStart => '開始時間（時:分）';
+
+  @override
+  String get rangeDialogEnd => '結束時間（時:分）';
+
+  @override
+  String get rangeDialogInvalid => '請輸入像 20:00 的時間。結束要比開始晚至少 30 分鐘，而且不能跨過中午。';
+
+  @override
+  String get rangeDialogApply => '套用';
+
+  @override
+  String get rangeStatusDaylight =>
+      '這段時間太陽一直在地平線上，所以不列夜空目標。請改選晚一點的時間；白天觀測請用「太陽」頁。';
+
+  @override
+  String get rangeStatusTwilight => '這段時間天還沒全黑，只適合看比較亮的目標。';
+
+  @override
+  String get rangeStatusSkipped => '那一晚時鐘調整，沒有這段時間，以下顯示整晚。';
+
+  @override
+  String get tonightListLimit => '清單長度';
+
+  @override
+  String get tonightListLimitAll => '全部';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '顯示 $shown／共 $total 個目標';
+  }
+
+  @override
+  String get tonightSkyManual => '手動設定';
+
+  @override
+  String get siteSkyTitle => '光害';
+
+  @override
+  String get siteSkyHelp => '自動會用光害地圖。如果你更清楚這裡的天空，可以自己設定。';
+
+  @override
+  String get siteSkyAuto => '使用自動值';
+
+  @override
+  String get siteSkyBortle => '波特爾等級';
+
+  @override
+  String get siteSkySqm => '亮度讀值';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec²（數字越大越暗）';
+
+  @override
+  String get siteSkySqmError => '請輸入 10 到 23 之間的數字，例如 21.3。';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return '先設定觀測地點，才能打開 $target。';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '清單裡沒有 $target。Star Note 收錄 12 等以內的深空天體、亮星、行星、雙星與變星。';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '清單裡沒有 $target：在這個地點、這段觀測時間它都在地平線下。';
+  }
+
+  @override
+  String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
+
+  @override
+  String get siteDiscardBody => '這次填的地點資料還沒儲存。';
+
+  @override
+  String get exposureHeading => '曝光起始值';
+
+  @override
+  String get exposureSingle => '單張曝光';
+
+  @override
+  String get exposureFrames => '張數';
+
+  @override
+  String get exposureTotal => '總時間';
+
+  @override
+  String get exposureUntracked => '不追蹤最長曝光';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count 張';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return '依 $equipment・波特爾 $bortle 級・$tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => '無追蹤';
+
+  @override
+  String get exposureTrackingEq => '赤道儀追蹤（未導星）';
+
+  @override
+  String get exposureTrackingGuided => '赤道儀追蹤＋自動導星';
+
+  @override
+  String get exposureLimitTrails => '再長，星星就會拖成線。';
+
+  @override
+  String get exposureLimitDrift => '沒有導星時，再長追蹤誤差可能會顯現。';
+
+  @override
+  String get exposureLimitSky => '再長主要只會讓天空背景變亮。';
+
+  @override
+  String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
+
+  @override
+  String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';
+
+  @override
+  String get exposureAddCamera => '要看曝光建議，請到「設備」加入望遠鏡或鏡頭，填上焦距和相機。';
+
+  @override
+  String get exposureVideoNote => '行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。';
+
+  @override
+  String get exposureStarNote => '亮星很容易過曝。從遠低於上限的秒數開始，縮短到星點不是一片死白為止。';
+
+  @override
+  String get exposureMilkyWayHeading => '廣角銀河曝光起始值';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio（示範鏡頭）';
+  }
+
+  @override
+  String get targetDetailApparentDiameter => '視直徑';
+
+  @override
+  String get targetDetailPhaseLit => '相位（受光）';
+
+  @override
+  String get targetDetailMoonSeparation => '與月亮角距';
+
+  @override
+  String get targetDetailColour => '顏色';
+
+  @override
+  String get targetDetailColourIndex => '色指數 B−V';
+
+  @override
+  String get targetDetailColourContrast => '顏色對比';
+
+  @override
+  String get starColourBlue => '藍色';
+
+  @override
+  String get starColourBlueWhite => '藍白色';
+
+  @override
+  String get starColourWhite => '白色';
+
+  @override
+  String get starColourYellowWhite => '黃白色';
+
+  @override
+  String get starColourYellow => '黃色';
+
+  @override
+  String get starColourOrange => '橙色';
+
+  @override
+  String get starColourRed => '橙紅色';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary配$companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return '主星$colour；星表沒有伴星顏色';
+  }
+
+  @override
+  String get glossaryExplainHint => '查看名詞解釋';
+
+  @override
+  String get eventsDetailPartial => '只遮住一部分';
+
+  @override
+  String get eventsDetailDisappears => '掩入';
+
+  @override
+  String get eventsDetailReappears => '復出';
+
+  @override
+  String get eventsDetailPlanetAltitude => '行星仰角（開始／結束）';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      '這次掩星有一部分發生在白天。不要把雙筒或望遠鏡指向太陽附近；要找行星時，先站到建築物的陰影裡、讓太陽完全被擋住，沒有把握就不要看。';
+
+  @override
+  String get marathonOrderTitle => '觀測順序';
+
+  @override
+  String get marathonOrderPreviousDay => '前一晚';
+
+  @override
+  String get marathonOrderNextDay => '後一晚';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return '改排馬拉松季節（$date）';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return '天黑時段 $start 到 $end';
+  }
+
+  @override
+  String get marathonOrderNoDark => '這一晚天空不會真正變黑。';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$total 個中可看到 $visible 個 · 這一晚已記錄 $logged 個';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      '最先看不到的排最前面。時間是建議值，以高出地平線 5° 以上估算；打勾來自觀測日誌中這一晚的紀錄。';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => '只能在微亮天色中找，很難';
+
+  @override
+  String get marathonOrderShort => '時間很短';
+
+  @override
+  String get marathonOrderLatitude => '這個緯度看不到';
+
+  @override
+  String get marathonOrderNotTonight => '這一晚天黑時看不到';
+
+  @override
+  String get marathonOrderSeenBefore => '以前看過';
+
+  @override
+  String get marathonOrderLogged => '這一晚已記錄';
+
+  @override
+  String get marathonOrderHidden => '這一晚看不到';
+
+  @override
+  String get remindersClearTomorrowTitle => '明晚天晴又沒什麼月光';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return '預報：雲量 $cloud% · 月面照度 $moon% · 約 $hours 小時可看。這是一天以後的預報，雲常常跟預報不一樣，明天出門前再看一次。';
+  }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
+
+  @override
+  String get keyboardHelpHeading => '鍵盤操作';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab、Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => '移到下一個或上一個按鈕';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter、空白鍵';
+
+  @override
+  String get keyboardHelpActivate => '按下外框標示的按鈕';
+
+  @override
+  String get keyboardHelpBack => '關閉小視窗，或回上一頁';
+
+  @override
+  String get keyboardHelpRedLight => '開關紅光模式';
+
+  @override
+  String get keyboardHelpNote => 'Ctrl+1 到 Ctrl+4 在主畫面使用。在輸入框打字時，Ctrl 快速鍵不會作用。';
 }

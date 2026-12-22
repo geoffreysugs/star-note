@@ -234,6 +234,44 @@ void main() {
     });
   });
 
+  group('published NPF rule (sahavre.fr/wp/regle-npf-rule/)', () {
+    test('the simplified form has no declination term', () {
+      final NpfResult equator = NpfResult.compute(
+        focalRatio: 2.8,
+        focalLengthMm: 24,
+        pixelSizeUm: 6,
+      );
+      final NpfResult high = NpfResult.compute(
+        focalRatio: 2.8,
+        focalLengthMm: 24,
+        pixelSizeUm: 6,
+        declinationDeg: 60,
+      );
+      expect(high.simplifiedSeconds, equator.simplifiedSeconds);
+      expect(high.fullSeconds, closeTo(2 * equator.fullSeconds, 1e-9));
+    });
+
+    test('uses the smallest declination inside the frame', () {
+      expect(ImagingCalculator.fieldMinimumDeclination(41, 10), 36);
+      expect(ImagingCalculator.fieldMinimumDeclination(-29, 84), 0);
+      expect(ImagingCalculator.fieldMinimumDeclination(-60, 20), 50);
+    });
+  });
+
+  test('total integration: longer when brighter, short on a tripod', () {
+    int total(TrackingMode mode, int bortle, [int visible = 0]) =>
+        ImagingCalculator.suggestedTotalMinutes(
+          trackingMode: mode,
+          bortleClass: bortle,
+          visibleMinutes: visible,
+        );
+    expect(total(TrackingMode.untracked, 9), 15);
+    expect(total(TrackingMode.equatorialMount, 4), 60);
+    expect(total(TrackingMode.guidedEquatorial, 6), 120);
+    expect(total(TrackingMode.guidedEquatorial, 7), 180);
+    expect(total(TrackingMode.guidedEquatorial, 7, 40), 40);
+  });
+
   group('ExposureRecommendation', () {
     test('untracked tripod is capped by star trailing (NPF)', () {
       final NpfResult npf = NpfResult.compute(
@@ -430,7 +468,11 @@ void main() {
       expect(plan.canComputeNpf, isTrue);
       expect(plan.trackingMode, TrackingMode.guidedEquatorial);
       expect(plan.exposure!.usesNarrowband, isTrue);
-      expect(plan.npf!.declinationDeg, 30);
+      // The NPF rule takes the lowest declination in the frame, not its centre.
+      expect(
+        plan.npf!.declinationDeg,
+        closeTo(30 - plan.fov!.diagonalDeg / 2, 1e-9),
+      );
 
       final EquipmentProfile unguided = rig.copyWith(hasGuider: false);
       expect(

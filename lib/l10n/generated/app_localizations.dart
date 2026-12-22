@@ -6890,7 +6890,7 @@ abstract class AppLocalizations {
   /// Toggle label for the clear new-moon rule.
   ///
   /// In en, this message translates to:
-  /// **'Clear night near new moon'**
+  /// **'Clear night near new moon, tonight or tomorrow'**
   String get remindersRuleClearNewMoon;
 
   /// Threshold hint for the clear new-moon rule.
@@ -11660,6 +11660,618 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.'**
   String get creditTargetPhotos;
+
+  /// Tooltip of the observing date button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get tonightPickDate;
+
+  /// Button that limits the plan to part of the night.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing hours'**
+  String get tonightRangeButton;
+
+  /// The active custom time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing hours {range}'**
+  String tonightRangeActive(String range);
+
+  /// Clears the custom time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the whole night'**
+  String get tonightRangeClear;
+
+  /// Explains the time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part of the night is scored and scheduled. It may cross midnight.'**
+  String get rangeDialogHelp;
+
+  /// Time range start field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start (HH:MM)'**
+  String get rangeDialogStart;
+
+  /// Time range end field.
+  ///
+  /// In en, this message translates to:
+  /// **'End (HH:MM)'**
+  String get rangeDialogEnd;
+
+  /// Invalid time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.'**
+  String get rangeDialogInvalid;
+
+  /// Applies the time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get rangeDialogApply;
+
+  /// Time range entirely in daylight.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.'**
+  String get rangeStatusDaylight;
+
+  /// Time range outside the darkest period.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky is not fully dark during these hours. Only the brighter targets are worth trying.'**
+  String get rangeStatusTwilight;
+
+  /// Time range removed by daylight saving.
+  ///
+  /// In en, this message translates to:
+  /// **'The clocks change that night and these hours do not exist. The whole night is shown.'**
+  String get rangeStatusSkipped;
+
+  /// Control for how many targets are listed.
+  ///
+  /// In en, this message translates to:
+  /// **'List length'**
+  String get tonightListLimit;
+
+  /// No list length limit.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tonightListLimitAll;
+
+  /// Target count when the list is cut short.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} targets'**
+  String tonightTargetCountLimited(int shown, int total);
+
+  /// Marks a sky brightness the user entered.
+  ///
+  /// In en, this message translates to:
+  /// **'set by you'**
+  String get tonightSkyManual;
+
+  /// Site editor section.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution'**
+  String get siteSkyTitle;
+
+  /// Explains the sky brightness setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic uses the light-pollution map. Set your own if you know this sky better.'**
+  String get siteSkyHelp;
+
+  /// Use the atlas value.
+  ///
+  /// In en, this message translates to:
+  /// **'Use automatic'**
+  String get siteSkyAuto;
+
+  /// Set a Bortle class.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle class'**
+  String get siteSkyBortle;
+
+  /// Set a sky quality meter reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter reading'**
+  String get siteSkySqm;
+
+  /// Sky brightness field.
+  ///
+  /// In en, this message translates to:
+  /// **'mag/arcsec² (larger is darker)'**
+  String get siteSkySqmField;
+
+  /// Invalid sky brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 10 and 23, for example 21.3.'**
+  String get siteSkySqmError;
+
+  /// A named target cannot be opened without a site.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an observing location to open {target}.'**
+  String nlpTargetNoSite(String target);
+
+  /// A named target is not catalogued.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.'**
+  String nlpTargetNotListed(String target);
+
+  /// A named target never rises.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} is not in the list: it stays below the horizon here during the hours planned.'**
+  String nlpTargetBelowHorizon(String target);
+
+  /// Button that closes the setup wizard on first launch
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get wizardSkip;
+
+  /// Slider name for how much chosen target types are favoured
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred types'**
+  String get scoreWeightPreference;
+
+  /// Help under the preference slider
+  ///
+  /// In en, this message translates to:
+  /// **'Raises the chosen types when they can be seen. 0 turns this off.'**
+  String get scoreWeightPreferenceHelp;
+
+  /// Asked when leaving the site editor with unsaved input.
+  ///
+  /// In en, this message translates to:
+  /// **'The location you filled in has not been saved.'**
+  String get siteDiscardBody;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure starting points'**
+  String get exposureHeading;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Single exposure'**
+  String get exposureSingle;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Number of frames'**
+  String get exposureFrames;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get exposureTotal;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longest without tracking'**
+  String get exposureUntracked;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String exposureSeconds(String seconds);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String exposureCount(int count);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'about {minutes} min'**
+  String exposureMinutes(int minutes);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'For {equipment} · Bortle {bortle} · {tracking}'**
+  String exposureBasis(String equipment, int bortle, String tracking);
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'no tracking'**
+  String get exposureTrackingNone;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'equatorial mount, unguided'**
+  String get exposureTrackingEq;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'equatorial mount, guided'**
+  String get exposureTrackingGuided;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer and the stars become trails.'**
+  String get exposureLimitTrails;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer and tracking error may show without guiding.'**
+  String get exposureLimitDrift;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Longer mostly brightens the sky background.'**
+  String get exposureLimitSky;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Your narrowband filter darkens the sky, so frames can be longer.'**
+  String get exposureLimitFilter;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.'**
+  String get exposureStartingNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.'**
+  String get exposureAddCamera;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.'**
+  String get exposureVideoNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.'**
+  String get exposureStarNote;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'Wide-field exposure starting points'**
+  String get exposureMilkyWayHeading;
+
+  /// Exposure advice
+  ///
+  /// In en, this message translates to:
+  /// **'{focal} mm f/{ratio} (example lens)'**
+  String exposureMilkyWayExample(String focal, String ratio);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Apparent diameter'**
+  String get targetDetailApparentDiameter;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Phase (lit)'**
+  String get targetDetailPhaseLit;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'From the Moon'**
+  String get targetDetailMoonSeparation;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get targetDetailColour;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour index B−V'**
+  String get targetDetailColourIndex;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour contrast'**
+  String get targetDetailColourContrast;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue'**
+  String get starColourBlue;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue-white'**
+  String get starColourBlueWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'white'**
+  String get starColourWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow-white'**
+  String get starColourYellowWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow'**
+  String get starColourYellow;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange'**
+  String get starColourOrange;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange-red'**
+  String get starColourRed;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'{primary} and {companion}'**
+  String starColourPair(String primary, String companion);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'brighter star {colour}; no catalogue colour for the other'**
+  String starColourPrimaryOnly(String colour);
+
+  /// Screen-reader hint on a tappable term
+  ///
+  /// In en, this message translates to:
+  /// **'Explain this term'**
+  String get glossaryExplainHint;
+
+  /// Planet occultation: eventsDetailPartial
+  ///
+  /// In en, this message translates to:
+  /// **'Partial only'**
+  String get eventsDetailPartial;
+
+  /// Planet occultation: eventsDetailDisappears
+  ///
+  /// In en, this message translates to:
+  /// **'Disappears'**
+  String get eventsDetailDisappears;
+
+  /// Planet occultation: eventsDetailReappears
+  ///
+  /// In en, this message translates to:
+  /// **'Reappears'**
+  String get eventsDetailReappears;
+
+  /// Planet occultation: eventsDetailPlanetAltitude
+  ///
+  /// In en, this message translates to:
+  /// **'Planet altitude (start / end)'**
+  String get eventsDetailPlanetAltitude;
+
+  /// Planet occultation: eventsDaytimeOccultationWarning
+  ///
+  /// In en, this message translates to:
+  /// **'Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.'**
+  String get eventsDaytimeOccultationWarning;
+
+  /// Messier marathon observing order: marathonOrderTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Observing order'**
+  String get marathonOrderTitle;
+
+  /// Messier marathon observing order: marathonOrderPreviousDay
+  ///
+  /// In en, this message translates to:
+  /// **'Previous night'**
+  String get marathonOrderPreviousDay;
+
+  /// Messier marathon observing order: marathonOrderNextDay
+  ///
+  /// In en, this message translates to:
+  /// **'Next night'**
+  String get marathonOrderNextDay;
+
+  /// Messier marathon observing order: marathonOrderUseWindow
+  ///
+  /// In en, this message translates to:
+  /// **'Plan for the marathon window ({date})'**
+  String marathonOrderUseWindow(String date);
+
+  /// Messier marathon observing order: marathonOrderDark
+  ///
+  /// In en, this message translates to:
+  /// **'Dark sky {start} to {end}'**
+  String marathonOrderDark(String start, String end);
+
+  /// Messier marathon observing order: marathonOrderNoDark
+  ///
+  /// In en, this message translates to:
+  /// **'The sky does not get properly dark on this night.'**
+  String get marathonOrderNoDark;
+
+  /// Messier marathon observing order: marathonOrderCounts
+  ///
+  /// In en, this message translates to:
+  /// **'{visible} of {total} reachable · {logged} logged this night'**
+  String marathonOrderCounts(int visible, int total, int logged);
+
+  /// Messier marathon observing order: marathonOrderHow
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.'**
+  String get marathonOrderHow;
+
+  /// Messier marathon observing order: marathonOrderWindow
+  ///
+  /// In en, this message translates to:
+  /// **'{start}–{end}'**
+  String marathonOrderWindow(String start, String end);
+
+  /// Messier marathon observing order: marathonOrderTwilight
+  ///
+  /// In en, this message translates to:
+  /// **'bright twilight only, very hard'**
+  String get marathonOrderTwilight;
+
+  /// Messier marathon observing order: marathonOrderShort
+  ///
+  /// In en, this message translates to:
+  /// **'short window'**
+  String get marathonOrderShort;
+
+  /// Messier marathon observing order: marathonOrderLatitude
+  ///
+  /// In en, this message translates to:
+  /// **'never high enough from this latitude'**
+  String get marathonOrderLatitude;
+
+  /// Messier marathon observing order: marathonOrderNotTonight
+  ///
+  /// In en, this message translates to:
+  /// **'not up while it is dark on this date'**
+  String get marathonOrderNotTonight;
+
+  /// Messier marathon observing order: marathonOrderSeenBefore
+  ///
+  /// In en, this message translates to:
+  /// **'logged before'**
+  String get marathonOrderSeenBefore;
+
+  /// Messier marathon observing order: marathonOrderLogged
+  ///
+  /// In en, this message translates to:
+  /// **'Logged this night'**
+  String get marathonOrderLogged;
+
+  /// Messier marathon observing order: marathonOrderHidden
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible on this night'**
+  String get marathonOrderHidden;
+
+  /// Title of the day-ahead clear night reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow night looks clear and moonless'**
+  String get remindersClearTomorrowTitle;
+
+  /// Day-ahead clear night reminder body.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast: cloud {cloud}% · Moon {moon}% · ~{hours} h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.'**
+  String remindersClearTomorrowSummary(String cloud, String moon, String hours);
+
+  /// Display page: switch title
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen on in red light'**
+  String get displayKeepAwakeTitle;
+
+  /// Display page: what the switch does, including battery use
+  ///
+  /// In en, this message translates to:
+  /// **'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.'**
+  String get displayKeepAwakeNote;
+
+  /// Screen reader label of the tick on a reached solar streak milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get journalStreakMilestoneReached;
+
+  /// Display page: heading of the keyboard help
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard'**
+  String get keyboardHelpHeading;
+
+  /// Keys that move the focus
+  ///
+  /// In en, this message translates to:
+  /// **'Tab, Shift+Tab'**
+  String get keyboardHelpMoveKeys;
+
+  /// What Tab does
+  ///
+  /// In en, this message translates to:
+  /// **'Move to the next or previous control'**
+  String get keyboardHelpMove;
+
+  /// Keys that press the focused control
+  ///
+  /// In en, this message translates to:
+  /// **'Enter, Space'**
+  String get keyboardHelpActivateKeys;
+
+  /// What Enter does
+  ///
+  /// In en, this message translates to:
+  /// **'Press the outlined control'**
+  String get keyboardHelpActivate;
+
+  /// What Escape does
+  ///
+  /// In en, this message translates to:
+  /// **'Close a window, or go back'**
+  String get keyboardHelpBack;
+
+  /// What Ctrl+R does
+  ///
+  /// In en, this message translates to:
+  /// **'Red light on or off'**
+  String get keyboardHelpRedLight;
+
+  /// Limits of the shortcuts
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.'**
+  String get keyboardHelpNote;
 }
 
 class _AppLocalizationsDelegate

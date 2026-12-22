@@ -3953,7 +3953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersEclipseKindHybrid => 'Hybrid';
 
   @override
-  String get remindersRuleClearNewMoon => 'Clear night near new moon';
+  String get remindersRuleClearNewMoon =>
+      'Clear night near new moon, tonight or tomorrow';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -6771,4 +6772,369 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creditTargetPhotos =>
       'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.';
+
+  @override
+  String get tonightPickDate => 'Choose a date';
+
+  @override
+  String get tonightRangeButton => 'Observing hours';
+
+  @override
+  String tonightRangeActive(String range) {
+    return 'Observing hours $range';
+  }
+
+  @override
+  String get tonightRangeClear => 'Use the whole night';
+
+  @override
+  String get rangeDialogHelp =>
+      'Only this part of the night is scored and scheduled. It may cross midnight.';
+
+  @override
+  String get rangeDialogStart => 'Start (HH:MM)';
+
+  @override
+  String get rangeDialogEnd => 'End (HH:MM)';
+
+  @override
+  String get rangeDialogInvalid =>
+      'Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.';
+
+  @override
+  String get rangeDialogApply => 'Apply';
+
+  @override
+  String get rangeStatusDaylight =>
+      'The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.';
+
+  @override
+  String get rangeStatusTwilight =>
+      'The sky is not fully dark during these hours. Only the brighter targets are worth trying.';
+
+  @override
+  String get rangeStatusSkipped =>
+      'The clocks change that night and these hours do not exist. The whole night is shown.';
+
+  @override
+  String get tonightListLimit => 'List length';
+
+  @override
+  String get tonightListLimitAll => 'All';
+
+  @override
+  String tonightTargetCountLimited(int shown, int total) {
+    return '$shown of $total targets';
+  }
+
+  @override
+  String get tonightSkyManual => 'set by you';
+
+  @override
+  String get siteSkyTitle => 'Light pollution';
+
+  @override
+  String get siteSkyHelp =>
+      'Automatic uses the light-pollution map. Set your own if you know this sky better.';
+
+  @override
+  String get siteSkyAuto => 'Use automatic';
+
+  @override
+  String get siteSkyBortle => 'Bortle class';
+
+  @override
+  String get siteSkySqm => 'Meter reading';
+
+  @override
+  String get siteSkySqmField => 'mag/arcsec² (larger is darker)';
+
+  @override
+  String get siteSkySqmError =>
+      'Enter a number between 10 and 23, for example 21.3.';
+
+  @override
+  String nlpTargetNoSite(String target) {
+    return 'Set an observing location to open $target.';
+  }
+
+  @override
+  String nlpTargetNotListed(String target) {
+    return '$target is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.';
+  }
+
+  @override
+  String nlpTargetBelowHorizon(String target) {
+    return '$target is not in the list: it stays below the horizon here during the hours planned.';
+  }
+
+  @override
+  String get wizardSkip => 'Skip';
+
+  @override
+  String get scoreWeightPreference => 'Preferred types';
+
+  @override
+  String get scoreWeightPreferenceHelp =>
+      'Raises the chosen types when they can be seen. 0 turns this off.';
+
+  @override
+  String get siteDiscardBody =>
+      'The location you filled in has not been saved.';
+
+  @override
+  String get exposureHeading => 'Exposure starting points';
+
+  @override
+  String get exposureSingle => 'Single exposure';
+
+  @override
+  String get exposureFrames => 'Number of frames';
+
+  @override
+  String get exposureTotal => 'Total time';
+
+  @override
+  String get exposureUntracked => 'Longest without tracking';
+
+  @override
+  String exposureSeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String exposureCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String exposureMinutes(int minutes) {
+    return 'about $minutes min';
+  }
+
+  @override
+  String exposureBasis(String equipment, int bortle, String tracking) {
+    return 'For $equipment · Bortle $bortle · $tracking';
+  }
+
+  @override
+  String get exposureTrackingNone => 'no tracking';
+
+  @override
+  String get exposureTrackingEq => 'equatorial mount, unguided';
+
+  @override
+  String get exposureTrackingGuided => 'equatorial mount, guided';
+
+  @override
+  String get exposureLimitTrails => 'Longer and the stars become trails.';
+
+  @override
+  String get exposureLimitDrift =>
+      'Longer and tracking error may show without guiding.';
+
+  @override
+  String get exposureLimitSky => 'Longer mostly brightens the sky background.';
+
+  @override
+  String get exposureLimitFilter =>
+      'Your narrowband filter darkens the sky, so frames can be longer.';
+
+  @override
+  String get exposureStartingNote =>
+      'These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.';
+
+  @override
+  String get exposureAddCamera =>
+      'To get exposure suggestions, add a telescope or lens with its focal length and camera under Equipment.';
+
+  @override
+  String get exposureVideoNote =>
+      'Planets and the Moon are imaged as video clips with very short frames, not long exposures. See the guide below.';
+
+  @override
+  String get exposureStarNote =>
+      'A single bright star clips quickly. Start well below the limit and shorten until it is not a flat white disc.';
+
+  @override
+  String get exposureMilkyWayHeading => 'Wide-field exposure starting points';
+
+  @override
+  String exposureMilkyWayExample(String focal, String ratio) {
+    return '$focal mm f/$ratio (example lens)';
+  }
+
+  @override
+  String get targetDetailApparentDiameter => 'Apparent diameter';
+
+  @override
+  String get targetDetailPhaseLit => 'Phase (lit)';
+
+  @override
+  String get targetDetailMoonSeparation => 'From the Moon';
+
+  @override
+  String get targetDetailColour => 'Colour';
+
+  @override
+  String get targetDetailColourIndex => 'Colour index B−V';
+
+  @override
+  String get targetDetailColourContrast => 'Colour contrast';
+
+  @override
+  String get starColourBlue => 'blue';
+
+  @override
+  String get starColourBlueWhite => 'blue-white';
+
+  @override
+  String get starColourWhite => 'white';
+
+  @override
+  String get starColourYellowWhite => 'yellow-white';
+
+  @override
+  String get starColourYellow => 'yellow';
+
+  @override
+  String get starColourOrange => 'orange';
+
+  @override
+  String get starColourRed => 'orange-red';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary and $companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return 'brighter star $colour; no catalogue colour for the other';
+  }
+
+  @override
+  String get glossaryExplainHint => 'Explain this term';
+
+  @override
+  String get eventsDetailPartial => 'Partial only';
+
+  @override
+  String get eventsDetailDisappears => 'Disappears';
+
+  @override
+  String get eventsDetailReappears => 'Reappears';
+
+  @override
+  String get eventsDetailPlanetAltitude => 'Planet altitude (start / end)';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      'Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.';
+
+  @override
+  String get marathonOrderTitle => 'Observing order';
+
+  @override
+  String get marathonOrderPreviousDay => 'Previous night';
+
+  @override
+  String get marathonOrderNextDay => 'Next night';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return 'Plan for the marathon window ($date)';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return 'Dark sky $start to $end';
+  }
+
+  @override
+  String get marathonOrderNoDark =>
+      'The sky does not get properly dark on this night.';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$visible of $total reachable · $logged logged this night';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      'Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => 'bright twilight only, very hard';
+
+  @override
+  String get marathonOrderShort => 'short window';
+
+  @override
+  String get marathonOrderLatitude => 'never high enough from this latitude';
+
+  @override
+  String get marathonOrderNotTonight => 'not up while it is dark on this date';
+
+  @override
+  String get marathonOrderSeenBefore => 'logged before';
+
+  @override
+  String get marathonOrderLogged => 'Logged this night';
+
+  @override
+  String get marathonOrderHidden => 'Not visible on this night';
+
+  @override
+  String get remindersClearTomorrowTitle =>
+      'Tomorrow night looks clear and moonless';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return 'Forecast: cloud $cloud% · Moon $moon% · ~$hours h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.';
+  }
+
+  @override
+  String get displayKeepAwakeTitle => 'Keep screen on in red light';
+
+  @override
+  String get displayKeepAwakeNote =>
+      'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.';
+
+  @override
+  String get journalStreakMilestoneReached => 'Reached';
+
+  @override
+  String get keyboardHelpHeading => 'Keyboard';
+
+  @override
+  String get keyboardHelpMoveKeys => 'Tab, Shift+Tab';
+
+  @override
+  String get keyboardHelpMove => 'Move to the next or previous control';
+
+  @override
+  String get keyboardHelpActivateKeys => 'Enter, Space';
+
+  @override
+  String get keyboardHelpActivate => 'Press the outlined control';
+
+  @override
+  String get keyboardHelpBack => 'Close a window, or go back';
+
+  @override
+  String get keyboardHelpRedLight => 'Red light on or off';
+
+  @override
+  String get keyboardHelpNote =>
+      'Ctrl+1 to Ctrl+4 work on the main screen. The Ctrl shortcuts do nothing while you are typing in a text field.';
 }

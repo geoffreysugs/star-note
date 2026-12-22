@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../astro/apparent_disc.dart';
 import '../astro/astro_engine.dart';
 import '../astro/night.dart';
 import '../astro/time_span.dart';
@@ -22,8 +23,10 @@ import '../sky/sky_model.dart';
 import '../sky/variable_star.dart';
 import '../weather/weather.dart';
 import 'night_schedule.dart';
+import 'observing_range.dart';
 import 'visual_stars.dart';
 
+export 'observing_range.dart' show ObservingTimeRange, RangeStatus;
 export 'visual_stars.dart' show DoublePair, VariableInfo;
 
 /// Broad target category used for filtering the nightly list.
@@ -167,6 +170,7 @@ class CatalogCandidate {
     this.dsoType,
     this.constellation,
     this.spectralType,
+    this.colorIndex,
     this.raHours,
     this.decDeg,
     this.photometry,
@@ -227,6 +231,7 @@ class CatalogCandidate {
       category: TargetCategory.star,
       constellation: row.con,
       spectralType: row.sp,
+      colorIndex: row.bv,
       raHours: row.ra / 15.0,
       decDeg: row.dec,
       photometry: TargetPhotometry(magnitude: row.mag),
@@ -254,6 +259,9 @@ class CatalogCandidate {
   final String? dsoType;
   final String? constellation;
   final String? spectralType;
+
+  /// B−V colour index from the star catalogue.
+  final double? colorIndex;
   final double? raHours;
   final double? decDeg;
   final TargetPhotometry? photometry;
@@ -299,6 +307,7 @@ class CatalogCandidate {
     dsoType: dsoType,
     constellation: constellation,
     spectralType: spectralType,
+    colorIndex: colorIndex,
     raHours: raHours,
     decDeg: decDeg,
     photometry: photometry,
@@ -375,6 +384,9 @@ class PlannedTarget {
     this.splitsDoublePair = false,
     this.variableEstimate,
     this.magnitudeEstimated = false,
+    this.apparentDiameterArcsec,
+    this.illuminatedFraction,
+    this.moonSeparationDeg,
   });
 
   final CatalogCandidate candidate;
@@ -407,6 +419,15 @@ class PlannedTarget {
 
   /// Whether [magnitude] comes from [variableEstimate] and not a catalogue.
   final bool magnitudeEstimated;
+
+  /// Equatorial angular diameter of a planet or the Moon at [bestTime].
+  final double? apparentDiameterArcsec;
+
+  /// Lit fraction (0 to 1) of a planet or the Moon at [bestTime].
+  final double? illuminatedFraction;
+
+  /// Angle between the target and the Moon at [bestTime]; `null` for the Moon.
+  final double? moonSeparationDeg;
 
   /// Whether tonight's setup shows [doublePair] as two stars: wide enough, and
   /// the companion bright enough. When the companion is lost, the target is
@@ -453,6 +474,9 @@ class PlannedTarget {
     splitsDoublePair: splitsDoublePair,
     variableEstimate: variableEstimate,
     magnitudeEstimated: magnitudeEstimated,
+    apparentDiameterArcsec: apparentDiameterArcsec,
+    illuminatedFraction: illuminatedFraction,
+    moonSeparationDeg: moonSeparationDeg,
   );
 
   bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
@@ -496,6 +520,9 @@ class TonightPlan {
     required this.topRecommendations,
     required this.visibleCount,
     this.weather,
+    this.timeRange,
+    this.rangeStatus = RangeStatus.none,
+    this.nightViewport,
   });
 
   final ObservingSite site;
@@ -517,6 +544,40 @@ class TonightPlan {
   /// Night weather summary when a forecast covers this evening, or `null`.
   final NightWeatherSummary? weather;
 
+  /// The range the user chose; [viewport] and [grid] then cover only it.
+  final ObservingTimeRange? timeRange;
+  final RangeStatus rangeStatus;
+
+  /// The whole night's viewport when [viewport] is narrowed to a range.
+  final TimeSpan? nightViewport;
+
+  /// This plan with [viewport] covering the whole night again, for deciding
+  /// whether the night is in progress now.
+  TonightPlan get acrossWholeNight =>
+      nightViewport == null ? this : _copy(viewport: nightViewport);
+
+  TonightPlan _copy({TimeSpan? viewport, _Scheduled? next}) => TonightPlan(
+    site: site,
+    eveningDate: eveningDate,
+    night: night,
+    viewport: viewport ?? this.viewport,
+    grid: grid,
+    darkSky: darkSky,
+    skyGlowCovered: skyGlowCovered,
+    instrument: instrument,
+    moon: moon,
+    suitabilityScore: suitabilityScore,
+    suitability: suitability,
+    schedule: next?.schedule ?? schedule,
+    targets: next?.targets ?? targets,
+    topRecommendations: next?.topRecommendations ?? topRecommendations,
+    visibleCount: next?.visibleCount ?? visibleCount,
+    weather: weather,
+    timeRange: timeRange,
+    rangeStatus: rangeStatus,
+    nightViewport: nightViewport,
+  );
+
   /// This plan with [hiddenIds] taken out of the list, the recommendations and
   /// the schedule; the freed time goes to the targets that remain.
   TonightPlan without(Set<String> hiddenIds) {
@@ -527,24 +588,7 @@ class TonightPlan {
       for (final PlannedTarget t in targets)
         if (!hiddenIds.contains(t.candidate.id)) t.withoutSchedule(),
     ]);
-    return TonightPlan(
-      site: site,
-      eveningDate: eveningDate,
-      night: night,
-      viewport: viewport,
-      grid: grid,
-      darkSky: darkSky,
-      skyGlowCovered: skyGlowCovered,
-      instrument: instrument,
-      moon: moon,
-      suitabilityScore: suitabilityScore,
-      suitability: suitability,
-      schedule: next.schedule,
-      targets: next.targets,
-      topRecommendations: next.topRecommendations,
-      visibleCount: next.visibleCount,
-      weather: weather,
-    );
+    return _copy(next: next);
   }
 
   /// Filters and sorts [targets] without mutating the plan.
@@ -674,6 +718,7 @@ abstract final class TonightPlanner {
     double minAltitudeDeg = 10,
     WeatherForecast? weatherForecast,
     ScoreWeights weights = ScoreWeights.standard,
+    ObservingTimeRange? timeRange,
   }) {
     final Observer observer = Observer(
       latitudeDeg: site.latitudeDeg,
@@ -688,16 +733,34 @@ abstract final class TonightPlanner {
       12,
     );
     final NightWindow night = NightWindow.compute(observer, localNoon);
-    final TimeSpan viewport = TwilightPhases.defaultViewport(night);
+    final TimeSpan nightViewport = TwilightPhases.defaultViewport(night);
+    final TimeSpan? range = timeRange
+        ?.resolve(
+          site.timeZoneId,
+          eveningDate.year,
+          eveningDate.month,
+          eveningDate.day,
+        )
+        ?.intersect(TimeSpan(night.start, night.end));
+    // With a range, every sample, score and slot lies inside it.
+    final TimeSpan planned = range ?? nightViewport;
     final int sampleCount = math.max(
       2,
-      (viewport.duration.inMinutes / gridStep.inMinutes).ceil() + 1,
+      (planned.duration.inSeconds / gridStep.inSeconds).ceil() + 1,
     );
     final NightGrid grid = NightGrid(
-      start: viewport.start,
-      step: gridStep,
+      start: planned.start,
+      step: range == null
+          ? gridStep
+          : Duration(
+              microseconds:
+                  planned.duration.inMicroseconds ~/ (sampleCount - 1),
+            ),
       count: sampleCount,
     );
+    final TimeSpan viewport = range == null
+        ? nightViewport
+        : TimeSpan(grid.start, grid.end);
 
     // 1. Sample Sun and Moon at every grid instant.
     final List<DateTime> times = <DateTime>[
@@ -731,19 +794,31 @@ abstract final class TonightPlanner {
       }
     }
 
+    final RangeStatus rangeStatus = timeRange == null
+        ? RangeStatus.none
+        : range == null
+        ? RangeStatus.skipped
+        // Upper limb with refraction, the usual definition of sunset.
+        : sunAlt.every((double a) => a > -0.8333)
+        ? RangeStatus.daylight
+        : darkest != null &&
+              TimeSpan(darkest.from, darkest.to).intersect(range) != null
+        ? RangeStatus.dark
+        : RangeStatus.twilight;
+
     final MoonState midnightMoon = MoonState.at(night.solarMidnight, observer);
     final double searchDays =
-        viewport.duration.inMilliseconds / Duration.millisecondsPerDay;
+        nightViewport.duration.inMilliseconds / Duration.millisecondsPerDay;
     final DateTime? moonRise = AstroEngine.nextRise(
       Body.moon,
       observer,
-      viewport.start,
+      nightViewport.start,
       limitDays: searchDays,
     );
     final DateTime? moonSet = AstroEngine.nextSet(
       Body.moon,
       observer,
-      viewport.start,
+      nightViewport.start,
       limitDays: searchDays,
     );
     final MoonNightSummary moonSummary = MoonNightSummary(
@@ -769,8 +844,12 @@ abstract final class TonightPlanner {
           );
         }
       }
-      final DateTime summaryFrom = darkest?.from ?? viewport.start;
-      final DateTime summaryTo = darkest?.to ?? viewport.end;
+      TimeSpan summary = darkest == null
+          ? viewport
+          : TimeSpan(darkest.from, darkest.to);
+      if (range != null) summary = summary.intersect(range) ?? range;
+      final DateTime summaryFrom = summary.start;
+      final DateTime summaryTo = summary.end;
       weatherSummary = WeatherConditions.summarizeNight(
         weatherForecast,
         fromUtc: summaryFrom,
@@ -842,6 +921,12 @@ abstract final class TonightPlanner {
     }
 
     final List<PlannedTarget> scoredTargets = <PlannedTarget>[];
+    // A night list in full daylight would send optics near the Sun, so a
+    // daylight range lists nothing.
+    if (rangeStatus == RangeStatus.daylight) {
+      solarCandidates.clear();
+      fixedCandidates.clear();
+    }
 
     // 3. Score solar-system bodies.
     for (final CatalogCandidate c in solarCandidates) {
@@ -892,6 +977,7 @@ abstract final class TonightPlanner {
           weather: weatherByStep[i],
           weatherSensitivity: WeatherSensitivity.planetary,
           weights: weights,
+          preferred: weights.preferredTypes.contains(c.category.name),
         );
         scores[i] = obs.score;
         obsList.add(obs);
@@ -907,6 +993,9 @@ abstract final class TonightPlanner {
         scores: scores,
         positions: positions,
       );
+      final double distanceAu = body == Body.moon
+          ? moonStates[bestIdx].position.distanceAu
+          : AstroEngine.position(body, times[bestIdx], observer).distanceAu;
       scoredTargets.add(
         PlannedTarget(
           candidate: c,
@@ -929,6 +1018,14 @@ abstract final class TonightPlanner {
             threshold: visibleThreshold,
           ),
           track: track,
+          apparentDiameterArcsec: ApparentDisc.diameterArcsec(body, distanceAu),
+          illuminatedFraction: AstroEngine.illumination(
+            body,
+            times[bestIdx],
+          ).illuminatedFraction,
+          moonSeparationDeg: body == Body.moon
+              ? null
+              : moonStates[bestIdx].separationFromDeg(eqs[bestIdx]),
         ),
       );
     }
@@ -1021,6 +1118,9 @@ abstract final class TonightPlanner {
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
             weights: weights,
+            preferred: weights.preferredTypes.contains(
+              TargetCategory.doubleStar.name,
+            ),
           ),
         );
 
@@ -1068,6 +1168,7 @@ abstract final class TonightPlanner {
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
             weights: weights,
+            preferred: weights.preferredTypes.contains(c.category.name),
           ),
         );
 
@@ -1089,6 +1190,7 @@ abstract final class TonightPlanner {
             magnitude: listsPrimary ? c.photometry!.magnitude : photo.magnitude,
             magnitudeEstimated: useEstimate && !listsPrimary,
             doublePair: pair,
+            moonSeparationDeg: moonStates[bestIdx].separationFromDeg(eq),
             splitsDoublePair:
                 pair != null &&
                 DoubleStarResolution.factor(
@@ -1145,6 +1247,9 @@ abstract final class TonightPlanner {
       topRecommendations: scheduled.topRecommendations,
       visibleCount: scheduled.visibleCount,
       weather: weatherSummary,
+      timeRange: timeRange,
+      rangeStatus: rangeStatus,
+      nightViewport: range == null ? null : nightViewport,
     );
   }
 

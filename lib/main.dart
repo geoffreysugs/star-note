@@ -40,6 +40,7 @@ import 'features/notify/reminder_controller.dart';
 import 'features/notify/reminder_monitor.dart';
 import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
+import 'features/settings/screen_wake_controller.dart';
 import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/tonight/observing_prefs_controller.dart';
@@ -100,6 +101,9 @@ Future<void> main() async {
           },
         );
   final ObservingPrefsController observingPrefs = ObservingPrefsController(
+    store: userDb == null ? null : DatabasePreferenceStore(userDb),
+  );
+  final ScreenWakeController screenWake = ScreenWakeController(
     store: userDb == null ? null : DatabasePreferenceStore(userDb),
   );
   final SystemNotificationDispatcher notificationDispatcher =
@@ -289,6 +293,7 @@ Future<void> main() async {
     debugPrint('Saved display settings not loaded: $e');
   }
   await observingPrefs.load();
+  await screenWake.load();
   try {
     await solar.loadSafety();
   } on Object catch (e) {
@@ -340,7 +345,9 @@ Future<void> main() async {
   unawaited(sync.syncOnStartup());
   runApp(
     StarNoteApp(
+      firstRunWizard: true,
       displayController: display,
+      screenWakeController: screenWake,
       siteController: sites,
       equipmentController: equipment,
       weatherService: weather,

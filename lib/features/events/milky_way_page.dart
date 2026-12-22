@@ -11,6 +11,7 @@ import '../../core/sky/sky_brightness.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../imaging/exposure_advice_panel.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
@@ -56,7 +57,9 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
 
   DateTime get _nowUtc => (widget.now ?? DateTime.now()).toUtc();
   SkyBrightness? get _effectiveSkyBrightness =>
-      widget.skyBrightness ?? _loadedSkyBrightness;
+      widget.skyBrightness ??
+      _sites?.value.selected?.skyOverride ??
+      _loadedSkyBrightness;
 
   @override
   void didChangeDependencies() {
@@ -103,7 +106,9 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
       TimeZoneRules.isKnown(site.timeZoneId) ? site.timeZoneId : 'Etc/UTC';
 
   String _siteSkyKey(ObservingSite site) =>
-      '${site.id}:${site.latitudeDeg.toStringAsFixed(5)}:${site.longitudeDeg.toStringAsFixed(5)}';
+      '${site.id}:${site.latitudeDeg.toStringAsFixed(5)}:'
+      '${site.longitudeDeg.toStringAsFixed(5)}:'
+      '${site.skyOverride?.userStorage}';
 
   Future<void> _loadSkyBrightness(ObservingSite site, int generation) async {
     SkyBrightness? loaded;
@@ -393,6 +398,8 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
                   ),
                 ],
               ),
+            const SizedBox(height: 22),
+            MilkyWayExposureAdvice(bortle: plan.bortle),
             const SizedBox(height: 22),
             _SectionHeader(title: l10n.milkyWaySeasonHeading),
             const SizedBox(height: 4),
@@ -706,17 +713,28 @@ class _SeasonOverviewTable extends StatelessWidget {
                         Flexible(
                           flex: 3,
                           fit: FlexFit.tight,
-                          child: Text(
-                            '${m.year}-${m.month.toString().padLeft(2, '0')}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.bodySmall?.copyWith(
-                              fontFamily: 'IBMPlexMono',
-                              fontFeatures: const <FontFeature>[
-                                FontFeature.tabularFigures(),
-                              ],
-                              color: active ? p.accent : p.text,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                '${m.year}-${m.month.toString().padLeft(2, '0')}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.bodySmall?.copyWith(
+                                  fontFamily: 'IBMPlexMono',
+                                  fontFeatures: const <FontFeature>[
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                  color: active ? p.accent : p.text,
+                                ),
+                              ),
+                              Text(
+                                _ratingLabel(l10n, m.rating),
+                                style: text.labelSmall?.copyWith(
+                                  color: p.muted,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         Expanded(

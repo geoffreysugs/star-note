@@ -22,9 +22,9 @@ Its changing phase is the main target from the ground; a red or infrared filter 
 On Mercury a day outlasts a year: noon to noon takes about 176 Earth days, exactly two Mercury years.
 @body:venus|solarSystem
 大小和地球相近的行星，全球籠罩著厚厚的硫酸雲，是夜空中最亮的行星。
-肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。
+肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。它常離太陽不遠，太陽在地平線上時不要用望遠鏡掃視尋找。
 A planet close to Earth in size, wrapped in thick sulfuric acid clouds, and the brightest planet in our sky.
-To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon.
+To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon. It is often near the Sun, so never sweep for it while the Sun is up.
 二氧化碳大氣在地表約 92 大氣壓、464°C，強烈溫室效應使它成為太陽系最熱的行星。
 可見光下雲層幾乎沒有細節；紫外濾鏡攝影能記錄雲紋，視直徑隨相位大幅改變，呈細彎月時最大。
 A carbon dioxide atmosphere at about 92 bar and 464 °C makes it the hottest planet through a runaway greenhouse effect.

@@ -1,9 +1,9 @@
 // Topocentric lunar occultations of bright zodiacal stars (月掩亮星).
 //
-// Geometry compares the Moon's topocentric astrometric J2000 coordinates
-// (AstroEngine.j2000Astrometric, no annual aberration) against J2000 catalogue
-// star coordinates so annual aberration cancels cleanly. Immersion and emersion
-// are solved by bisection against the Moon's apparent topocentric semi-diameter.
+// Geometry compares the Moon's topocentric J2000 place with the star's J2000
+// place shifted by aberration; the Moon's own place needs no shift. Immersion
+// and emersion are solved by bisection against the Moon's apparent topocentric
+// semi-diameter.
 
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -578,6 +578,45 @@ abstract final class LunarOccultationCalculator {
     return math.asin(ratio) * 180.0 / math.pi;
   }
 
+  /// Shifts a catalogue place by the aberration of light, up to 20.5" (about
+  /// 40 s of Moon motion). The Moon needs no such shift: it travels round the
+  /// Sun with the Earth, so its geometric and apparent places agree.
+  static Equatorial withAberration(
+    Equatorial star,
+    DateTime time,
+    Observer observer,
+  ) {
+    const double lightAuPerDay = 173.1446;
+    ({double x, double y, double z}) sun(DateTime t) {
+      final BodyPosition p = AstroEngine.position(Body.sun, t, observer);
+      final double ra = p.j2000.raHours * math.pi / 12;
+      final double dec = p.j2000.decDeg * math.pi / 180;
+      return (
+        x: p.distanceAu * math.cos(dec) * math.cos(ra),
+        y: p.distanceAu * math.cos(dec) * math.sin(ra),
+        z: p.distanceAu * math.sin(dec),
+      );
+    }
+
+    // The Earth moves opposite to the way the Sun seems to; two hours apart.
+    final ({double x, double y, double z}) a = sun(
+      time.subtract(const Duration(hours: 1)),
+    );
+    final ({double x, double y, double z}) b = sun(
+      time.add(const Duration(hours: 1)),
+    );
+    const double scale = 12 / lightAuPerDay;
+    final double ra = star.raHours * math.pi / 12;
+    final double dec = star.decDeg * math.pi / 180;
+    final double x = math.cos(dec) * math.cos(ra) + (a.x - b.x) * scale;
+    final double y = math.cos(dec) * math.sin(ra) + (a.y - b.y) * scale;
+    final double z = math.sin(dec) + (a.z - b.z) * scale;
+    return Equatorial(
+      (math.atan2(y, x) * 12 / math.pi) % 24,
+      math.atan2(z, math.sqrt(x * x + y * y)) * 180 / math.pi,
+    );
+  }
+
   /// Searches `[fromUtc, toUtc]` for topocentric lunar occultations of [stars]
   /// as seen from [observer].
   ///
@@ -625,6 +664,9 @@ abstract final class LunarOccultationCalculator {
         for (final Equatorial m in moonJ2000) angularSeparationDeg(m, starPos),
       ];
 
+      // The star's apparent place near the approach being solved; the coarse
+      // scan above does not need the 20" difference.
+      Equatorial apparent = starPos;
       ({double sepDeg, double sdDeg}) evalAt(DateTime t) {
         final AstrometricPosition pos = AstroEngine.j2000Astrometric(
           Body.moon,
@@ -632,7 +674,7 @@ abstract final class LunarOccultationCalculator {
           observer,
         );
         return (
-          sepDeg: angularSeparationDeg(pos.j2000, starPos),
+          sepDeg: angularSeparationDeg(pos.j2000, apparent),
           sdDeg: moonSemiDiameterDeg(pos.distanceAu),
         );
       }
@@ -643,6 +685,7 @@ abstract final class LunarOccultationCalculator {
         if (seps[i] > seps[i - 1] || seps[i] > seps[i + 1] || seps[i] > 4.0) {
           continue;
         }
+        apparent = withAberration(starPos, gridTimes[i], observer);
         final ({DateTime time, double value}) minRes = _goldenMin(
           (DateTime t) => evalAt(t).sepDeg,
           gridTimes[i - 1],
@@ -805,5 +848,257 @@ abstract final class LunarOccultationCalculator {
       ((a + b) / 2).round(),
       isUtc: true,
     );
+  }
+}
+
+/// A topocentric lunar occultation of a naked-eye planet (月掩行星).
+///
+/// A planet is a disc, not a point, so it takes a while to disappear and to
+/// come back: [immersionStartUtc] is when the Moon's limb first touches the
+/// planet, [immersionEndUtc] when the planet is completely gone,
+/// [emersionStartUtc] when it starts to reappear and [emersionEndUtc] when it
+/// is whole again. When only part of the disc is ever covered ([isPartial])
+/// the two inner times are `null`. Saturn's rings are not included: the times
+/// are for the globe.
+class PlanetOccultationEvent {
+  PlanetOccultationEvent({
+    required this.planet,
+    required DateTime immersionStartUtc,
+    required DateTime? immersionEndUtc,
+    required DateTime closestApproachUtc,
+    required DateTime? emersionStartUtc,
+    required DateTime emersionEndUtc,
+    required this.closestSeparationArcmin,
+    required this.moonSemiDiameterArcmin,
+    required this.planetSemiDiameterArcsec,
+    required this.magnitude,
+    required this.planetAltitudeAtImmersionDeg,
+    required this.planetAltitudeAtEmersionDeg,
+    required this.sunAltitudeAtImmersionDeg,
+    required this.sunAltitudeAtEmersionDeg,
+    required this.sunElongationDeg,
+    required this.moonIlluminatedFraction,
+    required this.moonPhaseAngleDeg,
+  }) : immersionStartUtc = immersionStartUtc.toUtc(),
+       immersionEndUtc = immersionEndUtc?.toUtc(),
+       closestApproachUtc = closestApproachUtc.toUtc(),
+       emersionStartUtc = emersionStartUtc?.toUtc(),
+       emersionEndUtc = emersionEndUtc.toUtc();
+
+  final Body planet;
+  final DateTime immersionStartUtc;
+  final DateTime? immersionEndUtc;
+  final DateTime closestApproachUtc;
+  final DateTime? emersionStartUtc;
+  final DateTime emersionEndUtc;
+  final double closestSeparationArcmin;
+  final double moonSemiDiameterArcmin;
+  final double planetSemiDiameterArcsec;
+
+  /// Visual magnitude of the planet.
+  final double magnitude;
+  final double planetAltitudeAtImmersionDeg;
+  final double planetAltitudeAtEmersionDeg;
+  final double sunAltitudeAtImmersionDeg;
+  final double sunAltitudeAtEmersionDeg;
+
+  /// Angle between the planet and the Sun at closest approach.
+  final double sunElongationDeg;
+  final double moonIlluminatedFraction;
+  final double moonPhaseAngleDeg;
+
+  /// Only part of the disc is covered, at most.
+  bool get isPartial => immersionEndUtc == null || emersionStartUtc == null;
+
+  /// From first to last contact.
+  Duration get duration => emersionEndUtc.difference(immersionStartUtc);
+
+  /// The planet disappears at the Moon's unlit limb (waxing Moon).
+  bool get isDarkLimbImmersion => moonPhaseAngleDeg < 180.0;
+
+  bool get isAboveHorizon =>
+      planetAltitudeAtImmersionDeg > 0 || planetAltitudeAtEmersionDeg > 0;
+
+  /// Disappearance or reappearance happens with the Sun at least 6° down.
+  bool get isNighttime =>
+      sunAltitudeAtImmersionDeg <= -6.0 || sunAltitudeAtEmersionDeg <= -6.0;
+
+  /// The Sun is up at disappearance or reappearance.
+  bool get isDaytime =>
+      sunAltitudeAtImmersionDeg > 0 || sunAltitudeAtEmersionDeg > 0;
+}
+
+/// Searches for lunar occultations of the planets visible to the naked eye.
+abstract final class PlanetOccultationCalculator {
+  static const List<Body> nakedEyePlanets = <Body>[
+    Body.mercury,
+    Body.venus,
+    Body.mars,
+    Body.jupiter,
+    Body.saturn,
+  ];
+
+  static const double _auKm = 149597870.7;
+
+  /// Equatorial radii in km (IAU). Saturn's is the globe without rings.
+  static double _radiusKm(Body planet) => switch (planet) {
+    Body.mercury => 2439.7,
+    Body.venus => 6051.8,
+    Body.mars => 3396.2,
+    Body.jupiter => 71492,
+    Body.saturn => 60268,
+    _ => throw ArgumentError.value(planet, 'planet', 'not a naked-eye planet'),
+  };
+
+  static double planetSemiDiameterDeg(Body planet, double distanceAu) =>
+      math.asin((_radiusKm(planet) / (distanceAu * _auKm)).clamp(0.0, 1.0)) *
+      180.0 /
+      math.pi;
+
+  /// Searches `[fromUtc, toUtc]` for occultations of [planets] seen from
+  /// [observer].
+  ///
+  /// Events closer to the Sun than [minSunElongationDeg] are left out: the
+  /// planet cannot be seen there and looking for it is dangerous.
+  static List<PlanetOccultationEvent> search(
+    Observer observer,
+    DateTime fromUtc,
+    DateTime toUtc, {
+    List<Body> planets = nakedEyePlanets,
+    bool requireAboveHorizon = true,
+    double minSunElongationDeg = 10.0,
+  }) {
+    final DateTime start = fromUtc.toUtc();
+    final DateTime end = toUtc.toUtc();
+    if (!end.isAfter(start) || planets.isEmpty) {
+      return const <PlanetOccultationEvent>[];
+    }
+
+    const Duration step = Duration(hours: 4);
+    final List<DateTime> grid = <DateTime>[];
+    final List<Equatorial> moon = <Equatorial>[];
+
+    // Apparent places, with aberration: the planet's light left long ago and
+    // the Earth has moved since, so the astrometric place used for stars is
+    // some 20" (40 s of Moon motion) off here.
+    BodyPosition place(Body body, DateTime t) =>
+        AstroEngine.position(body, t, observer);
+    for (
+      DateTime t = start.subtract(step);
+      !t.isAfter(end.add(step));
+      t = t.add(step)
+    ) {
+      grid.add(t);
+      moon.add(place(Body.moon, t).j2000);
+    }
+
+    final List<PlanetOccultationEvent> events = <PlanetOccultationEvent>[];
+    for (final Body planet in planets) {
+      ({double sep, double moonSd, double planetSd}) at(DateTime t) {
+        final BodyPosition m = place(Body.moon, t);
+        final BodyPosition p = place(planet, t);
+        return (
+          sep: angularSeparationDeg(m.j2000, p.j2000),
+          moonSd: LunarOccultationCalculator.moonSemiDiameterDeg(m.distanceAu),
+          planetSd: planetSemiDiameterDeg(planet, p.distanceAu),
+        );
+      }
+
+      final List<double> seps = <double>[
+        for (int i = 0; i < grid.length; i++)
+          angularSeparationDeg(moon[i], place(planet, grid[i]).j2000),
+      ];
+      DateTime? previous;
+
+      for (int i = 1; i < seps.length - 1; i++) {
+        if (seps[i] > seps[i - 1] || seps[i] > seps[i + 1] || seps[i] > 4.0) {
+          continue;
+        }
+        final DateTime closest = LunarOccultationCalculator._goldenMin(
+          (DateTime t) => at(t).sep,
+          grid[i - 1],
+          grid[i + 1],
+        ).time;
+        final ({double sep, double moonSd, double planetSd}) c = at(closest);
+        if (c.sep >= c.moonSd + c.planetSd ||
+            (previous != null &&
+                closest.difference(previous).abs().inMinutes < 120)) {
+          continue;
+        }
+        previous = closest;
+
+        // Distance outside the outer (first/last contact) and inner (disc
+        // completely hidden) limits.
+        double outer(DateTime t) {
+          final ({double sep, double moonSd, double planetSd}) r = at(t);
+          return r.sep - (r.moonSd + r.planetSd);
+        }
+
+        double inner(DateTime t) {
+          final ({double sep, double moonSd, double planetSd}) r = at(t);
+          return r.sep - (r.moonSd - r.planetSd);
+        }
+
+        const Duration reach = Duration(minutes: 90);
+        DateTime limb(double Function(DateTime) f, {required bool before}) =>
+            LunarOccultationCalculator._bisectLimb(
+              f,
+              before ? closest.subtract(reach) : closest,
+              before ? closest : closest.add(reach),
+            );
+        final DateTime first = limb(outer, before: true);
+        final DateTime last = limb(outer, before: false);
+        if (last.isBefore(start) || first.isAfter(end)) {
+          continue;
+        }
+        final bool total = inner(closest) < 0;
+
+        double altitude(Body body, DateTime t) =>
+            place(body, t).horizontal.altitudeDeg;
+        final double altFirst = altitude(planet, first);
+        final double altLast = altitude(planet, last);
+        if (requireAboveHorizon && altFirst <= 0 && altLast <= 0) {
+          continue;
+        }
+        final double elongation = angularSeparationDeg(
+          place(Body.sun, closest).j2000,
+          place(planet, closest).j2000,
+        );
+        if (elongation < minSunElongationDeg) {
+          continue;
+        }
+
+        events.add(
+          PlanetOccultationEvent(
+            planet: planet,
+            immersionStartUtc: first,
+            immersionEndUtc: total ? limb(inner, before: true) : null,
+            closestApproachUtc: closest,
+            emersionStartUtc: total ? limb(inner, before: false) : null,
+            emersionEndUtc: last,
+            closestSeparationArcmin: c.sep * 60.0,
+            moonSemiDiameterArcmin: c.moonSd * 60.0,
+            planetSemiDiameterArcsec: c.planetSd * 3600.0,
+            magnitude: AstroEngine.illumination(planet, closest).magnitude,
+            planetAltitudeAtImmersionDeg: altFirst,
+            planetAltitudeAtEmersionDeg: altLast,
+            sunAltitudeAtImmersionDeg: altitude(Body.sun, first),
+            sunAltitudeAtEmersionDeg: altitude(Body.sun, last),
+            sunElongationDeg: elongation,
+            moonIlluminatedFraction: AstroEngine.illumination(
+              Body.moon,
+              closest,
+            ).illuminatedFraction,
+            moonPhaseAngleDeg: AstroEngine.moonPhaseDeg(closest),
+          ),
+        );
+      }
+    }
+
+    events.sort(
+      (PlanetOccultationEvent a, PlanetOccultationEvent b) =>
+          a.closestApproachUtc.compareTo(b.closestApproachUtc),
+    );
+    return events;
   }
 }

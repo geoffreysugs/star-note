@@ -10,6 +10,7 @@ import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
 import '../../core/geo/time_zone_grid.dart';
 import '../../core/geo/time_zone_rules.dart';
+import '../../core/sky/sky_brightness.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
@@ -46,6 +47,11 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
   late bool _manual;
   HorizonProfile? _horizon;
 
+  /// Atlas (automatic), a Bortle class or a meter reading.
+  late SkyBrightnessSource _skySource;
+  late int _bortle;
+  late final TextEditingController _sqm;
+
   TimeZoneGrid? _grid;
   bool _gridRequested = false;
 
@@ -73,6 +79,59 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     _scroll = ScrollController();
     _manual = s?.timeZoneManual ?? false;
     _horizon = s?.horizon;
+    final SkyBrightness? sky = s?.skyOverride;
+    _skySource = sky?.source ?? SkyBrightnessSource.atlas;
+    _bortle = sky?.bortle ?? 4;
+    _sqm = TextEditingController(
+      text: sky?.source == SkyBrightnessSource.userSqm ? '${sky!.mpsas}' : '',
+    );
+    _opened = _form;
+  }
+
+  /// Everything the user can change, to notice unsaved input.
+  Object get _form => (
+    _name.text,
+    _lat.text,
+    _lon.text,
+    _elev.text,
+    _manual ? _zone.text : null,
+    _horizon,
+    _skySource,
+    _skySource == SkyBrightnessSource.userBortle ? _bortle : null,
+    _sqm.text,
+  );
+
+  late final Object _opened;
+
+  Future<void> _leave() async {
+    if (_saving) {
+      return;
+    }
+    if (_form != _opened) {
+      final AppLocalizations l10n = AppLocalizations.of(context);
+      final bool? discard = await showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) => AlertDialog(
+          title: Text(l10n.journalDiscardTitle),
+          content: Text(l10n.siteDiscardBody),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.journalKeepEditing),
+            ),
+            TextButton(
+              key: const ValueKey<String>('site-discard'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.journalDiscard),
+            ),
+          ],
+        ),
+      );
+      if (discard != true || !mounted) {
+        return;
+      }
+    }
+    Navigator.of(context).pop();
   }
 
   @override
@@ -98,11 +157,17 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       _lon,
       _elev,
       _zone,
+      _sqm,
     ]) {
       c.dispose();
     }
     _scroll.dispose();
     super.dispose();
+  }
+
+  double? get _sqmValue {
+    final double? v = double.tryParse(_sqm.text.trim().replaceAll(',', '.'));
+    return v != null && v > 10 && v < 23 ? v : null;
   }
 
   double? get _latValue => CoordinateInput.latitude(_lat.text);
@@ -367,6 +432,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _showErrors = true);
     final Map<SiteField, String> errors = _errors(l10n);
+    if (_skySource == SkyBrightnessSource.userSqm && _sqmValue == null) {
+      return;
+    }
     if (errors.isNotEmpty) {
       if (_scroll.hasClients &&
           errors.keys.any((SiteField f) => f != SiteField.timeZone)) {
@@ -391,6 +459,11 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       timeZoneId: _zoneValue!,
       timeZoneManual: _manual,
       horizon: _horizon,
+      skyOverride: switch (_skySource) {
+        SkyBrightnessSource.atlas => null,
+        SkyBrightnessSource.userBortle => SkyBrightness.fromBortle(_bortle),
+        SkyBrightnessSource.userSqm => SkyBrightness.fromSqm(_sqmValue!),
+      },
     );
     try {
       await sites.put(site);
@@ -493,214 +566,310 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     final DeviceLocationService gps = LocationScope.of(context).deviceLocation;
     final DeviceLocationFailureKind? gpsFailure = _gpsFailure;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.site == null ? l10n.siteNewTitle : l10n.siteEditTitle,
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) {
+          unawaited(_leave());
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            widget.site == null ? l10n.siteNewTitle : l10n.siteEditTitle,
+          ),
         ),
-      ),
-      body: Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: ListView(
-            controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-            children: <Widget>[
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: <Widget>[
-                  TextButton(
-                    key: const ValueKey<String>('findPlace'),
-                    onPressed: _findPlace,
-                    child: Text(l10n.placeSearchOpen),
-                  ),
-                  TextButton(
-                    key: const ValueKey<String>('pickOnMap'),
-                    onPressed: _pickOnMap,
-                    child: Text(l10n.mapPickOpen),
-                  ),
-                  if (gps.isSupported)
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: ListView(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+              children: <Widget>[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: <Widget>[
                     TextButton(
-                      key: const ValueKey<String>('useGps'),
-                      onPressed: _locating ? null : _useCurrentLocation,
+                      key: const ValueKey<String>('findPlace'),
+                      onPressed: _findPlace,
+                      child: Text(l10n.placeSearchOpen),
+                    ),
+                    TextButton(
+                      key: const ValueKey<String>('pickOnMap'),
+                      onPressed: _pickOnMap,
+                      child: Text(l10n.mapPickOpen),
+                    ),
+                    if (gps.isSupported)
+                      TextButton(
+                        key: const ValueKey<String>('useGps'),
+                        onPressed: _locating ? null : _useCurrentLocation,
+                        child: Text(
+                          _locating ? l10n.gpsLocating : l10n.gpsUseCurrent,
+                        ),
+                      ),
+                  ],
+                ),
+                if (gpsFailure != null) ...<Widget>[
+                  const SizedBox(height: 8),
+                  _GpsNotice(
+                    message: _gpsFailureMessage(l10n, gpsFailure),
+                    warning:
+                        gpsFailure ==
+                            DeviceLocationFailureKind.permissionDenied ||
+                        gpsFailure ==
+                            DeviceLocationFailureKind
+                                .permissionPermanentlyDenied ||
+                        gpsFailure == DeviceLocationFailureKind.serviceDisabled,
+                    actionLabel: switch (gpsFailure) {
+                      DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                        l10n.gpsOpenAppSettings,
+                      DeviceLocationFailureKind.serviceDisabled =>
+                        l10n.gpsOpenLocationSettings,
+                      _ => null,
+                    },
+                    actionKey: switch (gpsFailure) {
+                      DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                        const ValueKey<String>('gpsOpenAppSettings'),
+                      DeviceLocationFailureKind.serviceDisabled =>
+                        const ValueKey<String>('gpsOpenLocationSettings'),
+                      _ => null,
+                    },
+                    onAction: switch (gpsFailure) {
+                      DeviceLocationFailureKind.permissionPermanentlyDenied =>
+                        () => unawaited(gps.openAppSettings()),
+                      DeviceLocationFailureKind.serviceDisabled =>
+                        () => unawaited(gps.openLocationSettings()),
+                      _ => null,
+                    },
+                  ),
+                ],
+                const SizedBox(height: 8),
+                field(
+                  SiteField.name,
+                  _name,
+                  l10n.siteName,
+                  hint: l10n.siteNameHint,
+                  figures: false,
+                ),
+                field(
+                  SiteField.latitude,
+                  _lat,
+                  l10n.siteLatitude,
+                  keyboard: coordinateKeyboard,
+                ),
+                field(
+                  SiteField.longitude,
+                  _lon,
+                  l10n.siteLongitude,
+                  keyboard: coordinateKeyboard,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(l10n.siteCoordinateHelp, style: text.bodySmall),
+                ),
+                field(
+                  SiteField.elevation,
+                  _elev,
+                  l10n.siteElevation,
+                  keyboard: const TextInputType.numberWithOptions(
+                    signed: true,
+                    decimal: true,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(l10n.siteTimeZone, style: text.labelMedium),
+                const SizedBox(height: 4),
+                Text(
+                  zoneLine,
+                  key: const ValueKey<String>('zoneLine'),
+                  style: sn.figures(),
+                ),
+                if (zoneNote.isNotEmpty) Text(zoneNote, style: text.bodySmall),
+                const SizedBox(height: 8),
+                Row(
+                  children: <Widget>[
+                    Expanded(
                       child: Text(
-                        _locating ? l10n.gpsLocating : l10n.gpsUseCurrent,
+                        l10n.siteTimeZoneManual,
+                        style: text.bodyMedium,
                       ),
                     ),
-                ],
-              ),
-              if (gpsFailure != null) ...<Widget>[
-                const SizedBox(height: 8),
-                _GpsNotice(
-                  message: _gpsFailureMessage(l10n, gpsFailure),
-                  warning:
-                      gpsFailure ==
-                          DeviceLocationFailureKind.permissionDenied ||
-                      gpsFailure ==
-                          DeviceLocationFailureKind
-                              .permissionPermanentlyDenied ||
-                      gpsFailure == DeviceLocationFailureKind.serviceDisabled,
-                  actionLabel: switch (gpsFailure) {
-                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
-                      l10n.gpsOpenAppSettings,
-                    DeviceLocationFailureKind.serviceDisabled =>
-                      l10n.gpsOpenLocationSettings,
-                    _ => null,
-                  },
-                  actionKey: switch (gpsFailure) {
-                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
-                      const ValueKey<String>('gpsOpenAppSettings'),
-                    DeviceLocationFailureKind.serviceDisabled =>
-                      const ValueKey<String>('gpsOpenLocationSettings'),
-                    _ => null,
-                  },
-                  onAction: switch (gpsFailure) {
-                    DeviceLocationFailureKind.permissionPermanentlyDenied =>
-                      () => unawaited(gps.openAppSettings()),
-                    DeviceLocationFailureKind.serviceDisabled =>
-                      () => unawaited(gps.openLocationSettings()),
-                    _ => null,
-                  },
-                ),
-              ],
-              const SizedBox(height: 8),
-              field(
-                SiteField.name,
-                _name,
-                l10n.siteName,
-                hint: l10n.siteNameHint,
-                figures: false,
-              ),
-              field(
-                SiteField.latitude,
-                _lat,
-                l10n.siteLatitude,
-                keyboard: coordinateKeyboard,
-              ),
-              field(
-                SiteField.longitude,
-                _lon,
-                l10n.siteLongitude,
-                keyboard: coordinateKeyboard,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Text(l10n.siteCoordinateHelp, style: text.bodySmall),
-              ),
-              field(
-                SiteField.elevation,
-                _elev,
-                l10n.siteElevation,
-                keyboard: const TextInputType.numberWithOptions(
-                  signed: true,
-                  decimal: true,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(l10n.siteTimeZone, style: text.labelMedium),
-              const SizedBox(height: 4),
-              Text(
-                zoneLine,
-                key: const ValueKey<String>('zoneLine'),
-                style: sn.figures(),
-              ),
-              if (zoneNote.isNotEmpty) Text(zoneNote, style: text.bodySmall),
-              const SizedBox(height: 8),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      l10n.siteTimeZoneManual,
-                      style: text.bodyMedium,
+                    Switch(
+                      key: const ValueKey<String>('manualZone'),
+                      value: _manual,
+                      onChanged: (bool v) => setState(() {
+                        _manual = v;
+                        final String? auto = _autoZone;
+                        if (v && _zone.text.trim().isEmpty && auto != null) {
+                          _zone.text = auto;
+                        }
+                      }),
                     ),
-                  ),
-                  Switch(
-                    key: const ValueKey<String>('manualZone'),
-                    value: _manual,
-                    onChanged: (bool v) => setState(() {
-                      _manual = v;
-                      final String? auto = _autoZone;
-                      if (v && _zone.text.trim().isEmpty && auto != null) {
-                        _zone.text = auto;
-                      }
-                    }),
+                  ],
+                ),
+                if (_manual) ...<Widget>[
+                  const SizedBox(height: 8),
+                  field(SiteField.timeZone, _zone, l10n.siteTimeZoneField),
+                ],
+                const SizedBox(height: 16),
+                Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
+                const SizedBox(height: 16),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(l10n.siteHorizonTitle, style: text.labelMedium),
+                    const SizedBox(height: 2),
+                    Text(
+                      _horizon == null
+                          ? l10n.siteHorizonClear
+                          : l10n.siteHorizonSummary(
+                              _horizon!.maxObstructionDeg.round(),
+                              _horizon!.meanObstructionDeg.round(),
+                            ),
+                      key: const ValueKey<String>('siteHorizonSummary'),
+                      style: _horizon == null
+                          ? text.bodySmall
+                          : sn.figures(size: 12).copyWith(color: p.accent),
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: <Widget>[
+                        TextButton(
+                          key: const ValueKey<String>('editHorizon'),
+                          onPressed: _editHorizon,
+                          child: Text(l10n.siteHorizonEdit),
+                        ),
+                        TextButton(
+                          key: const ValueKey<String>('scanHorizon'),
+                          onPressed: _scanHorizon,
+                          child: Text(l10n.horizonScanOpen),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                if (_horizon != null) ...<Widget>[
+                  const SizedBox(height: 8),
+                  HorizonProfilePreview(
+                    key: const ValueKey<String>('siteHorizonPreview'),
+                    profile: _horizon!,
                   ),
                 ],
-              ),
-              if (_manual) ...<Widget>[
+                const SizedBox(height: 16),
+                Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
+                const SizedBox(height: 16),
+                Text(l10n.siteSkyTitle, style: text.labelMedium),
+                const SizedBox(height: 2),
+                Text(l10n.siteSkyHelp, style: text.bodySmall),
                 const SizedBox(height: 8),
-                field(SiteField.timeZone, _zone, l10n.siteTimeZoneField),
-              ],
-              const SizedBox(height: 16),
-              Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
-              const SizedBox(height: 16),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(l10n.siteHorizonTitle, style: text.labelMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    _horizon == null
-                        ? l10n.siteHorizonClear
-                        : l10n.siteHorizonSummary(
-                            _horizon!.maxObstructionDeg.round(),
-                            _horizon!.meanObstructionDeg.round(),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: <Widget>[
+                    for (final (
+                          SkyBrightnessSource source,
+                          String key,
+                          String label,
+                        )
+                        in <(SkyBrightnessSource, String, String)>[
+                          (
+                            SkyBrightnessSource.atlas,
+                            'sky-auto',
+                            l10n.siteSkyAuto,
                           ),
-                    key: const ValueKey<String>('siteHorizonSummary'),
-                    style: _horizon == null
-                        ? text.bodySmall
-                        : sn.figures(size: 12).copyWith(color: p.accent),
-                  ),
-                  const SizedBox(height: 4),
+                          (
+                            SkyBrightnessSource.userBortle,
+                            'sky-bortle',
+                            l10n.siteSkyBortle,
+                          ),
+                          (
+                            SkyBrightnessSource.userSqm,
+                            'sky-sqm',
+                            l10n.siteSkySqm,
+                          ),
+                        ])
+                      ChoiceChip(
+                        key: ValueKey<String>(key),
+                        label: Text(label),
+                        selected: _skySource == source,
+                        showCheckmark: false,
+                        side: BorderSide(
+                          color: _skySource == source ? p.accent : p.rule,
+                        ),
+                        onSelected: (_) => setState(() => _skySource = source),
+                      ),
+                  ],
+                ),
+                if (_skySource == SkyBrightnessSource.userBortle) ...<Widget>[
+                  const SizedBox(height: 8),
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
+                    spacing: 6,
+                    runSpacing: 6,
                     children: <Widget>[
-                      TextButton(
-                        key: const ValueKey<String>('editHorizon'),
-                        onPressed: _editHorizon,
-                        child: Text(l10n.siteHorizonEdit),
-                      ),
-                      TextButton(
-                        key: const ValueKey<String>('scanHorizon'),
-                        onPressed: _scanHorizon,
-                        child: Text(l10n.horizonScanOpen),
-                      ),
+                      for (int n = 1; n <= 9; n++)
+                        ChoiceChip(
+                          key: ValueKey<String>('sky-bortle-$n'),
+                          label: Text(l10n.tonightSkyBortle(n)),
+                          selected: _bortle == n,
+                          showCheckmark: false,
+                          side: BorderSide(
+                            color: _bortle == n ? p.accent : p.rule,
+                          ),
+                          onSelected: (_) => setState(() => _bortle = n),
+                        ),
                     ],
                   ),
                 ],
-              ),
-              if (_horizon != null) ...<Widget>[
-                const SizedBox(height: 8),
-                HorizonProfilePreview(
-                  key: const ValueKey<String>('siteHorizonPreview'),
-                  profile: _horizon!,
-                ),
-              ],
-              const SizedBox(height: 20),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FilledButton(
-                  onPressed: _saving ? null : _save,
-                  child: Text(l10n.siteSave),
-                ),
-              ),
-              if (widget.site != null) ...<Widget>[
-                const SizedBox(height: 32),
-                Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
-                const SizedBox(height: 16),
+                if (_skySource == SkyBrightnessSource.userSqm) ...<Widget>[
+                  const SizedBox(height: 8),
+                  TextField(
+                    key: const ValueKey<String>('sky-sqm-field'),
+                    controller: _sqm,
+                    style: sn.figures(),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: l10n.siteSkySqmField,
+                      errorText: _showErrors && _sqmValue == null
+                          ? l10n.siteSkySqmError
+                          : null,
+                      errorMaxLines: 2,
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ],
+                const SizedBox(height: 20),
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: _delete,
-                    style: TextButton.styleFrom(foregroundColor: p.signal),
-                    child: Text(l10n.siteDelete),
+                  child: FilledButton(
+                    onPressed: _saving ? null : _save,
+                    child: Text(l10n.siteSave),
                   ),
                 ),
+                if (widget.site != null) ...<Widget>[
+                  const SizedBox(height: 32),
+                  Divider(
+                    color: p.rule,
+                    height: 1,
+                    thickness: AppTheme.hairline,
+                  ),
+                  const SizedBox(height: 16),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: _delete,
+                      style: TextButton.styleFrom(foregroundColor: p.signal),
+                      child: Text(l10n.siteDelete),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

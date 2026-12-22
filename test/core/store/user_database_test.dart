@@ -252,6 +252,35 @@ void main() {
         expect(version, UserDatabase.currentSchemaVersion);
       },
     );
+
+    test('a version 3 file keeps its sites after the upgrade', () async {
+      final Directory dir = await Directory.systemTemp.createTemp(
+        'star_note_db_v3_',
+      );
+      addTearDown(() => dir.delete(recursive: true));
+      final File dbFile = File(
+        '${dir.path}${Platform.pathSeparator}${UserDatabase.fileName}',
+      );
+      final UserDatabase before = UserDatabase.openFile(dbFile);
+      await DatabaseSiteStore(before).save(
+        SiteBook(
+          sites: <ObservingSite>[_taipei(), _hehuan()],
+          selectedId: 'site-2',
+        ),
+      );
+      await before.close();
+      final sqlite.Database raw = sqlite.sqlite3.open(dbFile.path)
+        ..execute('ALTER TABLE user_sites DROP COLUMN sky_override;')
+        ..execute('PRAGMA user_version = 3;');
+      raw.close();
+
+      final UserDatabase db = UserDatabase.openFile(dbFile);
+      addTearDown(db.close);
+      final SiteBook loaded = await DatabaseSiteStore(db).load();
+      expect(loaded.sites, <ObservingSite>[_taipei(), _hehuan()]);
+      expect(loaded.selectedId, 'site-2');
+      expect(loaded.sites.first.skyOverride, isNull);
+    });
   });
 
   group('DatabaseSiteStore CRUD and sync tombstones', () {

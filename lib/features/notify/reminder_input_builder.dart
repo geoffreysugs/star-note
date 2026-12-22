@@ -47,6 +47,32 @@ ReminderNight reminderNightFor(ObservingSite site, DateTime nowUtc) {
   );
 }
 
+/// Tomorrow night, and until when today may still call it "tomorrow".
+typedef ReminderTomorrow = ({ReminderNight night, DateTime noticeUntilUtc});
+
+/// `null` between midnight and 06:00, when the night still running began
+/// "yesterday" and the coming one is not "tomorrow night".
+ReminderTomorrow? reminderTomorrowFor(ObservingSite site, DateTime nowUtc) {
+  final String zoneId = TimeZoneRules.isKnown(site.timeZoneId)
+      ? site.timeZoneId
+      : 'Etc/UTC';
+  final LocalDate today = LocalDate.forObservingInstant(nowUtc, zoneId);
+  final DateTime next = DateTime.utc(today.year, today.month, today.day + 1);
+  final DateTime midnight = TimeZoneRules.localToUtc(
+    zoneId,
+    next.year,
+    next.month,
+    next.day,
+  );
+  if (!nowUtc.isBefore(midnight)) {
+    return null;
+  }
+  return (
+    night: reminderNightFor(site, nowUtc.add(const Duration(days: 1))),
+    noticeUntilUtc: midnight,
+  );
+}
+
 /// Builds a [ReminderEvaluationInput] for the selected site.
 ///
 /// Without a [site] only [nowUtc] is set, so site rules stay inactive. In polar
@@ -55,6 +81,7 @@ ReminderEvaluationInput buildReminderInput({
   required DateTime nowUtc,
   ObservingSite? site,
   ReminderNight? night,
+  ReminderTomorrow? tomorrow,
   WeatherForecast? forecast,
   WeatherForecast? previousForecast,
   List<UpcomingEventInput> events = const <UpcomingEventInput>[],
@@ -69,6 +96,10 @@ ReminderEvaluationInput buildReminderInput({
     nightStartUtc: night?.darkStartUtc,
     nightEndUtc: night?.darkEndUtc,
     moonIlluminationPct: night?.moonIlluminationPct,
+    tomorrowStartUtc: tomorrow?.night.darkStartUtc,
+    tomorrowEndUtc: tomorrow?.night.darkEndUtc,
+    tomorrowMoonIlluminationPct: tomorrow?.night.moonIlluminationPct,
+    tomorrowNoticeUntilUtc: tomorrow?.noticeUntilUtc,
     forecast: forecast,
     previousForecast: previousForecast,
     events: events,

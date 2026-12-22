@@ -162,7 +162,7 @@ NELM(S) 用 T1.4 的 Unihedron 公式，S 為目標方向的天空亮度。NELM 
 
 程式：`lib/core/sky/score_weights.dart`、`ObservabilityModel._weightedScore`。測試：`test/core/sky/score_weights_test.dart`。
 
-五個權重是各因子的指數，範圍 0..2。預設值（前四項 1、難度偏好 0）時直接走第 3 節原公式，結果逐位元相同。新手模式一律用預設。
+前五個權重是各因子的指數，範圍 0..2。指數為預設值（前四項 1、難度偏好 0）時直接走第 3 節原公式，結果逐位元相同。新手模式一律用預設。
 
     visibility = equipment × sky
     equipment  = max(visibility, 無光害、無月光、無曙暮光的天空下的 visibility)   （設備能力）
@@ -188,4 +188,13 @@ NELM(S) 用 T1.4 的 Unihedron 公式，S 為目標方向的天空亮度。NELM 
 - 各因子與結果都在 0..1／0..100 內。
 - 限制因素（第 4 節）不受權重影響。太陽濾鏡安全檢查與近太陽警告與評分無關，不受影響。
 
-個人的目標類型偏好仍在「推薦」頁（`recommendations.dart`），不放進分數。
+### 目標類型偏好（T6.25）
+
+第六個選項 `preference`（0..2，預設 0）加上一組勾選的天體類型。只有類型被勾選、margin ≥ 0 且分數 ≥ 40（可見門檻）的目標才加分，加在上面算出的分數之後：
+
+    score' = score + 0.25 · preference · min(score − 40, 100 − score)
+
+- 預設（0 或沒勾任何類型）時分數與沒有這個選項完全相同。
+- 看不到的目標（低於門檻、margin < 0、雙星分不開）不加分，也不會因此進入可見清單。
+- 只增不減、同類目標的相對順序不變、不超過 100；限制因素不受影響。
+- 行星類型包含月球。「推薦」頁（`recommendations.dart`）的偏好是另一套，互不影響。

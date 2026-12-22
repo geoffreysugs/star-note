@@ -1,4 +1,4 @@
-import 'dart:async' show Timer, unawaited;
+import 'dart:async' show Completer, Timer, unawaited;
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
@@ -12,6 +12,7 @@ import '../../core/sky/observability.dart';
 import '../../core/sky/score_weights.dart';
 import '../../core/sky/sky_brightness.dart';
 import '../../core/weather/weather.dart';
+import 'named_target.dart';
 
 /// Supplies candidate targets and dark-sky brightness for [TonightController].
 ///
@@ -77,6 +78,7 @@ class TonightState {
     this.weatherResult,
     this.weatherLoading = false,
     this.weatherEnabled = true,
+    this.timeRange,
   });
 
   final TonightPlan? plan;
@@ -90,6 +92,9 @@ class TonightState {
   final WeatherFetchResult? weatherResult;
   final bool weatherLoading;
   final bool weatherEnabled;
+
+  /// Part of the night the plan is limited to; null for the whole night.
+  final ObservingTimeRange? timeRange;
 
   /// Filtered and sorted targets for the current controls.
   List<PlannedTarget> get filteredTargets => plan == null
@@ -110,6 +115,7 @@ class TonightState {
     Object? weatherResult = _keep,
     bool? weatherLoading,
     bool? weatherEnabled,
+    Object? timeRange = _keep,
   }) => TonightState(
     plan: identical(plan, _keep) ? this.plan : plan as TonightPlan?,
     loading: loading ?? this.loading,
@@ -130,6 +136,9 @@ class TonightState {
         : weatherResult as WeatherFetchResult?,
     weatherLoading: weatherLoading ?? this.weatherLoading,
     weatherEnabled: weatherEnabled ?? this.weatherEnabled,
+    timeRange: identical(timeRange, _keep)
+        ? this.timeRange
+        : timeRange as ObservingTimeRange?,
   );
 }
 
@@ -270,6 +279,7 @@ class TonightController extends ValueNotifier<TonightState> {
       effectiveMinorBodies,
     );
     final bool sameDate = value.plan?.eveningDate == targetDate;
+    final ObservingTimeRange? timeRange = value.timeRange;
     final bool effectiveForce =
         force || (weatherEnabledChanged && !weatherEnabled && hadWeatherData);
     if (!effectiveForce &&
@@ -301,30 +311,35 @@ class TonightController extends ValueNotifier<TonightState> {
           weatherEnabled && _weatherSiteKey == nextWeatherKey
           ? value.weatherResult?.forecast
           : null;
+      // The user's own reading for this site wins over the atlas.
+      final SkyBrightness darkSky = site.skyOverride ?? sky.brightness;
+      final bool covered = site.skyOverride != null || sky.covered;
       final TonightPlan plan = useIsolate
           ? await Isolate.run<TonightPlan>(
               () => TonightPlanner.build(
                 site: site,
                 eveningDate: targetDate,
                 instrument: instrument,
-                darkSky: sky.brightness,
-                skyGlowCovered: sky.covered,
+                darkSky: darkSky,
+                skyGlowCovered: covered,
                 candidates: candidates,
                 minorBodies: effectiveMinorBodies,
                 weatherForecast: activeForecast,
                 weights: effectiveWeights,
+                timeRange: timeRange,
               ),
             )
           : TonightPlanner.build(
               site: site,
               eveningDate: targetDate,
               instrument: instrument,
-              darkSky: sky.brightness,
-              skyGlowCovered: sky.covered,
+              darkSky: darkSky,
+              skyGlowCovered: covered,
               candidates: candidates,
               minorBodies: effectiveMinorBodies,
               weatherForecast: activeForecast,
               weights: effectiveWeights,
+              timeRange: timeRange,
             );
       if (_disposed || gen != _generation) {
         return;
@@ -477,6 +492,51 @@ class TonightController extends ValueNotifier<TonightState> {
         weatherEnabled: value.weatherEnabled,
       );
     }
+  }
+
+  /// Limits the plan to [range], or clears the limit, and recomputes.
+  Future<void> setTimeRange(ObservingTimeRange? range) async {
+    if (_disposed || value.timeRange == range) {
+      return;
+    }
+    value = value.copyWith(timeRange: range);
+    final ObservingSite? site = _lastSite;
+    final Instrument? instrument = _lastInstrument;
+    if (site != null && instrument != null) {
+      await syncInputs(
+        site: site,
+        instrument: instrument,
+        force: true,
+        weatherEnabled: value.weatherEnabled,
+      );
+    }
+  }
+
+  /// Whether [name] is one of the targets the planner considers at all.
+  Future<bool> isCatalogued(String name) async {
+    try {
+      final List<CatalogCandidate> all = await _dataSource.loadCandidates();
+      return all.any((CatalogCandidate c) => candidateMatches(c, name));
+    } on Object {
+      return false;
+    }
+  }
+
+  /// The plan once no recompute is running.
+  Future<TonightPlan?> whenSettled() {
+    if (_disposed || !value.loading) {
+      return Future<TonightPlan?>.value(value.plan);
+    }
+    final Completer<TonightPlan?> done = Completer<TonightPlan?>();
+    void check() {
+      if (!value.loading) {
+        removeListener(check);
+        done.complete(value.plan);
+      }
+    }
+
+    addListener(check);
+    return done.future;
   }
 
   Future<void> _shiftDays(int delta) async {

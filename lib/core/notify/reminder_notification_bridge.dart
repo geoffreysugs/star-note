@@ -41,7 +41,7 @@ class ReminderNotificationBridge {
   final SystemNotificationDispatcher _dispatcher;
   final ReminderStore _store;
 
-  Set<String> _deliveredIds = <String>{};
+  final Set<String> _deliveredIds = <String>{};
 
   Set<String> get deliveredIds => Set<String>.unmodifiable(_deliveredIds);
 
@@ -57,9 +57,11 @@ class ReminderNotificationBridge {
     }
   }
 
-  /// Loads persisted delivered notification IDs from [ReminderStore].
+  /// Loads persisted delivered notification IDs from [ReminderStore], keeping
+  /// those already known. Calling it again picks up what the Android
+  /// background job has sent in the meantime.
   Future<Set<String>> load() async {
-    _deliveredIds = await _store.loadDeliveredIds();
+    _deliveredIds.addAll(await _store.loadDeliveredIds());
     return deliveredIds;
   }
 
@@ -95,7 +97,7 @@ class ReminderNotificationBridge {
       }
       // Also skips an event that ended since the rules were last evaluated.
       if (item.scheduledAtUtc.isAfter(now) ||
-          (item.windowEndUtc?.isBefore(now) ?? false)) {
+          ((item.expiresAtUtc ?? item.windowEndUtc)?.isBefore(now) ?? false)) {
         skippedNotDue++;
         continue;
       }

@@ -11,6 +11,7 @@ import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart' show RedLightToggleIcon;
+import '../tutorials/glossary_text.dart';
 import 'tonight_format.dart';
 
 /// Calendar screen ranking the next 7–14 observing nights by combining lunar
@@ -759,7 +760,7 @@ class _DetailFigure extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text(label, style: text.labelSmall?.copyWith(color: p.muted)),
+        GlossaryText(label, style: text.labelSmall?.copyWith(color: p.muted)),
         const SizedBox(height: 2),
         Text(value, style: sn.figures(size: 14).copyWith(color: p.text)),
       ],
@@ -809,9 +810,14 @@ class _NightLedgerRow extends StatelessWidget {
               width: 96,
               child: Text(
                 entry.eveningDate.iso,
+                // The best night is also underlined, not only brass.
                 style: sn
                     .figures(size: 12)
-                    .copyWith(color: selected || isBest ? p.accent : p.text),
+                    .copyWith(
+                      color: selected || isBest ? p.accent : p.text,
+                      decoration: isBest ? TextDecoration.underline : null,
+                      decorationColor: p.accent,
+                    ),
               ),
             ),
             Expanded(

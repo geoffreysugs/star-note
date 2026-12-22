@@ -367,6 +367,48 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a reached streak milestone has a tick, not only a colour', (
+    WidgetTester tester,
+  ) async {
+    final int first = SolarStreak.milestones.first;
+    await _pumpAchievements(
+      tester,
+      appearance: Appearance.day,
+      entries: <JournalEntry>[
+        for (int day = 0; day < first; day++)
+          JournalEntry(
+            id: 'sun-$day',
+            observedAtUtc: DateTime.utc(2026, 11, 1 + day, 4),
+            target: JournalTarget(
+              id: 'body:sun',
+              designation: 'Sun',
+              englishName: 'Sun',
+              observationKind: JournalObservationKind.solar,
+            ),
+            site: JournalSiteSnapshot.fromSite(journalSite),
+            equipment: JournalEquipmentSnapshot(
+              name: 'White light',
+              opticsKind: OpticsKind.telescope,
+              apertureMm: 80,
+            ),
+            moon: JournalMoonSnapshot(
+              phaseAngleDeg: 90,
+              illuminatedFraction: 0.3,
+              isWaxing: false,
+            ),
+          ),
+      ],
+      home: const JournalAchievementsPage(),
+    );
+
+    Finder tickOn(int milestone) => find.descendant(
+      of: find.byKey(ValueKey<String>('solar-milestone-$milestone')),
+      matching: find.byIcon(Icons.check),
+    );
+    expect(tickOn(first), findsOneWidget);
+    expect(tickOn(SolarStreak.milestones.last), findsNothing);
+  });
+
   testWidgets('current solar streak uses site local date across UTC midnight', (
     WidgetTester tester,
   ) async {

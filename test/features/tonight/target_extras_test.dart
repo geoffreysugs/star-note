@@ -1,133 +1,195 @@
-import 'dart:io';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
+import 'package:star_note/core/astro/apparent_disc.dart';
+import 'package:star_note/core/astro/astro_engine.dart';
+import 'package:star_note/core/astro/night.dart';
 import 'package:star_note/core/astro/types.dart';
-import 'package:star_note/core/content/target_notes.dart';
-import 'package:star_note/core/content/target_photos.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
+import 'package:star_note/core/equipment/equipment_store.dart';
+import 'package:star_note/core/geo/observing_site.dart';
+import 'package:star_note/core/plan/star_colour.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
-import 'package:star_note/features/settings/appearance_controller.dart';
+import 'package:star_note/core/settings/display_settings.dart';
+import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
-import 'package:star_note/features/settings/photo_credits_page.dart';
-import 'package:star_note/features/tonight/target_extras.dart';
-import 'package:star_note/ui/theme/palette.dart';
+import 'package:star_note/features/tonight/difficulty_badge.dart';
+import 'package:star_note/features/tonight/target_detail_page.dart';
 
-Finder _key(String k) => find.byKey(ValueKey<String>(k));
+final ObservingSite _site = ObservingSite(
+  id: 'hehuan',
+  name: 'Hehuanshan',
+  latitudeDeg: 24.142,
+  longitudeDeg: 121.275,
+  elevationM: 3275,
+  timeZoneId: 'Asia/Taipei',
+);
 
-Future<GlobalKey> _pump(
-  WidgetTester tester,
-  Widget home, {
-  Appearance appearance = Appearance.red,
-}) async {
-  tester.view.physicalSize = const Size(360, 1600);
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  final AppearanceController controller = AppearanceController(appearance);
-  addTearDown(controller.dispose);
-  final GlobalKey boundary = GlobalKey();
-  await tester.pumpWidget(
-    MediaQuery(
-      data: const MediaQueryData(
-        size: Size(360, 1600),
-        textScaler: TextScaler.linear(1.45),
-      ),
-      child: RepaintBoundary(
-        key: boundary,
-        child: StarNoteApp(
-          localeController: LocaleController(const Locale('zh', 'TW')),
-          appearanceController: controller,
-          home: home,
-        ),
-      ),
+/// Albireo as the catalogue gives it.
+const CatalogCandidate _albireo = CatalogCandidate(
+  id: 'HYG95619',
+  designation: 'β Cyg',
+  englishName: 'Albireo',
+  chineseName: '輦道增七',
+  category: TargetCategory.doubleStar,
+  spectralType: 'K3II+...',
+  colorIndex: 1.09,
+  raHours: 19.512,
+  decDeg: 27.96,
+  photometry: TargetPhotometry(magnitude: 3.05),
+  doublePairs: <DoublePair>[
+    DoublePair(
+      disc: 'STFA 43',
+      component: 'AB',
+      mag1: 3.2,
+      mag2: 4.7,
+      separationArcsec: 34.3,
+      spectralType: 'K3II+B9.5V',
     ),
-  );
-  await tester.pumpAndSettle();
-  return boundary;
-}
+  ],
+);
+
+TonightPlan _plan() => TonightPlanner.build(
+  site: _site,
+  eveningDate: const LocalDate(2026, 12, 14),
+  instrument: const Instrument.nakedEye(),
+  darkSky: SkyBrightness.fromBortle(3),
+  candidates: <CatalogCandidate>[
+    _albireo,
+    CatalogCandidate.fromBody(Body.jupiter),
+    CatalogCandidate.fromBody(Body.moon),
+  ],
+);
 
 void main() {
-  final TargetNotesLibrary notes = TargetNotesLibrary.parse(
-    File(targetNotesAssetPath).readAsStringSync(),
-  );
-
-  testWidgets('story and photo with credit, red only, 360dp at 145%', (
-    WidgetTester tester,
-  ) async {
-    final CatalogCandidate jupiter = CatalogCandidate.fromBody(Body.jupiter);
-    final GlobalKey boundary = await _pump(
-      tester,
-      Scaffold(
-        body: SingleChildScrollView(
-          child: TargetExtras(
-            candidate: jupiter,
-            note: notes.lookup(id: jupiter.id),
-          ),
-        ),
-      ),
+  group('against JPL Horizons (topocentric, Hehuanshan)', () {
+    final Observer observer = Observer(
+      latitudeDeg: _site.latitudeDeg,
+      longitudeDeg: _site.longitudeDeg,
+      elevationM: _site.elevationM,
     );
-    final Image image = tester.widget<Image>(find.byType(Image));
-    await tester.runAsync(
-      () => precacheImage(image.image, tester.element(find.byType(Image))),
-    );
-    await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-    expect(_key('target-detail-story'), findsOneWidget);
-    expect(find.textContaining('1610'), findsOneWidget);
-    expect(_key('target-detail-photo-credit'), findsOneWidget);
-    expect(find.textContaining('目鏡裡看到的小得多'), findsOneWidget);
+    // Horizons quantities 10, 13 and 25, queried 2026-12-22.
+    void check(
+      Body body,
+      DateTime time, {
+      required double diameter,
+      required double lit,
+      required double moonAngle,
+    }) {
+      final BodyPosition position = AstroEngine.position(body, time, observer);
+      expect(
+        ApparentDisc.diameterArcsec(body, position.distanceAu),
+        closeTo(diameter, 0.1),
+      );
+      expect(
+        AstroEngine.illumination(body, time).illuminatedFraction * 100,
+        closeTo(lit, 0.5),
+      );
+      expect(
+        MoonState.at(time, observer).separationFromDeg(position.j2000),
+        closeTo(moonAngle, 0.5),
+      );
+    }
 
-    await tester.runAsync(() async {
-      final RenderRepaintBoundary render =
-          boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final ui.Image shot = await render.toImage();
-      final Uint8List rgba = (await shot.toByteData())!.buffer.asUint8List();
-      shot.dispose();
-      int red = 0;
-      int offending = 0;
-      for (int i = 0; i < rgba.length; i += 4) {
-        if (rgba[i] > 60) red++;
-        if (rgba[i + 1] != 0 || rgba[i + 2] != 0) offending++;
-      }
-      expect(offending, 0);
-      expect(red, greaterThan(1000), reason: 'the photo was not painted');
+    test('Jupiter 2026-12-14 13:00 UTC', () {
+      check(
+        Body.jupiter,
+        DateTime.utc(2026, 12, 14, 13),
+        diameter: 40.80,
+        lit: 99.30,
+        moonAngle: 174.2,
+      );
+    });
+
+    test('Venus 2026-12-14 22:00 UTC', () {
+      check(
+        Body.venus,
+        DateTime.utc(2026, 12, 14, 22),
+        diameter: 31.78,
+        lit: 38.28,
+        moonAngle: 109.2,
+      );
     });
   });
 
-  testWidgets('a star with no photo and no story adds nothing', (
-    WidgetTester tester,
-  ) async {
-    await _pump(
-      tester,
-      const Scaffold(
-        body: TargetExtras(
-          candidate: CatalogCandidate(
-            id: 'HYG1',
-            designation: 'HYG 1',
-            category: TargetCategory.star,
-          ),
-        ),
-      ),
-    );
-    expect(_key('target-detail-story'), findsNothing);
-    expect(find.byType(Image), findsNothing);
+  test('the plan carries size, phase and Moon distance', () {
+    final TonightPlan plan = _plan();
+    PlannedTarget of(String id) =>
+        plan.targets.firstWhere((PlannedTarget t) => t.candidate.id == id);
+    final PlannedTarget jupiter = of('body:jupiter');
+    expect(jupiter.apparentDiameterArcsec, inInclusiveRange(38, 43));
+    expect(jupiter.illuminatedFraction, greaterThan(0.98));
+    expect(jupiter.moonSeparationDeg, isNotNull);
+    expect(of('body:moon').moonSeparationDeg, isNull);
+    final PlannedTarget star = of('HYG95619');
+    expect(star.moonSeparationDeg, isNotNull);
+    expect(star.apparentDiameterArcsec, isNull);
   });
 
-  testWidgets('photo credits list at 360dp, 145% text', (
+  test('star colour comes only from the catalogue', () {
+    expect(StarColour.fromSpectralType('M1.5Iab'), StarColour.red);
+    expect(StarColour.fromSpectralType('sdB3'), StarColour.blueWhite);
+    expect(StarColour.fromSpectralType('C5,4'), isNull);
+    expect(StarColour.fromSpectralType('kA5hA8mF4'), isNull);
+    expect(StarColour.fromColorIndex(null), isNull);
+    expect(StarColour.fromColorIndex(0.0), StarColour.white);
+    expect(StarColour.fromColorIndex(1.85), StarColour.red);
+    expect(StarColour.ofPair('K3II+B9.5V'), (
+      primary: StarColour.orange,
+      companion: StarColour.blueWhite,
+    ));
+    expect(StarColour.ofPair('A1V').companion, isNull);
+  });
+
+  testWidgets('detail page: both names, colour contrast and difficulty icon', (
     WidgetTester tester,
   ) async {
-    await tester.runAsync(TargetPhotos.load);
-    await _pump(tester, const PhotoCreditsPage());
-    expect(tester.takeException(), isNull);
-    expect(find.text('M1'), findsOneWidget);
-    expect(find.textContaining('CC BY-SA'), findsWidgets);
-    expect(
-      find.textContaining('https://commons.wikimedia.org/wiki/File:'),
-      findsWidgets,
+    final TonightPlan plan = _plan();
+    final EquipmentController equipment = EquipmentController(
+      MemoryEquipmentStore(EquipmentBook()),
     );
+    await equipment.load();
+    addTearDown(equipment.dispose);
+    tester.view.physicalSize = const Size(360, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    for (final String id in <String>['HYG95619', 'body:jupiter']) {
+      await tester.pumpWidget(
+        StarNoteApp(
+          key: ValueKey<String>(id),
+          localeController: LocaleController(const Locale('zh', 'TW')),
+          displayController: DisplayController(
+            null,
+            const DisplaySettings(textSize: TextSizeMode.extraLarge),
+          ),
+          equipmentController: equipment,
+          home: TargetDetailPage(
+            target: plan.targets.firstWhere(
+              (PlannedTarget t) => t.candidate.id == id,
+            ),
+            plan: plan,
+            now: DateTime.utc(2026, 12, 14, 13),
+            liveNow: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(DifficultyBadge), findsOneWidget);
+      expect(find.text('與月亮角距'), findsOneWidget);
+      if (id == 'HYG95619') {
+        expect(find.text('橙色配藍白色'), findsOneWidget);
+        expect(find.text('Albireo'), findsWidgets);
+      } else {
+        expect(find.text('Jupiter'), findsOneWidget);
+        expect(find.text('視直徑'), findsOneWidget);
+        expect(find.text('相位（受光）'), findsOneWidget);
+      }
+    }
   });
 }

@@ -81,7 +81,7 @@ abstract final class EventsFormat {
       e.kind == ConjunctionKind.lunar ? '☽' : '☌',
     OppositionEventItem() => '☍',
     MaxElongationEventItem() => '∠',
-    LunarOccultationEventItem() => '◐',
+    LunarOccultationEventItem() || PlanetOccultationEventItem() => '◐',
     LunarEclipseEventItem() => '●',
   };
 
@@ -109,6 +109,8 @@ abstract final class EventsFormat {
               ? '${e.star.nameZh} (${e.star.name})'
               : e.star.name,
         ),
+      PlanetOccultationEventItem(event: final PlanetOccultationEvent e) =>
+        l10n.eventsTitleOccultation(bodyName(e.planet, l10n)),
       LunarEclipseEventItem(event: final LunarEclipseEvent e) =>
         eclipseKindLabel(e.eclipse.kind, l10n),
     };
@@ -138,6 +140,10 @@ abstract final class EventsFormat {
       '${e.star.magnitude.toStringAsFixed(1)} mag · '
           '${l10n.eventsDurationMinutes(e.duration.inMinutes)}'
           '${e.isGrazing ? ' · ${l10n.eventsDetailGrazing}' : ''}',
+    PlanetOccultationEventItem(event: final PlanetOccultationEvent e) =>
+      '${e.magnitude >= 0 ? '+' : ''}${e.magnitude.toStringAsFixed(1)} mag · '
+          '${l10n.eventsDurationMinutes(e.duration.inMinutes)}'
+          '${e.isPartial ? ' · ${l10n.eventsDetailPartial}' : ''}',
     LunarEclipseEventItem(event: final LunarEclipseEvent e) =>
       e.isVisible
           ? '${l10n.eventsDetailVisible} · '
@@ -151,8 +157,17 @@ abstract final class EventsFormat {
       e.needsSunSafetyWarning,
     MaxElongationEventItem(event: final MaxElongationEvent e) =>
       e.needsSunSafetyWarning,
+    PlanetOccultationEventItem(event: final PlanetOccultationEvent e) =>
+      e.isDaytime ||
+          e.sunElongationDeg < ConjunctionEvent.sunSafetyWarningThresholdDeg,
     _ => false,
   };
+
+  /// The warning to show when [needsSunSafetyWarning] is true.
+  static String sunWarning(CelestialEventItem item, AppLocalizations l10n) =>
+      item is PlanetOccultationEventItem && item.event.isDaytime
+      ? l10n.eventsDaytimeOccultationWarning
+      : l10n.eventsSunSafetyWarning;
 
   /// Formats [utc] as `YYYY-MM-DD HH:MM` in the observer's IANA time zone.
   static String localDateTime(DateTime utc, String timeZoneId) {

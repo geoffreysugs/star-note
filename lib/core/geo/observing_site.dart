@@ -1,5 +1,6 @@
 import 'dart:convert' show JsonEncoder, jsonDecode;
 
+import '../sky/sky_brightness.dart';
 import 'horizon_profile.dart';
 import 'time_zone_grid.dart';
 import 'time_zone_rules.dart';
@@ -25,7 +26,9 @@ class ObservingSite {
     this.timeZoneManual = false,
     String? unknownTimeZoneId,
     HorizonProfile? horizon,
-  }) : unknownTimeZoneId =
+    SkyBrightness? skyOverride,
+  }) : skyOverride = skyOverride?.userStorage == null ? null : skyOverride,
+       unknownTimeZoneId =
            (unknownTimeZoneId == null || unknownTimeZoneId.isEmpty)
            ? null
            : unknownTimeZoneId,
@@ -77,6 +80,7 @@ class ObservingSite {
     final HorizonProfile? horizon = rawHorizon == null
         ? null
         : HorizonProfile.fromJson(rawHorizon);
+    final Object? rawSky = json['sky'];
     return fromStoredFields(
       id: id,
       name: name,
@@ -87,6 +91,8 @@ class ObservingSite {
       timeZoneManual: manual,
       unknownTimeZoneId: rawUnknown as String?,
       horizon: horizon,
+      // A value this version cannot read falls back to the automatic one.
+      skyOverride: SkyBrightness.tryParseUser(rawSky is String ? rawSky : null),
       onZoneReplaced: onZoneReplaced,
     );
   }
@@ -106,6 +112,7 @@ class ObservingSite {
     required bool timeZoneManual,
     String? unknownTimeZoneId,
     HorizonProfile? horizon,
+    SkyBrightness? skyOverride,
     ZoneReplaced? onZoneReplaced,
   }) {
     final String storedZone = timeZoneId;
@@ -147,6 +154,7 @@ class ObservingSite {
       timeZoneManual: zoneKnown && unverifiedUnknown == null && timeZoneManual,
       unknownTimeZoneId: unverifiedUnknown,
       horizon: horizon,
+      skyOverride: skyOverride,
     );
     if (unverifiedUnknown != null) {
       onZoneReplaced?.call(site, unverifiedUnknown);
@@ -195,6 +203,10 @@ class ObservingSite {
   /// `null` means a clear 0° horizon all around.
   final HorizonProfile? horizon;
 
+  /// Sky brightness the user set for this site (Bortle class or meter
+  /// reading); null to use the light-pollution atlas.
+  final SkyBrightness? skyOverride;
+
   /// True when this site defines a non-zero horizon obstruction profile.
   bool get hasHorizon => horizon != null && horizon!.hasObstructions;
 
@@ -238,6 +250,7 @@ class ObservingSite {
     bool? timeZoneManual,
     Object? unknownTimeZoneId = _keep,
     Object? horizon = _keep,
+    Object? skyOverride = _keep,
   }) => ObservingSite(
     id: id,
     name: name ?? this.name,
@@ -252,6 +265,9 @@ class ObservingSite {
     horizon: identical(horizon, _keep)
         ? this.horizon
         : horizon as HorizonProfile?,
+    skyOverride: identical(skyOverride, _keep)
+        ? this.skyOverride
+        : skyOverride as SkyBrightness?,
   );
 
   Map<String, Object> toJson() => <String, Object>{
@@ -265,6 +281,7 @@ class ObservingSite {
     'unknownTimeZone': ?unknownTimeZoneId,
     if (horizon != null && horizon!.hasObstructions)
       'horizon': horizon!.toJson(),
+    'sky': ?skyOverride?.userStorage,
   };
 
   @override
@@ -278,7 +295,8 @@ class ObservingSite {
       other.timeZoneId == timeZoneId &&
       other.timeZoneManual == timeZoneManual &&
       other.unknownTimeZoneId == unknownTimeZoneId &&
-      other.horizon == horizon;
+      other.horizon == horizon &&
+      other.skyOverride == skyOverride;
 
   @override
   int get hashCode => Object.hash(
@@ -291,6 +309,7 @@ class ObservingSite {
     timeZoneManual,
     unknownTimeZoneId,
     horizon,
+    skyOverride,
   );
 
   @override

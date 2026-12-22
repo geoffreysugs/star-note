@@ -19,6 +19,7 @@ import 'features/account/account_controller.dart';
 import 'features/account/sync_controller.dart';
 import 'features/ai/ai_controller.dart';
 import 'features/equipment/equipment_controller.dart';
+import 'features/equipment/first_run_wizard.dart';
 import 'features/events/minor_body_controller.dart';
 import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
@@ -30,7 +31,9 @@ import 'features/privacy/privacy_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/locale_controller.dart';
+import 'features/settings/screen_wake_controller.dart';
 import 'features/settings/update_controller.dart';
+import 'features/shell/app_keyboard.dart';
 import 'features/shell/app_shell.dart';
 import 'features/solar/solar_controller.dart';
 import 'features/spectrum/spectrum_controller.dart';
@@ -49,6 +52,7 @@ class StarNoteApp extends StatefulWidget {
     this.localeController,
     this.appearanceController,
     this.displayController,
+    this.screenWakeController,
     this.siteController,
     this.equipmentController,
     this.tonightController,
@@ -75,6 +79,7 @@ class StarNoteApp extends StatefulWidget {
     this.mapLayerController,
     this.deviceLocation,
     this.home,
+    this.firstRunWizard = false,
   });
 
   /// Injected for tests; the app creates its own otherwise.
@@ -86,6 +91,9 @@ class StarNoteApp extends StatefulWidget {
   /// Display preferences (appearance, red-light brightness, text size).
   /// Kept in memory when omitted; main.dart passes one backed by a file.
   final DisplayController? displayController;
+
+  /// Whether red-light mode keeps the phone screen on; in memory when omitted.
+  final ScreenWakeController? screenWakeController;
 
   /// Saved locations. Without one the app keeps locations in memory only
   /// (tests); main.dart passes one backed by a file.
@@ -178,11 +186,25 @@ class StarNoteApp extends StatefulWidget {
   /// Overrides the home screen (debug screens, tests).
   final Widget? home;
 
+  /// Opens the setup wizard by itself on the very first launch (main.dart).
+  final bool firstRunWizard;
+
   @override
   State<StarNoteApp> createState() => _StarNoteAppState();
 }
 
 class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
+  Widget _home() {
+    final Widget home =
+        widget.home ??
+        AppShell(
+          tonightController: widget.tonightController,
+          weatherService: widget.weatherService,
+          contentReader: widget.contentReader,
+        );
+    return widget.firstRunWizard ? FirstRunWizard(child: home) : home;
+  }
+
   late final LocaleController _locale =
       widget.localeController ?? LocaleController();
   late final DisplayController _display =
@@ -193,6 +215,8 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
           appearance: widget.appearanceController?.value ?? Appearance.night,
         ),
       );
+  late final ScreenWakeController _screenWake =
+      widget.screenWakeController ?? ScreenWakeController();
   late final TimeZoneGridSource _timeZones =
       widget.timeZones ?? TimeZoneGridSource();
   late final SiteController _sites =
@@ -232,6 +256,8 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
+  final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
+
   late final MapLayerController _mapLayers =
       widget.mapLayerController ?? MapLayerController();
 
@@ -265,6 +291,9 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
     }
     if (widget.displayController == null) {
       _display.dispose();
+    }
+    if (widget.screenWakeController == null) {
+      _screenWake.dispose();
     }
     if (widget.mapLayerController == null) {
       _mapLayers.dispose();
@@ -317,6 +346,12 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// The keep-screen-on setting and the holder that acts on it.
+  Widget _screenWakeLayer(Widget child) => ScreenWakeScope(
+    controller: _screenWake,
+    child: RedModeWakeHost(display: _display, wake: _screenWake, child: child),
+  );
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -324,6 +359,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
       builder: (BuildContext context, Widget? _) {
         final DisplaySettings display = _display.value;
         return MaterialApp(
+          navigatorKey: _navigator,
           debugShowCheckedModeBanner: false,
           onGenerateTitle: (BuildContext context) =>
               AppLocalizations.of(context).appTitle,
@@ -350,56 +386,62 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
             final TextScaler effectiveScaler = display.textSize
                 .resolveTextScaler(media.textScaler);
             final ReminderMonitor? monitor = widget.reminderMonitor;
-            final Widget content = child ?? const SizedBox.shrink();
+            final Widget content = AppKeyboard(
+              navigatorKey: _navigator,
+              display: _display,
+              child: child ?? const SizedBox.shrink(),
+            );
             return MediaQuery(
               data: media.copyWith(textScaler: effectiveScaler),
-              child: DisplayScope(
-                controller: _display,
-                child: LocationScope(
-                  sites: _sites,
-                  timeZones: _timeZones,
-                  places: _places,
-                  mapTileProviderBuilder: widget.mapTileProviderBuilder,
-                  mapLayers: _mapLayers,
-                  deviceLocation:
-                      widget.deviceLocation ??
-                      const AndroidDeviceLocationService(),
-                  child: EquipmentScope(
-                    equipment: _equipment,
-                    child: SolarScope(
-                      controller: _solar,
-                      contentReader: widget.contentReader,
-                      child: SpectrumScope(
-                        controller: _spectrum,
-                        child: TargetNotesScope(
-                          controller: _targetNotes,
-                          child: UpdateScope(
-                            controller: _update,
-                            child: JournalScope(
-                              controller: _journal,
-                              child: PrivacyScope(
-                                controller: _privacy,
-                                child: AccountScope(
-                                  controller: _account,
-                                  entriesVisible: widget.accountsEnabled,
-                                  child: SyncScope(
-                                    controller: _sync,
-                                    child: ReminderScope(
-                                      controller: _reminders,
-                                      child: AiScope(
-                                        controller: _ai,
-                                        child: SatelliteScope(
-                                          controller: _satellites,
-                                          child: MinorBodyScope(
-                                            controller: _minorBodies,
-                                            child: ObservingPrefsScope(
-                                              controller: _observingPrefs,
-                                              child: monitor == null
-                                                  ? content
-                                                  : ReminderMonitorHost(
-                                                      monitor: monitor,
-                                                      child: content,
-                                                    ),
+              child: _screenWakeLayer(
+                DisplayScope(
+                  controller: _display,
+                  child: LocationScope(
+                    sites: _sites,
+                    timeZones: _timeZones,
+                    places: _places,
+                    mapTileProviderBuilder: widget.mapTileProviderBuilder,
+                    mapLayers: _mapLayers,
+                    deviceLocation:
+                        widget.deviceLocation ??
+                        const AndroidDeviceLocationService(),
+                    child: EquipmentScope(
+                      equipment: _equipment,
+                      child: SolarScope(
+                        controller: _solar,
+                        contentReader: widget.contentReader,
+                        child: SpectrumScope(
+                          controller: _spectrum,
+                          child: TargetNotesScope(
+                            controller: _targetNotes,
+                            child: UpdateScope(
+                              controller: _update,
+                              child: JournalScope(
+                                controller: _journal,
+                                child: PrivacyScope(
+                                  controller: _privacy,
+                                  child: AccountScope(
+                                    controller: _account,
+                                    entriesVisible: widget.accountsEnabled,
+                                    child: SyncScope(
+                                      controller: _sync,
+                                      child: ReminderScope(
+                                        controller: _reminders,
+                                        child: AiScope(
+                                          controller: _ai,
+                                          child: SatelliteScope(
+                                            controller: _satellites,
+                                            child: MinorBodyScope(
+                                              controller: _minorBodies,
+                                              child: ObservingPrefsScope(
+                                                controller: _observingPrefs,
+                                                child: monitor == null
+                                                    ? content
+                                                    : ReminderMonitorHost(
+                                                        monitor: monitor,
+                                                        child: content,
+                                                      ),
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -418,13 +460,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
               ),
             );
           },
-          home:
-              widget.home ??
-              AppShell(
-                tonightController: widget.tonightController,
-                weatherService: widget.weatherService,
-                contentReader: widget.contentReader,
-              ),
+          home: _home(),
         );
       },
     );

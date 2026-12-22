@@ -527,7 +527,23 @@ class _ReferenceSpectrumPainter extends CustomPainter {
             ? palette.accent.withValues(alpha: compact ? 0.55 : 0.7)
             : palette.muted.withValues(alpha: compact ? 0.35 : 0.5)
         ..strokeWidth = isEmissionLike ? 1.0 : 0.8;
-      canvas.drawLine(Offset(x, plot.top), Offset(x, plot.bottom), markerPaint);
+      // Dashed for absorption, solid for emission: by colour alone the two
+      // are alike to a colour-blind reader on paper.
+      if (isEmissionLike) {
+        canvas.drawLine(
+          Offset(x, plot.top),
+          Offset(x, plot.bottom),
+          markerPaint,
+        );
+      } else {
+        for (double y = plot.top; y < plot.bottom; y += 7) {
+          canvas.drawLine(
+            Offset(x, y),
+            Offset(x, math.min(y + 4, plot.bottom)),
+            markerPaint,
+          );
+        }
+      }
     }
 
     // 5. Intensity curve stroke.

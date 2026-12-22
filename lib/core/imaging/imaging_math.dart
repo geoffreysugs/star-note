@@ -214,12 +214,18 @@ class NpfResult {
     required this.isNearPole,
   });
 
-  /// Full NPF rule (Frédéric Michaud / SAHavre):
-  /// `t = k * (16.9 * N + 0.1 * f + 13.7 * p) / (f * cos(δ))`
+  /// The NPF rule as published by Frédéric Michaud for the Société
+  /// Astronomique du Havre (https://sahavre.fr/wp/regle-npf-rule/):
   ///
-  /// When `|δ| >= 85°`, [isNearPole] is true and `cos(δ)` is clamped at
-  /// `cos(89°)` to avoid division by zero while signalling that trailing is
-  /// minimal near the celestial pole.
+  /// - full: `t = k * (16.9 N + 0.10 f + 13.7 p) / (f * cos(δ))`
+  /// - simplified: `t = (35 N + 30 p) / f`, with no declination term
+  ///
+  /// `N` is the focal ratio, `f` the focal length in mm and `p` the pixel
+  /// size in µm. `k` runs from 1 (round stars) to 3 (slightly elongated) and
+  /// `δ` is the smallest declination, ignoring sign, inside the frame.
+  ///
+  /// When `|δ| >= 85°`, [isNearPole] is true. `δ` is capped at 89° so the
+  /// division stays finite.
   factory NpfResult.compute({
     required double focalRatio,
     required double focalLengthMm,
@@ -255,7 +261,7 @@ class NpfResult {
     final double relaxedSeconds = 2.0 * baseFull;
 
     final double simplifiedSeconds =
-        (35 * focalRatio + 30 * pixelSizeUm) / (focalLengthMm * cosDec);
+        (35 * focalRatio + 30 * pixelSizeUm) / focalLengthMm;
 
     final double rule500Seconds = 500 / (focalLengthMm * cropFactor);
 
@@ -277,7 +283,7 @@ class NpfResult {
   /// resized or stacked.
   final double relaxedSeconds;
 
-  /// Simplified NPF rule `(35 * N + 30 * p) / (f * cos(δ))`.
+  /// Simplified NPF rule `(35 * N + 30 * p) / f`.
   final double simplifiedSeconds;
 
   /// Classic 500 rule `500 / (f * cropFactor)` shown only for reference.
@@ -291,6 +297,10 @@ class NpfResult {
 }
 
 /// Recommended single sub-exposure duration and integration helper.
+///
+/// Only the untracked star-trailing limit comes from a published rule
+/// ([NpfResult]). The sky-background table and the unguided tracking ceiling
+/// are this app's own starting points and must be presented as such.
 class ExposureRecommendation {
   const ExposureRecommendation({
     required this.recommendedSubSec,
@@ -477,7 +487,32 @@ abstract final class ImagingCalculator {
     return TrackingMode.untracked;
   }
 
+  /// Smallest declination, ignoring sign, inside a frame of diagonal
+  /// [diagonalDeg] centred on [declinationDeg]: the `δ` of the NPF rule. Zero
+  /// when the frame reaches the celestial equator.
+  static double fieldMinimumDeclination(
+    double declinationDeg,
+    double diagonalDeg,
+  ) => math.max(0, declinationDeg.abs() - diagonalDeg / 2);
+
+  /// Total integration to aim for, in minutes. The app's own starting point:
+  /// a fixed tripod gets 15, tracked setups 60 to 180 as the sky gets
+  /// brighter. Never more than [visibleMinutes] when that is above zero.
+  static int suggestedTotalMinutes({
+    required TrackingMode trackingMode,
+    required int bortleClass,
+    int visibleMinutes = 0,
+  }) {
+    final int base = trackingMode == TrackingMode.untracked
+        ? 15
+        : (bortleClass <= 4 ? 60 : (bortleClass <= 6 ? 120 : 180));
+    return visibleMinutes > 0 ? math.min(base, visibleMinutes) : base;
+  }
+
   /// Runs FOV, NPF, and recommended sub-exposure calculations for [profile].
+  ///
+  /// [declinationDeg] is the centre of the frame; the NPF rule is applied to
+  /// the [fieldMinimumDeclination] of the camera's frame around it.
   ///
   /// Missing optics or camera fields yield graceful `null` outputs with an
   /// explicit [ImagingReadiness] status rather than throwing.
@@ -541,7 +576,7 @@ abstract final class ImagingCalculator {
       focalRatio: fRatio,
       focalLengthMm: fl,
       pixelSizeUm: cam.pixelSizeUm,
-      declinationDeg: declinationDeg,
+      declinationDeg: fieldMinimumDeclination(declinationDeg, fov.diagonalDeg),
       toleranceFactor: npfToleranceFactor,
       cropFactor: effectiveCropFactor,
     );

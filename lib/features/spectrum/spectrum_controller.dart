@@ -186,12 +186,13 @@ class SpectrumController extends ValueNotifier<SpectrumState> {
       if (_disposed || gen != _generation) {
         return;
       }
+      final SkyBrightness darkSky = site.skyOverride ?? sky.brightness;
       final SpectrumPlan plan = useIsolate
           ? await Isolate.run<SpectrumPlan>(
               () => SpectrumPlanner.build(
                 site: site,
                 eveningDate: targetDate,
-                darkSky: sky.brightness,
+                darkSky: darkSky,
                 catalog: catalog,
                 equipment: equipment,
               ),
@@ -199,7 +200,7 @@ class SpectrumController extends ValueNotifier<SpectrumState> {
           : SpectrumPlanner.build(
               site: site,
               eveningDate: targetDate,
-              darkSky: sky.brightness,
+              darkSky: darkSky,
               catalog: catalog,
               equipment: equipment,
             );
@@ -273,7 +274,8 @@ class SpectrumController extends ValueNotifier<SpectrumState> {
         a.longitudeDeg == b.longitudeDeg &&
         a.elevationM == b.elevationM &&
         a.timeZoneId == b.timeZoneId &&
-        a.horizon == b.horizon;
+        a.horizon == b.horizon &&
+        a.skyOverride == b.skyOverride;
   }
 
   static bool _sameEquipment(EquipmentProfile? a, EquipmentProfile? b) {

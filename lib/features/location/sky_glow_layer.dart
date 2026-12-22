@@ -18,12 +18,15 @@ import '../../ui/theme/palette.dart';
 /// Produces the pixels of light-pollution tiles. Tests inject a synchronous one.
 abstract interface class SkyGlowTileSource {
   Future<Uint8List> render(int zoom, int x, int y, SkyGlowPalette palette);
+
+  /// The value at one point, to state in words what the colour shows.
+  SkyGlowSample sample(double latitudeDeg, double longitudeDeg);
 }
 
 /// Renders from the bundled atlas on a short-lived isolate per tile, at most
 /// two at a time, so decoding never blocks panning.
 class IsolateSkyGlowTileSource implements SkyGlowTileSource {
-  IsolateSkyGlowTileSource(this._bytes);
+  IsolateSkyGlowTileSource(this._bytes, this._atlas);
 
   /// Reads and checks the bundled file.
   static Future<SkyGlowTileSource> openAsset() async {
@@ -32,15 +35,20 @@ class IsolateSkyGlowTileSource implements SkyGlowTileSource {
       data.offsetInBytes,
       data.lengthInBytes,
     );
-    SkyGlowAtlas.fromBytes(bytes); // Fail now rather than tile by tile.
-    return IsolateSkyGlowTileSource(bytes);
+    // Parsed here to fail now rather than tile by tile.
+    return IsolateSkyGlowTileSource(bytes, SkyGlowAtlas.fromBytes(bytes));
   }
 
   static const int _concurrency = 2;
 
   final Uint8List _bytes;
+  final SkyGlowAtlas _atlas;
   final Queue<Completer<void>> _waiting = Queue<Completer<void>>();
   int _running = 0;
+
+  @override
+  SkyGlowSample sample(double latitudeDeg, double longitudeDeg) =>
+      _atlas.sample(latitudeDeg, longitudeDeg);
 
   @override
   Future<Uint8List> render(
