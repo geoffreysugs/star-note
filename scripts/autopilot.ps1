@@ -417,7 +417,9 @@ function Invoke-Claude([string]$Prompt, [string[]]$Allowed, [string[]]$Disallowe
     $code = $LASTEXITCODE
     Set-Content -Path $log -Value $out -Encoding utf8
     $result = $null
-    try { $result = $out | ConvertFrom-Json } catch { }
+    # stderr 的警告（例如 CLI 還不認得新型號的 unrecognized_model）會混在前面，只取 JSON 那一行
+    $json = @($out -split "`n" | Where-Object { $_.StartsWith('{') }) | Select-Object -Last 1
+    try { $result = $json | ConvertFrom-Json } catch { }
     $text = if ($result -and $result.result) { [string]$result.result } else { $out }
     $isErr = ($code -ne 0) -or ($result -and $result.is_error)
     $tokens = 0; $model = 'claude'; $note = ''

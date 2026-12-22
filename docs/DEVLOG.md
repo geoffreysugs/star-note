@@ -26,6 +26,7 @@
 - `start-autopilot.ps1`、`install-autostart.ps1`、`start-lanes.ps1` 預設改為 Claude；看門狗只在主線由 agy 開發時才為了用完 Gemini 額度加開支線。
 - 剩下可做的 4 個任務（T4.6、T4.7、T5.5、T5.12）拿掉〔支線〕標記，由主線依序做，避免多條線同時耗使用者的 Claude 額度。
 - 審查者找到問題當場改好並 commit（`$ReviewFixPrompt`），修正 commit 不再排進 QUEUE，省掉來回多審；改到程式時腳本會再跑一次健康檢查。改不了的才留 `open`，同一批只試一次。
+- 啟動後修正：CLI 2.1.341 不認得 5.6 型號，會先印一行 `unrecognized_model` 警告，讓腳本解析不到 JSON、用量記成 0；改成只取 JSON 那一行。
 
 ## 2026-12-21 — 完成 T3.10c：Windows 原生系統通知通道（免外掛 `Shell_NotifyIconW`）
 - **Windows 原生實作**：
