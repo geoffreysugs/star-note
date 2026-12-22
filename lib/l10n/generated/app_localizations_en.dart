@@ -3638,7 +3638,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name). With system notifications turned on, reminders also check while the app is in use or (on Android) in the background: they download forecasts under the same weather setting and, if you have used the satellite page, refresh CelesTrak orbit data.';
 
   @override
   String get privacyNoticeKeysTitle => 'Account and keys';
@@ -3912,6 +3912,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersEventOther => 'Astronomical event';
 
   @override
+  String remindersEventMeteorPeak(String name) {
+    return '$name maximum';
+  }
+
+  @override
+  String remindersEventStationPass(String name) {
+    return '$name pass';
+  }
+
+  @override
+  String remindersEventPassSummary(String time, String elevation) {
+    return 'Starts: $time · highest $elevation°';
+  }
+
+  @override
   String remindersEventStartsAt(String time) {
     return 'Starts: $time';
   }
@@ -3946,7 +3961,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String remindersRuleEventStartingHint(String hours, String days) {
-    return '$hours h before start (next $days days)';
+    return '$hours h before start (next $days days); space station passes 10 min before';
   }
 
   @override
@@ -6328,5 +6343,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBodyLocal =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name). With system notifications turned on, reminders also check while the app is in use or (on Android) in the background: they download forecasts under the same weather setting and, if you have used the satellite page, refresh CelesTrak orbit data.';
 }

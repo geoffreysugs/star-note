@@ -1045,7 +1045,7 @@
   "privacyNoticePhotosTitle": "日誌照片只留在本機",
   "privacyNoticePhotosBody": "附加的照片與草圖會複製到 App 私有資料夾，雲端同步預設不會上傳原始照片。",
   "privacyNoticeNetworkTitle": "可選的外部網路查詢",
-  "privacyNoticeNetworkBody": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。",
+  "privacyNoticeNetworkBody": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。開啟系統通知後，提醒也會在 App 執行中（Android 含背景）自行檢查：依相同的天氣設定下載預報；若曾用過衛星過境頁，也會更新 CelesTrak 軌道資料。",
   "privacyNoticeKeysTitle": "帳號與金鑰",
   "privacyNoticeKeysBody": "登入為選用功能，不登入也能離線使用全部核心功能。若你登入帳號或啟用 AI 觀測導覽，登入權杖與你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會同步、上傳或寫進設定檔與紀錄檔。",
   "privacyImportedHeading": "已匯入的分享清單",
@@ -1118,6 +1118,9 @@
   "remindersEventTransitMercury": "水星凌日",
   "remindersEventTransitVenus": "金星凌日",
   "remindersEventOther": "天文事件",
+  "remindersEventMeteorPeak": "{name}極大",
+  "remindersEventStationPass": "{name} 過境",
+  "remindersEventPassSummary": "開始時間：{time} · 最高仰角 {elevation}°",
   "remindersEventStartsAt": "開始時間：{time}",
   "remindersScheduledAt": "提醒時間：{time}",
   "remindersEclipseKindTotal": "全食",
@@ -1127,7 +1130,7 @@
   "remindersRuleClearNewMoon": "今晚晴朗且接近新月",
   "remindersRuleClearNewMoonHint": "雲量 ≤ {cloud}%、月照度 ≤ {moon}%",
   "remindersRuleEventStarting": "天象開始前提醒",
-  "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 {days} 天內）",
+  "remindersRuleEventStartingHint": "提前 {hours} 小時提示（未來 {days} 天內）；太空站過境提前 10 分鐘",
   "remindersRuleWeatherImproving": "天氣明顯轉好",
   "remindersRuleWeatherImprovingHint": "雲量減少 ≥ {drop}% 且低於 {max}%",
   "remindersSolarSafetyLine": "直接看太陽會傷眼：只用物鏡前端的合格太陽濾鏡或日食眼鏡，先讀太陽觀測安全須知。",
@@ -1802,5 +1805,5 @@
   "privacyNoticePhotosBodyLocal": "附加的照片與草圖會複製到 App 私有資料夾，不會上傳。",
   "privacyNoticeKeysTitleLocal": "API 金鑰",
   "privacyNoticeKeysBodyLocal": "若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。",
-  "privacyNoticeNetworkBodyLocal": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。"
+  "privacyNoticeNetworkBodyLocal": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。開啟系統通知後，提醒也會在 App 執行中（Android 含背景）自行檢查：依相同的天氣設定下載預報；若曾用過衛星過境頁，也會更新 CelesTrak 軌道資料。"
 }

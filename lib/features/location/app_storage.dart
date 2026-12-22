@@ -28,6 +28,19 @@ abstract final class AppStorage {
     return null;
   }
 
+  /// Folder for a rebuildable cache called [name]: beside the tile cache when
+  /// there is one, otherwise inside the data folder.
+  static Directory? cacheDirectory(
+    String name,
+    Directory? storage,
+    Directory? tiles,
+  ) {
+    final String? base = tiles?.parent.path ?? storage?.path;
+    return base == null
+        ? null
+        : Directory('$base${Platform.pathSeparator}$name');
+  }
+
   /// Private per-app folder for cached map tiles; null if unavailable.
   ///
   /// - Windows: `%LOCALAPPDATA%\io.starnote\Star Note\tile_cache` (keeps

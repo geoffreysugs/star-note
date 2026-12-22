@@ -3,6 +3,7 @@
 // All timestamps inside `lib/core/notify/` are UTC. Display layers convert
 // them to the observing site's IANA time zone.
 
+import '../events/celestial_events.dart';
 import '../weather/weather_models.dart';
 
 /// Supported automated observing reminder rule types.
@@ -35,6 +36,13 @@ enum ReminderRuleKind {
 enum ReminderEventKind {
   solarEclipse,
   planetaryTransit,
+  meteorShower,
+  conjunction,
+  opposition,
+  elongation,
+  occultation,
+  lunarEclipse,
+  satellitePass,
   other;
 
   /// Whether viewing this event requires solar eye-safety precautions and a
@@ -266,6 +274,11 @@ class UpcomingEventInput {
     this.eclipseKind,
     this.transitBody,
     this.obscuration,
+    this.celestial,
+    this.satelliteName,
+    this.maxElevationDeg,
+    this.leadTime,
+    this.nearSun = false,
   }) : startsAtUtc = startsAtUtc.toUtc(),
        endsAtUtc = endsAtUtc?.toUtc();
 
@@ -285,6 +298,22 @@ class UpcomingEventInput {
 
   /// Optional maximum solar eclipse obscuration (0..1).
   final double? obscuration;
+
+  /// The computed night-sky event behind this input; display layers take the
+  /// localized name from it.
+  final CelestialEventItem? celestial;
+
+  /// Catalogue name and peak altitude of a space-station pass.
+  final String? satelliteName;
+  final double? maxElevationDeg;
+
+  /// Replaces [ReminderRuleSettings.eventLeadTime] for this event.
+  final Duration? leadTime;
+
+  /// True for a night-sky event that happens close to the Sun.
+  final bool nearSun;
+
+  bool get needsSolarSafety => kind.needsSolarSafety || nearSun;
 }
 
 /// All inputs required to evaluate reminder rules at a point in time.

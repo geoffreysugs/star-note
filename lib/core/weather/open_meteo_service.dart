@@ -311,6 +311,12 @@ class OpenMeteoService {
   static String siteKey(double latitudeDeg, double longitudeDeg) =>
       '${latitudeDeg.toStringAsFixed(2)}_${longitudeDeg.toStringAsFixed(2)}';
 
+  /// The stored forecast for a site, however old, without using the network.
+  Future<WeatherForecast?> cached({
+    required double latitudeDeg,
+    required double longitudeDeg,
+  }) => _safeLoadCache(siteKey(latitudeDeg, longitudeDeg));
+
   /// Fetches the forecast for ([latitudeDeg], [longitudeDeg]).
   ///
   /// Returns fresh cache when within [cacheTtl] and [forceRefresh] is false.

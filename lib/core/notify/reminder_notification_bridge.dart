@@ -2,6 +2,7 @@
 // while recording delivered IDs in `local.notify.delivered_v1` to avoid
 // duplicate notifications across refreshes and app restarts.
 
+import 'reminder_ids.dart';
 import 'reminder_models.dart';
 import 'reminder_store.dart';
 import 'system_notification_dispatcher.dart';
@@ -44,7 +45,17 @@ class ReminderNotificationBridge {
 
   Set<String> get deliveredIds => Set<String>.unmodifiable(_deliveredIds);
 
-  bool isDelivered(String id) => _deliveredIds.contains(id);
+  bool isDelivered(String id) => ReminderIds.contains(_deliveredIds, id);
+
+  /// Records notifications posted outside this bridge (Android alarms and the
+  /// background job) so they are not shown a second time.
+  Future<void> markDelivered(Iterable<String> ids) async {
+    final int before = _deliveredIds.length;
+    _deliveredIds.addAll(ids);
+    if (_deliveredIds.length != before) {
+      await _store.saveDeliveredIds(_deliveredIds);
+    }
+  }
 
   /// Loads persisted delivered notification IDs from [ReminderStore].
   Future<Set<String>> load() async {
@@ -82,11 +93,13 @@ class ReminderNotificationBridge {
         skippedDismissed++;
         continue;
       }
-      if (item.scheduledAtUtc.isAfter(now)) {
+      // Also skips an event that ended since the rules were last evaluated.
+      if (item.scheduledAtUtc.isAfter(now) ||
+          (item.windowEndUtc?.isBefore(now) ?? false)) {
         skippedNotDue++;
         continue;
       }
-      if (_deliveredIds.contains(item.id)) {
+      if (isDelivered(item.id)) {
         skippedAlreadyDelivered++;
         continue;
       }

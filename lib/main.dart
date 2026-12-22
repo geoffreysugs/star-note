@@ -36,6 +36,7 @@ import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
 import 'features/location/site_controller.dart';
 import 'features/notify/reminder_controller.dart';
+import 'features/notify/reminder_monitor.dart';
 import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
 import 'features/settings/update_controller.dart';
@@ -43,6 +44,9 @@ import 'features/solar/solar_controller.dart';
 import 'features/tonight/observing_prefs_controller.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'l10n/locale_resolution.dart';
+
+// Keeps the Android background entry point in the compiled app.
+export 'features/notify/reminder_background.dart' show reminderBackgroundMain;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -160,55 +164,40 @@ Future<void> main() async {
     userConfigStore: userFirebaseConfig,
     sessionOnly: userDb == null,
   );
-  final Directory? solarCacheDir = tileCacheDir != null
-      ? Directory(
-          '${tileCacheDir.parent.path}${Platform.pathSeparator}solar_cache',
-        )
-      : (storageDir == null
-            ? null
-            : Directory(
-                '${storageDir.path}${Platform.pathSeparator}solar_cache',
-              ));
-  final Directory? weatherCacheDir = tileCacheDir != null
-      ? Directory(
-          '${tileCacheDir.parent.path}${Platform.pathSeparator}weather_cache',
-        )
-      : (storageDir == null
-            ? null
-            : Directory(
-                '${storageDir.path}${Platform.pathSeparator}weather_cache',
-              ));
+  final Directory? solarCacheDir = AppStorage.cacheDirectory(
+    'solar_cache',
+    storageDir,
+    tileCacheDir,
+  );
+  final Directory? weatherCacheDir = AppStorage.cacheDirectory(
+    'weather_cache',
+    storageDir,
+    tileCacheDir,
+  );
   final OpenMeteoService weather = OpenMeteoService(
     forecastDays: 14,
     cacheStore: weatherCacheDir == null
         ? MemoryWeatherCacheStore()
         : FileWeatherCacheStore(weatherCacheDir),
   );
-  final Directory? satelliteCacheDir = tileCacheDir != null
-      ? Directory(
-          '${tileCacheDir.parent.path}${Platform.pathSeparator}satellite_cache',
-        )
-      : (storageDir == null
-            ? null
-            : Directory(
-                '${storageDir.path}${Platform.pathSeparator}satellite_cache',
-              ));
-  final SatelliteController satellites = SatelliteController(
-    service: CelesTrakService(
-      cacheStore: satelliteCacheDir == null
-          ? MemoryTleCacheStore()
-          : FileTleCacheStore(satelliteCacheDir),
-    ),
+  final Directory? satelliteCacheDir = AppStorage.cacheDirectory(
+    'satellite_cache',
+    storageDir,
+    tileCacheDir,
   );
-  final Directory? minorBodyCacheDir = tileCacheDir != null
-      ? Directory(
-          '${tileCacheDir.parent.path}${Platform.pathSeparator}mpc_cache',
-        )
-      : (storageDir == null
-            ? null
-            : Directory(
-                '${storageDir.path}${Platform.pathSeparator}mpc_cache',
-              ));
+  final CelesTrakService celesTrak = CelesTrakService(
+    cacheStore: satelliteCacheDir == null
+        ? MemoryTleCacheStore()
+        : FileTleCacheStore(satelliteCacheDir),
+  );
+  final SatelliteController satellites = SatelliteController(
+    service: celesTrak,
+  );
+  final Directory? minorBodyCacheDir = AppStorage.cacheDirectory(
+    'mpc_cache',
+    storageDir,
+    tileCacheDir,
+  );
   final MinorBodyController minorBodies = MinorBodyController(
     service: MpcService(
       cacheStore: minorBodyCacheDir == null
@@ -354,6 +343,14 @@ Future<void> main() async {
       accountController: account,
       syncController: sync,
       reminderController: reminders,
+      reminderMonitor: ReminderMonitor(
+        reminders: reminders,
+        sites: sites,
+        display: display,
+        weather: weather,
+        satellites: celesTrak,
+        scheduler: createReminderBackgroundScheduler(),
+      ),
       aiController: ai,
       satelliteController: satellites,
       minorBodyController: minorBodies,

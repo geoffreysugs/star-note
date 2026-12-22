@@ -154,6 +154,13 @@ class ReminderController extends ChangeNotifier {
     return true;
   }
 
+  /// Whether the system notification for [id] has already been posted.
+  bool isDelivered(String id) => _bridge.isDelivered(id);
+
+  /// See [ReminderNotificationBridge.markDelivered].
+  Future<void> markDelivered(Iterable<String> ids) =>
+      _bridge.markDelivered(ids);
+
   /// Dispatches due, non-dismissed, not-yet-delivered reminders through the
   /// configured [SystemNotificationDispatcher].
   ///

@@ -2,12 +2,14 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/events/celestial_events.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/notify/notify.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import '../events/events_format.dart';
 import '../location/site_controller.dart';
 import '../shell/app_shell.dart';
 import '../solar/solar_page.dart';
@@ -42,10 +44,10 @@ class ReminderCenterPage extends StatelessWidget {
   ) {
     final String title = _titleFor(l10n, item);
     final String? summary = _summaryFor(l10n, item, site);
-    final bool isSolarSafety = item.event?.kind.needsSolarSafety ?? false;
+    final bool isSolarSafety = item.event?.needsSolarSafety ?? false;
     final List<String> lines = <String>[
       ?summary,
-      if (isSolarSafety) l10n.remindersSolarSafetyLine,
+      if (isSolarSafety) _safetyLine(l10n, item.event!),
     ];
     return NotificationPayload(
       id: item.id,
@@ -416,7 +418,7 @@ class _ReminderRow extends StatelessWidget {
     final String scheduled = l10n.remindersScheduledAt(
       _formatTime(item.scheduledAtUtc, site),
     );
-    final bool isSolarEvent = item.event?.kind.needsSolarSafety ?? false;
+    final bool isSolarEvent = item.event?.needsSolarSafety ?? false;
 
     return Container(
       key: ValueKey<String>('reminder-row-${item.id}'),
@@ -481,10 +483,11 @@ class _ReminderRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          l10n.remindersSolarSafetyLine,
+                          _safetyLine(l10n, item.event!),
                           style: text.labelMedium?.copyWith(color: p.signal),
                         ),
-                        if (onOpenSolar != null) ...<Widget>[
+                        if (onOpenSolar != null &&
+                            item.event!.kind.needsSolarSafety) ...<Widget>[
                           const SizedBox(height: 4),
                           TextButton(
                             key: ValueKey<String>(
@@ -613,7 +616,26 @@ String _eventTitle(AppLocalizations l10n, UpcomingEventInput? event) {
       return event.transitBody == 'venus'
           ? l10n.remindersEventTransitVenus
           : l10n.remindersEventTransitMercury;
+    case ReminderEventKind.satellitePass:
+      return l10n.remindersEventStationPass(event.satelliteName ?? '');
+    case ReminderEventKind.meteorShower:
+    case ReminderEventKind.conjunction:
+    case ReminderEventKind.opposition:
+    case ReminderEventKind.elongation:
+    case ReminderEventKind.occultation:
+    case ReminderEventKind.lunarEclipse:
     case ReminderEventKind.other:
+      final CelestialEventItem? item = event.celestial;
+      if (item != null) {
+        final String name = EventsFormat.title(
+          item,
+          l10n,
+          Locale(l10n.localeName.split('_').first),
+        );
+        return event.kind == ReminderEventKind.meteorShower
+            ? l10n.remindersEventMeteorPeak(name)
+            : name;
+      }
       return event.title?.trim().isNotEmpty == true
           ? event.title!.trim()
           : l10n.remindersEventOther;
@@ -642,9 +664,20 @@ String? _summaryFor(
       if (start == null) {
         return null;
       }
-      return l10n.remindersEventStartsAt(_formatTime(start, site));
+      final double? elevation = item.event?.maxElevationDeg;
+      return elevation == null
+          ? l10n.remindersEventStartsAt(_formatTime(start, site))
+          : l10n.remindersEventPassSummary(
+              _formatTime(start, site),
+              elevation.round().toString(),
+            );
   }
 }
+
+String _safetyLine(AppLocalizations l10n, UpcomingEventInput event) =>
+    event.kind.needsSolarSafety
+    ? l10n.remindersSolarSafetyLine
+    : l10n.eventsSunSafetyWarning;
 
 String _formatTime(DateTime utc, ObservingSite? site) {
   final DateTime u = utc.toUtc();
