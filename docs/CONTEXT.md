@@ -86,7 +86,7 @@ Claude 審查 → docs/reviews/<日期>-<hash>.md（有問題 status: open）→
 - **待處理審查（status: open）**：無。
 - **待審 commit**：無（`c0b3832` 的意見已於 2026-12-22 修正，實機驗收併入 `T3.10`）。
 - **未上傳**：由自動接力腳本或使用者決定 push。
-- **最近一次驗證**：2026-12-22 `flutter analyze` 0 問題、`flutter test` 1693 項全過。
+- **最近一次驗證**：2026-12-22 `flutter analyze` 0 問題、`flutter test` 1697 項全過。
 - **手機版發布方式**（2026-12-22 使用者決定）：只給自己和學員，建一個 APK 直接安裝，不做正式簽章。
 - **已知問題**：無（夜空頁 `_TopPickChip` 360dp／145% 溢位已於 `T3.11` 修正）。
 - **手機版恢復開發**（2026-12-14 使用者決定）：Windows 與 Android 都做；APK 在 `C:\star`（純英文路徑 worktree）由 autopilot 健康檢查自動建置，B13 已解決（AGENTS.md 規則 14）。
