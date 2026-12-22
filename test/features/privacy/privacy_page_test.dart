@@ -181,6 +181,34 @@ void main() {
     },
   );
 
+  test('network notice names every data source the app downloads from', () {
+    for (final Locale locale in const <Locale>[
+      Locale('en'),
+      Locale('zh'),
+      Locale('zh', 'TW'),
+    ]) {
+      final AppLocalizations l10n = lookupAppLocalizations(locale);
+      for (final String body in <String>[
+        l10n.privacyNoticeNetworkBody,
+        l10n.privacyNoticeNetworkBodyLocal,
+      ]) {
+        for (final String source in const <String>[
+          'Open-Meteo',
+          'Nominatim',
+          'OpenStreetMap',
+          'NOAA',
+          'SDO',
+          'GONG',
+          'CelesTrak',
+          'Minor Planet Center',
+          'api.anthropic.com',
+        ]) {
+          expect(body, contains(source), reason: '$locale');
+        }
+      }
+    }
+  });
+
   testWidgets('PrivacyPage never mentions sync or sign-in while hidden', (
     WidgetTester tester,
   ) async {

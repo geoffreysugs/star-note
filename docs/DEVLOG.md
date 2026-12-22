@@ -2,6 +2,12 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — 處理審查 5f741af〔審查修正:Claude〕
+- **隱私說明**：「只有在使用對應功能時才會連線」的清單漏了 CelesTrak（衛星過境）、Minor Planet Center（彗星與小行星）與 GONG（太陽頁 Hα 影像）。有帳號、沒帳號兩個版本的中英文都補上，並加測試檢查每個資料來源都有寫到。
+- 7ec60c6、595a821 審查無問題；108 個新星名逐一和 Stellarium 原文對過，`catalog.sqlite` 與 `stars.json` 的中文名一致。
+- 審美檢查：只改一段文字，沒有版面或顏色變更。
+- 驗證：`flutter analyze` 0 問題、`flutter test` 1503 項全過。沒有改原生程式，未跑 Windows 建置。
+
 ## 2026-12-22 — T5.13 補亮星中文名
 - `names_zh.csv` 新增 108 顆恆星的星官名（V≤3 或屬於雙星／變星目錄者），來源為 Stellarium v26.3 中國星空文化（CC BY-SA 4.0），以 HIP 比對後簡轉繁；出處記在 `assets/data/ATTRIBUTION.md`。
 - 保留英文：Stellarium 沒有名稱的（如 Toliman、多數伴星），以及只有多個增星編號、無法判定主名的（Dalim、Keid）。
