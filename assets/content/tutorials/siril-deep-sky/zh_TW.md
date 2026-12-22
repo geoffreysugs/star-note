@@ -72,7 +72,7 @@ Siril 是免費、開放原始碼的天文影像處理軟體，Windows、macOS�
 1. 選單 **Image Processing** → **Color Calibration** → **Spectrophotometric Color Calibration**（SPCC）。舊版的 **Photometric Color Calibration** 也還在，兩者擇一。
 2. SPCC 需要選擇相機感光元件和濾鏡型號；清單裡找不到時，先用 Photometric Color Calibration。
 3. 影像沒有座標資訊時，Siril 會先做 plate solving。目標名稱、焦距、像素尺寸要填對，否則會解析失敗；原理和 ASTAP 相同，見 [ASTAP 入門](tutorial:astap-basics)。
-4. 校正完如果背景還是偏綠，選單 **Image Processing** → **Remove Green Noise**（SCNR），用預設值套用。
+4. 背景仍偏綠時，等拉伸完成後再用 **Image Processing** → **Remove Green Noise**（SCNR）套用預設值；這個工具是給非線性影像用的。
 
 ## 拉伸
 

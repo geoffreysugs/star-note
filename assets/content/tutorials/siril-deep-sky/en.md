@@ -72,7 +72,7 @@ This step makes star colours close to real. Siril plate-solves the image to iden
 1. Menu **Image Processing** → **Color Calibration** → **Spectrophotometric Color Calibration** (SPCC). The older **Photometric Color Calibration** is still available; use one or the other.
 2. SPCC asks for your sensor and filter model; if yours is not in the list, use Photometric Color Calibration for now.
 3. If the image has no coordinates yet, Siril plate-solves it first. The target name, focal length and pixel size must be correct or the solve fails; the principle is the same as ASTAP, see [Getting started with ASTAP](tutorial:astap-basics).
-4. If the background is still green afterwards, apply **Image Processing** → **Remove Green Noise** (SCNR) with the defaults.
+4. If the background is still green, apply **Image Processing** → **Remove Green Noise** (SCNR) with the defaults after stretching; the tool is meant for non-linear images.
 
 ## Stretch
 

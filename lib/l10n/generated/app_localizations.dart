@@ -5450,8 +5450,14 @@ abstract class AppLocalizations {
   /// Description for deep-sky objects in the How to photograph this panel.
   ///
   /// In en, this message translates to:
-  /// **'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril. Uses M42 as a worked example; adjust exposure and framing for this target\'s brightness and size.'**
+  /// **'Long-exposure deep-sky workflow: polar align, guide with PHD2, frame and sequence in N.I.N.A., then stack in Siril. Set exposure and framing for this target\'s brightness and size.'**
   String get targetDetailHowToImageDeepSky;
+
+  /// Description for the Sun in the How to photograph this panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit a certified full-aperture solar filter on the front of the telescope and cap the finder before anything else, then record in SharpCap, stack, and sharpen in ImPPG.'**
+  String get targetDetailHowToImageSolar;
 
   /// Description for planets and the Moon in the How to photograph this panel.
   ///

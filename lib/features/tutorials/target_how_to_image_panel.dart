@@ -79,6 +79,7 @@ class _TargetHowToImagePanelState extends State<TargetHowToImagePanel> {
       TargetImagingKind.m42Workflow => l10n.targetDetailHowToImageM42,
       TargetImagingKind.deepSky => l10n.targetDetailHowToImageDeepSky,
       TargetImagingKind.planetary => l10n.targetDetailHowToImagePlanetary,
+      TargetImagingKind.solar => l10n.targetDetailHowToImageSolar,
       TargetImagingKind.starSpectroscopy => l10n.targetDetailHowToImageStar,
     };
 

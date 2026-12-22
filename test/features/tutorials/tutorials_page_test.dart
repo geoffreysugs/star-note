@@ -68,7 +68,7 @@ Widget _wrapApp({
 }
 
 void main() {
-  testWidgets('TutorialsPage lists all 15 guides and filters cleanly', (
+  testWidgets('TutorialsPage lists all 22 guides and filters cleanly', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -76,7 +76,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('15 篇教學'), findsOneWidget);
+    expect(find.text('22 篇教學'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('tutorial-shortcut-m42-tonight')),
       findsOneWidget,
@@ -95,7 +95,7 @@ void main() {
     // Search narrows results.
     await tester.enterText(
       find.byKey(const ValueKey<String>('tutorials-search-field')),
-      'PHD2',
+      'PHD2 導星入門',
     );
     await tester.pumpAndSettle();
     expect(find.text('1 篇教學'), findsOneWidget);
@@ -104,12 +104,12 @@ void main() {
       findsOneWidget,
     );
 
-    // Clear restores all 15.
+    // Clear restores all 22.
     await tester.tap(
       find.byKey(const ValueKey<String>('tutorials-clear-filters')),
     );
     await tester.pumpAndSettle();
-    expect(find.text('15 篇教學'), findsOneWidget);
+    expect(find.text('22 篇教學'), findsOneWidget);
 
     // Software popup filter + reset to "All software".
     await tester.tap(
@@ -126,7 +126,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('全部軟體').last);
     await tester.pumpAndSettle();
-    expect(find.text('15 篇教學'), findsOneWidget);
+    expect(find.text('22 篇教學'), findsOneWidget);
   });
 
   testWidgets(
@@ -384,7 +384,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('查看：SharpCap 入門'), findsOneWidget);
+      expect(find.text('查看：今晚拍行星'), findsOneWidget);
       final Finder stackingButton = find.text('行星與月面疊圖：AutoStakkert! 與銳化');
       expect(stackingButton, findsOneWidget);
       expect(
@@ -413,7 +413,7 @@ void main() {
   );
 
   testWidgets(
-    'TargetHowToImagePanel clarifies M42 worked example for other deep-sky targets and fits 360dp @ 145%',
+    'TargetHowToImagePanel does not describe other deep-sky targets as M42 and fits 360dp @ 145%',
     (WidgetTester tester) async {
       const CatalogCandidate m31 = CatalogCandidate(
         id: 'dso:M31',
@@ -447,11 +447,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.textContaining('以 M42 為完整範例'), findsOneWidget);
-      expect(find.text('查看：今晚拍 M42'), findsOneWidget);
+      expect(find.textContaining('M42'), findsNothing);
+      expect(find.text('查看：N.I.N.A. 入門'), findsOneWidget);
       expect(
         find.byKey(
-          const ValueKey<String>('target-detail-supporting-nina-basics'),
+          const ValueKey<String>('target-detail-supporting-phd2-basics'),
         ),
         findsOneWidget,
       );
