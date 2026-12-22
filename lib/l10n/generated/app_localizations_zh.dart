@@ -6376,6 +6376,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get displayKeepAwakeNote =>
       '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12749,4 +12752,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get displayKeepAwakeNote =>
       '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
+
+  @override
+  String get journalStreakMilestoneReached => '已達成';
 }

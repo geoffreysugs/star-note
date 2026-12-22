@@ -6748,4 +6748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get displayKeepAwakeNote =>
       'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.';
+
+  @override
+  String get journalStreakMilestoneReached => 'Reached';
 }

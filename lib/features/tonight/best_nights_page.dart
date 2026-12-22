@@ -809,9 +809,14 @@ class _NightLedgerRow extends StatelessWidget {
               width: 96,
               child: Text(
                 entry.eveningDate.iso,
+                // The best night is also underlined, not only brass.
                 style: sn
                     .figures(size: 12)
-                    .copyWith(color: selected || isBest ? p.accent : p.text),
+                    .copyWith(
+                      color: selected || isBest ? p.accent : p.text,
+                      decoration: isBest ? TextDecoration.underline : null,
+                      decorationColor: p.accent,
+                    ),
               ),
             ),
             Expanded(

@@ -11624,6 +11624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.'**
   String get displayKeepAwakeNote;
+
+  /// Screen reader label of the tick on a reached solar streak milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get journalStreakMilestoneReached;
 }
 
 class _AppLocalizationsDelegate

@@ -9166,5 +9166,9 @@
   "displayKeepAwakeNote": "While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.",
   "@displayKeepAwakeNote": {
     "description": "Display page: what the switch does, including battery use"
+  },
+  "journalStreakMilestoneReached": "Reached",
+  "@journalStreakMilestoneReached": {
+    "description": "Screen reader label of the tick on a reached solar streak milestone"
   }
 }

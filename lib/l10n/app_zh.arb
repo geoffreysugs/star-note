@@ -1915,5 +1915,6 @@
   "journalTidyRetry": "再試一次",
   "journalTidyNewNumbers": "這些數字原文沒有：{numbers}",
   "displayKeepAwakeTitle": "紅光模式時螢幕不熄滅",
-  "displayKeepAwakeNote": "紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。"
+  "displayKeepAwakeNote": "紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。",
+  "journalStreakMilestoneReached": "已達成"
 }

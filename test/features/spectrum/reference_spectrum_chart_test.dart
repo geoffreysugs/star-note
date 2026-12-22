@@ -50,6 +50,63 @@ Future<void> _assertPureRedBoundary(
 }
 
 void main() {
+  testWidgets('absorption markers are dashed, emission markers solid', (
+    WidgetTester tester,
+  ) async {
+    Future<List<double>> markerLengths(SpectralReferenceProfile profile) async {
+      await tester.pumpWidget(
+        StarNoteApp(
+          home: Scaffold(
+            body: ReferenceSpectrumChart(
+              profile: profile,
+              compact: true,
+              showLegend: false,
+              highResolution: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final Finder canvas = find
+          .descendant(
+            of: find.byType(ReferenceSpectrumChart),
+            matching: find.byType(CustomPaint),
+          )
+          .first;
+      final TestRecordingCanvas recording = TestRecordingCanvas();
+      tester
+          .widget<CustomPaint>(canvas)
+          .painter!
+          .paint(recording, tester.getSize(canvas));
+      // Vertical lines inside the plot are the line markers in compact mode.
+      return <double>[
+        for (final RecordedInvocation call in recording.invocations)
+          if (call.invocation.memberName == #drawLine)
+            if (call.invocation.positionalArguments
+                case [final Offset from, final Offset to, ...]
+                when from.dx == to.dx)
+              to.dy - from.dy,
+      ];
+    }
+
+    final List<double> absorption = await markerLengths(
+      SpectralLines.referenceProfile(
+        category: SpectralTargetCategory.obafgkmTour,
+        spectralClass: SpectralClass.a,
+      ),
+    );
+    expect(absorption, isNotEmpty);
+    expect(absorption, everyElement(lessThanOrEqualTo(4)));
+
+    final List<double> emission = await markerLengths(
+      SpectralLines.referenceProfile(
+        category: SpectralTargetCategory.planetaryNebula,
+      ),
+    );
+    expect(emission, isNotEmpty);
+    expect(emission, everyElement(greaterThan(4)));
+  });
+
   group('SpectrumCurveSampler', () {
     test('Planck continuum slopes blue for O stars and red for M stars', () {
       final SampledSpectrumCurve oCurve = SpectrumCurveSampler.sample(

@@ -447,13 +447,33 @@ class _StreakSection extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(AppTheme.radius),
                   ),
-                  child: Text(
-                    l10n.journalStreakMilestoneItem(m),
-                    style: sn
-                        .figures(size: 12)
-                        .copyWith(
-                          color: solar.longestDays >= m ? p.accent : p.muted,
+                  // Reached is also a tick: on paper the two colours are
+                  // alike to a colour-blind reader.
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      if (solar.longestDays >= m) ...<Widget>[
+                        Icon(
+                          Icons.check,
+                          size: 14,
+                          color: p.accent,
+                          semanticLabel: l10n.journalStreakMilestoneReached,
                         ),
+                        const SizedBox(width: 4),
+                      ],
+                      Flexible(
+                        child: Text(
+                          l10n.journalStreakMilestoneItem(m),
+                          style: sn
+                              .figures(size: 12)
+                              .copyWith(
+                                color: solar.longestDays >= m
+                                    ? p.accent
+                                    : p.muted,
+                              ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
             ],
