@@ -10946,6 +10946,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBodyLocal;
+
+  /// Tooltip of the observing date button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get tonightPickDate;
+
+  /// Button that limits the plan to part of the night.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing hours'**
+  String get tonightRangeButton;
+
+  /// The active custom time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Observing hours {range}'**
+  String tonightRangeActive(String range);
+
+  /// Clears the custom time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the whole night'**
+  String get tonightRangeClear;
+
+  /// Explains the time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this part of the night is scored and scheduled. It may cross midnight.'**
+  String get rangeDialogHelp;
+
+  /// Time range start field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start (HH:MM)'**
+  String get rangeDialogStart;
+
+  /// Time range end field.
+  ///
+  /// In en, this message translates to:
+  /// **'End (HH:MM)'**
+  String get rangeDialogEnd;
+
+  /// Invalid time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter times such as 20:00. The end must be at least 30 minutes after the start, without passing noon.'**
+  String get rangeDialogInvalid;
+
+  /// Applies the time range.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get rangeDialogApply;
+
+  /// Time range entirely in daylight.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun is up during all of these hours, so no night targets are listed. Choose a later time, or use the Sun page for daytime observing.'**
+  String get rangeStatusDaylight;
+
+  /// Time range outside the darkest period.
+  ///
+  /// In en, this message translates to:
+  /// **'The sky is not fully dark during these hours. Only the brighter targets are worth trying.'**
+  String get rangeStatusTwilight;
+
+  /// Time range removed by daylight saving.
+  ///
+  /// In en, this message translates to:
+  /// **'The clocks change that night and these hours do not exist. The whole night is shown.'**
+  String get rangeStatusSkipped;
+
+  /// Control for how many targets are listed.
+  ///
+  /// In en, this message translates to:
+  /// **'List length'**
+  String get tonightListLimit;
+
+  /// No list length limit.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tonightListLimitAll;
+
+  /// Target count when the list is cut short.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} targets'**
+  String tonightTargetCountLimited(int shown, int total);
+
+  /// Marks a sky brightness the user entered.
+  ///
+  /// In en, this message translates to:
+  /// **'set by you'**
+  String get tonightSkyManual;
+
+  /// Site editor section.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution'**
+  String get siteSkyTitle;
+
+  /// Explains the sky brightness setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic uses the light-pollution map. Set your own if you know this sky better.'**
+  String get siteSkyHelp;
+
+  /// Use the atlas value.
+  ///
+  /// In en, this message translates to:
+  /// **'Use automatic'**
+  String get siteSkyAuto;
+
+  /// Set a Bortle class.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle class'**
+  String get siteSkyBortle;
+
+  /// Set a sky quality meter reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter reading'**
+  String get siteSkySqm;
+
+  /// Sky brightness field.
+  ///
+  /// In en, this message translates to:
+  /// **'mag/arcsec² (larger is darker)'**
+  String get siteSkySqmField;
+
+  /// Invalid sky brightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 10 and 23, for example 21.3.'**
+  String get siteSkySqmError;
+
+  /// A named target cannot be opened without a site.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an observing location to open {target}.'**
+  String nlpTargetNoSite(String target);
+
+  /// A named target is not catalogued.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} is not in the list. Star Note lists deep-sky objects down to magnitude 12, bright stars, planets, and double and variable stars.'**
+  String nlpTargetNotListed(String target);
+
+  /// A named target never rises.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} is not in the list: it stays below the horizon here during the hours planned.'**
+  String nlpTargetBelowHorizon(String target);
 }
 
 class _AppLocalizationsDelegate

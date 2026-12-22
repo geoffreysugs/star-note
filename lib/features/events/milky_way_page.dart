@@ -56,7 +56,9 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
 
   DateTime get _nowUtc => (widget.now ?? DateTime.now()).toUtc();
   SkyBrightness? get _effectiveSkyBrightness =>
-      widget.skyBrightness ?? _loadedSkyBrightness;
+      widget.skyBrightness ??
+      _sites?.value.selected?.skyOverride ??
+      _loadedSkyBrightness;
 
   @override
   void didChangeDependencies() {
@@ -103,7 +105,9 @@ class _MilkyWayPageState extends State<MilkyWayPage> {
       TimeZoneRules.isKnown(site.timeZoneId) ? site.timeZoneId : 'Etc/UTC';
 
   String _siteSkyKey(ObservingSite site) =>
-      '${site.id}:${site.latitudeDeg.toStringAsFixed(5)}:${site.longitudeDeg.toStringAsFixed(5)}';
+      '${site.id}:${site.latitudeDeg.toStringAsFixed(5)}:'
+      '${site.longitudeDeg.toStringAsFixed(5)}:'
+      '${site.skyOverride?.userStorage}';
 
   Future<void> _loadSkyBrightness(ObservingSite site, int generation) async {
     SkyBrightness? loaded;

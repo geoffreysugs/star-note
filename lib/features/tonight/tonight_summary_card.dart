@@ -74,8 +74,11 @@ class TonightSummaryCard extends StatelessWidget {
         : _moonRiseSetText(plan.moon, tz);
 
     final String skyPrimary = l10n.tonightSkyBortle(plan.darkSky.bortle);
-    final String skySub =
+    final String measured =
         '${plan.darkSky.mpsas.toStringAsFixed(1)} mag/arcsec²';
+    final String skySub = plan.site.skyOverride == null
+        ? measured
+        : '$measured · ${l10n.tonightSkyManual}';
 
     // Show up to 5 top scheduled (or visible) tracks on the overview timeline.
     final List<PlannedTarget> timelineTargets = _timelineTargets(plan);

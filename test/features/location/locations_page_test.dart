@@ -209,6 +209,10 @@ void main() {
 
     await tester.enterText(field(SiteField.timeZone), ' Asia/Tokyo ');
     await tester.pump();
+    await tester.ensureVisible(
+      find.text('Asia/Tokyo  UTC+09:00', skipOffstage: false),
+    );
+    await tester.pump();
     expect(find.text('Asia/Tokyo  UTC+09:00'), findsOneWidget);
     await tapVisible(tester, find.widgetWithText(FilledButton, 'Save'));
     final ObservingSite saved = store.book.sites.single;

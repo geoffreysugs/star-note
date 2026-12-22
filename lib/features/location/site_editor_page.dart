@@ -10,6 +10,7 @@ import '../../core/geo/observing_site.dart';
 import '../../core/geo/place_search.dart';
 import '../../core/geo/time_zone_grid.dart';
 import '../../core/geo/time_zone_rules.dart';
+import '../../core/sky/sky_brightness.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
@@ -46,6 +47,11 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
   late bool _manual;
   HorizonProfile? _horizon;
 
+  /// Atlas (automatic), a Bortle class or a meter reading.
+  late SkyBrightnessSource _skySource;
+  late int _bortle;
+  late final TextEditingController _sqm;
+
   TimeZoneGrid? _grid;
   bool _gridRequested = false;
 
@@ -73,6 +79,12 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     _scroll = ScrollController();
     _manual = s?.timeZoneManual ?? false;
     _horizon = s?.horizon;
+    final SkyBrightness? sky = s?.skyOverride;
+    _skySource = sky?.source ?? SkyBrightnessSource.atlas;
+    _bortle = sky?.bortle ?? 4;
+    _sqm = TextEditingController(
+      text: sky?.source == SkyBrightnessSource.userSqm ? '${sky!.mpsas}' : '',
+    );
   }
 
   @override
@@ -98,11 +110,17 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       _lon,
       _elev,
       _zone,
+      _sqm,
     ]) {
       c.dispose();
     }
     _scroll.dispose();
     super.dispose();
+  }
+
+  double? get _sqmValue {
+    final double? v = double.tryParse(_sqm.text.trim().replaceAll(',', '.'));
+    return v != null && v > 10 && v < 23 ? v : null;
   }
 
   double? get _latValue => CoordinateInput.latitude(_lat.text);
@@ -367,6 +385,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _showErrors = true);
     final Map<SiteField, String> errors = _errors(l10n);
+    if (_skySource == SkyBrightnessSource.userSqm && _sqmValue == null) {
+      return;
+    }
     if (errors.isNotEmpty) {
       if (_scroll.hasClients &&
           errors.keys.any((SiteField f) => f != SiteField.timeZone)) {
@@ -391,6 +412,11 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
       timeZoneId: _zoneValue!,
       timeZoneManual: _manual,
       horizon: _horizon,
+      skyOverride: switch (_skySource) {
+        SkyBrightnessSource.atlas => null,
+        SkyBrightnessSource.userBortle => SkyBrightness.fromBortle(_bortle),
+        SkyBrightnessSource.userSqm => SkyBrightness.fromSqm(_sqmValue!),
+      },
     );
     try {
       await sites.put(site);
@@ -677,6 +703,90 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
                 HorizonProfilePreview(
                   key: const ValueKey<String>('siteHorizonPreview'),
                   profile: _horizon!,
+                ),
+              ],
+              const SizedBox(height: 16),
+              Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
+              const SizedBox(height: 16),
+              Text(l10n.siteSkyTitle, style: text.labelMedium),
+              const SizedBox(height: 2),
+              Text(l10n.siteSkyHelp, style: text.bodySmall),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: <Widget>[
+                  for (final (
+                        SkyBrightnessSource source,
+                        String key,
+                        String label,
+                      )
+                      in <(SkyBrightnessSource, String, String)>[
+                        (
+                          SkyBrightnessSource.atlas,
+                          'sky-auto',
+                          l10n.siteSkyAuto,
+                        ),
+                        (
+                          SkyBrightnessSource.userBortle,
+                          'sky-bortle',
+                          l10n.siteSkyBortle,
+                        ),
+                        (
+                          SkyBrightnessSource.userSqm,
+                          'sky-sqm',
+                          l10n.siteSkySqm,
+                        ),
+                      ])
+                    ChoiceChip(
+                      key: ValueKey<String>(key),
+                      label: Text(label),
+                      selected: _skySource == source,
+                      showCheckmark: false,
+                      side: BorderSide(
+                        color: _skySource == source ? p.accent : p.rule,
+                      ),
+                      onSelected: (_) => setState(() => _skySource = source),
+                    ),
+                ],
+              ),
+              if (_skySource == SkyBrightnessSource.userBortle) ...<Widget>[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: <Widget>[
+                    for (int n = 1; n <= 9; n++)
+                      ChoiceChip(
+                        key: ValueKey<String>('sky-bortle-$n'),
+                        label: Text(l10n.tonightSkyBortle(n)),
+                        selected: _bortle == n,
+                        showCheckmark: false,
+                        side: BorderSide(
+                          color: _bortle == n ? p.accent : p.rule,
+                        ),
+                        onSelected: (_) => setState(() => _bortle = n),
+                      ),
+                  ],
+                ),
+              ],
+              if (_skySource == SkyBrightnessSource.userSqm) ...<Widget>[
+                const SizedBox(height: 8),
+                TextField(
+                  key: const ValueKey<String>('sky-sqm-field'),
+                  controller: _sqm,
+                  style: sn.figures(),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: l10n.siteSkySqmField,
+                    errorText: _showErrors && _sqmValue == null
+                        ? l10n.siteSkySqmError
+                        : null,
+                    errorMaxLines: 2,
+                  ),
+                  onChanged: (_) => setState(() {}),
                 ),
               ],
               const SizedBox(height: 20),

@@ -17,6 +17,8 @@ import '../solar/solar_controller.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_controller.dart';
 import '../spectrum/spectrum_page.dart';
+import 'named_target.dart';
+import 'target_detail_page.dart';
 import 'tonight_controller.dart';
 import 'tonight_format.dart';
 
@@ -50,6 +52,9 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
   int _generation = 0;
   ResolvedObservingQuery? _lastResult;
   bool _pendingSiteConfirmed = false;
+
+  /// Why the named target could not be opened.
+  String? _targetProblem;
 
   @override
   void dispose() {
@@ -99,6 +104,7 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
       _resolving = true;
       _lastResult = null;
       _pendingSiteConfirmed = false;
+      _targetProblem = null;
     });
 
     final ResolvedObservingQuery result = await widget.service.resolve(
@@ -176,6 +182,60 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
       _lastResult = result;
       _pendingSiteConfirmed = false;
     });
+
+    // With a place still waiting for confirmation, open the target after it.
+    if (!hasPendingNominatimSite) {
+      await _openNamedTarget(parsed, navigator);
+    }
+  }
+
+  /// Opens the detail page of a target named in the query, or says why not.
+  Future<void> _openNamedTarget(
+    ParsedObservingQuery parsed,
+    NavigatorState navigator,
+  ) async {
+    final String? name = parsed.targetHint?.trim();
+    if (name == null ||
+        name.isEmpty ||
+        parsed.module == ObservingModuleIntent.solar ||
+        parsed.module == ObservingModuleIntent.spectrum) {
+      return;
+    }
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ObservingSite? site = LocationScope.of(context).sites.value.selected;
+    final int gen = _generation;
+    final TonightController controller = widget.tonightController;
+    if (site == null) {
+      setState(() => _targetProblem = l10n.nlpTargetNoSite(name));
+      return;
+    }
+    final TonightPlan? plan = await controller.whenSettled();
+    if (!navigator.mounted || gen != _generation || plan == null) {
+      return;
+    }
+    final PlannedTarget? target = findNamedTarget(plan.targets, name);
+    if (target != null) {
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (BuildContext _) =>
+                TargetDetailPage(target: target, plan: plan, now: widget.now),
+          ),
+        ),
+      );
+      return;
+    }
+    final bool catalogued = await controller.isCatalogued(name);
+    if (!mounted || gen != _generation) {
+      return;
+    }
+    setState(
+      () => _targetProblem = plan.rangeStatus == RangeStatus.daylight
+          ? l10n.rangeStatusDaylight
+          : catalogued
+          ? l10n.nlpTargetBelowHorizon(name)
+          : l10n.nlpTargetNotListed(name),
+    );
   }
 
   void _navigateToSection(
@@ -217,6 +277,10 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     setState(() {
       _pendingSiteConfirmed = true;
     });
+    await _openNamedTarget(result.parsed, navigator);
+    if (!mounted || gen != _generation) {
+      return;
+    }
 
     final ObservingModuleIntent? module = result.parsed.module;
     if (module == ObservingModuleIntent.solar) {
@@ -230,6 +294,7 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
     _generation++;
     _textController.clear();
     setState(() {
+      _targetProblem = null;
       _resolving = false;
       _lastResult = null;
       _pendingSiteConfirmed = false;
@@ -388,9 +453,19 @@ class _NaturalQueryBarState extends State<NaturalQueryBar> {
                   ? null
                   : () => unawaited(_confirmNominatimSite()),
               onDismiss: () => setState(() {
+                _targetProblem = null;
                 _lastResult = null;
                 _pendingSiteConfirmed = false;
               }),
+            ),
+          ),
+        if (_targetProblem != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              _targetProblem!,
+              key: const ValueKey<String>('nlp-query-target-problem'),
+              style: text.labelMedium?.copyWith(color: p.signal),
             ),
           ),
       ],

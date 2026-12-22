@@ -72,6 +72,10 @@ class UserSites extends Table {
   /// Optional JSON-encoded [HorizonProfile] (azimuth → obstruction altitude).
   TextColumn get horizonJson => text().nullable()();
 
+  /// Sky brightness set by the user (`bortle:4`, `sqm:21.3`); null uses the
+  /// light-pollution atlas.
+  TextColumn get skyOverride => text().nullable()();
+
   IntColumn get sortOrder => integer().withDefault(const Constant<int>(0))();
 
   /// Last modification timestamp in UTC epoch milliseconds.
@@ -271,7 +275,7 @@ class UserDatabase extends _$UserDatabase {
   static const String fileName = 'user.sqlite';
 
   /// Current schema version stored in `PRAGMA user_version`.
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   /// Primary key of the singleton display settings record.
   static const String defaultDisplayId = 'default';
@@ -310,6 +314,9 @@ class UserDatabase extends _$UserDatabase {
         }
         if (from < 3) {
           await m.addColumn(userSites, userSites.horizonJson);
+        }
+        if (from < 4) {
+          await m.addColumn(userSites, userSites.skyOverride);
         }
       }
       if (from < 2) {
