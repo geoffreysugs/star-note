@@ -64,7 +64,7 @@ Claude 審查 → docs/reviews/<日期>-<hash>.md（有問題 status: open）→
 - **git push**：AI 不自己 push。對話結束時提醒使用者還有幾個 commit 沒上傳；只有使用者在對話中明確說「push」時才執行 `git push origin main`（一般 push，絕不 `--force`）。
 - 使用者常不在電腦前：回報要**短、先講結論**，需要使用者做的事單獨列出。
 
-## 5. 環境（桌機）
+## 5. 環境（桌機；2026-12-22 起開發改在筆電，路徑與工具位置以筆電實際為準）
 - 專案：`C:\Users\蘇靖飛\Desktop\STAR NOTE`（git main，遠端 `geoffreysugs/star-note`，私人）
 - Windows 10 Home、Pentium G5400（2 核，建置偏慢：Windows 建置約 80 秒、全部測試約 35 秒）、24 GB RAM
 - Flutter 3.50.2 / Dart 3.14.2（`C:\dev\flutter`）；VS 2022 C++；Python 3.13 + `tool\.venv`（skyfield、numpy、fonttools、brotli）
