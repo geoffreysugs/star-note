@@ -6369,6 +6369,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12735,4 +12742,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get displayKeepAwakeTitle => '紅光模式時螢幕不熄滅';
+
+  @override
+  String get displayKeepAwakeNote =>
+      '紅光模式開著、而且 Star Note 在畫面上時，手機螢幕不會自己關掉。這樣比較耗電，不看的時候請按電源鍵鎖定，或離開紅光模式。';
 }

@@ -9158,5 +9158,13 @@
         "type": "String"
       }
     }
+  },
+  "displayKeepAwakeTitle": "Keep screen on in red light",
+  "@displayKeepAwakeTitle": {
+    "description": "Display page: switch title"
+  },
+  "displayKeepAwakeNote": "While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.",
+  "@displayKeepAwakeNote": {
+    "description": "Display page: what the switch does, including battery use"
   }
 }

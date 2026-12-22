@@ -6741,4 +6741,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return 'These numbers are not in your note: $numbers';
   }
+
+  @override
+  String get displayKeepAwakeTitle => 'Keep screen on in red light';
+
+  @override
+  String get displayKeepAwakeNote =>
+      'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.';
 }

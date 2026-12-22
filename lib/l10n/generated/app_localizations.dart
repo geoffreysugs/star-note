@@ -11612,6 +11612,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These numbers are not in your note: {numbers}'**
   String journalTidyNewNumbers(String numbers);
+
+  /// Display page: switch title
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen on in red light'**
+  String get displayKeepAwakeTitle;
+
+  /// Display page: what the switch does, including battery use
+  ///
+  /// In en, this message translates to:
+  /// **'While red light is on and Star Note is in front, the screen does not turn off by itself. This uses more battery, so lock the phone or leave red light when you are done.'**
+  String get displayKeepAwakeNote;
 }
 
 class _AppLocalizationsDelegate

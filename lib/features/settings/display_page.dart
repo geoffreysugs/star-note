@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/sensors/screen_keep_awake.dart';
 import '../../core/settings/display_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
@@ -13,6 +14,7 @@ import '../ai/ai_settings_page.dart';
 import '../privacy/privacy_controller.dart';
 import '../privacy/privacy_page.dart';
 import 'display_controller.dart';
+import 'screen_wake_controller.dart';
 import 'update_widgets.dart';
 
 /// Display preferences screen: night / paper / red-light appearance,
@@ -30,6 +32,9 @@ class DisplayPage extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme tt = Theme.of(context).textTheme;
 
+    final ScreenWakeController? wake = ScreenKeepAwake.isSupported
+        ? ScreenWakeScope.maybeOf(context)
+        : null;
     final AccountController? account = AccountScope.showsEntries(context)
         ? AccountScope.maybeOf(context)
         : null;
@@ -116,6 +121,10 @@ class DisplayPage extends StatelessWidget {
                         onChanged: (double value) =>
                             unawaited(controller.setRedBrightness(value)),
                       ),
+                    ],
+                    if (wake != null) ...<Widget>[
+                      const SizedBox(height: 16),
+                      _KeepAwakePanel(controller: wake),
                     ],
                     const SizedBox(height: 24),
                     _SectionHeading(label: l10n.displayTextSizeHeading),
@@ -432,6 +441,51 @@ class DisplayPage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Android only: whether red-light mode keeps the screen on.
+class _KeepAwakePanel extends StatelessWidget {
+  const _KeepAwakePanel({required this.controller});
+
+  final ScreenWakeController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border.all(color: p.rule),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTheme.radius)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(l10n.displayKeepAwakeTitle, style: tt.titleSmall),
+                ),
+                const SizedBox(width: 12),
+                Switch(
+                  key: const ValueKey<String>('display-keep-awake-switch'),
+                  value: controller.keepAwakeInRedMode,
+                  onChanged: (bool value) =>
+                      unawaited(controller.setKeepAwakeInRedMode(value)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(l10n.displayKeepAwakeNote, style: tt.bodySmall),
+          ],
+        ),
+      ),
     );
   }
 }
