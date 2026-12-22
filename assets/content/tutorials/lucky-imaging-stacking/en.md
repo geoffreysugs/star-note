@@ -32,14 +32,14 @@ This step decides how many frames go into the stack. Fewer frames give sharper d
 
 After analysis a quality graph appears:
 
-- **Grey line**: all frames sorted from best to worst. The best frames are on the left.
-- **Green line**: quality in recording order. It shows when the seeing was better or a cloud passed.
+- **Jagged line**: quality in recording order. It shows when the seeing was better or a cloud passed.
+- **Green line**: all frames sorted from best to worst. The best frames are on the left.
 
 How to judge it:
 
-- Grey line flat at first and dropping only near the end: good seeing, stack 30–50%.
-- Grey line sloping down from the start: average seeing, stack 10–20%.
-- Grey line steep and green line jumping up and down: poor seeing, stack only 5–10%, or set a fixed number of **Frames**, around 200–500.
+- Green line flat at first and dropping only near the end: good seeing, stack 30–50%.
+- Green line sloping down from the start: average seeing, stack 10–20%.
+- Green line steep and the other line jumping up and down: poor seeing, stack only 5–10%, or set a fixed number of **Frames**, around 200–500.
 
 Enter the percentage in **Frame percentage to stack** under **Stack Options**. You can enter several values (for example 10, 25 and 50); AS! writes a separate result for each, so you can compare them afterwards.
 

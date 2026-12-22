@@ -189,7 +189,7 @@
           "title": { "zh_TW": "ImPPG 官方網頁（英文）", "en": "ImPPG official page" }
         }
       ],
-      "updated": "2026-12-13",
+      "updated": "2026-12-22",
       "solar": true
     },
     {
@@ -338,7 +338,7 @@
       "category": "spectroscopy",
       "level": "beginner",
       "estimatedMinutes": 40,
-      "software": [],
+      "software": [ { "name": "RSpec", "version": "2.3" } ],
       "requires": [],
       "links": [
         {
@@ -375,6 +375,136 @@
           "title": { "zh_TW": "Stellarium 使用手冊（英文）", "en": "Stellarium user guide" }
         }
       ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "phd2-tuning",
+      "title": { "zh_TW": "PHD2 進階：判讀曲線與調校", "en": "Advanced PHD2: reading the graph and tuning" },
+      "summary": {
+        "zh_TW": "從曲線和導星助手找出限制，調演算法參數，再用記錄檔確認。",
+        "en": "Find the limiting factor from the graph and Guiding Assistant, tune the algorithms, and confirm from the log."
+      },
+      "category": "guiding",
+      "level": "advanced",
+      "estimatedMinutes": 40,
+      "software": [ { "name": "PHD2", "version": "2.6.14" } ],
+      "requires": ["phd2-basics"],
+      "links": [
+        { "url": "https://openphdguiding.org/manual/",
+          "title": { "zh_TW": "PHD2 使用手冊（英文）", "en": "PHD2 user manual" } },
+        { "url": "https://openphdguiding.org/changelog/",
+          "title": { "zh_TW": "PHD2 更新紀錄（英文）", "en": "PHD2 changelog" } }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "nina-night-automation",
+      "title": { "zh_TW": "N.I.N.A. 進階：整晚自動拍攝", "en": "Advanced N.I.N.A.: a whole night unattended" },
+      "summary": {
+        "zh_TW": "用 Advanced Sequencer 排整晚流程：解析重試、自動對焦、中天翻轉、收工停放。",
+        "en": "Build a whole-night run in the Advanced Sequencer: solve retries, autofocus, meridian flip and parking."
+      },
+      "category": "automation",
+      "level": "advanced",
+      "estimatedMinutes": 50,
+      "software": [ { "name": "N.I.N.A.", "version": "3.2" } ],
+      "requires": ["nina-basics", "phd2-basics", "astap-basics"],
+      "links": [
+        { "url": "https://nighttime-imaging.eu/docs/master/site/",
+          "title": { "zh_TW": "N.I.N.A. 使用手冊（英文）", "en": "N.I.N.A. user documentation" } }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "siril-advanced",
+      "title": { "zh_TW": "Siril 進階：背景、色彩與拉伸", "en": "Advanced Siril: background, colour and stretching" },
+      "summary": {
+        "zh_TW": "挑片、去背景梯度、SPCC 校色、降噪、分次拉伸和星點處理。",
+        "en": "Frame selection, gradient removal, SPCC, noise reduction, staged stretching and star handling."
+      },
+      "category": "deep-sky-processing",
+      "level": "advanced",
+      "estimatedMinutes": 60,
+      "software": [ { "name": "Siril", "version": "1.4.6" } ],
+      "requires": ["siril-deep-sky"],
+      "links": [
+        { "url": "https://siril.readthedocs.io/en/stable/",
+          "title": { "zh_TW": "Siril 使用手冊（英文）", "en": "Siril documentation" } },
+        { "url": "https://siril.org/download/",
+          "title": { "zh_TW": "Siril 官方下載頁", "en": "Siril official downloads" } }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "planetary-tuning",
+      "title": { "zh_TW": "行星後製進階：疊圖與銳化調校", "en": "Advanced planetary processing: tuning stacks and sharpening" },
+      "summary": {
+        "zh_TW": "用對照實驗決定疊圖張數、對齊點和 RegiStax 小波設定。",
+        "en": "Use controlled comparisons to set frame count, alignment points and RegiStax wavelets."
+      },
+      "category": "planetary-processing",
+      "level": "advanced",
+      "estimatedMinutes": 40,
+      "software": [ { "name": "AutoStakkert!", "version": "4.0.11" }, { "name": "RegiStax", "version": "6.1.0.8" } ],
+      "requires": ["lucky-imaging-stacking"],
+      "links": [
+        { "url": "https://www.autostakkert.com/wp/guides/",
+          "title": { "zh_TW": "AutoStakkert! 官方指南（英文）", "en": "AutoStakkert! official guides" } },
+        { "url": "https://www.astronomie.be/registax/",
+          "title": { "zh_TW": "RegiStax 官方網頁（英文）", "en": "RegiStax official page" } }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "planet-tonight",
+      "title": { "zh_TW": "今晚拍行星", "en": "Shooting a planet tonight" },
+      "summary": {
+        "zh_TW": "一個完整的行星之夜：選時間、架設降溫、錄影、疊圖、銳化。",
+        "en": "One complete planetary night: timing, cool-down, recording, stacking and sharpening."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 20,
+      "software": [],
+      "requires": ["sharpcap-basics", "lucky-imaging-stacking"],
+      "links": [],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "sun-today",
+      "title": { "zh_TW": "今天拍太陽", "en": "Imaging the Sun today" },
+      "summary": {
+        "zh_TW": "先確認全口徑太陽濾鏡，再依序對準、錄影、疊圖和 ImPPG 銳化。",
+        "en": "Check the full-aperture solar filter first, then point, record, stack and sharpen in ImPPG."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 20,
+      "software": [],
+      "requires": ["solar-safety", "sharpcap-basics", "lucky-imaging-stacking", "imppg-solar"],
+      "links": [],
+      "updated": "2026-12-22",
+      "solar": true
+    },
+    {
+      "id": "star-spectrum-tonight",
+      "title": { "zh_TW": "今晚拍恆星光譜", "en": "Recording a star spectrum tonight" },
+      "summary": {
+        "zh_TW": "一個完整的光譜之夜：選星、對焦、拍攝與暗場、校正和認譜線。",
+        "en": "One complete spectroscopy night: choose stars, focus, record with darks, calibrate and identify lines."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 20,
+      "software": [],
+      "requires": ["sharpcap-basics", "bass-spectroscopy"],
+      "links": [],
       "updated": "2026-12-22",
       "solar": false
     }

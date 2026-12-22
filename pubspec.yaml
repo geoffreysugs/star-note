@@ -77,6 +77,13 @@ flutter:
     - assets/content/tutorials/imppg-solar/
     - assets/content/tutorials/rspec-basics/
     - assets/content/tutorials/stellarium-observing-list/
+    - assets/content/tutorials/phd2-tuning/
+    - assets/content/tutorials/nina-night-automation/
+    - assets/content/tutorials/siril-advanced/
+    - assets/content/tutorials/planetary-tuning/
+    - assets/content/tutorials/planet-tonight/
+    - assets/content/tutorials/sun-today/
+    - assets/content/tutorials/star-spectrum-tonight/
     # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
     - assets/geo/timezones.bin
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:star_note/core/astro/types.dart';
 import 'package:star_note/core/content/tutorial.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/features/tutorials/tutorial_markdown.dart';
@@ -218,7 +219,31 @@ line B
         ),
       );
       expect(galaxy.kind, TargetImagingKind.deepSky);
-      expect(galaxy.primaryTutorialId, 'm42-tonight');
+      expect(galaxy.primaryTutorialId, 'nina-basics');
+      expect(galaxy.supportingTutorialIds, isNot(contains('m42-tonight')));
+
+      for (final TargetCategory category in <TargetCategory>[
+        TargetCategory.cluster,
+        TargetCategory.nebula,
+      ]) {
+        final TargetTutorialSuggestion other = TargetTutorialMatcher.match(
+          _candidate(id: 'dso:x', designation: 'NGC 1', category: category),
+        );
+        expect(other.primaryTutorialId, isNot('m42-tonight'));
+      }
+
+      final TargetTutorialSuggestion sun = TargetTutorialMatcher.match(
+        CatalogCandidate.fromBody(Body.sun),
+      );
+      expect(sun.kind, TargetImagingKind.solar);
+      expect(sun.primaryTutorialId, 'sun-today');
+      expect(sun.supportingTutorialIds.first, 'solar-safety');
+
+      expect(
+        TargetTutorialMatcher.match(CatalogCandidate.fromBody(Body.moon))
+            .primaryTutorialId,
+        'sharpcap-basics',
+      );
 
       final TargetTutorialSuggestion jupiter = TargetTutorialMatcher.match(
         _candidate(
@@ -228,7 +253,7 @@ line B
         ),
       );
       expect(jupiter.kind, TargetImagingKind.planetary);
-      expect(jupiter.primaryTutorialId, 'sharpcap-basics');
+      expect(jupiter.primaryTutorialId, 'planet-tonight');
       expect(jupiter.supportingTutorialIds, contains('lucky-imaging-stacking'));
 
       final TargetTutorialSuggestion vega = TargetTutorialMatcher.match(
@@ -239,7 +264,7 @@ line B
         ),
       );
       expect(vega.kind, TargetImagingKind.starSpectroscopy);
-      expect(vega.primaryTutorialId, 'bass-spectroscopy');
+      expect(vega.primaryTutorialId, 'star-spectrum-tonight');
 
       // Listed as a double when the setup shows its companion.
       TargetImagingKind doubleKind(String id) => TargetTutorialMatcher.match(
@@ -256,7 +281,7 @@ line B
 
   group('TutorialsController', () {
     test(
-      'loads all 15 tutorials and filters by category, software, level, query',
+      'loads all 22 tutorials and filters by category, software, level, query',
       () async {
         final TutorialsController controller = TutorialsController(
           contentReader: _diskReader,
@@ -266,7 +291,7 @@ line B
         await controller.load();
         expect(controller.value.error, isNull);
         expect(controller.value.library, isNotNull);
-        expect(controller.value.filtered(ContentLang.zhTW).length, 15);
+        expect(controller.value.filtered(ContentLang.zhTW).length, 22);
         expect(
           controller.value.availableSoftware,
           containsAll(<String>[
@@ -283,7 +308,7 @@ line B
           controller.value
               .filtered(ContentLang.zhTW)
               .map((TutorialEntry e) => e.id),
-          <String>['phd2-basics'],
+          <String>['phd2-basics', 'phd2-tuning'],
         );
 
         controller.clearFilters();
@@ -296,6 +321,9 @@ line B
             'first-observation',
             'm42-tonight',
             'stellarium-observing-list',
+            'planet-tonight',
+            'sun-today',
+            'star-spectrum-tonight',
           ],
         );
 
@@ -308,12 +336,23 @@ line B
         expect(sirilMatches, contains('siril-deep-sky'));
         expect(sirilMatches, contains('m42-tonight'));
 
+        controller.clearFilters();
         controller.setLevel(TutorialLevel.advanced);
-        expect(controller.value.filtered(ContentLang.zhTW), isEmpty);
+        expect(
+          controller.value
+              .filtered(ContentLang.zhTW)
+              .map((TutorialEntry e) => e.id),
+          <String>[
+            'phd2-tuning',
+            'nina-night-automation',
+            'siril-advanced',
+            'planetary-tuning',
+          ],
+        );
 
         controller.clearFilters();
         expect(controller.value.hasActiveFilters, isFalse);
-        expect(controller.value.filtered(ContentLang.zhTW).length, 15);
+        expect(controller.value.filtered(ContentLang.zhTW).length, 22);
       },
     );
   });

@@ -2827,7 +2827,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetDetailHowToImageDeepSky =>
-      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。';
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。曝光與構圖依目標亮度與大小調整。';
+
+  @override
+  String get targetDetailHowToImageSolar =>
+      '先在望遠鏡最前端裝好合格的全口徑太陽濾鏡、蓋上尋星鏡，再用 SharpCap 錄影、疊圖，最後用 ImPPG 銳化。';
 
   @override
   String get targetDetailHowToImagePlanetary =>
@@ -8699,7 +8703,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetDetailHowToImageDeepSky =>
-      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。以 M42 為完整範例，曝光與構圖請依目標亮度與大小調整。';
+      '深空長曝光流程：極軸校正、PHD2 導星、N.I.N.A. 構圖與排程，再用 Siril 疊圖處理。曝光與構圖依目標亮度與大小調整。';
+
+  @override
+  String get targetDetailHowToImageSolar =>
+      '先在望遠鏡最前端裝好合格的全口徑太陽濾鏡、蓋上尋星鏡，再用 SharpCap 錄影、疊圖，最後用 ImPPG 銳化。';
 
   @override
   String get targetDetailHowToImagePlanetary =>

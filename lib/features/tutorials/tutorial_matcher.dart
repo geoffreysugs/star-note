@@ -1,7 +1,14 @@
+import '../../core/astro/types.dart';
 import '../../core/plan/tonight_plan.dart';
 
 /// Broad imaging approach recommended for a given observing target.
-enum TargetImagingKind { m42Workflow, deepSky, planetary, starSpectroscopy }
+enum TargetImagingKind {
+  m42Workflow,
+  deepSky,
+  planetary,
+  solar,
+  starSpectroscopy,
+}
 
 /// Mapping from an observing target on [TargetDetailPage] to the matching
 /// offline tutorial workflow and supporting guides.
@@ -27,6 +34,20 @@ class TargetTutorialMatcher {
   const TargetTutorialMatcher._();
 
   static TargetTutorialSuggestion match(CatalogCandidate candidate) {
+    // Before the category switch: the Sun is listed as a planet, and must
+    // never be sent to a night-time guide without its filter warnings.
+    if (candidate.solarSystemBody == Body.sun) {
+      return const TargetTutorialSuggestion(
+        kind: TargetImagingKind.solar,
+        primaryTutorialId: 'sun-today',
+        supportingTutorialIds: <String>[
+          'solar-safety',
+          'sharpcap-basics',
+          'imppg-solar',
+        ],
+      );
+    }
+
     if (candidate.messierNumber == 42 ||
         candidate.designation.toUpperCase() == 'M42') {
       return const TargetTutorialSuggestion(
@@ -41,6 +62,18 @@ class TargetTutorialMatcher {
     }
 
     switch (candidate.category) {
+      // The planet workflow is about planets; the Moon and close double
+      // stars share the capture method but not that walkthrough.
+      case TargetCategory.planet when candidate.solarSystemBody != Body.moon:
+        return const TargetTutorialSuggestion(
+          kind: TargetImagingKind.planetary,
+          primaryTutorialId: 'planet-tonight',
+          supportingTutorialIds: <String>[
+            'sharpcap-basics',
+            'lucky-imaging-stacking',
+            'troubleshooting-index',
+          ],
+        );
       case TargetCategory.planet:
       case TargetCategory.doubleStar when !candidate.isBrightStar:
         return const TargetTutorialSuggestion(
@@ -57,9 +90,9 @@ class TargetTutorialMatcher {
       case TargetCategory.cluster:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.deepSky,
-          primaryTutorialId: 'm42-tonight',
+          primaryTutorialId: 'nina-basics',
           supportingTutorialIds: <String>[
-            'nina-basics',
+            'phd2-basics',
             'siril-deep-sky',
             'troubleshooting-index',
           ],
@@ -71,8 +104,9 @@ class TargetTutorialMatcher {
       case TargetCategory.variableStar:
         return const TargetTutorialSuggestion(
           kind: TargetImagingKind.starSpectroscopy,
-          primaryTutorialId: 'bass-spectroscopy',
+          primaryTutorialId: 'star-spectrum-tonight',
           supportingTutorialIds: <String>[
+            'bass-spectroscopy',
             'sharpcap-basics',
             'troubleshooting-index',
           ],
