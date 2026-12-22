@@ -187,3 +187,4 @@
 - [x] 595a821 T5.13 補 108 顆亮星中文星官名（Stellarium v26.3 簡轉繁）、重建 NotoSerifTC——請抽查星名與繁體轉換 → 2026-12-22-595a821.md
 - [ ] d311a7d 提示條逾時消失（夜空「已記錄」、教學連結打不開）、中文字串補空格與測試
 - [ ] e8a6404 夜空清單合併亮伴星（VisualStars.merge，60″ 內只留主星）——請確認沒有誤併其他亮星
+- [ ] b086ce4 更正 24 顆恆星光譜型（spectral_fixes.csv、build_catalog.py、catalog.sqlite）——請抽查光譜型與來源
