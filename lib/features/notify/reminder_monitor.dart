@@ -129,6 +129,7 @@ class ReminderMonitor {
     if (last == null || now.difference(last) >= refreshInterval) {
       await refresh();
     } else if (reminders.systemNotificationsEnabled) {
+      await reminders.reloadDelivered();
       await reminders.markDelivered(await scheduler.deliveredIds());
       await _dispatch(now);
     }
@@ -181,12 +182,16 @@ class ReminderMonitor {
     }
 
     ReminderNight? night;
+    ReminderTomorrow? tomorrow;
     WeatherForecast? forecast;
     final String forecastKey =
         '${site.id}:'
         '${OpenMeteoService.siteKey(site.latitudeDeg, site.longitudeDeg)}';
     if (rules.clearNewMoonEnabled || rules.weatherImprovingEnabled) {
       night = reminderNightFor(site, now);
+      if (rules.clearNewMoonEnabled) {
+        tomorrow = reminderTomorrowFor(site, now);
+      }
       forecast = await _forecast(site, forecastKey);
     }
     final List<UpcomingEventInput> events = rules.eventStartingEnabled
@@ -198,6 +203,7 @@ class ReminderMonitor {
         nowUtc: now,
         site: site,
         night: night,
+        tomorrow: tomorrow,
         forecast: forecast,
         previousForecast: forecast == null
             ? null
@@ -205,10 +211,12 @@ class ReminderMonitor {
         events: events,
       ),
     );
+    await reminders.saveForecast();
     // The settings may have changed while the searches ran.
     if (!reminders.systemNotificationsEnabled) {
       return;
     }
+    await reminders.reloadDelivered();
     await reminders.markDelivered(await scheduler.deliveredIds());
     await _dispatch(now);
     await _schedule(l10n, site, now);
@@ -219,8 +227,9 @@ class ReminderMonitor {
     if (service == null || !display.value.weatherForecastEnabled) {
       return null;
     }
-    // A background run starts empty: the stored forecast is what a new one
-    // gets compared with.
+    // Compare with the forecast the rules evaluated last. Before there is
+    // one, the cached forecast is the best stand-in.
+    await reminders.restoreForecast(key);
     if (reminders.forecastSiteKey != key) {
       final WeatherForecast? stored = await service.cached(
         latitudeDeg: site.latitudeDeg,
@@ -337,6 +346,7 @@ class ReminderMonitor {
             payload: ReminderCenterPage.buildPayload(l10n, item, site),
             fireAtUtc: item.scheduledAtUtc,
             expiresAtUtc:
+                item.expiresAtUtc ??
                 item.windowEndUtc ??
                 item.scheduledAtUtc.add(const Duration(hours: 6)),
           ),

@@ -290,7 +290,9 @@ class ReminderCenterPage extends StatelessWidget {
                                 'reminder-request-permission',
                               ),
                               onPressed: () => unawaited(
-                                ctrl.requestNotificationPermission(),
+                                // Someone who grants it here wants the
+                                // notifications, not just the permission.
+                                ctrl.setSystemNotificationsEnabled(true),
                               ),
                               child: Text(
                                 l10n.remindersRequestPermissionAction,
@@ -547,35 +549,41 @@ class _RuleSwitchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = StarNoteTheme.of(context).palette;
     final TextTheme text = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: p.rule)),
-      ),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(title, style: text.bodyLarge?.copyWith(color: p.text)),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: text.labelMedium?.copyWith(
-                    color: p.muted,
-                    fontFamily: 'IBM Plex Mono',
-                    fontFeatures: const <FontFeature>[
-                      FontFeature.tabularFigures(),
-                    ],
+    return InkWell(
+      // Keyboard and screen reader use the switch itself.
+      canRequestFocus: false,
+      excludeFromSemantics: true,
+      onTap: () => onChanged(!value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: p.rule)),
+        ),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(title, style: text.bodyLarge?.copyWith(color: p.text)),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: text.labelMedium?.copyWith(
+                      color: p.muted,
+                      fontFamily: 'IBM Plex Mono',
+                      fontFeatures: const <FontFeature>[
+                        FontFeature.tabularFigures(),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Switch(value: value, onChanged: onChanged),
-        ],
+            const SizedBox(width: 8),
+            Switch(value: value, onChanged: onChanged),
+          ],
+        ),
       ),
     );
   }
@@ -594,7 +602,10 @@ String _permissionSubtitle(
 
 String _titleFor(AppLocalizations l10n, ReminderItem item) =>
     switch (item.kind) {
-      ReminderRuleKind.clearNewMoon => l10n.remindersClearNewMoonTitle,
+      ReminderRuleKind.clearNewMoon =>
+        item.isTomorrow
+            ? l10n.remindersClearTomorrowTitle
+            : l10n.remindersClearNewMoonTitle,
       ReminderRuleKind.weatherImproving => l10n.remindersWeatherImprovingTitle,
       ReminderRuleKind.eventStarting => _eventTitle(l10n, item.event),
     };
@@ -649,7 +660,10 @@ String? _summaryFor(
 ) {
   switch (item.kind) {
     case ReminderRuleKind.clearNewMoon:
-      return l10n.remindersClearNewMoonSummary(
+      final String Function(String, String, String) summary = item.isTomorrow
+          ? l10n.remindersClearTomorrowSummary
+          : l10n.remindersClearNewMoonSummary;
+      return summary(
         _num(item.cloudPct ?? 0),
         _num(item.moonIllumPct ?? 0),
         (item.clearHours ?? 0).toStringAsFixed(1),

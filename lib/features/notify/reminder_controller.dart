@@ -53,6 +53,7 @@ class ReminderController extends ChangeNotifier {
   String? _forecastSiteKey;
   WeatherForecast? _currentForecast;
   WeatherForecast? _previousForecast;
+  bool _forecastUnsaved = false;
   NotificationPermissionStatus _notificationPermission =
       NotificationPermissionStatus.unsupported;
   NotificationDispatchResult? _lastDispatchResult;
@@ -241,6 +242,59 @@ class ReminderController extends ChangeNotifier {
     }
   }
 
+  /// Takes over the stored forecasts of [siteKey] when they are newer than
+  /// what is in memory, so a restart, or the Android background job, compares
+  /// with the forecast the rules really saw last.
+  Future<void> restoreForecast(String siteKey) async {
+    final ReminderForecasts? stored;
+    try {
+      stored = await _store.loadForecasts(siteKey);
+    } on Object {
+      return;
+    }
+    if (stored == null) {
+      return;
+    }
+    final WeatherForecast? current = _forecastSiteKey == siteKey
+        ? _currentForecast
+        : null;
+    if (current == null ||
+        stored.current.fetchedAtUtc.isAfter(current.fetchedAtUtc)) {
+      _forecastSiteKey = siteKey;
+      _currentForecast = stored.current;
+      _previousForecast = stored.previous;
+      _forecastUnsaved = false;
+    }
+  }
+
+  /// Stores the forecasts the last evaluation used.
+  Future<void> saveForecast() async {
+    final String? siteKey = _forecastSiteKey;
+    final WeatherForecast? current = _currentForecast;
+    if (!_forecastUnsaved || siteKey == null || current == null) {
+      return;
+    }
+    try {
+      await _store.saveForecasts(siteKey, (
+        current: current,
+        previous: _previousForecast,
+      ));
+      _forecastUnsaved = false;
+    } on Object {
+      _saveFailed = true;
+      notifyListeners();
+    }
+  }
+
+  /// Picks up notifications the background job has sent since [load].
+  Future<void> reloadDelivered() async {
+    try {
+      await _bridge.load();
+    } on Object {
+      // The IDs already in memory still apply.
+    }
+  }
+
   /// Records a weather forecast for [siteKey] in memory so the
   /// weather-improving rule can compare consecutive forecasts.
   ///
@@ -253,16 +307,19 @@ class ReminderController extends ChangeNotifier {
       _forecastSiteKey = siteKey;
       _currentForecast = forecast;
       _previousForecast = null;
+      _forecastUnsaved = true;
       return;
     }
     final WeatherForecast? current = _currentForecast;
     if (current == null) {
       _currentForecast = forecast;
+      _forecastUnsaved = true;
       return;
     }
     if (forecast.fetchedAtUtc.isAfter(current.fetchedAtUtc)) {
       _previousForecast = current;
       _currentForecast = forecast;
+      _forecastUnsaved = true;
     }
   }
 

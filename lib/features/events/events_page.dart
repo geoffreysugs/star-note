@@ -25,6 +25,7 @@ import '../settings/display_page.dart' show RedLightToggleIcon;
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import 'events_format.dart';
 import 'messier_marathon.dart';
+import 'messier_marathon_page.dart';
 import 'milky_way_page.dart';
 import 'minor_bodies_page.dart';
 import 'satellite_passes_page.dart';
@@ -302,6 +303,12 @@ class _EventsPageState extends State<EventsPage> {
                               site: site,
                               nowUtc: _nowUtc,
                               journal: journal,
+                              onOpenOrder: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (BuildContext _) =>
+                                      MessierMarathonPage(now: widget.now),
+                                ),
+                              ),
                               onOpenAchievements: journal == null
                                   ? null
                                   : () => Navigator.of(context).push(
@@ -520,6 +527,7 @@ class _MessierMarathonCard extends StatelessWidget {
   const _MessierMarathonCard({
     required this.site,
     required this.nowUtc,
+    required this.onOpenOrder,
     this.journal,
     this.onOpenAchievements,
   });
@@ -527,6 +535,7 @@ class _MessierMarathonCard extends StatelessWidget {
   final ObservingSite site;
   final DateTime nowUtc;
   final JournalController? journal;
+  final VoidCallback onOpenOrder;
   final VoidCallback? onOpenAchievements;
 
   @override
@@ -642,6 +651,15 @@ class _MessierMarathonCard extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const ValueKey<String>('events-marathon-order-btn'),
+              onPressed: onOpenOrder,
+              child: Text(l10n.marathonOrderTitle),
+            ),
+          ),
           if (messier != null) ...<Widget>[
             const SizedBox(height: 10),
             Wrap(
@@ -863,7 +881,7 @@ class _EventRowCard extends StatelessWidget {
                         if (hasSunWarning) ...<Widget>[
                           const SizedBox(height: 6),
                           Text(
-                            l10n.eventsSunSafetyWarning,
+                            EventsFormat.sunWarning(item, l10n),
                             style: text.bodySmall?.copyWith(color: p.signal),
                           ),
                         ],
@@ -1011,6 +1029,47 @@ class _EventRowCard extends StatelessWidget {
         rows.add((
           l10n.eventsDetailGrazing,
           e.isGrazing ? l10n.eventsDetailYes : l10n.eventsDetailNo,
+        ));
+        rows.add((
+          l10n.eventsDetailImmersionLimb,
+          e.isDarkLimbImmersion ? l10n.eventsLimbDark : l10n.eventsLimbBright,
+        ));
+      case PlanetOccultationEventItem(event: final PlanetOccultationEvent e):
+        String clock(DateTime t) => EventsFormat.localClock(t, tz);
+        rows.add((
+          l10n.eventsDetailDisappears,
+          e.immersionEndUtc == null
+              ? clock(e.immersionStartUtc)
+              : '${clock(e.immersionStartUtc)} – '
+                    '${clock(e.immersionEndUtc!)}',
+        ));
+        rows.add((
+          l10n.eventsDetailReappears,
+          e.emersionStartUtc == null
+              ? clock(e.emersionEndUtc)
+              : '${clock(e.emersionStartUtc!)} – '
+                    '${clock(e.emersionEndUtc)}',
+        ));
+        rows.add((
+          l10n.eventsDetailDuration,
+          l10n.eventsDurationMinutes(e.duration.inMinutes),
+        ));
+        rows.add((
+          l10n.eventsDetailPartial,
+          e.isPartial ? l10n.eventsDetailYes : l10n.eventsDetailNo,
+        ));
+        rows.add((
+          l10n.eventsDetailDiameter,
+          '${(e.planetSemiDiameterArcsec * 2).toStringAsFixed(1)}"',
+        ));
+        rows.add((
+          l10n.eventsDetailPlanetAltitude,
+          '${e.planetAltitudeAtImmersionDeg.toStringAsFixed(0)}° / '
+              '${e.planetAltitudeAtEmersionDeg.toStringAsFixed(0)}°',
+        ));
+        rows.add((
+          l10n.eventsDetailSunElongation,
+          '${e.sunElongationDeg.toStringAsFixed(0)}°',
         ));
         rows.add((
           l10n.eventsDetailImmersionLimb,

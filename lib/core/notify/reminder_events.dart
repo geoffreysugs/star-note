@@ -192,6 +192,17 @@ abstract final class ReminderEvents {
         return e.isNighttime && e.isAboveHorizon
             ? make(ReminderEventKind.occultation, e.immersionUtc, e.emersionUtc)
             : null;
+      case PlanetOccultationEventItem(event: final e):
+        return e.isNighttime && e.isAboveHorizon
+            ? make(
+                ReminderEventKind.occultation,
+                e.immersionStartUtc,
+                e.emersionEndUtc,
+                nearSun:
+                    e.sunElongationDeg <
+                    ConjunctionEvent.sunSafetyWarningThresholdDeg,
+              )
+            : null;
       case LunarEclipseEventItem(event: final e):
         return e.isVisible
             ? make(

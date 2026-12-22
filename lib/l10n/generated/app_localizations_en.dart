@@ -3953,7 +3953,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersEclipseKindHybrid => 'Hybrid';
 
   @override
-  String get remindersRuleClearNewMoon => 'Clear night near new moon';
+  String get remindersRuleClearNewMoon =>
+      'Clear night near new moon, tonight or tomorrow';
 
   @override
   String remindersRuleClearNewMoonHint(String cloud, String moon) {
@@ -6984,4 +6985,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glossaryExplainHint => 'Explain this term';
+
+  @override
+  String get eventsDetailPartial => 'Partial only';
+
+  @override
+  String get eventsDetailDisappears => 'Disappears';
+
+  @override
+  String get eventsDetailReappears => 'Reappears';
+
+  @override
+  String get eventsDetailPlanetAltitude => 'Planet altitude (start / end)';
+
+  @override
+  String get eventsDaytimeOccultationWarning =>
+      'Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.';
+
+  @override
+  String get marathonOrderTitle => 'Observing order';
+
+  @override
+  String get marathonOrderPreviousDay => 'Previous night';
+
+  @override
+  String get marathonOrderNextDay => 'Next night';
+
+  @override
+  String marathonOrderUseWindow(String date) {
+    return 'Plan for the marathon window ($date)';
+  }
+
+  @override
+  String marathonOrderDark(String start, String end) {
+    return 'Dark sky $start to $end';
+  }
+
+  @override
+  String get marathonOrderNoDark =>
+      'The sky does not get properly dark on this night.';
+
+  @override
+  String marathonOrderCounts(int visible, int total, int logged) {
+    return '$visible of $total reachable · $logged logged this night';
+  }
+
+  @override
+  String get marathonOrderHow =>
+      'Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.';
+
+  @override
+  String marathonOrderWindow(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String get marathonOrderTwilight => 'bright twilight only, very hard';
+
+  @override
+  String get marathonOrderShort => 'short window';
+
+  @override
+  String get marathonOrderLatitude => 'never high enough from this latitude';
+
+  @override
+  String get marathonOrderNotTonight => 'not up while it is dark on this date';
+
+  @override
+  String get marathonOrderSeenBefore => 'logged before';
+
+  @override
+  String get marathonOrderLogged => 'Logged this night';
+
+  @override
+  String get marathonOrderHidden => 'Not visible on this night';
+
+  @override
+  String get remindersClearTomorrowTitle =>
+      'Tomorrow night looks clear and moonless';
+
+  @override
+  String remindersClearTomorrowSummary(
+    String cloud,
+    String moon,
+    String hours,
+  ) {
+    return 'Forecast: cloud $cloud% · Moon $moon% · ~$hours h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.';
+  }
 }

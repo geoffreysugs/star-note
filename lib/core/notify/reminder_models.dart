@@ -8,7 +8,8 @@ import '../weather/weather_models.dart';
 
 /// Supported automated observing reminder rule types.
 enum ReminderRuleKind {
-  /// Upcoming night is forecast to be clear with a dark (near-new) moon.
+  /// Tonight or tomorrow night is forecast to be clear with a dark (near-new)
+  /// moon; [ReminderItem.isTomorrow] tells them apart.
   clearNewMoon,
 
   /// An upcoming astronomical event (eclipse, transit, or scheduled event)
@@ -325,12 +326,19 @@ class ReminderEvaluationInput {
     DateTime? nightStartUtc,
     DateTime? nightEndUtc,
     this.moonIlluminationPct,
+    DateTime? tomorrowStartUtc,
+    DateTime? tomorrowEndUtc,
+    this.tomorrowMoonIlluminationPct,
+    DateTime? tomorrowNoticeUntilUtc,
     this.forecast,
     this.previousForecast,
     List<UpcomingEventInput> events = const <UpcomingEventInput>[],
   }) : nowUtc = nowUtc.toUtc(),
        nightStartUtc = nightStartUtc?.toUtc(),
        nightEndUtc = nightEndUtc?.toUtc(),
+       tomorrowStartUtc = tomorrowStartUtc?.toUtc(),
+       tomorrowEndUtc = tomorrowEndUtc?.toUtc(),
+       tomorrowNoticeUntilUtc = tomorrowNoticeUntilUtc?.toUtc(),
        events = List<UpcomingEventInput>.unmodifiable(events);
 
   final DateTime nowUtc;
@@ -345,6 +353,15 @@ class ReminderEvaluationInput {
 
   /// Moon illumination percentage (0..100) for the target night.
   final double? moonIlluminationPct;
+
+  /// Dark window and moonlight of tomorrow night.
+  final DateTime? tomorrowStartUtc;
+  final DateTime? tomorrowEndUtc;
+  final double? tomorrowMoonIlluminationPct;
+
+  /// Local midnight that ends today: after it, "tomorrow night" would be the
+  /// wrong words.
+  final DateTime? tomorrowNoticeUntilUtc;
 
   /// Current weather forecast for the site.
   final WeatherForecast? forecast;
@@ -372,7 +389,10 @@ class ReminderItem {
     this.clearHours,
     this.event,
     this.isDismissed = false,
-  }) : scheduledAtUtc = scheduledAtUtc.toUtc(),
+    this.isTomorrow = false,
+    DateTime? expiresAtUtc,
+  }) : expiresAtUtc = expiresAtUtc?.toUtc(),
+       scheduledAtUtc = scheduledAtUtc.toUtc(),
        windowStartUtc = windowStartUtc?.toUtc(),
        windowEndUtc = windowEndUtc?.toUtc();
 
@@ -389,6 +409,12 @@ class ReminderItem {
   final double? clearHours;
   final UpcomingEventInput? event;
   final bool isDismissed;
+
+  /// A [ReminderRuleKind.clearNewMoon] notice sent the day before the night.
+  final bool isTomorrow;
+
+  /// Set when the text goes out of date before [windowEndUtc].
+  final DateTime? expiresAtUtc;
 
   /// True when [scheduledAtUtc] is at or before [nowUtc] and not dismissed.
   bool isDueAt(DateTime nowUtc) =>
@@ -408,6 +434,8 @@ class ReminderItem {
     clearHours: clearHours,
     event: event,
     isDismissed: isDismissed ?? this.isDismissed,
+    isTomorrow: isTomorrow,
+    expiresAtUtc: expiresAtUtc,
   );
 }
 

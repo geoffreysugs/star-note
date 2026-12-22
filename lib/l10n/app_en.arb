@@ -5377,7 +5377,7 @@
   "@remindersEclipseKindHybrid": {
     "description": "Hybrid solar eclipse label."
   },
-  "remindersRuleClearNewMoon": "Clear night near new moon",
+  "remindersRuleClearNewMoon": "Clear night near new moon, tonight or tomorrow",
   "@remindersRuleClearNewMoon": {
     "description": "Toggle label for the clear new-moon rule."
   },
@@ -9505,5 +9505,140 @@
   "glossaryExplainHint": "Explain this term",
   "@glossaryExplainHint": {
     "description": "Screen-reader hint on a tappable term"
+  },
+  "eventsDetailPartial": "Partial only",
+  "@eventsDetailPartial": {
+    "description": "Planet occultation: eventsDetailPartial"
+  },
+  "eventsDetailDisappears": "Disappears",
+  "@eventsDetailDisappears": {
+    "description": "Planet occultation: eventsDetailDisappears"
+  },
+  "eventsDetailReappears": "Reappears",
+  "@eventsDetailReappears": {
+    "description": "Planet occultation: eventsDetailReappears"
+  },
+  "eventsDetailPlanetAltitude": "Planet altitude (start / end)",
+  "@eventsDetailPlanetAltitude": {
+    "description": "Planet occultation: eventsDetailPlanetAltitude"
+  },
+  "eventsDaytimeOccultationWarning": "Part of this happens with the Sun up. Do not point binoculars or a telescope anywhere near the Sun; only look for the planet from deep shade with the Sun hidden behind a building, and leave it if you are not sure.",
+  "@eventsDaytimeOccultationWarning": {
+    "description": "Planet occultation: eventsDaytimeOccultationWarning"
+  },
+  "marathonOrderTitle": "Observing order",
+  "@marathonOrderTitle": {
+    "description": "Messier marathon observing order: marathonOrderTitle"
+  },
+  "marathonOrderPreviousDay": "Previous night",
+  "@marathonOrderPreviousDay": {
+    "description": "Messier marathon observing order: marathonOrderPreviousDay"
+  },
+  "marathonOrderNextDay": "Next night",
+  "@marathonOrderNextDay": {
+    "description": "Messier marathon observing order: marathonOrderNextDay"
+  },
+  "marathonOrderUseWindow": "Plan for the marathon window ({date})",
+  "@marathonOrderUseWindow": {
+    "description": "Messier marathon observing order: marathonOrderUseWindow",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderDark": "Dark sky {start} to {end}",
+  "@marathonOrderDark": {
+    "description": "Messier marathon observing order: marathonOrderDark",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderNoDark": "The sky does not get properly dark on this night.",
+  "@marathonOrderNoDark": {
+    "description": "Messier marathon observing order: marathonOrderNoDark"
+  },
+  "marathonOrderCounts": "{visible} of {total} reachable · {logged} logged this night",
+  "@marathonOrderCounts": {
+    "description": "Messier marathon observing order: marathonOrderCounts",
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "logged": {
+        "type": "int"
+      }
+    }
+  },
+  "marathonOrderHow": "Ordered by what drops out of sight first. Times are suggestions at 5° or more above your horizon; ticks come from your journal for this night.",
+  "@marathonOrderHow": {
+    "description": "Messier marathon observing order: marathonOrderHow"
+  },
+  "marathonOrderWindow": "{start}–{end}",
+  "@marathonOrderWindow": {
+    "description": "Messier marathon observing order: marathonOrderWindow",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "marathonOrderTwilight": "bright twilight only, very hard",
+  "@marathonOrderTwilight": {
+    "description": "Messier marathon observing order: marathonOrderTwilight"
+  },
+  "marathonOrderShort": "short window",
+  "@marathonOrderShort": {
+    "description": "Messier marathon observing order: marathonOrderShort"
+  },
+  "marathonOrderLatitude": "never high enough from this latitude",
+  "@marathonOrderLatitude": {
+    "description": "Messier marathon observing order: marathonOrderLatitude"
+  },
+  "marathonOrderNotTonight": "not up while it is dark on this date",
+  "@marathonOrderNotTonight": {
+    "description": "Messier marathon observing order: marathonOrderNotTonight"
+  },
+  "marathonOrderSeenBefore": "logged before",
+  "@marathonOrderSeenBefore": {
+    "description": "Messier marathon observing order: marathonOrderSeenBefore"
+  },
+  "marathonOrderLogged": "Logged this night",
+  "@marathonOrderLogged": {
+    "description": "Messier marathon observing order: marathonOrderLogged"
+  },
+  "marathonOrderHidden": "Not visible on this night",
+  "@marathonOrderHidden": {
+    "description": "Messier marathon observing order: marathonOrderHidden"
+  },
+  "remindersClearTomorrowTitle": "Tomorrow night looks clear and moonless",
+  "@remindersClearTomorrowTitle": {
+    "description": "Title of the day-ahead clear night reminder."
+  },
+  "remindersClearTomorrowSummary": "Forecast: cloud {cloud}% · Moon {moon}% · ~{hours} h clear. This is more than a day ahead and clouds often turn out differently, so check again tomorrow.",
+  "@remindersClearTomorrowSummary": {
+    "description": "Day-ahead clear night reminder body.",
+    "placeholders": {
+      "cloud": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
   }
 }
