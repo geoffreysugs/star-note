@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/content/tutorial.dart';
@@ -416,6 +417,43 @@ void main() {
       final TutorialLibrary lib = await TutorialLibrary.load(read);
       expect(lib.prerequisitesOf('c').map((t) => t.id), <String>['a', 'b']);
       expect(lib.prerequisitesOf('a'), isEmpty);
+    });
+  });
+
+  group('screenshot markers', () {
+    final TutorialEntry guide = TutorialIndex.parse(
+      File('$tutorialsRoot/index.json').readAsStringSync(),
+    ).byId('solar-safety')!;
+
+    ({List<String> problems, DocumentOutline outline}) check(String body) =>
+        validateDocument(
+          entry: guide,
+          lang: ContentLang.en,
+          markdown: '# ${guide.title.of(ContentLang.en)}\n\n$body\n',
+          knownIds: <String>{'solar-safety'},
+          assetExists: (String _) => true,
+        );
+
+    test('a whole-line marker is accepted and counted', () {
+      final result = check('<!-- screenshot: the main window -->');
+      expect(result.problems, isEmpty);
+      expect(result.outline.screenshotMarkers, 1);
+    });
+
+    test('other HTML, including inline markers, is still rejected', () {
+      expect(check('<!-- a comment -->').problems, isNotEmpty);
+      expect(check('text <!-- screenshot: x -->').problems, isNotEmpty);
+      expect(check('<!-- screenshot: x --><br>').problems, isNotEmpty);
+    });
+
+    test('translations must mark the same number of screenshots', () {
+      expect(
+        compareTranslations('x', <ContentLang, DocumentOutline>{
+          ContentLang.zhTW: check('<!-- screenshot: a -->').outline,
+          ContentLang.en: check('plain').outline,
+        }),
+        hasLength(1),
+      );
     });
   });
 }

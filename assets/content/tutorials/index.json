@@ -256,6 +256,106 @@
       "links": [],
       "updated": "2026-12-13",
       "solar": false
+    },
+    {
+      "id": "deepskystacker-basics",
+      "title": { "zh_TW": "DeepSkyStacker 深空疊圖入門", "en": "Deep-sky stacking with DeepSkyStacker" },
+      "summary": {
+        "zh_TW": "整理亮場、暗場、平場與偏置，對齊評分、挑片疊圖，再把結果交給後製軟體。",
+        "en": "Sort lights, darks, flats and biases, register and score them, stack the good frames, and hand the result on for processing."
+      },
+      "category": "deep-sky-processing",
+      "level": "beginner",
+      "estimatedMinutes": 40,
+      "software": [ { "name": "DeepSkyStacker", "version": "6.3.0" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://github.com/deepskystacker/DSS/releases",
+          "title": { "zh_TW": "DeepSkyStacker 官方發布頁", "en": "DeepSkyStacker official releases" }
+        },
+        {
+          "url": "https://github.com/deepskystacker/DSS",
+          "title": { "zh_TW": "原始碼與說明文件（英文）", "en": "Source and documentation" }
+        }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "imppg-solar",
+      "title": { "zh_TW": "ImPPG 太陽影像處理", "en": "Processing solar images with ImPPG" },
+      "summary": {
+        "zh_TW": "用反卷積、非銳化遮罩和色調曲線處理疊好的太陽影像，讓日面與日珥都看得清楚，並整批套用。",
+        "en": "Use deconvolution, unsharp masking and a tone curve on stacked solar images, show disc and prominences, and batch the settings."
+      },
+      "category": "planetary-processing",
+      "level": "beginner",
+      "estimatedMinutes": 30,
+      "software": [ { "name": "ImPPG", "version": "2.1.0" } ],
+      "requires": ["solar-safety", "lucky-imaging-stacking"],
+      "links": [
+        {
+          "url": "https://greatattractor.github.io/imppg/",
+          "title": { "zh_TW": "ImPPG 官方網頁（英文）", "en": "ImPPG official page" }
+        },
+        {
+          "url": "https://github.com/GreatAttractor/imppg/releases",
+          "title": { "zh_TW": "ImPPG 版本發布頁", "en": "ImPPG releases" }
+        }
+      ],
+      "updated": "2026-12-22",
+      "solar": true
+    },
+    {
+      "id": "rspec-basics",
+      "title": { "zh_TW": "RSpec 光譜入門", "en": "Getting started with spectroscopy in RSpec" },
+      "summary": {
+        "zh_TW": "用 Star Analyser 拍恆星光譜，轉平、校正波長與儀器響應，再辨認譜線。",
+        "en": "Record a star spectrum with a Star Analyser, level it, calibrate wavelength and instrument response, and identify lines."
+      },
+      "category": "spectroscopy",
+      "level": "beginner",
+      "estimatedMinutes": 40,
+      "software": [],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://www.rspec-astro.com/setupdownload/",
+          "title": { "zh_TW": "RSpec 官方下載頁", "en": "RSpec official downloads" }
+        },
+        {
+          "url": "https://www.rspec-astro.com/more-videos/",
+          "title": { "zh_TW": "RSpec 官方影片（英文）", "en": "RSpec official videos" }
+        }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
+    },
+    {
+      "id": "stellarium-observing-list",
+      "title": { "zh_TW": "把觀測清單帶到 Stellarium", "en": "Taking your observing list to Stellarium" },
+      "summary": {
+        "zh_TW": "把 Star Note 的清單匯出成 .sol，在 Stellarium 匯入、定位每個目標並核對位置。",
+        "en": "Export a Star Note list as .sol, import it into Stellarium, jump to each target and check positions."
+      },
+      "category": "workflow",
+      "level": "beginner",
+      "estimatedMinutes": 15,
+      "software": [ { "name": "Stellarium", "version": "26.3" } ],
+      "requires": [],
+      "links": [
+        {
+          "url": "https://stellarium.org/",
+          "title": { "zh_TW": "Stellarium 官方網站", "en": "Stellarium official site" }
+        },
+        {
+          "url": "https://stellarium.org/guide/",
+          "title": { "zh_TW": "Stellarium 使用手冊（英文）", "en": "Stellarium user guide" }
+        }
+      ],
+      "updated": "2026-12-22",
+      "solar": false
     }
   ]
 }

@@ -2,6 +2,16 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 T4.6 教學中心第二批（Claude Sonnet 5.6）
+- 新增四篇中英教學：DeepSkyStacker 深空疊圖（6.3.0）、ImPPG 太陽影像處理（2.1.0，`solar: true`，前置安全指南）、RSpec 光譜入門、Stellarium 清單互通（26.3）。總數 14 篇。
+- 驗證器允許單獨一行的 `<!-- screenshot: ... -->`（閱讀頁本來就會畫佔位框，但先前被「禁 HTML」規則擋掉），並要求中英數量相同；CONTENT_GUIDE 同步。
+- 待注意（事實查核限度）：
+  - RSpec 版本號在官方頁面查不到，所以 `software` 留空、不列版本；按鈕名稱不寫死。
+  - DSS 按鈕名稱只有 `Register checked pictures`／`Stack checked pictures` 對照過官方文件；Kappa-Sigma、偵測門檻等是依一般知識寫的，未在官方說明讀到。
+  - ImPPG 的選單名稱（Save settings／Batch processing）沿用第一批教學，未重新核對。
+  - Stellarium 的 Alt+B、`Import list...`、`Highlight all` 對照原始碼；實機匯入仍在 BLOCKERS B21。
+- 驗證：`flutter analyze` 無問題、`flutter test` 1454/1454 全過。內容與一行驗證器改動，未另跑 Windows 建置。
+
 ## 2026-12-22 — 處理審查 c0b3832（Windows 系統匣通知）〔審查修正:Claude〕
 - **關閉視窗後圖示殘留**：`Win32Window` 收到 `WM_DESTROY` 會先清空 `window_handle_` 才呼叫 `OnDestroy()`，`NIM_DELETE` 因此拿到空的 `hWnd`。改為記住註冊圖示時的視窗 `notify_icon_hwnd_`，更新與刪除都用它。
 - **Explorer 重新啟動後通知失效**：處理 `TaskbarCreated` 廣播重新註冊圖示；`NIM_MODIFY` 失敗時也會重新註冊並重試一次。兩處都先 `NIM_DELETE` 再 `NIM_ADD`，因為圖示還在時（例如 DPI 改變也會廣播）直接 `NIM_ADD` 會失敗。

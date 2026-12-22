@@ -245,7 +245,7 @@ line B
 
   group('TutorialsController', () {
     test(
-      'loads all 10 tutorials and filters by category, software, level, query',
+      'loads all 14 tutorials and filters by category, software, level, query',
       () async {
         final TutorialsController controller = TutorialsController(
           contentReader: _diskReader,
@@ -255,7 +255,7 @@ line B
         await controller.load();
         expect(controller.value.error, isNull);
         expect(controller.value.library, isNotNull);
-        expect(controller.value.filtered(ContentLang.zhTW).length, 10);
+        expect(controller.value.filtered(ContentLang.zhTW).length, 14);
         expect(
           controller.value.availableSoftware,
           containsAll(<String>[
@@ -281,7 +281,7 @@ line B
           controller.value
               .filtered(ContentLang.en)
               .map((TutorialEntry e) => e.id),
-          <String>['m42-tonight'],
+          <String>['m42-tonight', 'stellarium-observing-list'],
         );
 
         controller.clearFilters();
@@ -298,7 +298,7 @@ line B
 
         controller.clearFilters();
         expect(controller.value.hasActiveFilters, isFalse);
-        expect(controller.value.filtered(ContentLang.zhTW).length, 10);
+        expect(controller.value.filtered(ContentLang.zhTW).length, 14);
       },
     );
   });

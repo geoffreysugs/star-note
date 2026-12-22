@@ -97,18 +97,31 @@ List<String>? _findCycle(
 
 /// What a Markdown document links to, used to compare translations.
 class DocumentOutline {
-  const DocumentOutline({required this.sectionCount, required this.images});
+  const DocumentOutline({
+    required this.sectionCount,
+    required this.images,
+    this.screenshotMarkers = 0,
+  });
 
   /// Number of `##` sections.
   final int sectionCount;
 
   /// Image paths in reading order.
   final List<String> images;
+
+  /// Number of `<!-- screenshot: ... -->` lines still waiting for an image.
+  final int screenshotMarkers;
 }
 
 final RegExp _heading = RegExp(r'^(#{1,6})\s+(.*?)\s*$');
 final RegExp _link = RegExp(r'(!?)\[([^\]]*)\]\(([^)\s]*)\)');
 final RegExp _html = RegExp(r'<[A-Za-z/!][^>]*>');
+
+/// A whole line marking a screenshot still to be taken. The reader shows it as
+/// a placeholder, so it is the one HTML-like syntax that is allowed.
+final RegExp _screenshotMarker = RegExp(
+  r'^\s*<!--\s*screenshot:\s*[^<>]+-->\s*$',
+);
 final RegExp _imagePath = RegExp(
   r'^images/[a-z0-9][a-z0-9_-]*\.(png|jpg|webp)$',
 );
@@ -129,6 +142,7 @@ final RegExp _imagePath = RegExp(
   final List<String> problems = <String>[];
   final List<String> images = <String>[];
   int sections = 0;
+  int markers = 0;
   int h1Count = 0;
   bool inFence = false;
   bool sawContent = false;
@@ -159,6 +173,10 @@ final RegExp _imagePath = RegExp(
       if (level == 1) h1Count++;
       if (level == 2) sections++;
       if (level > 3) problems.add('$at: use at most ### headings');
+    }
+    if (_screenshotMarker.hasMatch(line)) {
+      markers++;
+      continue;
     }
     if (_html.hasMatch(line)) {
       problems.add('$at: raw HTML is not rendered; use Markdown');
@@ -203,7 +221,11 @@ final RegExp _imagePath = RegExp(
 
   return (
     problems: problems,
-    outline: DocumentOutline(sectionCount: sections, images: images),
+    outline: DocumentOutline(
+      sectionCount: sections,
+      images: images,
+      screenshotMarkers: markers,
+    ),
   );
 }
 
@@ -221,6 +243,11 @@ List<String> compareTranslations(
     problems.add(
       '$id: zh_TW has ${zh.sectionCount} ## sections, en has '
       '${en.sectionCount}',
+    );
+  }
+  if (zh.screenshotMarkers != en.screenshotMarkers) {
+    problems.add(
+      '$id: zh_TW and en must mark the same number of pending screenshots',
     );
   }
   if (zh.images.join('\n') != en.images.join('\n')) {

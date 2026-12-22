@@ -69,6 +69,10 @@ flutter:
     - assets/content/tutorials/bass-spectroscopy/
     - assets/content/tutorials/m42-tonight/
     - assets/content/tutorials/troubleshooting-index/
+    - assets/content/tutorials/deepskystacker-basics/
+    - assets/content/tutorials/imppg-solar/
+    - assets/content/tutorials/rspec-basics/
+    - assets/content/tutorials/stellarium-observing-list/
     # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
     - assets/geo/timezones.bin
 

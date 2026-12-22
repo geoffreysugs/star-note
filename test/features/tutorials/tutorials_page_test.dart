@@ -68,7 +68,7 @@ Widget _wrapApp({
 }
 
 void main() {
-  testWidgets('TutorialsPage lists all 10 guides and filters cleanly', (
+  testWidgets('TutorialsPage lists all 14 guides and filters cleanly', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -76,7 +76,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('10 篇教學'), findsOneWidget);
+    expect(find.text('14 篇教學'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('tutorial-shortcut-m42-tonight')),
       findsOneWidget,
@@ -104,12 +104,12 @@ void main() {
       findsOneWidget,
     );
 
-    // Clear restores all 10.
+    // Clear restores all 14.
     await tester.tap(
       find.byKey(const ValueKey<String>('tutorials-clear-filters')),
     );
     await tester.pumpAndSettle();
-    expect(find.text('10 篇教學'), findsOneWidget);
+    expect(find.text('14 篇教學'), findsOneWidget);
 
     // Software popup filter + reset to "All software".
     await tester.tap(
@@ -126,7 +126,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('全部軟體').last);
     await tester.pumpAndSettle();
-    expect(find.text('10 篇教學'), findsOneWidget);
+    expect(find.text('14 篇教學'), findsOneWidget);
   });
 
   testWidgets(
