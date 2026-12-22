@@ -24,13 +24,13 @@
 - [x] B22 電腦操作已在 2026-12-22 開通，T3.10 部分驗收完成（結果見 DEVLOG）。
 - [ ] B24 Star Note 視窗全白：主機沒有接上或沒打開實體螢幕、用遠端桌面看時，視窗內容整片白（所有 Flutter 程式都一樣，見 flutter/flutter#190200）。請把主機的實體螢幕接上並打開，再開 Star Note 看是否正常；若仍全白請告訴 Claude。
   - 2026-12-22 使用者在筆電開測試版（22ae93f 建置），畫面正常、沒有全白，問題很可能出在主機的顯示環境；主機接上螢幕後是否正常仍未確認。
-- [ ] B6 產生並備份 Android release 簽章金鑰（v1.0 發布前；對應 T2.12，Gradle 簽章設定與說明已完成於 `docs/RELEASE_ANDROID.md`）：
+- [x] （不需要：2026-12-22 使用者決定手機版只給自己和學員用，直接傳 APK 安裝；沿用筆電現有的簽章，每次都在同一台建置，才能直接覆蓋更新）B6 產生並備份 Android release 簽章金鑰（v1.0 發布前；對應 T2.12，Gradle 簽章設定與說明已完成於 `docs/RELEASE_ANDROID.md`）：
   1. 依 `docs/RELEASE_ANDROID.md` 第 2 節，在專案資料夾外執行 `keytool -genkeypair` 產生正式 `.jks` 金鑰庫。
   2. 將 `.jks` 與密碼離線備份到至少兩個安全位置（遺失金鑰將無法升級已安裝的 App）。
   3. 在 `C:\star\android\key.properties` 依 `android/key.properties.example` 填入路徑與密碼（絕不進 git），執行 `flutter build apk --release` 並以 `apksigner verify` 確認為正式憑證。
 - [ ] B15 Windows「開發人員模式」（之後才需要）：Flutter 在 Windows 建置外掛（plugin）要 symlink，沒開開發人員模式就不能用外掛（目前 flutter_map 因此鎖在 <8.2.0）。
   架構上已改用純 Dart / FFI / `windows/runner/` 原生 Win32 避開（見 docs/ARCHITECTURE.md §3）；通知抽象層、Android 原生通知與 Windows Win32 原生通知已拆成 `T3.10a`、`T3.10b`、`T3.10c` 先做，僅在未來需要引入 Windows Flutter 外掛（例如升級 `flutter_map` 或改用進階 WinRT 互動通知卡片）時才需你在「設定 → 隱私權與安全性 → 開發人員專用」打開。
-- [ ] B14 決定 v1.0 公開發布與版本檢查網址（目前 GitHub 倉庫為私人；正式發布 v1.0 前需決定公開發布位置，供 T2.10 App 內版本檢查讀取版本資訊與下載連結）
+- [x] （不需要：2026-12-22 使用者決定不公開發布，新版直接傳 APK）B14 決定 v1.0 公開發布與版本檢查網址（目前 GitHub 倉庫為私人；正式發布 v1.0 前需決定公開發布位置，供 T2.10 App 內版本檢查讀取版本資訊與下載連結）
 - [ ] B16 實測編譯與安裝 Windows Inno Setup 安裝程式（對應 T2.11，v1.0 發布前）：
   1. 安裝 Inno Setup 6（[jrsoftware.org/isinfo.php](https://jrsoftware.org/isinfo.php)，可選放 `ChineseTraditional.isl` 至 `Languages\`）。
   2. 執行 `flutter build windows --release` 與 `iscc packaging\windows\star_note.iss`，確認安裝程式編譯無錯誤。
