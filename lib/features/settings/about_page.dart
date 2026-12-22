@@ -10,6 +10,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'credits.dart';
+import 'photo_credits_page.dart';
 
 /// Licence files for what is bundled outside the pub packages, which Flutter's
 /// licence page cannot find on its own.
@@ -138,6 +139,17 @@ class AboutPage extends StatelessWidget {
                     );
                   },
                   child: Text(l10n.aboutPackageLicences),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  key: const ValueKey<String>('aboutPhotoCredits'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext _) =>
+                          PhotoCreditsPage(linkOpener: linkOpener),
+                    ),
+                  ),
+                  child: Text(l10n.photoCreditsTitle),
                 ),
                 ...section(CreditGroup.data, l10n.aboutDataHeading),
                 ...section(CreditGroup.online, l10n.aboutOnlineHeading),

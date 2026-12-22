@@ -11618,6 +11618,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Story'**
   String get targetStoryHeading;
+
+  /// No description provided for @targetPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference photo'**
+  String get targetPhotoLabel;
+
+  /// No description provided for @targetPhotoDeepSkyCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'A camera took this with a long exposure; your eye at the eyepiece sees much less, mostly without colour.'**
+  String get targetPhotoDeepSkyCaveat;
+
+  /// No description provided for @targetPhotoSolarCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken by a camera on a spacecraft or telescope; at the eyepiece you see it much smaller, with far less detail.'**
+  String get targetPhotoSolarCaveat;
+
+  /// No description provided for @targetPhotoCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author} · {licence} (scaled down)'**
+  String targetPhotoCredit(String author, String licence);
+
+  /// No description provided for @photoCreditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference photo credits'**
+  String get photoCreditsTitle;
+
+  /// No description provided for @photoCreditsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Author, licence and source page of each photo. All photos were scaled down and re-encoded. Photos marked CC BY-SA, including these smaller copies, are shared alike: if you pass one on or adapt it, credit the author and use the same licence.'**
+  String get photoCreditsIntro;
+
+  /// No description provided for @creditTargetPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.'**
+  String get creditTargetPhotos;
 }
 
 class _AppLocalizationsDelegate

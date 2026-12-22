@@ -55,6 +55,8 @@ flutter:
     - assets/data/skyglow.bin
     # Pre-generated target observing notes (Messier, spectral stars, etc.).
     - assets/data/target_notes.json
+    # Reference photos with their credits (lib/core/content/target_photos.dart).
+    - assets/images/targets/
     # Firestore rules users copy into their own Firebase project.
     - firebase/firestore.rules
     # Tutorial centre (docs/CONTENT_GUIDE.md). Flutter does not include

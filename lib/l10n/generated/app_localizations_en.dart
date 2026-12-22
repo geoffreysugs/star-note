@@ -6744,4 +6744,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetStoryHeading => 'Story';
+
+  @override
+  String get targetPhotoLabel => 'Reference photo';
+
+  @override
+  String get targetPhotoDeepSkyCaveat =>
+      'A camera took this with a long exposure; your eye at the eyepiece sees much less, mostly without colour.';
+
+  @override
+  String get targetPhotoSolarCaveat =>
+      'Taken by a camera on a spacecraft or telescope; at the eyepiece you see it much smaller, with far less detail.';
+
+  @override
+  String targetPhotoCredit(String author, String licence) {
+    return 'Photo: $author · $licence (scaled down)';
+  }
+
+  @override
+  String get photoCreditsTitle => 'Reference photo credits';
+
+  @override
+  String get photoCreditsIntro =>
+      'Author, licence and source page of each photo. All photos were scaled down and re-encoded. Photos marked CC BY-SA, including these smaller copies, are shared alike: if you pass one on or adapt it, credit the author and use the same licence.';
+
+  @override
+  String get creditTargetPhotos =>
+      'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.';
 }

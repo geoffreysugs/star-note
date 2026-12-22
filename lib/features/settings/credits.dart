@@ -126,6 +126,14 @@ final List<Credit> kCredits = <Credit>[
     note: (AppLocalizations l) => l.creditHerschel,
   ),
   Credit(
+    group: CreditGroup.data,
+    name: 'Wikimedia Commons (NASA, ESA/Hubble, ESO, NOIRLab and others)',
+    note: (AppLocalizations l) => l.creditTargetPhotos,
+    licence: 'Public domain, CC0, CC BY, CC BY-SA',
+    licenceUrl: _ccBySa,
+    urls: const <String>['https://commons.wikimedia.org/'],
+  ),
+  Credit(
     group: CreditGroup.online,
     name: 'OpenStreetMap',
     note: (AppLocalizations l) => l.creditOsm,

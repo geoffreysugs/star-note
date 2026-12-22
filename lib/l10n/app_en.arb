@@ -9159,5 +9159,13 @@
       }
     }
   },
-  "targetStoryHeading": "Story"
+  "targetStoryHeading": "Story",
+  "targetPhotoLabel": "Reference photo",
+  "targetPhotoDeepSkyCaveat": "A camera took this with a long exposure; your eye at the eyepiece sees much less, mostly without colour.",
+  "targetPhotoSolarCaveat": "Taken by a camera on a spacecraft or telescope; at the eyepiece you see it much smaller, with far less detail.",
+  "targetPhotoCredit": "Photo: {author} · {licence} (scaled down)",
+  "@targetPhotoCredit": {"placeholders": {"author": {"type": "String"}, "licence": {"type": "String"}}},
+  "photoCreditsTitle": "Reference photo credits",
+  "photoCreditsIntro": "Author, licence and source page of each photo. All photos were scaled down and re-encoded. Photos marked CC BY-SA, including these smaller copies, are shared alike: if you pass one on or adapt it, credit the author and use the same licence.",
+  "creditTargetPhotos": "Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence."
 }

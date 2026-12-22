@@ -6372,6 +6372,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetStoryHeading => '故事';
+
+  @override
+  String get targetPhotoLabel => '參考照片';
+
+  @override
+  String get targetPhotoDeepSkyCaveat => '這是相機長時間曝光拍的；眼睛在目鏡裡看到的少得多，多半沒有顏色。';
+
+  @override
+  String get targetPhotoSolarCaveat => '由太空探測器或望遠鏡上的相機拍攝；目鏡裡看到的小得多，細節也少很多。';
+
+  @override
+  String targetPhotoCredit(String author, String licence) {
+    return '照片：$author · $licence（已縮小）';
+  }
+
+  @override
+  String get photoCreditsTitle => '參考照片出處';
+
+  @override
+  String get photoCreditsIntro =>
+      '每張照片的作者、授權與原始頁面。所有照片都經過縮小與重新壓縮。標示 CC BY-SA 的照片（含縮小後的版本）以相同方式分享：轉傳或改作時須標示作者，並使用同一授權。';
+
+  @override
+  String get creditTargetPhotos =>
+      '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12741,4 +12766,29 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get targetStoryHeading => '故事';
+
+  @override
+  String get targetPhotoLabel => '參考照片';
+
+  @override
+  String get targetPhotoDeepSkyCaveat => '這是相機長時間曝光拍的；眼睛在目鏡裡看到的少得多，多半沒有顏色。';
+
+  @override
+  String get targetPhotoSolarCaveat => '由太空探測器或望遠鏡上的相機拍攝；目鏡裡看到的小得多，細節也少很多。';
+
+  @override
+  String targetPhotoCredit(String author, String licence) {
+    return '照片：$author · $licence（已縮小）';
+  }
+
+  @override
+  String get photoCreditsTitle => '參考照片出處';
+
+  @override
+  String get photoCreditsIntro =>
+      '每張照片的作者、授權與原始頁面。所有照片都經過縮小與重新壓縮。標示 CC BY-SA 的照片（含縮小後的版本）以相同方式分享：轉傳或改作時須標示作者，並使用同一授權。';
+
+  @override
+  String get creditTargetPhotos =>
+      '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
 }
