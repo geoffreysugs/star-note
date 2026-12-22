@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/astro/time_span.dart';
 import '../../core/astro/types.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/geo/observing_site.dart';
+import '../../core/journal/journal.dart';
+import '../../core/plan/tonight_plan.dart' show LocalDate;
 import '../../core/solar/solar_activity.dart';
 import '../../core/solar/solar_day.dart';
 import '../../core/solar/solar_events.dart';
@@ -16,6 +19,8 @@ import '../../ui/theme/red_light_filter.dart';
 import '../equipment/equipment_controller.dart';
 import '../equipment/equipment_page.dart';
 import '../equipment/equipment_presets_l10n.dart';
+import '../journal/journal_controller.dart';
+import '../journal/journal_log_button.dart';
 import '../location/locations_page.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
@@ -254,6 +259,7 @@ class _SolarMainBody extends StatelessWidget {
                 profile: state.profile,
                 onOpenGuide: onOpenGuide,
               ),
+              _SolarLogAction(state: state),
               const SizedBox(height: 16),
               _SolarActivityPanel(
                 result: state.activityResult,
@@ -284,6 +290,49 @@ class _SolarMainBody extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The journal log action, offered only when the safety notice is accepted and
+/// the selected equipment passes the solar filter check.
+class _SolarLogAction extends StatelessWidget {
+  const _SolarLogAction({required this.state});
+
+  final SolarState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final JournalController? journal = JournalScope.maybeOf(context);
+    final SolarDayWindow? window = state.dayWindow;
+    final ObservingSite? site = state.site;
+    if (journal == null ||
+        window == null ||
+        site == null ||
+        !state.safetyAcknowledged ||
+        !state.assessment.allowsTelescopeRecommendations ||
+        !journal.canLogSolar(window)) {
+      return const SizedBox.shrink();
+    }
+    final LocalDate date = LocalDate(
+      state.localDate.year,
+      state.localDate.month,
+      state.localDate.day,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: JournalLogButton(
+        targetId: JournalEntryBuilder.sunTarget().id,
+        kind: JournalObservationKind.solar,
+        date: date,
+        onLog: (JournalController j) => j.logSolar(
+          site: site,
+          window: window,
+          date: date,
+          safety: state.assessment,
+          equipment: state.profile,
         ),
       ),
     );

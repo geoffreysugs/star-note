@@ -1,8 +1,10 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show File, FileSystemException;
+import 'dart:typed_data' show Uint8List;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ai/ai.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/journal/journal.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -10,10 +12,14 @@ import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/theme/red_light_filter.dart';
+import '../ai/ai_controller.dart';
+import '../ai/ai_settings_page.dart';
+import '../ai/journal_tidy_page.dart';
 import '../equipment/equipment_controller.dart';
 import 'journal_controller.dart';
 import 'journal_format.dart';
 import 'journal_media.dart';
+import 'journal_sketch_page.dart';
 
 /// Edits one journal entry: time, seeing/transparency ratings, sky
 /// brightness (advanced), notes and local photos. The recorded snapshot
@@ -46,6 +52,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
   bool _closing = false;
   String? _saveError;
   String? _photoError;
+  String? _sketchError;
   String? _skyError;
 
   @override
@@ -216,6 +223,92 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     Navigator.of(context).pop();
   }
 
+  /// What a tidy-up would send, from what is on screen now.
+  JournalTidyInput _tidyInput() {
+    final JournalEntry entry = _build() ?? _original!;
+    final JournalWeatherSnapshot? w = entry.weather;
+    final int moonPct = (entry.moon.illuminatedFraction * 100).round();
+    return JournalTidyInput(
+      note: _notes.text,
+      targetName: JournalFormat.displayName(
+        entry.target,
+        AppLocalizations.of(context),
+        Localizations.localeOf(context),
+      ),
+      conditions: <String>[
+        'Moon illumination: $moonPct%',
+        if (_seeing != null) 'Seeing rating: $_seeing of 5',
+        if (_transparency != null) 'Transparency rating: $_transparency of 5',
+        if (entry.skyMpsas != null)
+          'Sky brightness: ${entry.skyMpsas!.toStringAsFixed(2)} mag/arcsec²',
+        if (w != null) 'Cloud cover: ${w.cloudCoverPct.round()}%',
+        if (w?.relativeHumidityPct != null)
+          'Humidity: ${w!.relativeHumidityPct!.round()}%',
+        if (w?.temperatureC != null)
+          'Temperature: ${w!.temperatureC!.round()} °C',
+        if (w?.windSpeedKmh != null) 'Wind: ${w!.windSpeedKmh!.round()} km/h',
+      ],
+    );
+  }
+
+  Future<void> _tidy(AiController ai) async {
+    if (!ai.hasApiKey) {
+      await _explainMissingKey();
+      return;
+    }
+    final JournalTidyInput input = _tidyInput();
+    final bool solar = AchievementMatcher.isSolar(_original!);
+    if (!ai.tidyDisclosureAccepted) {
+      final bool? send = await showDialog<bool>(
+        context: context,
+        builder: (BuildContext ctx) => JournalTidyDisclosure(input: input),
+      );
+      if (send != true || !mounted) {
+        return;
+      }
+      ai.tidyDisclosureAccepted = true;
+    }
+    final String? tidied = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
+        builder: (BuildContext _) =>
+            JournalTidyPage(ai: ai, input: input, solar: solar),
+      ),
+    );
+    if (tidied != null && mounted) {
+      setState(() => _notes.text = tidied);
+    }
+  }
+
+  Future<void> _explainMissingKey() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool? open = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(l10n.journalTidyNoKeyTitle),
+        content: Text(l10n.journalTidyNoKeyBody),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.journalCancel),
+          ),
+          TextButton(
+            key: const ValueKey<String>('journal-tidy-open-settings'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.journalTidyOpenSettings),
+          ),
+        ],
+      ),
+    );
+    if (open == true && mounted) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext _) => const AiSettingsPage(),
+        ),
+      );
+    }
+  }
+
   Future<void> _changeTime() async {
     final JournalEntry original = _original!;
     final DateTime local = JournalFormat.localDateTime(
@@ -248,18 +341,49 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     });
   }
 
-  Future<void> _addPhoto() async {
+  Future<void> _addPhoto() => _attach(
+    JournalAttachmentKind.photo,
+    () => _pick(JournalAttachmentKind.photo),
+  );
+
+  Future<void> _addSketchFile() => _attach(
+    JournalAttachmentKind.sketch,
+    () => _pick(JournalAttachmentKind.sketch),
+  );
+
+  Future<void> _drawSketch() => _attach(JournalAttachmentKind.sketch, () async {
+    final Uint8List? png = await Navigator.of(context).push(
+      MaterialPageRoute<Uint8List>(
+        builder: (BuildContext _) => const JournalSketchPage(),
+      ),
+    );
+    return png == null ? null : _journal!.saveDrawing(png);
+  });
+
+  Future<JournalAttachment?> _pick(JournalAttachmentKind kind) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return _journal!.pickPhoto(
+      pickerTitle: kind == JournalAttachmentKind.sketch
+          ? l10n.journalSketchPickerTitle
+          : l10n.journalPickerTitle,
+      filterLabel: l10n.journalPhotoFilterImages,
+      kind: kind,
+    );
+  }
+
+  Future<void> _attach(
+    JournalAttachmentKind kind,
+    Future<JournalAttachment?> Function() create,
+  ) async {
     final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() {
       _photoError = null;
+      _sketchError = null;
       _busy = true;
     });
     String? error;
     try {
-      final JournalAttachment? added = await _journal!.pickPhoto(
-        pickerTitle: l10n.journalPickerTitle,
-        filterLabel: l10n.journalPhotoFilterImages,
-      );
+      final JournalAttachment? added = await create();
       if (added != null) {
         _addedPaths.add(added.localPath);
         _attachments = <JournalAttachment>[..._attachments, added];
@@ -280,7 +404,11 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     }
     setState(() {
       _busy = false;
-      _photoError = error;
+      if (kind == JournalAttachmentKind.photo) {
+        _photoError = error;
+      } else {
+        _sketchError = error;
+      }
     });
   }
 
@@ -301,6 +429,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final JournalEntry? original = _original;
+    final AiController? ai = AiScope.maybeOf(context);
     final ExperienceLevel level = EquipmentScope.of(context)
         .value
         .experienceLevel;
@@ -391,12 +520,32 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
                     alignLabelWithHint: true,
                   ),
                 ),
+                if (ai != null)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      key: const ValueKey<String>('journal-tidy'),
+                      onPressed: _busy || _notes.text.trim().isEmpty
+                          ? null
+                          : () => unawaited(_tidy(ai)),
+                      child: Text(l10n.journalTidyAction),
+                    ),
+                  ),
                 const SizedBox(height: 20),
                 _PhotosSection(
                   attachments: _attachments,
                   media: _journal!.media,
                   error: _photoError,
                   onAdd: _busy ? null : () => unawaited(_addPhoto()),
+                  onRemove: (JournalAttachment a) => unawaited(_removePhoto(a)),
+                ),
+                const SizedBox(height: 20),
+                _SketchesSection(
+                  attachments: _attachments,
+                  media: _journal!.media,
+                  error: _sketchError,
+                  onDraw: _busy ? null : () => unawaited(_drawSketch()),
+                  onAddFile: _busy ? null : () => unawaited(_addSketchFile()),
                   onRemove: (JournalAttachment a) => unawaited(_removePhoto(a)),
                 ),
                 const SizedBox(height: 20),
@@ -680,6 +829,79 @@ class _PhotosSection extends StatelessWidget {
   }
 }
 
+/// Drawings of the view, drawn here or attached from a file. Stored, removed
+/// and kept on the device in the same way as photos.
+class _SketchesSection extends StatelessWidget {
+  const _SketchesSection({
+    required this.attachments,
+    required this.media,
+    required this.error,
+    required this.onDraw,
+    required this.onAddFile,
+    required this.onRemove,
+  });
+
+  final List<JournalAttachment> attachments;
+  final JournalMediaStore? media;
+  final String? error;
+  final VoidCallback? onDraw;
+  final VoidCallback? onAddFile;
+  final ValueChanged<JournalAttachment> onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme text = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(l10n.journalSketchesHeading, style: text.labelLarge),
+        const SizedBox(height: 2),
+        Text(
+          l10n.journalSketchesLocalNote,
+          style: text.bodySmall?.copyWith(color: p.muted),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          children: <Widget>[
+            for (final JournalAttachment a in attachments)
+              if (a.kind == JournalAttachmentKind.sketch)
+                _PhotoThumb(
+                  key: ValueKey<String>('journal-sketch-${a.id}'),
+                  attachment: a,
+                  file: media?.resolve(a.localPath) ?? File(a.localPath),
+                  onRemove: () => onRemove(a),
+                ),
+            OutlinedButton(
+              key: const ValueKey<String>('journal-draw-sketch'),
+              onPressed: media == null ? null : onDraw,
+              child: Text(l10n.journalDrawSketch),
+            ),
+            OutlinedButton(
+              key: const ValueKey<String>('journal-add-sketch'),
+              onPressed: onAddFile,
+              child: Text(l10n.journalAddSketchImage),
+            ),
+          ],
+        ),
+        if (error != null) ...<Widget>[
+          const SizedBox(height: 8),
+          Text(
+            error!,
+            key: const ValueKey<String>('journal-sketch-error'),
+            style: text.bodySmall?.copyWith(color: p.signal),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _PhotoThumb extends StatelessWidget {
   const _PhotoThumb({
     required this.attachment,
@@ -731,7 +953,9 @@ class _PhotoThumb extends StatelessWidget {
             RedLightFilter(
               child: Image.file(
                 file,
-                fit: BoxFit.cover,
+                fit: attachment.kind == JournalAttachmentKind.sketch
+                    ? BoxFit.contain
+                    : BoxFit.cover,
                 cacheWidth: 256,
                 errorBuilder: (BuildContext _, Object _, StackTrace? _) =>
                     placeholder,
@@ -746,7 +970,9 @@ class _PhotoThumb extends StatelessWidget {
               color: p.background.withValues(alpha: 0.85),
               child: IconButton(
                 key: ValueKey<String>('journal-remove-photo-${attachment.id}'),
-                tooltip: l10n.journalRemovePhoto,
+                tooltip: attachment.kind == JournalAttachmentKind.sketch
+                    ? l10n.journalRemoveSketch
+                    : l10n.journalRemovePhoto,
                 onPressed: onRemove,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.close, size: 16, color: p.text),

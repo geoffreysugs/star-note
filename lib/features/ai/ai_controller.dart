@@ -76,6 +76,28 @@ class AiController extends ChangeNotifier {
   /// Most recent non-sensitive feedback for the settings UI.
   AiSettingsFeedback? get feedback => _feedback;
 
+  /// Set once the user has seen what a note tidy-up sends and agreed, so the
+  /// explanation appears before the first send only (until the app closes).
+  bool tidyDisclosureAccepted = false;
+
+  /// Asks Claude to tidy an observing note with the user's own key.
+  ///
+  /// Throws [ClaudeException]; a reply cut off by the length limit counts as
+  /// a failure so that nothing of the note can be lost by accepting it.
+  Future<String> tidyNote(JournalTidyInput input) async {
+    final ClaudeResponse response = await client.sendMessage(
+      JournalTidy.buildRequest(input),
+    );
+    final String text = response.text.trim();
+    if (text.isEmpty || response.stopReason == 'max_tokens') {
+      throw const ClaudeException(
+        ClaudeErrorKind.protocolError,
+        'The tidied note was empty or cut off.',
+      );
+    }
+    return text;
+  }
+
   /// Reads whether a key is already present in OS secure storage. Never throws.
   Future<void> load() async {
     try {

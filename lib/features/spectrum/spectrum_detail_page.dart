@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
+import '../../core/journal/journal.dart';
 import '../../core/spectrum/spectral_catalog.dart';
 import '../../core/spectrum/spectral_lines.dart';
 import '../../core/spectrum/spectrum_plan.dart';
@@ -16,6 +17,8 @@ import '../../ui/theme/palette.dart';
 import '../../ui/timeline/altitude_sparkline.dart';
 import '../../ui/timeline/night_timeline.dart';
 import '../equipment/equipment_controller.dart';
+import '../journal/journal_controller.dart';
+import '../journal/journal_log_button.dart';
 import '../settings/display_controller.dart';
 import '../settings/display_page.dart';
 import '../tonight/tonight_format.dart';
@@ -135,6 +138,17 @@ class SpectrumTargetDetailPage extends StatelessWidget {
                       primaryName: primaryName,
                       alternateName: altName,
                       isAdvanced: isAdvanced,
+                    ),
+                    const SizedBox(height: 12),
+                    JournalLogButton(
+                      targetId: target.id,
+                      kind: JournalObservationKind.spectrum,
+                      date: plan.eveningDate,
+                      onLog: (JournalController journal) => journal.logSpectrum(
+                        plan: plan,
+                        item: item,
+                        equipment: equipment.value.selected,
+                      ),
                     ),
                     const SizedBox(height: 16),
 

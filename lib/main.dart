@@ -77,11 +77,17 @@ Future<void> main() async {
       : DisplayController(
           DatabaseDisplayStore(userDb, legacyDirectory: storageDir),
         );
+  // Assigned below, before anything can be logged.
+  late final WeatherCacheStore weatherCache;
   final JournalController journal = userDb == null
       ? JournalController(sessionOnly: true)
       : JournalController(
           store: DatabaseJournalStore(userDb),
           media: JournalMediaStore(storageDir!),
+          cachedForecast: (double latitudeDeg, double longitudeDeg) =>
+              weatherCache.load(
+                OpenMeteoService.siteKey(latitudeDeg, longitudeDeg),
+              ),
         );
   final PrivacyController privacy = userDb == null
       ? PrivacyController(sessionOnly: true)
@@ -175,11 +181,12 @@ Future<void> main() async {
     storageDir,
     tileCacheDir,
   );
+  weatherCache = weatherCacheDir == null
+      ? MemoryWeatherCacheStore()
+      : FileWeatherCacheStore(weatherCacheDir);
   final OpenMeteoService weather = OpenMeteoService(
     forecastDays: 14,
-    cacheStore: weatherCacheDir == null
-        ? MemoryWeatherCacheStore()
-        : FileWeatherCacheStore(weatherCacheDir),
+    cacheStore: weatherCache,
   );
   final Directory? satelliteCacheDir = AppStorage.cacheDirectory(
     'satellite_cache',
