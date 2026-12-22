@@ -3225,6 +3225,59 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get journalTidyAction => 'Tidy note with AI';
+
+  @override
+  String get journalTidyNoKeyTitle => 'Add your Claude API key first';
+
+  @override
+  String get journalTidyNoKeyBody =>
+      'Tidying uses your own Anthropic account. Create an API key at console.anthropic.com, then paste it into the AI settings. The key stays in this device’s secure storage, and requests are billed to your account.';
+
+  @override
+  String get journalTidyOpenSettings => 'Open AI settings';
+
+  @override
+  String get journalTidyDisclosureTitle => 'What will be sent';
+
+  @override
+  String get journalTidyDisclosureBody =>
+      'Your note, the target name and the observing conditions below go to Anthropic (api.anthropic.com) using your API key, with instructions to tidy the note without adding anything. The site name, coordinates, equipment, photos and sketches are not sent. Anything you typed in the note is sent as written.';
+
+  @override
+  String get journalTidySend => 'Send';
+
+  @override
+  String get journalTidyTitle => 'Tidied note';
+
+  @override
+  String get journalTidyWorking => 'Waiting for Claude…';
+
+  @override
+  String get journalTidyOriginal => 'Your note';
+
+  @override
+  String get journalTidyResult => 'Tidied';
+
+  @override
+  String get journalTidyReview =>
+      'Check it against your note. Nothing changes until you accept, and the entry still needs saving.';
+
+  @override
+  String get journalTidyAccept => 'Use tidied text';
+
+  @override
+  String get journalTidyKeep => 'Keep my note';
+
+  @override
+  String get journalTidyRetry => 'Try again';
+
+  @override
+  String journalTidyNewNumbers(String numbers) {
+    return 'These numbers are not in your note: $numbers';
+  }
+
+  @override
   String get journalPhotosHeading => 'Photos';
 
   @override
@@ -3575,7 +3628,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, Google Firebase authentication when you sign in (identitytoolkit.googleapis.com and securetoken.googleapis.com; sends your email and password, or opens accounts.google.com in your browser for Google sign-in), cloud sync while signed in (firestore.googleapis.com; while you are signed in, sites, equipment and journal entries upload automatically when the app starts, when you return to it, and about 30 seconds after a change, with coordinates fuzzed per your privacy settings and original photos never uploaded), and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name; when you ask it to tidy a journal note: the note text, target name and observing conditions, without site, coordinates, photos or sketches).';
 
   @override
   String get privacyNoticeKeysTitle => 'Account and keys';
@@ -4068,7 +4121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (coordinates rounded to 0.01°, date, equipment, and target list).';
+      'Requests are sent directly over HTTPS to api.anthropic.com and billed to your own Anthropic account. Each request includes your question and tonight\'s observing summary (coordinates rounded to 0.01°, date, equipment, and target list). Tidying a journal note sends only the note text, target name and observing conditions.';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -6261,9 +6314,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoticeKeysBodyLocal =>
-      'If you enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never written to settings or log files. It is sent only to api.anthropic.com when you use the guide.';
+      'If you enable the AI observing guide, your Anthropic API key is stored only in the system\'s secure storage (Windows Credential Manager, Android Keystore) and is never written to settings or log files. It is sent only to api.anthropic.com when you use the guide or tidy a note.';
 
   @override
   String get privacyNoticeNetworkBodyLocal =>
-      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+      'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name; when you ask it to tidy a journal note: the note text, target name and observing conditions, without site, coordinates, photos or sketches).';
 }

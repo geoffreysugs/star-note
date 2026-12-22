@@ -3097,6 +3097,58 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get journalTidyAction => '用 AI 整理筆記';
+
+  @override
+  String get journalTidyNoKeyTitle => '先加入你的 Claude API 金鑰';
+
+  @override
+  String get journalTidyNoKeyBody =>
+      '整理筆記用的是你自己的 Anthropic 帳號。到 console.anthropic.com 建立一把 API 金鑰，貼進 AI 設定頁即可。金鑰只存在這台裝置的安全儲存區，費用由你的帳號計費。';
+
+  @override
+  String get journalTidyOpenSettings => '打開 AI 設定';
+
+  @override
+  String get journalTidyDisclosureTitle => '會送出的內容';
+
+  @override
+  String get journalTidyDisclosureBody =>
+      '下面這些會用你的 API 金鑰送給 Anthropic（api.anthropic.com）：筆記全文、目標名稱和觀測條件，並要求只整理、不添加內容。地點名稱、座標、設備、照片和草圖不會送出。筆記裡寫了什麼就照原樣送出。';
+
+  @override
+  String get journalTidySend => '送出';
+
+  @override
+  String get journalTidyTitle => '整理後的筆記';
+
+  @override
+  String get journalTidyWorking => '等 Claude 回覆中……';
+
+  @override
+  String get journalTidyOriginal => '原文';
+
+  @override
+  String get journalTidyResult => '整理後';
+
+  @override
+  String get journalTidyReview => '請對照原文。按下採用之前什麼都不會改，採用後紀錄還要儲存。';
+
+  @override
+  String get journalTidyAccept => '採用整理後的文字';
+
+  @override
+  String get journalTidyKeep => '保留原文';
+
+  @override
+  String get journalTidyRetry => '再試一次';
+
+  @override
+  String journalTidyNewNumbers(String numbers) {
+    return '這些數字原文沒有：$numbers';
+  }
+
+  @override
   String get journalPhotosHeading => '照片';
 
   @override
@@ -3397,7 +3449,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱；請它整理日誌筆記時只送筆記全文、目標名稱與觀測條件，不含地點、座標、照片和草圖）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -3840,7 +3892,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。整理日誌筆記時只送筆記全文、目標名稱與觀測條件。';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -5920,11 +5972,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyNoticeKeysBodyLocal =>
-      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。';
+      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽或整理筆記時傳給 api.anthropic.com。';
 
   @override
   String get privacyNoticeNetworkBodyLocal =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱；請它整理日誌筆記時只送筆記全文、目標名稱與觀測條件，不含地點、座標、照片和草圖）。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9019,6 +9071,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String get journalTidyAction => '用 AI 整理筆記';
+
+  @override
+  String get journalTidyNoKeyTitle => '先加入你的 Claude API 金鑰';
+
+  @override
+  String get journalTidyNoKeyBody =>
+      '整理筆記用的是你自己的 Anthropic 帳號。到 console.anthropic.com 建立一把 API 金鑰，貼進 AI 設定頁即可。金鑰只存在這台裝置的安全儲存區，費用由你的帳號計費。';
+
+  @override
+  String get journalTidyOpenSettings => '打開 AI 設定';
+
+  @override
+  String get journalTidyDisclosureTitle => '會送出的內容';
+
+  @override
+  String get journalTidyDisclosureBody =>
+      '下面這些會用你的 API 金鑰送給 Anthropic（api.anthropic.com）：筆記全文、目標名稱和觀測條件，並要求只整理、不添加內容。地點名稱、座標、設備、照片和草圖不會送出。筆記裡寫了什麼就照原樣送出。';
+
+  @override
+  String get journalTidySend => '送出';
+
+  @override
+  String get journalTidyTitle => '整理後的筆記';
+
+  @override
+  String get journalTidyWorking => '等 Claude 回覆中……';
+
+  @override
+  String get journalTidyOriginal => '原文';
+
+  @override
+  String get journalTidyResult => '整理後';
+
+  @override
+  String get journalTidyReview => '請對照原文。按下採用之前什麼都不會改，採用後紀錄還要儲存。';
+
+  @override
+  String get journalTidyAccept => '採用整理後的文字';
+
+  @override
+  String get journalTidyKeep => '保留原文';
+
+  @override
+  String get journalTidyRetry => '再試一次';
+
+  @override
+  String journalTidyNewNumbers(String numbers) {
+    return '這些數字原文沒有：$numbers';
+  }
+
+  @override
   String get journalPhotosHeading => '照片';
 
   @override
@@ -9319,7 +9423,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeNetworkBody =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查、登入帳號時的 Google Firebase 驗證（identitytoolkit.googleapis.com、securetoken.googleapis.com；送出你的電子郵件與密碼，或在 Google 登入時由瀏覽器連到 accounts.google.com）、登入後的雲端同步（firestore.googleapis.com；登入期間會在 App 啟動、回到前景與資料變更約 30 秒後自動上傳地點、設備與觀測日誌，地點與日誌座標依隱私設定模糊化，原始照片不上傳），以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱；請它整理日誌筆記時只送筆記全文、目標名稱與觀測條件，不含地點、座標、照片和草圖）。';
 
   @override
   String get privacyNoticeKeysTitle => '帳號與金鑰';
@@ -9762,7 +9866,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get aiSettingsNoteBilling =>
-      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。';
+      '請求直接經由 HTTPS 傳送至 api.anthropic.com，費用由你自己的 Anthropic 帳號計費；內容僅包含你的提問與今晚觀測摘要（取至 0.01° 的約略座標、日期、設備與目標清單）。整理日誌筆記時只送筆記全文、目標名稱與觀測條件。';
 
   @override
   String get aiSettingsNoteGrounding =>
@@ -11842,9 +11946,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyNoticeKeysBodyLocal =>
-      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。';
+      '若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽或整理筆記時傳給 api.anthropic.com。';
 
   @override
   String get privacyNoticeNetworkBodyLocal =>
-      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。';
+      'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱；請它整理日誌筆記時只送筆記全文、目標名稱與觀測條件，不含地點、座標、照片和草圖）。';
 }

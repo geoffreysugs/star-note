@@ -4,6 +4,7 @@ import 'dart:typed_data' show Uint8List;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ai/ai.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/journal/journal.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -11,6 +12,9 @@ import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/theme/red_light_filter.dart';
+import '../ai/ai_controller.dart';
+import '../ai/ai_settings_page.dart';
+import '../ai/journal_tidy_page.dart';
 import '../equipment/equipment_controller.dart';
 import 'journal_controller.dart';
 import 'journal_format.dart';
@@ -219,6 +223,92 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
     Navigator.of(context).pop();
   }
 
+  /// What a tidy-up would send, from what is on screen now.
+  JournalTidyInput _tidyInput() {
+    final JournalEntry entry = _build() ?? _original!;
+    final JournalWeatherSnapshot? w = entry.weather;
+    final int moonPct = (entry.moon.illuminatedFraction * 100).round();
+    return JournalTidyInput(
+      note: _notes.text,
+      targetName: JournalFormat.displayName(
+        entry.target,
+        AppLocalizations.of(context),
+        Localizations.localeOf(context),
+      ),
+      conditions: <String>[
+        'Moon illumination: $moonPct%',
+        if (_seeing != null) 'Seeing rating: $_seeing of 5',
+        if (_transparency != null) 'Transparency rating: $_transparency of 5',
+        if (entry.skyMpsas != null)
+          'Sky brightness: ${entry.skyMpsas!.toStringAsFixed(2)} mag/arcsec²',
+        if (w != null) 'Cloud cover: ${w.cloudCoverPct.round()}%',
+        if (w?.relativeHumidityPct != null)
+          'Humidity: ${w!.relativeHumidityPct!.round()}%',
+        if (w?.temperatureC != null)
+          'Temperature: ${w!.temperatureC!.round()} °C',
+        if (w?.windSpeedKmh != null) 'Wind: ${w!.windSpeedKmh!.round()} km/h',
+      ],
+    );
+  }
+
+  Future<void> _tidy(AiController ai) async {
+    if (!ai.hasApiKey) {
+      await _explainMissingKey();
+      return;
+    }
+    final JournalTidyInput input = _tidyInput();
+    final bool solar = AchievementMatcher.isSolar(_original!);
+    if (!ai.tidyDisclosureAccepted) {
+      final bool? send = await showDialog<bool>(
+        context: context,
+        builder: (BuildContext ctx) => JournalTidyDisclosure(input: input),
+      );
+      if (send != true || !mounted) {
+        return;
+      }
+      ai.tidyDisclosureAccepted = true;
+    }
+    final String? tidied = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
+        builder: (BuildContext _) =>
+            JournalTidyPage(ai: ai, input: input, solar: solar),
+      ),
+    );
+    if (tidied != null && mounted) {
+      setState(() => _notes.text = tidied);
+    }
+  }
+
+  Future<void> _explainMissingKey() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool? open = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        scrollable: true,
+        title: Text(l10n.journalTidyNoKeyTitle),
+        content: Text(l10n.journalTidyNoKeyBody),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.journalCancel),
+          ),
+          TextButton(
+            key: const ValueKey<String>('journal-tidy-open-settings'),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.journalTidyOpenSettings),
+          ),
+        ],
+      ),
+    );
+    if (open == true && mounted) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext _) => const AiSettingsPage(),
+        ),
+      );
+    }
+  }
+
   Future<void> _changeTime() async {
     final JournalEntry original = _original!;
     final DateTime local = JournalFormat.localDateTime(
@@ -339,6 +429,7 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final JournalEntry? original = _original;
+    final AiController? ai = AiScope.maybeOf(context);
     final ExperienceLevel level = EquipmentScope.of(context)
         .value
         .experienceLevel;
@@ -429,6 +520,17 @@ class _JournalEditorPageState extends State<JournalEditorPage> {
                     alignLabelWithHint: true,
                   ),
                 ),
+                if (ai != null)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      key: const ValueKey<String>('journal-tidy'),
+                      onPressed: _busy || _notes.text.trim().isEmpty
+                          ? null
+                          : () => unawaited(_tidy(ai)),
+                      child: Text(l10n.journalTidyAction),
+                    ),
+                  ),
                 const SizedBox(height: 20),
                 _PhotosSection(
                   attachments: _attachments,
