@@ -3,7 +3,7 @@
 由 `tool/catalog/build_catalog.py` 自動產生，請勿手改；校對結果改在 `tool/catalog/names_zh.csv`
 （把 status 改為 `verified`，note 註明依據，例如教育部《天文學名詞》、臺北市立天文館星名對照），再重新執行腳本。
 
-待校對：170 / 170
+待校對：278 / 278
 
 | key | 天體 | 英文名 / 星名 | 中文名 | 其他名稱 | 備註 |
 |---|---|---|---|---|---|
@@ -177,3 +177,111 @@
 | `star:Naos` | Naos | Zet Pup · HIP 39429 | 弧矢增二十二 |  |  |
 | `star:Suhail` | Suhail | Lam Vel · HIP 44816 | 天記 |  |  |
 | `star:Mira` | Mira | Omi Cet · HIP 10826 | 蒭藁增二 |  |  |
+| `star:Alsephina` | Alsephina | Del Vel · HIP 42913 | 天社三 |  |  |
+| `star:Tiaki` | Tiaki | Bet Gru · HIP 112122 | 鶴二 |  |  |
+| `star:Almach` | Almach | Gam-1 And · HIP 9640 | 天大將軍一 |  |  |
+| `star:Cih` | Cih | Gam Cas · HIP 4427 | 策 |  |  |
+| `star:Aspidiske` | Aspidiske | Iot Car · HIP 45556 | 海石二 |  |  |
+| `star:Dschubba` | Dschubba | Del Sco · HIP 78401 | 房宿三 |  |  |
+| `star:Larawag` | Larawag | Eps Sco · HIP 82396 | 尾宿二 |  |  |
+| `star:Izar` | Izar | Eps Boo · HIP 72105 | 梗河一 |  |  |
+| `star:Sabik` | Sabik | Eta Oph · HIP 84012 | 天市左垣十一 | 宋 |  |
+| `star:Markeb` | Markeb | Kap Vel · HIP 45941 | 天社五 |  |  |
+| `star:Aljanah` | Aljanah | Eps Cyg · HIP 102488 | 天津九 |  |  |
+| `star:Menkar` | Menkar | Alp Cet · HIP 14135 | 天囷一 |  |  |
+| `star:Zosma` | Zosma | Del Leo · HIP 54872 | 太微右垣五 | 西上相 |  |
+| `star:Acrab` | Acrab | Bet-1 Sco · HIP 78820 | 房宿四 |  |  |
+| `star:Arneb` | Arneb | Alp Lep · HIP 25985 | 廁一 |  |  |
+| `star:Gienah` | Gienah | Gam Crv · HIP 59803 | 軫宿一 |  |  |
+| `star:Ascella` | Ascella | Zet Sgr · HIP 93506 | 斗宿六 |  |  |
+| `star:Sheratan` | Sheratan | Bet Ari · HIP 8903 | 婁宿一 |  |  |
+| `star:Phact` | Phact | Alp Col · HIP 26634 | 丈人一 |  |  |
+| `star:Mahasim` | Mahasim | The Aur · HIP 28380 | 五車四 |  |  |
+| `star:Kraz` | Kraz | Bet Crv · HIP 61359 | 軫宿四 |  |  |
+| `star:Ruchbah` | Ruchbah | Del Cas · HIP 6686 | 閣道三 |  |  |
+| `star:Muphrid` | Muphrid | Eta Boo · HIP 67927 | 右攝提一 |  |  |
+| `star:Hassaleh` | Hassaleh | Iot Aur · HIP 23015 | 五車一 |  |  |
+| `star:Lesath` | Lesath | Ups Sco · HIP 85696 | 尾宿九 |  |  |
+| `star:Kaus Media` | Kaus Media | Del Sgr · HIP 89931 | 箕宿二 |  |  |
+| `star:Tarazed` | Tarazed | Gam Aql · HIP 97278 | 河鼓三 |  |  |
+| `star:Yed Prior` | Yed Prior | Del Oph · HIP 79593 | 天市右垣九 | 梁 |  |
+| `star:Athebyne` | Athebyne | Eta Dra · HIP 80331 | 紫微左垣三 | 少宰 |  |
+| `star:Porrima` | Porrima | Gam Vir · HIP 61941 | 太微左垣二 | 東上相 |  |
+| `star:Hatysa` | Hatysa | Iot Ori · HIP 26241 | 伐三 |  |  |
+| `star:Cebalrai` | Cebalrai | Bet Oph · HIP 86742 | 宗正一 |  |  |
+| `star:Cursa` | Cursa | Bet Eri · HIP 23875 | 玉井三 |  |  |
+| `star:Kornephoros` | Kornephoros | Bet Her · HIP 80816 | 天市右垣一 | 河中 |  |
+| `star:Rasalgethi` | Rasalgethi | Alp-1 Her · HIP 84345 | 帝座 |  |  |
+| `star:Imai` | Imai | Del Cru · HIP 59747 | 十字架四 |  |  |
+| `star:Rastaban` | Rastaban | Bet Dra · HIP 85670 | 天棓三 |  |  |
+| `star:Nihal` | Nihal | Bet Lep · HIP 25606 | 廁二 |  |  |
+| `star:Paikauhale` | Paikauhale | Tau Sco · HIP 81266 | 心宿三 |  |  |
+| `star:Kaus Borealis` | Kaus Borealis | Lam Sgr · HIP 90496 | 斗宿二 |  |  |
+| `star:Tureis` | Tureis | Rho Pup · HIP 39757 | 弧矢增三十二 |  |  |
+| `star:Alcyone` | Alcyone | Eta Tau · HIP 17702 | 昴宿六 |  |  |
+| `star:Deneb Algedi` | Deneb Algedi | Del Cap · HIP 107556 | 壘壁陣四 |  |  |
+| `star:Fawaris` | Fawaris | Del Cyg · HIP 97165 | 天津二 |  |  |
+| `star:Tejat` | Tejat | Mu Gem · HIP 30343 | 井宿一 |  |  |
+| `star:Albaldah` | Albaldah | Pi Sgr · HIP 94141 | 建三 |  |  |
+| `star:Gomeisa` | Gomeisa | Bet CMi · HIP 36188 | 南河二 |  |  |
+| `star:Cor Caroli` | Cor Caroli | Alp-2 CVn · HIP 63125 | 常陳一 |  |  |
+| `star:Fang` | Fang | Pi Sco · HIP 78265 | 房宿一 |  |  |
+| `star:Alniyat` | Alniyat | Sig Sco · HIP 80112 | 心宿一 |  |  |
+| `star:Sadalsuud` | Sadalsuud | Bet Aqr · HIP 106278 | 虛宿一 |  |  |
+| `star:Matar` | Matar | Eta Peg · HIP 112158 | 離宮四 |  |  |
+| `star:Algorab` | Algorab | Del Crv · HIP 60965 | 軫宿三 |  |  |
+| `star:Sadalmelik` | Sadalmelik | Alp Aqr · HIP 109074 | 危宿一 |  |  |
+| `star:Zaurak` | Zaurak | Gam Eri · HIP 18543 | 天苑一 |  |  |
+| `star:Tianguan` | Tianguan | Zet Tau · HIP 26451 | 天關 |  |  |
+| `star:Ras Elased Australis` | Ras Elased Australis | Eps Leo · HIP 47908 | 軒轅九 |  |  |
+| `star:Alnasl` | Alnasl | Gam-2 Sgr · HIP 88635 | 箕宿一 |  |  |
+| `star:Okab` | Okab | Zet Aql · HIP 93747 | 天市左垣六 | 吳越 |  |
+| `star:Pherkad` | Pherkad | Gam UMi · HIP 75097 | 北極一 | 太子 |  |
+| `star:Xamidimura` | Xamidimura | Mu-1 Sco · HIP 82514 | 尾宿一 |  |  |
+| `star:Aldhanab` | Aldhanab | Gam Gru · HIP 108085 | 敗臼一 |  |  |
+| `star:Furud` | Furud | Zet CMa · HIP 30122 | 孫增一 |  |  |
+| `star:Almaaz` | Almaaz | Eps Aur · HIP 23416 | 柱一 |  |  |
+| `star:Dabih` | Dabih | Bet Cap · HIP 100345 | 牛宿一 |  |  |
+| `star:Mebsuta` | Mebsuta | Eps Gem · HIP 32246 | 井宿五 |  |  |
+| `star:Wazn` | Wazn | Bet Col · HIP 27628 | 子二 |  |  |
+| `star:Talitha` | Talitha | Iot UMa · HIP 44127 | 三台一 | 上台一 |  |
+| `star:Sarin` | Sarin | Del Her · HIP 84379 | 天市左垣一 | 魏 |  |
+| `star:Errai` | Errai | Gam Cep · HIP 116727 | 少衛增八 |  |  |
+| `star:Alfirk` | Alfirk | Bet Cep · HIP 106032 | 上衛增一 |  |  |
+| `star:Edasich` | Edasich | Iot Dra · HIP 75458 | 紫微左垣一 | 左樞 |  |
+| `star:Propus` | Propus | Eta Gem · HIP 29655 | 鉞 |  |  |
+| `star:Ashlesha` | Ashlesha | Eps Hya · HIP 43109 | 柳宿五 |  |  |
+| `star:Heze` | Heze | Zet Vir · HIP 66249 | 角宿二 |  |  |
+| `star:Meissa` | Meissa | Lam Ori · HIP 26207 | 觜宿一 |  |  |
+| `star:Achird` | Achird | Eta Cas · HIP 3821 | 王良三 |  |  |
+| `star:Kaffaljidhma` | Kaffaljidhma | Gam Cet · HIP 12706 | 天囷八 |  |  |
+| `star:Alula Borealis` | Alula Borealis | Nu UMa · HIP 55219 | 三台五 | 下台一 |  |
+| `star:Wasat` | Wasat | Del Gem · HIP 35550 | 天樽二 |  |  |
+| `star:Sheliak` | Sheliak | Bet Lyr · HIP 92420 | 漸臺二 |  |  |
+| `star:Bharani` | Bharani | Ari · HIP 13209 | 胃宿三 |  |  |
+| `star:Miram` | Miram | Eta Per · HIP 13268 | 天船一 |  |  |
+| `star:Alrescha` | Alrescha | Alp Psc · HIP 9487 | 外屏七 |  |  |
+| `star:Marfik` | Marfik | Lam Oph · HIP 80883 | 列肆二 |  |  |
+| `star:Atik` | Atik | Omi Per · HIP 17448 | 卷舌五 |  |  |
+| `star:Polis` | Polis | Mu Sgr · HIP 89341 | 斗宿三 |  |  |
+| `star:Sceptrum` | Sceptrum | Eri · HIP 21594 | 九斿增四 |  |  |
+| `star:Mesarthim` | Mesarthim | Gam-2 Ari · HIP 8832 | 婁宿二 |  |  |
+| `star:Wurren` | Wurren | Zet Phe · HIP 5348 | 水委二 |  |  |
+| `star:Arkab Prior` | Arkab Prior | Bet-1 Sgr · HIP 95241 | 天淵二 |  |  |
+| `star:Jabbah` | Jabbah | Nu Sco · HIP 79374 | 鍵閉 |  |  |
+| `star:Mekbuda` | Mekbuda | Zet Gem · HIP 34088 | 井宿七 |  |  |
+| `star:Kurhah` | Kurhah | Xi Cep · HIP 108917 | 天鉤六 |  |  |
+| `star:Alkalurops` | Alkalurops | Mu-1 Boo · HIP 75411 | 七公六 |  |  |
+| `star:Guniibuu` | Guniibuu | Oph · HIP 84405 | 天江二 |  |  |
+| `star:Aladfar` | Aladfar | Eta Lyr · HIP 94481 | 輦道二 |  |  |
+| `star:Dziban` | Dziban | Psi-1 Dra · HIP 86614 | 女史增一 |  |  |
+| `star:Alya` | Alya | The-1 Ser · HIP 92946 | 天市左垣七 | 徐 |  |
+| `star:Tegmine` | Tegmine | Zet-2 Cnc · HIP 40167 | 水位四 |  |  |
+| `star:Marsic` | Marsic | Kap Her · HIP 79043 | 天市右垣三 | 晉 |  |
+| `star:Pleione` | Pleione | Tau · HIP 17851 | 昴宿增十二 |  |  |
+| `star:Revati` | Revati | Zet Psc · HIP 5737 | 外屏三 |  |  |
+| `star:Intercrus` | Intercrus | UMa · HIP 46471 | 上台增七 |  |  |
+| `star:Musica` | Musica | Del · HIP 103527 | 司非增二 |  |  |
+| `star:Asterope` | Asterope | Tau · HIP 17579 | 昴宿三 |  |  |
+| `star:Marsic B` | Marsic B | Kap Her · HIP 79045 | 晉增五 |  |  |
+| `star:Meleph` | Meleph | Eps Cnc · HIP 42556 | 積尸增三 |  |  |

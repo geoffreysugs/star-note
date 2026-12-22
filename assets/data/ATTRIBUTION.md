@@ -15,6 +15,8 @@ sources require.
 - `catalog.sqlite`（App 實際打包的檔案）由 `tool/catalog/build_sqlite.py` 把上面兩個 JSON 原樣轉成 SQLite，來源與授權相同。
   `catalog.sqlite`, the file the app bundles, is the two JSON files packed into SQLite by `tool/catalog/build_sqlite.py`; same sources and license.
 - 中文名稱 / Chinese names: `tool/catalog/names_zh.csv`（本專案整理，`zhDraft: true` 表示尚未人工校對），同樣以 CC BY-SA 4.0 釋出。
+  部分恆星的中國星官名取自 Stellarium v26.3 的中國星空文化（`skycultures/chinese`，CC BY-SA 4.0，https://github.com/Stellarium/stellarium），由簡體轉為繁體。
+  Some Chinese star names come from the Chinese sky culture of Stellarium v26.3 (`skycultures/chinese`, CC BY-SA 4.0), converted to Traditional Chinese.
 - 授權全文 / License text: https://creativecommons.org/licenses/by-sa/4.0/
 
 ## 雙星與變星 / Double and variable stars

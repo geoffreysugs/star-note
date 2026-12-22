@@ -170,5 +170,13 @@ void main() {
       expect(byName('Vega')['zhAlt'], contains('織女一'));
       expect(byName('Vega')['zhDraft'], isTrue);
     });
+
+    test('bright double and variable stars have their asterism names', () {
+      expect(byName('Porrima')['zh'], '太微左垣二');
+      expect(byName('Porrima')['zhAlt'], contains('東上相'));
+      expect(byName('Cih')['zh'], '策');
+      expect(byName('Propus')['zh'], '鉞');
+      expect(byName('Almach')['zh'], '天大將軍一');
+    });
   });
 }

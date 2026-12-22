@@ -2,6 +2,13 @@
 
 （新紀錄加在最上面）
 
+## 2026-12-22 — T5.13 補亮星中文名
+- `names_zh.csv` 新增 108 顆恆星的星官名（V≤3 或屬於雙星／變星目錄者），來源為 Stellarium v26.3 中國星空文化（CC BY-SA 4.0），以 HIP 比對後簡轉繁；出處記在 `assets/data/ATTRIBUTION.md`。
+- 保留英文：Stellarium 沒有名稱的（如 Toliman、多數伴星），以及只有多個增星編號、無法判定主名的（Dalim、Keid）。
+- 新字「軫、鉞、觜、斿」原本不在 PDF 字型子集，重建兩個 NotoSerifTC。
+- 待注意：新名稱仍標 `draft`（未人工校對）；簡轉繁是逐筆人工轉的。
+- 驗證：`flutter analyze` 0 問題、`flutter test` 1502 項全過。只改資料與字型，未跑 Windows 建置。
+
 ## 2026-12-22 — 暫時隱藏帳號與雲端同步〔對話修正:Claude〕〔調整〕
 - 使用者暫時不用帳號：程式全部保留，用 `kAccountsEnabled`（`lib/core/account/account_availability.dart`，目前 `false`）收起側欄、選單、設定頁的帳號入口與隱私頁的同步設定和說明。改成 `true` 就恢復。
 - 隱藏期間啟動時不讀已儲存的 Firebase 設定、設定檔與建置注入值，所以不會連到 Firebase，也不會同步。
