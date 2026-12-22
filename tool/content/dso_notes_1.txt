@@ -1,0 +1,324 @@
+@NGC0188
+仙王座中非常古老的疏散星團，位置靠近北天極。
+北半球中緯度地區幾乎整夜都在地平線上。小望遠鏡中是一片微弱的細星，需要暗空。
+A very old open cluster in Cepheus, close to the north celestial pole.
+It barely sets from mid-northern latitudes. A small telescope shows a faint sprinkle of stars, so a dark sky helps.
+年齡約數十億年的疏散星團，因遠離銀河盤面密集區而得以長期維持不散。
+成員星多在 12 等以下，建議 15 公分以上口徑中倍觀察；適合做色-星等圖的攝影測光練習。
+An open cluster several billion years old that has survived thanks to an orbit that carries it well away from the crowded disc.
+Most members are fainter than 12th magnitude; use 150 mm or more at medium power. It suits photometry exercises with colour-magnitude diagrams.
+@NGC0040
+仙王座的行星狀星雲，是瀕死恆星拋出的氣體外殼。
+小望遠鏡中像一顆中央星帶著淡淡光暈，用中高倍率比較容易看出來。
+A planetary nebula in Cepheus, a shell of gas shed by a dying star.
+In a small telescope it looks like a star wrapped in a soft glow; medium to high power makes it easier to see.
+中央星溫度偏低的低激發行星狀星雲，又稱蝴蝶結星雲。
+高倍下可見兩側較亮的弧段；O III 濾鏡效果有限，UHC 濾鏡較合適。
+A low-excitation planetary nebula with a comparatively cool central star, also called the Bow-Tie Nebula.
+High power shows two brighter arcs on opposite sides. An O III filter helps little; a UHC filter is the better choice.
+@NGC7023
+仙王座的鳶尾花星雲，是一團被年輕恆星照亮的星際塵埃。
+目視時是恆星周圍一圈柔和的光暈，需要暗空；濾鏡幫助不大。
+The Iris Nebula in Cepheus, a cloud of interstellar dust lit by a young star.
+Visually it is a soft halo around the star and needs a dark sky; nebula filters do not help much.
+典型的反射星雲，中央 Be 型星的光被塵埃散射，周圍環繞暗塵雲。
+長時間曝光可拉出藍色核心與外圍棕色塵埃；窄頻濾鏡對反射光不利，建議暗空寬頻拍攝。
+A classic reflection nebula in which dust scatters light from a hot Be star, surrounded by dark clouds.
+Long exposures bring out the blue core and brown outer dust. Narrowband filters suppress reflected light, so shoot broadband from a dark site.
+@IC0342
+鹿豹座的正向螺旋星系，因為被銀河塵埃遮擋而顯得很暗。
+表面亮度低，需要暗空和低倍廣角目鏡，只能看到一團朦朧微光。
+A face-on spiral galaxy in Camelopardalis, dimmed by dust in our own Milky Way.
+Its surface brightness is low. Under a dark sky with low power it appears as only a vague glow.
+屬於鄰近的星系群，若非位在銀道面附近受到嚴重消光，會是相當顯眼的星系。
+20 公分以上口徑可辨核心與少量旋臂起伏；攝影時 Hα 能突顯旋臂上的恆星形成區。
+A member of a nearby galaxy group that would be conspicuous if it did not lie behind heavy extinction near the galactic plane.
+From 200 mm up the nucleus and some mottling in the arms appear. Added H-alpha data brings out its star-forming regions.
+@NGC6543
+天龍座的貓眼星雲，是明亮小巧的行星狀星雲。
+小望遠鏡中像一顆帶藍綠色的模糊星點，放大倍率提高後可看出圓盤。
+The Cat's Eye Nebula in Draco, a small and bright planetary nebula.
+A small telescope shows a slightly fuzzy blue-green star; higher power reveals a tiny disc.
+結構極為複雜的行星狀星雲，多重同心殼層與噴流顯示中央星曾間歇拋射物質。
+表面亮度高，耐高倍；攝影需用短曝光保留內部結構，另以長曝光捕捉外層暗暈。
+A highly structured planetary nebula whose concentric shells and jets record episodic mass loss from the central star.
+Its high surface brightness takes high power well. Use short exposures for the inner detail and long ones for the faint outer halo.
+@NGC7635
+仙后座的氣泡星雲，是大質量恆星吹出的氣體泡泡。
+目視很困難，需要大口徑與暗空；一般是攝影目標。
+The Bubble Nebula in Cassiopeia, a shell of gas blown outward by a massive star.
+It is difficult visually and needs a large aperture and dark sky; most people photograph it.
+由 O 型星的強烈恆星風推擠周圍分子雲形成的風泡。
+UHC 濾鏡配合 20 公分以上口徑可察覺弧形邊緣；雙窄頻攝影能清楚呈現球殼。
+A wind-blown bubble formed where the fierce stellar wind of an O-type star presses into the surrounding molecular cloud.
+With a UHC filter and 200 mm or more the curved rim can be glimpsed. Dual narrowband imaging shows the shell clearly.
+@NGC6946
+位在天鵝座與仙王座交界的螺旋星系，以超新星多而出名。
+望遠鏡中是一團微弱的圓形光斑，需要暗空與耐心。
+A spiral galaxy on the Cygnus and Cepheus border, known for its many supernovae.
+It is a faint round patch in a telescope and calls for dark skies and patience.
+近乎正向的恆星形成活躍星系，百年間記錄到約十次超新星，有煙火星系之稱。
+大口徑可隱約辨認旋臂；攝影可同時框入西北側的疏散星團 NGC 6939。
+A nearly face-on starburst spiral with about ten supernovae recorded in a century, nicknamed the Fireworks Galaxy.
+Large apertures hint at the spiral arms. Imagers can frame it with the open cluster NGC 6939 nearby.
+@IC5146
+天鵝座的繭狀星雲，是一小團恆星誕生區，外面連著一條長長的暗雲。
+目視很淡，需要暗空；雙筒先找得到通往它的暗帶。
+The Cocoon Nebula in Cygnus, a small star-forming region at the end of a long dark cloud.
+It is very faint visually. Under dark skies binoculars pick up the dark lane leading to it first.
+發射與反射混合的年輕星雲，內含年輕星團，位於暗星雲 Barnard 168 的末端。
+H-beta 或 UHC 濾鏡略有幫助；廣角攝影納入整條 B168 暗帶最能表現層次。
+A young nebula mixing emission and reflection, with an embedded cluster, at the tip of the dark nebula Barnard 168.
+H-beta or UHC filters help slightly. A wide field that includes the whole of B168 shows it best.
+@NGC7000
+天鵝座的北美洲星雲，形狀像北美洲地圖的大片發光氣體。
+暗空下肉眼可見一塊亮區，用廣角低倍或雙筒比高倍更合適。
+The North America Nebula in Cygnus, a large glowing gas cloud shaped like the continent.
+Under dark skies it shows to the naked eye as a brighter patch; binoculars and wide fields suit it far better than high power.
+大範圍 HII 區，其輪廓由前景暗塵勾勒，墨西哥灣部分即為暗雲。
+配合 UHC 濾鏡的廣角鏡可看出形狀；短焦鏡加 Hα 濾鏡在城市也能拍到結構。
+A large HII region whose outline is drawn by foreground dust; the Gulf of Mexico is a dark cloud.
+A wide field with a UHC filter reveals the shape. Short focal lengths with an H-alpha filter capture structure even from town.
+@NGC6888
+天鵝座的新月星雲，是大質量恆星拋出的氣體弧。
+需要中等以上口徑和星雲濾鏡，才能看到淡淡的弧形。
+The Crescent Nebula in Cygnus, an arc of gas thrown off by a massive star.
+A moderate aperture and a nebula filter are needed to show its faint curve.
+沃夫-瑞葉星 WR 136 的高速恆星風撞擊早期拋出的物質所形成的風泡。
+O III 濾鏡下 20 公分口徑可見較亮的一側；雙窄頻攝影能分離 Hα 內殼與 O III 外層。
+A wind bubble where the fast wind of the Wolf-Rayet star WR 136 collides with material it shed earlier.
+With an O III filter, 200 mm shows the brighter side. Narrowband imaging separates the H-alpha shell from the O III envelope.
+@NGC6960
+天鵝座面紗星雲的西側部分，是很久以前超新星爆炸留下的絲狀氣體。
+暗空加上 O III 濾鏡效果明顯，細絲穿過一顆肉眼可見的亮星旁。
+The western Veil Nebula in Cygnus, wispy gas left by a supernova long ago.
+A dark sky and an O III filter make a marked difference. The filament passes a naked-eye star.
+天鵝圈超新星殘骸西緣，震波掃過星際介質而發光，前景為恆星 52 Cyg。
+低倍廣角配合 O III 濾鏡可追出分岔的絲狀結構；Hα 與 O III 雙窄頻色彩分層明顯。
+The western limb of the Cygnus Loop supernova remnant, glowing where the shock sweeps into interstellar gas behind the star 52 Cyg.
+Low power with an O III filter traces the forked filaments. H-alpha and O III imaging shows distinct colour layers.
+@NGC6992
+天鵝座面紗星雲的東側部分，是超新星殘骸中較亮的一段弧。
+暗空下雙筒可能看到一道淡弧，望遠鏡配 O III 濾鏡可看出絲線紋理。
+The eastern Veil Nebula in Cygnus, the brighter arc of an old supernova remnant.
+Binoculars may show a faint arc under dark skies; a telescope with an O III filter reveals its threads.
+天鵝圈東緣，震波面近乎側向，因此絲狀結構特別清晰。
+用低倍沿弧線掃視可見網狀細節；窄頻攝影適合做雙版面以納入南端的分支。
+The eastern limb of the Cygnus Loop, where the shock front is seen nearly edge-on and the filaments stand out sharply.
+Sweep along the arc at low power for the network detail. A two-panel narrowband mosaic takes in the southern branches.
+@NGC6826
+天鵝座的閃視行星狀星雲，盯著看和用餘光看的樣子不同。
+直視中央星時星雲好像消失，移開視線又出現，是有趣的目視體驗。
+The Blinking Planetary in Cygnus, which seems to change as you shift your gaze.
+The glow fades when you stare at the central star and returns with averted vision, a fun effect to try.
+中央星相對明亮而造成閃視錯覺的行星狀星雲，兩側有低電離的紅色小節。
+中高倍觀察閃視效應最明顯；攝影需短曝光避免內部過曝。
+A planetary nebula with a relatively bright central star, which causes the blinking illusion, and two small low-ionisation knots.
+The effect is strongest at medium to high power. Keep imaging exposures short to avoid burning out the interior.
+@NGC6882
+狐狸座中一個鬆散的疏散星團，周圍是銀河繁星。
+雙筒或低倍望遠鏡可看到亮星周圍聚集的一群星。
+A loose open cluster in Vulpecula set against the rich star fields of the Milky Way.
+Binoculars or low power show a gathering of stars around a brighter one.
+考德威爾 37 所在區域與 NGC 6885 重疊，各星表的界定並不一致。
+以低倍觀察 20 Vul 周邊；成員辨識需要參考自行與視差資料。
+The Caldwell 37 field overlaps NGC 6885, and catalogues disagree about how the two are defined.
+Observe the area around 20 Vul at low power. Telling members apart needs proper motion and parallax data.
+@NGC6934
+海豚座的球狀星團，距離遠，看起來小而密。
+小望遠鏡中是一個圓形小霧斑，旁邊有一顆前景星。
+A globular cluster in Delphinus, distant enough to look small and compact.
+A small telescope shows a little round haze with a foreground star beside it.
+距離約五萬光年的外暈球狀星團，集中度偏高。
+25 公分以上口徑高倍下才開始解析邊緣成員星。
+An outer-halo globular cluster roughly 50,000 light-years away with a fairly concentrated core.
+Only at high power with 250 mm or more do stars in the outskirts begin to resolve.
+@NGC7006
+海豚座中非常遙遠的球狀星團。
+看起來只是一個微弱的小圓斑，需要中等以上口徑。
+A very remote globular cluster in Delphinus.
+It looks like no more than a small faint dot and needs a moderate aperture.
+位於銀暈深處、距離超過十萬光年的球狀星團。
+目視幾乎無法解析成員星；長焦長曝光才能顯出顆粒感。
+A globular cluster deep in the galactic halo, well over 100,000 light-years from us.
+It hardly resolves visually; long focal lengths and long exposures are needed to show any graininess.
+@NGC7009
+寶瓶座的土星狀星雲，兩端的延伸讓它像一顆有環的行星。
+小望遠鏡中是明亮的藍綠色小橢圓，高倍率下形狀更清楚。
+The Saturn Nebula in Aquarius, named for extensions that make it resemble a ringed planet.
+A small telescope shows a bright blue-green oval; high power brings out the shape.
+表面亮度很高的行星狀星雲，兩端的低電離結節構成類似環脊的外觀。
+20 公分以上口徑在視寧度佳時可見兩側尖端；適合行星攝影式的高速短曝光。
+A high-surface-brightness planetary whose low-ionisation knots at both ends create the ringed appearance.
+In steady seeing 200 mm or more shows the ansae. It responds well to lucky imaging as used on planets.
+@NGC7293
+寶瓶座的螺旋星雲，是距離我們很近、看起來很大的行星狀星雲。
+面積大而淡，要用低倍廣角在暗空下找；星雲濾鏡很有幫助。
+The Helix Nebula in Aquarius, a nearby planetary nebula that appears unusually large.
+It is big and faint, so use low power under a dark sky; a nebula filter helps greatly.
+距離約 650 光年，內緣布滿彗星狀的氣體結節。
+O III 濾鏡下雙筒即可辨出圓環；長焦 Hα 攝影可解析彗狀結節。
+About 650 light-years away, with an inner edge crowded with comet-shaped gas knots.
+With O III filters even binoculars can show the ring. Long-focus H-alpha imaging resolves the cometary knots.
+@NGC7243
+蝎虎座的鬆散疏散星團，成員多為藍白色恆星。
+雙筒或低倍望遠鏡即可看到一群散開的星點。
+A loose open cluster in Lacerta made up largely of blue-white stars.
+Binoculars or low power show a scattered group of stars.
+年輕的疏散星團，外形不規則，與背景銀河星場的界線不明顯。
+低倍寬視野最能顯出群聚感；亦適合練習以自行資料篩選成員。
+A young, irregular open cluster that blends into the surrounding Milky Way field.
+A wide low-power view shows the grouping best. It is also good practice for selecting members by proper motion.
+@NGC7331
+飛馬座中傾斜的螺旋星系，是找斯蒂芬五重星系的路標。
+小望遠鏡中是一道拉長的微光，中心較亮。
+A tilted spiral galaxy in Pegasus and a signpost toward Stephan's Quintet.
+A small telescope shows an elongated glow with a brighter centre.
+距離約四千多萬光年、結構與銀河系相似程度常被討論的螺旋星系。
+大口徑可見一側的塵埃帶；攝影時同框有數個遠景小星系。
+A spiral some 40 million light-years away, often compared with the Milky Way.
+Large apertures show a dust lane along one side. Images capture several small background galaxies nearby.
+@NGC7479
+飛馬座的棒旋星系，中央有明顯的棒狀結構。
+需要中等以上口徑，看起來是一條短短的模糊亮帶。
+A barred spiral galaxy in Pegasus with a prominent central bar.
+It needs a moderate aperture and appears as a short hazy streak.
+旋臂不對稱的棒旋星系，推測與過去併吞小星系有關。
+25 公分以上可辨棒與一條旋臂的起點；攝影可呈現 S 形輪廓。
+A barred spiral with asymmetric arms, probably the result of absorbing a smaller galaxy.
+From 250 mm the bar and the start of one arm can be traced. Images show its S-shaped outline.
+@NGC7662
+仙女座的藍雪球星雲，是一顆帶藍色的小圓盤。
+低倍像恆星，換高倍率後就能看出它是圓盤而非星點。
+The Blue Snowball in Andromeda, a small bluish disc.
+It looks stellar at low power, but higher magnification shows it is a disc and not a star.
+具內外雙殼層的行星狀星雲，[O III] 發射強。
+高倍可見內環較暗的中心；O III 濾鏡可提升對比。
+A double-shelled planetary nebula with strong [O III] emission.
+High power shows a darker centre inside the inner ring. An O III filter raises the contrast.
+@NGC7814
+飛馬座中側面朝向我們的星系，外形像小一號的草帽星系。
+望遠鏡中是一小條模糊光帶，需要暗空。
+A galaxy in Pegasus seen edge-on, rather like a smaller Sombrero.
+It is a small faint streak in a telescope and needs a dark sky.
+核球龐大的側向螺旋星系，中央貫穿一道細塵埃帶。
+塵埃帶目視困難，攝影長焦下清楚，周圍可見大量遠景星系。
+An edge-on spiral with a large bulge crossed by a thin dust lane.
+The lane is hard visually but clear in long-focus images, which also pick up many background galaxies.
+@NGC0147
+仙后座的矮橢球星系，是仙女座星系的伴星系。
+表面亮度很低，需要暗空與中等以上口徑。
+A dwarf spheroidal galaxy in Cassiopeia, a companion of the Andromeda Galaxy.
+Its surface brightness is very low; it needs a dark sky and a moderate aperture.
+本星系群成員，雖屬仙女座星系衛星，位置卻在天球上相距約七度。
+比鄰近的 NGC 185 更難辨認，建議先找到後者再移動。
+A Local Group member that orbits Andromeda yet lies about seven degrees from it on the sky.
+It is harder than its neighbour NGC 185, so locate that one first and move across.
+@NGC0185
+仙后座的矮星系，也是仙女座星系的衛星。
+小到中型望遠鏡在暗空下可看到一塊圓圓的微光。
+A dwarf galaxy in Cassiopeia and another satellite of Andromeda.
+Small to medium telescopes under dark skies show a round faint glow.
+保有少量氣體與年輕恆星的矮橢球星系，這在同類中較少見。
+15 公分以上口徑中低倍即可辨認；攝影可見中心附近的塵埃斑。
+A dwarf spheroidal that still holds some gas and young stars, unusual for its type.
+From 150 mm it shows at low to medium power. Images reveal small dust patches near the centre.
+@NGC0891
+仙女座中正好側面朝向我們的螺旋星系。
+暗空下看到一條細長微光，口徑越大越能看出中間的暗帶。
+A spiral galaxy in Andromeda seen exactly edge-on.
+Under dark skies it is a slim faint streak; more aperture begins to show the dark lane along it.
+經典側向星系，常被當作從外側看銀河系的參照。
+20 公分以上可見塵埃帶；長曝光可拉出盤面上下的塵埃絲。
+A classic edge-on galaxy often used as a picture of how the Milky Way might look from outside.
+The dust lane shows from about 200 mm. Deep exposures pull out dust filaments rising above and below the disc.
+@NGC0457
+仙后座的貓頭鷹星團，兩顆亮星像眼睛，星列像張開的翅膀。
+小望遠鏡就能清楚看出圖案，很適合第一次觀星的人。
+The Owl Cluster in Cassiopeia, with two bright stars as eyes and lines of stars as wings.
+A small telescope shows the figure clearly, making it a good first target.
+年輕疏散星團，較亮的眼睛之一 φ Cas 是否為成員仍有疑問。
+低中倍最能呈現整體形狀；星色對比適合寬頻攝影。
+A young open cluster; whether the bright eye star phi Cas truly belongs to it is uncertain.
+Low to medium power frames the shape best. Its star colours reward broadband imaging.
+@NGC0559
+仙后座中較小而暗的疏散星團。
+小望遠鏡中是一小撮細星，中倍率較容易分辨。
+A small and fairly faint open cluster in Cassiopeia.
+A small telescope shows a tight knot of faint stars, easier at medium power.
+受銀河塵埃消光影響的中年疏散星團。
+15 公分以上口徑可解析數十顆成員。
+An intermediate-age open cluster dimmed by Milky Way dust.
+From 150 mm a few dozen members resolve.
+@NGC0663
+仙后座裡星點豐富的疏散星團。
+雙筒可見一團微光，小望遠鏡能分出許多星。
+A star-rich open cluster in Cassiopeia.
+Binoculars show a hazy patch and a small telescope splits it into many stars.
+以含有多顆 Be 型星聞名的年輕星團。
+低倍可與附近數個星團同區巡覽；適合做無縫光柵光譜尋找發射線星。
+A young cluster noted for its unusually large number of Be stars.
+Tour it with neighbouring clusters at low power. It is a good field for hunting emission-line stars with a slitless grating.
+@NGC0869
+英仙座雙星團中的一個，星點密集明亮。
+暗空下肉眼可見霧斑，低倍率能把兩個星團同時放進視野。
+One of the pair forming the Double Cluster in Perseus, dense with bright stars.
+It is visible to the naked eye under dark skies; low power fits both clusters in one view.
+英仙 h 星團，年齡僅千餘萬年，含多顆高光度超巨星。
+集中度高於同伴 NGC 884；寬視野下星色差異明顯。
+h Persei, only about 13 million years old and home to several luminous supergiants.
+It is more concentrated than its partner NGC 884, and star colours show well in a wide field.
+@NGC0884
+英仙座雙星團中的另一個，裡面有幾顆橙紅色的星。
+雙筒或低倍望遠鏡最好看，試著找出橙紅色星點。
+The other half of the Double Cluster in Perseus, sprinkled with a few orange-red stars.
+Binoculars or low power suit it best; look for the warm-coloured stars.
+英仙 χ 星團，紅超巨星數量多，與 h 星團同屬英仙 OB1 星協。
+紅超巨星多為半規則變星，可作長期亮度估計或低解析光譜目標。
+Chi Persei, rich in red supergiants and part of the Perseus OB1 association along with h Persei.
+Several red supergiants are semiregular variables, useful for brightness estimates or low-resolution spectroscopy.
+@C014
+英仙座雙星團，兩個年輕星團緊鄰在一起。
+用低倍廣角目鏡同時觀看兩團星，是很受歡迎的目標。
+The Double Cluster in Perseus, two young star clusters side by side.
+A low-power wide eyepiece shows both at once, a favourite view.
+由 NGC 869 與 NGC 884 組成，距離約七千多光年。
+建議視野 1.5 度以上；攝影可比較兩團的星色與集中度。
+NGC 869 and NGC 884 together, roughly 7,500 light-years away.
+Use a field of at least 1.5 degrees. Images let you compare the colours and concentration of the two.
+@NGC0752
+仙女座中範圍很大的鬆散星團。
+面積超過滿月，用雙筒觀賞比望遠鏡更合適。
+A large, loose open cluster in Andromeda.
+It spans more than the full Moon, so binoculars suit it better than a telescope.
+距離約一千四百光年的年老疏散星團，成員稀疏。
+低倍廣角可見多顆黃色巨星；是研究星團鬆散瓦解的例子。
+An elderly, sparse open cluster about 1,400 light-years away.
+A wide low-power field shows several yellow giants. It illustrates how clusters slowly disperse.
+@NGC1499
+英仙座的加州星雲，形狀像加州地圖的長條發光氣體。
+目視非常困難，通常用短焦鏡攝影。
+The California Nebula in Perseus, a long glowing cloud shaped like the state.
+It is very hard to see visually and is usually photographed with a short lens.
+由高溫恆星 ξ Per 電離的大範圍 HII 區。
+H-beta 濾鏡是少數目視可行的方式；Hα 攝影在有光害處也很有效。
+A large HII region ionised by the hot star xi Persei.
+An H-beta filter is one of the few ways to see it. H-alpha imaging works well even with light pollution.
+@NGC1275
+英仙座星系團中心的星系，距離非常遙遠。
+只是一個很小的微弱光點，需要大口徑與詳細星圖。
+The central galaxy of the Perseus galaxy cluster, extremely far away.
+It is only a tiny faint spot and needs a large aperture and a detailed chart.
+英仙 A 電波源，活躍星系核周圍有延伸的 Hα 絲狀結構。
+長焦深曝光加 Hα 可嘗試記錄絲狀體；同視野有許多團成員星系。
+The radio source Perseus A, an active galaxy wrapped in extended H-alpha filaments.
+Deep long-focus imaging with H-alpha data can record the filaments, along with many fellow cluster members.
+@IC0405
+御夫座的火焰星雲狀區域，又稱燃燒之星星雲。
+目視很淡，需要暗空；照片中才能看出紅色與藍色的層次。
+The Flaming Star Nebula in Auriga.
+It is faint to the eye and needs a dark sky; photographs reveal its red and blue layers.
+由逃逸星 AE Aur 照亮與電離的混合型星雲。
+寬頻保留藍色反射部分，Hα 強調絲狀發射；可與 IC 410 同框。
+A mixed nebula lit and ionised by the runaway star AE Aurigae.
+Broadband keeps the blue reflection, while H-alpha stresses the filaments. It can share a frame with IC 410.

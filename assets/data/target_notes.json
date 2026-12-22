@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "notes": [
     {
       "id": "M1",
@@ -4734,6 +4734,3067 @@
         "en": {
           "summary": "A K3II-III giant (~4,120 K) with mild barium-star enrichment and deep Ca I 422.7, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm) absorption.",
           "observing": "Well placed for both hemispheres and free of bright field contaminants, providing a textbook mid-to-late K reference spectrum."
+        }
+      }
+    },
+    {
+      "id": "NGC0188",
+      "aliases": ["C1"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座中非常古老的疏散星團，位置靠近北天極。",
+          "observing": "北半球中緯度地區幾乎整夜都在地平線上。小望遠鏡中是一片微弱的細星，需要暗空。"
+        },
+        "en": {
+          "summary": "A very old open cluster in Cepheus, close to the north celestial pole.",
+          "observing": "It barely sets from mid-northern latitudes. A small telescope shows a faint sprinkle of stars, so a dark sky helps."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡約數十億年的疏散星團，因遠離銀河盤面密集區而得以長期維持不散。",
+          "observing": "成員星多在 12 等以下，建議 15 公分以上口徑中倍觀察；適合做色-星等圖的攝影測光練習。"
+        },
+        "en": {
+          "summary": "An open cluster several billion years old that has survived thanks to an orbit that carries it well away from the crowded disc.",
+          "observing": "Most members are fainter than 12th magnitude; use 150 mm or more at medium power. It suits photometry exercises with colour-magnitude diagrams."
+        }
+      }
+    },
+    {
+      "id": "NGC0040",
+      "aliases": ["C2"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座的行星狀星雲，是瀕死恆星拋出的氣體外殼。",
+          "observing": "小望遠鏡中像一顆中央星帶著淡淡光暈，用中高倍率比較容易看出來。"
+        },
+        "en": {
+          "summary": "A planetary nebula in Cepheus, a shell of gas shed by a dying star.",
+          "observing": "In a small telescope it looks like a star wrapped in a soft glow; medium to high power makes it easier to see."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "中央星溫度偏低的低激發行星狀星雲，又稱蝴蝶結星雲。",
+          "observing": "高倍下可見兩側較亮的弧段；O III 濾鏡效果有限，UHC 濾鏡較合適。"
+        },
+        "en": {
+          "summary": "A low-excitation planetary nebula with a comparatively cool central star, also called the Bow-Tie Nebula.",
+          "observing": "High power shows two brighter arcs on opposite sides. An O III filter helps little; a UHC filter is the better choice."
+        }
+      }
+    },
+    {
+      "id": "NGC7023",
+      "aliases": ["C4"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座的鳶尾花星雲，是一團被年輕恆星照亮的星際塵埃。",
+          "observing": "目視時是恆星周圍一圈柔和的光暈，需要暗空；濾鏡幫助不大。"
+        },
+        "en": {
+          "summary": "The Iris Nebula in Cepheus, a cloud of interstellar dust lit by a young star.",
+          "observing": "Visually it is a soft halo around the star and needs a dark sky; nebula filters do not help much."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "典型的反射星雲，中央 Be 型星的光被塵埃散射，周圍環繞暗塵雲。",
+          "observing": "長時間曝光可拉出藍色核心與外圍棕色塵埃；窄頻濾鏡對反射光不利，建議暗空寬頻拍攝。"
+        },
+        "en": {
+          "summary": "A classic reflection nebula in which dust scatters light from a hot Be star, surrounded by dark clouds.",
+          "observing": "Long exposures bring out the blue core and brown outer dust. Narrowband filters suppress reflected light, so shoot broadband from a dark site."
+        }
+      }
+    },
+    {
+      "id": "IC0342",
+      "aliases": ["C5"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鹿豹座的正向螺旋星系，因為被銀河塵埃遮擋而顯得很暗。",
+          "observing": "表面亮度低，需要暗空和低倍廣角目鏡，只能看到一團朦朧微光。"
+        },
+        "en": {
+          "summary": "A face-on spiral galaxy in Camelopardalis, dimmed by dust in our own Milky Way.",
+          "observing": "Its surface brightness is low. Under a dark sky with low power it appears as only a vague glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於鄰近的星系群，若非位在銀道面附近受到嚴重消光，會是相當顯眼的星系。",
+          "observing": "20 公分以上口徑可辨核心與少量旋臂起伏；攝影時 Hα 能突顯旋臂上的恆星形成區。"
+        },
+        "en": {
+          "summary": "A member of a nearby galaxy group that would be conspicuous if it did not lie behind heavy extinction near the galactic plane.",
+          "observing": "From 200 mm up the nucleus and some mottling in the arms appear. Added H-alpha data brings out its star-forming regions."
+        }
+      }
+    },
+    {
+      "id": "NGC6543",
+      "aliases": ["C6"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍座的貓眼星雲，是明亮小巧的行星狀星雲。",
+          "observing": "小望遠鏡中像一顆帶藍綠色的模糊星點，放大倍率提高後可看出圓盤。"
+        },
+        "en": {
+          "summary": "The Cat's Eye Nebula in Draco, a small and bright planetary nebula.",
+          "observing": "A small telescope shows a slightly fuzzy blue-green star; higher power reveals a tiny disc."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "結構極為複雜的行星狀星雲，多重同心殼層與噴流顯示中央星曾間歇拋射物質。",
+          "observing": "表面亮度高，耐高倍；攝影需用短曝光保留內部結構，另以長曝光捕捉外層暗暈。"
+        },
+        "en": {
+          "summary": "A highly structured planetary nebula whose concentric shells and jets record episodic mass loss from the central star.",
+          "observing": "Its high surface brightness takes high power well. Use short exposures for the inner detail and long ones for the faint outer halo."
+        }
+      }
+    },
+    {
+      "id": "NGC7635",
+      "aliases": ["C11"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座的氣泡星雲，是大質量恆星吹出的氣體泡泡。",
+          "observing": "目視很困難，需要大口徑與暗空；一般是攝影目標。"
+        },
+        "en": {
+          "summary": "The Bubble Nebula in Cassiopeia, a shell of gas blown outward by a massive star.",
+          "observing": "It is difficult visually and needs a large aperture and dark sky; most people photograph it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "由 O 型星的強烈恆星風推擠周圍分子雲形成的風泡。",
+          "observing": "UHC 濾鏡配合 20 公分以上口徑可察覺弧形邊緣；雙窄頻攝影能清楚呈現球殼。"
+        },
+        "en": {
+          "summary": "A wind-blown bubble formed where the fierce stellar wind of an O-type star presses into the surrounding molecular cloud.",
+          "observing": "With a UHC filter and 200 mm or more the curved rim can be glimpsed. Dual narrowband imaging shows the shell clearly."
+        }
+      }
+    },
+    {
+      "id": "NGC6946",
+      "aliases": ["C12"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "位在天鵝座與仙王座交界的螺旋星系，以超新星多而出名。",
+          "observing": "望遠鏡中是一團微弱的圓形光斑，需要暗空與耐心。"
+        },
+        "en": {
+          "summary": "A spiral galaxy on the Cygnus and Cepheus border, known for its many supernovae.",
+          "observing": "It is a faint round patch in a telescope and calls for dark skies and patience."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "近乎正向的恆星形成活躍星系，百年間記錄到約十次超新星，有煙火星系之稱。",
+          "observing": "大口徑可隱約辨認旋臂；攝影可同時框入西北側的疏散星團 NGC 6939。"
+        },
+        "en": {
+          "summary": "A nearly face-on starburst spiral with about ten supernovae recorded in a century, nicknamed the Fireworks Galaxy.",
+          "observing": "Large apertures hint at the spiral arms. Imagers can frame it with the open cluster NGC 6939 nearby."
+        }
+      }
+    },
+    {
+      "id": "IC5146",
+      "aliases": ["C19"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的繭狀星雲，是一小團恆星誕生區，外面連著一條長長的暗雲。",
+          "observing": "目視很淡，需要暗空；雙筒先找得到通往它的暗帶。"
+        },
+        "en": {
+          "summary": "The Cocoon Nebula in Cygnus, a small star-forming region at the end of a long dark cloud.",
+          "observing": "It is very faint visually. Under dark skies binoculars pick up the dark lane leading to it first."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "發射與反射混合的年輕星雲，內含年輕星團，位於暗星雲 Barnard 168 的末端。",
+          "observing": "H-beta 或 UHC 濾鏡略有幫助；廣角攝影納入整條 B168 暗帶最能表現層次。"
+        },
+        "en": {
+          "summary": "A young nebula mixing emission and reflection, with an embedded cluster, at the tip of the dark nebula Barnard 168.",
+          "observing": "H-beta or UHC filters help slightly. A wide field that includes the whole of B168 shows it best."
+        }
+      }
+    },
+    {
+      "id": "NGC7000",
+      "aliases": ["C20"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的北美洲星雲，形狀像北美洲地圖的大片發光氣體。",
+          "observing": "暗空下肉眼可見一塊亮區，用廣角低倍或雙筒比高倍更合適。"
+        },
+        "en": {
+          "summary": "The North America Nebula in Cygnus, a large glowing gas cloud shaped like the continent.",
+          "observing": "Under dark skies it shows to the naked eye as a brighter patch; binoculars and wide fields suit it far better than high power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "大範圍 HII 區，其輪廓由前景暗塵勾勒，墨西哥灣部分即為暗雲。",
+          "observing": "配合 UHC 濾鏡的廣角鏡可看出形狀；短焦鏡加 Hα 濾鏡在城市也能拍到結構。"
+        },
+        "en": {
+          "summary": "A large HII region whose outline is drawn by foreground dust; the Gulf of Mexico is a dark cloud.",
+          "observing": "A wide field with a UHC filter reveals the shape. Short focal lengths with an H-alpha filter capture structure even from town."
+        }
+      }
+    },
+    {
+      "id": "NGC6888",
+      "aliases": ["C27"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的新月星雲，是大質量恆星拋出的氣體弧。",
+          "observing": "需要中等以上口徑和星雲濾鏡，才能看到淡淡的弧形。"
+        },
+        "en": {
+          "summary": "The Crescent Nebula in Cygnus, an arc of gas thrown off by a massive star.",
+          "observing": "A moderate aperture and a nebula filter are needed to show its faint curve."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "沃夫-瑞葉星 WR 136 的高速恆星風撞擊早期拋出的物質所形成的風泡。",
+          "observing": "O III 濾鏡下 20 公分口徑可見較亮的一側；雙窄頻攝影能分離 Hα 內殼與 O III 外層。"
+        },
+        "en": {
+          "summary": "A wind bubble where the fast wind of the Wolf-Rayet star WR 136 collides with material it shed earlier.",
+          "observing": "With an O III filter, 200 mm shows the brighter side. Narrowband imaging separates the H-alpha shell from the O III envelope."
+        }
+      }
+    },
+    {
+      "id": "NGC6960",
+      "aliases": ["C34"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座面紗星雲的西側部分，是很久以前超新星爆炸留下的絲狀氣體。",
+          "observing": "暗空加上 O III 濾鏡效果明顯，細絲穿過一顆肉眼可見的亮星旁。"
+        },
+        "en": {
+          "summary": "The western Veil Nebula in Cygnus, wispy gas left by a supernova long ago.",
+          "observing": "A dark sky and an O III filter make a marked difference. The filament passes a naked-eye star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "天鵝圈超新星殘骸西緣，震波掃過星際介質而發光，前景為恆星 52 Cyg。",
+          "observing": "低倍廣角配合 O III 濾鏡可追出分岔的絲狀結構；Hα 與 O III 雙窄頻色彩分層明顯。"
+        },
+        "en": {
+          "summary": "The western limb of the Cygnus Loop supernova remnant, glowing where the shock sweeps into interstellar gas behind the star 52 Cyg.",
+          "observing": "Low power with an O III filter traces the forked filaments. H-alpha and O III imaging shows distinct colour layers."
+        }
+      }
+    },
+    {
+      "id": "NGC6992",
+      "aliases": ["C33"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座面紗星雲的東側部分，是超新星殘骸中較亮的一段弧。",
+          "observing": "暗空下雙筒可能看到一道淡弧，望遠鏡配 O III 濾鏡可看出絲線紋理。"
+        },
+        "en": {
+          "summary": "The eastern Veil Nebula in Cygnus, the brighter arc of an old supernova remnant.",
+          "observing": "Binoculars may show a faint arc under dark skies; a telescope with an O III filter reveals its threads."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "天鵝圈東緣，震波面近乎側向，因此絲狀結構特別清晰。",
+          "observing": "用低倍沿弧線掃視可見網狀細節；窄頻攝影適合做雙版面以納入南端的分支。"
+        },
+        "en": {
+          "summary": "The eastern limb of the Cygnus Loop, where the shock front is seen nearly edge-on and the filaments stand out sharply.",
+          "observing": "Sweep along the arc at low power for the network detail. A two-panel narrowband mosaic takes in the southern branches."
+        }
+      }
+    },
+    {
+      "id": "NGC6826",
+      "aliases": ["C15"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座的閃視行星狀星雲，盯著看和用餘光看的樣子不同。",
+          "observing": "直視中央星時星雲好像消失，移開視線又出現，是有趣的目視體驗。"
+        },
+        "en": {
+          "summary": "The Blinking Planetary in Cygnus, which seems to change as you shift your gaze.",
+          "observing": "The glow fades when you stare at the central star and returns with averted vision, a fun effect to try."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "中央星相對明亮而造成閃視錯覺的行星狀星雲，兩側有低電離的紅色小節。",
+          "observing": "中高倍觀察閃視效應最明顯；攝影需短曝光避免內部過曝。"
+        },
+        "en": {
+          "summary": "A planetary nebula with a relatively bright central star, which causes the blinking illusion, and two small low-ionisation knots.",
+          "observing": "The effect is strongest at medium to high power. Keep imaging exposures short to avoid burning out the interior."
+        }
+      }
+    },
+    {
+      "id": "NGC6882",
+      "aliases": ["C37"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "狐狸座中一個鬆散的疏散星團，周圍是銀河繁星。",
+          "observing": "雙筒或低倍望遠鏡可看到亮星周圍聚集的一群星。"
+        },
+        "en": {
+          "summary": "A loose open cluster in Vulpecula set against the rich star fields of the Milky Way.",
+          "observing": "Binoculars or low power show a gathering of stars around a brighter one."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "考德威爾 37 所在區域與 NGC 6885 重疊，各星表的界定並不一致。",
+          "observing": "以低倍觀察 20 Vul 周邊；成員辨識需要參考自行與視差資料。"
+        },
+        "en": {
+          "summary": "The Caldwell 37 field overlaps NGC 6885, and catalogues disagree about how the two are defined.",
+          "observing": "Observe the area around 20 Vul at low power. Telling members apart needs proper motion and parallax data."
+        }
+      }
+    },
+    {
+      "id": "NGC6934",
+      "aliases": ["C47"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "海豚座的球狀星團，距離遠，看起來小而密。",
+          "observing": "小望遠鏡中是一個圓形小霧斑，旁邊有一顆前景星。"
+        },
+        "en": {
+          "summary": "A globular cluster in Delphinus, distant enough to look small and compact.",
+          "observing": "A small telescope shows a little round haze with a foreground star beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約五萬光年的外暈球狀星團，集中度偏高。",
+          "observing": "25 公分以上口徑高倍下才開始解析邊緣成員星。"
+        },
+        "en": {
+          "summary": "An outer-halo globular cluster roughly 50,000 light-years away with a fairly concentrated core.",
+          "observing": "Only at high power with 250 mm or more do stars in the outskirts begin to resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC7006",
+      "aliases": ["C42"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "海豚座中非常遙遠的球狀星團。",
+          "observing": "看起來只是一個微弱的小圓斑，需要中等以上口徑。"
+        },
+        "en": {
+          "summary": "A very remote globular cluster in Delphinus.",
+          "observing": "It looks like no more than a small faint dot and needs a moderate aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "位於銀暈深處、距離超過十萬光年的球狀星團。",
+          "observing": "目視幾乎無法解析成員星；長焦長曝光才能顯出顆粒感。"
+        },
+        "en": {
+          "summary": "A globular cluster deep in the galactic halo, well over 100,000 light-years from us.",
+          "observing": "It hardly resolves visually; long focal lengths and long exposures are needed to show any graininess."
+        }
+      }
+    },
+    {
+      "id": "NGC7009",
+      "aliases": ["C55"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座的土星狀星雲，兩端的延伸讓它像一顆有環的行星。",
+          "observing": "小望遠鏡中是明亮的藍綠色小橢圓，高倍率下形狀更清楚。"
+        },
+        "en": {
+          "summary": "The Saturn Nebula in Aquarius, named for extensions that make it resemble a ringed planet.",
+          "observing": "A small telescope shows a bright blue-green oval; high power brings out the shape."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "表面亮度很高的行星狀星雲，兩端的低電離結節構成類似環脊的外觀。",
+          "observing": "20 公分以上口徑在視寧度佳時可見兩側尖端；適合行星攝影式的高速短曝光。"
+        },
+        "en": {
+          "summary": "A high-surface-brightness planetary whose low-ionisation knots at both ends create the ringed appearance.",
+          "observing": "In steady seeing 200 mm or more shows the ansae. It responds well to lucky imaging as used on planets."
+        }
+      }
+    },
+    {
+      "id": "NGC7293",
+      "aliases": ["C63"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "寶瓶座的螺旋星雲，是距離我們很近、看起來很大的行星狀星雲。",
+          "observing": "面積大而淡，要用低倍廣角在暗空下找；星雲濾鏡很有幫助。"
+        },
+        "en": {
+          "summary": "The Helix Nebula in Aquarius, a nearby planetary nebula that appears unusually large.",
+          "observing": "It is big and faint, so use low power under a dark sky; a nebula filter helps greatly."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 650 光年，內緣布滿彗星狀的氣體結節。",
+          "observing": "O III 濾鏡下雙筒即可辨出圓環；長焦 Hα 攝影可解析彗狀結節。"
+        },
+        "en": {
+          "summary": "About 650 light-years away, with an inner edge crowded with comet-shaped gas knots.",
+          "observing": "With O III filters even binoculars can show the ring. Long-focus H-alpha imaging resolves the cometary knots."
+        }
+      }
+    },
+    {
+      "id": "NGC7243",
+      "aliases": ["C16"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蝎虎座的鬆散疏散星團，成員多為藍白色恆星。",
+          "observing": "雙筒或低倍望遠鏡即可看到一群散開的星點。"
+        },
+        "en": {
+          "summary": "A loose open cluster in Lacerta made up largely of blue-white stars.",
+          "observing": "Binoculars or low power show a scattered group of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕的疏散星團，外形不規則，與背景銀河星場的界線不明顯。",
+          "observing": "低倍寬視野最能顯出群聚感；亦適合練習以自行資料篩選成員。"
+        },
+        "en": {
+          "summary": "A young, irregular open cluster that blends into the surrounding Milky Way field.",
+          "observing": "A wide low-power view shows the grouping best. It is also good practice for selecting members by proper motion."
+        }
+      }
+    },
+    {
+      "id": "NGC7331",
+      "aliases": ["C30"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "飛馬座中傾斜的螺旋星系，是找斯蒂芬五重星系的路標。",
+          "observing": "小望遠鏡中是一道拉長的微光，中心較亮。"
+        },
+        "en": {
+          "summary": "A tilted spiral galaxy in Pegasus and a signpost toward Stephan's Quintet.",
+          "observing": "A small telescope shows an elongated glow with a brighter centre."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約四千多萬光年、結構與銀河系相似程度常被討論的螺旋星系。",
+          "observing": "大口徑可見一側的塵埃帶；攝影時同框有數個遠景小星系。"
+        },
+        "en": {
+          "summary": "A spiral some 40 million light-years away, often compared with the Milky Way.",
+          "observing": "Large apertures show a dust lane along one side. Images capture several small background galaxies nearby."
+        }
+      }
+    },
+    {
+      "id": "NGC7479",
+      "aliases": ["C44"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "飛馬座的棒旋星系，中央有明顯的棒狀結構。",
+          "observing": "需要中等以上口徑，看起來是一條短短的模糊亮帶。"
+        },
+        "en": {
+          "summary": "A barred spiral galaxy in Pegasus with a prominent central bar.",
+          "observing": "It needs a moderate aperture and appears as a short hazy streak."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "旋臂不對稱的棒旋星系，推測與過去併吞小星系有關。",
+          "observing": "25 公分以上可辨棒與一條旋臂的起點；攝影可呈現 S 形輪廓。"
+        },
+        "en": {
+          "summary": "A barred spiral with asymmetric arms, probably the result of absorbing a smaller galaxy.",
+          "observing": "From 250 mm the bar and the start of one arm can be traced. Images show its S-shaped outline."
+        }
+      }
+    },
+    {
+      "id": "NGC7662",
+      "aliases": ["C22"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座的藍雪球星雲，是一顆帶藍色的小圓盤。",
+          "observing": "低倍像恆星，換高倍率後就能看出它是圓盤而非星點。"
+        },
+        "en": {
+          "summary": "The Blue Snowball in Andromeda, a small bluish disc.",
+          "observing": "It looks stellar at low power, but higher magnification shows it is a disc and not a star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "具內外雙殼層的行星狀星雲，[O III] 發射強。",
+          "observing": "高倍可見內環較暗的中心；O III 濾鏡可提升對比。"
+        },
+        "en": {
+          "summary": "A double-shelled planetary nebula with strong [O III] emission.",
+          "observing": "High power shows a darker centre inside the inner ring. An O III filter raises the contrast."
+        }
+      }
+    },
+    {
+      "id": "NGC7814",
+      "aliases": ["C43"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "飛馬座中側面朝向我們的星系，外形像小一號的草帽星系。",
+          "observing": "望遠鏡中是一小條模糊光帶，需要暗空。"
+        },
+        "en": {
+          "summary": "A galaxy in Pegasus seen edge-on, rather like a smaller Sombrero.",
+          "observing": "It is a small faint streak in a telescope and needs a dark sky."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "核球龐大的側向螺旋星系，中央貫穿一道細塵埃帶。",
+          "observing": "塵埃帶目視困難，攝影長焦下清楚，周圍可見大量遠景星系。"
+        },
+        "en": {
+          "summary": "An edge-on spiral with a large bulge crossed by a thin dust lane.",
+          "observing": "The lane is hard visually but clear in long-focus images, which also pick up many background galaxies."
+        }
+      }
+    },
+    {
+      "id": "NGC0147",
+      "aliases": ["C17"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座的矮橢球星系，是仙女座星系的伴星系。",
+          "observing": "表面亮度很低，需要暗空與中等以上口徑。"
+        },
+        "en": {
+          "summary": "A dwarf spheroidal galaxy in Cassiopeia, a companion of the Andromeda Galaxy.",
+          "observing": "Its surface brightness is very low; it needs a dark sky and a moderate aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "本星系群成員，雖屬仙女座星系衛星，位置卻在天球上相距約七度。",
+          "observing": "比鄰近的 NGC 185 更難辨認，建議先找到後者再移動。"
+        },
+        "en": {
+          "summary": "A Local Group member that orbits Andromeda yet lies about seven degrees from it on the sky.",
+          "observing": "It is harder than its neighbour NGC 185, so locate that one first and move across."
+        }
+      }
+    },
+    {
+      "id": "NGC0185",
+      "aliases": ["C18"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座的矮星系，也是仙女座星系的衛星。",
+          "observing": "小到中型望遠鏡在暗空下可看到一塊圓圓的微光。"
+        },
+        "en": {
+          "summary": "A dwarf galaxy in Cassiopeia and another satellite of Andromeda.",
+          "observing": "Small to medium telescopes under dark skies show a round faint glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "保有少量氣體與年輕恆星的矮橢球星系，這在同類中較少見。",
+          "observing": "15 公分以上口徑中低倍即可辨認；攝影可見中心附近的塵埃斑。"
+        },
+        "en": {
+          "summary": "A dwarf spheroidal that still holds some gas and young stars, unusual for its type.",
+          "observing": "From 150 mm it shows at low to medium power. Images reveal small dust patches near the centre."
+        }
+      }
+    },
+    {
+      "id": "NGC0891",
+      "aliases": ["C23"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座中正好側面朝向我們的螺旋星系。",
+          "observing": "暗空下看到一條細長微光，口徑越大越能看出中間的暗帶。"
+        },
+        "en": {
+          "summary": "A spiral galaxy in Andromeda seen exactly edge-on.",
+          "observing": "Under dark skies it is a slim faint streak; more aperture begins to show the dark lane along it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "經典側向星系，常被當作從外側看銀河系的參照。",
+          "observing": "20 公分以上可見塵埃帶；長曝光可拉出盤面上下的塵埃絲。"
+        },
+        "en": {
+          "summary": "A classic edge-on galaxy often used as a picture of how the Milky Way might look from outside.",
+          "observing": "The dust lane shows from about 200 mm. Deep exposures pull out dust filaments rising above and below the disc."
+        }
+      }
+    },
+    {
+      "id": "NGC0457",
+      "aliases": ["C13"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座的貓頭鷹星團，兩顆亮星像眼睛，星列像張開的翅膀。",
+          "observing": "小望遠鏡就能清楚看出圖案，很適合第一次觀星的人。"
+        },
+        "en": {
+          "summary": "The Owl Cluster in Cassiopeia, with two bright stars as eyes and lines of stars as wings.",
+          "observing": "A small telescope shows the figure clearly, making it a good first target."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕疏散星團，較亮的眼睛之一 φ Cas 是否為成員仍有疑問。",
+          "observing": "低中倍最能呈現整體形狀；星色對比適合寬頻攝影。"
+        },
+        "en": {
+          "summary": "A young open cluster; whether the bright eye star phi Cas truly belongs to it is uncertain.",
+          "observing": "Low to medium power frames the shape best. Its star colours reward broadband imaging."
+        }
+      }
+    },
+    {
+      "id": "NGC0559",
+      "aliases": ["C8"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座中較小而暗的疏散星團。",
+          "observing": "小望遠鏡中是一小撮細星，中倍率較容易分辨。"
+        },
+        "en": {
+          "summary": "A small and fairly faint open cluster in Cassiopeia.",
+          "observing": "A small telescope shows a tight knot of faint stars, easier at medium power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "受銀河塵埃消光影響的中年疏散星團。",
+          "observing": "15 公分以上口徑可解析數十顆成員。"
+        },
+        "en": {
+          "summary": "An intermediate-age open cluster dimmed by Milky Way dust.",
+          "observing": "From 150 mm a few dozen members resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC0663",
+      "aliases": ["C10"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座裡星點豐富的疏散星團。",
+          "observing": "雙筒可見一團微光，小望遠鏡能分出許多星。"
+        },
+        "en": {
+          "summary": "A star-rich open cluster in Cassiopeia.",
+          "observing": "Binoculars show a hazy patch and a small telescope splits it into many stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "以含有多顆 Be 型星聞名的年輕星團。",
+          "observing": "低倍可與附近數個星團同區巡覽；適合做無縫光柵光譜尋找發射線星。"
+        },
+        "en": {
+          "summary": "A young cluster noted for its unusually large number of Be stars.",
+          "observing": "Tour it with neighbouring clusters at low power. It is a good field for hunting emission-line stars with a slitless grating."
+        }
+      }
+    },
+    {
+      "id": "NGC0869",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座雙星團中的一個，星點密集明亮。",
+          "observing": "暗空下肉眼可見霧斑，低倍率能把兩個星團同時放進視野。"
+        },
+        "en": {
+          "summary": "One of the pair forming the Double Cluster in Perseus, dense with bright stars.",
+          "observing": "It is visible to the naked eye under dark skies; low power fits both clusters in one view."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "英仙 h 星團，年齡僅千餘萬年，含多顆高光度超巨星。",
+          "observing": "集中度高於同伴 NGC 884；寬視野下星色差異明顯。"
+        },
+        "en": {
+          "summary": "h Persei, only about 13 million years old and home to several luminous supergiants.",
+          "observing": "It is more concentrated than its partner NGC 884, and star colours show well in a wide field."
+        }
+      }
+    },
+    {
+      "id": "NGC0884",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座雙星團中的另一個，裡面有幾顆橙紅色的星。",
+          "observing": "雙筒或低倍望遠鏡最好看，試著找出橙紅色星點。"
+        },
+        "en": {
+          "summary": "The other half of the Double Cluster in Perseus, sprinkled with a few orange-red stars.",
+          "observing": "Binoculars or low power suit it best; look for the warm-coloured stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "英仙 χ 星團，紅超巨星數量多，與 h 星團同屬英仙 OB1 星協。",
+          "observing": "紅超巨星多為半規則變星，可作長期亮度估計或低解析光譜目標。"
+        },
+        "en": {
+          "summary": "Chi Persei, rich in red supergiants and part of the Perseus OB1 association along with h Persei.",
+          "observing": "Several red supergiants are semiregular variables, useful for brightness estimates or low-resolution spectroscopy."
+        }
+      }
+    },
+    {
+      "id": "C014",
+      "aliases": ["C14"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座雙星團，兩個年輕星團緊鄰在一起。",
+          "observing": "用低倍廣角目鏡同時觀看兩團星，是很受歡迎的目標。"
+        },
+        "en": {
+          "summary": "The Double Cluster in Perseus, two young star clusters side by side.",
+          "observing": "A low-power wide eyepiece shows both at once, a favourite view."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "由 NGC 869 與 NGC 884 組成，距離約七千多光年。",
+          "observing": "建議視野 1.5 度以上；攝影可比較兩團的星色與集中度。"
+        },
+        "en": {
+          "summary": "NGC 869 and NGC 884 together, roughly 7,500 light-years away.",
+          "observing": "Use a field of at least 1.5 degrees. Images let you compare the colours and concentration of the two."
+        }
+      }
+    },
+    {
+      "id": "NGC0752",
+      "aliases": ["C28"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座中範圍很大的鬆散星團。",
+          "observing": "面積超過滿月，用雙筒觀賞比望遠鏡更合適。"
+        },
+        "en": {
+          "summary": "A large, loose open cluster in Andromeda.",
+          "observing": "It spans more than the full Moon, so binoculars suit it better than a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約一千四百光年的年老疏散星團，成員稀疏。",
+          "observing": "低倍廣角可見多顆黃色巨星；是研究星團鬆散瓦解的例子。"
+        },
+        "en": {
+          "summary": "An elderly, sparse open cluster about 1,400 light-years away.",
+          "observing": "A wide low-power field shows several yellow giants. It illustrates how clusters slowly disperse."
+        }
+      }
+    },
+    {
+      "id": "NGC1499",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座的加州星雲，形狀像加州地圖的長條發光氣體。",
+          "observing": "目視非常困難，通常用短焦鏡攝影。"
+        },
+        "en": {
+          "summary": "The California Nebula in Perseus, a long glowing cloud shaped like the state.",
+          "observing": "It is very hard to see visually and is usually photographed with a short lens."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "由高溫恆星 ξ Per 電離的大範圍 HII 區。",
+          "observing": "H-beta 濾鏡是少數目視可行的方式；Hα 攝影在有光害處也很有效。"
+        },
+        "en": {
+          "summary": "A large HII region ionised by the hot star xi Persei.",
+          "observing": "An H-beta filter is one of the few ways to see it. H-alpha imaging works well even with light pollution."
+        }
+      }
+    },
+    {
+      "id": "NGC1275",
+      "aliases": ["C24"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座星系團中心的星系，距離非常遙遠。",
+          "observing": "只是一個很小的微弱光點，需要大口徑與詳細星圖。"
+        },
+        "en": {
+          "summary": "The central galaxy of the Perseus galaxy cluster, extremely far away.",
+          "observing": "It is only a tiny faint spot and needs a large aperture and a detailed chart."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "英仙 A 電波源，活躍星系核周圍有延伸的 Hα 絲狀結構。",
+          "observing": "長焦深曝光加 Hα 可嘗試記錄絲狀體；同視野有許多團成員星系。"
+        },
+        "en": {
+          "summary": "The radio source Perseus A, an active galaxy wrapped in extended H-alpha filaments.",
+          "observing": "Deep long-focus imaging with H-alpha data can record the filaments, along with many fellow cluster members."
+        }
+      }
+    },
+    {
+      "id": "IC0405",
+      "aliases": ["C31"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座的火焰星雲狀區域，又稱燃燒之星星雲。",
+          "observing": "目視很淡，需要暗空；照片中才能看出紅色與藍色的層次。"
+        },
+        "en": {
+          "summary": "The Flaming Star Nebula in Auriga.",
+          "observing": "It is faint to the eye and needs a dark sky; photographs reveal its red and blue layers."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "由逃逸星 AE Aur 照亮與電離的混合型星雲。",
+          "observing": "寬頻保留藍色反射部分，Hα 強調絲狀發射；可與 IC 410 同框。"
+        },
+        "en": {
+          "summary": "A mixed nebula lit and ionised by the runaway star AE Aurigae.",
+          "observing": "Broadband keeps the blue reflection, while H-alpha stresses the filaments. It can share a frame with IC 410."
+        }
+      }
+    },
+    {
+      "id": "C041",
+      "aliases": ["C41"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座的畢宿星團，是肉眼就能看到的 V 字形星群。",
+          "observing": "直接用肉眼或雙筒欣賞；亮橙色的畢宿五是前景星，並不屬於星團。"
+        },
+        "en": {
+          "summary": "The Hyades in Taurus, a V-shaped group visible to the naked eye.",
+          "observing": "Enjoy it by eye or in binoculars. Bright orange Aldebaran lies in front and is not a member."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約 150 光年的最近疏散星團，是距離尺度的重要基準。",
+          "observing": "範圍超過五度，適合相機中焦鏡頭；θ Tau 等雙星值得細看。"
+        },
+        "en": {
+          "summary": "The nearest open cluster at about 150 light-years and a key rung of the distance scale.",
+          "observing": "It spans more than five degrees and suits a short telephoto lens. Pairs such as theta Tauri are worth a look."
+        }
+      }
+    },
+    {
+      "id": "NGC1981",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "位在獵戶座大星雲北方的明亮鬆散星團。",
+          "observing": "雙筒即可看到幾顆排列顯眼的藍白星。"
+        },
+        "en": {
+          "summary": "A bright, loose cluster just north of the Orion Nebula.",
+          "observing": "Binoculars show a handful of prominent blue-white stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於獵戶座星協的年輕星群，位於獵戶劍的上端。",
+          "observing": "低倍可與下方的星雲一併巡覽；含有數對容易分離的雙星。"
+        },
+        "en": {
+          "summary": "A young group within the Orion association at the top of the Sword.",
+          "observing": "Sweep it together with the nebulae below at low power. It contains a few easy double stars."
+        }
+      }
+    },
+    {
+      "id": "NGC2169",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座中的小星團，星點排列像數字 37。",
+          "observing": "小望遠鏡中倍率就能看出有趣的圖形。"
+        },
+        "en": {
+          "summary": "A small cluster in Orion whose stars form the shape of the number 37.",
+          "observing": "A small telescope at medium power shows the pattern."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡約千萬年的緊密疏散星團。",
+          "observing": "中高倍可分出其中的雙星；視野內數字圖形的方向隨稜鏡配置而鏡像。"
+        },
+        "en": {
+          "summary": "A compact open cluster about ten million years old.",
+          "observing": "Medium to high power splits its double stars. A star diagonal mirrors the number pattern."
+        }
+      }
+    },
+    {
+      "id": "NGC2238",
+      "aliases": ["C49"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座的玫瑰星雲，環形的氣體中央有一個星團。",
+          "observing": "中央星團容易看到，星雲本身需要暗空、低倍和濾鏡。"
+        },
+        "en": {
+          "summary": "The Rosette Nebula in Monoceros, a ring of gas with a star cluster in the middle.",
+          "observing": "The cluster is easy; the nebula needs a dark sky, low power and a filter."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "大型 HII 區，中央高溫恆星的輻射與恆星風清出空洞。",
+          "observing": "UHC 或 O III 濾鏡配寬視野可見環狀；窄頻攝影可呈現球狀暗雲。"
+        },
+        "en": {
+          "summary": "A large HII region whose central cavity has been cleared by radiation and winds from hot stars.",
+          "observing": "UHC or O III filters with a wide field show the ring. Narrowband images reveal dark globules."
+        }
+      }
+    },
+    {
+      "id": "NGC2239",
+      "aliases": ["C50"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "玫瑰星雲中心的年輕星團。",
+          "observing": "雙筒就能看到一小群排成長方形的星。"
+        },
+        "en": {
+          "summary": "The young star cluster at the heart of the Rosette Nebula.",
+          "observing": "Binoculars show a small rectangular grouping of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "誕生自周圍星雲的 OB 星團，年齡僅數百萬年。",
+          "observing": "低倍搭配星雲濾鏡可比較星團與周圍氣體的相對位置。"
+        },
+        "en": {
+          "summary": "An OB cluster only a few million years old, born from the surrounding nebula.",
+          "observing": "Compare the cluster with the gas around it at low power with a nebula filter."
+        }
+      }
+    },
+    {
+      "id": "NGC2261",
+      "aliases": ["C46"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座的哈伯變光星雲，外形像一顆小彗星。",
+          "observing": "望遠鏡中是一個扇形的小亮斑，中等倍率就看得到。"
+        },
+        "en": {
+          "summary": "Hubble's Variable Nebula in Monoceros, shaped like a tiny comet.",
+          "observing": "A telescope shows a small fan-shaped glow at medium power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "由年輕星 R Mon 照亮的反射星雲，塵埃陰影移動使亮度與形狀改變。",
+          "observing": "間隔數週拍攝比較，可記錄到明暗分布的變化。"
+        },
+        "en": {
+          "summary": "A reflection nebula lit by the young star R Monocerotis; moving dust shadows change its brightness and shape.",
+          "observing": "Images taken weeks apart can record shifts in the pattern of light and shade."
+        }
+      }
+    },
+    {
+      "id": "NGC2264",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座的聖誕樹星團，亮星排成倒立的樹形。",
+          "observing": "雙筒或低倍望遠鏡可看出樹的輪廓，周圍星雲要靠攝影。"
+        },
+        "en": {
+          "summary": "The Christmas Tree Cluster in Monoceros, its stars outlining a tree.",
+          "observing": "Binoculars or low power show the shape; the surrounding nebula is mainly photographic."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕星團與發射星雲複合體，南端為錐狀星雲。",
+          "observing": "Hα 攝影可呈現錐狀暗柱；最亮成員 S Mon 是高溫多重星。"
+        },
+        "en": {
+          "summary": "A young cluster within an emission complex that includes the Cone Nebula at its southern end.",
+          "observing": "H-alpha imaging shows the dark cone. The brightest member, S Monocerotis, is a hot multiple star."
+        }
+      }
+    },
+    {
+      "id": "NGC2281",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "御夫座中一個容易欣賞的疏散星團。",
+          "observing": "雙筒可見一小群星，中間幾顆排成菱形。"
+        },
+        "en": {
+          "summary": "A pleasant open cluster in Auriga.",
+          "observing": "Binoculars show a small group, with a few stars at its centre forming a diamond."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡數億年的疏散星團，成員分布不對稱。",
+          "observing": "低倍觀察整體，中倍細看中央菱形的星色。"
+        },
+        "en": {
+          "summary": "An open cluster a few hundred million years old with a lopsided spread of members.",
+          "observing": "View the whole at low power, then check the colours of the central diamond at medium power."
+        }
+      }
+    },
+    {
+      "id": "NGC2301",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座中星列明顯的疏散星團，有人形容它像展翅的大鳥。",
+          "observing": "小望遠鏡中可看到一串串排列的星點。"
+        },
+        "en": {
+          "summary": "An open cluster in Monoceros with distinct star chains, likened to a great bird in flight.",
+          "observing": "A small telescope shows its lines of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約數億年的疏散星團，中心有顏色對比的亮星。",
+          "observing": "中倍最能同時保有星列與中央細節。"
+        },
+        "en": {
+          "summary": "An open cluster a couple of hundred million years old with contrasting coloured stars near its centre.",
+          "observing": "Medium power keeps both the chains and the central detail."
+        }
+      }
+    },
+    {
+      "id": "NGC2360",
+      "aliases": ["C58"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座的卡洛琳星團，星點細密均勻。",
+          "observing": "小望遠鏡中是一團顆粒感的光，中倍可分出許多星。"
+        },
+        "en": {
+          "summary": "Caroline's Cluster in Canis Major, an even scatter of fine stars.",
+          "observing": "A small telescope shows a grainy glow that splits into many stars at medium power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約十億年的中老年疏散星團，由卡洛琳・赫歇爾發現。",
+          "observing": "10 公分以上口徑解析良好；視野邊緣有較亮的前景星。"
+        },
+        "en": {
+          "summary": "An open cluster around a billion years old, discovered by Caroline Herschel.",
+          "observing": "It resolves well from 100 mm, with a brighter foreground star at the edge of the field."
+        }
+      }
+    },
+    {
+      "id": "NGC2362",
+      "aliases": ["C64"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大犬座中圍繞著亮星天狼東南方 τ CMa 的小星團。",
+          "observing": "低倍像一顆亮星，放大後周圍冒出一群細星。"
+        },
+        "en": {
+          "summary": "A small cluster around the bright star tau Canis Majoris.",
+          "observing": "At low power it looks like one star; magnification brings out a swarm of faint ones around it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "僅約五百萬年的極年輕星團，τ CMa 是高光度 O 型多重星。",
+          "observing": "中高倍可降低亮星眩光影響，讓暗成員現形。"
+        },
+        "en": {
+          "summary": "A very young cluster of about five million years; tau CMa is a luminous O-type multiple star.",
+          "observing": "Medium to high power reduces the glare and lets the faint members appear."
+        }
+      }
+    },
+    {
+      "id": "NGC2392",
+      "aliases": ["C39"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙子座的愛斯基摩星雲，看起來像戴著毛邊帽子的臉。",
+          "observing": "小望遠鏡中是明亮的小圓盤，中央星清楚可見。"
+        },
+        "en": {
+          "summary": "The Eskimo Nebula in Gemini, which resembles a face in a furred hood.",
+          "observing": "A small telescope shows a bright little disc with a clear central star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "雙殼層行星狀星雲，外圈帶有放射狀低電離結節。",
+          "observing": "高倍加 O III 濾鏡可辨內外層；視寧度決定細節多寡。"
+        },
+        "en": {
+          "summary": "A double-shell planetary nebula with radial low-ionisation knots in its outer ring.",
+          "observing": "High power with an O III filter separates the two shells. Seeing limits how much detail shows."
+        }
+      }
+    },
+    {
+      "id": "NGC2403",
+      "aliases": ["C7"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鹿豹座中相當明亮的螺旋星系。",
+          "observing": "雙筒在暗空下可能看到微光，望遠鏡中是橢圓形霧斑與兩顆前景星。"
+        },
+        "en": {
+          "summary": "A fairly bright spiral galaxy in Camelopardalis.",
+          "observing": "Binoculars may catch it under dark skies; a telescope shows an oval haze with two foreground stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於 M81 星系群的晚型螺旋星系，恆星形成區豐富。",
+          "observing": "大口徑可見旋臂上的亮結，攝影中 Hα 區呈現明顯粉紅斑點。"
+        },
+        "en": {
+          "summary": "A late-type spiral in the M81 group, rich in star-forming regions.",
+          "observing": "Large apertures show bright knots in the arms, which appear as pink patches in images."
+        }
+      }
+    },
+    {
+      "id": "NGC2419",
+      "aliases": ["C25"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天貓座中非常遙遠的球狀星團，有星際流浪者之稱。",
+          "observing": "只能看到微弱的小圓斑，需要中等以上口徑。"
+        },
+        "en": {
+          "summary": "A very distant globular cluster in Lynx, nicknamed the Intergalactic Wanderer.",
+          "observing": "It shows only as a faint small spot and needs a moderate aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離近三十萬光年的高光度外暈球狀星團。",
+          "observing": "目視幾乎無法解析；長焦攝影可與旁邊兩顆前景星同框辨認。"
+        },
+        "en": {
+          "summary": "A luminous outer-halo globular cluster nearly 300,000 light-years away.",
+          "observing": "It barely resolves visually. Long-focus images identify it beside two foreground stars."
+        }
+      }
+    },
+    {
+      "id": "NGC2775",
+      "aliases": ["C48"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座的螺旋星系，中心亮而外圍平滑。",
+          "observing": "望遠鏡中是一個圓而均勻的小光斑。"
+        },
+        "en": {
+          "summary": "A spiral galaxy in Cancer with a bright centre and a smooth outer disc.",
+          "observing": "A telescope shows a small, round, even glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "旋臂呈絮狀碎片、核球大而缺乏恆星形成的螺旋星系。",
+          "observing": "大口徑可辨明亮核心與暈的落差；長曝光顯出細碎旋臂紋理。"
+        },
+        "en": {
+          "summary": "A spiral with flocculent arm fragments and a large bulge showing little star formation.",
+          "observing": "Large apertures separate the core from the halo. Deep exposures show the fine arm texture."
+        }
+      }
+    },
+    {
+      "id": "IC1613",
+      "aliases": ["C51"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鯨魚座中本星系群的矮不規則星系。",
+          "observing": "表面亮度極低，是很有挑戰性的目標，需要非常暗的天空。"
+        },
+        "en": {
+          "summary": "A dwarf irregular galaxy of the Local Group in Cetus.",
+          "observing": "Its surface brightness is extremely low, a real challenge that needs a very dark sky."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約兩百四十萬光年，消光少，常用於校準距離指標。",
+          "observing": "寬視野大口徑下尋找東北側的恆星形成區；攝影需長時間累積。"
+        },
+        "en": {
+          "summary": "About 2.4 million light-years away with little extinction, often used to calibrate distance indicators.",
+          "observing": "With a wide, large instrument look for the star-forming area to the northeast. Imaging needs long integration."
+        }
+      }
+    },
+    {
+      "id": "NGC0246",
+      "aliases": ["C56"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鯨魚座的行星狀星雲，有時被叫作骷髏星雲。",
+          "observing": "望遠鏡中是一個淡淡的圓斑，裡面嵌著幾顆星；濾鏡有幫助。"
+        },
+        "en": {
+          "summary": "A planetary nebula in Cetus, sometimes called the Skull Nebula.",
+          "observing": "A telescope shows a faint disc with a few stars inside; a filter helps."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "大而低表面亮度的行星狀星雲，中央星為雙星系統的一員。",
+          "observing": "O III 濾鏡下可見斑駁不均與較亮的西側邊緣。"
+        },
+        "en": {
+          "summary": "A large, low-surface-brightness planetary nebula whose central star belongs to a multiple system.",
+          "observing": "An O III filter reveals mottling and a brighter western rim."
+        }
+      }
+    },
+    {
+      "id": "NGC0247",
+      "aliases": ["C62"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "鯨魚座中拉長的螺旋星系。",
+          "observing": "表面亮度低，暗空下看到一道淡淡的橢圓光帶。"
+        },
+        "en": {
+          "summary": "An elongated spiral galaxy in Cetus.",
+          "observing": "Its surface brightness is low; a dark sky shows a faint oval streak."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "玉夫座星系群成員，盤面北側有明顯的暗空洞區域。",
+          "observing": "攝影可清楚呈現暗區與南端的前景亮星。"
+        },
+        "en": {
+          "summary": "A member of the Sculptor group with a conspicuous dark void on the northern side of its disc.",
+          "observing": "Images show the void clearly, along with a bright foreground star near the southern tip."
+        }
+      }
+    },
+    {
+      "id": "NGC0055",
+      "aliases": ["C72"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "玉夫座中接近側面的星系，形狀不對稱。",
+          "observing": "南方天空高度較高時較好觀測，看到一條長形微光。"
+        },
+        "en": {
+          "summary": "A nearly edge-on galaxy in Sculptor with a lopsided shape.",
+          "observing": "It is best from southern latitudes and appears as a long faint glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約七百萬光年的麥哲倫型星系，一端明顯較亮。",
+          "observing": "中等口徑可見亮端的結塊；攝影解析出多個恆星形成區。"
+        },
+        "en": {
+          "summary": "A Magellanic-type galaxy roughly 7 million light-years away, much brighter toward one end.",
+          "observing": "Moderate apertures show clumps at the bright end, and images resolve several star-forming regions."
+        }
+      }
+    },
+    {
+      "id": "NGC0253",
+      "aliases": ["C65"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "玉夫座星系，是南天很明亮壯觀的螺旋星系。",
+          "observing": "雙筒可見長形光斑，望遠鏡中能看出明暗斑駁。"
+        },
+        "en": {
+          "summary": "The Sculptor Galaxy, one of the finest bright spirals of the southern sky.",
+          "observing": "Binoculars show an elongated glow and a telescope reveals its mottling."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "鄰近的星暴星系，盤面塵埃結構豐富。",
+          "observing": "20 公分以上可見塵埃斑紋與扁長暈；攝影以寬頻為主並加 Hα。"
+        },
+        "en": {
+          "summary": "A nearby starburst galaxy with richly structured dust across its disc.",
+          "observing": "From 200 mm the dust mottling and extended halo show. Shoot broadband with added H-alpha."
+        }
+      }
+    },
+    {
+      "id": "NGC0300",
+      "aliases": ["C70"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "玉夫座中幾乎正向的螺旋星系。",
+          "observing": "光很分散，要在非常暗的天空下用低倍觀察。"
+        },
+        "en": {
+          "summary": "A nearly face-on spiral galaxy in Sculptor.",
+          "observing": "Its light is spread thin, so observe it at low power under a very dark sky."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約六百萬光年、盤面結構清楚的鄰近星系。",
+          "observing": "攝影可解析藍色星團與 Hα 區；目視僅見核心與淡暈。"
+        },
+        "en": {
+          "summary": "A nearby galaxy about 6 million light-years away with a well-defined disc.",
+          "observing": "Images resolve blue associations and HII regions; visually only the core and a weak halo show."
+        }
+      }
+    },
+    {
+      "id": "NGC1097",
+      "aliases": ["C67"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天爐座的棒旋星系，中央棒和兩條旋臂很有特色。",
+          "observing": "望遠鏡中看到亮核心與拉長的棒狀微光。"
+        },
+        "en": {
+          "summary": "A barred spiral galaxy in Fornax with a distinctive bar and two arms.",
+          "observing": "A telescope shows a bright core and an elongated bar."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "具有核心恆星形成環與微弱噴流狀星流的賽弗特星系。",
+          "observing": "深曝光可拉出旋臂末端的小伴星系與外圍暗星流。"
+        },
+        "en": {
+          "summary": "A Seyfert galaxy with a circumnuclear star-forming ring and faint jet-like stellar streams.",
+          "observing": "Deep exposures show the small companion on one arm and the dim outer streams."
+        }
+      }
+    },
+    {
+      "id": "NGC1261",
+      "aliases": ["C87"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "時鐘座的球狀星團，需要到南方才好觀測。",
+          "observing": "小望遠鏡中是一個圓而集中的霧斑。"
+        },
+        "en": {
+          "summary": "A globular cluster in Horologium, best seen from southern latitudes.",
+          "observing": "A small telescope shows a round, concentrated haze."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約五萬光年的緊密球狀星團。",
+          "observing": "20 公分以上高倍可開始解析外圍。"
+        },
+        "en": {
+          "summary": "A compact globular cluster around 50,000 light-years away.",
+          "observing": "From 200 mm at high power the outer stars begin to resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC1851",
+      "aliases": ["C73"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鴿座中明亮集中的球狀星團。",
+          "observing": "雙筒可見像模糊恆星的光點，望遠鏡中核心非常亮。"
+        },
+        "en": {
+          "summary": "A bright, concentrated globular cluster in Columba.",
+          "observing": "Binoculars show a fuzzy star; a telescope reveals a very bright core."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "具多重恆星族群特徵的高集中度球狀星團。",
+          "observing": "大口徑高倍解析外圍；攝影需控制曝光避免核心飽和。"
+        },
+        "en": {
+          "summary": "A highly concentrated globular cluster showing multiple stellar populations.",
+          "observing": "Large apertures at high power resolve the edges. Limit exposure to avoid saturating the core."
+        }
+      }
+    },
+    {
+      "id": "ESO056-115",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "大麥哲倫雲，是銀河系旁最顯眼的衛星星系。",
+          "observing": "只有南方地區看得到，暗空下肉眼像一片脫離銀河的雲。"
+        },
+        "en": {
+          "summary": "The Large Magellanic Cloud, the most prominent satellite galaxy of the Milky Way.",
+          "observing": "Visible only from the south, it looks to the naked eye like a detached piece of the Milky Way."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約十六萬光年，內含蜘蛛星雲與大量星團。",
+          "observing": "用雙筒和望遠鏡可花整晚巡覽；廣角鏡頭即可記錄整體與 Hα 區。"
+        },
+        "en": {
+          "summary": "About 160,000 light-years away, holding the Tarantula Nebula and many clusters.",
+          "observing": "You can spend a whole night sweeping it. A wide lens records the whole galaxy and its HII regions."
+        }
+      }
+    },
+    {
+      "id": "NGC0292",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "小麥哲倫雲，是銀河系的另一個鄰近衛星星系。",
+          "observing": "南天暗空下肉眼可見一塊朦朧光斑。"
+        },
+        "en": {
+          "summary": "The Small Magellanic Cloud, another neighbouring satellite galaxy.",
+          "observing": "From a dark southern site it is a hazy patch to the naked eye."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約二十萬光年的低金屬量矮星系，是造父變星週光關係的發現場域。",
+          "observing": "雙筒可辨多個星雲與星團；廣角攝影可同框 47 Tuc。"
+        },
+        "en": {
+          "summary": "A metal-poor dwarf galaxy about 200,000 light-years away, where the Cepheid period-luminosity relation was found.",
+          "observing": "Binoculars pick out nebulae and clusters. A wide field includes 47 Tucanae."
+        }
+      }
+    },
+    {
+      "id": "NGC0104",
+      "aliases": ["C106"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "杜鵑座 47，是全天第二亮的球狀星團。",
+          "observing": "南天肉眼可見像一顆模糊的星，望遠鏡中滿是星點。"
+        },
+        "en": {
+          "summary": "47 Tucanae, the second brightest globular cluster in the sky.",
+          "observing": "From the south it looks like a fuzzy star to the eye and fills a telescope with stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "核心極緻密的大型球狀星團，含大量毫秒脈衝星。",
+          "observing": "中等口徑即可解析至接近核心；注意短曝光保留核心層次。"
+        },
+        "en": {
+          "summary": "A massive globular cluster with a very dense core and many millisecond pulsars.",
+          "observing": "Moderate apertures resolve it nearly to the centre. Use short exposures to keep the core detail."
+        }
+      }
+    },
+    {
+      "id": "NGC0362",
+      "aliases": ["C104"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "杜鵑座中靠近小麥哲倫雲的球狀星團。",
+          "observing": "雙筒可見，望遠鏡中是明亮密實的圓斑。"
+        },
+        "en": {
+          "summary": "A globular cluster in Tucana seen near the Small Magellanic Cloud.",
+          "observing": "It shows in binoculars and is a bright, tight ball in a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "位於銀河系內的前景天體，與背後的小麥哲倫雲無物理關聯。",
+          "observing": "15 公分以上高倍可解析外圍星點。"
+        },
+        "en": {
+          "summary": "A foreground Milky Way object with no physical link to the cloud behind it.",
+          "observing": "From 150 mm at high power the outer stars resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC2070",
+      "aliases": ["C103"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "劍魚座的蜘蛛星雲，是大麥哲倫雲裡巨大的恆星誕生區。",
+          "observing": "南天用雙筒即可看到，望遠鏡加濾鏡能看出如蜘蛛腳的絲狀結構。"
+        },
+        "en": {
+          "summary": "The Tarantula Nebula in Dorado, an immense star nursery in the Large Magellanic Cloud.",
+          "observing": "Southern observers can see it in binoculars; a filtered telescope shows its spidery loops."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "本星系群中最活躍的恆星形成區之一，中心星團 R136 含極大質量恆星。",
+          "observing": "O III 濾鏡下環狀結構豐富；窄頻攝影細節極多。"
+        },
+        "en": {
+          "summary": "One of the most active star-forming regions in the Local Group, powered by the cluster R136 with extremely massive stars.",
+          "observing": "An O III filter shows many loops, and narrowband imaging records immense detail."
+        }
+      }
+    },
+    {
+      "id": "NGC2477",
+      "aliases": ["C71"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船尾座中星點極多的疏散星團。",
+          "observing": "雙筒像一團霧，望遠鏡中爆出滿視野的細星。"
+        },
+        "en": {
+          "summary": "A very rich open cluster in Puppis.",
+          "observing": "It looks misty in binoculars and breaks into a field full of stars in a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約十億年、成員超過千顆的疏散星團，外觀近似鬆散的球狀星團。",
+          "observing": "10 公分以上中倍解析最佳。"
+        },
+        "en": {
+          "summary": "An open cluster about a billion years old with over a thousand members, resembling a loose globular.",
+          "observing": "It resolves best at medium power from 100 mm up."
+        }
+      }
+    },
+    {
+      "id": "NGC2506",
+      "aliases": ["C54"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "麒麟座中細星密布的疏散星團。",
+          "observing": "需要望遠鏡，中倍下可見許多暗星。"
+        },
+        "en": {
+          "summary": "A dense open cluster of faint stars in Monoceros.",
+          "observing": "It needs a telescope; medium power shows many dim members."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約二十億年的貧金屬疏散星團，是恆星演化研究常用樣本。",
+          "observing": "15 公分以上可解析大部分亮成員。"
+        },
+        "en": {
+          "summary": "A metal-poor open cluster about two billion years old, often used to test stellar evolution.",
+          "observing": "From 150 mm most of the brighter members resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC2516",
+      "aliases": ["C96"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座中肉眼可見的明亮疏散星團。",
+          "observing": "雙筒觀賞最漂亮，有幾顆橙紅色星點綴其中。"
+        },
+        "en": {
+          "summary": "A bright open cluster in Carina visible to the naked eye.",
+          "observing": "It is lovely in binoculars, with a few orange-red stars among the white ones."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡與昴宿星團相近的南天星團，含紅巨星與化學特殊星。",
+          "observing": "低倍寬視野；也適合無縫光柵比較星型。"
+        },
+        "en": {
+          "summary": "A southern cluster similar in age to the Pleiades, with red giants and chemically peculiar stars.",
+          "observing": "Use a wide low-power field. It also suits comparing spectral types with a slitless grating."
+        }
+      }
+    },
+    {
+      "id": "NGC2867",
+      "aliases": ["C90"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座的小型行星狀星雲。",
+          "observing": "低倍像恆星，需要高倍率和星圖確認。"
+        },
+        "en": {
+          "summary": "A small planetary nebula in Carina.",
+          "observing": "It looks stellar at low power and needs high magnification and a chart to confirm."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "中央星高溫、激發度高的小型行星狀星雲。",
+          "observing": "以 O III 濾鏡在視野中閃切可快速辨認。"
+        },
+        "en": {
+          "summary": "A compact, high-excitation planetary nebula with a very hot central star.",
+          "observing": "Blinking an O III filter in front of the eye identifies it quickly."
+        }
+      }
+    },
+    {
+      "id": "IC2391",
+      "aliases": ["C85"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船帆座中圍繞 ο Vel 的明亮星團。",
+          "observing": "肉眼即可看見，雙筒觀賞最合適。"
+        },
+        "en": {
+          "summary": "A bright cluster around omicron Velorum.",
+          "observing": "It shows to the naked eye and is best in binoculars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "僅約五千萬年的鄰近年輕星團，距離約五百光年。",
+          "observing": "廣角低倍；亮星多，攝影需短曝光。"
+        },
+        "en": {
+          "summary": "A nearby young cluster about 50 million years old and some 500 light-years away.",
+          "observing": "Use a wide field. With so many bright stars, keep exposures short."
+        }
+      }
+    },
+    {
+      "id": "NGC3132",
+      "aliases": ["C74"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船帆座的八裂星雲，是明亮的行星狀星雲。",
+          "observing": "望遠鏡中看到橢圓小盤，中央有一顆清楚的星。"
+        },
+        "en": {
+          "summary": "The Eight-Burst Nebula in Vela, a bright planetary nebula.",
+          "observing": "A telescope shows a small oval disc with a clear star at the centre."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "多重交疊環狀結構的行星狀星雲，可見中央星其實是伴星，真正的前身星很暗。",
+          "observing": "高倍搭配 O III 濾鏡可見內部明暗。"
+        },
+        "en": {
+          "summary": "A planetary nebula with overlapping loops; the obvious central star is a companion, while the true progenitor is very faint.",
+          "observing": "High power with an O III filter shows internal shading."
+        }
+      }
+    },
+    {
+      "id": "NGC3201",
+      "aliases": ["C79"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船帆座中較鬆散的球狀星團。",
+          "observing": "小望遠鏡中是一團柔和的圓光，邊緣可見顆粒。"
+        },
+        "en": {
+          "summary": "A rather loose globular cluster in Vela.",
+          "observing": "A small telescope shows a soft round glow with a grainy edge."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "逆行軌道的球狀星團，受星際消光而偏紅，曾偵測到恆星質量黑洞伴星。",
+          "observing": "15 公分以上解析良好。"
+        },
+        "en": {
+          "summary": "A globular cluster on a retrograde orbit, reddened by dust, in which stellar-mass black hole companions have been detected.",
+          "observing": "It resolves well from 150 mm."
+        }
+      }
+    },
+    {
+      "id": "NGC3372",
+      "aliases": ["C92"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座大星雲，是南天最壯觀的發光氣體雲之一。",
+          "observing": "肉眼可見，雙筒和望遠鏡中暗帶把它分成數塊。"
+        },
+        "en": {
+          "summary": "The Carina Nebula, one of the grandest gas clouds in the southern sky.",
+          "observing": "It is visible to the naked eye; optics show dark lanes dividing it into sections."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "巨型 HII 區，內含劇烈變光的大質量恆星 η Car 與鑰匙孔星雲。",
+          "observing": "UHC 濾鏡提升層次；高倍看 η Car 周圍的侏儒星雲。"
+        },
+        "en": {
+          "summary": "A giant HII region containing the eruptive massive star eta Carinae and the Keyhole Nebula.",
+          "observing": "A UHC filter adds depth. Use high power on the Homunculus around eta Car."
+        }
+      }
+    },
+    {
+      "id": "NGC3532",
+      "aliases": ["C91"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座的許願井星團，星點又多又亮。",
+          "observing": "肉眼可見，雙筒中像灑滿硬幣的井底。"
+        },
+        "en": {
+          "summary": "The Wishing Well Cluster in Carina, rich in bright stars.",
+          "observing": "It is visible by eye and in binoculars looks like coins scattered in a well."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約三、四億年的大型疏散星團，橢圓外形明顯。",
+          "observing": "低倍廣角；橙色巨星與藍白星對比鮮明。"
+        },
+        "en": {
+          "summary": "A large open cluster a few hundred million years old with a distinctly elongated shape.",
+          "observing": "View at low power; orange giants contrast with blue-white stars."
+        }
+      }
+    },
+    {
+      "id": "IC2602",
+      "aliases": ["C102"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南天昴星團，圍繞船底座 θ 星的明亮星群。",
+          "observing": "肉眼和雙筒都很適合。"
+        },
+        "en": {
+          "summary": "The Southern Pleiades, a bright group around theta Carinae.",
+          "observing": "It suits both the naked eye and binoculars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕的鄰近星團，距離約五百光年，最亮星為高溫 B 型星。",
+          "observing": "需要兩度以上視野才能納入整體。"
+        },
+        "en": {
+          "summary": "A young nearby cluster about 500 light-years away, led by a hot B-type star.",
+          "observing": "A field of two degrees or more is needed to take it all in."
+        }
+      }
+    },
+    {
+      "id": "IC2944",
+      "aliases": ["C100"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座 λ 周圍的星雲與星團。",
+          "observing": "星團容易看，星雲需要暗空和濾鏡。"
+        },
+        "en": {
+          "summary": "The nebula and cluster around lambda Centauri.",
+          "observing": "The cluster is easy; the nebula needs a dark sky and a filter."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "以 Thackeray 球狀體聞名的 HII 區，又稱走雞星雲。",
+          "observing": "Hα 攝影可記錄輪廓；長焦下暗球體清晰。"
+        },
+        "en": {
+          "summary": "An HII region known for Thackeray's globules, also called the Running Chicken Nebula.",
+          "observing": "H-alpha imaging traces its outline, and long focal lengths show the dark globules."
+        }
+      }
+    },
+    {
+      "id": "NGC3766",
+      "aliases": ["C97"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座的珍珠星團。",
+          "observing": "雙筒可見一小團星，望遠鏡中星色好看。"
+        },
+        "en": {
+          "summary": "The Pearl Cluster in Centaurus.",
+          "observing": "Binoculars show a small clump and a telescope brings out attractive colours."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕星團，含多顆快速自轉的 B 型與 Be 型星。",
+          "observing": "中倍觀察；兩顆紅超巨星與藍星對比明顯。"
+        },
+        "en": {
+          "summary": "A young cluster containing many rapidly rotating B and Be stars.",
+          "observing": "At medium power its red supergiants stand out against the blue stars."
+        }
+      }
+    },
+    {
+      "id": "NGC3195",
+      "aliases": ["C109"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蝘蜓座的行星狀星雲，位置非常偏南。",
+          "observing": "望遠鏡中是一個暗淡的小圓盤。"
+        },
+        "en": {
+          "summary": "A planetary nebula in Chamaeleon, far to the south.",
+          "observing": "A telescope shows a dim little disc."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "考德威爾目錄中最靠近南天極的行星狀星雲。",
+          "observing": "15 公分以上加 O III 濾鏡較易確認。"
+        },
+        "en": {
+          "summary": "The southernmost planetary nebula in the Caldwell catalogue.",
+          "observing": "It is easier to confirm from 150 mm with an O III filter."
+        }
+      }
+    },
+    {
+      "id": "NGC4372",
+      "aliases": ["C108"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蒼蠅座中表面亮度低的球狀星團。",
+          "observing": "需要望遠鏡和暗空，像一片均勻的淡光。"
+        },
+        "en": {
+          "summary": "A low-surface-brightness globular cluster in Musca.",
+          "observing": "It needs a telescope and a dark sky and appears as an even faint glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "受暗星雲遮掩的鬆散球狀星團，旁有亮前景星。",
+          "observing": "避開亮星眩光，中倍觀察解析外圍。"
+        },
+        "en": {
+          "summary": "A loose globular veiled by dark clouds, with a bright foreground star beside it.",
+          "observing": "Keep the star out of the field and resolve the outskirts at medium power."
+        }
+      }
+    },
+    {
+      "id": "NGC4833",
+      "aliases": ["C105"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蒼蠅座中的古老球狀星團。",
+          "observing": "小望遠鏡中是明亮的圓斑。"
+        },
+        "en": {
+          "summary": "A globular cluster in Musca.",
+          "observing": "A small telescope shows a bright round patch."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約兩萬光年、受塵埃變紅的古老球狀星團。",
+          "observing": "15 公分以上可解析大部分外圍。"
+        },
+        "en": {
+          "summary": "An old globular about 20,000 light-years away, reddened by dust.",
+          "observing": "From 150 mm much of the outer region resolves."
+        }
+      }
+    },
+    {
+      "id": "NGC4609",
+      "aliases": ["C98"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南十字座旁、疊在煤袋暗雲邊緣的小星團。",
+          "observing": "小望遠鏡中是一小撮星。"
+        },
+        "en": {
+          "summary": "A small cluster beside the Southern Cross, seen against the edge of the Coalsack.",
+          "observing": "A small telescope shows a little knot of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "煤袋背後更遠處的疏散星團，因暗雲消光而不顯眼。",
+          "observing": "中倍觀察；廣角攝影可同框暗星雲。"
+        },
+        "en": {
+          "summary": "An open cluster lying well behind the Coalsack and dimmed by it.",
+          "observing": "Use medium power, or frame it with the dark nebula in a wide image."
+        }
+      }
+    },
+    {
+      "id": "C099",
+      "aliases": ["C99"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南十字座旁的煤袋暗星雲，是銀河中一塊明顯的黑影。",
+          "observing": "只用肉眼最好，需要能清楚看到銀河的暗空。"
+        },
+        "en": {
+          "summary": "The Coalsack beside the Southern Cross, a striking dark patch in the Milky Way.",
+          "observing": "Use the naked eye alone, from a site where the Milky Way is clear."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約六百光年的鄰近暗分子雲，遮擋背後的恆星光。",
+          "observing": "廣角長曝光可呈現內部濃淡層次。"
+        },
+        "en": {
+          "summary": "A nearby dark molecular cloud roughly 600 light-years away that blocks the stars behind it.",
+          "observing": "Wide-field long exposures show its uneven density."
+        }
+      }
+    },
+    {
+      "id": "NGC4755",
+      "aliases": ["C94"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南十字座的寶盒星團，裡面的星色彩各異。",
+          "observing": "小望遠鏡就能看到藍白星中夾著一顆紅星。"
+        },
+        "en": {
+          "summary": "The Jewel Box in Crux, a cluster of variously coloured stars.",
+          "observing": "A small telescope shows a red star among the blue-white ones."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "僅約千餘萬年的年輕星團，含藍超巨星與紅超巨星。",
+          "observing": "中高倍凸顯星色；避免過曝才能保留顏色。"
+        },
+        "en": {
+          "summary": "A cluster only about 14 million years old with both blue and red supergiants.",
+          "observing": "Medium to high power stresses the colours. Avoid overexposure to keep them."
+        }
+      }
+    },
+    {
+      "id": "NGC4945",
+      "aliases": ["C83"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座中側面朝向的大型星系。",
+          "observing": "暗空下看到一條細長微光。"
+        },
+        "en": {
+          "summary": "A large galaxy in Centaurus seen nearly edge-on.",
+          "observing": "Under dark skies it is a long thin glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "具活躍核心與星暴的鄰近星系，塵埃消光強。",
+          "observing": "大口徑可見斑駁；攝影呈現暗斑與粉紅 Hα 區。"
+        },
+        "en": {
+          "summary": "A nearby galaxy with an active nucleus and starburst, heavily obscured by dust.",
+          "observing": "Large apertures show mottling; images reveal dark patches and pink HII regions."
+        }
+      }
+    },
+    {
+      "id": "NGC5128",
+      "aliases": ["C77"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座 A，中間橫著一條粗暗帶的特殊星系。",
+          "observing": "雙筒可見圓形微光，望遠鏡中暗帶清楚。"
+        },
+        "en": {
+          "summary": "Centaurus A, a peculiar galaxy crossed by a broad dark lane.",
+          "observing": "Binoculars show a round glow and a telescope shows the lane."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "併合產物的強電波星系，距離約一千兩百萬光年。",
+          "observing": "20 公分以上可見帶中細節；深曝光能拍出外圍殼層。"
+        },
+        "en": {
+          "summary": "A strong radio galaxy produced by a merger, about 12 million light-years away.",
+          "observing": "From 200 mm detail in the lane appears, and deep exposures show outer shells."
+        }
+      }
+    },
+    {
+      "id": "NGC5139",
+      "aliases": ["C80"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座 ω，是全天最亮最大的球狀星團。",
+          "observing": "肉眼可見一團模糊的星，望遠鏡中是無數星點。"
+        },
+        "en": {
+          "summary": "Omega Centauri, the brightest and largest globular cluster in the sky.",
+          "observing": "It is a fuzzy star to the eye and a mass of countless stars in a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "含多重恆星族群，常被認為是被銀河系併吞的矮星系核心。",
+          "observing": "低中倍保有整體感；多數中等口徑即可解析到中心。"
+        },
+        "en": {
+          "summary": "It has several stellar populations and is often thought to be the core of a dwarf galaxy absorbed by the Milky Way.",
+          "observing": "Low to medium power keeps the whole in view; moderate apertures resolve it to the centre."
+        }
+      }
+    },
+    {
+      "id": "NGC5286",
+      "aliases": ["C84"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "半人馬座中靠著一顆亮前景星的球狀星團。",
+          "observing": "小望遠鏡中是亮星旁的一小團光。"
+        },
+        "en": {
+          "summary": "A globular cluster in Centaurus next to a bright foreground star.",
+          "observing": "A small telescope shows a small glow beside the star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "受消光影響的緊密球狀星團，前景為 M Cen。",
+          "observing": "高倍可降低亮星干擾並解析邊緣。"
+        },
+        "en": {
+          "summary": "A compact globular dimmed by dust, with the star M Centauri in front.",
+          "observing": "High power reduces the glare and resolves the edges."
+        }
+      }
+    },
+    {
+      "id": "NGC5694",
+      "aliases": ["C66"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座中遙遠的球狀星團。",
+          "observing": "看起來是一個小而淡的圓點。"
+        },
+        "en": {
+          "summary": "A remote globular cluster in Hydra.",
+          "observing": "It looks like a small faint dot."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離超過十萬光年的外暈球狀星團。",
+          "observing": "目視難以解析，攝影長焦才能顯出暈的範圍。"
+        },
+        "en": {
+          "summary": "An outer-halo globular more than 100,000 light-years away.",
+          "observing": "It does not resolve visually; long-focus images show the extent of its halo."
+        }
+      }
+    },
+    {
+      "id": "NGC5823",
+      "aliases": ["C88"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "圓規座中的小型疏散星團。",
+          "observing": "小望遠鏡中是一片均勻的細星。"
+        },
+        "en": {
+          "summary": "An open cluster in Circinus.",
+          "observing": "A small telescope shows an even scatter of faint stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "跨在圓規座與豺狼座交界的中年疏散星團。",
+          "observing": "15 公分以上中倍較能與銀河背景區分。"
+        },
+        "en": {
+          "summary": "An intermediate-age open cluster on the border of Circinus and Lupus.",
+          "observing": "Medium power from 150 mm separates it from the Milky Way field."
+        }
+      }
+    },
+    {
+      "id": "NGC6025",
+      "aliases": ["C95"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南三角座中雙筒容易找到的星團。",
+          "observing": "雙筒可見幾顆亮星排成一列。"
+        },
+        "en": {
+          "summary": "A cluster in Triangulum Australe that binoculars find easily.",
+          "observing": "Binoculars show several stars in a short line."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡約一億年的疏散星團，含亮 Be 型星。",
+          "observing": "低倍即可；是光柵觀察發射線的入門目標。"
+        },
+        "en": {
+          "summary": "An open cluster about 100 million years old that includes a bright Be star.",
+          "observing": "Low power is enough, and it is a starter field for spotting emission lines with a grating."
+        }
+      }
+    },
+    {
+      "id": "NGC6087",
+      "aliases": ["C89"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "矩尺座 S 星團，中心是一顆亮的變星。",
+          "observing": "雙筒可見中央亮星與周圍星鏈。"
+        },
+        "en": {
+          "summary": "The S Normae Cluster, centred on a bright variable star.",
+          "observing": "Binoculars show the central star with chains around it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "中心的造父變星 S Nor 使本團成為週光關係的校準點。",
+          "observing": "可對 S Nor 做長期亮度估計，週期約九天多。"
+        },
+        "en": {
+          "summary": "The Cepheid S Normae at its heart makes this cluster a calibrator of the period-luminosity relation.",
+          "observing": "You can follow S Nor, which varies with a period of a little under ten days."
+        }
+      }
+    },
+    {
+      "id": "NGC6101",
+      "aliases": ["C107"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天燕座中鬆散的球狀星團。",
+          "observing": "需要望遠鏡，像一片淡淡的圓光。"
+        },
+        "en": {
+          "summary": "A loose globular cluster in Apus.",
+          "observing": "It needs a telescope and looks like a faint round glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "質量分層程度異常低的外暈球狀星團。",
+          "observing": "20 公分以上才易解析成員。"
+        },
+        "en": {
+          "summary": "An outer-halo globular with unusually little mass segregation.",
+          "observing": "Members resolve readily only from about 200 mm."
+        }
+      }
+    },
+    {
+      "id": "NGC6124",
+      "aliases": ["C75"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座中容易觀賞的疏散星團。",
+          "observing": "雙筒可見一團顆粒狀的光。"
+        },
+        "en": {
+          "summary": "An easy open cluster in Scorpius.",
+          "observing": "Binoculars show a grainy patch of light."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "約一億多年的疏散星團，受消光影響偏紅。",
+          "observing": "低中倍解析良好，注意幾顆橙色巨星。"
+        },
+        "en": {
+          "summary": "An open cluster somewhat over 100 million years old, reddened by dust.",
+          "observing": "It resolves well at low to medium power; note the orange giants."
+        }
+      }
+    },
+    {
+      "id": "NGC6193",
+      "aliases": ["C82"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天壇座中圍繞高溫恆星的年輕星團。",
+          "observing": "雙筒可見以兩顆星為中心的小群。"
+        },
+        "en": {
+          "summary": "A young cluster in Ara around hot stars.",
+          "observing": "Binoculars show a small group centred on a close pair of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "Ara OB1 星協核心，電離鄰近的 NGC 6188 星雲。",
+          "observing": "寬視野窄頻攝影可同時呈現星團與雲牆。"
+        },
+        "en": {
+          "summary": "The core of the Ara OB1 association, ionising the neighbouring nebula NGC 6188.",
+          "observing": "A wide narrowband frame shows both the cluster and the cloud wall."
+        }
+      }
+    },
+    {
+      "id": "NGC6231",
+      "aliases": ["C76"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座尾部明亮的年輕星團。",
+          "observing": "雙筒中像一小撮鑽石，與周圍星鏈很好看。"
+        },
+        "en": {
+          "summary": "A brilliant young cluster near the tail of Scorpius.",
+          "observing": "It looks like a pinch of diamonds in binoculars, with attractive star chains around."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "Sco OB1 星協的核心，含多顆 O 型與沃夫-瑞葉星。",
+          "observing": "低倍寬視野；WR 星的寬發射線適合光柵觀察。"
+        },
+        "en": {
+          "summary": "The core of the Sco OB1 association, with O-type and Wolf-Rayet stars.",
+          "observing": "Use a wide field. The broad emission lines of its WR stars reward grating work."
+        }
+      }
+    },
+    {
+      "id": "NGC6302",
+      "aliases": ["C69"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座的蝴蝶星雲，是兩側張開的行星狀星雲。",
+          "observing": "小望遠鏡中是拉長的小亮斑，高倍可看出兩翼。"
+        },
+        "en": {
+          "summary": "The Butterfly Nebula in Scorpius, a planetary nebula with two spreading lobes.",
+          "observing": "A small telescope shows a short bright streak; high power hints at the wings."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "雙極行星狀星雲，中央星表面溫度極高並被塵埃環遮蔽。",
+          "observing": "高倍與 UHC 濾鏡；攝影可拉出細長外翼。"
+        },
+        "en": {
+          "summary": "A bipolar planetary nebula whose extremely hot central star is hidden by a dusty torus.",
+          "observing": "Use high power and a UHC filter. Imaging draws out the long outer wings."
+        }
+      }
+    },
+    {
+      "id": "NGC6352",
+      "aliases": ["C81"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天壇座中較鬆散的球狀星團。",
+          "observing": "望遠鏡中是淡淡的圓斑。"
+        },
+        "en": {
+          "summary": "A fairly loose globular cluster in Ara.",
+          "observing": "A telescope shows a weak round patch."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "金屬量偏高的銀河系內側球狀星團。",
+          "observing": "15 公分以上中倍可解析部分成員。"
+        },
+        "en": {
+          "summary": "A comparatively metal-rich globular of the inner Galaxy.",
+          "observing": "From 150 mm at medium power some members resolve."
+        }
+      }
+    },
+    {
+      "id": "NGC6397",
+      "aliases": ["C86"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天壇座中距離很近的球狀星團。",
+          "observing": "雙筒容易看到，小望遠鏡即可分出星點。"
+        },
+        "en": {
+          "summary": "One of the nearest globular clusters, in Ara.",
+          "observing": "It is easy in binoculars and a small telescope already splits out stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約八千光年、核心塌縮的球狀星團。",
+          "observing": "中等口徑解析至核心；星鏈結構明顯。"
+        },
+        "en": {
+          "summary": "A core-collapsed globular about 8,000 light-years away.",
+          "observing": "Moderate apertures resolve it to the core and show chains of stars."
+        }
+      }
+    },
+    {
+      "id": "NGC6541",
+      "aliases": ["C78"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南冕座的明亮球狀星團。",
+          "observing": "雙筒可見，望遠鏡中邊緣有顆粒。"
+        },
+        "en": {
+          "summary": "A bright globular cluster in Corona Australis.",
+          "observing": "It shows in binoculars and looks grainy at the edge in a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "貧金屬的古老球狀星團。",
+          "observing": "15 公分以上高倍解析良好。"
+        },
+        "en": {
+          "summary": "An old, metal-poor globular cluster.",
+          "observing": "It resolves well at high power from 150 mm."
+        }
+      }
+    },
+    {
+      "id": "NGC6729",
+      "aliases": ["C68"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "南冕座 R 星周圍會變化的小星雲。",
+          "observing": "需要暗空和中等以上口徑，只是一小片微光。"
+        },
+        "en": {
+          "summary": "A small, changeable nebula around the star R Coronae Australis.",
+          "observing": "It is just a small faint glow and needs a dark sky and a moderate aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕星 R CrA 照亮的變光反射星雲，位於鄰近的恆星形成暗雲中。",
+          "observing": "長期拍攝可比較亮度分布；廣角納入周圍暗塵。"
+        },
+        "en": {
+          "summary": "A variable reflection nebula lit by the young star R CrA within a nearby star-forming dark cloud.",
+          "observing": "Repeated imaging compares the changes, and a wide field includes the surrounding dust."
+        }
+      }
+    },
+    {
+      "id": "NGC6744",
+      "aliases": ["C101"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "孔雀座中很像銀河系的棒旋星系。",
+          "observing": "表面亮度低，南天暗空下看到一塊橢圓微光。"
+        },
+        "en": {
+          "summary": "A barred spiral in Pavo that resembles the Milky Way.",
+          "observing": "Its surface brightness is low; from a dark southern site it is an oval haze."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約三千萬光年，旋臂豐富並有小型伴星系。",
+          "observing": "攝影可清楚呈現旋臂與恆星形成區。"
+        },
+        "en": {
+          "summary": "About 30 million light-years away, with rich spiral arms and a small companion.",
+          "observing": "Images show the arms and star-forming regions clearly."
+        }
+      }
+    },
+    {
+      "id": "NGC6752",
+      "aliases": ["C93"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "孔雀座中明亮的大型球狀星團。",
+          "observing": "肉眼隱約可見，望遠鏡中星點非常豐富。"
+        },
+        "en": {
+          "summary": "A large bright globular cluster in Pavo.",
+          "observing": "It is faintly visible to the eye and very rich in a telescope."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約一萬三千光年的核心塌縮球狀星團。",
+          "observing": "小口徑即可解析外圍；附近有一顆前景雙星。"
+        },
+        "en": {
+          "summary": "A core-collapsed globular about 13,000 light-years away.",
+          "observing": "Small apertures resolve its outskirts, and a foreground double star lies nearby."
+        }
+      }
+    },
+    {
+      "id": "NGC6822",
+      "aliases": ["C57"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "人馬座的巴納德星系，是本星系群中的矮不規則星系。",
+          "observing": "很淡，需要暗空、低倍和耐心。"
+        },
+        "en": {
+          "summary": "Barnard's Galaxy in Sagittarius, a dwarf irregular of the Local Group.",
+          "observing": "It is very faint and calls for dark skies, low power and patience."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約一百六十萬光年，含數個明顯 HII 區。",
+          "observing": "O III 或 UHC 濾鏡可突顯北端的氣泡狀星雲。"
+        },
+        "en": {
+          "summary": "About 1.6 million light-years away with several distinct HII regions.",
+          "observing": "An O III or UHC filter picks out the bubble nebulae at its northern end."
+        }
+      }
+    },
+    {
+      "id": "C009",
+      "aliases": ["C9"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座的洞穴星雲，是一大片很淡的發光氣體與暗塵。",
+          "observing": "目視非常困難，主要是攝影目標。"
+        },
+        "en": {
+          "summary": "The Cave Nebula in Cepheus, a broad, faint mix of glowing gas and dark dust.",
+          "observing": "It is very hard to see by eye and is mainly a photographic target."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "恆星形成區 Sh2-155，暗塵形成像洞口的弧形邊界。",
+          "observing": "Hα 攝影可清楚呈現亮緣；目視僅能在大口徑與極暗天空下嘗試。"
+        },
+        "en": {
+          "summary": "The star-forming region Sh2-155, where dark dust shapes an arc like a cave mouth.",
+          "observing": "H-alpha imaging shows the bright rim well. Visual attempts need a large aperture and a very dark sky."
+        }
+      }
+    },
+    {
+      "id": "NGC4236",
+      "aliases": ["C3"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍座中接近側面的暗淡星系。",
+          "observing": "面積大而光很分散，需要非常暗的天空。"
+        },
+        "en": {
+          "summary": "A dim, nearly edge-on galaxy in Draco.",
+          "observing": "Its light is spread over a large area and calls for a very dark sky."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "屬於 M81 星系群的晚型棒旋星系，表面亮度低。",
+          "observing": "20 公分以上低倍可辨長條輪廓。"
+        },
+        "en": {
+          "summary": "A late-type barred spiral of the M81 group with low surface brightness.",
+          "observing": "From 200 mm at low power its long outline can be made out."
+        }
+      }
+    },
+    {
+      "id": "NGC4449",
+      "aliases": ["C21"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座中形狀不規則的小星系。",
+          "observing": "小望遠鏡中是一塊略呈長方形的亮斑。"
+        },
+        "en": {
+          "summary": "A small irregular galaxy in Canes Venatici.",
+          "observing": "A small telescope shows a somewhat rectangular bright patch."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "星暴型矮星系，性質類似麥哲倫雲但恆星形成更劇烈。",
+          "observing": "大口徑可辨多個亮結，攝影中呈現藍色星團與 Hα 區。"
+        },
+        "en": {
+          "summary": "A starburst dwarf galaxy, comparable to the Magellanic Clouds but forming stars more vigorously.",
+          "observing": "Large apertures show several knots; images reveal blue clusters and HII regions."
+        }
+      }
+    },
+    {
+      "id": "NGC4244",
+      "aliases": ["C26"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座中很細長的側向星系，有銀針星系之稱。",
+          "observing": "暗空下看到一道細細的微光。"
+        },
+        "en": {
+          "summary": "A very slender edge-on galaxy in Canes Venatici, called the Silver Needle.",
+          "observing": "Under dark skies it is a thin faint line."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "核球不明顯的側向螺旋星系，是研究薄盤結構的好例子。",
+          "observing": "15 公分以上中低倍；攝影可解析盤中亮結。"
+        },
+        "en": {
+          "summary": "An edge-on spiral with little bulge, a good example of a thin disc.",
+          "observing": "View at low to medium power from 150 mm. Images resolve knots along the disc."
+        }
+      }
+    },
+    {
+      "id": "NGC5005",
+      "aliases": ["C29"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座中偏亮的傾斜螺旋星系。",
+          "observing": "小望遠鏡中是橢圓形光斑，中心明亮。"
+        },
+        "en": {
+          "summary": "A fairly bright inclined spiral galaxy in Canes Venatici.",
+          "observing": "A small telescope shows an oval glow with a bright centre."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "核心活躍、盤面塵埃緊密纏繞的螺旋星系。",
+          "observing": "大口徑可見偏一側的塵埃帶。"
+        },
+        "en": {
+          "summary": "A spiral with an active nucleus and tightly wound dust lanes.",
+          "observing": "Large apertures show the dust lane offset to one side."
+        }
+      }
+    },
+    {
+      "id": "NGC4631",
+      "aliases": ["C32"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座的鯨魚星系，側面朝向我們，外形像一頭鯨。",
+          "observing": "小望遠鏡可見長條光帶，旁邊有一個小伴星系。"
+        },
+        "en": {
+          "summary": "The Whale Galaxy in Canes Venatici, seen edge-on and shaped like a whale.",
+          "observing": "A small telescope shows a long streak with a small companion beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "受伴星系擾動的側向星暴星系，盤面上下有氣體暈。",
+          "observing": "20 公分以上可見斑駁與不對稱；同視野附近還有 NGC 4656。"
+        },
+        "en": {
+          "summary": "An edge-on starburst disturbed by its companion, with a gaseous halo above and below.",
+          "observing": "From 200 mm mottling and asymmetry appear. NGC 4656 lies nearby."
+        }
+      }
+    },
+    {
+      "id": "NGC4889",
+      "aliases": ["C35"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座星系團裡最亮的星系之一。",
+          "observing": "只是一個很小的模糊光點，需要中大口徑。"
+        },
+        "en": {
+          "summary": "One of the brightest galaxies in the Coma Cluster.",
+          "observing": "It is a small fuzzy spot and needs a medium to large aperture."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約三億光年的超大橢圓星系，中心黑洞質量極大。",
+          "observing": "視野內可同時找到 NGC 4874 與許多團成員。"
+        },
+        "en": {
+          "summary": "A giant elliptical about 300 million light-years away with an extremely massive central black hole.",
+          "observing": "NGC 4874 and many cluster members share the field."
+        }
+      }
+    },
+    {
+      "id": "NGC4559",
+      "aliases": ["C36"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座中傾斜的螺旋星系。",
+          "observing": "望遠鏡中是橢圓形的柔和光斑。"
+        },
+        "en": {
+          "summary": "An inclined spiral galaxy in Coma Berenices.",
+          "observing": "A telescope shows a soft oval glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "旋臂結構鬆散、恆星形成區散布的中間型螺旋。",
+          "observing": "20 公分以上可見不均勻亮度，南端有數顆前景星。"
+        },
+        "en": {
+          "summary": "An intermediate spiral with loose arms dotted with star-forming regions.",
+          "observing": "From 200 mm the brightness looks uneven, with foreground stars near the southern end."
+        }
+      }
+    },
+    {
+      "id": "NGC4565",
+      "aliases": ["C38"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座的針狀星系，是很有名的側向星系。",
+          "observing": "暗空下看到一條細長光帶，中央略微鼓起。"
+        },
+        "en": {
+          "summary": "The Needle Galaxy in Coma Berenices, a well-known edge-on galaxy.",
+          "observing": "Under dark skies it is a long thin streak with a slight central bulge."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距離約四千萬光年的側向螺旋，中央塵埃帶清晰。",
+          "observing": "15 公分以上可辨塵埃帶；長焦攝影表現極佳。"
+        },
+        "en": {
+          "summary": "An edge-on spiral about 40 million light-years away with a well-marked central dust lane.",
+          "observing": "The lane shows from about 150 mm, and it is superb in long-focus images."
+        }
+      }
+    },
+    {
+      "id": "NGC3626",
+      "aliases": ["C40"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座中較小的螺旋星系。",
+          "observing": "望遠鏡中是一個小橢圓光斑，中心較亮。"
+        },
+        "en": {
+          "summary": "A small spiral galaxy in Leo.",
+          "observing": "A telescope shows a little oval glow with a brighter centre."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "氣體旋轉方向與恆星盤相反的透鏡狀旋渦星系。",
+          "observing": "20 公分以上可辨核心與淡暈；外觀平滑少結構。"
+        },
+        "en": {
+          "summary": "A lenticular-like spiral whose gas rotates opposite to its stars.",
+          "observing": "From 200 mm the core and weak halo show; it looks smooth with little structure."
+        }
+      }
+    },
+    {
+      "id": "NGC5248",
+      "aliases": ["C45"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "牧夫座中傾斜的螺旋星系。",
+          "observing": "望遠鏡中是橢圓微光。"
+        },
+        "en": {
+          "summary": "An inclined spiral galaxy in Boötes.",
+          "observing": "A telescope shows a faint oval."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "擁有核心恆星形成環與兩條明顯大旋臂的星系。",
+          "observing": "25 公分以上可隱約分辨旋臂起伏。"
+        },
+        "en": {
+          "summary": "A galaxy with a circumnuclear star-forming ring and two prominent arms.",
+          "observing": "From 250 mm the arms are hinted at as unevenness."
+        }
+      }
+    },
+    {
+      "id": "NGC4697",
+      "aliases": ["C52"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座中的橢圓星系。",
+          "observing": "望遠鏡中是均勻的橢圓光斑，越往中心越亮。"
+        },
+        "en": {
+          "summary": "An elliptical galaxy in Virgo.",
+          "observing": "A telescope shows a smooth oval that brightens toward the centre."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "扁橢圓星系，周圍球狀星團與 X 射線雙星研究豐富。",
+          "observing": "目視結構單一，可比較不同倍率下暈的範圍。"
+        },
+        "en": {
+          "summary": "A flattened elliptical well studied for its globular clusters and X-ray binaries.",
+          "observing": "It is visually featureless; compare how far the halo extends at different powers."
+        }
+      }
+    },
+    {
+      "id": "NGC3115",
+      "aliases": ["C53"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "六分儀座的紡錘星系，外形兩端尖尖的。",
+          "observing": "小望遠鏡中是明亮的梭形光斑。"
+        },
+        "en": {
+          "summary": "The Spindle Galaxy in Sextans, pointed at both ends.",
+          "observing": "A small telescope shows a bright lens-shaped glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "側向透鏡狀星系，中心超大質量黑洞是早期測得的例子之一。",
+          "observing": "表面亮度高，可用中高倍。"
+        },
+        "en": {
+          "summary": "An edge-on lenticular and one of the early cases where a supermassive central black hole was measured.",
+          "observing": "Its high surface brightness takes medium to high power."
+        }
+      }
+    },
+    {
+      "id": "NGC3242",
+      "aliases": ["C59"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座的木星之魂星雲，大小看起來像行星的圓盤。",
+          "observing": "小望遠鏡中是明亮的藍綠色橢圓。"
+        },
+        "en": {
+          "summary": "The Ghost of Jupiter in Hydra, a disc resembling a planet in apparent size.",
+          "observing": "A small telescope shows a bright blue-green oval."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "具明顯內環與外暈的高表面亮度行星狀星雲。",
+          "observing": "高倍搭配 O III 濾鏡可見眼狀內部結構。"
+        },
+        "en": {
+          "summary": "A high-surface-brightness planetary nebula with a distinct inner ring and outer halo.",
+          "observing": "High power with an O III filter shows an eye-like interior."
+        }
+      }
+    },
+    {
+      "id": "NGC4038",
+      "aliases": ["C60"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "烏鴉座的觸鬚星系之一，是兩個正在碰撞的星系。",
+          "observing": "望遠鏡中看到心形般的模糊光斑。"
+        },
+        "en": {
+          "summary": "Half of the Antennae in Corvus, a pair of colliding galaxies.",
+          "observing": "A telescope shows a hazy, somewhat heart-shaped glow."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "併合中的星系，觸發大量超級星團形成。",
+          "observing": "20 公分以上可分辨兩個本體；長潮汐尾需深曝光。"
+        },
+        "en": {
+          "summary": "A merging galaxy where the collision has triggered many super star clusters.",
+          "observing": "From 200 mm the two bodies separate. The long tidal tails need deep exposures."
+        }
+      }
+    },
+    {
+      "id": "NGC4039",
+      "aliases": ["C61"],
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "觸鬚星系的另一半，和 NGC 4038 緊貼在一起。",
+          "observing": "與伴星系同框觀看，低中倍即可。"
+        },
+        "en": {
+          "summary": "The other half of the Antennae, pressed against NGC 4038.",
+          "observing": "View both together at low to medium power."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "碰撞系統中南側的星系盤，兩核心之間有強烈塵埃與恆星形成。",
+          "observing": "大口徑可見交界暗區。"
+        },
+        "en": {
+          "summary": "The southern disc of the collision, with heavy dust and star formation between the two nuclei.",
+          "observing": "Large apertures show the dark zone where they meet."
+        }
+      }
+    },
+    {
+      "id": "NGC6633",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座中雙筒容易看到的疏散星團。",
+          "observing": "雙筒可見一條斜斜的星帶。"
+        },
+        "en": {
+          "summary": "An open cluster in Ophiuchus that binoculars show easily.",
+          "observing": "Binoculars show a slanting band of stars."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡約六億年、距離約一千三百光年的疏散星團。",
+          "observing": "低倍寬視野，可與 IC 4756 在雙筒中前後巡覽。"
+        },
+        "en": {
+          "summary": "An open cluster about 600 million years old and some 1,300 light-years away.",
+          "observing": "Use a wide low-power field, and hop between it and IC 4756 in binoculars."
+        }
+      }
+    },
+    {
+      "id": "NGC6871",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座中銀河裡的年輕星團。",
+          "observing": "低倍可見幾對亮星排成一列。"
+        },
+        "en": {
+          "summary": "A young cluster set in the Milky Way in Cygnus.",
+          "observing": "Low power shows several pairs of bright stars in a row."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "Cyg OB3 星協中的年輕稀疏星團，附近有沃夫-瑞葉星。",
+          "observing": "適合用光柵同時比較高溫星的光譜。"
+        },
+        "en": {
+          "summary": "A sparse young cluster in the Cyg OB3 association with Wolf-Rayet stars nearby.",
+          "observing": "It is a good field for comparing hot-star spectra with a grating."
+        }
+      }
+    },
+    {
+      "id": "IC4665",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "蛇夫座中範圍大的亮星團。",
+          "observing": "雙筒觀賞最合適，望遠鏡反而容易看不出是星團。"
+        },
+        "en": {
+          "summary": "A large bright cluster in Ophiuchus.",
+          "observing": "Binoculars suit it best; a telescope tends to lose the sense of a cluster."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "僅數千萬年的年輕稀疏星團。",
+          "observing": "用寬視野觀察；亮成員多為 B 型星。"
+        },
+        "en": {
+          "summary": "A young, sparse cluster only a few tens of millions of years old.",
+          "observing": "Use a wide field; the bright members are mostly B-type stars."
+        }
+      }
+    },
+    {
+      "id": "IC4756",
+      "kind": "dso",
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蛇座尾部的大型疏散星團。",
+          "observing": "雙筒中是一大片均勻的星點，暗空下肉眼可察覺。"
+        },
+        "en": {
+          "summary": "A large open cluster in the tail region of Serpens.",
+          "observing": "Binoculars show a wide spread of stars, and dark skies reveal it to the eye."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年齡約十億年的鄰近疏散星團。",
+          "observing": "寬視野低倍，成員分布超過半度。"
+        },
+        "en": {
+          "summary": "A nearby open cluster about a billion years old.",
+          "observing": "Use a wide field at low power, as its members span more than half a degree."
         }
       }
     }

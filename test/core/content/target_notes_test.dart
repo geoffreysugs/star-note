@@ -77,6 +77,47 @@ void main() {
       expect(problems, isEmpty);
     });
 
+    test(
+      'covers every non-Messier Caldwell object and bright NGC/IC targets',
+      () async {
+        final Map<String, Object?> dsoRoot = jsonDecode(
+          await File('assets/data/dso.json').readAsString(),
+        ) as Map<String, Object?>;
+        final Map<String, int> caldwell = <String, int>{
+          for (final Object? item in dsoRoot['objects']! as List<Object?>)
+            if (item case {'id': final String id, 'c': final int c}
+                when !item.containsKey('m'))
+              id: c,
+        };
+        expect(caldwell, hasLength(109));
+
+        for (final MapEntry<String, int> e in caldwell.entries) {
+          final TargetNote? note = library.lookup(
+            id: e.key,
+            designation: 'C${e.value}',
+          );
+          expect(note?.id, e.key, reason: 'missing note for C${e.value}');
+          expect(library.byId('C${e.value}'), same(note));
+        }
+        for (final String id in <String>[
+          'NGC0884',
+          'NGC1499',
+          'NGC1981',
+          'NGC2264',
+          'NGC6633',
+          'IC4665',
+          'IC4756',
+          'NGC0292',
+          'ESO056-115',
+        ]) {
+          expect(library.byId(id)?.kind, TargetNoteKind.dso, reason: id);
+        }
+        for (final TargetNote note in library.byKind(TargetNoteKind.dso)) {
+          expect(dsoIds, contains(note.id));
+        }
+      },
+    );
+
     test('covers all 7 OBAFGKM spectral classes with multiple representative stars and resolves aliases', () {
       final Map<SpectralClass, int> classCounts = <SpectralClass, int>{
         for (final SpectralClass c in SpectralClass.values) c: 0,

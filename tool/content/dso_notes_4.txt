@@ -1,0 +1,180 @@
+@C009
+仙王座的洞穴星雲，是一大片很淡的發光氣體與暗塵。
+目視非常困難，主要是攝影目標。
+The Cave Nebula in Cepheus, a broad, faint mix of glowing gas and dark dust.
+It is very hard to see by eye and is mainly a photographic target.
+恆星形成區 Sh2-155，暗塵形成像洞口的弧形邊界。
+Hα 攝影可清楚呈現亮緣；目視僅能在大口徑與極暗天空下嘗試。
+The star-forming region Sh2-155, where dark dust shapes an arc like a cave mouth.
+H-alpha imaging shows the bright rim well. Visual attempts need a large aperture and a very dark sky.
+@NGC4236
+天龍座中接近側面的暗淡星系。
+面積大而光很分散，需要非常暗的天空。
+A dim, nearly edge-on galaxy in Draco.
+Its light is spread over a large area and calls for a very dark sky.
+屬於 M81 星系群的晚型棒旋星系，表面亮度低。
+20 公分以上低倍可辨長條輪廓。
+A late-type barred spiral of the M81 group with low surface brightness.
+From 200 mm at low power its long outline can be made out.
+@NGC4449
+獵犬座中形狀不規則的小星系。
+小望遠鏡中是一塊略呈長方形的亮斑。
+A small irregular galaxy in Canes Venatici.
+A small telescope shows a somewhat rectangular bright patch.
+星暴型矮星系，性質類似麥哲倫雲但恆星形成更劇烈。
+大口徑可辨多個亮結，攝影中呈現藍色星團與 Hα 區。
+A starburst dwarf galaxy, comparable to the Magellanic Clouds but forming stars more vigorously.
+Large apertures show several knots; images reveal blue clusters and HII regions.
+@NGC4244
+獵犬座中很細長的側向星系，有銀針星系之稱。
+暗空下看到一道細細的微光。
+A very slender edge-on galaxy in Canes Venatici, called the Silver Needle.
+Under dark skies it is a thin faint line.
+核球不明顯的側向螺旋星系，是研究薄盤結構的好例子。
+15 公分以上中低倍；攝影可解析盤中亮結。
+An edge-on spiral with little bulge, a good example of a thin disc.
+View at low to medium power from 150 mm. Images resolve knots along the disc.
+@NGC5005
+獵犬座中偏亮的傾斜螺旋星系。
+小望遠鏡中是橢圓形光斑，中心明亮。
+A fairly bright inclined spiral galaxy in Canes Venatici.
+A small telescope shows an oval glow with a bright centre.
+核心活躍、盤面塵埃緊密纏繞的螺旋星系。
+大口徑可見偏一側的塵埃帶。
+A spiral with an active nucleus and tightly wound dust lanes.
+Large apertures show the dust lane offset to one side.
+@NGC4631
+獵犬座的鯨魚星系，側面朝向我們，外形像一頭鯨。
+小望遠鏡可見長條光帶，旁邊有一個小伴星系。
+The Whale Galaxy in Canes Venatici, seen edge-on and shaped like a whale.
+A small telescope shows a long streak with a small companion beside it.
+受伴星系擾動的側向星暴星系，盤面上下有氣體暈。
+20 公分以上可見斑駁與不對稱；同視野附近還有 NGC 4656。
+An edge-on starburst disturbed by its companion, with a gaseous halo above and below.
+From 200 mm mottling and asymmetry appear. NGC 4656 lies nearby.
+@NGC4889
+后髮座星系團裡最亮的星系之一。
+只是一個很小的模糊光點，需要中大口徑。
+One of the brightest galaxies in the Coma Cluster.
+It is a small fuzzy spot and needs a medium to large aperture.
+距離約三億光年的超大橢圓星系，中心黑洞質量極大。
+視野內可同時找到 NGC 4874 與許多團成員。
+A giant elliptical about 300 million light-years away with an extremely massive central black hole.
+NGC 4874 and many cluster members share the field.
+@NGC4559
+后髮座中傾斜的螺旋星系。
+望遠鏡中是橢圓形的柔和光斑。
+An inclined spiral galaxy in Coma Berenices.
+A telescope shows a soft oval glow.
+旋臂結構鬆散、恆星形成區散布的中間型螺旋。
+20 公分以上可見不均勻亮度，南端有數顆前景星。
+An intermediate spiral with loose arms dotted with star-forming regions.
+From 200 mm the brightness looks uneven, with foreground stars near the southern end.
+@NGC4565
+后髮座的針狀星系，是很有名的側向星系。
+暗空下看到一條細長光帶，中央略微鼓起。
+The Needle Galaxy in Coma Berenices, a well-known edge-on galaxy.
+Under dark skies it is a long thin streak with a slight central bulge.
+距離約四千萬光年的側向螺旋，中央塵埃帶清晰。
+15 公分以上可辨塵埃帶；長焦攝影表現極佳。
+An edge-on spiral about 40 million light-years away with a well-marked central dust lane.
+The lane shows from about 150 mm, and it is superb in long-focus images.
+@NGC3626
+獅子座中較小的螺旋星系。
+望遠鏡中是一個小橢圓光斑，中心較亮。
+A small spiral galaxy in Leo.
+A telescope shows a little oval glow with a brighter centre.
+氣體旋轉方向與恆星盤相反的透鏡狀旋渦星系。
+20 公分以上可辨核心與淡暈；外觀平滑少結構。
+A lenticular-like spiral whose gas rotates opposite to its stars.
+From 200 mm the core and weak halo show; it looks smooth with little structure.
+@NGC5248
+牧夫座中傾斜的螺旋星系。
+望遠鏡中是橢圓微光。
+An inclined spiral galaxy in Boötes.
+A telescope shows a faint oval.
+擁有核心恆星形成環與兩條明顯大旋臂的星系。
+25 公分以上可隱約分辨旋臂起伏。
+A galaxy with a circumnuclear star-forming ring and two prominent arms.
+From 250 mm the arms are hinted at as unevenness.
+@NGC4697
+室女座中的橢圓星系。
+望遠鏡中是均勻的橢圓光斑，越往中心越亮。
+An elliptical galaxy in Virgo.
+A telescope shows a smooth oval that brightens toward the centre.
+扁橢圓星系，周圍球狀星團與 X 射線雙星研究豐富。
+目視結構單一，可比較不同倍率下暈的範圍。
+A flattened elliptical well studied for its globular clusters and X-ray binaries.
+It is visually featureless; compare how far the halo extends at different powers.
+@NGC3115
+六分儀座的紡錘星系，外形兩端尖尖的。
+小望遠鏡中是明亮的梭形光斑。
+The Spindle Galaxy in Sextans, pointed at both ends.
+A small telescope shows a bright lens-shaped glow.
+側向透鏡狀星系，中心超大質量黑洞是早期測得的例子之一。
+表面亮度高，可用中高倍。
+An edge-on lenticular and one of the early cases where a supermassive central black hole was measured.
+Its high surface brightness takes medium to high power.
+@NGC3242
+長蛇座的木星之魂星雲，大小看起來像行星的圓盤。
+小望遠鏡中是明亮的藍綠色橢圓。
+The Ghost of Jupiter in Hydra, a disc resembling a planet in apparent size.
+A small telescope shows a bright blue-green oval.
+具明顯內環與外暈的高表面亮度行星狀星雲。
+高倍搭配 O III 濾鏡可見眼狀內部結構。
+A high-surface-brightness planetary nebula with a distinct inner ring and outer halo.
+High power with an O III filter shows an eye-like interior.
+@NGC4038
+烏鴉座的觸鬚星系之一，是兩個正在碰撞的星系。
+望遠鏡中看到心形般的模糊光斑。
+Half of the Antennae in Corvus, a pair of colliding galaxies.
+A telescope shows a hazy, somewhat heart-shaped glow.
+併合中的星系，觸發大量超級星團形成。
+20 公分以上可分辨兩個本體；長潮汐尾需深曝光。
+A merging galaxy where the collision has triggered many super star clusters.
+From 200 mm the two bodies separate. The long tidal tails need deep exposures.
+@NGC4039
+觸鬚星系的另一半，和 NGC 4038 緊貼在一起。
+與伴星系同框觀看，低中倍即可。
+The other half of the Antennae, pressed against NGC 4038.
+View both together at low to medium power.
+碰撞系統中南側的星系盤，兩核心之間有強烈塵埃與恆星形成。
+大口徑可見交界暗區。
+The southern disc of the collision, with heavy dust and star formation between the two nuclei.
+Large apertures show the dark zone where they meet.
+@NGC6633
+蛇夫座中雙筒容易看到的疏散星團。
+雙筒可見一條斜斜的星帶。
+An open cluster in Ophiuchus that binoculars show easily.
+Binoculars show a slanting band of stars.
+年齡約六億年、距離約一千三百光年的疏散星團。
+低倍寬視野，可與 IC 4756 在雙筒中前後巡覽。
+An open cluster about 600 million years old and some 1,300 light-years away.
+Use a wide low-power field, and hop between it and IC 4756 in binoculars.
+@NGC6871
+天鵝座中銀河裡的年輕星團。
+低倍可見幾對亮星排成一列。
+A young cluster set in the Milky Way in Cygnus.
+Low power shows several pairs of bright stars in a row.
+Cyg OB3 星協中的年輕稀疏星團，附近有沃夫-瑞葉星。
+適合用光柵同時比較高溫星的光譜。
+A sparse young cluster in the Cyg OB3 association with Wolf-Rayet stars nearby.
+It is a good field for comparing hot-star spectra with a grating.
+@IC4665
+蛇夫座中範圍大的亮星團。
+雙筒觀賞最合適，望遠鏡反而容易看不出是星團。
+A large bright cluster in Ophiuchus.
+Binoculars suit it best; a telescope tends to lose the sense of a cluster.
+僅數千萬年的年輕稀疏星團。
+用寬視野觀察；亮成員多為 B 型星。
+A young, sparse cluster only a few tens of millions of years old.
+Use a wide field; the bright members are mostly B-type stars.
+@IC4756
+巨蛇座尾部的大型疏散星團。
+雙筒中是一大片均勻的星點，暗空下肉眼可察覺。
+A large open cluster in the tail region of Serpens.
+Binoculars show a wide spread of stars, and dark skies reveal it to the eye.
+年齡約十億年的鄰近疏散星團。
+寬視野低倍，成員分布超過半度。
+A nearby open cluster about a billion years old.
+Use a wide field at low power, as its members span more than half a degree.

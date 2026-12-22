@@ -1,0 +1,306 @@
+@IC2391
+船帆座中圍繞 ο Vel 的明亮星團。
+肉眼即可看見，雙筒觀賞最合適。
+A bright cluster around omicron Velorum.
+It shows to the naked eye and is best in binoculars.
+僅約五千萬年的鄰近年輕星團，距離約五百光年。
+廣角低倍；亮星多，攝影需短曝光。
+A nearby young cluster about 50 million years old and some 500 light-years away.
+Use a wide field. With so many bright stars, keep exposures short.
+@NGC3132
+船帆座的八裂星雲，是明亮的行星狀星雲。
+望遠鏡中看到橢圓小盤，中央有一顆清楚的星。
+The Eight-Burst Nebula in Vela, a bright planetary nebula.
+A telescope shows a small oval disc with a clear star at the centre.
+多重交疊環狀結構的行星狀星雲，可見中央星其實是伴星，真正的前身星很暗。
+高倍搭配 O III 濾鏡可見內部明暗。
+A planetary nebula with overlapping loops; the obvious central star is a companion, while the true progenitor is very faint.
+High power with an O III filter shows internal shading.
+@NGC3201
+船帆座中較鬆散的球狀星團。
+小望遠鏡中是一團柔和的圓光，邊緣可見顆粒。
+A rather loose globular cluster in Vela.
+A small telescope shows a soft round glow with a grainy edge.
+逆行軌道的球狀星團，受星際消光而偏紅，曾偵測到恆星質量黑洞伴星。
+15 公分以上解析良好。
+A globular cluster on a retrograde orbit, reddened by dust, in which stellar-mass black hole companions have been detected.
+It resolves well from 150 mm.
+@NGC3372
+船底座大星雲，是南天最壯觀的發光氣體雲之一。
+肉眼可見，雙筒和望遠鏡中暗帶把它分成數塊。
+The Carina Nebula, one of the grandest gas clouds in the southern sky.
+It is visible to the naked eye; optics show dark lanes dividing it into sections.
+巨型 HII 區，內含劇烈變光的大質量恆星 η Car 與鑰匙孔星雲。
+UHC 濾鏡提升層次；高倍看 η Car 周圍的侏儒星雲。
+A giant HII region containing the eruptive massive star eta Carinae and the Keyhole Nebula.
+A UHC filter adds depth. Use high power on the Homunculus around eta Car.
+@NGC3532
+船底座的許願井星團，星點又多又亮。
+肉眼可見，雙筒中像灑滿硬幣的井底。
+The Wishing Well Cluster in Carina, rich in bright stars.
+It is visible by eye and in binoculars looks like coins scattered in a well.
+約三、四億年的大型疏散星團，橢圓外形明顯。
+低倍廣角；橙色巨星與藍白星對比鮮明。
+A large open cluster a few hundred million years old with a distinctly elongated shape.
+View at low power; orange giants contrast with blue-white stars.
+@IC2602
+南天昴星團，圍繞船底座 θ 星的明亮星群。
+肉眼和雙筒都很適合。
+The Southern Pleiades, a bright group around theta Carinae.
+It suits both the naked eye and binoculars.
+年輕的鄰近星團，距離約五百光年，最亮星為高溫 B 型星。
+需要兩度以上視野才能納入整體。
+A young nearby cluster about 500 light-years away, led by a hot B-type star.
+A field of two degrees or more is needed to take it all in.
+@IC2944
+半人馬座 λ 周圍的星雲與星團。
+星團容易看，星雲需要暗空和濾鏡。
+The nebula and cluster around lambda Centauri.
+The cluster is easy; the nebula needs a dark sky and a filter.
+以 Thackeray 球狀體聞名的 HII 區，又稱走雞星雲。
+Hα 攝影可記錄輪廓；長焦下暗球體清晰。
+An HII region known for Thackeray's globules, also called the Running Chicken Nebula.
+H-alpha imaging traces its outline, and long focal lengths show the dark globules.
+@NGC3766
+半人馬座的珍珠星團。
+雙筒可見一小團星，望遠鏡中星色好看。
+The Pearl Cluster in Centaurus.
+Binoculars show a small clump and a telescope brings out attractive colours.
+年輕星團，含多顆快速自轉的 B 型與 Be 型星。
+中倍觀察；兩顆紅超巨星與藍星對比明顯。
+A young cluster containing many rapidly rotating B and Be stars.
+At medium power its red supergiants stand out against the blue stars.
+@NGC3195
+蝘蜓座的行星狀星雲，位置非常偏南。
+望遠鏡中是一個暗淡的小圓盤。
+A planetary nebula in Chamaeleon, far to the south.
+A telescope shows a dim little disc.
+考德威爾目錄中最靠近南天極的行星狀星雲。
+15 公分以上加 O III 濾鏡較易確認。
+The southernmost planetary nebula in the Caldwell catalogue.
+It is easier to confirm from 150 mm with an O III filter.
+@NGC4372
+蒼蠅座中表面亮度低的球狀星團。
+需要望遠鏡和暗空，像一片均勻的淡光。
+A low-surface-brightness globular cluster in Musca.
+It needs a telescope and a dark sky and appears as an even faint glow.
+受暗星雲遮掩的鬆散球狀星團，旁有亮前景星。
+避開亮星眩光，中倍觀察解析外圍。
+A loose globular veiled by dark clouds, with a bright foreground star beside it.
+Keep the star out of the field and resolve the outskirts at medium power.
+@NGC4833
+蒼蠅座中的古老球狀星團。
+小望遠鏡中是明亮的圓斑。
+A globular cluster in Musca.
+A small telescope shows a bright round patch.
+距離約兩萬光年、受塵埃變紅的古老球狀星團。
+15 公分以上可解析大部分外圍。
+An old globular about 20,000 light-years away, reddened by dust.
+From 150 mm much of the outer region resolves.
+@NGC4609
+南十字座旁、疊在煤袋暗雲邊緣的小星團。
+小望遠鏡中是一小撮星。
+A small cluster beside the Southern Cross, seen against the edge of the Coalsack.
+A small telescope shows a little knot of stars.
+煤袋背後更遠處的疏散星團，因暗雲消光而不顯眼。
+中倍觀察；廣角攝影可同框暗星雲。
+An open cluster lying well behind the Coalsack and dimmed by it.
+Use medium power, or frame it with the dark nebula in a wide image.
+@C099
+南十字座旁的煤袋暗星雲，是銀河中一塊明顯的黑影。
+只用肉眼最好，需要能清楚看到銀河的暗空。
+The Coalsack beside the Southern Cross, a striking dark patch in the Milky Way.
+Use the naked eye alone, from a site where the Milky Way is clear.
+距離約六百光年的鄰近暗分子雲，遮擋背後的恆星光。
+廣角長曝光可呈現內部濃淡層次。
+A nearby dark molecular cloud roughly 600 light-years away that blocks the stars behind it.
+Wide-field long exposures show its uneven density.
+@NGC4755
+南十字座的寶盒星團，裡面的星色彩各異。
+小望遠鏡就能看到藍白星中夾著一顆紅星。
+The Jewel Box in Crux, a cluster of variously coloured stars.
+A small telescope shows a red star among the blue-white ones.
+僅約千餘萬年的年輕星團，含藍超巨星與紅超巨星。
+中高倍凸顯星色；避免過曝才能保留顏色。
+A cluster only about 14 million years old with both blue and red supergiants.
+Medium to high power stresses the colours. Avoid overexposure to keep them.
+@NGC4945
+半人馬座中側面朝向的大型星系。
+暗空下看到一條細長微光。
+A large galaxy in Centaurus seen nearly edge-on.
+Under dark skies it is a long thin glow.
+具活躍核心與星暴的鄰近星系，塵埃消光強。
+大口徑可見斑駁；攝影呈現暗斑與粉紅 Hα 區。
+A nearby galaxy with an active nucleus and starburst, heavily obscured by dust.
+Large apertures show mottling; images reveal dark patches and pink HII regions.
+@NGC5128
+半人馬座 A，中間橫著一條粗暗帶的特殊星系。
+雙筒可見圓形微光，望遠鏡中暗帶清楚。
+Centaurus A, a peculiar galaxy crossed by a broad dark lane.
+Binoculars show a round glow and a telescope shows the lane.
+併合產物的強電波星系，距離約一千兩百萬光年。
+20 公分以上可見帶中細節；深曝光能拍出外圍殼層。
+A strong radio galaxy produced by a merger, about 12 million light-years away.
+From 200 mm detail in the lane appears, and deep exposures show outer shells.
+@NGC5139
+半人馬座 ω，是全天最亮最大的球狀星團。
+肉眼可見一團模糊的星，望遠鏡中是無數星點。
+Omega Centauri, the brightest and largest globular cluster in the sky.
+It is a fuzzy star to the eye and a mass of countless stars in a telescope.
+含多重恆星族群，常被認為是被銀河系併吞的矮星系核心。
+低中倍保有整體感；多數中等口徑即可解析到中心。
+It has several stellar populations and is often thought to be the core of a dwarf galaxy absorbed by the Milky Way.
+Low to medium power keeps the whole in view; moderate apertures resolve it to the centre.
+@NGC5286
+半人馬座中靠著一顆亮前景星的球狀星團。
+小望遠鏡中是亮星旁的一小團光。
+A globular cluster in Centaurus next to a bright foreground star.
+A small telescope shows a small glow beside the star.
+受消光影響的緊密球狀星團，前景為 M Cen。
+高倍可降低亮星干擾並解析邊緣。
+A compact globular dimmed by dust, with the star M Centauri in front.
+High power reduces the glare and resolves the edges.
+@NGC5694
+長蛇座中遙遠的球狀星團。
+看起來是一個小而淡的圓點。
+A remote globular cluster in Hydra.
+It looks like a small faint dot.
+距離超過十萬光年的外暈球狀星團。
+目視難以解析，攝影長焦才能顯出暈的範圍。
+An outer-halo globular more than 100,000 light-years away.
+It does not resolve visually; long-focus images show the extent of its halo.
+@NGC5823
+圓規座中的小型疏散星團。
+小望遠鏡中是一片均勻的細星。
+An open cluster in Circinus.
+A small telescope shows an even scatter of faint stars.
+跨在圓規座與豺狼座交界的中年疏散星團。
+15 公分以上中倍較能與銀河背景區分。
+An intermediate-age open cluster on the border of Circinus and Lupus.
+Medium power from 150 mm separates it from the Milky Way field.
+@NGC6025
+南三角座中雙筒容易找到的星團。
+雙筒可見幾顆亮星排成一列。
+A cluster in Triangulum Australe that binoculars find easily.
+Binoculars show several stars in a short line.
+年齡約一億年的疏散星團，含亮 Be 型星。
+低倍即可；是光柵觀察發射線的入門目標。
+An open cluster about 100 million years old that includes a bright Be star.
+Low power is enough, and it is a starter field for spotting emission lines with a grating.
+@NGC6087
+矩尺座 S 星團，中心是一顆亮的變星。
+雙筒可見中央亮星與周圍星鏈。
+The S Normae Cluster, centred on a bright variable star.
+Binoculars show the central star with chains around it.
+中心的造父變星 S Nor 使本團成為週光關係的校準點。
+可對 S Nor 做長期亮度估計，週期約九天多。
+The Cepheid S Normae at its heart makes this cluster a calibrator of the period-luminosity relation.
+You can follow S Nor, which varies with a period of a little under ten days.
+@NGC6101
+天燕座中鬆散的球狀星團。
+需要望遠鏡，像一片淡淡的圓光。
+A loose globular cluster in Apus.
+It needs a telescope and looks like a faint round glow.
+質量分層程度異常低的外暈球狀星團。
+20 公分以上才易解析成員。
+An outer-halo globular with unusually little mass segregation.
+Members resolve readily only from about 200 mm.
+@NGC6124
+天蠍座中容易觀賞的疏散星團。
+雙筒可見一團顆粒狀的光。
+An easy open cluster in Scorpius.
+Binoculars show a grainy patch of light.
+約一億多年的疏散星團，受消光影響偏紅。
+低中倍解析良好，注意幾顆橙色巨星。
+An open cluster somewhat over 100 million years old, reddened by dust.
+It resolves well at low to medium power; note the orange giants.
+@NGC6193
+天壇座中圍繞高溫恆星的年輕星團。
+雙筒可見以兩顆星為中心的小群。
+A young cluster in Ara around hot stars.
+Binoculars show a small group centred on a close pair of stars.
+Ara OB1 星協核心，電離鄰近的 NGC 6188 星雲。
+寬視野窄頻攝影可同時呈現星團與雲牆。
+The core of the Ara OB1 association, ionising the neighbouring nebula NGC 6188.
+A wide narrowband frame shows both the cluster and the cloud wall.
+@NGC6231
+天蠍座尾部明亮的年輕星團。
+雙筒中像一小撮鑽石，與周圍星鏈很好看。
+A brilliant young cluster near the tail of Scorpius.
+It looks like a pinch of diamonds in binoculars, with attractive star chains around.
+Sco OB1 星協的核心，含多顆 O 型與沃夫-瑞葉星。
+低倍寬視野；WR 星的寬發射線適合光柵觀察。
+The core of the Sco OB1 association, with O-type and Wolf-Rayet stars.
+Use a wide field. The broad emission lines of its WR stars reward grating work.
+@NGC6302
+天蠍座的蝴蝶星雲，是兩側張開的行星狀星雲。
+小望遠鏡中是拉長的小亮斑，高倍可看出兩翼。
+The Butterfly Nebula in Scorpius, a planetary nebula with two spreading lobes.
+A small telescope shows a short bright streak; high power hints at the wings.
+雙極行星狀星雲，中央星表面溫度極高並被塵埃環遮蔽。
+高倍與 UHC 濾鏡；攝影可拉出細長外翼。
+A bipolar planetary nebula whose extremely hot central star is hidden by a dusty torus.
+Use high power and a UHC filter. Imaging draws out the long outer wings.
+@NGC6352
+天壇座中較鬆散的球狀星團。
+望遠鏡中是淡淡的圓斑。
+A fairly loose globular cluster in Ara.
+A telescope shows a weak round patch.
+金屬量偏高的銀河系內側球狀星團。
+15 公分以上中倍可解析部分成員。
+A comparatively metal-rich globular of the inner Galaxy.
+From 150 mm at medium power some members resolve.
+@NGC6397
+天壇座中距離很近的球狀星團。
+雙筒容易看到，小望遠鏡即可分出星點。
+One of the nearest globular clusters, in Ara.
+It is easy in binoculars and a small telescope already splits out stars.
+距離約八千光年、核心塌縮的球狀星團。
+中等口徑解析至核心；星鏈結構明顯。
+A core-collapsed globular about 8,000 light-years away.
+Moderate apertures resolve it to the core and show chains of stars.
+@NGC6541
+南冕座的明亮球狀星團。
+雙筒可見，望遠鏡中邊緣有顆粒。
+A bright globular cluster in Corona Australis.
+It shows in binoculars and looks grainy at the edge in a telescope.
+貧金屬的古老球狀星團。
+15 公分以上高倍解析良好。
+An old, metal-poor globular cluster.
+It resolves well at high power from 150 mm.
+@NGC6729
+南冕座 R 星周圍會變化的小星雲。
+需要暗空和中等以上口徑，只是一小片微光。
+A small, changeable nebula around the star R Coronae Australis.
+It is just a small faint glow and needs a dark sky and a moderate aperture.
+年輕星 R CrA 照亮的變光反射星雲，位於鄰近的恆星形成暗雲中。
+長期拍攝可比較亮度分布；廣角納入周圍暗塵。
+A variable reflection nebula lit by the young star R CrA within a nearby star-forming dark cloud.
+Repeated imaging compares the changes, and a wide field includes the surrounding dust.
+@NGC6744
+孔雀座中很像銀河系的棒旋星系。
+表面亮度低，南天暗空下看到一塊橢圓微光。
+A barred spiral in Pavo that resembles the Milky Way.
+Its surface brightness is low; from a dark southern site it is an oval haze.
+距離約三千萬光年，旋臂豐富並有小型伴星系。
+攝影可清楚呈現旋臂與恆星形成區。
+About 30 million light-years away, with rich spiral arms and a small companion.
+Images show the arms and star-forming regions clearly.
+@NGC6752
+孔雀座中明亮的大型球狀星團。
+肉眼隱約可見，望遠鏡中星點非常豐富。
+A large bright globular cluster in Pavo.
+It is faintly visible to the eye and very rich in a telescope.
+距離約一萬三千光年的核心塌縮球狀星團。
+小口徑即可解析外圍；附近有一顆前景雙星。
+A core-collapsed globular about 13,000 light-years away.
+Small apertures resolve its outskirts, and a foreground double star lies nearby.
+@NGC6822
+人馬座的巴納德星系，是本星系群中的矮不規則星系。
+很淡，需要暗空、低倍和耐心。
+Barnard's Galaxy in Sagittarius, a dwarf irregular of the Local Group.
+It is very faint and calls for dark skies, low power and patience.
+距離約一百六十萬光年，含數個明顯 HII 區。
+O III 或 UHC 濾鏡可突顯北端的氣泡狀星雲。
+About 1.6 million light-years away with several distinct HII regions.
+An O III or UHC filter picks out the bubble nebulae at its northern end.
