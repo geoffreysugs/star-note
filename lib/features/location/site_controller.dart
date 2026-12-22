@@ -11,6 +11,7 @@ import '../../core/geo/place_search.dart';
 import '../../core/geo/site_store.dart';
 import '../../core/geo/time_zone_grid.dart';
 import '../../core/geo/time_zone_rules.dart';
+import 'map_layer_controller.dart';
 
 /// Holds the [SiteBook] for the app and writes every change to a
 /// [SiteStore].
@@ -230,6 +231,7 @@ class LocationScope extends InheritedWidget {
     required this.places,
     required super.child,
     this.mapTileProviderBuilder,
+    this.mapLayers,
     this.deviceLocation = const AndroidDeviceLocationService(),
   });
 
@@ -242,6 +244,9 @@ class LocationScope extends InheritedWidget {
   /// Creates a fresh [TileProvider] for each map picker; tests pass an
   /// in-memory provider so widget tests never hit the network.
   final TileProvider Function()? mapTileProviderBuilder;
+
+  /// Optional map layers (light pollution) and the remembered choice.
+  final MapLayerController? mapLayers;
 
   /// On-demand device GPS service (supported on Android only).
   final DeviceLocationService deviceLocation;
@@ -261,5 +266,6 @@ class LocationScope extends InheritedWidget {
       timeZones != oldWidget.timeZones ||
       places != oldWidget.places ||
       mapTileProviderBuilder != oldWidget.mapTileProviderBuilder ||
+      mapLayers != oldWidget.mapLayers ||
       deviceLocation != oldWidget.deviceLocation;
 }

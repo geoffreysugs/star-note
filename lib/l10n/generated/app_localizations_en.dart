@@ -6214,4 +6214,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyNoticeNetworkBodyLocal =>
       'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).';
+
+  @override
+  String get mapSkyGlowToggle => 'Light pollution layer';
+
+  @override
+  String get mapSkyGlowLegendTitle =>
+      'Bortle class: the higher, the brighter the sky';
+
+  @override
+  String get mapSkyGlowNoData => 'No data';
+
+  @override
+  String get mapSkyGlowCredit =>
+      'Light pollution: Falchi et al. (2016), CC BY-NC 4.0';
+
+  @override
+  String get mapSkyGlowFailed =>
+      'The light pollution data could not be loaded.';
 }

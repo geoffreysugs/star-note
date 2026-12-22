@@ -10754,6 +10754,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name).'**
   String get privacyNoticeNetworkBodyLocal;
+
+  /// Tooltip of the map button that shows or hides the light-pollution overlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution layer'**
+  String get mapSkyGlowToggle;
+
+  /// Heading of the light-pollution legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle class: the higher, the brighter the sky'**
+  String get mapSkyGlowLegendTitle;
+
+  /// Legend entry for areas the light-pollution grid does not cover.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get mapSkyGlowNoData;
+
+  /// Credit shown on the map while the overlay is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution: Falchi et al. (2016), CC BY-NC 4.0'**
+  String get mapSkyGlowCredit;
+
+  /// Shown when the bundled grid cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The light pollution data could not be loaded.'**
+  String get mapSkyGlowFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -22,6 +22,7 @@ import 'features/equipment/equipment_controller.dart';
 import 'features/events/minor_body_controller.dart';
 import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
+import 'features/location/map_layer_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/notify/reminder_controller.dart';
 import 'features/privacy/privacy_controller.dart';
@@ -67,6 +68,7 @@ class StarNoteApp extends StatefulWidget {
     this.timeZones,
     this.placeSearch,
     this.mapTileProviderBuilder,
+    this.mapLayerController,
     this.deviceLocation,
     this.home,
   });
@@ -156,6 +158,10 @@ class StarNoteApp extends StatefulWidget {
   /// Map tile provider factory; tests pass an in-memory provider.
   final TileProvider Function()? mapTileProviderBuilder;
 
+  /// Map picker layers; the choice is kept in memory when omitted. main.dart
+  /// passes one backed by `user.sqlite`.
+  final MapLayerController? mapLayerController;
+
   /// On-demand device GPS service; tests inject a fake.
   final DeviceLocationService? deviceLocation;
 
@@ -214,6 +220,9 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
   late final NominatimPlaceSearch _places =
       widget.placeSearch ?? NominatimPlaceSearch();
 
+  late final MapLayerController _mapLayers =
+      widget.mapLayerController ?? MapLayerController();
+
   @override
   void initState() {
     super.initState();
@@ -244,6 +253,9 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
     }
     if (widget.displayController == null) {
       _display.dispose();
+    }
+    if (widget.mapLayerController == null) {
+      _mapLayers.dispose();
     }
     if (widget.siteController == null) {
       _sites.dispose();
@@ -331,6 +343,7 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
                   timeZones: _timeZones,
                   places: _places,
                   mapTileProviderBuilder: widget.mapTileProviderBuilder,
+                  mapLayers: _mapLayers,
                   deviceLocation:
                       widget.deviceLocation ??
                       const AndroidDeviceLocationService(),

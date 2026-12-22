@@ -1770,5 +1770,10 @@
   "privacyNoticePhotosBodyLocal": "附加的照片與草圖會複製到 App 私有資料夾，不會上傳。",
   "privacyNoticeKeysTitleLocal": "API 金鑰",
   "privacyNoticeKeysBodyLocal": "若你啟用 AI 觀測導覽，你的 Anthropic API 金鑰只存在系統安全儲存區（Windows 認證管理員、Android Keystore），不會寫進設定檔與紀錄檔，只在使用導覽時傳給 api.anthropic.com。",
-  "privacyNoticeNetworkBodyLocal": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。"
+  "privacyNoticeNetworkBodyLocal": "Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。",
+  "mapSkyGlowToggle": "光害圖層",
+  "mapSkyGlowLegendTitle": "Bortle 等級：數字越大，天空越亮",
+  "mapSkyGlowNoData": "無資料",
+  "mapSkyGlowCredit": "光害資料：Falchi 等人（2016），CC BY-NC 4.0",
+  "mapSkyGlowFailed": "無法讀取光害資料。"
 }

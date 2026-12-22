@@ -34,6 +34,7 @@ import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/journal/journal_media.dart';
 import 'features/location/app_storage.dart';
+import 'features/location/map_layer_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/notify/reminder_controller.dart';
 import 'features/privacy/privacy_controller.dart';
@@ -353,6 +354,11 @@ Future<void> main() async {
       satelliteController: satellites,
       minorBodyController: minorBodies,
       timeZones: timeZones,
+      mapLayerController: MapLayerController(
+        preferences: userDb == null
+            ? MemoryPreferenceStore()
+            : DatabasePreferenceStore(userDb),
+      ),
       mapTileProviderBuilder: () =>
           OsmTilePolicy.defaultTileProvider(cacheDirectory: tileCacheDir),
     ),
