@@ -6496,4 +6496,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditFontNotoSerif => 'Chinese headings.';
+
+  @override
+  String get jupiterMoonsHeading => 'Jupiter\'s moons';
+
+  @override
+  String get jupiterTimeLabel => 'Time shown';
+
+  @override
+  String get jupiterDiagramLabel =>
+      'Diagram of Jupiter and its four large moons';
+
+  @override
+  String get jupiterOrientation =>
+      'North up, east left, as in the sky seen by eye. A telescope may flip or mirror this.';
+
+  @override
+  String get jupiterMoonIo => 'Io';
+
+  @override
+  String get jupiterMoonEuropa => 'Europa';
+
+  @override
+  String get jupiterMoonGanymede => 'Ganymede';
+
+  @override
+  String get jupiterMoonCallisto => 'Callisto';
+
+  @override
+  String jupiterMoonEast(String radii) {
+    return 'East $radii';
+  }
+
+  @override
+  String jupiterMoonWest(String radii) {
+    return 'West $radii';
+  }
+
+  @override
+  String get jupiterMoonTransit => 'In front of the disc';
+
+  @override
+  String get jupiterMoonOcculted => 'Behind the disc, hidden';
+
+  @override
+  String get jupiterMoonEclipsed => 'In Jupiter\'s shadow, dark';
+
+  @override
+  String get jupiterRadiiNote =>
+      'Distances are from Jupiter\'s centre, in Jupiter radii.';
+
+  @override
+  String get redSpotHeading => 'Great Red Spot at mid-disc';
+
+  @override
+  String redSpotTransit(int altitude) {
+    return 'Jupiter $altitude° up';
+  }
+
+  @override
+  String get redSpotNone =>
+      'No crossing between sunset and sunrise while Jupiter is above the horizon.';
+
+  @override
+  String redSpotCaveat(int longitude, String date, String drift) {
+    return 'Times are approximate and may be off by 10 minutes or more: the spot drifts. Based on System II longitude $longitude° measured on $date, drifting $drift° every 30 days. It can be seen for about 50 minutes either side.';
+  }
+
+  @override
+  String redSpotStale(String date) {
+    return 'No times shown: the spot\'s longitude in this version was measured on $date, too long before or after this night to be reliable.';
+  }
+
+  @override
+  String get saturnRingsHeading => 'Saturn\'s rings';
+
+  @override
+  String get saturnTiltLabel => 'Tilt towards us';
+
+  @override
+  String get saturnFaceLabel => 'Face shown';
+
+  @override
+  String get saturnFaceNorth => 'North face';
+
+  @override
+  String get saturnFaceSouth => 'South face';
+
+  @override
+  String get saturnEdgeOn =>
+      'Nearly edge-on: the rings show as a thin line or not at all.';
+
+  @override
+  String get moonFeaturesHeading => 'Landmarks near the terminator';
+
+  @override
+  String moonFeaturesTime(String time) {
+    return 'For $time, when the Moon is highest in the dark sky.';
+  }
+
+  @override
+  String get moonFeaturesMoonDown =>
+      'The Moon does not rise 10° above the horizon in the dark tonight.';
+
+  @override
+  String get moonFeaturesNone =>
+      'None of the listed landmarks is near the terminator tonight.';
+
+  @override
+  String moonFeatureSunrise(int altitude) {
+    return 'Sun $altitude° up there, just after local sunrise';
+  }
+
+  @override
+  String moonFeatureSunset(int altitude) {
+    return 'Sun $altitude° up there, before local sunset';
+  }
+
+  @override
+  String moonFeaturePlace(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'n': 'North part of the disc',
+      's': 'South part of the disc',
+      'e': 'East part of the disc',
+      'w': 'West part of the disc',
+      'ne': 'North-east part of the disc',
+      'nw': 'North-west part of the disc',
+      'se': 'South-east part of the disc',
+      'sw': 'South-west part of the disc',
+      'other': 'Middle of the disc',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get moonFeaturesOrientation =>
+      'Directions are as seen by eye: north up, east left. A telescope may flip or mirror them. Low Sun means long shadows.';
+
+  @override
+  String get moonFeaturesSource =>
+      'Names and coordinates: IAU/USGS Gazetteer of Planetary Nomenclature.';
 }

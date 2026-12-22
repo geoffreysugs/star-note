@@ -23,6 +23,7 @@ import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import '../starhop/star_hop_page.dart';
 import '../tutorials/target_how_to_image_panel.dart';
+import 'planet_moon_section.dart';
 import 'tonight_format.dart';
 
 /// Observatory-ledger detail sheet for a single [PlannedTarget].
@@ -217,6 +218,10 @@ class _TargetDetailBody extends StatelessWidget {
               if (target.candidate.variable != null) ...<Widget>[
                 const SizedBox(height: 20),
                 _VariableStarSection(target: target),
+              ],
+              if (PlanetMoonSection.appliesTo(target.candidate)) ...<Widget>[
+                const SizedBox(height: 20),
+                PlanetMoonSection(target: target, plan: plan),
               ],
               const SizedBox(height: 20),
               if (isAdvanced)

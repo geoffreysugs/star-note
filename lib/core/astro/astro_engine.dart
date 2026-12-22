@@ -27,7 +27,7 @@ class AstroException implements Exception {
 /// an isolate for bulk work. Times go in and come out as UTC [DateTime]s.
 abstract final class AstroEngine {
   /// Version of the native shim; bump together with sn_astro.c.
-  static const int expectedNativeVersion = 3;
+  static const int expectedNativeVersion = 4;
 
   static int get nativeVersion => snVersion();
 
@@ -571,6 +571,86 @@ abstract final class AstroEngine {
         j2000: Equatorial(out[0], out[1]),
         distanceAu: out[2],
       );
+    } finally {
+      malloc.free(out);
+    }
+  }
+
+  /// Astrometric vector (AU, J2000 equatorial) from [observer] to [body] as
+  /// seen at [time], with the one-way light time.
+  static ({Vector3 vector, Duration lightTime}) bodyVector(
+    Body body,
+    DateTime time,
+    Observer observer,
+  ) {
+    final List<double> v = _doubles(
+      'bodyVector',
+      4,
+      (Pointer<Double> out) => snBodyVector(
+        body.id,
+        utFromDateTime(time),
+        observer.latitudeDeg,
+        observer.longitudeDeg,
+        observer.elevationM,
+        out,
+      ),
+    );
+    return (
+      vector: Vector3(v[0], v[1], v[2]),
+      lightTime: Duration(
+        microseconds: (v[3] * Duration.microsecondsPerDay).round(),
+      ),
+    );
+  }
+
+  /// Heliocentric position (AU, J2000 equatorial) of [body] at [time].
+  static Vector3 helioVector(Body body, DateTime time) {
+    final List<double> v = _doubles(
+      'helioVector',
+      3,
+      (Pointer<Double> out) =>
+          snHelioVector(body.id, utFromDateTime(time), out),
+    );
+    return Vector3(v[0], v[1], v[2]);
+  }
+
+  /// IAU rotation axis of [body] at [time] (pass the light emission time).
+  static RotationAxis rotationAxis(Body body, DateTime time) {
+    final List<double> v = _doubles(
+      'rotationAxis',
+      5,
+      (Pointer<Double> out) =>
+          snRotationAxis(body.id, utFromDateTime(time), out),
+    );
+    return RotationAxis(
+      north: Vector3(v[0], v[1], v[2]),
+      spinDeg: v[3],
+      ttDays: v[4],
+    );
+  }
+
+  /// Io, Europa, Ganymede and Callisto relative to Jupiter's centre (AU,
+  /// J2000 equatorial) at [time] (pass the light emission time).
+  static List<Vector3> jupiterMoons(DateTime time) {
+    final List<double> v = _doubles(
+      'jupiterMoons',
+      12,
+      (Pointer<Double> out) => snJupiterMoons(utFromDateTime(time), out),
+    );
+    return <Vector3>[
+      for (int i = 0; i < 12; i += 3) Vector3(v[i], v[i + 1], v[i + 2]),
+    ];
+  }
+
+  static List<double> _doubles(
+    String op,
+    int count,
+    int Function(Pointer<Double> out) call,
+  ) {
+    final Pointer<Double> out = malloc<Double>(count);
+    try {
+      _check(op, call(out));
+      return List<double>.of(out.asTypedList(count));
     } finally {
       malloc.free(out);
     }

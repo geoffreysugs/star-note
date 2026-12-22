@@ -227,3 +227,34 @@ external int snBodyJ2000Astrometric(
   double elev,
   Pointer<Double> out,
 );
+
+@Native<Int32 Function(Int32, Double, Double, Double, Double, Pointer<Double>)>(
+  symbol: 'sn_body_vector',
+  isLeaf: true,
+)
+external int snBodyVector(
+  int body,
+  double ut,
+  double lat,
+  double lon,
+  double elev,
+  Pointer<Double> out,
+);
+
+@Native<Int32 Function(Int32, Double, Pointer<Double>)>(
+  symbol: 'sn_helio_vector',
+  isLeaf: true,
+)
+external int snHelioVector(int body, double ut, Pointer<Double> out);
+
+@Native<Int32 Function(Int32, Double, Pointer<Double>)>(
+  symbol: 'sn_rotation_axis',
+  isLeaf: true,
+)
+external int snRotationAxis(int body, double ut, Pointer<Double> out);
+
+@Native<Int32 Function(Double, Pointer<Double>)>(
+  symbol: 'sn_jupiter_moons',
+  isLeaf: true,
+)
+external int snJupiterMoons(double ut, Pointer<Double> out);

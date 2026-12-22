@@ -5265,9 +5265,15 @@
   "@remindersClearNewMoonSummary": {
     "description": "Summary metrics for a clear new-moon night reminder.",
     "placeholders": {
-      "cloud": { "type": "String" },
-      "moon": { "type": "String" },
-      "hours": { "type": "String" }
+      "cloud": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
     }
   },
   "remindersWeatherImprovingTitle": "Forecast clearing",
@@ -5278,15 +5284,21 @@
   "@remindersWeatherImprovingSummary": {
     "description": "Summary metrics for a weather-improving reminder.",
     "placeholders": {
-      "prev": { "type": "String" },
-      "curr": { "type": "String" }
+      "prev": {
+        "type": "String"
+      },
+      "curr": {
+        "type": "String"
+      }
     }
   },
   "remindersEventSolarEclipse": "Solar eclipse ({kind})",
   "@remindersEventSolarEclipse": {
     "description": "Title for a solar eclipse reminder.",
     "placeholders": {
-      "kind": { "type": "String" }
+      "kind": {
+        "type": "String"
+      }
     }
   },
   "remindersEventTransitMercury": "Mercury transit",
@@ -5303,46 +5315,50 @@
   },
   "remindersEventMeteorPeak": "{name} maximum",
   "@remindersEventMeteorPeak": {
-      "description": "Reminder title for a meteor shower maximum",
-      "placeholders": {
-          "name": {
-              "type": "String"
-          }
+    "description": "Reminder title for a meteor shower maximum",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
+    }
   },
   "remindersEventStationPass": "{name} pass",
   "@remindersEventStationPass": {
-      "description": "Reminder title for a space station pass",
-      "placeholders": {
-          "name": {
-              "type": "String"
-          }
+    "description": "Reminder title for a space station pass",
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
+    }
   },
   "remindersEventPassSummary": "Starts: {time} · highest {elevation}°",
   "@remindersEventPassSummary": {
-      "description": "Start time and peak altitude of a pass",
-      "placeholders": {
-          "time": {
-              "type": "String"
-          },
-          "elevation": {
-              "type": "String"
-          }
+    "description": "Start time and peak altitude of a pass",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "String"
       }
+    }
   },
   "remindersEventStartsAt": "Starts: {time}",
   "@remindersEventStartsAt": {
     "description": "Event start timestamp line in a reminder row.",
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "remindersScheduledAt": "Scheduled: {time}",
   "@remindersScheduledAt": {
     "description": "Scheduled notification time line in a reminder row.",
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "remindersEclipseKindTotal": "Total",
@@ -5369,8 +5385,12 @@
   "@remindersRuleClearNewMoonHint": {
     "description": "Threshold hint for the clear new-moon rule.",
     "placeholders": {
-      "cloud": { "type": "String" },
-      "moon": { "type": "String" }
+      "cloud": {
+        "type": "String"
+      },
+      "moon": {
+        "type": "String"
+      }
     }
   },
   "remindersRuleEventStarting": "Before astronomical events",
@@ -5381,8 +5401,12 @@
   "@remindersRuleEventStartingHint": {
     "description": "Threshold hint for the event-starting rule.",
     "placeholders": {
-      "hours": { "type": "String" },
-      "days": { "type": "String" }
+      "hours": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
     }
   },
   "remindersRuleWeatherImproving": "Forecast improving",
@@ -5393,8 +5417,12 @@
   "@remindersRuleWeatherImprovingHint": {
     "description": "Threshold hint for the weather-improving rule.",
     "placeholders": {
-      "drop": { "type": "String" },
-      "max": { "type": "String" }
+      "drop": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
     }
   },
   "remindersSolarSafetyLine": "Looking at the Sun can damage your eyes. Use only a certified front-aperture solar filter or eclipse glasses, and read the solar safety guide first.",
@@ -5541,7 +5569,9 @@
   "@aiSettingsFeedbackTestOk": {
     "description": "Feedback banner shown when the Claude API connection test succeeds.",
     "placeholders": {
-      "model": { "type": "String" }
+      "model": {
+        "type": "String"
+      }
     }
   },
   "aiSettingsFeedbackMissingKey": "Enter an API key first.",
@@ -5564,7 +5594,9 @@
   "@aiSettingsFeedbackRateLimitedRetry": {
     "description": "Feedback banner shown on HTTP 429 rate limit with a Retry-After duration in seconds.",
     "placeholders": {
-      "seconds": { "type": "String" }
+      "seconds": {
+        "type": "String"
+      }
     }
   },
   "aiSettingsFeedbackOverloaded": "Anthropic's service is temporarily busy. Try again later.",
@@ -8449,69 +8481,156 @@
     "description": "Explains where the settings are stored."
   },
   "tonightCategoryDoubleStar": "Doubles",
-  "@tonightCategoryDoubleStar": {"description": "Filter chip for double stars."},
+  "@tonightCategoryDoubleStar": {
+    "description": "Filter chip for double stars."
+  },
   "tonightCategoryVariableStar": "Variables",
-  "@tonightCategoryVariableStar": {"description": "Filter chip for variable stars."},
+  "@tonightCategoryVariableStar": {
+    "description": "Filter chip for variable stars."
+  },
   "targetTypeDoubleStar": "Double star",
-  "@targetTypeDoubleStar": {"description": "Object type label."},
+  "@targetTypeDoubleStar": {
+    "description": "Object type label."
+  },
   "targetTypeVariableStar": "Variable star",
-  "@targetTypeVariableStar": {"description": "Object type label."},
+  "@targetTypeVariableStar": {
+    "description": "Object type label."
+  },
   "targetTypeVariableEstimated": "Variable star (estimated brightness)",
-  "@targetTypeVariableEstimated": {"description": "Object type in exported lists, saying the magnitude is an estimate."},
+  "@targetTypeVariableEstimated": {
+    "description": "Object type in exported lists, saying the magnitude is an estimate."
+  },
   "targetTypeDoubleEstimated": "Double star (estimated brightness)",
-  "@targetTypeDoubleEstimated": {"description": "Object type in exported lists for a double star whose magnitude is an estimate because it also varies."},
-  "targetCardSeparation":"{value}″ apart",
-  "@targetCardSeparation": {"description": "Angular separation of a double star in a card summary.", "placeholders": {"value": {"type": "String"}}},
+  "@targetTypeDoubleEstimated": {
+    "description": "Object type in exported lists for a double star whose magnitude is an estimate because it also varies."
+  },
+  "targetCardSeparation": "{value}″ apart",
+  "@targetCardSeparation": {
+    "description": "Angular separation of a double star in a card summary.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "targetExpectDouble": "Two stars side by side. Compare their brightness and colour.",
-  "@targetExpectDouble": {"description": "What to expect from a double star."},
+  "@targetExpectDouble": {
+    "description": "What to expect from a double star."
+  },
   "targetExpectDoubleUnsplit": "This setup cannot split the pair in typical seeing, so it shows as one star.",
-  "@targetExpectDoubleUnsplit": {"description": "Shown when a double star cannot be resolved."},
+  "@targetExpectDoubleUnsplit": {
+    "description": "Shown when a double star cannot be resolved."
+  },
   "targetExpectVariable": "Compare it with nearby stars of known brightness, then look again on a later night.",
-  "@targetExpectVariable": {"description": "What to do with a variable star."},
+  "@targetExpectVariable": {
+    "description": "What to do with a variable star."
+  },
   "variableEstimateValue": "about {magnitude} (estimated)",
-  "@variableEstimateValue": {"description": "Estimated magnitude of a variable star.", "placeholders": {"magnitude": {"type": "String"}}},
+  "@variableEstimateValue": {
+    "description": "Estimated magnitude of a variable star.",
+    "placeholders": {
+      "magnitude": {
+        "type": "String"
+      }
+    }
+  },
   "variableRangeValue": "{brightest} to {faintest} mag",
-  "@variableRangeValue": {"description": "Magnitude range of a variable star.", "placeholders": {"brightest": {"type": "String"}, "faintest": {"type": "String"}}},
+  "@variableRangeValue": {
+    "description": "Magnitude range of a variable star.",
+    "placeholders": {
+      "brightest": {
+        "type": "String"
+      },
+      "faintest": {
+        "type": "String"
+      }
+    }
+  },
   "targetDetailDoubleHeading": "Double star",
-  "@targetDetailDoubleHeading": {"description": "Section heading."},
+  "@targetDetailDoubleHeading": {
+    "description": "Section heading."
+  },
   "targetDetailVariableHeading": "Variable star",
-  "@targetDetailVariableHeading": {"description": "Section heading."},
+  "@targetDetailVariableHeading": {
+    "description": "Section heading."
+  },
   "targetDetailSeparation": "Separation",
-  "@targetDetailSeparation": {"description": "Row label."},
+  "@targetDetailSeparation": {
+    "description": "Row label."
+  },
   "targetDetailPositionAngle": "Position angle (N through E)",
-  "@targetDetailPositionAngle": {"description": "Row label."},
+  "@targetDetailPositionAngle": {
+    "description": "Row label."
+  },
   "targetDetailPairMagnitudes": "Magnitudes of the two",
-  "@targetDetailPairMagnitudes": {"description": "Row label."},
+  "@targetDetailPairMagnitudes": {
+    "description": "Row label."
+  },
   "targetDetailMeasured": "Measured in",
-  "@targetDetailMeasured": {"description": "Row label for the year of the measurement."},
+  "@targetDetailMeasured": {
+    "description": "Row label for the year of the measurement."
+  },
   "targetDetailOtherPairs": "Other components",
-  "@targetDetailOtherPairs": {"description": "Row label."},
+  "@targetDetailOtherPairs": {
+    "description": "Row label."
+  },
   "targetDetailSplit": "With this setup",
-  "@targetDetailSplit": {"description": "Row label."},
+  "@targetDetailSplit": {
+    "description": "Row label."
+  },
   "targetDetailSplitYes": "Can be split",
-  "@targetDetailSplitYes": {"description": "Row value."},
+  "@targetDetailSplitYes": {
+    "description": "Row value."
+  },
   "targetDetailSplitNo": "Too close to split",
-  "@targetDetailSplitNo": {"description": "Row value."},
+  "@targetDetailSplitNo": {
+    "description": "Row value."
+  },
   "targetDetailSplitFaint": "Wide enough, but the companion is not visible tonight",
-  "@targetDetailSplitFaint": {"description": "Row value when the separation is fine but the fainter star cannot be seen."},
-  "targetDetailVariableType":"Variability type (VSX)",
-  "@targetDetailVariableType": {"description": "Row label."},
+  "@targetDetailSplitFaint": {
+    "description": "Row value when the separation is fine but the fainter star cannot be seen."
+  },
+  "targetDetailVariableType": "Variability type (VSX)",
+  "@targetDetailVariableType": {
+    "description": "Row label."
+  },
   "targetDetailPeriod": "Period",
-  "@targetDetailPeriod": {"description": "Row label."},
+  "@targetDetailPeriod": {
+    "description": "Row label."
+  },
   "targetDetailPeriodDays": "{days} days",
-  "@targetDetailPeriodDays": {"description": "Row value.", "placeholders": {"days": {"type": "String"}}},
+  "@targetDetailPeriodDays": {
+    "description": "Row value.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "targetDetailRange": "Range",
-  "@targetDetailRange": {"description": "Row label for the magnitude range."},
+  "@targetDetailRange": {
+    "description": "Row label for the magnitude range."
+  },
   "targetDetailTonight": "Tonight",
-  "@targetDetailTonight": {"description": "Row label for tonight's brightness."},
+  "@targetDetailTonight": {
+    "description": "Row label for tonight's brightness."
+  },
   "variableNoEstimate": "Cannot be estimated from the catalogue data",
-  "@variableNoEstimate": {"description": "Row value when brightness cannot be estimated."},
+  "@variableNoEstimate": {
+    "description": "Row value when brightness cannot be estimated."
+  },
   "variableEstimateCaveat": "Estimated from the catalogued period. The real brightness and eclipse times can differ a lot, so do not treat this as a forecast.",
-  "@variableEstimateCaveat": {"description": "Caveat under variable star data."},
+  "@variableEstimateCaveat": {
+    "description": "Caveat under variable star data."
+  },
   "doubleStarSource": "Data: Washington Double Star Catalog (US Naval Observatory), via CDS VizieR.",
-  "@doubleStarSource": {"description": "Data attribution."},
+  "@doubleStarSource": {
+    "description": "Data attribution."
+  },
   "variableStarSource": "Data: AAVSO International Variable Star Index (VSX), via CDS VizieR.",
-  "@variableStarSource": {"description": "Data attribution."},
+  "@variableStarSource": {
+    "description": "Data attribution."
+  },
   "privacySettingsEntryDescLocal": "Location privacy when sharing, plain-language privacy notice, and imported lists.",
   "@privacySettingsEntryDescLocal": {
     "description": "Variant of privacySettingsEntryDesc used while accounts and cloud sync are hidden."
@@ -8714,5 +8833,192 @@
   "creditFontNotoSerif": "Chinese headings.",
   "@creditFontNotoSerif": {
     "description": "Credit note."
+  },
+  "jupiterMoonsHeading": "Jupiter's moons",
+  "@jupiterMoonsHeading": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterTimeLabel": "Time shown",
+  "@jupiterTimeLabel": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterDiagramLabel": "Diagram of Jupiter and its four large moons",
+  "@jupiterDiagramLabel": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterOrientation": "North up, east left, as in the sky seen by eye. A telescope may flip or mirror this.",
+  "@jupiterOrientation": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonIo": "Io",
+  "@jupiterMoonIo": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonEuropa": "Europa",
+  "@jupiterMoonEuropa": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonGanymede": "Ganymede",
+  "@jupiterMoonGanymede": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonCallisto": "Callisto",
+  "@jupiterMoonCallisto": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonEast": "East {radii}",
+  "@jupiterMoonEast": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "radii": {
+        "type": "String"
+      }
+    }
+  },
+  "jupiterMoonWest": "West {radii}",
+  "@jupiterMoonWest": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "radii": {
+        "type": "String"
+      }
+    }
+  },
+  "jupiterMoonTransit": "In front of the disc",
+  "@jupiterMoonTransit": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonOcculted": "Behind the disc, hidden",
+  "@jupiterMoonOcculted": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterMoonEclipsed": "In Jupiter's shadow, dark",
+  "@jupiterMoonEclipsed": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "jupiterRadiiNote": "Distances are from Jupiter's centre, in Jupiter radii.",
+  "@jupiterRadiiNote": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "redSpotHeading": "Great Red Spot at mid-disc",
+  "@redSpotHeading": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "redSpotTransit": "Jupiter {altitude}° up",
+  "@redSpotTransit": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "altitude": {
+        "type": "int"
+      }
+    }
+  },
+  "redSpotNone": "No crossing between sunset and sunrise while Jupiter is above the horizon.",
+  "@redSpotNone": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "redSpotCaveat": "Times are approximate and may be off by 10 minutes or more: the spot drifts. Based on System II longitude {longitude}° measured on {date}, drifting {drift}° every 30 days. It can be seen for about 50 minutes either side.",
+  "@redSpotCaveat": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "longitude": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "drift": {
+        "type": "String"
+      }
+    }
+  },
+  "redSpotStale": "No times shown: the spot's longitude in this version was measured on {date}, too long before or after this night to be reliable.",
+  "@redSpotStale": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saturnRingsHeading": "Saturn's rings",
+  "@saturnRingsHeading": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "saturnTiltLabel": "Tilt towards us",
+  "@saturnTiltLabel": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "saturnFaceLabel": "Face shown",
+  "@saturnFaceLabel": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "saturnFaceNorth": "North face",
+  "@saturnFaceNorth": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "saturnFaceSouth": "South face",
+  "@saturnFaceSouth": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "saturnEdgeOn": "Nearly edge-on: the rings show as a thin line or not at all.",
+  "@saturnEdgeOn": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "moonFeaturesHeading": "Landmarks near the terminator",
+  "@moonFeaturesHeading": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "moonFeaturesTime": "For {time}, when the Moon is highest in the dark sky.",
+  "@moonFeaturesTime": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moonFeaturesMoonDown": "The Moon does not rise 10° above the horizon in the dark tonight.",
+  "@moonFeaturesMoonDown": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "moonFeaturesNone": "None of the listed landmarks is near the terminator tonight.",
+  "@moonFeaturesNone": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "moonFeatureSunrise": "Sun {altitude}° up there, just after local sunrise",
+  "@moonFeatureSunrise": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "altitude": {
+        "type": "int"
+      }
+    }
+  },
+  "moonFeatureSunset": "Sun {altitude}° up there, before local sunset",
+  "@moonFeatureSunset": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "altitude": {
+        "type": "int"
+      }
+    }
+  },
+  "moonFeaturePlace": "{direction, select, n{North part of the disc} s{South part of the disc} e{East part of the disc} w{West part of the disc} ne{North-east part of the disc} nw{North-west part of the disc} se{South-east part of the disc} sw{South-west part of the disc} other{Middle of the disc}}",
+  "@moonFeaturePlace": {
+    "description": "Jupiter, Saturn and Moon details on the target page.",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "moonFeaturesOrientation": "Directions are as seen by eye: north up, east left. A telescope may flip or mirror them. Low Sun means long shadows.",
+  "@moonFeaturesOrientation": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
+  },
+  "moonFeaturesSource": "Names and coordinates: IAU/USGS Gazetteer of Planetary Nomenclature.",
+  "@moonFeaturesSource": {
+    "description": "Jupiter, Saturn and Moon details on the target page."
   }
 }

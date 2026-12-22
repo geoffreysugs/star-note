@@ -6135,6 +6135,138 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creditFontNotoSerif => '中文標題字型。';
+
+  @override
+  String get jupiterMoonsHeading => '木星的衛星';
+
+  @override
+  String get jupiterTimeLabel => '顯示時間';
+
+  @override
+  String get jupiterDiagramLabel => '木星與四大衛星示意圖';
+
+  @override
+  String get jupiterOrientation => '北在上、東在左，是肉眼看天空的方向。望遠鏡裡可能上下顛倒或左右相反。';
+
+  @override
+  String get jupiterMoonIo => '木衛一';
+
+  @override
+  String get jupiterMoonEuropa => '木衛二';
+
+  @override
+  String get jupiterMoonGanymede => '木衛三';
+
+  @override
+  String get jupiterMoonCallisto => '木衛四';
+
+  @override
+  String jupiterMoonEast(String radii) {
+    return '東 $radii';
+  }
+
+  @override
+  String jupiterMoonWest(String radii) {
+    return '西 $radii';
+  }
+
+  @override
+  String get jupiterMoonTransit => '在木星盤面前方';
+
+  @override
+  String get jupiterMoonOcculted => '在木星後方，看不到';
+
+  @override
+  String get jupiterMoonEclipsed => '在木星影子裡，看不到';
+
+  @override
+  String get jupiterRadiiNote => '數字是離木星中心的距離，以木星半徑為單位。';
+
+  @override
+  String get redSpotHeading => '大紅斑經過盤面中央';
+
+  @override
+  String redSpotTransit(int altitude) {
+    return '木星高度 $altitude°';
+  }
+
+  @override
+  String get redSpotNone => '今晚日落到日出之間，木星在地平線上時大紅斑沒有經過中央。';
+
+  @override
+  String redSpotCaveat(int longitude, String date, String drift) {
+    return '時間是估計值，可能差 10 分鐘以上，因為大紅斑會漂移。依 $date 量到的系統 II 經度 $longitude°、每 30 天漂移 $drift° 推算。前後約 50 分鐘內都看得到。';
+  }
+
+  @override
+  String redSpotStale(String date) {
+    return '不列出時間：這個版本使用的大紅斑經度是 $date 量的，離這一晚太久，推算不可靠。';
+  }
+
+  @override
+  String get saturnRingsHeading => '土星環';
+
+  @override
+  String get saturnTiltLabel => '傾角';
+
+  @override
+  String get saturnFaceLabel => '看到的面';
+
+  @override
+  String get saturnFaceNorth => '北面';
+
+  @override
+  String get saturnFaceSouth => '南面';
+
+  @override
+  String get saturnEdgeOn => '幾乎是側面對著我們，土星環只剩一條細線，甚至看不到。';
+
+  @override
+  String get moonFeaturesHeading => '晨昏線附近的月面地標';
+
+  @override
+  String moonFeaturesTime(String time) {
+    return '以 $time 計算，是今晚天黑後月亮最高的時候。';
+  }
+
+  @override
+  String get moonFeaturesMoonDown => '今晚天黑時，月亮沒有升到 10° 以上。';
+
+  @override
+  String get moonFeaturesNone => '今晚清單裡的地標都不在晨昏線附近。';
+
+  @override
+  String moonFeatureSunrise(int altitude) {
+    return '當地剛日出，太陽高度 $altitude°';
+  }
+
+  @override
+  String moonFeatureSunset(int altitude) {
+    return '當地快日落，太陽高度 $altitude°';
+  }
+
+  @override
+  String moonFeaturePlace(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'n': '盤面北側',
+      's': '盤面南側',
+      'e': '盤面東側',
+      'w': '盤面西側',
+      'ne': '盤面東北',
+      'nw': '盤面西北',
+      'se': '盤面東南',
+      'sw': '盤面西南',
+      'other': '盤面中央',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get moonFeaturesOrientation =>
+      '方向以肉眼看天空為準：北在上、東在左。望遠鏡裡可能上下顛倒或左右相反。太陽越低，影子越長，越好辨認。';
+
+  @override
+  String get moonFeaturesSource => '名稱與座標：IAU/USGS 行星地名辭典。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12267,4 +12399,136 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get creditFontNotoSerif => '中文標題字型。';
+
+  @override
+  String get jupiterMoonsHeading => '木星的衛星';
+
+  @override
+  String get jupiterTimeLabel => '顯示時間';
+
+  @override
+  String get jupiterDiagramLabel => '木星與四大衛星示意圖';
+
+  @override
+  String get jupiterOrientation => '北在上、東在左，是肉眼看天空的方向。望遠鏡裡可能上下顛倒或左右相反。';
+
+  @override
+  String get jupiterMoonIo => '木衛一';
+
+  @override
+  String get jupiterMoonEuropa => '木衛二';
+
+  @override
+  String get jupiterMoonGanymede => '木衛三';
+
+  @override
+  String get jupiterMoonCallisto => '木衛四';
+
+  @override
+  String jupiterMoonEast(String radii) {
+    return '東 $radii';
+  }
+
+  @override
+  String jupiterMoonWest(String radii) {
+    return '西 $radii';
+  }
+
+  @override
+  String get jupiterMoonTransit => '在木星盤面前方';
+
+  @override
+  String get jupiterMoonOcculted => '在木星後方，看不到';
+
+  @override
+  String get jupiterMoonEclipsed => '在木星影子裡，看不到';
+
+  @override
+  String get jupiterRadiiNote => '數字是離木星中心的距離，以木星半徑為單位。';
+
+  @override
+  String get redSpotHeading => '大紅斑經過盤面中央';
+
+  @override
+  String redSpotTransit(int altitude) {
+    return '木星高度 $altitude°';
+  }
+
+  @override
+  String get redSpotNone => '今晚日落到日出之間，木星在地平線上時大紅斑沒有經過中央。';
+
+  @override
+  String redSpotCaveat(int longitude, String date, String drift) {
+    return '時間是估計值，可能差 10 分鐘以上，因為大紅斑會漂移。依 $date 量到的系統 II 經度 $longitude°、每 30 天漂移 $drift° 推算。前後約 50 分鐘內都看得到。';
+  }
+
+  @override
+  String redSpotStale(String date) {
+    return '不列出時間：這個版本使用的大紅斑經度是 $date 量的，離這一晚太久，推算不可靠。';
+  }
+
+  @override
+  String get saturnRingsHeading => '土星環';
+
+  @override
+  String get saturnTiltLabel => '傾角';
+
+  @override
+  String get saturnFaceLabel => '看到的面';
+
+  @override
+  String get saturnFaceNorth => '北面';
+
+  @override
+  String get saturnFaceSouth => '南面';
+
+  @override
+  String get saturnEdgeOn => '幾乎是側面對著我們，土星環只剩一條細線，甚至看不到。';
+
+  @override
+  String get moonFeaturesHeading => '晨昏線附近的月面地標';
+
+  @override
+  String moonFeaturesTime(String time) {
+    return '以 $time 計算，是今晚天黑後月亮最高的時候。';
+  }
+
+  @override
+  String get moonFeaturesMoonDown => '今晚天黑時，月亮沒有升到 10° 以上。';
+
+  @override
+  String get moonFeaturesNone => '今晚清單裡的地標都不在晨昏線附近。';
+
+  @override
+  String moonFeatureSunrise(int altitude) {
+    return '當地剛日出，太陽高度 $altitude°';
+  }
+
+  @override
+  String moonFeatureSunset(int altitude) {
+    return '當地快日落，太陽高度 $altitude°';
+  }
+
+  @override
+  String moonFeaturePlace(String direction) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'n': '盤面北側',
+      's': '盤面南側',
+      'e': '盤面東側',
+      'w': '盤面西側',
+      'ne': '盤面東北',
+      'nw': '盤面西北',
+      'se': '盤面東南',
+      'sw': '盤面西南',
+      'other': '盤面中央',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get moonFeaturesOrientation =>
+      '方向以肉眼看天空為準：北在上、東在左。望遠鏡裡可能上下顛倒或左右相反。太陽越低，影子越長，越好辨認。';
+
+  @override
+  String get moonFeaturesSource => '名稱與座標：IAU/USGS 行星地名辭典。';
 }
