@@ -71,6 +71,23 @@ void main() {
     }
   });
 
+  test('a companion HYG lists on its own is folded into its primary', () {
+    final Set<String> ids = <String>{
+      for (final CatalogCandidate c in candidates) c.id,
+    };
+    // Capella, Castor and Alpha Centauri with their B components.
+    expect(ids, containsAll(<String>['HYG24549', 'HYG36744', 'HYG71456']));
+    for (final String companion in <String>[
+      'HYG118360',
+      'HYG118485',
+      'HYG71453',
+    ]) {
+      expect(ids, isNot(contains(companion)));
+    }
+    expect(named('Castor').doublePairs, isNotEmpty);
+    expect(named('Rigil Kentaurus').doublePairs, isNotEmpty);
+  });
+
   test('ids are unique', () {
     final Set<String> ids = <String>{
       for (final CatalogCandidate c in candidates) c.id,

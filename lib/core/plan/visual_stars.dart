@@ -99,9 +99,11 @@ abstract final class VisualStars {
     });
   }
 
-  /// Returns [brightStars] with double and variable data attached, followed by
-  /// one new candidate for every other catalogued system.
+  /// Returns [brightStars] (companions folded into their primary) with double
+  /// and variable data attached, followed by one new candidate for every other
+  /// catalogued system.
   ///
+  /// [brightStars] must be sorted brightest first.
   /// [namingStars] only lends names and constellations to new candidates.
   static List<CatalogCandidate> merge({
     required List<CatalogCandidate> brightStars,
@@ -109,9 +111,7 @@ abstract final class VisualStars {
     required List<VariableStarRow> variables,
     List<CatalogCandidate> namingStars = const <CatalogCandidate>[],
   }) {
-    final List<CatalogCandidate> bright = List<CatalogCandidate>.of(
-      brightStars,
-    );
+    final List<CatalogCandidate> bright = _withoutCompanions(brightStars);
     final List<CatalogCandidate> added = <CatalogCandidate>[];
     final _DecIndex brightIndex = _DecIndex(bright);
     final _DecIndex nameIndex = _DecIndex(namingStars);
@@ -203,6 +203,23 @@ abstract final class VisualStars {
       );
     }
     return <CatalogCandidate>[...bright, ...added];
+  }
+
+  /// Drops every star within the match radius of a brighter one: HYG lists
+  /// bright companions such as Capella B as stars of their own, but they are
+  /// one target in the sky. [stars] must be sorted brightest first.
+  static List<CatalogCandidate> _withoutCompanions(
+    List<CatalogCandidate> stars,
+  ) {
+    final List<CatalogCandidate> kept = <CatalogCandidate>[];
+    final _DecIndex index = _DecIndex(const <CatalogCandidate>[]);
+    for (final CatalogCandidate star in stars) {
+      if (index.nearest(star.raHours!, star.decDeg!, (_) => true) == null) {
+        index.add(kept.length, star);
+        kept.add(star);
+      }
+    }
+    return kept;
   }
 
   static CatalogCandidate? _named(
