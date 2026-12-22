@@ -26,6 +26,10 @@
           "summary": "A pulsar wind nebula about 6,500 ly away powered by a 33 ms pulsar; synchrotron continuum fills the interior while outer filaments emit in [O III] and H-alpha.",
           "observing": "Apertures of 200 mm and up under dark skies hint at the faint S-shaped dark bay and mottled edge; UHC or O III filters isolate the filaments, and narrowband imaging separates the web cleanly."
         }
+      },
+      "story": {
+        "zh_TW": "中國天文學家在 1054 年記下這裡出現一顆「客星」，蟹狀星雲就是那次超新星爆發的遺跡。",
+        "en": "Chinese astronomers recorded a guest star here in 1054; the Crab Nebula is what that supernova left behind."
       }
     },
     {
@@ -78,6 +82,10 @@
           "summary": "A Class VI globular roughly 33,900 ly away, noted for hosting more than 270 RR Lyrae variable stars.",
           "observing": "Apertures of 150–200 mm at 150x–200x resolve well into the core and show curving chains of stars radiating from the halo; short sub-exposures preserve core detail in imaging."
         }
+      },
+      "story": {
+        "zh_TW": "它是梅西耶本人第一個發現的梅西耶天體，時間是 1764 年 5 月 3 日。",
+        "en": "This was the first object in the catalogue that Messier discovered himself, on 3 May 1764."
       }
     },
     {
@@ -208,6 +216,10 @@
           "summary": "A giant H II region roughly 4,100 ly away, its bright Hourglass core ionized by the O-type star Herschel 36 and laced with Bok globules and dark dust lanes.",
           "observing": "A UHC or O III filter expands the faint outer glow and sharpens the central dark rift; drop the filter at higher power to inspect the Hourglass and NGC 6530, or frame M8 and M20 together at medium focal length."
         }
+      },
+      "story": {
+        "zh_TW": "它和獵戶座大星雲是北半球中緯度肉眼能勉強看到的僅有兩個恆星形成星雲。",
+        "en": "With the Orion Nebula, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes."
       }
     },
     {
@@ -338,6 +350,10 @@
           "summary": "A Class V globular roughly 22,200 ly away and 145 ly across, holding around three hundred thousand stars.",
           "observing": "Apertures of 200 mm and up at 150x–220x reveal the three-pronged dark 'Propeller' lane in the southeastern sector; look 28 arcminutes northeast for the 11.6-magnitude spiral galaxy NGC 6207."
         }
+      },
+      "story": {
+        "zh_TW": "哈雷在 1714 年發現它，五十年後梅西耶才把它編入目錄。",
+        "en": "Edmond Halley discovered it in 1714, fifty years before Messier added it to his list."
       }
     },
     {
@@ -416,6 +432,10 @@
           "summary": "An H II region roughly 5,700 ly away illuminated by the ~2 Myr old cluster NGC 6611, housing the dense dust columns known as the Pillars of Creation.",
           "observing": "A UHC or O III filter under dark skies is essential to bring out the emission glow visually, with 250 mm apertures hinting at the central dark bay; narrowband H-alpha/O III/S II imaging resolves the dust pillars cleanly."
         }
+      },
+      "story": {
+        "zh_TW": "哈伯太空望遠鏡拍到的「創生之柱」，就在這個星雲中央。",
+        "en": "The Pillars of Creation, made famous by the Hubble Space Telescope, stand in the middle of this nebula."
       }
     },
     {
@@ -520,6 +540,10 @@
           "summary": "A composite nebula ~4,100 ly away combining a southern H II region ionized by the multiple star HN 40, dark bisecting dust lanes, and a northern reflection nebula.",
           "observing": "Apertures of 150–200 mm under dark skies trace the three dark lanes and split the central multiple star; a UHC filter sharpens the emission lobes while dimming the reflection component, so compare filtered and unfiltered views."
         }
+      },
+      "story": {
+        "zh_TW": "望遠鏡看到的暗塵帶把它分成幾瓣；史匹哲太空望遠鏡在其中找到大量可見光看不到的年輕恆星。",
+        "en": "Dark lanes split it into lobes, and the Spitzer Space Telescope found many young stars hidden inside from visible light."
       }
     },
     {
@@ -572,6 +596,10 @@
           "summary": "A nearby (~10,600 ly) Class VII globular spanning over half a degree, with brightest giants around 11th magnitude and a rare internal planetary nebula (IRAS 18333-2357).",
           "observing": "A 150–200 mm scope at 100x–180x resolves stars right across the slightly oval face; observe near culmination to minimize low-altitude atmospheric dispersion."
         }
+      },
+      "story": {
+        "zh_TW": "德國天文學家伊勒在 1665 年發現它，是最早被認出的球狀星團之一。",
+        "en": "Abraham Ihle discovered it in 1665, one of the first globular clusters ever found."
       }
     },
     {
@@ -702,6 +730,10 @@
           "summary": "A bipolar planetary nebula roughly 1,360 ly away and ~10,000 years old, shining strongly in [O III] 500.7 nm around a 13.9-magnitude white dwarf.",
           "observing": "A UHC or O III filter in 150–200 mm scopes brings out the faint lateral 'ears' that round the hourglass into an oval; 250 mm apertures at high power without a filter can hunt for the 13.9-magnitude central star."
         }
+      },
+      "story": {
+        "zh_TW": "它是第一個被發現的行星狀星雲，梅西耶在 1764 年記下。",
+        "en": "It was the first planetary nebula ever discovered, noted by Messier in 1764."
       }
     },
     {
@@ -806,6 +838,10 @@
           "summary": "An SA(s)b spiral galaxy ~2.54 million ly away spanning roughly 3 degrees, featuring a double nucleus and hundreds of globular clusters.",
           "observing": "Under dark skies, 150–200 mm apertures at low power trace two parallel dust lanes along the northwestern flank and the star cloud NGC 206; 250 mm scopes can hunt the bright outer globular G1 (Mayall II)."
         }
+      },
+      "story": {
+        "zh_TW": "波斯天文學家蘇菲在公元 964 年左右就描述過這一小片雲霧；1920 年代哈伯用其中的造父變星確認它遠在銀河系之外。",
+        "en": "The Persian astronomer al-Sufi described this small cloud around 964, and in the 1920s Edwin Hubble used its Cepheid stars to show it lies far beyond our Galaxy."
       }
     },
     {
@@ -858,6 +894,10 @@
           "summary": "An SA(s)cd spiral ~2.73 million ly away with a modest central nucleus and abundant H II regions, led by the giant star-forming complex NGC 604.",
           "observing": "Under dark skies, 200 mm apertures at low power trace the broad spiral arms and bright knots, with NGC 604 standing out cleanly at medium power or with a UHC filter."
         }
+      },
+      "story": {
+        "zh_TW": "義大利天文學家霍迪耶納可能在 1654 年以前就看到它，比梅西耶早了一百多年。",
+        "en": "Giovanni Battista Hodierna probably saw it before 1654, more than a century before Messier."
       }
     },
     {
@@ -1040,6 +1080,10 @@
           "summary": "Confirmed by Gaia astrometry as an unrelated optical pair (HD 238107 at mag 9.6 and HD 238108 at mag 10.1, separated by ~52 arcseconds).",
           "observing": "Easily split at 60x–100x with a subtle yellow-white versus pale-orange tint; a 200 mm scope can also pick up the 12.6-magnitude barred spiral NGC 4290 about 11 arcminutes west."
         }
+      },
+      "story": {
+        "zh_TW": "它其實只是兩顆方向相近、彼此無關的星；梅西耶仍把它編進了目錄。",
+        "en": "It is only two unrelated stars seen close together, yet Messier gave it a number all the same."
       }
     },
     {
@@ -1092,6 +1136,10 @@
           "summary": "A giant H II star-forming region ~1,340 ly away ionized primarily by the O6 star Theta-1 Orionis C, spanning an extreme brightness range from the Huygens core to outer loops.",
           "observing": "Low power with a UHC or O III filter traces the outer loops beyond a degree, while unfiltered high power (150x+) in steady seeing reveals the fainter E and F components of the Trapezium; HDR sub-exposures prevent core clipping in imaging."
         }
+      },
+      "story": {
+        "zh_TW": "伽利略觀測過這一帶卻沒有提到星雲；一般認為法國學者佩雷斯克在 1610 年最早記下它的雲霧。",
+        "en": "Galileo observed this area without mentioning a nebula; its cloudy form is usually credited to Peiresc in 1610."
       }
     },
     {
@@ -1144,6 +1192,10 @@
           "summary": "A nearby (~610 ly) Trumpler II2m open cluster ~600–700 Myr old sharing a similar age and space motion with the Hyades, containing several orange giants among over a thousand members.",
           "observing": "Use binoculars or a wide-field refractor at 15x–30x (2+ degree field) to capture the full span, noting the warm K-type giants and numerous wide visual pairs."
         }
+      },
+      "story": {
+        "zh_TW": "伽利略在 1609 年把望遠鏡對準它，從一團模糊光斑中分出 40 顆星。",
+        "en": "In 1609 Galileo turned his telescope on this hazy patch and counted 40 stars."
       }
     },
     {
@@ -1170,6 +1222,10 @@
           "summary": "A young (~115 Myr) Trumpler I3rn cluster ~444 ly away passing through an interstellar dust cloud that produces blue reflection nebulosity, strongest around Merope.",
           "observing": "Under transparent dark skies with clean optics, 100–200 mm scopes at low power can detect the Merope Nebula (NGC 1435) using averted vision; avoid narrowband filters, which suppress reflection continuum."
         }
+      },
+      "story": {
+        "zh_TW": "日本稱它為「昴」（Subaru），汽車品牌的六星標誌就來自這個星團。",
+        "en": "In Japan it is called Subaru, and the car maker's badge of stars comes from this cluster."
       }
     },
     {
@@ -1326,6 +1382,10 @@
           "summary": "A classic grand-design SA(s)bc spiral ~28 million ly away linked by a tidal bridge to NGC 5195, and the first galaxy whose spiral structure was sketched visually.",
           "observing": "Under dark skies, 200–250 mm scopes at 100x–160x trace both major spiral arms, inner dust lanes, and the bridge to NGC 5195; deep imaging reveals faint outer tidal plumes and abundant H II knots."
         }
+      },
+      "story": {
+        "zh_TW": "羅斯伯爵在愛爾蘭用口徑 72 吋的望遠鏡看出它的旋臂，這是第一個被看出螺旋結構的「星雲」。",
+        "en": "With his 72-inch telescope in Ireland, Lord Rosse saw its spiral arms, the first nebula known to have them."
       }
     },
     {
@@ -1482,6 +1542,10 @@
           "summary": "A barrel-shaped planetary nebula ~2,570 ly away viewed nearly pole-on, featuring high surface brightness and a ~15.3-magnitude central white dwarf.",
           "observing": "At 150x–250x in 150–200 mm scopes the oval ring shows brighter flanks, slightly pinched ends, and faint interior haze; spotting the 15.3-magnitude central star typically takes 300 mm+ apertures in steady seeing."
         }
+      },
+      "story": {
+        "zh_TW": "梅西耶在 1779 年尋找彗星時發現它；到 1800 年才有人公布看到中央那顆很暗的星。",
+        "en": "Messier found it in 1779 while hunting comets; its faint central star was not reported until around 1800."
       }
     },
     {
@@ -2106,6 +2170,10 @@
           "summary": "A grand-design SA(s)ab spiral ~11.8 million ly away anchoring the M81 Group, linked to M82 and NGC 3077 by vast neutral-hydrogen tidal streams.",
           "observing": "Frame M81 and M82 together at 40x–60x; under dark skies 200–250 mm apertures at medium power begin to trace its delicate outer spiral arms, while deep wide-field imaging can capture surrounding integrated flux nebulosity."
         }
+      },
+      "story": {
+        "zh_TW": "德國天文學家波德在 1774 年最後一天發現它，所以又稱波德星系。",
+        "en": "Johann Bode discovered it on the last day of 1774, so it is also called Bode's Galaxy."
       }
     },
     {
@@ -2132,6 +2200,10 @@
           "summary": "A prototype I0 starburst galaxy ~12 million ly away triggered by its encounter with M81, driving bipolar H-alpha superwind filaments perpendicular to its disk.",
           "observing": "At 120x–180x in 150–200 mm scopes, the dark central dust cleft and knotty bar stand out clearly; adding H-alpha data in imaging brings out the perpendicular red outflow plumes."
         }
+      },
+      "story": {
+        "zh_TW": "2014 年 1 月這個星系出現一顆 Ia 型超新星 SN 2014J。",
+        "en": "In January 2014 a Type Ia supernova, SN 2014J, appeared in this galaxy."
       }
     },
     {
@@ -2262,6 +2334,10 @@
           "summary": "A supergiant E0p elliptical ~53.5 million ly away hosting a 6.5-billion-solar-mass black hole, a ~5,000-ly relativistic jet, and over twelve thousand globular clusters.",
           "observing": "Small and medium scopes show a smooth round halo with nearby companions NGC 4478 and 4476; high-resolution long-focal-length imaging can capture the 20-arcsecond jet pointing northwest, while visual detection demands 400 mm+ apertures."
         }
+      },
+      "story": {
+        "zh_TW": "事件視界望遠鏡在 2019 年公布它中心黑洞的影像，是人類第一張黑洞照片。",
+        "en": "In 2019 the Event Horizon Telescope released an image of the black hole at its centre, the first picture of a black hole."
       }
     },
     {
@@ -2704,6 +2780,10 @@
           "summary": "A nearly edge-on SA(s)a galaxy ~31 million ly away (tilted ~84 degrees) with an unusually large bulge, nearly two thousand globular clusters, and a billion-solar-mass black hole.",
           "observing": "At 120x–200x in 150–200 mm scopes, the straight southern dust lane cleanly undercuts the taller northern bulge; star-hop east from the nearby 'Stargate' asterism in Corvus."
         }
+      },
+      "story": {
+        "zh_TW": "梅尚在 1781 年發現它；赫歇爾後來注意到橫過星系的那條暗帶。",
+        "en": "Pierre Méchain found it in 1781, and William Herschel later noticed the dark stripe across it."
       }
     },
     {
@@ -2885,6 +2965,10 @@
           "summary": "A B0IV:evar prototype Be star and hard X-ray source whose equatorial decretion disk produces strong H-alpha and H-beta emission plus variable He I 587.6 nm features.",
           "observing": "A grating at R~100 captures H-alpha and H-beta emission cleanly; slit spectroscopy at R~1000+ tracks long-term V/R double-peak ratios and disk density waves."
         }
+      },
+      "story": {
+        "zh_TW": "1866 年賽基在它的光譜中看到發射線，這是第一顆被發現有發射線的恆星。",
+        "en": "In 1866 Angelo Secchi saw bright lines in its spectrum, the first emission-line star ever found."
       }
     },
     {
@@ -2964,7 +3048,7 @@
     },
     {
       "id": "HYG30794",
-      "aliases": ["β Mon", "HR 2356"],
+      "aliases": ["β Mon", "HR 2356", "WDS06288-0702"],
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
@@ -2985,6 +3069,10 @@
           "summary": "A B3Ve shell star in a tight triple (7–10 arcsec separations) showing prominent double-peaked H-alpha and H-beta emission with deep central absorption.",
           "observing": "Slitless gratings need careful rotation to avoid blending components B and C; a slit spectrograph isolates component A cleanly to monitor V/R shifts and Fe II emission."
         }
+      },
+      "story": {
+        "zh_TW": "威廉·赫歇爾在 1781 年分出三顆星，讚嘆這是天上最美的景象之一。",
+        "en": "William Herschel split it into three in 1781 and called it one of the most beautiful sights in the heavens."
       }
     },
     {
@@ -3689,7 +3777,7 @@
     },
     {
       "id": "HYG10800",
-      "aliases": ["ο Cet", "HR 681", "Mira"],
+      "aliases": ["ο Cet", "HR 681", "Mira", "VSX9237"],
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
@@ -3710,6 +3798,10 @@
           "summary": "An M5e–M9e Mira-type AGB pulsator cooling below 3,000 K across its cycle, with cavernous TiO bands and shock-driven Balmer emission (H-delta, H-gamma, H-beta) near maximum.",
           "observing": "Multi-epoch spectra reveal TiO band deepening as the star fades; R~1000+ slit spectra isolate the narrow shock-excited Balmer emission lines rising out of the molecular troughs."
         }
+      },
+      "story": {
+        "zh_TW": "法布里丘斯在 1596 年記下它的亮度變化；赫維留斯在 1662 年替它取名 Mira，意思是奇妙的星。",
+        "en": "David Fabricius recorded its changing light in 1596, and in 1662 Hevelius named it Mira, the wonderful one."
       }
     },
     {
@@ -3735,6 +3827,10 @@
           "summary": "An M2Ib semiregular red supergiant dominated by red-shaded TiO bandheads (495.5, 544.8, 615.9, 705.4 nm) alongside Ca I 422.7 nm, Na D 589.3 nm, and H-alpha absorption.",
           "observing": "Use short exposures so the bright red continuum does not saturate; R~100 shows the textbook M-star TiO comb, while R~1000+ resolves Na D and H-alpha profile details."
         }
+      },
+      "story": {
+        "zh_TW": "2019 年底到 2020 年初它大幅變暗，哈伯望遠鏡的研究認為是拋出的物質冷卻成塵埃擋住了光。",
+        "en": "It dimmed sharply from late 2019 into early 2020; a Hubble study points to dust that formed from material the star threw out."
       }
     },
     {
@@ -3785,6 +3881,10 @@
           "summary": "An M1Ib + B2.5V binary whose visible spectrum is governed by M1 supergiant TiO bands and metallic lines, with the hot companion subtly lifting the far-violet continuum.",
           "observing": "Short exposures at R~100 cleanly record the 495–710 nm TiO heads and Na D 589.3 nm; high-SNR blue exposures hint at the faint composite UV/violet contribution from Antares B."
         }
+      },
+      "story": {
+        "zh_TW": "這顆紅超巨星常被稱為天蠍的心臟，肉眼就能看出偏紅的顏色。",
+        "en": "This red supergiant is often called the heart of the Scorpion, and its colour shows to the naked eye."
       }
     },
     {
@@ -3810,6 +3910,10 @@
           "summary": "An M5IIvar semiregular bright giant with a mag 5.4 companion 4.7 arcsec away, offering one of the clearest northern examples of deep late-M TiO band absorption.",
           "observing": "Align a slitless grating perpendicular to the 4.7-arcsec pair; comparing Mirach (M0), Betelgeuse (M2), and Rasalgethi (M5) traces the M-type temperature sequence cleanly."
         }
+      },
+      "story": {
+        "zh_TW": "它的名字 Rasalgethi 對應的亮星看似一顆，望遠鏡中能分出一大一小兩顆星。",
+        "en": "To the eye Rasalgethi is one star, yet a telescope shows a companion close beside the large red primary."
       }
     },
     {
@@ -3885,6 +3989,10 @@
           "summary": "An O9.5Ib spectroscopic binary combining weak Balmer absorption with He I 447.1/587.6 nm and He II 468.6 nm, while a fast wind partially fills H-alpha.",
           "observing": "R~100 highlights its steep blue continuum and shallow Balmer lines relative to an A0V star; R~1000+ slit spectra resolve He II 468.6/454.2 nm and narrow interstellar Na D."
         }
+      },
+      "story": {
+        "zh_TW": "它是夜空中最亮的 O 型恆星。",
+        "en": "It is the brightest O-type star in the night sky."
       }
     },
     {
@@ -3935,6 +4043,10 @@
           "summary": "A 5.73-day O9.5II eclipsing binary (~30,000 K) showing He I 447.1/587.6 nm and He II 468.6 nm absorption with relatively shallow Balmer lines.",
           "observing": "Serves as a reliable hot anchor for an OBAFGKM tour at R~100, while R~1000+ slit spectra resolve He II 468.6 nm, He I lines, and sharp interstellar Na D."
         }
+      },
+      "story": {
+        "zh_TW": "1904 年哈特曼研究它的光譜時，發現了一條不隨恆星移動的鈣吸收線，這是星際物質的第一個證據。",
+        "en": "In 1904 Johannes Hartmann found a calcium line in its spectrum that did not move with the star, the first detection of interstellar matter."
       }
     },
     {
@@ -4035,6 +4147,10 @@
           "summary": "A B8Ia blue supergiant whose low surface gravity produces remarkably narrow Balmer lines alongside He I 447.1/587.6 nm and Mg II 448.1 nm absorption.",
           "observing": "Comparing Rigel (B8Ia) side by side with main-sequence Regulus (B7V) or Vega (A0V) directly demonstrates Stark pressure broadening of the hydrogen lines."
         }
+      },
+      "story": {
+        "zh_TW": "肉眼看到的一個藍白色光點，其實至少包含四顆恆星。",
+        "en": "The single blue-white point you see is a system of at least four stars."
       }
     },
     {
@@ -4160,6 +4276,10 @@
           "summary": "A 4-arcsec B0.5IV + B1V pair near the O/B boundary where He I 447.1 and 587.6 nm are strong and Balmer troughs are relatively shallow.",
           "observing": "Orient a slitless grating perpendicular to the 4-arcsec pair or record their combined B0.5–B1 light; it pairs sharply with M4III Gacrux in the same constellation."
         }
+      },
+      "story": {
+        "zh_TW": "1685 年一位耶穌會神父觀測到它是雙星，是歷史上第二個被認出的雙星系統。",
+        "en": "A Jesuit priest saw in 1685 that it is double, only the second star system recognised as binary."
       }
     },
     {
@@ -4410,6 +4530,10 @@
           "summary": "A low-amplitude F7Ib-II classical Cepheid (3.97-day period, ~6,000 K) showing strong Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), and weakened Balmer lines.",
           "observing": "Minimal apparent motion makes it handy for testing slit alignment and guiding while sampling the metal-rich F/G transition."
         }
+      },
+      "story": {
+        "zh_TW": "威廉·赫歇爾在 1779 年 8 月用自製的反射望遠鏡發現它的伴星。",
+        "en": "William Herschel found its companion in August 1779 with a reflector he built himself."
       }
     },
     {
@@ -4460,6 +4584,10 @@
           "summary": "A G2V solar analog (~5,790 K) paired with K1V Alpha Cen B; component A displays textbook solar Ca II H/K, CH G-band (430.4 nm), Mg b (517.5 nm), Fe I (527.0 nm), and Na D (589.3 nm).",
           "observing": "A slit spectrograph cleanly separates components A and B for a direct G2V vs K1V comparison; slitless grating users should rotate dispersion perpendicular to the pair."
         }
+      },
+      "story": {
+        "zh_TW": "1689 年里肖在印度朋迪榭里觀測彗星時，發現南門二是雙星。",
+        "en": "In December 1689 Jean Richaud, watching a comet from Puducherry, noticed that Alpha Centauri is double."
       }
     },
     {
@@ -7795,6 +7923,1360 @@
         "en": {
           "summary": "A nearby open cluster about a billion years old.",
           "observing": "Use a wide field at low power, as its members span more than half a degree."
+        }
+      }
+    },
+    {
+      "id": "body:moon",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "月球背面從地球看不到。人類第一次看見它，是靠蘇聯的月球 3 號在 1959 年拍回的照片。",
+        "en": "The far side cannot be seen from Earth. People first saw it in photographs taken by the Soviet probe Luna 3 in 1959."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "地球唯一的天然衛星，直徑約 3,474 公里，大約是地球的四分之一。",
+          "observing": "肉眼就能分辨暗色的月海與明亮的高地；雙筒望遠鏡可看到大型環形山，明暗交界線附近的地形最清楚。"
+        },
+        "en": {
+          "summary": "Earth's only natural satellite, about 3,474 km across, roughly a quarter of Earth's width.",
+          "observing": "The naked eye already separates the dark maria from the bright highlands; binoculars show large craters, clearest along the line between day and night."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "潮汐鎖定使月球大致以同一面朝向地球，天平動讓地面觀測者累計可見約 59% 的月面。",
+          "observing": "低太陽高度角時陰影最長，適合以中高倍率觀察中央峰、階梯狀坑壁與月溪；滿月前後陰影短，改看輻射紋。"
+        },
+        "en": {
+          "summary": "Tidal locking keeps one face towards Earth, while libration lets an observer see about 59 percent of the surface over time.",
+          "observing": "Low Sun angles give the longest shadows for central peaks, terraced walls and rilles at medium to high power; near full Moon, look for ray systems instead."
+        }
+      }
+    },
+    {
+      "id": "body:mercury",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "水星上的一天比一年長：太陽從中午走到下一個中午要約 176 個地球日，剛好是兩個水星年。",
+        "en": "On Mercury a day outlasts a year: noon to noon takes about 176 Earth days, exactly two Mercury years."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "離太陽最近、也是最小的行星，表面布滿撞擊坑，看起來很像月球。",
+          "observing": "只在日出前或日落後的低空短暫出現，望遠鏡中是一個很小的圓面或彎月形。太陽在地平線上時不要掃視尋找。"
+        },
+        "en": {
+          "summary": "The smallest planet and the one nearest the Sun, with a cratered surface much like the Moon's.",
+          "observing": "It shows only low in twilight, as a tiny disc or crescent in a telescope. Never sweep for it while the Sun is above the horizon."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "直徑約 4,880 公里，自轉與公轉呈 3:2 共振，一個太陽日約 176 個地球日。",
+          "observing": "地面望遠鏡以相位變化為主要目標；低空大氣擾動大，紅色或紅外濾鏡有助於穩定影像。先確認太陽已完全落下。"
+        },
+        "en": {
+          "summary": "About 4,880 km across, locked in a 3:2 spin-orbit resonance that makes one solar day last about 176 Earth days.",
+          "observing": "Its changing phase is the main target from the ground; a red or infrared filter helps steady the low-altitude image. Confirm the Sun has fully set first."
+        }
+      }
+    },
+    {
+      "id": "body:venus",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "伽利略時代用望遠鏡看出金星的完整盈虧，成為推翻地心說的重要證據。",
+        "en": "Telescopes in Galileo's time revealed the phases of Venus, decisive evidence against the old Earth-centred model."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "大小和地球相近的行星，全球籠罩著厚厚的硫酸雲，是夜空中最亮的行星。",
+          "observing": "肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。"
+        },
+        "en": {
+          "summary": "A planet close to Earth in size, wrapped in thick sulfuric acid clouds, and the brightest planet in our sky.",
+          "observing": "To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "二氧化碳大氣在地表約 92 大氣壓、464°C，強烈溫室效應使它成為太陽系最熱的行星。",
+          "observing": "可見光下雲層幾乎沒有細節；紫外濾鏡攝影能記錄雲紋，視直徑隨相位大幅改變，呈細彎月時最大。"
+        },
+        "en": {
+          "summary": "A carbon dioxide atmosphere at about 92 bar and 464 °C makes it the hottest planet through a runaway greenhouse effect.",
+          "observing": "The clouds are nearly featureless in visible light; ultraviolet imaging records cloud markings, and apparent size swells greatly as the crescent thins."
+        }
+      }
+    },
+    {
+      "id": "body:mars",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "火星的兩顆小衛星火衛一和火衛二，都是美國天文學家霍爾在 1877 年發現的。",
+        "en": "Both small moons of Mars, Phobos and Deimos, were discovered by Asaph Hall in 1877."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "表面富含氧化鐵的岩石行星，因此呈現橘紅色，有稀薄的二氧化碳大氣。",
+          "observing": "肉眼是橘紅色的亮點；望遠鏡中是小圓面，距離地球較近時可看出白色極冠和暗色斑紋。"
+        },
+        "en": {
+          "summary": "A rocky planet with iron oxide across its surface, which gives it an orange-red colour, under a thin carbon dioxide atmosphere.",
+          "observing": "To the eye it is an orange-red point; a telescope shows a small disc, with a white polar cap and dark markings when Mars is near Earth."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "擁有太陽系最高的火山之一奧林帕斯山與長約 4,000 公里的水手號峽谷群。",
+          "observing": "衝前後視直徑最大，以 150 倍以上觀察大瑟提斯等反照率特徵；紅色濾鏡加強地表、藍色濾鏡突顯雲霧。"
+        },
+        "en": {
+          "summary": "Home to Olympus Mons, among the tallest volcanoes known, and the Valles Marineris canyon system some 4,000 km long.",
+          "observing": "Apparent size peaks near opposition; use 150x or more on albedo features such as Syrtis Major, a red filter for the surface and a blue one for clouds."
+        }
+      }
+    },
+    {
+      "id": "body:jupiter",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "伽利略在 1610 年用望遠鏡發現木星的四顆大衛星，顯示並非所有天體都繞著地球轉。",
+        "en": "In 1610 Galileo found Jupiter's four large moons with his telescope, showing that not everything circles the Earth."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "太陽系最大的行星，是以氫和氦為主的氣體巨行星，直徑約為地球的 11 倍。",
+          "observing": "雙筒望遠鏡可看到旁邊排成一線的四顆大衛星；小望遠鏡可看到橫向的雲帶。"
+        },
+        "en": {
+          "summary": "The largest planet, a gas giant made mostly of hydrogen and helium, about 11 times Earth's diameter.",
+          "observing": "Binoculars show up to four large moons in a line beside it; a small telescope adds the cloud belts."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "質量約為其他行星總和的 2.5 倍；大紅斑是有紀錄可追溯到 19 世紀的巨大風暴。",
+          "observing": "自轉快，細節在數十分鐘內就有明顯位移；紅斑過中央經線、衛星與衛影凌日是主要觀測事件。"
+        },
+        "en": {
+          "summary": "Its mass is about 2.5 times that of all other planets combined; the Great Red Spot is a giant storm on record since the 19th century.",
+          "observing": "It rotates quickly, so details shift within tens of minutes; watch for Red Spot transits of the central meridian and for moons and their shadows crossing the disc."
+        }
+      }
+    },
+    {
+      "id": "body:saturn",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "伽利略在 1610 年以為土星兩側各有一顆衛星；直到惠更斯在 1655 年用更好的望遠鏡，才認出那是環。",
+        "en": "In 1610 Galileo took Saturn's shape for two moons at its sides; in 1655 Christiaan Huygens, with a better telescope, saw it was a ring."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "以明亮環系聞名的氣體巨行星，大小僅次於木星。",
+          "observing": "肉眼是穩定的淡黃色光點；約 30 倍以上的小望遠鏡就能看出環，並常可看到最大的衛星泰坦。"
+        },
+        "en": {
+          "summary": "The gas giant famous for its bright rings, second in size only to Jupiter.",
+          "observing": "To the eye it is a steady pale yellow point; a small telescope at about 30x shows the rings, often with its largest moon, Titan."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "平均密度約 0.69 g/cm³，是唯一平均密度低於水的行星。",
+          "observing": "穩定大氣下用 100 倍以上尋找卡西尼環縫與球面上的雲帶；環的傾角逐年改變，影響可見細節。"
+        },
+        "en": {
+          "summary": "With a mean density of about 0.69 g/cm³, it is the only planet less dense than water.",
+          "observing": "In steady air use 100x or more to find the Cassini Division and the globe's faint belts; the ring tilt changes from year to year and alters what you can see."
+        }
+      }
+    },
+    {
+      "id": "body:uranus",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "赫歇爾在 1781 年 3 月 13 日於英國巴斯的自家花園發現它，起初還以為是一顆彗星。",
+        "en": "William Herschel found it on 13 March 1781 from his garden in Bath, and at first reported it as a comet."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "顏色偏青的冰巨行星，由水、氨、甲烷等物質與氫氦大氣組成。",
+          "observing": "在暗空下勉強可用肉眼看到；雙筒望遠鏡中像一顆恆星，望遠鏡高倍下是青綠色的小圓面。"
+        },
+        "en": {
+          "summary": "A cyan-tinted ice giant made largely of water, ammonia and methane beneath a hydrogen and helium atmosphere.",
+          "observing": "Barely visible to the naked eye under dark skies; binoculars show it as a star, and high power shows a small blue-green disc."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "自轉軸傾斜約 98 度，公轉週期約 84 年，兩極各經歷約 42 年的連續白晝與黑夜。",
+          "observing": "視直徑僅約 4 角秒，需要 150 倍以上才像圓面；大口徑在良好視寧度下可嘗試天衛三與天衛四。"
+        },
+        "en": {
+          "summary": "Its axis is tipped so far that it orbits on its side; over an 84-year orbit each pole gets about 42 years of daylight and then 42 of darkness.",
+          "observing": "Only about 4 arcseconds across, it needs 150x or more to look like a disc; large apertures in good seeing can try for Titania and Oberon."
+        }
+      }
+    },
+    {
+      "id": "body:neptune",
+      "kind": "solarSystem",
+      "story": {
+        "zh_TW": "勒維耶先用數學算出海王星的位置，伽勒在 1846 年 9 月 23 日照著預測在 1 度以內找到它。",
+        "en": "Urbain Le Verrier predicted its position by calculation, and on 23 September 1846 Johann Galle found it within a degree of that spot."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "已知最外側的行星，是藍色調的冰巨行星。",
+          "observing": "肉眼看不到；需要星圖配合雙筒或望遠鏡尋找，高倍下是很小的藍色圓面。"
+        },
+        "en": {
+          "summary": "The farthest known planet, a bluish ice giant.",
+          "observing": "It is invisible to the naked eye; find it with a chart and binoculars or a telescope, where high power shows a very small blue disc."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "距太陽約 30 天文單位，公轉一周約 164.8 年；只有航海家 2 號在 1989 年飛掠過。",
+          "observing": "視直徑約 2.3 角秒，需 200 倍左右辨認圓面；口徑 20 公分以上可嘗試最大衛星海衛一。"
+        },
+        "en": {
+          "summary": "About 30 AU from the Sun with an orbit of about 164.8 years; only Voyager 2 has visited, flying past in 1989.",
+          "observing": "At about 2.3 arcseconds it needs around 200x to show a disc; apertures of 20 cm and up can try for its large moon Triton."
+        }
+      }
+    },
+    {
+      "id": "WDS19307+2758",
+      "aliases": ["β Cyg"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "它雖然編號是天鵝座 β，亮度卻排在天鵝座第五左右，比 γ、δ、ε 都暗。",
+        "en": "Although lettered Beta, it is only about the fifth brightest point in Cygnus, fainter than Gamma, Delta and Epsilon."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座喙部的雙星輦道增七，是最常被推薦的彩色雙星之一。",
+          "observing": "小望遠鏡低倍就能分開：較亮的一顆偏金黃，較暗的一顆偏藍。"
+        },
+        "en": {
+          "summary": "Albireo marks the beak of the Swan and is one of the most often recommended colourful pairs.",
+          "observing": "A small telescope at low power splits it into a brighter golden star and a fainter blue one."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 34″；是否為互繞的束縛系統仍未確定，若是，週期至少約 10 萬年。",
+          "observing": "適合練習辨色；稍微離焦可讓顏色更明顯。黃色主星本身是緊密的多重系統，目視無法分開。"
+        },
+        "en": {
+          "summary": "The stars sit about 34″ apart; whether they are bound is still unsettled, and if so the period is at least 100,000 years.",
+          "observing": "A good colour-judging exercise; slight defocus strengthens the hues. The yellow primary is itself a close multiple that the eye cannot split."
+        }
+      }
+    },
+    {
+      "id": "HYG65173",
+      "aliases": ["ζ UMa"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "開陽與輔自古被稱為「馬與騎士」，能不能看出兩顆星常被當作視力測驗。",
+        "en": "Arab tradition called Mizar and Alcor the horse and rider, and telling them apart has long served as an eye test."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "北斗七星斗柄中間的開陽，旁邊就是肉眼可見的輔星。",
+          "observing": "先用肉眼分出開陽和輔，再用小望遠鏡把開陽本身分成兩顆。"
+        },
+        "en": {
+          "summary": "Mizar is the middle star of the Big Dipper's handle, with Alcor close beside it to the naked eye.",
+          "observing": "Spot Mizar and Alcor by eye first, then use a small telescope to split Mizar itself into two."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "開陽 A、B 相距約 14″，兩者各自又是光譜雙星，合計為四合星。",
+          "observing": "低倍可同時容納開陽、輔與周圍星場；開陽 AB 在 50 倍左右即清楚分離，適合校對尋星與分辨。"
+        },
+        "en": {
+          "summary": "Mizar A and B are about 14″ apart, and each is a spectroscopic binary, making Mizar a quadruple star.",
+          "observing": "Low power frames Mizar, Alcor and the field together; about 50x cleanly separates A and B, a handy check for finder alignment."
+        }
+      }
+    },
+    {
+      "id": "HYG61748",
+      "aliases": ["γ Vir"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "名字來自古羅馬掌管預言的女神 Porrima。",
+        "en": "The name comes from Porrima, a Roman goddess of prophecy."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "室女座的太微左垣二，由兩顆幾乎一模一樣的黃白色恆星組成。",
+          "observing": "望遠鏡中高倍下是兩顆亮度相同、並排的星點。"
+        },
+        "en": {
+          "summary": "Porrima in Virgo is a pair of nearly identical yellow-white stars.",
+          "observing": "At medium to high power a telescope shows two equal points side by side."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "軌道週期約 169 年，目前相距約 3.4″，1990 年代到 2010 年代初曾近到小望遠鏡難以分開。",
+          "observing": "100 倍以上觀察，兩星亮度幾乎相同；長期記錄方位角可直接看出軌道運動。"
+        },
+        "en": {
+          "summary": "Its orbit takes about 169 years; now about 3.4″ apart, it closed too far for small telescopes from the 1990s into the early 2010s.",
+          "observing": "Use 100x or more on the matched pair; logging the position angle over years shows the orbital motion directly."
+        }
+      }
+    },
+    {
+      "id": "HYG9618",
+      "aliases": ["γ And"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "德國天文學家梅耶在 1778 年發現它是雙星。",
+        "en": "Johann Tobias Mayer discovered in 1778 that it is double."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙女座的天大將軍一，是顏色對比鮮明的雙星。",
+          "observing": "小望遠鏡可看到金黃色的亮星旁邊緊跟著一顆藍色小星。"
+        },
+        "en": {
+          "summary": "Almach in Andromeda is a pair with a strong colour contrast.",
+          "observing": "A small telescope shows a bright golden star with a smaller blue one close beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "主星與伴星相距約 10″；伴星本身又是多重系統，整組至少四顆星。",
+          "observing": "約 50 倍即可分開；大口徑與極佳視寧度可嘗試伴星 B、C，間距小於 1″。"
+        },
+        "en": {
+          "summary": "The two main stars are about 10″ apart; the companion is itself multiple, so the system holds at least four stars.",
+          "observing": "About 50x separates it; large apertures in excellent seeing can attempt the sub-arcsecond pair inside the companion."
+        }
+      }
+    },
+    {
+      "id": "HYG50440",
+      "aliases": ["γ Leo"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "威廉·赫歇爾在 1792 年發現這顆星其實是兩顆。",
+        "en": "William Herschel discovered its double nature in 1792."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座鬃毛上的軒轅十二，是兩顆橘黃色巨星組成的雙星。",
+          "observing": "望遠鏡中倍可看到一亮一次亮的兩顆金黃色星點緊靠在一起。"
+        },
+        "en": {
+          "summary": "Algieba in the Lion's mane is a pair of orange-yellow giant stars.",
+          "observing": "At medium power a telescope shows two golden points, one a little fainter, close together."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 5″，軌道週期估計約 550 年，目前只追蹤到一部分軌道。",
+          "observing": "80 倍以上清楚分離；兩星光譜型為 K0 III 與 G7 III，可比較細微色差。"
+        },
+        "en": {
+          "summary": "The pair is about 5″ apart with an orbit estimated near 550 years, only partly traced so far.",
+          "observing": "80x or more splits it cleanly; the K0 III and G7 III giants offer a subtle colour comparison."
+        }
+      }
+    },
+    {
+      "id": "HYG36744",
+      "aliases": ["α Gem"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "1718 年龐德就記下它是雙星；之後的觀測發現每一顆裡面還各藏著一對。",
+        "en": "James Pound recorded it as double in 1718; later work found that each visible star hides a pair of its own."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙子座的北河二，肉眼是一顆白色亮星，實際上由六顆星組成。",
+          "observing": "望遠鏡中高倍可看到兩顆緊靠的白色亮星，旁邊較遠處還有一顆暗紅小星。"
+        },
+        "en": {
+          "summary": "Castor in Gemini looks like one white star to the eye but is made of six.",
+          "observing": "Medium to high power shows two close white stars, with a faint reddish one farther off."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "三個可見成員 A、B、C 各自都是光譜雙星；AB 目前相距約 5″。",
+          "observing": "AB 在 80 倍以上分離良好；C 星距約 70″、約 10 等，是一對紅矮星食雙星。"
+        },
+        "en": {
+          "summary": "Each of the three visible members, A, B and C, is a spectroscopic binary; A and B are now about 5″ apart.",
+          "observing": "80x or more splits AB well; C, near magnitude 10 about 70″ away, is an eclipsing pair of red dwarfs."
+        }
+      }
+    },
+    {
+      "id": "HYG62925",
+      "aliases": ["α CVn"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "名字意思是「查理之心」，紀念英國國王查理一世或查理二世。",
+        "en": "The name means Charles's Heart, honouring King Charles I or Charles II of England."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵犬座最亮的常陳一，是一對很好分開的雙星。",
+          "observing": "小望遠鏡低倍就能看到一亮一暗兩顆白色星點。"
+        },
+        "en": {
+          "summary": "Cor Caroli, the brightest star of the Hunting Dogs, is an easy double.",
+          "observing": "A small telescope at low power shows a brighter and a fainter white point."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 19″；主星是磁場極強的化學特殊星，也是一類變星的原型。",
+          "observing": "30 倍左右即可分離；主星的亮度與譜線隨自轉有小幅變化，目視難以察覺。"
+        },
+        "en": {
+          "summary": "The stars are about 19″ apart; the primary is a strongly magnetic chemically peculiar star and the prototype of a class of variables.",
+          "observing": "About 30x is enough; the primary's brightness and spectral lines vary slightly as it rotates, too little for the eye to notice."
+        }
+      }
+    },
+    {
+      "id": "HYG71879",
+      "aliases": ["ε Boo"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "天文學家斯特魯維因為它的顏色，另外替它取名 Pulcherrima，拉丁文意思是最美的。",
+        "en": "F. G. W. Struve named it Pulcherrima, Latin for loveliest, because of its contrasting colours."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "牧夫座的梗河一，是顏色對比漂亮但靠得很近的雙星。",
+          "observing": "需要口徑約 76 公釐以上、高倍率，才能看到亮星旁的小伴星。"
+        },
+        "en": {
+          "summary": "Izar in Boötes is a close pair with a lovely colour contrast.",
+          "observing": "It takes about 76 mm of aperture and high power to show the small companion beside the bright star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 2.9″，亮度差約 2.2 等。",
+          "observing": "150 倍左右並等待視寧度穩定；伴星藏在主星第一繞射環附近，是分辨能力的好測試。"
+        },
+        "en": {
+          "summary": "The pair is about 2.9″ apart with a difference of about 2.2 magnitudes.",
+          "observing": "Try around 150x in steady air; the companion lies near the primary's first diffraction ring, a fair test of resolution."
+        }
+      }
+    },
+    {
+      "id": "WDS18443+3940",
+      "aliases": ["ε Lyr"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "兩對星彼此繞行一圈要數十萬年。",
+        "en": "The two pairs take hundreds of thousands of years to circle each other."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "織女星旁的天琴座 ε，俗稱「雙雙星」。",
+          "observing": "雙筒望遠鏡看到兩顆星；望遠鏡高倍下，每一顆又各分成兩顆。"
+        },
+        "en": {
+          "summary": "Epsilon Lyrae, beside Vega, is known as the Double Double.",
+          "observing": "Binoculars show two stars; high power in a telescope splits each of them again."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩對相距約 209″，對內間距約 2.1″ 與 2.4″，距離約 160 光年。",
+          "observing": "口徑 70 公釐以上、120 倍左右可同時分開兩對；兩對的方位角大致互相垂直。"
+        },
+        "en": {
+          "summary": "The two pairs are about 209″ apart and their inner separations about 2.1″ and 2.4″, at roughly 160 light-years.",
+          "observing": "About 120x with 70 mm or more splits both pairs; their position angles are roughly at right angles."
+        }
+      }
+    },
+    {
+      "id": "WDS21069+3845",
+      "aliases": ["61 Cyg"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "1838 年白塞爾量出它的視差，這是太陽以外第一顆被量出距離的恆星。",
+        "en": "In 1838 Friedrich Bessel measured its parallax, the first distance ever found to a star other than the Sun."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座 61，兩顆橘色矮星組成的近鄰雙星。",
+          "observing": "雙筒望遠鏡或小望遠鏡低倍可看到兩顆顏色相近的橘色星點。"
+        },
+        "en": {
+          "summary": "61 Cygni is a nearby pair of orange dwarf stars.",
+          "observing": "Binoculars or a small telescope at low power show two similar orange points."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 32″，軌道週期約 659 年，距離約 11.4 光年。",
+          "observing": "適合做恆星自行的長期記錄；兩星為 K 型矮星，光譜中金屬線豐富。"
+        },
+        "en": {
+          "summary": "The stars are about 32″ apart, orbit in about 659 years and lie about 11.4 light-years away.",
+          "observing": "A good subject for logging proper motion over the years; both K dwarfs show rich metal lines in their spectra."
+        }
+      }
+    },
+    {
+      "id": "WDS01535+1918",
+      "aliases": ["γ Ari"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "英國科學家虎克在 1664 年發現它是雙星，是很早被認出的望遠鏡雙星。",
+        "en": "Robert Hooke found it to be double in 1664, one of the early telescopic double stars."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "白羊座的婁宿二，由兩顆亮度幾乎相同的白色星組成。",
+          "observing": "小望遠鏡可看到像一對車燈的兩顆白星。"
+        },
+        "en": {
+          "summary": "Mesarthim in Aries is made of two white stars of almost equal brightness.",
+          "observing": "A small telescope shows two white points like a pair of headlamps."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 7″，亮度 4.5 與 4.6 等。",
+          "observing": "50 倍左右清楚分離；亮度相近，適合作為間距與方位角的目測練習。"
+        },
+        "en": {
+          "summary": "The pair is about 7″ apart, magnitudes 4.5 and 4.6.",
+          "observing": "About 50x splits it cleanly; the matched brightness makes it good practice for estimating separation and position angle."
+        }
+      }
+    },
+    {
+      "id": "WDS08122+1739",
+      "aliases": ["ζ Cnc"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "梅耶在 1756 年發現它是雙星，赫歇爾在 1781 年又把較亮的一顆分開。",
+        "en": "Tobias Mayer found it double in 1756, and William Herschel split the brighter star again in 1781."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座 ζ，一組可分成三顆的多重星。",
+          "observing": "低倍看到兩顆；高倍下較亮的那顆還能再分成兩顆。"
+        },
+        "en": {
+          "summary": "Zeta Cancri is a multiple star that can be split into three.",
+          "observing": "Low power shows two stars; high power splits the brighter one again."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "外側一對相距約 6″，內側 A、B 約 1.1″，整組距離約 82 光年。",
+          "observing": "6″ 的一對小口徑即可；1.1″ 的 AB 需要約 12 公分以上口徑與穩定大氣。"
+        },
+        "en": {
+          "summary": "The wider pair is about 6″ apart and the inner A and B about 1.1″, at some 82 light-years.",
+          "observing": "Small apertures handle the 6″ pair; the 1.1″ pair wants about 12 cm or more and steady air."
+        }
+      }
+    },
+    {
+      "id": "WDS02020+0246",
+      "aliases": ["α Psc"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "名字來自阿拉伯語的「繩子」，對應連接兩條魚的那條線。",
+        "en": "The name comes from the Arabic for the cord, the line that ties the two fishes together."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙魚座的外屏七，一對靠得很近的白色雙星。",
+          "observing": "需要高倍率才能看到兩顆緊貼的星點。"
+        },
+        "en": {
+          "summary": "Alrescha in Pisces is a close pair of white stars.",
+          "observing": "High power is needed to show two points nearly touching."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 1.9″，亮度 4.1 與 5.2 等。",
+          "observing": "口徑 8 公分以上、150 倍以上，在穩定大氣下可分離。"
+        },
+        "en": {
+          "summary": "The stars are about 1.9″ apart, magnitudes 4.1 and 5.2.",
+          "observing": "Use 8 cm of aperture or more at 150x or higher in steady air."
+        }
+      }
+    },
+    {
+      "id": "HYG13813",
+      "aliases": ["θ Eri"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "名字意思是「河流的盡頭」；古代天文學家把它列在波江這條天河的末端。",
+        "en": "The name means the end of the river, the southern end of Eridanus as the old astronomers drew it."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "波江座的天園六，兩顆亮度相近的白色星。",
+          "observing": "小望遠鏡可看到兩顆明亮的白星；北半球中緯度地區它位置很低。"
+        },
+        "en": {
+          "summary": "Acamar in Eridanus is a pair of white stars of similar brightness.",
+          "observing": "A small telescope shows two bright white stars; from northern mid-latitudes it stays very low."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 8″，亮度 3.2 與 4.1 等，皆為 A 型星。",
+          "observing": "50 倍左右分離；低空觀測時注意大氣色散。"
+        },
+        "en": {
+          "summary": "The stars are about 8″ apart, magnitudes 3.2 and 4.1, both of type A.",
+          "observing": "About 50x splits it; watch for atmospheric dispersion when it is low."
+        }
+      }
+    },
+    {
+      "id": "HYG78580",
+      "aliases": ["β Sco"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "它偶爾也會被行星遮掩，上一次是 1971 年 5 月 13 日的木星。",
+        "en": "Planets can occasionally hide it too; the last time was Jupiter on 13 May 1971."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天蠍座頭部的房宿四，是一對很好分開的藍白色雙星。",
+          "observing": "小望遠鏡低倍可看到一亮一暗兩顆藍白星。"
+        },
+        "en": {
+          "summary": "Acrab, in the head of the Scorpion, is an easy blue-white double.",
+          "observing": "A small telescope at low power shows a bright and a fainter blue-white star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "可見的兩顆相距約 13.7″，各自又是更複雜的多重系統。",
+          "observing": "30 倍即可分離；位置接近黃道，偶爾會被月球掩食，可留意掩星預報。"
+        },
+        "en": {
+          "summary": "The visible pair is about 13.7″ apart, and each star is a more complex system.",
+          "observing": "30x is enough; lying near the ecliptic, it is sometimes occulted by the Moon, worth checking in predictions."
+        }
+      }
+    },
+    {
+      "id": "WDS04153-0739",
+      "aliases": ["ο² Eri"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "赫歇爾在 1783 年發現這對伴星；其中的 B 星後來成為第一顆被認出的白矮星。",
+        "en": "Herschel found the companions in 1783, and B later became the first white dwarf ever recognised."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "波江座 ο²，一組包含白矮星的三合星。",
+          "observing": "小望遠鏡可在黃橙色主星旁看到一顆暗得多的伴星，那就是白矮星。"
+        },
+        "en": {
+          "summary": "Keid, Omicron-2 Eridani, is a triple star that includes a white dwarf.",
+          "observing": "A small telescope shows a much fainter companion beside the orange-yellow primary, and that is the white dwarf."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "主星與伴星相距約 83″，距離僅約 16.3 光年；B 為白矮星、C 為紅矮星。",
+          "observing": "B 約 9.5 等，是最容易目視的白矮星；C 約 11 等，與 B 靠近，需較高倍率。"
+        },
+        "en": {
+          "summary": "The pair is about 83″ from the primary at only 16.3 light-years; B is a white dwarf and C a red dwarf.",
+          "observing": "B, near magnitude 9.5, is the easiest white dwarf to see; C, near magnitude 11 and close to B, needs more power."
+        }
+      }
+    },
+    {
+      "id": "WDS00491+5749",
+      "aliases": ["η Cas"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "威廉·赫歇爾在 1779 年 8 月發現它是雙星。",
+        "en": "William Herschel discovered it was double in August 1779."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙后座的王良三，一對顏色不同的近鄰雙星。",
+          "observing": "小望遠鏡中倍可看到黃色主星旁有一顆偏紅橙的小星。"
+        },
+        "en": {
+          "summary": "Achird in Cassiopeia is a nearby pair with two different colours.",
+          "observing": "At medium power a small telescope shows a yellow star with a smaller reddish-orange one beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 13″，距離約 19 光年。",
+          "observing": "50 倍左右即可分離；亮度差約 3.8 等，可比較不同色指數的星色。"
+        },
+        "en": {
+          "summary": "The stars are about 13″ apart and some 19 light-years away.",
+          "observing": "About 50x splits them; the 3.8 magnitude difference and unlike colours reward careful viewing."
+        }
+      }
+    },
+    {
+      "id": "WDS20467+1607",
+      "aliases": ["γ Del"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "海豚座的菱形又被稱為「約伯的棺材」，這顆星是其中一角。",
+        "en": "The diamond of Delphinus is nicknamed Job's Coffin, and this star is one of its corners."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "海豚座菱形一角的雙星。",
+          "observing": "小望遠鏡可看到兩顆顏色略有差異的星，常被形容為橘色與黃綠色。"
+        },
+        "en": {
+          "summary": "A double star marking one corner of the diamond of Delphinus.",
+          "observing": "A small telescope shows two stars of slightly different colours, often described as orange and lime."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 9″，亮度 4.4 與 5.0 等。",
+          "observing": "50 倍左右分離；顏色印象因人而異，可記下自己看到的色調。"
+        },
+        "en": {
+          "summary": "The pair is about 9″ apart, magnitudes 4.4 and 5.0.",
+          "observing": "About 50x splits it; colour impressions differ between observers, so note what you see yourself."
+        }
+      }
+    },
+    {
+      "id": "WDS08467+2846",
+      "aliases": ["ι Cnc"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "兩顆星以相同的方向和速度在天空中移動，但還沒有人算出它們的軌道。",
+        "en": "The two stars move across the sky together, yet no orbit has been worked out for them."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蟹座北方的寬雙星，顏色對比明顯。",
+          "observing": "雙筒望遠鏡穩定架設或小望遠鏡低倍可分成一亮一暗兩顆。"
+        },
+        "en": {
+          "summary": "A wide pair in northern Cancer with a clear colour contrast.",
+          "observing": "Steadily held binoculars or a small telescope at low power split it into a brighter and a fainter star."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 30″，亮度 4.1 與 6.0 等，距離約 350 光年。",
+          "observing": "低倍即可分離；適合與天鵝座 β 比較色彩飽和度。"
+        },
+        "en": {
+          "summary": "The stars are about 30″ apart, magnitudes 4.1 and 6.0, roughly 350 light-years away.",
+          "observing": "Low power splits it; compare its colour saturation with Albireo."
+        }
+      }
+    },
+    {
+      "id": "WDS12351+1823",
+      "aliases": ["24 Com"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "若兩顆亮星確實互相束縛，繞一圈估計要約 28,000 年。",
+        "en": "If the two visible stars are bound, one orbit is estimated to take about 28,000 years."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "后髮座的彩色雙星，肉眼勉強可見。",
+          "observing": "小望遠鏡低倍可看到一顆橘色星和旁邊一顆偏藍白的星。"
+        },
+        "en": {
+          "summary": "A colourful pair in Coma Berenices, faintly visible to the naked eye.",
+          "observing": "A small telescope at low power shows an orange star with a bluish-white one beside it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 20″；較暗的一顆本身是週期約 7.33 天的光譜雙星。",
+          "observing": "30 倍即可分離；整組距離約 370 光年。"
+        },
+        "en": {
+          "summary": "The stars are about 20″ apart, and the fainter is a spectroscopic binary with a 7.33-day period.",
+          "observing": "30x splits it; the system lies roughly 370 light-years away."
+        }
+      }
+    },
+    {
+      "id": "WDS11182+3132",
+      "aliases": ["ξ UMa"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "它是第一對被算出軌道的目視雙星，由薩瓦里在 1828 年完成。",
+        "en": "It was the first visual double to have its orbit computed, by Félix Savary in 1828."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "大熊座後腳的 ξ 星，一對靠得很近的黃色雙星。",
+          "observing": "需要中高倍率才能看到兩顆亮度相近的星點。"
+        },
+        "en": {
+          "summary": "Alula Australis in the Great Bear is a close pair of yellow stars.",
+          "observing": "Medium to high power is needed to show the two similar points."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "軌道週期約 59.84 年，目前相距約 2.6″；兩星又各有看不見的伴星。",
+          "observing": "口徑 7 公分以上、120 倍左右；週期短，數年間方位角變化就很明顯。"
+        },
+        "en": {
+          "summary": "The orbit takes about 59.84 years and the pair is now about 2.6″ apart; each star also has unseen companions.",
+          "observing": "Use 7 cm or more at about 120x; the short period makes the position angle change noticeably within a few years."
+        }
+      }
+    },
+    {
+      "id": "WDS18562+0412",
+      "aliases": ["θ Ser"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "自 1755 年的最早觀測以來，兩顆星的相對位置幾乎沒有改變。",
+        "en": "Their relative positions have hardly changed since the first measurements in 1755."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "巨蛇座尾端的天市左垣七，兩顆非常相似的白色星。",
+          "observing": "小望遠鏡低倍可看到兩顆幾乎一樣亮的白星。"
+        },
+        "en": {
+          "summary": "Alya at the tip of the Serpent's tail is a pair of very similar white stars.",
+          "observing": "A small telescope at low power shows two white stars of nearly equal brightness."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 22″，亮度 4.6 與 4.9 等，距離約 130 光年。",
+          "observing": "30 倍即可分離；附近另有一顆 6.7 等的視線伴星。"
+        },
+        "en": {
+          "summary": "The stars are about 22″ apart, magnitudes 4.6 and 4.9, about 130 light-years away.",
+          "observing": "30x splits it; a magnitude 6.7 star nearby is only a line-of-sight neighbour."
+        }
+      }
+    },
+    {
+      "id": "WDS05353-0523",
+      "aliases": ["θ¹ Ori"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "伽利略在 1617 年 2 月 4 日畫下其中三顆星，卻沒有記錄周圍的星雲。",
+        "en": "Galileo sketched three of these stars on 4 February 1617 but did not record the nebula around them."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶座大星雲中心的四合星，俗稱四邊形星團。",
+          "observing": "小望遠鏡中高倍可在星雲中央看到排成梯形的四顆星。"
+        },
+        "en": {
+          "summary": "The Trapezium at the heart of the Orion Nebula.",
+          "observing": "At medium power a small telescope shows four stars in a trapezoid inside the nebula."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕的緊密疏散星團，最亮的成員是 O 型星 θ¹ Ori C，照亮周圍星雲。",
+          "observing": "100 倍以上可清楚分出 A 到 D；大口徑與穩定大氣可嘗試約 11 等的 E、F。"
+        },
+        "en": {
+          "summary": "A young, tight cluster whose brightest member, the O-type star Theta-1 C, lights up the nebula around it.",
+          "observing": "100x or more separates stars A to D cleanly; large apertures in steady air can try for E and F near magnitude 11."
+        }
+      }
+    },
+    {
+      "id": "WDS05387-0236",
+      "aliases": ["σ Ori"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "它自古肉眼可見，托勒密的《天文學大成》卻沒有收錄。",
+        "en": "Known to the eye since antiquity, it was nevertheless left out of Ptolemy's Almagest."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "獵戶腰帶東端下方的多重星。",
+          "observing": "小望遠鏡可在一顆亮星旁看到兩到三顆排開的小星。"
+        },
+        "en": {
+          "summary": "A multiple star just below the eastern end of Orion's Belt.",
+          "observing": "A small telescope shows two or three fainter stars strung out beside a bright one."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "年輕星團的核心；D、E 與主星相距約 13″ 與 42″。",
+          "observing": "50 倍左右可見 AB、D、E；約 8.8 等的 C 星需要較佳條件。"
+        },
+        "en": {
+          "summary": "The core of a young cluster; components D and E lie about 13″ and 42″ from the primary.",
+          "observing": "About 50x shows AB, D and E; component C near magnitude 8.8 needs better conditions."
+        }
+      }
+    },
+    {
+      "id": "WDS17322+5511",
+      "aliases": ["ν Dra"],
+      "kind": "double",
+      "story": {
+        "zh_TW": "它的俗名 Kuma 是隨 1948 年捷克出版的 Skalnate Pleso 星圖才流傳開來。",
+        "en": "The name Kuma became known through the Skalnate Pleso atlas published in Czechoslovakia in 1948."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天龍頭部最暗的那顆星，其實是一對雙胞胎般的白色星。",
+          "observing": "雙筒望遠鏡穩定架設就能分開，看起來像一對眼睛。"
+        },
+        "en": {
+          "summary": "The faintest star in the Dragon's head is really a matched pair of white stars.",
+          "observing": "Steadily held binoculars split it into what looks like a pair of eyes."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "兩星相距約 62″，亮度同為約 4.9 等，視差與自行一致。",
+          "observing": "低倍即可；較亮的一顆是週期很短的光譜雙星。"
+        },
+        "en": {
+          "summary": "The stars are about 62″ apart, both near magnitude 4.9, with matching parallax and motion.",
+          "observing": "Any low power will do; one of the two is also a short-period spectroscopic binary."
+        }
+      }
+    },
+    {
+      "id": "HYG14540",
+      "aliases": ["β Per"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "英國業餘天文學家古德利克在 1783 年提出，是有暗天體從前面通過造成變暗。",
+        "en": "In 1783 the amateur John Goodricke proposed that a dark body passing in front of the star caused the fading."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "英仙座的大陵五，是最有名的食變星。",
+          "observing": "平時約 2.1 等，每隔約 2.87 天會在幾小時內明顯變暗，肉眼就能比較出來。"
+        },
+        "en": {
+          "summary": "Algol in Perseus is the best known eclipsing variable.",
+          "observing": "Usually near magnitude 2.1, it fades noticeably for a few hours every 2.87 days, easy to judge by eye."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "食雙星系統，主食時降至約 3.4 等，整個主食歷時約 10 小時。",
+          "observing": "以鄰近比較星做目視估計，在預報食甚前後各觀測數小時即可畫出光變曲線。"
+        },
+        "en": {
+          "summary": "An eclipsing system that drops to about magnitude 3.4 in a primary eclipse lasting about 10 hours.",
+          "observing": "Estimate it against nearby comparison stars for a few hours either side of a predicted minimum to trace the light curve."
+        }
+      }
+    },
+    {
+      "id": "WDS22292+5825",
+      "aliases": ["VSX9066", "δ Cep"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "古德利克在 1784 年發現它會變光。",
+        "en": "John Goodricke discovered its variability in 1784."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座 δ，造父變星的原型，旁邊還有一顆好分辨的伴星。",
+          "observing": "亮度在約 3.5 到 4.4 等之間規律變化；小望遠鏡可同時看到約 6 等的伴星。"
+        },
+        "en": {
+          "summary": "Delta Cephei, the prototype Cepheid variable, with an easy companion beside it.",
+          "observing": "It swings regularly between about magnitude 3.5 and 4.4, and a small telescope also shows a companion near magnitude 6."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "脈動週期 5.366 天，增亮快、變暗慢；伴星相距約 41″。",
+          "observing": "造父變星的週期與光度相關，是測量星系距離的基礎；每晚估一次亮度即可覆蓋整個週期。"
+        },
+        "en": {
+          "summary": "It pulsates every 5.366 days, brightening quickly and fading slowly; the companion is about 41″ away.",
+          "observing": "The Cepheid period-luminosity relation underpins galaxy distances; one estimate a night covers the whole cycle."
+        }
+      }
+    },
+    {
+      "id": "VSX2802",
+      "aliases": ["η Aql"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "皮戈特在 1784 年發現它的變化，比仙王座 δ 還早幾個星期。",
+        "en": "Edward Pigott found its variation in 1784, a few weeks before Delta Cephei's was noticed."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鷹座 η，一顆肉眼可追蹤的造父變星。",
+          "observing": "約 7.2 天一個週期，亮度在 3.5 到 4.3 等之間變化。"
+        },
+        "en": {
+          "summary": "Eta Aquilae is a Cepheid you can follow with the naked eye.",
+          "observing": "It runs through magnitude 3.5 to 4.3 about every 7.2 days."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "古典造父變星，週期 7.177 天，距離約 890 光年。",
+          "observing": "以周圍 3 到 4 等星做亮度比對；與仙王座 δ 的週期和曲線形狀相互比較。"
+        },
+        "en": {
+          "summary": "A classical Cepheid with a 7.177-day period, about 890 light-years away.",
+          "observing": "Compare it with neighbouring stars of magnitude 3 to 4, and set its period and curve shape against Delta Cephei."
+        }
+      }
+    },
+    {
+      "id": "WDS07041+2034",
+      "aliases": ["VSX14665", "ζ Gem"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "德國天文學家施密特在 1844 年確認它會以約 10 天的週期變光。",
+        "en": "Julius Schmidt found in 1844 that it varies with a period of about 10 days."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "雙子座的井宿七，一顆約 10 天一週期的造父變星。",
+          "observing": "亮度在 3.6 到 4.2 等之間緩慢起伏。"
+        },
+        "en": {
+          "summary": "Mekbuda in Gemini is a Cepheid with a period of about 10 days.",
+          "observing": "It rises and falls gently between magnitude 3.6 and 4.2."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "古典造父變星，週期約 10.15 天，週期本身還在緩慢改變。",
+          "observing": "光變曲線較對稱；連續數週目視或測光即可定出週期。"
+        },
+        "en": {
+          "summary": "A classical Cepheid with a period near 10.15 days that is itself slowly changing.",
+          "observing": "Its light curve is fairly symmetrical; a few weeks of visual or photometric estimates fix the period."
+        }
+      }
+    },
+    {
+      "id": "WDS18501+3322",
+      "aliases": ["β Lyr"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "古德利克在 1784 年發現它會變光。",
+        "en": "John Goodricke discovered its variability in 1784."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天琴座的漸臺二，兩顆星互相遮掩、不斷變亮變暗。",
+          "observing": "約 13 天一週期，可和旁邊的漸臺三比較亮度。"
+        },
+        "en": {
+          "summary": "Sheliak in Lyra is a pair of stars that eclipse each other, so its light never holds still.",
+          "observing": "Over about 13 days it can be compared with its neighbour Gamma Lyrae."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "半分離食雙星，週期約 12.94 天，兩星之間有物質轉移與吸積盤。",
+          "observing": "主食與次食深度不同，極大之間亮度仍連續變化；光譜可見發射線。"
+        },
+        "en": {
+          "summary": "A semi-detached eclipsing binary of about 12.94 days with mass transfer and an accretion disc.",
+          "observing": "Primary and secondary minima differ in depth and the light varies continuously between them; its spectrum shows emission lines."
+        }
+      }
+    },
+    {
+      "id": "VSX13285",
+      "aliases": ["χ Cyg"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "德國天文學家基爾希在 1686 年發現它會變光。",
+        "en": "Gottfried Kirch discovered its variability in 1686."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天鵝座 χ，變化幅度非常大的紅色長週期變星。",
+          "observing": "亮時肉眼可見，暗時需要中型望遠鏡，一輪大約 13 個月。"
+        },
+        "en": {
+          "summary": "Chi Cygni is a red long-period variable with an enormous range.",
+          "observing": "At its best it is visible to the eye and at its faintest needs a mid-sized telescope, over a cycle of about 13 months."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "米拉型 S 型星，週期約 408 天，星等範圍約 3.3 到 14.2。",
+          "observing": "每 7 到 10 天估一次亮度即可；各週期的極大亮度差異很大，不可只靠預報。"
+        },
+        "en": {
+          "summary": "An S-type Mira variable with a period near 408 days, ranging from about magnitude 3.3 to 14.2.",
+          "observing": "One estimate every 7 to 10 days is enough; maxima differ widely from cycle to cycle, so do not rely on predictions alone."
+        }
+      }
+    },
+    {
+      "id": "VSX17032",
+      "aliases": ["R Leo"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "它膨脹時的半徑約為太陽的 320 倍，大約到達火星軌道。",
+        "en": "Its radius is about 320 times the Sun's, reaching roughly as far as the orbit of Mars."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "獅子座 R，軒轅十四附近的紅色長週期變星。",
+          "observing": "亮時用雙筒甚至肉眼可見，暗時需要小望遠鏡，顏色明顯偏紅。"
+        },
+        "en": {
+          "summary": "R Leonis is a red long-period variable not far from Regulus.",
+          "observing": "Binoculars or even the eye catch it when bright, a small telescope is needed when faint, and it looks distinctly red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "米拉型紅巨星，週期約 312 天，距離約 370 光年。",
+          "observing": "目視估計紅色星時盡量快速掃視比較，避免長時間凝視造成偏亮。"
+        },
+        "en": {
+          "summary": "A Mira-type red giant with a period of about 312 days, roughly 370 light-years away.",
+          "observing": "Judge this red star with quick glances; staring makes red stars seem brighter than they are."
+        }
+      }
+    },
+    {
+      "id": "VSX15960",
+      "aliases": ["R Hya"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "赫維留斯在 1662 年已記錄過它，馬拉爾迪在 1702 年確認它會變光。",
+        "en": "Hevelius recorded it in 1662, and Maraldi established in 1702 that it varies."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "長蛇座 R，尾端附近的紅色長週期變星。",
+          "observing": "最亮時約 3.5 等肉眼可見，最暗時約 11 等。"
+        },
+        "en": {
+          "summary": "R Hydrae is a red long-period variable near the tail of the Water Snake.",
+          "observing": "It reaches about magnitude 3.5 for the naked eye and sinks to about 11."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "米拉型變星，週期近一年多一點，距離約 410 光年。",
+          "observing": "週期在 1770 到 1950 年間持續縮短；長期目視紀錄有實際研究價值。"
+        },
+        "en": {
+          "summary": "A Mira variable with a period of a little over a year, about 410 light-years away.",
+          "observing": "Its period shortened steadily between 1770 and 1950, so long visual records have real research value."
+        }
+      }
+    },
+    {
+      "id": "VSX10600",
+      "aliases": ["R CrB"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "皮戈特在 1795 年發現它的變化。",
+        "en": "Edward Pigott discovered its variability in 1795."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "北冕座 R，平常穩定、偶爾突然大幅變暗的奇特恆星。",
+          "observing": "通常約 6 等，雙筒可見；若哪天找不到它，代表正在變暗。"
+        },
+        "en": {
+          "summary": "R Coronae Borealis stays steady for long stretches, then suddenly fades dramatically.",
+          "observing": "Usually near magnitude 6 and visible in binoculars; if it goes missing, a fade is under way."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "北冕座 R 型變星原型，不定期自約 6 等降到最暗約 15 等，再花數月回升。",
+          "observing": "發現變暗時應提高觀測頻率；碳塵凝結遮光是其特徵，恢復期常有起伏。"
+        },
+        "en": {
+          "summary": "The prototype of its class, fading irregularly from about magnitude 6 to as faint as 15 and recovering over months.",
+          "observing": "Step up the observing rate once a fade starts; obscuring carbon dust is the cause, and recovery is often uneven."
+        }
+      }
+    },
+    {
+      "id": "VSX34117",
+      "aliases": ["R Sct"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "1795 年皮戈特發現它時，已知的變星還寥寥無幾。",
+        "en": "When Edward Pigott found it in 1795, only a handful of variable stars were known."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "盾牌座 R，銀河中一顆亮度起伏不規則的黃色超巨星。",
+          "observing": "雙筒可追蹤，深淺極小交替出現。"
+        },
+        "en": {
+          "summary": "R Scuti is a yellow supergiant in the Milky Way whose light rises and falls unevenly.",
+          "observing": "Binoculars can follow it as deep and shallow minima alternate."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "最亮的金牛座 RV 型脈動變星，亮度約 4.2 到 8.6 等，週期約 144 天。",
+          "observing": "每 5 天左右估計一次，可看出深淺交替的雙波曲線。"
+        },
+        "en": {
+          "summary": "The brightest RV Tauri pulsator, ranging from about magnitude 4.2 to 8.6 with a period near 144 days.",
+          "observing": "An estimate every five days or so reveals the alternating deep and shallow minima."
+        }
+      }
+    },
+    {
+      "id": "VSX9069",
+      "kind": "variable",
+      "story": {
+        "zh_TW": "赫歇爾形容它是非常漂亮的深石榴石色，「石榴石星」因此得名。",
+        "en": "William Herschel described it as a very fine deep garnet colour, which gave it the name Garnet Star."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "仙王座 μ，又稱石榴石星，肉眼可見顏色很紅的超巨星。",
+          "observing": "望遠鏡或雙筒中呈濃郁的橙紅色。"
+        },
+        "en": {
+          "summary": "Mu Cephei, the Garnet Star, is a supergiant whose red colour is striking.",
+          "observing": "Binoculars or a telescope show a rich orange-red."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "M 型紅超巨星，半規則變光，約 3.4 到 5.1 等。",
+          "observing": "週期長且不規則，需以年計的紀錄；可與附近白色星對照色彩。"
+        },
+        "en": {
+          "summary": "An M-type red supergiant varying semiregularly between about magnitude 3.4 and 5.1.",
+          "observing": "Its long, uneven cycles need years of records; compare its colour with a nearby white star."
+        }
+      }
+    },
+    {
+      "id": "VSX6328",
+      "aliases": ["η Car"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "1843 年的大爆發讓它一度成為夜空第二亮的恆星，之後又淡到肉眼看不見。",
+        "en": "In its great eruption of 1843 it became the second brightest star in the night sky, then faded below naked-eye sight."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "船底座 η，位在南天星雲中的極大質量恆星系統。",
+          "observing": "南天目標，在台灣緯度只出現在南方地平線附近；望遠鏡中周圍有橘色的小星雲。"
+        },
+        "en": {
+          "summary": "Eta Carinae is a very massive star system set in a southern nebula.",
+          "observing": "A southern target that stays very low or never rises for northern observers; a telescope shows a small orange nebula around it."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "至少兩顆恆星的系統，總光度超過太陽的五百萬倍，距離約 7,500 光年。",
+          "observing": "高倍可辨認人形宇宙塵雲的雙瓣結構；亮度自 20 世紀中葉起持續上升。"
+        },
+        "en": {
+          "summary": "A system of at least two stars with over five million times the Sun's luminosity, about 7,500 light-years away.",
+          "observing": "High power reveals the two lobes of the dusty Homunculus; its brightness has been rising since the mid 20th century."
+        }
+      }
+    },
+    {
+      "id": "VSX36240",
+      "aliases": ["λ Tau"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "1848 年發現它是食雙星，是歷史上第三顆被確認的。",
+        "en": "Its eclipses were established in 1848, only the third such system found."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "金牛座 λ，一顆週期不到四天的食變星。",
+          "observing": "亮度在約 3.4 到 3.9 等之間，變暗時肉眼仔細比較看得出來。"
+        },
+        "en": {
+          "summary": "Lambda Tauri is an eclipsing variable with a period under four days.",
+          "observing": "It ranges from about magnitude 3.4 to 3.9, and a careful eye can catch the dip."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "食雙星，週期約 3.953 天，是一個三合星系統。",
+          "observing": "主食深約 0.4 等、次食約 0.1 等；次食需光電測光才可靠。"
+        },
+        "en": {
+          "summary": "An eclipsing binary of about 3.953 days within a triple system.",
+          "observing": "The primary eclipse is about 0.4 magnitude deep and the secondary about 0.1, which calls for photometry."
+        }
+      }
+    },
+    {
+      "id": "VSX17280",
+      "aliases": ["R Lep"],
+      "kind": "variable",
+      "story": {
+        "zh_TW": "英國天文學家欣德在 1845 年觀測它時留意到那抹深紅。",
+        "en": "J. R. Hind observed it in 1845, and its crimson colour has carried his name since."
+      },
+      "beginner": {
+        "zh_TW": {
+          "summary": "天兔座 R，又稱欣德的深紅星，是顏色很紅的碳星。",
+          "observing": "望遠鏡中呈深紅色；亮度會大幅變化，暗時需要較大口徑。"
+        },
+        "en": {
+          "summary": "R Leporis, Hind's Crimson Star, is a very red carbon star.",
+          "observing": "A telescope shows a deep red point; its brightness changes a great deal and needs more aperture when faint."
+        }
+      },
+      "advanced": {
+        "zh_TW": {
+          "summary": "米拉型碳星，約 5.5 到 11.7 等，週期約 430 天。",
+          "observing": "光譜以 C₂ 與 CN 吸收帶為主，藍端幾乎被吸收；是光譜入門的強烈對比目標。"
+        },
+        "en": {
+          "summary": "A carbon Mira variable of about magnitude 5.5 to 11.7 with a period near 430 days.",
+          "observing": "C₂ and CN bands dominate its spectrum and swallow much of the blue, a striking contrast target for beginners in spectroscopy."
         }
       }
     }

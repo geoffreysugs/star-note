@@ -6369,6 +6369,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get targetStoryHeading => '故事';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12735,4 +12738,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String journalTidyNewNumbers(String numbers) {
     return '這些數字原文沒有：$numbers';
   }
+
+  @override
+  String get targetStoryHeading => '故事';
 }

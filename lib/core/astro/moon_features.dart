@@ -17,6 +17,7 @@ const double _d2r = math.pi / 180;
 class MoonFeature {
   const MoonFeature(
     this.name,
+    this.zhName,
     this.latDeg,
     this.lonDeg,
     this.diameterKm,
@@ -25,6 +26,10 @@ class MoonFeature {
 
   /// The IAU name, as printed on Moon maps.
   final String name;
+
+  /// Usual Traditional Chinese name, as listed by Chinese Wikipedia
+  /// (sources in `tool/content/sky_notes_sources.md`).
+  final String zhName;
   final double latDeg;
   final double lonDeg;
   final int diameterKm;
@@ -32,39 +37,39 @@ class MoonFeature {
 }
 
 const List<MoonFeature> moonFeatures = <MoonFeature>[
-  MoonFeature('Aristarchus', 23.73, -47.49, 40, 380),
-  MoonFeature('Aristoteles', 50.24, 17.32, 88, 382),
-  MoonFeature('Archimedes', 29.72, -3.99, 81, 350),
-  MoonFeature('Albategnius', -11.24, 4.01, 131, 162),
-  MoonFeature('Alphonsus', -13.39, -2.85, 111, 206),
-  MoonFeature('Arzachel', -18.26, -1.93, 97, 412),
-  MoonFeature('Atlas', 46.74, 44.38, 88, 458),
-  MoonFeature('Bullialdus', -20.75, -22.26, 61, 917),
-  MoonFeature('Catharina', -17.98, 23.55, 99, 1076),
-  MoonFeature('Clavius', -58.62, -14.73, 231, 1236),
-  MoonFeature('Copernicus', 9.62, -20.08, 96, 1296),
-  MoonFeature('Cyrillus', -13.29, 24.07, 98, 1372),
-  MoonFeature('Eratosthenes', 14.47, -11.32, 59, 1820),
-  MoonFeature('Eudoxus', 44.27, 16.23, 70, 1863),
-  MoonFeature('Gassendi', -17.55, -39.96, 111, 2111),
-  MoonFeature('Grimaldi', -5.38, -68.36, 173, 2252),
-  MoonFeature('Hercules', 46.82, 39.21, 68, 2467),
-  MoonFeature('Janssen', -44.96, 40.82, 201, 2800),
-  MoonFeature('Kepler', 8.12, -38.01, 29, 2990),
-  MoonFeature('Langrenus', -8.86, 61.04, 132, 3273),
-  MoonFeature('Longomontanus', -49.55, -21.88, 146, 3465),
-  MoonFeature('Maurolycus', -41.77, 13.92, 115, 3760),
-  MoonFeature('Montes Alpes', 48.17, -0.55, 334, 4003),
-  MoonFeature('Montes Apenninus', 19.87, 0.03, 600, 4004),
-  MoonFeature('Petavius', -25.39, 60.78, 184, 4668),
-  MoonFeature('Piccolomini', -29.70, 32.20, 88, 4721),
-  MoonFeature('Plato', 51.62, -9.38, 101, 4757),
-  MoonFeature('Posidonius', 31.88, 29.99, 95, 4808),
-  MoonFeature('Ptolemaeus', -9.16, -1.84, 154, 4860),
-  MoonFeature('Pythagoras', 63.68, -62.98, 145, 4886),
-  MoonFeature('Schickard', -44.38, -55.11, 212, 5368),
-  MoonFeature('Theophilus', -11.45, 26.28, 99, 5965),
-  MoonFeature('Tycho', -43.30, -11.22, 85, 6163),
+  MoonFeature('Aristarchus', '阿里斯塔克斯環形山', 23.73, -47.49, 40, 380),
+  MoonFeature('Aristoteles', '亞里斯多德環形山', 50.24, 17.32, 88, 382),
+  MoonFeature('Archimedes', '阿基米德環形山', 29.72, -3.99, 81, 350),
+  MoonFeature('Albategnius', '巴塔尼環形山', -11.24, 4.01, 131, 162),
+  MoonFeature('Alphonsus', '阿方索環形山', -13.39, -2.85, 111, 206),
+  MoonFeature('Arzachel', '阿爾扎赫爾環形山', -18.26, -1.93, 97, 412),
+  MoonFeature('Atlas', '阿特拉斯環形山', 46.74, 44.38, 88, 458),
+  MoonFeature('Bullialdus', '布利奧環形山', -20.75, -22.26, 61, 917),
+  MoonFeature('Catharina', '凱薩琳環形山', -17.98, 23.55, 99, 1076),
+  MoonFeature('Clavius', '克拉維斯環形山', -58.62, -14.73, 231, 1236),
+  MoonFeature('Copernicus', '哥白尼環形山', 9.62, -20.08, 96, 1296),
+  MoonFeature('Cyrillus', '西里爾環形山', -13.29, 24.07, 98, 1372),
+  MoonFeature('Eratosthenes', '厄拉多塞環形山', 14.47, -11.32, 59, 1820),
+  MoonFeature('Eudoxus', '歐多克索斯環形山', 44.27, 16.23, 70, 1863),
+  MoonFeature('Gassendi', '伽桑狄環形山', -17.55, -39.96, 111, 2111),
+  MoonFeature('Grimaldi', '格里馬爾迪環形山', -5.38, -68.36, 173, 2252),
+  MoonFeature('Hercules', '赫拉克勒斯環形山', 46.82, 39.21, 68, 2467),
+  MoonFeature('Janssen', '讓桑環形山', -44.96, 40.82, 201, 2800),
+  MoonFeature('Kepler', '克卜勒環形山', 8.12, -38.01, 29, 2990),
+  MoonFeature('Langrenus', '朗倫環形山', -8.86, 61.04, 132, 3273),
+  MoonFeature('Longomontanus', '隆哥蒙塔努斯環形山', -49.55, -21.88, 146, 3465),
+  MoonFeature('Maurolycus', '馬若利科環形山', -41.77, 13.92, 115, 3760),
+  MoonFeature('Montes Alpes', '阿爾卑斯山脈', 48.17, -0.55, 334, 4003),
+  MoonFeature('Montes Apenninus', '亞平寧山脈', 19.87, 0.03, 600, 4004),
+  MoonFeature('Petavius', '培特威物斯環形山', -25.39, 60.78, 184, 4668),
+  MoonFeature('Piccolomini', '皮科洛米尼環形山', -29.70, 32.20, 88, 4721),
+  MoonFeature('Plato', '柏拉圖環形山', 51.62, -9.38, 101, 4757),
+  MoonFeature('Posidonius', '波希多尼環形山', 31.88, 29.99, 95, 4808),
+  MoonFeature('Ptolemaeus', '托勒密環形山', -9.16, -1.84, 154, 4860),
+  MoonFeature('Pythagoras', '畢達哥拉斯環形山', 63.68, -62.98, 145, 4886),
+  MoonFeature('Schickard', '施卡德環形山', -44.38, -55.11, 212, 5368),
+  MoonFeature('Theophilus', '西奧菲勒斯環形山', -11.45, 26.28, 99, 5965),
+  MoonFeature('Tycho', '第谷環形山', -43.30, -11.22, 85, 6163),
 ];
 
 /// The Moon's face at one moment: where the observer and the Sun are overhead.

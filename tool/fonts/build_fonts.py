@@ -78,6 +78,8 @@ def big5_common_text() -> str:
     extra = []
     for path in list((ROOT / "lib" / "l10n").glob("*.arb")) + list((ROOT / "assets" / "data").glob("*.json")):
         extra.append(path.read_text(encoding="utf-8"))
+    # Lunar landmark names shown as headings.
+    extra.append((ROOT / "lib" / "core" / "astro" / "moon_features.dart").read_text(encoding="utf-8"))
     catalog_db = ROOT / "assets" / "data" / "catalog.sqlite"
     if catalog_db.exists():
         conn = sqlite3.connect(f"file:{catalog_db}?mode=ro", uri=True)

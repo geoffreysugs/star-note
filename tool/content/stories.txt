@@ -1,0 +1,96 @@
++HYG10800|VSX9237
+法布里丘斯在 1596 年記下它的亮度變化；赫維留斯在 1662 年替它取名 Mira，意思是奇妙的星。
+David Fabricius recorded its changing light in 1596, and in 1662 Hevelius named it Mira, the wonderful one.
++HYG27919
+2019 年底到 2020 年初它大幅變暗，哈伯望遠鏡的研究認為是拋出的物質冷卻成塵埃擋住了光。
+It dimmed sharply from late 2019 into early 2020; a Hubble study points to dust that formed from material the star threw out.
++HYG4417
+1866 年賽基在它的光譜中看到發射線，這是第一顆被發現有發射線的恆星。
+In 1866 Angelo Secchi saw bright lines in its spectrum, the first emission-line star ever found.
++HYG84086
+它的名字 Rasalgethi 對應的亮星看似一顆，望遠鏡中能分出一大一小兩顆星。
+To the eye Rasalgethi is one star, yet a telescope shows a companion close beside the large red primary.
++HYG60530
+1685 年一位耶穌會神父觀測到它是雙星，是歷史上第二個被認出的雙星系統。
+A Jesuit priest saw in 1685 that it is double, only the second star system recognised as binary.
++HYG24378
+肉眼看到的一個藍白色光點，其實至少包含四顆恆星。
+The single blue-white point you see is a system of at least four stars.
++HYG11734
+威廉·赫歇爾在 1779 年 8 月用自製的反射望遠鏡發現它的伴星。
+William Herschel found its companion in August 1779 with a reflector he built himself.
++HYG26662
+它是夜空中最亮的 O 型恆星。
+It is the brightest O-type star in the night sky.
++HYG25865
+1904 年哈特曼研究它的光譜時，發現了一條不隨恆星移動的鈣吸收線，這是星際物質的第一個證據。
+In 1904 Johannes Hartmann found a calcium line in its spectrum that did not move with the star, the first detection of interstellar matter.
++HYG71456
+1689 年里肖在印度朋迪榭里觀測彗星時，發現南門二是雙星。
+In December 1689 Jean Richaud, watching a comet from Puducherry, noticed that Alpha Centauri is double.
++HYG30794|WDS06288-0702
+威廉·赫歇爾在 1781 年分出三顆星，讚嘆這是天上最美的景象之一。
+William Herschel split it into three in 1781 and called it one of the most beautiful sights in the heavens.
++HYG80519
+這顆紅超巨星常被稱為天蠍的心臟，肉眼就能看出偏紅的顏色。
+This red supergiant is often called the heart of the Scorpion, and its colour shows to the naked eye.
++M1
+中國天文學家在 1054 年記下這裡出現一顆「客星」，蟹狀星雲就是那次超新星爆發的遺跡。
+Chinese astronomers recorded a guest star here in 1054; the Crab Nebula is what that supernova left behind.
++M3
+它是梅西耶本人第一個發現的梅西耶天體，時間是 1764 年 5 月 3 日。
+This was the first object in the catalogue that Messier discovered himself, on 3 May 1764.
++M8
+它和獵戶座大星雲是北半球中緯度肉眼能勉強看到的僅有兩個恆星形成星雲。
+With the Orion Nebula, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes.
++M13
+哈雷在 1714 年發現它，五十年後梅西耶才把它編入目錄。
+Edmond Halley discovered it in 1714, fifty years before Messier added it to his list.
++M16
+哈伯太空望遠鏡拍到的「創生之柱」，就在這個星雲中央。
+The Pillars of Creation, made famous by the Hubble Space Telescope, stand in the middle of this nebula.
++M20
+望遠鏡看到的暗塵帶把它分成幾瓣；史匹哲太空望遠鏡在其中找到大量可見光看不到的年輕恆星。
+Dark lanes split it into lobes, and the Spitzer Space Telescope found many young stars hidden inside from visible light.
++M22
+德國天文學家伊勒在 1665 年發現它，是最早被認出的球狀星團之一。
+Abraham Ihle discovered it in 1665, one of the first globular clusters ever found.
++M27
+它是第一個被發現的行星狀星雲，梅西耶在 1764 年記下。
+It was the first planetary nebula ever discovered, noted by Messier in 1764.
++M31
+波斯天文學家蘇菲在公元 964 年左右就描述過這一小片雲霧；1920 年代哈伯用其中的造父變星確認它遠在銀河系之外。
+The Persian astronomer al-Sufi described this small cloud around 964, and in the 1920s Edwin Hubble used its Cepheid stars to show it lies far beyond our Galaxy.
++M33
+義大利天文學家霍迪耶納可能在 1654 年以前就看到它，比梅西耶早了一百多年。
+Giovanni Battista Hodierna probably saw it before 1654, more than a century before Messier.
++M40
+它其實只是兩顆方向相近、彼此無關的星；梅西耶仍把它編進了目錄。
+It is only two unrelated stars seen close together, yet Messier gave it a number all the same.
++M42
+伽利略觀測過這一帶卻沒有提到星雲；一般認為法國學者佩雷斯克在 1610 年最早記下它的雲霧。
+Galileo observed this area without mentioning a nebula; its cloudy form is usually credited to Peiresc in 1610.
++M44
+伽利略在 1609 年把望遠鏡對準它，從一團模糊光斑中分出 40 顆星。
+In 1609 Galileo turned his telescope on this hazy patch and counted 40 stars.
++M45
+日本稱它為「昴」（Subaru），汽車品牌的六星標誌就來自這個星團。
+In Japan it is called Subaru, and the car maker's badge of stars comes from this cluster.
++M51
+羅斯伯爵在愛爾蘭用口徑 72 吋的望遠鏡看出它的旋臂，這是第一個被看出螺旋結構的「星雲」。
+With his 72-inch telescope in Ireland, Lord Rosse saw its spiral arms, the first nebula known to have them.
++M57
+梅西耶在 1779 年尋找彗星時發現它；到 1800 年才有人公布看到中央那顆很暗的星。
+Messier found it in 1779 while hunting comets; its faint central star was not reported until around 1800.
++M81
+德國天文學家波德在 1774 年最後一天發現它，所以又稱波德星系。
+Johann Bode discovered it on the last day of 1774, so it is also called Bode's Galaxy.
++M82
+2014 年 1 月這個星系出現一顆 Ia 型超新星 SN 2014J。
+In January 2014 a Type Ia supernova, SN 2014J, appeared in this galaxy.
++M87
+事件視界望遠鏡在 2019 年公布它中心黑洞的影像，是人類第一張黑洞照片。
+In 2019 the Event Horizon Telescope released an image of the black hole at its centre, the first picture of a black hole.
++M104
+梅尚在 1781 年發現它；赫歇爾後來注意到橫過星系的那條暗帶。
+Pierre Méchain found it in 1781, and William Herschel later noticed the dark stripe across it.

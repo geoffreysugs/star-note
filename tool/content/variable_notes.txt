@@ -1,0 +1,154 @@
+@HYG14540|variable|β Per
+英仙座的大陵五，是最有名的食變星。
+平時約 2.1 等，每隔約 2.87 天會在幾小時內明顯變暗，肉眼就能比較出來。
+Algol in Perseus is the best known eclipsing variable.
+Usually near magnitude 2.1, it fades noticeably for a few hours every 2.87 days, easy to judge by eye.
+食雙星系統，主食時降至約 3.4 等，整個主食歷時約 10 小時。
+以鄰近比較星做目視估計，在預報食甚前後各觀測數小時即可畫出光變曲線。
+An eclipsing system that drops to about magnitude 3.4 in a primary eclipse lasting about 10 hours.
+Estimate it against nearby comparison stars for a few hours either side of a predicted minimum to trace the light curve.
+英國業餘天文學家古德利克在 1783 年提出，是有暗天體從前面通過造成變暗。
+In 1783 the amateur John Goodricke proposed that a dark body passing in front of the star caused the fading.
+@WDS22292+5825|variable|VSX9066,δ Cep
+仙王座 δ，造父變星的原型，旁邊還有一顆好分辨的伴星。
+亮度在約 3.5 到 4.4 等之間規律變化；小望遠鏡可同時看到約 6 等的伴星。
+Delta Cephei, the prototype Cepheid variable, with an easy companion beside it.
+It swings regularly between about magnitude 3.5 and 4.4, and a small telescope also shows a companion near magnitude 6.
+脈動週期 5.366 天，增亮快、變暗慢；伴星相距約 41″。
+造父變星的週期與光度相關，是測量星系距離的基礎；每晚估一次亮度即可覆蓋整個週期。
+It pulsates every 5.366 days, brightening quickly and fading slowly; the companion is about 41″ away.
+The Cepheid period-luminosity relation underpins galaxy distances; one estimate a night covers the whole cycle.
+古德利克在 1784 年發現它會變光。
+John Goodricke discovered its variability in 1784.
+@VSX2802|variable|η Aql
+天鷹座 η，一顆肉眼可追蹤的造父變星。
+約 7.2 天一個週期，亮度在 3.5 到 4.3 等之間變化。
+Eta Aquilae is a Cepheid you can follow with the naked eye.
+It runs through magnitude 3.5 to 4.3 about every 7.2 days.
+古典造父變星，週期 7.177 天，距離約 890 光年。
+以周圍 3 到 4 等星做亮度比對；與仙王座 δ 的週期和曲線形狀相互比較。
+A classical Cepheid with a 7.177-day period, about 890 light-years away.
+Compare it with neighbouring stars of magnitude 3 to 4, and set its period and curve shape against Delta Cephei.
+皮戈特在 1784 年發現它的變化，比仙王座 δ 還早幾個星期。
+Edward Pigott found its variation in 1784, a few weeks before Delta Cephei's was noticed.
+@WDS07041+2034|variable|VSX14665,ζ Gem
+雙子座的井宿七，一顆約 10 天一週期的造父變星。
+亮度在 3.6 到 4.2 等之間緩慢起伏。
+Mekbuda in Gemini is a Cepheid with a period of about 10 days.
+It rises and falls gently between magnitude 3.6 and 4.2.
+古典造父變星，週期約 10.15 天，週期本身還在緩慢改變。
+光變曲線較對稱；連續數週目視或測光即可定出週期。
+A classical Cepheid with a period near 10.15 days that is itself slowly changing.
+Its light curve is fairly symmetrical; a few weeks of visual or photometric estimates fix the period.
+德國天文學家施密特在 1844 年確認它會以約 10 天的週期變光。
+Julius Schmidt found in 1844 that it varies with a period of about 10 days.
+@WDS18501+3322|variable|β Lyr
+天琴座的漸臺二，兩顆星互相遮掩、不斷變亮變暗。
+約 13 天一週期，可和旁邊的漸臺三比較亮度。
+Sheliak in Lyra is a pair of stars that eclipse each other, so its light never holds still.
+Over about 13 days it can be compared with its neighbour Gamma Lyrae.
+半分離食雙星，週期約 12.94 天，兩星之間有物質轉移與吸積盤。
+主食與次食深度不同，極大之間亮度仍連續變化；光譜可見發射線。
+A semi-detached eclipsing binary of about 12.94 days with mass transfer and an accretion disc.
+Primary and secondary minima differ in depth and the light varies continuously between them; its spectrum shows emission lines.
+古德利克在 1784 年發現它會變光。
+John Goodricke discovered its variability in 1784.
+@VSX13285|variable|χ Cyg
+天鵝座 χ，變化幅度非常大的紅色長週期變星。
+亮時肉眼可見，暗時需要中型望遠鏡，一輪大約 13 個月。
+Chi Cygni is a red long-period variable with an enormous range.
+At its best it is visible to the eye and at its faintest needs a mid-sized telescope, over a cycle of about 13 months.
+米拉型 S 型星，週期約 408 天，星等範圍約 3.3 到 14.2。
+每 7 到 10 天估一次亮度即可；各週期的極大亮度差異很大，不可只靠預報。
+An S-type Mira variable with a period near 408 days, ranging from about magnitude 3.3 to 14.2.
+One estimate every 7 to 10 days is enough; maxima differ widely from cycle to cycle, so do not rely on predictions alone.
+德國天文學家基爾希在 1686 年發現它會變光。
+Gottfried Kirch discovered its variability in 1686.
+@VSX17032|variable|R Leo
+獅子座 R，軒轅十四附近的紅色長週期變星。
+亮時用雙筒甚至肉眼可見，暗時需要小望遠鏡，顏色明顯偏紅。
+R Leonis is a red long-period variable not far from Regulus.
+Binoculars or even the eye catch it when bright, a small telescope is needed when faint, and it looks distinctly red.
+米拉型紅巨星，週期約 312 天，距離約 370 光年。
+目視估計紅色星時盡量快速掃視比較，避免長時間凝視造成偏亮。
+A Mira-type red giant with a period of about 312 days, roughly 370 light-years away.
+Judge this red star with quick glances; staring makes red stars seem brighter than they are.
+它膨脹時的半徑約為太陽的 320 倍，大約到達火星軌道。
+Its radius is about 320 times the Sun's, reaching roughly as far as the orbit of Mars.
+@VSX15960|variable|R Hya
+長蛇座 R，尾端附近的紅色長週期變星。
+最亮時約 3.5 等肉眼可見，最暗時約 11 等。
+R Hydrae is a red long-period variable near the tail of the Water Snake.
+It reaches about magnitude 3.5 for the naked eye and sinks to about 11.
+米拉型變星，週期近一年多一點，距離約 410 光年。
+週期在 1770 到 1950 年間持續縮短；長期目視紀錄有實際研究價值。
+A Mira variable with a period of a little over a year, about 410 light-years away.
+Its period shortened steadily between 1770 and 1950, so long visual records have real research value.
+赫維留斯在 1662 年已記錄過它，馬拉爾迪在 1702 年確認它會變光。
+Hevelius recorded it in 1662, and Maraldi established in 1702 that it varies.
+@VSX10600|variable|R CrB
+北冕座 R，平常穩定、偶爾突然大幅變暗的奇特恆星。
+通常約 6 等，雙筒可見；若哪天找不到它，代表正在變暗。
+R Coronae Borealis stays steady for long stretches, then suddenly fades dramatically.
+Usually near magnitude 6 and visible in binoculars; if it goes missing, a fade is under way.
+北冕座 R 型變星原型，不定期自約 6 等降到最暗約 15 等，再花數月回升。
+發現變暗時應提高觀測頻率；碳塵凝結遮光是其特徵，恢復期常有起伏。
+The prototype of its class, fading irregularly from about magnitude 6 to as faint as 15 and recovering over months.
+Step up the observing rate once a fade starts; obscuring carbon dust is the cause, and recovery is often uneven.
+皮戈特在 1795 年發現它的變化。
+Edward Pigott discovered its variability in 1795.
+@VSX34117|variable|R Sct
+盾牌座 R，銀河中一顆亮度起伏不規則的黃色超巨星。
+雙筒可追蹤，深淺極小交替出現。
+R Scuti is a yellow supergiant in the Milky Way whose light rises and falls unevenly.
+Binoculars can follow it as deep and shallow minima alternate.
+最亮的金牛座 RV 型脈動變星，亮度約 4.2 到 8.6 等，週期約 144 天。
+每 5 天左右估計一次，可看出深淺交替的雙波曲線。
+The brightest RV Tauri pulsator, ranging from about magnitude 4.2 to 8.6 with a period near 144 days.
+An estimate every five days or so reveals the alternating deep and shallow minima.
+1795 年皮戈特發現它時，已知的變星還寥寥無幾。
+When Edward Pigott found it in 1795, only a handful of variable stars were known.
+@VSX9069|variable
+仙王座 μ，又稱石榴石星，肉眼可見顏色很紅的超巨星。
+望遠鏡或雙筒中呈濃郁的橙紅色。
+Mu Cephei, the Garnet Star, is a supergiant whose red colour is striking.
+Binoculars or a telescope show a rich orange-red.
+M 型紅超巨星，半規則變光，約 3.4 到 5.1 等。
+週期長且不規則，需以年計的紀錄；可與附近白色星對照色彩。
+An M-type red supergiant varying semiregularly between about magnitude 3.4 and 5.1.
+Its long, uneven cycles need years of records; compare its colour with a nearby white star.
+赫歇爾形容它是非常漂亮的深石榴石色，「石榴石星」因此得名。
+William Herschel described it as a very fine deep garnet colour, which gave it the name Garnet Star.
+@VSX6328|variable|η Car
+船底座 η，位在南天星雲中的極大質量恆星系統。
+南天目標，在台灣緯度只出現在南方地平線附近；望遠鏡中周圍有橘色的小星雲。
+Eta Carinae is a very massive star system set in a southern nebula.
+A southern target that stays very low or never rises for northern observers; a telescope shows a small orange nebula around it.
+至少兩顆恆星的系統，總光度超過太陽的五百萬倍，距離約 7,500 光年。
+高倍可辨認人形宇宙塵雲的雙瓣結構；亮度自 20 世紀中葉起持續上升。
+A system of at least two stars with over five million times the Sun's luminosity, about 7,500 light-years away.
+High power reveals the two lobes of the dusty Homunculus; its brightness has been rising since the mid 20th century.
+1843 年的大爆發讓它一度成為夜空第二亮的恆星，之後又淡到肉眼看不見。
+In its great eruption of 1843 it became the second brightest star in the night sky, then faded below naked-eye sight.
+@VSX36240|variable|λ Tau
+金牛座 λ，一顆週期不到四天的食變星。
+亮度在約 3.4 到 3.9 等之間，變暗時肉眼仔細比較看得出來。
+Lambda Tauri is an eclipsing variable with a period under four days.
+It ranges from about magnitude 3.4 to 3.9, and a careful eye can catch the dip.
+食雙星，週期約 3.953 天，是一個三合星系統。
+主食深約 0.4 等、次食約 0.1 等；次食需光電測光才可靠。
+An eclipsing binary of about 3.953 days within a triple system.
+The primary eclipse is about 0.4 magnitude deep and the secondary about 0.1, which calls for photometry.
+1848 年發現它是食雙星，是歷史上第三顆被確認的。
+Its eclipses were established in 1848, only the third such system found.
+@VSX17280|variable|R Lep
+天兔座 R，又稱欣德的深紅星，是顏色很紅的碳星。
+望遠鏡中呈深紅色；亮度會大幅變化，暗時需要較大口徑。
+R Leporis, Hind's Crimson Star, is a very red carbon star.
+A telescope shows a deep red point; its brightness changes a great deal and needs more aperture when faint.
+米拉型碳星，約 5.5 到 11.7 等，週期約 430 天。
+光譜以 C₂ 與 CN 吸收帶為主，藍端幾乎被吸收；是光譜入門的強烈對比目標。
+A carbon Mira variable of about magnitude 5.5 to 11.7 with a period near 430 days.
+C₂ and CN bands dominate its spectrum and swallow much of the blue, a striking contrast target for beginners in spectroscopy.
+英國天文學家欣德在 1845 年觀測它時留意到那抹深紅。
+J. R. Hind observed it in 1845, and its crimson colour has carried his name since.

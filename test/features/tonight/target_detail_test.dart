@@ -426,7 +426,7 @@ void main() {
       expect(find.text(advEn.observing), findsOneWidget);
       expect(find.text(begEn.summary), findsNothing);
 
-      // Target without a curated note (Jupiter) falls back cleanly.
+      // Without a curated note, Jupiter falls back cleanly.
       await tester.pumpWidget(
         StarNoteApp(
           localeController: LocaleController(const Locale('en')),
@@ -436,6 +436,9 @@ void main() {
           home: TargetDetailPage(
             target: jupiter,
             plan: plan,
+            targetNotes: TargetNotesLibrary.parse(
+              '{"formatVersion":1,"updated":"2026-12-22","notes":[]}',
+            ),
             now: fixedNow,
             liveNow: false,
           ),

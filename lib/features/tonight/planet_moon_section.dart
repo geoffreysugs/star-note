@@ -482,7 +482,9 @@ class _MoonLandmarks extends StatelessWidget {
           if (features.isEmpty) _Note(l10n.moonFeaturesNone),
           for (final TerminatorFeature f in features)
             _Feature(
-              name: f.feature.name,
+              name: Localizations.localeOf(context).languageCode == 'zh'
+                  ? '${f.feature.zhName} · ${f.feature.name}'
+                  : f.feature.name,
               detail:
                   '${l10n.moonFeaturePlace(_direction(f.eastOfCentre, f.northOfCentre))}'
                   ' · ${f.feature.diameterKm} km\n'

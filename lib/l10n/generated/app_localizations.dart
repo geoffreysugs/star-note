@@ -11612,6 +11612,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These numbers are not in your note: {numbers}'**
   String journalTidyNewNumbers(String numbers);
+
+  /// No description provided for @targetStoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get targetStoryHeading;
 }
 
 class _AppLocalizationsDelegate

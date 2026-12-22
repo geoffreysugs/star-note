@@ -1,0 +1,275 @@
+@WDS19307+2758|double|β Cyg
+天鵝座喙部的雙星輦道增七，是最常被推薦的彩色雙星之一。
+小望遠鏡低倍就能分開：較亮的一顆偏金黃，較暗的一顆偏藍。
+Albireo marks the beak of the Swan and is one of the most often recommended colourful pairs.
+A small telescope at low power splits it into a brighter golden star and a fainter blue one.
+兩星相距約 34″；是否為互繞的束縛系統仍未確定，若是，週期至少約 10 萬年。
+適合練習辨色；稍微離焦可讓顏色更明顯。黃色主星本身是緊密的多重系統，目視無法分開。
+The stars sit about 34″ apart; whether they are bound is still unsettled, and if so the period is at least 100,000 years.
+A good colour-judging exercise; slight defocus strengthens the hues. The yellow primary is itself a close multiple that the eye cannot split.
+它雖然編號是天鵝座 β，亮度卻排在天鵝座第五左右，比 γ、δ、ε 都暗。
+Although lettered Beta, it is only about the fifth brightest point in Cygnus, fainter than Gamma, Delta and Epsilon.
+@HYG65173|double|ζ UMa
+北斗七星斗柄中間的開陽，旁邊就是肉眼可見的輔星。
+先用肉眼分出開陽和輔，再用小望遠鏡把開陽本身分成兩顆。
+Mizar is the middle star of the Big Dipper's handle, with Alcor close beside it to the naked eye.
+Spot Mizar and Alcor by eye first, then use a small telescope to split Mizar itself into two.
+開陽 A、B 相距約 14″，兩者各自又是光譜雙星，合計為四合星。
+低倍可同時容納開陽、輔與周圍星場；開陽 AB 在 50 倍左右即清楚分離，適合校對尋星與分辨。
+Mizar A and B are about 14″ apart, and each is a spectroscopic binary, making Mizar a quadruple star.
+Low power frames Mizar, Alcor and the field together; about 50x cleanly separates A and B, a handy check for finder alignment.
+開陽與輔自古被稱為「馬與騎士」，能不能看出兩顆星常被當作視力測驗。
+Arab tradition called Mizar and Alcor the horse and rider, and telling them apart has long served as an eye test.
+@HYG61748|double|γ Vir
+室女座的太微左垣二，由兩顆幾乎一模一樣的黃白色恆星組成。
+望遠鏡中高倍下是兩顆亮度相同、並排的星點。
+Porrima in Virgo is a pair of nearly identical yellow-white stars.
+At medium to high power a telescope shows two equal points side by side.
+軌道週期約 169 年，目前相距約 3.4″，1990 年代到 2010 年代初曾近到小望遠鏡難以分開。
+100 倍以上觀察，兩星亮度幾乎相同；長期記錄方位角可直接看出軌道運動。
+Its orbit takes about 169 years; now about 3.4″ apart, it closed too far for small telescopes from the 1990s into the early 2010s.
+Use 100x or more on the matched pair; logging the position angle over years shows the orbital motion directly.
+名字來自古羅馬掌管預言的女神 Porrima。
+The name comes from Porrima, a Roman goddess of prophecy.
+@HYG9618|double|γ And
+仙女座的天大將軍一，是顏色對比鮮明的雙星。
+小望遠鏡可看到金黃色的亮星旁邊緊跟著一顆藍色小星。
+Almach in Andromeda is a pair with a strong colour contrast.
+A small telescope shows a bright golden star with a smaller blue one close beside it.
+主星與伴星相距約 10″；伴星本身又是多重系統，整組至少四顆星。
+約 50 倍即可分開；大口徑與極佳視寧度可嘗試伴星 B、C，間距小於 1″。
+The two main stars are about 10″ apart; the companion is itself multiple, so the system holds at least four stars.
+About 50x separates it; large apertures in excellent seeing can attempt the sub-arcsecond pair inside the companion.
+德國天文學家梅耶在 1778 年發現它是雙星。
+Johann Tobias Mayer discovered in 1778 that it is double.
+@HYG50440|double|γ Leo
+獅子座鬃毛上的軒轅十二，是兩顆橘黃色巨星組成的雙星。
+望遠鏡中倍可看到一亮一次亮的兩顆金黃色星點緊靠在一起。
+Algieba in the Lion's mane is a pair of orange-yellow giant stars.
+At medium power a telescope shows two golden points, one a little fainter, close together.
+兩星相距約 5″，軌道週期估計約 550 年，目前只追蹤到一部分軌道。
+80 倍以上清楚分離；兩星光譜型為 K0 III 與 G7 III，可比較細微色差。
+The pair is about 5″ apart with an orbit estimated near 550 years, only partly traced so far.
+80x or more splits it cleanly; the K0 III and G7 III giants offer a subtle colour comparison.
+威廉·赫歇爾在 1792 年發現這顆星其實是兩顆。
+William Herschel discovered its double nature in 1792.
+@HYG36744|double|α Gem
+雙子座的北河二，肉眼是一顆白色亮星，實際上由六顆星組成。
+望遠鏡中高倍可看到兩顆緊靠的白色亮星，旁邊較遠處還有一顆暗紅小星。
+Castor in Gemini looks like one white star to the eye but is made of six.
+Medium to high power shows two close white stars, with a faint reddish one farther off.
+三個可見成員 A、B、C 各自都是光譜雙星；AB 目前相距約 5″。
+AB 在 80 倍以上分離良好；C 星距約 70″、約 10 等，是一對紅矮星食雙星。
+Each of the three visible members, A, B and C, is a spectroscopic binary; A and B are now about 5″ apart.
+80x or more splits AB well; C, near magnitude 10 about 70″ away, is an eclipsing pair of red dwarfs.
+1718 年龐德就記下它是雙星；之後的觀測發現每一顆裡面還各藏著一對。
+James Pound recorded it as double in 1718; later work found that each visible star hides a pair of its own.
+@HYG62925|double|α CVn
+獵犬座最亮的常陳一，是一對很好分開的雙星。
+小望遠鏡低倍就能看到一亮一暗兩顆白色星點。
+Cor Caroli, the brightest star of the Hunting Dogs, is an easy double.
+A small telescope at low power shows a brighter and a fainter white point.
+兩星相距約 19″；主星是磁場極強的化學特殊星，也是一類變星的原型。
+30 倍左右即可分離；主星的亮度與譜線隨自轉有小幅變化，目視難以察覺。
+The stars are about 19″ apart; the primary is a strongly magnetic chemically peculiar star and the prototype of a class of variables.
+About 30x is enough; the primary's brightness and spectral lines vary slightly as it rotates, too little for the eye to notice.
+名字意思是「查理之心」，紀念英國國王查理一世或查理二世。
+The name means Charles's Heart, honouring King Charles I or Charles II of England.
+@HYG71879|double|ε Boo
+牧夫座的梗河一，是顏色對比漂亮但靠得很近的雙星。
+需要口徑約 76 公釐以上、高倍率，才能看到亮星旁的小伴星。
+Izar in Boötes is a close pair with a lovely colour contrast.
+It takes about 76 mm of aperture and high power to show the small companion beside the bright star.
+兩星相距約 2.9″，亮度差約 2.2 等。
+150 倍左右並等待視寧度穩定；伴星藏在主星第一繞射環附近，是分辨能力的好測試。
+The pair is about 2.9″ apart with a difference of about 2.2 magnitudes.
+Try around 150x in steady air; the companion lies near the primary's first diffraction ring, a fair test of resolution.
+天文學家斯特魯維因為它的顏色，另外替它取名 Pulcherrima，拉丁文意思是最美的。
+F. G. W. Struve named it Pulcherrima, Latin for loveliest, because of its contrasting colours.
+@WDS18443+3940|double|ε Lyr
+織女星旁的天琴座 ε，俗稱「雙雙星」。
+雙筒望遠鏡看到兩顆星；望遠鏡高倍下，每一顆又各分成兩顆。
+Epsilon Lyrae, beside Vega, is known as the Double Double.
+Binoculars show two stars; high power in a telescope splits each of them again.
+兩對相距約 209″，對內間距約 2.1″ 與 2.4″，距離約 160 光年。
+口徑 70 公釐以上、120 倍左右可同時分開兩對；兩對的方位角大致互相垂直。
+The two pairs are about 209″ apart and their inner separations about 2.1″ and 2.4″, at roughly 160 light-years.
+About 120x with 70 mm or more splits both pairs; their position angles are roughly at right angles.
+兩對星彼此繞行一圈要數十萬年。
+The two pairs take hundreds of thousands of years to circle each other.
+@WDS21069+3845|double|61 Cyg
+天鵝座 61，兩顆橘色矮星組成的近鄰雙星。
+雙筒望遠鏡或小望遠鏡低倍可看到兩顆顏色相近的橘色星點。
+61 Cygni is a nearby pair of orange dwarf stars.
+Binoculars or a small telescope at low power show two similar orange points.
+兩星相距約 32″，軌道週期約 659 年，距離約 11.4 光年。
+適合做恆星自行的長期記錄；兩星為 K 型矮星，光譜中金屬線豐富。
+The stars are about 32″ apart, orbit in about 659 years and lie about 11.4 light-years away.
+A good subject for logging proper motion over the years; both K dwarfs show rich metal lines in their spectra.
+1838 年白塞爾量出它的視差，這是太陽以外第一顆被量出距離的恆星。
+In 1838 Friedrich Bessel measured its parallax, the first distance ever found to a star other than the Sun.
+@WDS01535+1918|double|γ Ari
+白羊座的婁宿二，由兩顆亮度幾乎相同的白色星組成。
+小望遠鏡可看到像一對車燈的兩顆白星。
+Mesarthim in Aries is made of two white stars of almost equal brightness.
+A small telescope shows two white points like a pair of headlamps.
+兩星相距約 7″，亮度 4.5 與 4.6 等。
+50 倍左右清楚分離；亮度相近，適合作為間距與方位角的目測練習。
+The pair is about 7″ apart, magnitudes 4.5 and 4.6.
+About 50x splits it cleanly; the matched brightness makes it good practice for estimating separation and position angle.
+英國科學家虎克在 1664 年發現它是雙星，是很早被認出的望遠鏡雙星。
+Robert Hooke found it to be double in 1664, one of the early telescopic double stars.
+@WDS08122+1739|double|ζ Cnc
+巨蟹座 ζ，一組可分成三顆的多重星。
+低倍看到兩顆；高倍下較亮的那顆還能再分成兩顆。
+Zeta Cancri is a multiple star that can be split into three.
+Low power shows two stars; high power splits the brighter one again.
+外側一對相距約 6″，內側 A、B 約 1.1″，整組距離約 82 光年。
+6″ 的一對小口徑即可；1.1″ 的 AB 需要約 12 公分以上口徑與穩定大氣。
+The wider pair is about 6″ apart and the inner A and B about 1.1″, at some 82 light-years.
+Small apertures handle the 6″ pair; the 1.1″ pair wants about 12 cm or more and steady air.
+梅耶在 1756 年發現它是雙星，赫歇爾在 1781 年又把較亮的一顆分開。
+Tobias Mayer found it double in 1756, and William Herschel split the brighter star again in 1781.
+@WDS02020+0246|double|α Psc
+雙魚座的外屏七，一對靠得很近的白色雙星。
+需要高倍率才能看到兩顆緊貼的星點。
+Alrescha in Pisces is a close pair of white stars.
+High power is needed to show two points nearly touching.
+兩星相距約 1.9″，亮度 4.1 與 5.2 等。
+口徑 8 公分以上、150 倍以上，在穩定大氣下可分離。
+The stars are about 1.9″ apart, magnitudes 4.1 and 5.2.
+Use 8 cm of aperture or more at 150x or higher in steady air.
+名字來自阿拉伯語的「繩子」，對應連接兩條魚的那條線。
+The name comes from the Arabic for the cord, the line that ties the two fishes together.
+@HYG13813|double|θ Eri
+波江座的天園六，兩顆亮度相近的白色星。
+小望遠鏡可看到兩顆明亮的白星；北半球中緯度地區它位置很低。
+Acamar in Eridanus is a pair of white stars of similar brightness.
+A small telescope shows two bright white stars; from northern mid-latitudes it stays very low.
+兩星相距約 8″，亮度 3.2 與 4.1 等，皆為 A 型星。
+50 倍左右分離；低空觀測時注意大氣色散。
+The stars are about 8″ apart, magnitudes 3.2 and 4.1, both of type A.
+About 50x splits it; watch for atmospheric dispersion when it is low.
+名字意思是「河流的盡頭」；古代天文學家把它列在波江這條天河的末端。
+The name means the end of the river, the southern end of Eridanus as the old astronomers drew it.
+@HYG78580|double|β Sco
+天蠍座頭部的房宿四，是一對很好分開的藍白色雙星。
+小望遠鏡低倍可看到一亮一暗兩顆藍白星。
+Acrab, in the head of the Scorpion, is an easy blue-white double.
+A small telescope at low power shows a bright and a fainter blue-white star.
+可見的兩顆相距約 13.7″，各自又是更複雜的多重系統。
+30 倍即可分離；位置接近黃道，偶爾會被月球掩食，可留意掩星預報。
+The visible pair is about 13.7″ apart, and each star is a more complex system.
+30x is enough; lying near the ecliptic, it is sometimes occulted by the Moon, worth checking in predictions.
+它偶爾也會被行星遮掩，上一次是 1971 年 5 月 13 日的木星。
+Planets can occasionally hide it too; the last time was Jupiter on 13 May 1971.
+@WDS04153-0739|double|ο² Eri
+波江座 ο²，一組包含白矮星的三合星。
+小望遠鏡可在黃橙色主星旁看到一顆暗得多的伴星，那就是白矮星。
+Keid, Omicron-2 Eridani, is a triple star that includes a white dwarf.
+A small telescope shows a much fainter companion beside the orange-yellow primary, and that is the white dwarf.
+主星與伴星相距約 83″，距離僅約 16.3 光年；B 為白矮星、C 為紅矮星。
+B 約 9.5 等，是最容易目視的白矮星；C 約 11 等，與 B 靠近，需較高倍率。
+The pair is about 83″ from the primary at only 16.3 light-years; B is a white dwarf and C a red dwarf.
+B, near magnitude 9.5, is the easiest white dwarf to see; C, near magnitude 11 and close to B, needs more power.
+赫歇爾在 1783 年發現這對伴星；其中的 B 星後來成為第一顆被認出的白矮星。
+Herschel found the companions in 1783, and B later became the first white dwarf ever recognised.
+@WDS00491+5749|double|η Cas
+仙后座的王良三，一對顏色不同的近鄰雙星。
+小望遠鏡中倍可看到黃色主星旁有一顆偏紅橙的小星。
+Achird in Cassiopeia is a nearby pair with two different colours.
+At medium power a small telescope shows a yellow star with a smaller reddish-orange one beside it.
+兩星相距約 13″，距離約 19 光年。
+50 倍左右即可分離；亮度差約 3.8 等，可比較不同色指數的星色。
+The stars are about 13″ apart and some 19 light-years away.
+About 50x splits them; the 3.8 magnitude difference and unlike colours reward careful viewing.
+威廉·赫歇爾在 1779 年 8 月發現它是雙星。
+William Herschel discovered it was double in August 1779.
+@WDS20467+1607|double|γ Del
+海豚座菱形一角的雙星。
+小望遠鏡可看到兩顆顏色略有差異的星，常被形容為橘色與黃綠色。
+A double star marking one corner of the diamond of Delphinus.
+A small telescope shows two stars of slightly different colours, often described as orange and lime.
+兩星相距約 9″，亮度 4.4 與 5.0 等。
+50 倍左右分離；顏色印象因人而異，可記下自己看到的色調。
+The pair is about 9″ apart, magnitudes 4.4 and 5.0.
+About 50x splits it; colour impressions differ between observers, so note what you see yourself.
+海豚座的菱形又被稱為「約伯的棺材」，這顆星是其中一角。
+The diamond of Delphinus is nicknamed Job's Coffin, and this star is one of its corners.
+@WDS08467+2846|double|ι Cnc
+巨蟹座北方的寬雙星，顏色對比明顯。
+雙筒望遠鏡穩定架設或小望遠鏡低倍可分成一亮一暗兩顆。
+A wide pair in northern Cancer with a clear colour contrast.
+Steadily held binoculars or a small telescope at low power split it into a brighter and a fainter star.
+兩星相距約 30″，亮度 4.1 與 6.0 等，距離約 350 光年。
+低倍即可分離；適合與天鵝座 β 比較色彩飽和度。
+The stars are about 30″ apart, magnitudes 4.1 and 6.0, roughly 350 light-years away.
+Low power splits it; compare its colour saturation with Albireo.
+兩顆星以相同的方向和速度在天空中移動，但還沒有人算出它們的軌道。
+The two stars move across the sky together, yet no orbit has been worked out for them.
+@WDS12351+1823|double|24 Com
+后髮座的彩色雙星，肉眼勉強可見。
+小望遠鏡低倍可看到一顆橘色星和旁邊一顆偏藍白的星。
+A colourful pair in Coma Berenices, faintly visible to the naked eye.
+A small telescope at low power shows an orange star with a bluish-white one beside it.
+兩星相距約 20″；較暗的一顆本身是週期約 7.33 天的光譜雙星。
+30 倍即可分離；整組距離約 370 光年。
+The stars are about 20″ apart, and the fainter is a spectroscopic binary with a 7.33-day period.
+30x splits it; the system lies roughly 370 light-years away.
+若兩顆亮星確實互相束縛，繞一圈估計要約 28,000 年。
+If the two visible stars are bound, one orbit is estimated to take about 28,000 years.
+@WDS11182+3132|double|ξ UMa
+大熊座後腳的 ξ 星，一對靠得很近的黃色雙星。
+需要中高倍率才能看到兩顆亮度相近的星點。
+Alula Australis in the Great Bear is a close pair of yellow stars.
+Medium to high power is needed to show the two similar points.
+軌道週期約 59.84 年，目前相距約 2.6″；兩星又各有看不見的伴星。
+口徑 7 公分以上、120 倍左右；週期短，數年間方位角變化就很明顯。
+The orbit takes about 59.84 years and the pair is now about 2.6″ apart; each star also has unseen companions.
+Use 7 cm or more at about 120x; the short period makes the position angle change noticeably within a few years.
+它是第一對被算出軌道的目視雙星，由薩瓦里在 1828 年完成。
+It was the first visual double to have its orbit computed, by Félix Savary in 1828.
+@WDS18562+0412|double|θ Ser
+巨蛇座尾端的天市左垣七，兩顆非常相似的白色星。
+小望遠鏡低倍可看到兩顆幾乎一樣亮的白星。
+Alya at the tip of the Serpent's tail is a pair of very similar white stars.
+A small telescope at low power shows two white stars of nearly equal brightness.
+兩星相距約 22″，亮度 4.6 與 4.9 等，距離約 130 光年。
+30 倍即可分離；附近另有一顆 6.7 等的視線伴星。
+The stars are about 22″ apart, magnitudes 4.6 and 4.9, about 130 light-years away.
+30x splits it; a magnitude 6.7 star nearby is only a line-of-sight neighbour.
+自 1755 年的最早觀測以來，兩顆星的相對位置幾乎沒有改變。
+Their relative positions have hardly changed since the first measurements in 1755.
+@WDS05353-0523|double|θ¹ Ori
+獵戶座大星雲中心的四合星，俗稱四邊形星團。
+小望遠鏡中高倍可在星雲中央看到排成梯形的四顆星。
+The Trapezium at the heart of the Orion Nebula.
+At medium power a small telescope shows four stars in a trapezoid inside the nebula.
+年輕的緊密疏散星團，最亮的成員是 O 型星 θ¹ Ori C，照亮周圍星雲。
+100 倍以上可清楚分出 A 到 D；大口徑與穩定大氣可嘗試約 11 等的 E、F。
+A young, tight cluster whose brightest member, the O-type star Theta-1 C, lights up the nebula around it.
+100x or more separates stars A to D cleanly; large apertures in steady air can try for E and F near magnitude 11.
+伽利略在 1617 年 2 月 4 日畫下其中三顆星，卻沒有記錄周圍的星雲。
+Galileo sketched three of these stars on 4 February 1617 but did not record the nebula around them.
+@WDS05387-0236|double|σ Ori
+獵戶腰帶東端下方的多重星。
+小望遠鏡可在一顆亮星旁看到兩到三顆排開的小星。
+A multiple star just below the eastern end of Orion's Belt.
+A small telescope shows two or three fainter stars strung out beside a bright one.
+年輕星團的核心；D、E 與主星相距約 13″ 與 42″。
+50 倍左右可見 AB、D、E；約 8.8 等的 C 星需要較佳條件。
+The core of a young cluster; components D and E lie about 13″ and 42″ from the primary.
+About 50x shows AB, D and E; component C near magnitude 8.8 needs better conditions.
+它自古肉眼可見，托勒密的《天文學大成》卻沒有收錄。
+Known to the eye since antiquity, it was nevertheless left out of Ptolemy's Almagest.
+@WDS17322+5511|double|ν Dra
+天龍頭部最暗的那顆星，其實是一對雙胞胎般的白色星。
+雙筒望遠鏡穩定架設就能分開，看起來像一對眼睛。
+The faintest star in the Dragon's head is really a matched pair of white stars.
+Steadily held binoculars split it into what looks like a pair of eyes.
+兩星相距約 62″，亮度同為約 4.9 等，視差與自行一致。
+低倍即可；較亮的一顆是週期很短的光譜雙星。
+The stars are about 62″ apart, both near magnitude 4.9, with matching parallax and motion.
+Any low power will do; one of the two is also a short-period spectroscopic binary.
+它的俗名 Kuma 是隨 1948 年捷克出版的 Skalnate Pleso 星圖才流傳開來。
+The name Kuma became known through the Skalnate Pleso atlas published in Czechoslovakia in 1948.

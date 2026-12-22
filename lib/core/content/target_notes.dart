@@ -22,7 +22,12 @@ const int targetNotesFormatVersion = 1;
 enum TargetNoteKind {
   messier('messier'),
   dso('dso'),
-  spectral('spectral');
+  spectral('spectral'),
+
+  /// The Moon and the planets (`body:<name>` ids).
+  solarSystem('solarSystem'),
+  doubleStar('double'),
+  variableStar('variable');
 
   const TargetNoteKind(this.key);
 
@@ -78,6 +83,7 @@ class TargetNote {
     this.catalogId,
     this.messier,
     this.aliases = const <String>[],
+    this.story,
   });
 
   /// Canonical note identifier, e.g. `M42`, `NGC0869`, `HYG91262`.
@@ -96,6 +102,9 @@ class TargetNote {
 
   final LocalizedTargetNoteCopy beginner;
   final LocalizedTargetNoteCopy advanced;
+
+  /// One true story or fact, the same at both depths; only some notes have one.
+  final Map<ContentLang, String>? story;
 
   /// Returns the copy for [lang] and [depth].
   TargetNoteCopy copyFor({
@@ -348,6 +357,17 @@ List<String> validateTargetNotes(
         );
       }
     }
+    final Map<ContentLang, String>? story = n.story;
+    if (story != null) {
+      for (final ContentLang lang in ContentLang.values) {
+        _validateField(
+          problems,
+          where: '${n.id}.story.${lang.code}',
+          lang: lang,
+          text: story[lang]!,
+        );
+      }
+    }
   }
 
   if (requireAllMessier) {
@@ -499,6 +519,7 @@ TargetNote _parseNote(Object? raw, String where) {
       'messier',
       'beginner',
       'advanced',
+      'story',
     },
     where,
     requiredKeys: const <String>{'id', 'kind', 'beginner', 'advanced'},
@@ -531,7 +552,12 @@ TargetNote _parseNote(Object? raw, String where) {
     '$where.advanced',
   );
 
+  final Map<ContentLang, String>? story = obj['story'] == null
+      ? null
+      : _parseStory(obj['story'], '$where.story');
+
   return TargetNote(
+    story: story,
     id: id,
     catalogId: catalogId,
     aliases: aliases,
@@ -540,6 +566,18 @@ TargetNote _parseNote(Object? raw, String where) {
     beginner: beginner,
     advanced: advanced,
   );
+}
+
+Map<ContentLang, String> _parseStory(Object? raw, String where) {
+  final Map<String, Object?> obj = _asObject(raw, where);
+  final Set<String> langKeys = <String>{
+    for (final ContentLang lang in ContentLang.values) lang.code,
+  };
+  _checkKeys(obj, langKeys, where, requiredKeys: langKeys);
+  return Map<ContentLang, String>.unmodifiable(<ContentLang, String>{
+    for (final ContentLang lang in ContentLang.values)
+      lang: _asNonEmptyString(obj[lang.code], '$where.${lang.code}'),
+  });
 }
 
 LocalizedTargetNoteCopy _parseLocalizedCopy(Object? raw, String where) {

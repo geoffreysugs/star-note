@@ -6741,4 +6741,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalTidyNewNumbers(String numbers) {
     return 'These numbers are not in your note: $numbers';
   }
+
+  @override
+  String get targetStoryHeading => 'Story';
 }

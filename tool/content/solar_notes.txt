@@ -1,0 +1,88 @@
+@body:moon|solarSystem
+地球唯一的天然衛星，直徑約 3,474 公里，大約是地球的四分之一。
+肉眼就能分辨暗色的月海與明亮的高地；雙筒望遠鏡可看到大型環形山，明暗交界線附近的地形最清楚。
+Earth's only natural satellite, about 3,474 km across, roughly a quarter of Earth's width.
+The naked eye already separates the dark maria from the bright highlands; binoculars show large craters, clearest along the line between day and night.
+潮汐鎖定使月球大致以同一面朝向地球，天平動讓地面觀測者累計可見約 59% 的月面。
+低太陽高度角時陰影最長，適合以中高倍率觀察中央峰、階梯狀坑壁與月溪；滿月前後陰影短，改看輻射紋。
+Tidal locking keeps one face towards Earth, while libration lets an observer see about 59 percent of the surface over time.
+Low Sun angles give the longest shadows for central peaks, terraced walls and rilles at medium to high power; near full Moon, look for ray systems instead.
+月球背面從地球看不到。人類第一次看見它，是靠蘇聯的月球 3 號在 1959 年拍回的照片。
+The far side cannot be seen from Earth. People first saw it in photographs taken by the Soviet probe Luna 3 in 1959.
+@body:mercury|solarSystem
+離太陽最近、也是最小的行星，表面布滿撞擊坑，看起來很像月球。
+只在日出前或日落後的低空短暫出現，望遠鏡中是一個很小的圓面或彎月形。太陽在地平線上時不要掃視尋找。
+The smallest planet and the one nearest the Sun, with a cratered surface much like the Moon's.
+It shows only low in twilight, as a tiny disc or crescent in a telescope. Never sweep for it while the Sun is above the horizon.
+直徑約 4,880 公里，自轉與公轉呈 3:2 共振，一個太陽日約 176 個地球日。
+地面望遠鏡以相位變化為主要目標；低空大氣擾動大，紅色或紅外濾鏡有助於穩定影像。先確認太陽已完全落下。
+About 4,880 km across, locked in a 3:2 spin-orbit resonance that makes one solar day last about 176 Earth days.
+Its changing phase is the main target from the ground; a red or infrared filter helps steady the low-altitude image. Confirm the Sun has fully set first.
+水星上的一天比一年長：太陽從中午走到下一個中午要約 176 個地球日，剛好是兩個水星年。
+On Mercury a day outlasts a year: noon to noon takes about 176 Earth days, exactly two Mercury years.
+@body:venus|solarSystem
+大小和地球相近的行星，全球籠罩著厚厚的硫酸雲，是夜空中最亮的行星。
+肉眼是非常亮的白色光點；小望遠鏡或穩定架設的雙筒可看出它像月亮一樣有盈虧。
+A planet close to Earth in size, wrapped in thick sulfuric acid clouds, and the brightest planet in our sky.
+To the eye it is a brilliant white point; a small telescope or steadily held binoculars show that it has phases like the Moon.
+二氧化碳大氣在地表約 92 大氣壓、464°C，強烈溫室效應使它成為太陽系最熱的行星。
+可見光下雲層幾乎沒有細節；紫外濾鏡攝影能記錄雲紋，視直徑隨相位大幅改變，呈細彎月時最大。
+A carbon dioxide atmosphere at about 92 bar and 464 °C makes it the hottest planet through a runaway greenhouse effect.
+The clouds are nearly featureless in visible light; ultraviolet imaging records cloud markings, and apparent size swells greatly as the crescent thins.
+伽利略時代用望遠鏡看出金星的完整盈虧，成為推翻地心說的重要證據。
+Telescopes in Galileo's time revealed the phases of Venus, decisive evidence against the old Earth-centred model.
+@body:mars|solarSystem
+表面富含氧化鐵的岩石行星，因此呈現橘紅色，有稀薄的二氧化碳大氣。
+肉眼是橘紅色的亮點；望遠鏡中是小圓面，距離地球較近時可看出白色極冠和暗色斑紋。
+A rocky planet with iron oxide across its surface, which gives it an orange-red colour, under a thin carbon dioxide atmosphere.
+To the eye it is an orange-red point; a telescope shows a small disc, with a white polar cap and dark markings when Mars is near Earth.
+擁有太陽系最高的火山之一奧林帕斯山與長約 4,000 公里的水手號峽谷群。
+衝前後視直徑最大，以 150 倍以上觀察大瑟提斯等反照率特徵；紅色濾鏡加強地表、藍色濾鏡突顯雲霧。
+Home to Olympus Mons, among the tallest volcanoes known, and the Valles Marineris canyon system some 4,000 km long.
+Apparent size peaks near opposition; use 150x or more on albedo features such as Syrtis Major, a red filter for the surface and a blue one for clouds.
+火星的兩顆小衛星火衛一和火衛二，都是美國天文學家霍爾在 1877 年發現的。
+Both small moons of Mars, Phobos and Deimos, were discovered by Asaph Hall in 1877.
+@body:jupiter|solarSystem
+太陽系最大的行星，是以氫和氦為主的氣體巨行星，直徑約為地球的 11 倍。
+雙筒望遠鏡可看到旁邊排成一線的四顆大衛星；小望遠鏡可看到橫向的雲帶。
+The largest planet, a gas giant made mostly of hydrogen and helium, about 11 times Earth's diameter.
+Binoculars show up to four large moons in a line beside it; a small telescope adds the cloud belts.
+質量約為其他行星總和的 2.5 倍；大紅斑是有紀錄可追溯到 19 世紀的巨大風暴。
+自轉快，細節在數十分鐘內就有明顯位移；紅斑過中央經線、衛星與衛影凌日是主要觀測事件。
+Its mass is about 2.5 times that of all other planets combined; the Great Red Spot is a giant storm on record since the 19th century.
+It rotates quickly, so details shift within tens of minutes; watch for Red Spot transits of the central meridian and for moons and their shadows crossing the disc.
+伽利略在 1610 年用望遠鏡發現木星的四顆大衛星，顯示並非所有天體都繞著地球轉。
+In 1610 Galileo found Jupiter's four large moons with his telescope, showing that not everything circles the Earth.
+@body:saturn|solarSystem
+以明亮環系聞名的氣體巨行星，大小僅次於木星。
+肉眼是穩定的淡黃色光點；約 30 倍以上的小望遠鏡就能看出環，並常可看到最大的衛星泰坦。
+The gas giant famous for its bright rings, second in size only to Jupiter.
+To the eye it is a steady pale yellow point; a small telescope at about 30x shows the rings, often with its largest moon, Titan.
+平均密度約 0.69 g/cm³，是唯一平均密度低於水的行星。
+穩定大氣下用 100 倍以上尋找卡西尼環縫與球面上的雲帶；環的傾角逐年改變，影響可見細節。
+With a mean density of about 0.69 g/cm³, it is the only planet less dense than water.
+In steady air use 100x or more to find the Cassini Division and the globe's faint belts; the ring tilt changes from year to year and alters what you can see.
+伽利略在 1610 年以為土星兩側各有一顆衛星；直到惠更斯在 1655 年用更好的望遠鏡，才認出那是環。
+In 1610 Galileo took Saturn's shape for two moons at its sides; in 1655 Christiaan Huygens, with a better telescope, saw it was a ring.
+@body:uranus|solarSystem
+顏色偏青的冰巨行星，由水、氨、甲烷等物質與氫氦大氣組成。
+在暗空下勉強可用肉眼看到；雙筒望遠鏡中像一顆恆星，望遠鏡高倍下是青綠色的小圓面。
+A cyan-tinted ice giant made largely of water, ammonia and methane beneath a hydrogen and helium atmosphere.
+Barely visible to the naked eye under dark skies; binoculars show it as a star, and high power shows a small blue-green disc.
+自轉軸傾斜約 98 度，公轉週期約 84 年，兩極各經歷約 42 年的連續白晝與黑夜。
+視直徑僅約 4 角秒，需要 150 倍以上才像圓面；大口徑在良好視寧度下可嘗試天衛三與天衛四。
+Its axis is tipped so far that it orbits on its side; over an 84-year orbit each pole gets about 42 years of daylight and then 42 of darkness.
+Only about 4 arcseconds across, it needs 150x or more to look like a disc; large apertures in good seeing can try for Titania and Oberon.
+赫歇爾在 1781 年 3 月 13 日於英國巴斯的自家花園發現它，起初還以為是一顆彗星。
+William Herschel found it on 13 March 1781 from his garden in Bath, and at first reported it as a comet.
+@body:neptune|solarSystem
+已知最外側的行星，是藍色調的冰巨行星。
+肉眼看不到；需要星圖配合雙筒或望遠鏡尋找，高倍下是很小的藍色圓面。
+The farthest known planet, a bluish ice giant.
+It is invisible to the naked eye; find it with a chart and binoculars or a telescope, where high power shows a very small blue disc.
+距太陽約 30 天文單位，公轉一周約 164.8 年；只有航海家 2 號在 1989 年飛掠過。
+視直徑約 2.3 角秒，需 200 倍左右辨認圓面；口徑 20 公分以上可嘗試最大衛星海衛一。
+About 30 AU from the Sun with an orbit of about 164.8 years; only Voyager 2 has visited, flying past in 1989.
+At about 2.3 arcseconds it needs around 200x to show a disc; apertures of 20 cm and up can try for its large moon Triton.
+勒維耶先用數學算出海王星的位置，伽勒在 1846 年 9 月 23 日照著預測在 1 度以內找到它。
+Urbain Le Verrier predicted its position by calculation, and on 23 September 1846 Johann Galle found it within a degree of that spot.

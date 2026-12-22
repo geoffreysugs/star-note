@@ -9158,5 +9158,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "targetStoryHeading": "Story"
 }

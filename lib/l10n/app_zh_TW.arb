@@ -1913,5 +1913,6 @@
   "journalTidyAccept": "採用整理後的文字",
   "journalTidyKeep": "保留原文",
   "journalTidyRetry": "再試一次",
-  "journalTidyNewNumbers": "這些數字原文沒有：{numbers}"
+  "journalTidyNewNumbers": "這些數字原文沒有：{numbers}",
+  "targetStoryHeading": "故事"
 }
