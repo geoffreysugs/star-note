@@ -180,3 +180,4 @@
 - [x] a9626a5 App 內填寫自己的 Firebase 專案（UserFirebaseConfigStore 安全儲存、載入優先順序、FirebaseSettingsPage、變更前先登出、firestore.rules 打包進 App） [important] → 2026-12-22-a9626a5.md
 - [x] 01aea85 T4.7 新手學習區（名詞小辭典、教學 `term:` 連結、「第一次觀測」中英教學）——請核對名詞解釋事實與白天對尋星鏡的太陽警語 [important] → 2026-12-22-01aea85.md
 - [x] 510a56e T5.5a 雙星與變星目錄（VizieR WDS／VSX 預處理、catalog.sqlite 結構版本 2、雙星分離評分與變星亮度估計、授權標示） [important] → 2026-12-22-510a56e.md
+- [ ] 568c64a T5.5b 雙星與變星進清單與詳細頁（`visual_stars.dart` 合併規則、`TonightPlanner` 雙星／變星評分與行程上限、「全部」清單過濾、詳細頁資料與出處、查詢／匯出／AI 資料中的估計標示）——請核對合併與評分退回單星的邏輯 [important]
