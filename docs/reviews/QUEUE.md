@@ -178,3 +178,4 @@
 - [x] c0b3832 T3.10c〔簡單〕 Windows 原生系統通知通道（windows/runner/flutter_window.{h,cpp} Shell_NotifyIconW、WindowsNotificationDispatcher 與 createPlatformNotificationDispatcher Windows 啟用、mock MethodChannel 測試） → 2026-12-21-c0b3832.md
 - [ ] 9199a56 T4.6 教學中心第二批（DeepSkyStacker、ImPPG 太陽影像、RSpec、Stellarium 中英四篇；驗證器放行截圖待補標記）——請特別看太陽安全警語與軟體事實（DEVLOG 列有未核對項目） [important]
 - [ ] a9626a5 App 內填寫自己的 Firebase 專案（UserFirebaseConfigStore 安全儲存、載入優先順序、FirebaseSettingsPage、變更前先登出、firestore.rules 打包進 App） [important]
+- [ ] 01aea85 T4.7 新手學習區（名詞小辭典、教學 `term:` 連結、「第一次觀測」中英教學）——請核對名詞解釋事實與白天對尋星鏡的太陽警語 [important]
