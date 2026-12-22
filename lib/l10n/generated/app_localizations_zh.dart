@@ -1052,7 +1052,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightDifficultyHard => '進階';
 
   @override
-  String get tonightDifficultyFaint => '過暗';
+  String get tonightDifficultyFaint => '不易看見';
 
   @override
   String get tonightLimitingAltitude => '高度偏低';
@@ -1303,12 +1303,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String targetNoteFaint(String peakAlt, String peakTime) {
-    return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+    return '約 $peakTime 達最高仰角 $peakAlt，但以目前的器材與天況不易看見。';
   }
 
   @override
   String targetNoteFaintDark(String peakAlt, String peakTime) {
-    return '天黑後最高 $peakAlt（$peakTime），但在目前器材與天況下仍偏暗。';
+    return '天黑後最高 $peakAlt（$peakTime），但以目前的器材與天況不易看見。';
   }
 
   @override
@@ -7794,7 +7794,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get tonightDifficultyHard => '進階';
 
   @override
-  String get tonightDifficultyFaint => '過暗';
+  String get tonightDifficultyFaint => '不易看見';
 
   @override
   String get tonightLimitingAltitude => '高度偏低';
@@ -8045,12 +8045,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String targetNoteFaint(String peakAlt, String peakTime) {
-    return '約 $peakTime 達最高仰角 $peakAlt，但在目前器材與天況下仍偏暗。';
+    return '約 $peakTime 達最高仰角 $peakAlt，但以目前的器材與天況不易看見。';
   }
 
   @override
   String targetNoteFaintDark(String peakAlt, String peakTime) {
-    return '天黑後最高 $peakAlt（$peakTime），但在目前器材與天況下仍偏暗。';
+    return '天黑後最高 $peakAlt（$peakTime），但以目前的器材與天況不易看見。';
   }
 
   @override

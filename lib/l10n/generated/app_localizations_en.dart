@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tonightDifficultyHard => 'Challenging';
 
   @override
-  String get tonightDifficultyFaint => 'Too faint';
+  String get tonightDifficultyFaint => 'Hard to see';
 
   @override
   String get tonightLimitingAltitude => 'Low altitude';

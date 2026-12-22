@@ -1490,7 +1490,7 @@
   "@tonightDifficultyHard": {
     "description": "Beginner visibility verdict for borderline targets."
   },
-  "tonightDifficultyFaint": "Too faint",
+  "tonightDifficultyFaint": "Hard to see",
   "@tonightDifficultyFaint": {
     "description": "Beginner visibility verdict for targets below the visibility threshold."
   },

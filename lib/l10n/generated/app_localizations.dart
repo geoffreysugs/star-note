@@ -2036,7 +2036,7 @@ abstract class AppLocalizations {
   /// Beginner visibility verdict for targets below the visibility threshold.
   ///
   /// In en, this message translates to:
-  /// **'Too faint'**
+  /// **'Hard to see'**
   String get tonightDifficultyFaint;
 
   /// Limiting factor: target stays too low.
