@@ -12,11 +12,15 @@ import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/score_weights.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
+import 'package:star_note/core/store/preference_store.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
+import 'package:star_note/features/journal/journal_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
+import 'package:star_note/features/tonight/observing_prefs_controller.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
 import 'package:star_note/features/tonight/tonight_summary_card.dart';
@@ -525,4 +529,238 @@ void main() {
       );
     },
   );
+
+  testWidgets('hiding logged targets filters the list and is remembered', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final ({
+      SiteController sites,
+      EquipmentController equipment,
+      TonightController tonight,
+    })
+    c = await buildControllers(site: hehuanshan);
+    final PreferenceStore store = MemoryPreferenceStore();
+    final ObservingPrefsController prefs = ObservingPrefsController(
+      store: store,
+    );
+    final JournalController journal = JournalController();
+    await journal.load();
+    final AppearanceController appearance = AppearanceController(
+      Appearance.red,
+    );
+    addTearDown(() {
+      c.sites.dispose();
+      c.equipment.dispose();
+      c.tonight.dispose();
+      prefs.dispose();
+      journal.dispose();
+      appearance.dispose();
+    });
+
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 780),
+          textScaler: TextScaler.linear(1.45),
+        ),
+        child: StarNoteApp(
+          localeController: LocaleController(const Locale('en')),
+          appearanceController: appearance,
+          siteController: c.sites,
+          equipmentController: c.equipment,
+          journalController: journal,
+          observingPrefsController: prefs,
+          home: TonightPage(
+            controller: c.tonight,
+            now: fixedNow,
+            liveNow: false,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Log M42 and Jupiter; the plan's own night context fills the entry.
+    final TonightPlan plan = c.tonight.value.plan!;
+    for (final String id in <String>['NGC1976', 'body:jupiter']) {
+      await journal.quickLog(
+        plan: plan,
+        target: plan.targets.firstWhere(
+          (PlannedTarget t) => t.candidate.id == id,
+        ),
+      );
+    }
+    await tester.pumpAndSettle();
+
+    final Finder listScroll = find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    final Finder toggle = find.byKey(
+      const ValueKey<String>('tonight-hide-logged-toggle'),
+    );
+    Future<void> tapInList(Finder finder) async {
+      await tester.scrollUntilVisible(finder, 120, scrollable: listScroll);
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    expect(prefs.hideLogged, isFalse);
+    await tapInList(toggle);
+    expect(prefs.hideLogged, isTrue);
+    expect(find.text('1 logged hidden'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    final ObservingPrefsController reloaded = ObservingPrefsController(
+      store: store,
+    );
+    addTearDown(reloaded.dispose);
+    await reloaded.load();
+    expect(reloaded.hideLogged, isTrue);
+
+    // The nebula filter now holds only the logged M42.
+    c.tonight.setCategory(TargetCategory.nebula);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      findsNothing,
+    );
+    await tapInList(find.byKey(const ValueKey<String>('tonight-show-logged')));
+    expect(prefs.hideLogged, isFalse);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('tonight-target-NGC1976')),
+      120,
+      scrollable: listScroll,
+    );
+
+    // Planets are never hidden.
+    await prefs.setHideLogged(true);
+    c.tonight.setCategory(TargetCategory.planet);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey<String>('tonight-target-body:jupiter')),
+      120,
+      scrollable: listScroll,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('score weights apply in advanced mode only and can be reset', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final ({
+      SiteController sites,
+      EquipmentController equipment,
+      TonightController tonight,
+    })
+    c = await buildControllers(site: hehuanshan);
+    final ObservingPrefsController prefs = ObservingPrefsController();
+    final AppearanceController appearance = AppearanceController(
+      Appearance.red,
+    );
+    addTearDown(() {
+      c.sites.dispose();
+      c.equipment.dispose();
+      c.tonight.dispose();
+      prefs.dispose();
+      appearance.dispose();
+    });
+    await prefs.setWeights(ScoreWeights(altitude: 0, skyBrightness: 0));
+
+    final GlobalKey boundaryKey = GlobalKey();
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 780),
+          textScaler: TextScaler.linear(1.45),
+        ),
+        child: RepaintBoundary(
+          key: boundaryKey,
+          child: StarNoteApp(
+            localeController: LocaleController(const Locale('zh', 'TW')),
+            appearanceController: appearance,
+            siteController: c.sites,
+            equipmentController: c.equipment,
+            observingPrefsController: prefs,
+            home: TonightPage(
+              controller: c.tonight,
+              now: fixedNow,
+              liveNow: false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    List<double> scores() => <double>[
+      for (final PlannedTarget t in c.tonight.value.plan!.targets) t.bestScore,
+    ];
+    final Finder button = find.byKey(
+      const ValueKey<String>('tonight-weights-button'),
+    );
+    final List<double> standard = scores();
+    expect(button, findsNothing);
+
+    await c.equipment.setExperienceLevel(ExperienceLevel.advanced);
+    await tester.pumpAndSettle();
+    expect(scores(), isNot(standard));
+
+    final Finder listScroll = find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    await tester.scrollUntilVisible(button, 120, scrollable: listScroll);
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    expect(find.text('評分權重：已調整'), findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('目前分數套用了你調整的權重。'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.runAsync(() async {
+      final RenderRepaintBoundary boundary =
+          boundaryKey.currentContext!.findRenderObject()!
+              as RenderRepaintBoundary;
+      final ui.Image image = await boundary.toImage();
+      final ByteData? bytes = await image.toByteData();
+      image.dispose();
+      final Uint8List rgba = bytes!.buffer.asUint8List();
+      int nonRed = 0;
+      for (int i = 0; i < rgba.length; i += 4) {
+        if (rgba[i + 1] != 0 || rgba[i + 2] != 0) nonRed++;
+      }
+      expect(nonRed, 0);
+    });
+
+    final Finder reset = find.byKey(
+      const ValueKey<String>('score-weights-reset'),
+    );
+    await tester.scrollUntilVisible(
+      reset,
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    expect(prefs.weights.isDefault, isTrue);
+    expect(tester.takeException(), isNull);
+    expect(scores(), standard);
+  });
 }

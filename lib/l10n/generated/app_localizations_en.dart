@@ -941,6 +941,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tonightFilterShowAll => 'Include faint';
 
   @override
+  String get tonightFilterHideLogged => 'Hide logged';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '$count logged hidden';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return 'Everything in this list is already in your journal ($count hidden).';
+  }
+
+  @override
+  String get tonightShowLogged => 'Show logged targets';
+
+  @override
+  String get tonightTopPicksAllLogged =>
+      'No top picks left after hiding logged targets.';
+
+  @override
+  String get scoreWeightsButton => 'Score weights';
+
+  @override
+  String get scoreWeightsCustomButton => 'Score weights: custom';
+
+  @override
+  String get scoreWeightsTitle => 'Score weights';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.';
+
+  @override
+  String get scoreWeightsCustomNotice => 'Scores are using your weights.';
+
+  @override
+  String get scoreWeightAltitude => 'Altitude and air mass';
+
+  @override
+  String get scoreWeightAltitudeHelp => 'Penalty for targets low in the sky.';
+
+  @override
+  String get scoreWeightSky => 'Sky brightness';
+
+  @override
+  String get scoreWeightSkyHelp => 'Light pollution, moonlight and twilight.';
+
+  @override
+  String get scoreWeightEquipment => 'Equipment capability';
+
+  @override
+  String get scoreWeightEquipmentHelp =>
+      'How easily your instrument shows the target under a dark sky.';
+
+  @override
+  String get scoreWeightWeather => 'Weather';
+
+  @override
+  String get scoreWeightWeatherHelp =>
+      'Cloud, transparency and seeing. Full overcast still scores 0.';
+
+  @override
+  String get scoreWeightDifficulty => 'Prefer easy targets';
+
+  @override
+  String get scoreWeightDifficultyHelp =>
+      'Lowers targets that are only just visible. 0 is off.';
+
+  @override
+  String get scoreWeightsReset => 'Reset to defaults';
+
+  @override
   String get tonightSortLabel => 'Sort';
 
   @override
@@ -1992,6 +2064,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spectrumFilterSpecial => 'Special stars';
+
+  @override
+  String get spectrumCategoryPlanet => 'Planet';
+
+  @override
+  String get spectrumCategoryMoonlight => 'Moonlight';
+
+  @override
+  String get spectrumFilterPlanets => 'Planets & Moon';
+
+  @override
+  String get spectrumSectionPlanetsTitle => 'Planets and moonlight';
+
+  @override
+  String get spectrumSectionPlanetsSubtitle =>
+      'Reflected sunlight. The Sun itself is not listed: never point a grating or spectrograph at it without a proper solar filter.';
+
+  @override
+  String get spectrumNoteGasGiant =>
+      'Sunlight reflected by the cloud tops. Compare it with a solar-type spectrum and look for methane near 619 and 727 nm. 727 nm is at the red edge of this chart; an even stronger band at 890 nm lies beyond it.';
+
+  @override
+  String get spectrumNoteIceGiant =>
+      'Deep methane bands cut into the reflected sunlight, mostly in the red, which is why this planet looks blue-green. The disk is faint, so expose longer.';
+
+  @override
+  String get spectrumNoteMoonlight =>
+      'Moonlight is reflected sunlight, so you see the Sun\'s absorption lines: Ca II, the G band, Mg b and Na D. A safe way to record the solar spectrum at night.';
+
+  @override
+  String spectrumSkippedLow(String name) {
+    return '$name: not high enough while the Sun is down tonight.';
+  }
+
+  @override
+  String spectrumSkippedFaint(String name) {
+    return '$name: too faint for this setup.';
+  }
+
+  @override
+  String spectrumSkippedLarge(String name) {
+    return '$name: too wide for a slitless grating; a slit spectrograph is needed.';
+  }
 
   @override
   String get spectrumFilterEmission => 'Emission nebulae';

@@ -911,6 +911,74 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tonightFilterShowAll => '含偏暗目標';
 
   @override
+  String get tonightFilterHideLogged => '隱藏看過的';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '已隱藏 $count 個看過的';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return '這份清單裡的目標都記在觀測日誌了（隱藏 $count 個）。';
+  }
+
+  @override
+  String get tonightShowLogged => '顯示看過的目標';
+
+  @override
+  String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
+
+  @override
+  String get scoreWeightsButton => '評分權重';
+
+  @override
+  String get scoreWeightsCustomButton => '評分權重：已調整';
+
+  @override
+  String get scoreWeightsTitle => '評分權重';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 是原本的算法，0 表示不考慮這一項，2 表示加倍重視。算起來看不到的目標，分數不會比原本高。新手模式一律用原本的分數。';
+
+  @override
+  String get scoreWeightsCustomNotice => '目前分數套用了你調整的權重。';
+
+  @override
+  String get scoreWeightAltitude => '高度與大氣厚度';
+
+  @override
+  String get scoreWeightAltitudeHelp => '目標位置偏低時扣多少分。';
+
+  @override
+  String get scoreWeightSky => '天空亮度';
+
+  @override
+  String get scoreWeightSkyHelp => '光害、月光與晨昏天光。';
+
+  @override
+  String get scoreWeightEquipment => '設備能力';
+
+  @override
+  String get scoreWeightEquipmentHelp => '在暗空下，你的設備看這個目標有多輕鬆。';
+
+  @override
+  String get scoreWeightWeather => '天氣';
+
+  @override
+  String get scoreWeightWeatherHelp => '雲量、透明度與視寧度。全天陰雲仍是 0 分。';
+
+  @override
+  String get scoreWeightDifficulty => '偏好好找的目標';
+
+  @override
+  String get scoreWeightDifficultyHelp => '降低勉強才看得到的目標分數；0 為關閉。';
+
+  @override
+  String get scoreWeightsReset => '恢復預設';
+
+  @override
   String get tonightSortLabel => '排序';
 
   @override
@@ -1908,6 +1976,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get spectrumFilterSpecial => '特殊恆星';
+
+  @override
+  String get spectrumCategoryPlanet => '行星';
+
+  @override
+  String get spectrumCategoryMoonlight => '月光';
+
+  @override
+  String get spectrumFilterPlanets => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsTitle => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsSubtitle =>
+      '這些都是反射的太陽光。這裡不列太陽本身：沒有合格的太陽濾鏡，絕對不要把光柵或光譜儀對著太陽。';
+
+  @override
+  String get spectrumNoteGasGiant =>
+      '雲頂反射的太陽光。和類似太陽的光譜比較，找 619、727 nm 附近的甲烷吸收帶。727 nm 在本圖紅端邊緣，更強的 890 nm 在圖外。';
+
+  @override
+  String get spectrumNoteIceGiant =>
+      '反射的太陽光被很深的甲烷帶吃掉一大段，紅光部分最明顯，所以這顆行星看起來偏藍綠。亮度低，曝光要拉長。';
+
+  @override
+  String get spectrumNoteMoonlight =>
+      '月光是反射的太陽光，可以看到太陽的吸收線：Ca II、G 帶、Mg b、Na D。晚上就能安全地拍到太陽光譜。';
+
+  @override
+  String spectrumSkippedLow(String name) {
+    return '$name：今晚天黑時高度不夠。';
+  }
+
+  @override
+  String spectrumSkippedFaint(String name) {
+    return '$name：對這套設備太暗。';
+  }
+
+  @override
+  String spectrumSkippedLarge(String name) {
+    return '$name：角直徑太大，無狹縫光柵拍不出光譜，需要狹縫光譜儀。';
+  }
 
   @override
   String get spectrumFilterEmission => '發射線星雲';
@@ -6783,6 +6894,74 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get tonightFilterShowAll => '含偏暗目標';
 
   @override
+  String get tonightFilterHideLogged => '隱藏看過的';
+
+  @override
+  String tonightHiddenCount(int count) {
+    return '已隱藏 $count 個看過的';
+  }
+
+  @override
+  String tonightAllLoggedHidden(int count) {
+    return '這份清單裡的目標都記在觀測日誌了（隱藏 $count 個）。';
+  }
+
+  @override
+  String get tonightShowLogged => '顯示看過的目標';
+
+  @override
+  String get tonightTopPicksAllLogged => '隱藏看過的目標後，沒有其他推薦。';
+
+  @override
+  String get scoreWeightsButton => '評分權重';
+
+  @override
+  String get scoreWeightsCustomButton => '評分權重：已調整';
+
+  @override
+  String get scoreWeightsTitle => '評分權重';
+
+  @override
+  String get scoreWeightsIntro =>
+      '1 是原本的算法，0 表示不考慮這一項，2 表示加倍重視。算起來看不到的目標，分數不會比原本高。新手模式一律用原本的分數。';
+
+  @override
+  String get scoreWeightsCustomNotice => '目前分數套用了你調整的權重。';
+
+  @override
+  String get scoreWeightAltitude => '高度與大氣厚度';
+
+  @override
+  String get scoreWeightAltitudeHelp => '目標位置偏低時扣多少分。';
+
+  @override
+  String get scoreWeightSky => '天空亮度';
+
+  @override
+  String get scoreWeightSkyHelp => '光害、月光與晨昏天光。';
+
+  @override
+  String get scoreWeightEquipment => '設備能力';
+
+  @override
+  String get scoreWeightEquipmentHelp => '在暗空下，你的設備看這個目標有多輕鬆。';
+
+  @override
+  String get scoreWeightWeather => '天氣';
+
+  @override
+  String get scoreWeightWeatherHelp => '雲量、透明度與視寧度。全天陰雲仍是 0 分。';
+
+  @override
+  String get scoreWeightDifficulty => '偏好好找的目標';
+
+  @override
+  String get scoreWeightDifficultyHelp => '降低勉強才看得到的目標分數；0 為關閉。';
+
+  @override
+  String get scoreWeightsReset => '恢復預設';
+
+  @override
   String get tonightSortLabel => '排序';
 
   @override
@@ -7780,6 +7959,49 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get spectrumFilterSpecial => '特殊恆星';
+
+  @override
+  String get spectrumCategoryPlanet => '行星';
+
+  @override
+  String get spectrumCategoryMoonlight => '月光';
+
+  @override
+  String get spectrumFilterPlanets => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsTitle => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsSubtitle =>
+      '這些都是反射的太陽光。這裡不列太陽本身：沒有合格的太陽濾鏡，絕對不要把光柵或光譜儀對著太陽。';
+
+  @override
+  String get spectrumNoteGasGiant =>
+      '雲頂反射的太陽光。和類似太陽的光譜比較，找 619、727 nm 附近的甲烷吸收帶。727 nm 在本圖紅端邊緣，更強的 890 nm 在圖外。';
+
+  @override
+  String get spectrumNoteIceGiant =>
+      '反射的太陽光被很深的甲烷帶吃掉一大段，紅光部分最明顯，所以這顆行星看起來偏藍綠。亮度低，曝光要拉長。';
+
+  @override
+  String get spectrumNoteMoonlight =>
+      '月光是反射的太陽光，可以看到太陽的吸收線：Ca II、G 帶、Mg b、Na D。晚上就能安全地拍到太陽光譜。';
+
+  @override
+  String spectrumSkippedLow(String name) {
+    return '$name：今晚天黑時高度不夠。';
+  }
+
+  @override
+  String spectrumSkippedFaint(String name) {
+    return '$name：對這套設備太暗。';
+  }
+
+  @override
+  String spectrumSkippedLarge(String name) {
+    return '$name：角直徑太大，無狹縫光柵拍不出光譜，需要狹縫光譜儀。';
+  }
 
   @override
   String get spectrumFilterEmission => '發射線星雲';

@@ -1793,6 +1793,132 @@ abstract class AppLocalizations {
   /// **'Include faint'**
   String get tonightFilterShowAll;
 
+  /// Filter toggle leaving out targets already in the observing journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide logged'**
+  String get tonightFilterHideLogged;
+
+  /// How many targets of the current list are hidden because they are in the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} logged hidden'**
+  String tonightHiddenCount(int count);
+
+  /// Empty state when hiding logged targets leaves nothing to show.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in this list is already in your journal ({count} hidden).'**
+  String tonightAllLoggedHidden(int count);
+
+  /// Button that turns off hiding logged targets.
+  ///
+  /// In en, this message translates to:
+  /// **'Show logged targets'**
+  String get tonightShowLogged;
+
+  /// Summary card message when hiding logged targets leaves no top pick.
+  ///
+  /// In en, this message translates to:
+  /// **'No top picks left after hiding logged targets.'**
+  String get tonightTopPicksAllLogged;
+
+  /// Button opening the score weight sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights'**
+  String get scoreWeightsButton;
+
+  /// Same button when the weights differ from the default.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights: custom'**
+  String get scoreWeightsCustomButton;
+
+  /// Title of the score weights page.
+  ///
+  /// In en, this message translates to:
+  /// **'Score weights'**
+  String get scoreWeightsTitle;
+
+  /// Explains the sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.'**
+  String get scoreWeightsIntro;
+
+  /// Shown on the weights page when not default.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores are using your weights.'**
+  String get scoreWeightsCustomNotice;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Altitude and air mass'**
+  String get scoreWeightAltitude;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Penalty for targets low in the sky.'**
+  String get scoreWeightAltitudeHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky brightness'**
+  String get scoreWeightSky;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution, moonlight and twilight.'**
+  String get scoreWeightSkyHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment capability'**
+  String get scoreWeightEquipment;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'How easily your instrument shows the target under a dark sky.'**
+  String get scoreWeightEquipmentHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get scoreWeightWeather;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud, transparency and seeing. Full overcast still scores 0.'**
+  String get scoreWeightWeatherHelp;
+
+  /// Weight name.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer easy targets'**
+  String get scoreWeightDifficulty;
+
+  /// Weight explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowers targets that are only just visible. 0 is off.'**
+  String get scoreWeightDifficultyHelp;
+
+  /// Button restoring the default weights.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get scoreWeightsReset;
+
   /// Label for the target sort control.
   ///
   /// In en, this message translates to:
@@ -3580,6 +3706,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Special stars'**
   String get spectrumFilterSpecial;
+
+  /// Spectrum target category.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet'**
+  String get spectrumCategoryPlanet;
+
+  /// Spectrum target category.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlight'**
+  String get spectrumCategoryMoonlight;
+
+  /// Section filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets & Moon'**
+  String get spectrumFilterPlanets;
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets and moonlight'**
+  String get spectrumSectionPlanetsTitle;
+
+  /// Section explanation with a solar safety warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflected sunlight. The Sun itself is not listed: never point a grating or spectrograph at it without a proper solar filter.'**
+  String get spectrumSectionPlanetsSubtitle;
+
+  /// Observing note for Jupiter and Saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlight reflected by the cloud tops. Compare it with a solar-type spectrum and look for methane near 619 and 727 nm. 727 nm is at the red edge of this chart; an even stronger band at 890 nm lies beyond it.'**
+  String get spectrumNoteGasGiant;
+
+  /// Observing note for Uranus and Neptune.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep methane bands cut into the reflected sunlight, mostly in the red, which is why this planet looks blue-green. The disk is faint, so expose longer.'**
+  String get spectrumNoteIceGiant;
+
+  /// Observing note for moonlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlight is reflected sunlight, so you see the Sun\'s absorption lines: Ca II, the G band, Mg b and Na D. A safe way to record the solar spectrum at night.'**
+  String get spectrumNoteMoonlight;
+
+  /// Why a planet or the Moon is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: not high enough while the Sun is down tonight.'**
+  String spectrumSkippedLow(String name);
+
+  /// Why a planet is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: too faint for this setup.'**
+  String spectrumSkippedFaint(String name);
+
+  /// Why the Moon is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: too wide for a slitless grating; a slit spectrograph is needed.'**
+  String spectrumSkippedLarge(String name);
 
   /// Filter chip showing only emission-line nebulae.
   ///

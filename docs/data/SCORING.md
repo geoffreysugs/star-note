@@ -4,6 +4,7 @@
 測試：`test/core/sky/sky_model_test.dart`、`test/core/sky/observability_test.dart`、`test/core/weather/weather_test.dart`。
 
 v1 只看「此刻、此地、這台設備能不能看到」；v1.1 加入可選的天氣乘法修正（未提供天氣時 `weatherFactor = 1.0`，結果與 v1 完全一致）。個人偏好、整晚排序（T1.10）不在本文件範圍內。
+進階模式的自訂權重見第 7 節。
 
 ## 1. 目標方向的天空亮度
 
@@ -156,3 +157,35 @@ NELM(S) 用 T1.4 的 Unihedron 公式，S 為目標方向的天空亮度。NELM 
 - 行星狀星雲等高表面亮度小天體用平均表面亮度，對亮核天體（M51、球狀星團）偏保守。
 - 未考慮觀測者經驗、斜視、濾鏡（UHC/OIII）、行星細節。
 - 曙暮光模型是近似值，日落附近（太陽觀測）不可依賴它做安全判斷。
+
+## 7. 自訂權重（進階模式，T6.5）
+
+程式：`lib/core/sky/score_weights.dart`、`ObservabilityModel._weightedScore`。測試：`test/core/sky/score_weights_test.dart`。
+
+五個權重是各因子的指數，範圍 0..2。預設值（前四項 1、難度偏好 0）時直接走第 3 節原公式，結果逐位元相同。新手模式一律用預設。
+
+    visibility = equipment × sky
+    equipment  = max(visibility, 無光害、無月光、無曙暮光的天空下的 visibility)   （設備能力）
+    sky        = visibility / equipment                                          （天空亮度）
+    ease       = clamp(margin / 2, 0, 1)
+
+    score = 100 · equipment^we · sky^ws · altitudeFactor^wa · weatherFactor^ww · (0.5 + 0.5·ease)^wd
+
+| 權重 | 對應計畫 4.7 的項目 | 預設 |
+|---|---|---|
+| wa | 高度／大氣質量 | 1 |
+| ws | 天空亮度（光害、月光、晨昏） | 1 |
+| we | 設備能力 | 1 |
+| ww | 天氣 | 1 |
+| wd | 個人偏好／難度（偏好好找的目標） | 0 |
+
+限制（不論權重為何）：
+
+- 低於地平線或地景遮蔽：0（在套用權重之前就回傳）。
+- 某因子剛好是 0（低於最低高度、全陰）：分數 0，權重 0 也一樣。
+- margin < 0（依模型看不到，含超出設備能力）：分數不得高於預設分數，只能更低。
+- 雙星分離係數不加權；係數 < 0.5（分不開）時，分數不得高於預設分數。
+- 各因子與結果都在 0..1／0..100 內。
+- 限制因素（第 4 節）不受權重影響。太陽濾鏡安全檢查與近太陽警告與評分無關，不受影響。
+
+個人的目標類型偏好仍在「推薦」頁（`recommendations.dart`），不放進分數。

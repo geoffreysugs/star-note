@@ -1270,6 +1270,100 @@
   "@tonightFilterShowAll": {
     "description": "Filter toggle showing all above-horizon targets including faint ones."
   },
+  "tonightFilterHideLogged": "Hide logged",
+  "@tonightFilterHideLogged": {
+    "description": "Filter toggle leaving out targets already in the observing journal."
+  },
+  "tonightHiddenCount": "{count} logged hidden",
+  "@tonightHiddenCount": {
+    "description": "How many targets of the current list are hidden because they are in the journal.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightAllLoggedHidden": "Everything in this list is already in your journal ({count} hidden).",
+  "@tonightAllLoggedHidden": {
+    "description": "Empty state when hiding logged targets leaves nothing to show.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tonightShowLogged": "Show logged targets",
+  "@tonightShowLogged": {
+    "description": "Button that turns off hiding logged targets."
+  },
+  "tonightTopPicksAllLogged": "No top picks left after hiding logged targets.",
+  "@tonightTopPicksAllLogged": {
+    "description": "Summary card message when hiding logged targets leaves no top pick."
+  },
+  "scoreWeightsButton": "Score weights",
+  "@scoreWeightsButton": {
+    "description": "Button opening the score weight sliders."
+  },
+  "scoreWeightsCustomButton": "Score weights: custom",
+  "@scoreWeightsCustomButton": {
+    "description": "Same button when the weights differ from the default."
+  },
+  "scoreWeightsTitle": "Score weights",
+  "@scoreWeightsTitle": {
+    "description": "Title of the score weights page."
+  },
+  "scoreWeightsIntro": "1 is the normal score, 0 ignores that part, 2 counts it twice. A target the model says you cannot see is never scored higher than normal. Beginner mode always uses the normal score.",
+  "@scoreWeightsIntro": {
+    "description": "Explains the sliders."
+  },
+  "scoreWeightsCustomNotice": "Scores are using your weights.",
+  "@scoreWeightsCustomNotice": {
+    "description": "Shown on the weights page when not default."
+  },
+  "scoreWeightAltitude": "Altitude and air mass",
+  "@scoreWeightAltitude": {
+    "description": "Weight name."
+  },
+  "scoreWeightAltitudeHelp": "Penalty for targets low in the sky.",
+  "@scoreWeightAltitudeHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightSky": "Sky brightness",
+  "@scoreWeightSky": {
+    "description": "Weight name."
+  },
+  "scoreWeightSkyHelp": "Light pollution, moonlight and twilight.",
+  "@scoreWeightSkyHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightEquipment": "Equipment capability",
+  "@scoreWeightEquipment": {
+    "description": "Weight name."
+  },
+  "scoreWeightEquipmentHelp": "How easily your instrument shows the target under a dark sky.",
+  "@scoreWeightEquipmentHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightWeather": "Weather",
+  "@scoreWeightWeather": {
+    "description": "Weight name."
+  },
+  "scoreWeightWeatherHelp": "Cloud, transparency and seeing. Full overcast still scores 0.",
+  "@scoreWeightWeatherHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightDifficulty": "Prefer easy targets",
+  "@scoreWeightDifficulty": {
+    "description": "Weight name."
+  },
+  "scoreWeightDifficultyHelp": "Lowers targets that are only just visible. 0 is off.",
+  "@scoreWeightDifficultyHelp": {
+    "description": "Weight explanation."
+  },
+  "scoreWeightsReset": "Reset to defaults",
+  "@scoreWeightsReset": {
+    "description": "Button restoring the default weights."
+  },
   "tonightSortLabel": "Sort",
   "@tonightSortLabel": {
     "description": "Label for the target sort control."
@@ -2733,6 +2827,65 @@
   "spectrumFilterSpecial": "Special stars",
   "@spectrumFilterSpecial": {
     "description": "Filter chip showing only special spectral stars."
+  },
+  "spectrumCategoryPlanet": "Planet",
+  "@spectrumCategoryPlanet": {
+    "description": "Spectrum target category."
+  },
+  "spectrumCategoryMoonlight": "Moonlight",
+  "@spectrumCategoryMoonlight": {
+    "description": "Spectrum target category."
+  },
+  "spectrumFilterPlanets": "Planets & Moon",
+  "@spectrumFilterPlanets": {
+    "description": "Section filter chip."
+  },
+  "spectrumSectionPlanetsTitle": "Planets and moonlight",
+  "@spectrumSectionPlanetsTitle": {
+    "description": "Section heading."
+  },
+  "spectrumSectionPlanetsSubtitle": "Reflected sunlight. The Sun itself is not listed: never point a grating or spectrograph at it without a proper solar filter.",
+  "@spectrumSectionPlanetsSubtitle": {
+    "description": "Section explanation with a solar safety warning."
+  },
+  "spectrumNoteGasGiant": "Sunlight reflected by the cloud tops. Compare it with a solar-type spectrum and look for methane near 619 and 727 nm. 727 nm is at the red edge of this chart; an even stronger band at 890 nm lies beyond it.",
+  "@spectrumNoteGasGiant": {
+    "description": "Observing note for Jupiter and Saturn."
+  },
+  "spectrumNoteIceGiant": "Deep methane bands cut into the reflected sunlight, mostly in the red, which is why this planet looks blue-green. The disk is faint, so expose longer.",
+  "@spectrumNoteIceGiant": {
+    "description": "Observing note for Uranus and Neptune."
+  },
+  "spectrumNoteMoonlight": "Moonlight is reflected sunlight, so you see the Sun's absorption lines: Ca II, the G band, Mg b and Na D. A safe way to record the solar spectrum at night.",
+  "@spectrumNoteMoonlight": {
+    "description": "Observing note for moonlight."
+  },
+  "spectrumSkippedLow": "{name}: not high enough while the Sun is down tonight.",
+  "@spectrumSkippedLow": {
+    "description": "Why a planet or the Moon is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumSkippedFaint": "{name}: too faint for this setup.",
+  "@spectrumSkippedFaint": {
+    "description": "Why a planet is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumSkippedLarge": "{name}: too wide for a slitless grating; a slit spectrograph is needed.",
+  "@spectrumSkippedLarge": {
+    "description": "Why the Moon is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "spectrumFilterEmission": "Emission nebulae",
   "@spectrumFilterEmission": {

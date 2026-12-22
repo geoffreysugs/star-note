@@ -63,3 +63,23 @@
 - **無狹縫透射光柵角徑上限**：當 `effectiveSpectrograph == SpectrographKind.transmissionGrating`（含未設光譜設備之預設預估）且目標 `sizeArcmin > SpectralLimitModel.slitlessMaxExtentArcmin`（`2.0′`）時，將該延伸星雲判為不可行（`SpectrumInfeasibleReason.tooExtendedForSlitless`），不納入推薦並計入 `filteredOutCount`。
 - **有狹縫光譜儀之延伸目標近似**：`highResSpectrograph` 目前仍以積分星等與發射線加成估算可達性（不受無狹縫角徑上限排除）；後續版本改採星雲核心面亮度搭配狹縫取樣面積建模（避免以整片均勻圓盤平均面亮度低估如 M42 亮核之可觀測性）。
 - 預設過濾掉無法達 `minAltitudeDeg`、超過無狹縫角徑上限或 `target.magnitude > LM(bestAlt)` 的目標，並於 `filteredOutCount` 記錄被濾除筆數。
+
+## 5. 行星與月光（T6.6）
+
+月球、木星、土星、天王星、海王星以「反射的太陽光」處理：連續譜用 G 型色溫，吸收線用太陽的主要譜線；四顆行星另加甲烷帶。位置逐時間步由 `AstroEngine.position` 計算，星等取太陽午夜的視星等，沿用第 4 節的高度門檻、極限星等與無狹縫角徑上限（月球 31′，需狹縫光譜儀；行星角徑都小於 2′）。
+
+甲烷帶波長（`spectral_lines.dart`，常數旁有出處）：
+
+| 圖上中心 (nm) | 文獻區間 (Å) | 用於 |
+|---|---|---|
+| 541.4 | 5368–5459 | 天王星、海王星 |
+| 576.0 | 5732–5788 | 天王星、海王星 |
+| 619.0 | 6180–6200 | 四顆行星 |
+| 666.3 | 6627–6699 | 天王星、海王星 |
+| 726.6 | 7174–7358 | 四顆行星（超出 720 nm，圖上只看得到藍側） |
+
+- 區間出自 F. Joos & H. M. Schmid, *Limb polarization of Uranus and Neptune. II*（arXiv:astro-ph/0612213）表 1。
+- 木星、土星的 619／727／890 nm 甲烷帶：NASA/JPL PIA02865（https://www.jpl.nasa.gov/images/pia02865-jupiter-clouds-in-depth/）。
+- 圖上的帶深只是示意（依表 1 各區間反照率的高低排序），不是實測深度。
+- **太陽本身不列入**：`SpectrumPlanner` 只在太陽低於地平線的取樣點評分，沒有任何直接太陽光譜目標。
+

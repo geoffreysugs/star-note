@@ -77,10 +77,11 @@ class SpectrumTargetDetailPage extends StatelessWidget {
         final bool isRedLight = display?.value.isRedLight ?? false;
         final TargetNotesLibrary? notesLib =
             targetNotes ?? notesController?.value;
-        final TargetNote? curatedNote = notesLib?.lookup(
-          id: target.id,
-          designation: target.designation,
-        );
+        // The curated notes on planets and the Moon are about looking at them,
+        // not about their spectra.
+        final TargetNote? curatedNote = target.body != null
+            ? null
+            : notesLib?.lookup(id: target.id, designation: target.designation);
         final TargetNoteCopy? curatedCopy = curatedNote?.copyFor(
           lang: contentLangForLocale(locale),
           depth: targetNoteDepthForLevel(level),

@@ -16,6 +16,7 @@ import '../geo/observing_site.dart';
 import '../geo/time_zone_rules.dart';
 import '../sky/double_star.dart';
 import '../sky/observability.dart';
+import '../sky/score_weights.dart';
 import '../sky/sky_brightness.dart';
 import '../sky/sky_model.dart';
 import '../sky/variable_star.dart';
@@ -425,30 +426,34 @@ class PlannedTarget {
       isScheduled;
 
   PlannedTarget withSchedule(ScheduledObservation entry, int index) =>
-      PlannedTarget(
-        candidate: candidate,
-        raHours: raHours,
-        decDeg: decDeg,
-        magnitude: magnitude,
-        surfaceBrightness: surfaceBrightness,
-        bestScore: bestScore,
-        bestTime: bestTime,
-        bestPosition: bestPosition,
-        bestAirmass: bestAirmass,
-        bestSkyMpsas: bestSkyMpsas,
-        bestMarginMag: bestMarginMag,
-        bestLimitingFactor: bestLimitingFactor,
-        peakAltitudeDeg: peakAltitudeDeg,
-        peakTime: peakTime,
-        visibleSpans: visibleSpans,
-        track: track,
-        scheduled: entry,
-        scheduleIndex: index,
-        doublePair: doublePair,
-        splitsDoublePair: splitsDoublePair,
-        variableEstimate: variableEstimate,
-        magnitudeEstimated: magnitudeEstimated,
-      );
+      _copy(entry, index);
+
+  PlannedTarget withoutSchedule() => _copy(null, null);
+
+  PlannedTarget _copy(ScheduledObservation? entry, int? index) => PlannedTarget(
+    candidate: candidate,
+    raHours: raHours,
+    decDeg: decDeg,
+    magnitude: magnitude,
+    surfaceBrightness: surfaceBrightness,
+    bestScore: bestScore,
+    bestTime: bestTime,
+    bestPosition: bestPosition,
+    bestAirmass: bestAirmass,
+    bestSkyMpsas: bestSkyMpsas,
+    bestMarginMag: bestMarginMag,
+    bestLimitingFactor: bestLimitingFactor,
+    peakAltitudeDeg: peakAltitudeDeg,
+    peakTime: peakTime,
+    visibleSpans: visibleSpans,
+    track: track,
+    scheduled: entry,
+    scheduleIndex: index,
+    doublePair: doublePair,
+    splitsDoublePair: splitsDoublePair,
+    variableEstimate: variableEstimate,
+    magnitudeEstimated: magnitudeEstimated,
+  );
 
   bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
   bool get isScheduled => scheduled != null;
@@ -512,6 +517,36 @@ class TonightPlan {
   /// Night weather summary when a forecast covers this evening, or `null`.
   final NightWeatherSummary? weather;
 
+  /// This plan with [hiddenIds] taken out of the list, the recommendations and
+  /// the schedule; the freed time goes to the targets that remain.
+  TonightPlan without(Set<String> hiddenIds) {
+    if (!targets.any((PlannedTarget t) => hiddenIds.contains(t.candidate.id))) {
+      return this;
+    }
+    final _Scheduled next = TonightPlanner._schedule(grid, <PlannedTarget>[
+      for (final PlannedTarget t in targets)
+        if (!hiddenIds.contains(t.candidate.id)) t.withoutSchedule(),
+    ]);
+    return TonightPlan(
+      site: site,
+      eveningDate: eveningDate,
+      night: night,
+      viewport: viewport,
+      grid: grid,
+      darkSky: darkSky,
+      skyGlowCovered: skyGlowCovered,
+      instrument: instrument,
+      moon: moon,
+      suitabilityScore: suitabilityScore,
+      suitability: suitability,
+      schedule: next.schedule,
+      targets: next.targets,
+      topRecommendations: next.topRecommendations,
+      visibleCount: next.visibleCount,
+      weather: weather,
+    );
+  }
+
   /// Filters and sorts [targets] without mutating the plan.
   List<PlannedTarget> query({
     TargetCategory? category,
@@ -563,6 +598,13 @@ class TonightPlan {
     return b.bestScore.compareTo(a.bestScore);
   }
 }
+
+typedef _Scheduled = ({
+  NightSchedule schedule,
+  List<PlannedTarget> targets,
+  List<PlannedTarget> topRecommendations,
+  int visibleCount,
+});
 
 /// Computes a [TonightPlan] from site, date, instrument, dark-sky brightness,
 /// and candidate targets.
@@ -631,6 +673,7 @@ abstract final class TonightPlanner {
     bool skyGlowCovered = true,
     double minAltitudeDeg = 10,
     WeatherForecast? weatherForecast,
+    ScoreWeights weights = ScoreWeights.standard,
   }) {
     final Observer observer = Observer(
       latitudeDeg: site.latitudeDeg,
@@ -848,6 +891,7 @@ abstract final class TonightPlanner {
               site.horizon?.altitudeAt(pos.horizontal.azimuthDeg) ?? 0,
           weather: weatherByStep[i],
           weatherSensitivity: WeatherSensitivity.planetary,
+          weights: weights,
         );
         scores[i] = obs.score;
         obsList.add(obs);
@@ -976,6 +1020,7 @@ abstract final class TonightPlanner {
             horizonAltitudeDeg:
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
+            weights: weights,
           ),
         );
 
@@ -1022,6 +1067,7 @@ abstract final class TonightPlanner {
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
+            weights: weights,
           ),
         );
 
@@ -1077,6 +1123,36 @@ abstract final class TonightPlanner {
     }
 
     // 5. Schedule the top visible candidates into an observing order.
+    final _Scheduled scheduled = _schedule(grid, scoredTargets);
+
+    final ({int score, NightSuitability rating}) suitability =
+        _evaluateSuitability(night: night, darkSky: darkSky, moon: moonSummary);
+
+    return TonightPlan(
+      site: site,
+      eveningDate: eveningDate,
+      night: night,
+      viewport: viewport,
+      grid: grid,
+      darkSky: darkSky,
+      skyGlowCovered: skyGlowCovered,
+      instrument: instrument,
+      moon: moonSummary,
+      suitabilityScore: suitability.score,
+      suitability: suitability.rating,
+      schedule: scheduled.schedule,
+      targets: scheduled.targets,
+      topRecommendations: scheduled.topRecommendations,
+      visibleCount: scheduled.visibleCount,
+      weather: weatherSummary,
+    );
+  }
+
+  /// Puts the best visible [scoredTargets] into an observing order.
+  static _Scheduled _schedule(
+    NightGrid grid,
+    List<PlannedTarget> scoredTargets,
+  ) {
     final List<PlannedTarget> visiblePool =
         <PlannedTarget>[
           for (final PlannedTarget t in scoredTargets)
@@ -1134,28 +1210,13 @@ abstract final class TonightPlanner {
       topRecommendations.addAll(schedulable.take(3));
     }
 
-    final ({int score, NightSuitability rating}) suitability =
-        _evaluateSuitability(night: night, darkSky: darkSky, moon: moonSummary);
-
-    return TonightPlan(
-      site: site,
-      eveningDate: eveningDate,
-      night: night,
-      viewport: viewport,
-      grid: grid,
-      darkSky: darkSky,
-      skyGlowCovered: skyGlowCovered,
-      instrument: instrument,
-      moon: moonSummary,
-      suitabilityScore: suitability.score,
-      suitability: suitability.rating,
+    return (
       schedule: schedule,
       targets: List<PlannedTarget>.unmodifiable(finalTargets),
       topRecommendations: List<PlannedTarget>.unmodifiable(topRecommendations),
       visibleCount: finalTargets
           .where((PlannedTarget t) => t.isVisible && t.isListedUnderAll)
           .length,
-      weather: weatherSummary,
     );
   }
 

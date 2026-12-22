@@ -155,6 +155,26 @@ abstract final class TargetRecommender {
     );
   }
 
+  /// Ids of the fixed [targets] that already have a journal entry, matched by
+  /// id, Messier number or Caldwell number. The Moon and planets look
+  /// different every night, so they are never listed.
+  static Set<String> observedTargetIds(
+    Iterable<PlannedTarget> targets,
+    Iterable<JournalEntry> entries,
+  ) {
+    final _JournalHistory history = _buildHistory(entries);
+    final Set<String> loggedIds = <String>{
+      for (final String id in history.idCounts.keys) id.toLowerCase(),
+    };
+    return <String>{
+      for (final PlannedTarget t in targets)
+        if (!t.candidate.isSolarSystem &&
+            (loggedIds.contains(t.candidate.id.toLowerCase()) ||
+                history.countFor(t.candidate) > 0))
+          t.candidate.id,
+    };
+  }
+
   /// Returns how many times each [TargetCategory] appears in [entries].
   static Map<TargetCategory, int> categoryAffinities(
     Iterable<JournalEntry> entries,

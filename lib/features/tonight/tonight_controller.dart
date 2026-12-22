@@ -9,6 +9,7 @@ import '../../core/events/minor_bodies/minor_bodies.dart';
 import '../../core/geo/observing_site.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
+import '../../core/sky/score_weights.dart';
 import '../../core/sky/sky_brightness.dart';
 import '../../core/weather/weather.dart';
 
@@ -166,6 +167,7 @@ class TonightController extends ValueNotifier<TonightState> {
   ObservingSite? _lastSite;
   Instrument? _lastInstrument;
   List<MinorBodyEntry> _lastMinorBodies = const <MinorBodyEntry>[];
+  ScoreWeights _lastWeights = ScoreWeights.standard;
   int _generation = 0;
   int _weatherGeneration = 0;
   String? _weatherSiteKey;
@@ -189,6 +191,7 @@ class TonightController extends ValueNotifier<TonightState> {
     bool force = false,
     bool weatherEnabled = true,
     List<MinorBodyEntry>? minorBodies,
+    ScoreWeights? weights,
   }) async {
     if (_disposed) {
       return;
@@ -198,6 +201,7 @@ class TonightController extends ValueNotifier<TonightState> {
       _weatherGeneration++;
       _lastSite = null;
       _lastInstrument = instrument;
+      _lastWeights = weights ?? _lastWeights;
       _weatherSiteKey = null;
       _lastWeatherAttemptUtc = null;
       value = value.copyWith(
@@ -255,6 +259,8 @@ class TonightController extends ValueNotifier<TonightState> {
     final List<MinorBodyEntry> effectiveMinorBodies = minorBodies != null
         ? List<MinorBodyEntry>.unmodifiable(minorBodies)
         : _lastMinorBodies;
+    final ScoreWeights effectiveWeights = weights ?? _lastWeights;
+    final bool sameWeights = _lastWeights == effectiveWeights;
     final bool sameSite = _lastSite == site;
     final bool sameInstrument =
         _lastInstrument != null &&
@@ -270,6 +276,7 @@ class TonightController extends ValueNotifier<TonightState> {
         sameSite &&
         sameInstrument &&
         sameMinorBodies &&
+        sameWeights &&
         sameDate &&
         value.plan != null) {
       return;
@@ -278,6 +285,7 @@ class TonightController extends ValueNotifier<TonightState> {
     _lastSite = site;
     _lastInstrument = instrument;
     _lastMinorBodies = effectiveMinorBodies;
+    _lastWeights = effectiveWeights;
     final int gen = ++_generation;
     value = value.copyWith(loading: true, error: null, eveningDate: targetDate);
 
@@ -304,6 +312,7 @@ class TonightController extends ValueNotifier<TonightState> {
                 candidates: candidates,
                 minorBodies: effectiveMinorBodies,
                 weatherForecast: activeForecast,
+                weights: effectiveWeights,
               ),
             )
           : TonightPlanner.build(
@@ -315,6 +324,7 @@ class TonightController extends ValueNotifier<TonightState> {
               candidates: candidates,
               minorBodies: effectiveMinorBodies,
               weatherForecast: activeForecast,
+              weights: effectiveWeights,
             );
       if (_disposed || gen != _generation) {
         return;

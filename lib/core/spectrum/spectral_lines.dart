@@ -45,7 +45,13 @@ enum SpectralTargetCategory {
   planetaryNebula,
 
   /// Diffuse H II emission nebulae dominated by Hα, [O III], and Hβ.
-  hiiRegion;
+  hiiRegion,
+
+  /// Giant planets: reflected sunlight with methane absorption bands.
+  planet,
+
+  /// Moonlight: a reflected solar spectrum.
+  moonlight;
 
   /// True for gaseous nebulae whose flux is concentrated in narrow emission
   /// lines rather than a stellar continuum.
@@ -78,6 +84,7 @@ class SpectralLine {
     required this.wavelengthNm,
     required this.kind,
     this.bandEndNm,
+    this.widthNm,
     this.relativeStrength = 0.7,
     this.requiresHighRes = false,
   });
@@ -93,6 +100,10 @@ class SpectralLine {
 
   /// Optional end wavelength (nm) for broad molecular bands or blended regions.
   final double? bandEndNm;
+
+  /// Width of a broad absorption feature centred on [wavelengthNm], or `null`
+  /// for a narrow line.
+  final double? widthNm;
 
   final SpectralLineKind kind;
 
@@ -110,6 +121,7 @@ class SpectralLine {
       other.label == label &&
       other.wavelengthNm == wavelengthNm &&
       other.bandEndNm == bandEndNm &&
+      other.widthNm == widthNm &&
       other.kind == kind &&
       other.relativeStrength == relativeStrength &&
       other.requiresHighRes == requiresHighRes;
@@ -120,6 +132,7 @@ class SpectralLine {
     label,
     wavelengthNm,
     bandEndNm,
+    widthNm,
     kind,
     relativeStrength,
     requiresHighRes,
@@ -481,6 +494,114 @@ abstract final class SpectralLines {
     requiresHighRes: true,
   );
 
+  // --- Methane (CH₄) bands of the giant planets ---
+  //
+  // Source: F. Joos and H. M. Schmid, "Limb polarization of Uranus and
+  // Neptune. II. Spectropolarimetric observations", A&A (2007),
+  // https://arxiv.org/abs/astro-ph/0612213, Table 1. The intervals chosen
+  // there for the strong methane bands (in ångström) are M1 5368–5459, M2
+  // 5732–5788, M3 6180–6200, M4 6627–6699 and M5 7174–7358; each entry below
+  // is the middle and width of one interval. Jupiter and Saturn show the same
+  // molecule's bands near 619 and 727 nm more weakly and 890 nm (outside this
+  // chart) strongly: NASA/JPL PIA02865,
+  // https://www.jpl.nasa.gov/images/pia02865-jupiter-clouds-in-depth/.
+  // [relativeStrength] only sets how deep the chart draws a band; it follows
+  // the order of the band albedos in Table 1 and is not a measured depth.
+  static const SpectralLine ch4Ice541 = SpectralLine(
+    id: 'ch4_541',
+    label: 'CH₄',
+    wavelengthNm: 541.4,
+    widthNm: 9.1,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.45,
+  );
+  static const SpectralLine ch4Ice576 = SpectralLine(
+    id: 'ch4_576',
+    label: 'CH₄',
+    wavelengthNm: 576.0,
+    widthNm: 5.6,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.45,
+  );
+  static const SpectralLine ch4Ice619 = SpectralLine(
+    id: 'ch4_619',
+    label: 'CH₄',
+    wavelengthNm: 619.0,
+    widthNm: 2.0,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.85,
+  );
+  static const SpectralLine ch4Ice666 = SpectralLine(
+    id: 'ch4_666',
+    label: 'CH₄',
+    wavelengthNm: 666.3,
+    widthNm: 7.2,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.75,
+  );
+  static const SpectralLine ch4Ice727 = SpectralLine(
+    id: 'ch4_727',
+    label: 'CH₄',
+    wavelengthNm: 726.6,
+    widthNm: 18.4,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 1.0,
+  );
+  static const SpectralLine ch4Gas619 = SpectralLine(
+    id: 'ch4_619_gas',
+    label: 'CH₄',
+    wavelengthNm: 619.0,
+    widthNm: 2.0,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.45,
+  );
+  static const SpectralLine ch4Gas727 = SpectralLine(
+    id: 'ch4_727_gas',
+    label: 'CH₄',
+    wavelengthNm: 726.6,
+    widthNm: 18.4,
+    kind: SpectralLineKind.absorption,
+    relativeStrength: 0.80,
+  );
+
+  /// Moonlight: the Sun's main absorption lines (a G-type spectrum).
+  static const List<SpectralLine> moonlightLines = <SpectralLine>[
+    caIIK,
+    caIIH,
+    gBandCH,
+    hBetaAbs,
+    mgB,
+    feI527,
+    naD,
+    hAlphaAbs,
+  ];
+
+  /// Jupiter and Saturn: solar lines plus methane.
+  static const List<SpectralLine> gasGiantLines = <SpectralLine>[
+    caIIK,
+    caIIH,
+    gBandCH,
+    hBetaAbs,
+    mgB,
+    naD,
+    ch4Gas619,
+    hAlphaAbs,
+    ch4Gas727,
+  ];
+
+  /// Uranus and Neptune: deep methane bands on the solar spectrum.
+  static const List<SpectralLine> iceGiantLines = <SpectralLine>[
+    gBandCH,
+    hBetaAbs,
+    mgB,
+    ch4Ice541,
+    ch4Ice576,
+    naD,
+    ch4Ice619,
+    ch4Ice666,
+    ch4Ice727,
+  ];
+
   /// Key lines for a standard OBAFGKM spectral class.
   static List<SpectralLine> forClass(SpectralClass cls) => switch (cls) {
     SpectralClass.o => const <SpectralLine>[
@@ -639,6 +760,9 @@ abstract final class SpectralLines {
       SpectralTargetCategory.mTypeStar => SpectralClass.m.typicalTempK,
       SpectralTargetCategory.planetaryNebula ||
       SpectralTargetCategory.hiiRegion => 0,
+      // Reflected sunlight.
+      SpectralTargetCategory.planet ||
+      SpectralTargetCategory.moonlight => SpectralClass.g.typicalTempK,
     };
     final List<SpectralLine> lines =
         customLines ??
@@ -656,6 +780,8 @@ abstract final class SpectralLines {
           SpectralTargetCategory.mTypeStar => forClass(SpectralClass.m),
           SpectralTargetCategory.planetaryNebula => planetaryNebulaLines,
           SpectralTargetCategory.hiiRegion => hiiRegionLines,
+          SpectralTargetCategory.planet => gasGiantLines,
+          SpectralTargetCategory.moonlight => moonlightLines,
         };
     return SpectralReferenceProfile(
       effectiveTempK: tempK,

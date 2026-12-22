@@ -78,7 +78,7 @@ class AssetSpectrumDataSource implements SpectrumDataSource {
 }
 
 /// Section filter on the spectroscopy observing screen.
-enum SpectrumSectionFilter { all, tour, special, emission }
+enum SpectrumSectionFilter { all, tour, special, emission, planets }
 
 /// Immutable UI state exposed by [SpectrumController].
 @immutable

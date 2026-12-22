@@ -274,6 +274,62 @@ class _SpectrumMainBody extends StatelessWidget {
   final VoidCallback onOpenEquipment;
   final VoidCallback onRetry;
 
+  /// Feasible reflected-light targets as rows, the rest as one line each.
+  List<Widget> _solarSystemSection(
+    BuildContext context,
+    SpectrumPlan plan,
+    bool highRes,
+  ) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Locale locale = Localizations.localeOf(context);
+    final Palette p = StarNoteTheme.of(context).palette;
+    final TextTheme tt = Theme.of(context).textTheme;
+    final List<PlannedSpectrumTarget> feasible = <PlannedSpectrumTarget>[
+      for (final PlannedSpectrumTarget t in plan.solarSystemTargets)
+        if (t.isFeasible) t,
+    ];
+    return <Widget>[
+      _SpectrumSectionHeader(
+        title: l10n.spectrumSectionPlanetsTitle,
+        subtitle: l10n.spectrumSectionPlanetsSubtitle,
+        count: feasible.length,
+      ),
+      const SizedBox(height: 8),
+      if (feasible.isEmpty)
+        _EmptySectionNote(text: l10n.spectrumSectionEmpty)
+      else
+        _TargetListBox(
+          plan: plan,
+          items: feasible,
+          isAdvanced: isAdvanced,
+          highResolution: highRes,
+          showClassBadge: false,
+          now: now,
+          liveNow: liveNow,
+        ),
+      for (final PlannedSpectrumTarget t in plan.solarSystemTargets)
+        if (!t.isFeasible) ...<Widget>[
+          const SizedBox(height: 6),
+          Text(
+            key: ValueKey<String>('spectrum-skipped-${t.target.id}'),
+            switch (t.infeasibleReason) {
+              SpectrumInfeasibleReason.tooFaint => l10n.spectrumSkippedFaint(
+                SpectrumFormat.displayName(t.target, locale),
+              ),
+              SpectrumInfeasibleReason.tooExtendedForSlitless =>
+                l10n.spectrumSkippedLarge(
+                  SpectrumFormat.displayName(t.target, locale),
+                ),
+              _ => l10n.spectrumSkippedLow(
+                SpectrumFormat.displayName(t.target, locale),
+              ),
+            },
+            style: tt.bodySmall?.copyWith(color: p.muted),
+          ),
+        ],
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
@@ -471,7 +527,13 @@ class _SpectrumMainBody extends StatelessWidget {
                       now: now,
                       liveNow: liveNow,
                     ),
+                  const SizedBox(height: 20),
                 ],
+
+                // 8. Moonlight and giant planets
+                if (state.filter == SpectrumSectionFilter.all ||
+                    state.filter == SpectrumSectionFilter.planets)
+                  ..._solarSystemSection(context, plan, highRes),
               ],
             ],
           ),
@@ -777,6 +839,7 @@ class _SectionFilterBar extends StatelessWidget {
           (SpectrumSectionFilter.tour, l10n.spectrumFilterTour),
           (SpectrumSectionFilter.special, l10n.spectrumFilterSpecial),
           (SpectrumSectionFilter.emission, l10n.spectrumFilterEmission),
+          (SpectrumSectionFilter.planets, l10n.spectrumFilterPlanets),
         ];
 
     return Wrap(

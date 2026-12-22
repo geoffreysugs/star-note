@@ -18,6 +18,7 @@ import 'dart:math' as math;
 
 import '../astro/types.dart' show airmass;
 import 'double_star.dart';
+import 'score_weights.dart';
 import 'sky_brightness.dart';
 import 'sky_model.dart';
 
@@ -269,6 +270,7 @@ abstract final class ObservabilityModel {
     double extinctionK = defaultExtinctionK,
     WeatherCondition? weather,
     WeatherSensitivity weatherSensitivity = WeatherSensitivity.deepSky,
+    ScoreWeights weights = ScoreWeights.standard,
   }) {
     if (altitudeDeg <= 0) {
       return Observability(
@@ -327,8 +329,24 @@ abstract final class ObservabilityModel {
             (baseLimit == LimitingFactor.none || visibility >= 0.5)
         ? LimitingFactor.weather
         : baseLimit;
+    final double standardScore = 100 * visibility * altFactor * wFactor;
     return Observability(
-      score: 100 * visibility * altFactor * wFactor,
+      score: weights.isDefault
+          ? standardScore
+          : _weightedScore(
+              weights: weights,
+              standardScore: standardScore,
+              margin: margin,
+              visibility: visibility,
+              pristineMargin: _pristineMargin(
+                target: target,
+                altitudeDeg: altitudeDeg,
+                instrument: instrument,
+                extinctionK: extinctionK,
+              ),
+              altFactor: altFactor,
+              wFactor: wFactor,
+            ),
       altitudeDeg: altitudeDeg,
       marginMag: margin,
       sky: sky,
@@ -353,8 +371,9 @@ abstract final class ObservabilityModel {
     double horizonAltitudeDeg = 0,
     double extinctionK = defaultExtinctionK,
     WeatherCondition? weather,
+    ScoreWeights weights = ScoreWeights.standard,
   }) {
-    final Observability base = score(
+    Observability scoreFainter(ScoreWeights w) => score(
       target: TargetPhotometry(
         magnitude: math.max(primaryMagnitude, secondaryMagnitude),
       ),
@@ -368,7 +387,9 @@ abstract final class ObservabilityModel {
       extinctionK: extinctionK,
       weather: weather,
       weatherSensitivity: WeatherSensitivity.star,
+      weights: w,
     );
+    final Observability base = scoreFainter(weights);
     // Below the horizon there is nothing to split.
     if (base.marginMag == null) return base;
     final double split = DoubleStarResolution.factor(
@@ -379,8 +400,13 @@ abstract final class ObservabilityModel {
     );
     final bool tooClose =
         split < 0.5 && base.limitingFactor == LimitingFactor.none;
+    // A pair that cannot be split is beyond the instrument, so weights may
+    // only lower it.
+    final double baseScore = split < 0.5 && !weights.isDefault
+        ? math.min(base.score, scoreFainter(ScoreWeights.standard).score)
+        : base.score;
     return Observability(
-      score: base.score * split,
+      score: baseScore * split,
       altitudeDeg: base.altitudeDeg,
       marginMag: base.marginMag,
       sky: base.sky,
@@ -391,6 +417,62 @@ abstract final class ObservabilityModel {
       weatherFactor: base.weatherFactor,
     );
   }
+
+  /// The score under non-default [weights], 0..100.
+  ///
+  /// Visibility is split into what the instrument shows under an unpolluted,
+  /// moonless sky and the share of that which tonight's sky leaves. A factor
+  /// of exactly zero stays zero whatever its weight. When the target should
+  /// not be seen ([margin] below zero) the weights can only lower the score.
+  static double _weightedScore({
+    required ScoreWeights weights,
+    required double standardScore,
+    required double margin,
+    required double visibility,
+    required double pristineMargin,
+    required double altFactor,
+    required double wFactor,
+  }) {
+    double weigh(double factor, double weight) =>
+        factor <= 0 ? 0 : math.pow(factor, weight).toDouble();
+    final double equipment = math.max(
+      visibility,
+      1 / (1 + math.exp(-marginSlope * pristineMargin)),
+    );
+    final double sky = equipment <= 0 ? 0 : visibility / equipment;
+    final double ease = (margin / 2).clamp(0.0, 1.0);
+    final double weighted =
+        100 *
+        weigh(equipment, weights.equipment) *
+        weigh(sky, weights.skyBrightness) *
+        weigh(altFactor, weights.altitude) *
+        weigh(wFactor, weights.weather) *
+        weigh(0.5 + 0.5 * ease, weights.difficulty);
+    final double limited = margin < 0
+        ? math.min(weighted, standardScore)
+        : weighted;
+    return limited.clamp(0.0, 100.0);
+  }
+
+  /// [visibilityMargin] under a natural sky with no Moon or twilight.
+  static double _pristineMargin({
+    required TargetPhotometry target,
+    required double altitudeDeg,
+    required Instrument instrument,
+    required double extinctionK,
+  }) => visibilityMargin(
+    target: target,
+    altitudeDeg: altitudeDeg,
+    skyMpsas: SkyModel.nlToMpsas(
+      SkyModel.darkSkyNl(
+        zenithMpsas: SkyBrightness.naturalMpsas,
+        altitudeDeg: altitudeDeg,
+        extinctionK: extinctionK,
+      ),
+    ),
+    instrument: instrument,
+    extinctionK: extinctionK,
+  );
 
   /// Multiplicative attenuation in `0..1` from [weather] according to
   /// [sensitivity].
@@ -541,17 +623,9 @@ abstract final class ObservabilityModel {
     if (sky.moonNl > sky.darkNl) return LimitingFactor.moonlight;
     // Would a pristine sky make it reasonably visible (score factor ≥ ~0.78)?
     // Then the sky is the problem; otherwise the instrument is.
-    final double pristine = SkyModel.nlToMpsas(
-      SkyModel.darkSkyNl(
-        zenithMpsas: SkyBrightness.naturalMpsas,
-        altitudeDeg: altitudeDeg,
-        extinctionK: extinctionK,
-      ),
-    );
-    final double darkMargin = visibilityMargin(
+    final double darkMargin = _pristineMargin(
       target: target,
       altitudeDeg: altitudeDeg,
-      skyMpsas: pristine,
       instrument: instrument,
       extinctionK: extinctionK,
     );
