@@ -1,7 +1,10 @@
 export 'android_notification_dispatcher.dart';
 export 'method_channel_notification_dispatcher.dart';
 export 'platform_notification_dispatcher.dart';
+export 'reminder_background_scheduler.dart';
 export 'reminder_engine.dart';
+export 'reminder_events.dart';
+export 'reminder_ids.dart';
 export 'reminder_models.dart';
 export 'reminder_notification_bridge.dart';
 export 'reminder_store.dart';

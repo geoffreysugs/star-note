@@ -24,6 +24,7 @@ import 'features/events/satellite_controller.dart';
 import 'features/journal/journal_controller.dart';
 import 'features/location/site_controller.dart';
 import 'features/notify/reminder_controller.dart';
+import 'features/notify/reminder_monitor.dart';
 import 'features/privacy/privacy_controller.dart';
 import 'features/settings/appearance_controller.dart';
 import 'features/settings/display_controller.dart';
@@ -60,6 +61,7 @@ class StarNoteApp extends StatefulWidget {
     this.accountsEnabled = kAccountsEnabled,
     this.syncController,
     this.reminderController,
+    this.reminderMonitor,
     this.aiController,
     this.satelliteController,
     this.minorBodyController,
@@ -130,6 +132,9 @@ class StarNoteApp extends StatefulWidget {
   /// In-app reminder rules and schedule; in memory when omitted. main.dart
   /// passes one backed by `user.sqlite`.
   final ReminderController? reminderController;
+
+  /// Periodic reminder evaluation; none when omitted (tests).
+  final ReminderMonitor? reminderMonitor;
 
   /// Bring-your-own-key Claude AI controller; backed by memory secure storage
   /// when omitted. main.dart passes one backed by OS secure storage.
@@ -322,6 +327,8 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
             final MediaQueryData media = MediaQuery.of(context);
             final TextScaler effectiveScaler = display.textSize
                 .resolveTextScaler(media.textScaler);
+            final ReminderMonitor? monitor = widget.reminderMonitor;
+            final Widget content = child ?? const SizedBox.shrink();
             return MediaQuery(
               data: media.copyWith(textScaler: effectiveScaler),
               child: DisplayScope(
@@ -362,9 +369,12 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
                                           controller: _satellites,
                                           child: MinorBodyScope(
                                             controller: _minorBodies,
-                                            child:
-                                                child ??
-                                                const SizedBox.shrink(),
+                                            child: monitor == null
+                                                ? content
+                                                : ReminderMonitorHost(
+                                                    monitor: monitor,
+                                                    child: content,
+                                                  ),
                                           ),
                                         ),
                                       ),

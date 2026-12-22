@@ -3,6 +3,7 @@
 import '../solar/solar_events.dart';
 import '../weather/weather_conditions.dart';
 import '../weather/weather_models.dart';
+import 'reminder_ids.dart';
 import 'reminder_models.dart';
 
 /// Evaluates observing reminder rules from astronomical and weather inputs.
@@ -203,7 +204,7 @@ abstract final class ReminderEngine {
         continue;
       }
       final DateTime leadAt = event.startsAtUtc.subtract(
-        settings.eventLeadTime,
+        event.leadTime ?? settings.eventLeadTime,
       );
       final DateTime scheduledAt = leadAt.isBefore(input.nowUtc)
           ? input.nowUtc
@@ -219,7 +220,7 @@ abstract final class ReminderEngine {
           windowStartUtc: event.startsAtUtc,
           windowEndUtc: event.endsAtUtc,
           event: event,
-          isDismissed: dismissedIds.contains(id),
+          isDismissed: ReminderIds.contains(dismissedIds, id),
         ),
       );
     }

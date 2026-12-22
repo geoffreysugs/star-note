@@ -1,4 +1,3 @@
-import 'dart:async' show Completer;
 import 'dart:convert' show jsonEncode;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -23,6 +22,7 @@ import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
 import 'package:star_note/features/notify/reminder_center_page.dart';
 import 'package:star_note/features/notify/reminder_controller.dart';
+import 'package:star_note/features/notify/reminder_monitor.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/shell/app_shell.dart';
@@ -32,14 +32,8 @@ import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/ui/theme/palette.dart';
 
 class _FakeTonightDataSource implements TonightDataSource {
-  Completer<void>? loadGate;
-
   @override
   Future<List<CatalogCandidate>> loadCandidates() async {
-    final Completer<void>? gate = loadGate;
-    if (gate != null && !gate.isCompleted) {
-      await gate.future;
-    }
     return <CatalogCandidate>[CatalogCandidate.fromBody(Body.jupiter)];
   }
 
@@ -136,6 +130,20 @@ ReminderEvaluationInput _sampleInput(DateTime now) {
     ],
   );
 }
+
+ReminderMonitor _monitor(
+  ReminderController reminders,
+  SiteController sites,
+  OpenMeteoService weather,
+  DateTime now,
+) => ReminderMonitor(
+  reminders: reminders,
+  sites: sites,
+  display: DisplayController(),
+  weather: weather,
+  clock: () => now,
+  findEvents: (ReminderEventRequest _) async => const <UpcomingEventInput>[],
+);
 
 void main() {
   final DateTime now = DateTime.utc(2026, 12, 20, 12);
@@ -375,110 +383,112 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('3 h before start (next 14 days)'), findsOneWidget);
+    expect(
+      find.text(
+        '3 h before start (next 14 days); space station passes 10 min before',
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'TonightPage evaluates ReminderController and populates ReminderCenterPage',
-    (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(1440, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('the app fills ReminderCenterPage whatever date Tonight shows', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
-      final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
-      final ObservingSite taipei = ObservingSite(
-        id: 'taipei',
-        name: 'Taipei',
-        latitudeDeg: 25.033,
-        longitudeDeg: 121.565,
-        elevationM: 20,
-        timeZoneId: 'Asia/Taipei',
-      );
-      final SiteController sites = SiteController(
-        MemorySiteStore(
-          SiteBook(sites: <ObservingSite>[taipei], selectedId: taipei.id),
-        ),
-      );
-      await sites.load();
-      final EquipmentController equipment = EquipmentController(
-        MemoryEquipmentStore(EquipmentBook()),
-      );
-      await equipment.load();
-      final OpenMeteoService weatherService = OpenMeteoService(
-        cacheStore: MemoryWeatherCacheStore(),
-        clock: () => newMoonNow,
-        get: (Uri _, Map<String, String> _) async =>
-            (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
-      );
-      final TonightController tonight = TonightController(
-        dataSource: _FakeTonightDataSource(),
+    // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
+    final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
+    final ObservingSite taipei = ObservingSite(
+      id: 'taipei',
+      name: 'Taipei',
+      latitudeDeg: 25.033,
+      longitudeDeg: 121.565,
+      elevationM: 20,
+      timeZoneId: 'Asia/Taipei',
+    );
+    final SiteController sites = SiteController(
+      MemorySiteStore(
+        SiteBook(sites: <ObservingSite>[taipei], selectedId: taipei.id),
+      ),
+    );
+    await sites.load();
+    final EquipmentController equipment = EquipmentController(
+      MemoryEquipmentStore(EquipmentBook()),
+    );
+    await equipment.load();
+    final OpenMeteoService weatherService = OpenMeteoService(
+      cacheStore: MemoryWeatherCacheStore(),
+      clock: () => newMoonNow,
+      get: (Uri _, Map<String, String> _) async =>
+          (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
+    );
+    final TonightController tonight = TonightController(
+      dataSource: _FakeTonightDataSource(),
+      weatherService: weatherService,
+      clock: () => newMoonNow,
+      useIsolate: false,
+    );
+    addTearDown(tonight.dispose);
+    final ReminderController reminders = ReminderController(
+      clock: () => newMoonNow,
+    );
+    await reminders.load();
+
+    await tester.pumpWidget(
+      StarNoteApp(
+        localeController: LocaleController(const Locale('en')),
+        siteController: sites,
+        equipmentController: equipment,
+        tonightController: tonight,
         weatherService: weatherService,
-        clock: () => newMoonNow,
-        useIsolate: false,
-      );
-      addTearDown(tonight.dispose);
-      final ReminderController reminders = ReminderController(
-        clock: () => newMoonNow,
-      );
-
-      await tester.pumpWidget(
-        StarNoteApp(
-          localeController: LocaleController(const Locale('en')),
-          siteController: sites,
-          equipmentController: equipment,
+        reminderController: reminders,
+        reminderMonitor: _monitor(reminders, sites, weatherService, newMoonNow),
+        home: AppShell(
           tonightController: tonight,
           weatherService: weatherService,
-          reminderController: reminders,
-          home: AppShell(
-            tonightController: tonight,
-            weatherService: weatherService,
-            now: newMoonNow,
-            liveNow: false,
-          ),
+          now: newMoonNow,
+          liveNow: false,
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      // Open Reminder Center from the wide observatory rail.
-      final Finder remindersNav = find.text('Reminders');
-      expect(remindersNav, findsOneWidget);
-      await tester.tap(remindersNav);
-      await tester.pumpAndSettle();
+    // Open Reminder Center from the wide observatory rail.
+    final Finder remindersNav = find.text('Reminders');
+    expect(remindersNav, findsOneWidget);
+    await tester.tap(remindersNav);
+    await tester.pumpAndSettle();
 
-      expect(
-        find.byKey(
-          const ValueKey<String>(
-            'reminder-row-clear-new-moon:taipei:2026-12-09',
-          ),
-        ),
-        findsOneWidget,
-      );
+    expect(
+      find.byKey(
+        const ValueKey<String>('reminder-row-clear-new-moon:taipei:2026-12-09'),
+      ),
+      findsOneWidget,
+    );
 
-      // Return to TonightPage, browse the next date, and verify tonight's
-      // clear-new-moon reminder remains intact in Reminder Center.
-      Navigator.of(tester.element(find.byType(ReminderCenterPage))).pop();
-      await tester.pumpAndSettle();
+    // Return to TonightPage, browse the next date, and verify tonight's
+    // clear-new-moon reminder remains intact in Reminder Center.
+    Navigator.of(tester.element(find.byType(ReminderCenterPage))).pop();
+    await tester.pumpAndSettle();
 
-      await tonight.setDate(const LocalDate(2026, 12, 10));
-      await tester.pumpAndSettle();
+    await tonight.setDate(const LocalDate(2026, 12, 10));
+    await tester.pumpAndSettle();
 
-      await tester.tap(remindersNav);
-      await tester.pumpAndSettle();
+    await tester.tap(remindersNav);
+    await tester.pumpAndSettle();
 
-      expect(
-        find.byKey(
-          const ValueKey<String>(
-            'reminder-row-clear-new-moon:taipei:2026-12-09',
-          ),
-        ),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
-    },
-  );
+    expect(
+      find.byKey(
+        const ValueKey<String>('reminder-row-clear-new-moon:taipei:2026-12-09'),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'AppShell ReminderCenterPage solar shortcut pops page and switches to Solar tab',
@@ -563,132 +573,92 @@ void main() {
     },
   );
 
-  testWidgets(
-    'switching site does not cache previous site plan as new site tonight reminder',
-    (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(1440, 900);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('switching site replaces the reminders with the new site\'s', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
-      final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
-      final ObservingSite taipei = ObservingSite(
-        id: 'taipei',
-        name: 'Taipei',
-        latitudeDeg: 25.033,
-        longitudeDeg: 121.565,
-        elevationM: 20,
-        timeZoneId: 'Asia/Taipei',
-      );
-      final ObservingSite kaohsiung = ObservingSite(
-        id: 'kaohsiung',
-        name: 'Kaohsiung',
-        latitudeDeg: 22.627,
-        longitudeDeg: 120.301,
-        elevationM: 10,
-        timeZoneId: 'Asia/Taipei',
-      );
-      final SiteController sites = SiteController(
-        MemorySiteStore(
-          SiteBook(
-            sites: <ObservingSite>[taipei, kaohsiung],
-            selectedId: taipei.id,
-          ),
+    // 2026-12-09 is New Moon (~0% illumination); 08:00 UTC = 16:00 Taipei.
+    final DateTime newMoonNow = DateTime.utc(2026, 12, 9, 8);
+    final ObservingSite taipei = ObservingSite(
+      id: 'taipei',
+      name: 'Taipei',
+      latitudeDeg: 25.033,
+      longitudeDeg: 121.565,
+      elevationM: 20,
+      timeZoneId: 'Asia/Taipei',
+    );
+    final ObservingSite kaohsiung = ObservingSite(
+      id: 'kaohsiung',
+      name: 'Kaohsiung',
+      latitudeDeg: 22.627,
+      longitudeDeg: 120.301,
+      elevationM: 10,
+      timeZoneId: 'Asia/Taipei',
+    );
+    final SiteController sites = SiteController(
+      MemorySiteStore(
+        SiteBook(
+          sites: <ObservingSite>[taipei, kaohsiung],
+          selectedId: taipei.id,
         ),
-      );
-      await sites.load();
-      final EquipmentController equipment = EquipmentController(
-        MemoryEquipmentStore(EquipmentBook()),
-      );
-      await equipment.load();
-      final OpenMeteoService weatherService = OpenMeteoService(
-        cacheStore: MemoryWeatherCacheStore(),
-        clock: () => newMoonNow,
-        get: (Uri _, Map<String, String> _) async =>
-            (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
-      );
-      final _FakeTonightDataSource dataSource = _FakeTonightDataSource();
-      final TonightController tonight = TonightController(
-        dataSource: dataSource,
-        weatherService: weatherService,
-        clock: () => newMoonNow,
-        useIsolate: false,
-      );
-      addTearDown(tonight.dispose);
-      final ReminderController reminders = ReminderController(
-        clock: () => newMoonNow,
-      );
+      ),
+    );
+    await sites.load();
+    final EquipmentController equipment = EquipmentController(
+      MemoryEquipmentStore(EquipmentBook()),
+    );
+    await equipment.load();
+    final OpenMeteoService weatherService = OpenMeteoService(
+      cacheStore: MemoryWeatherCacheStore(),
+      clock: () => newMoonNow,
+      get: (Uri _, Map<String, String> _) async =>
+          (status: 200, body: _clearOpenMeteoJson(newMoonNow)),
+    );
+    final TonightController tonight = TonightController(
+      dataSource: _FakeTonightDataSource(),
+      weatherService: weatherService,
+      clock: () => newMoonNow,
+      useIsolate: false,
+    );
+    addTearDown(tonight.dispose);
+    final ReminderController reminders = ReminderController(
+      clock: () => newMoonNow,
+    );
+    await reminders.load();
 
-      await tester.pumpWidget(
-        StarNoteApp(
-          localeController: LocaleController(const Locale('en')),
-          siteController: sites,
-          equipmentController: equipment,
+    await tester.pumpWidget(
+      StarNoteApp(
+        localeController: LocaleController(const Locale('en')),
+        siteController: sites,
+        equipmentController: equipment,
+        tonightController: tonight,
+        weatherService: weatherService,
+        reminderController: reminders,
+        reminderMonitor: _monitor(reminders, sites, weatherService, newMoonNow),
+        home: AppShell(
           tonightController: tonight,
           weatherService: weatherService,
-          reminderController: reminders,
-          home: AppShell(
-            tonightController: tonight,
-            weatherService: weatherService,
-            now: newMoonNow,
-            liveNow: false,
-          ),
+          now: newMoonNow,
+          liveNow: false,
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      // Site A's tonight plan is computed and its clear-new-moon reminder is active.
-      expect(
-        reminders.schedule.active.any(
-          (ReminderItem r) => r.id == 'clear-new-moon:taipei:2026-12-09',
-        ),
-        isTrue,
-      );
+    bool active(String siteId) => reminders.schedule.active.any(
+      (ReminderItem r) => r.id == 'clear-new-moon:$siteId:2026-12-09',
+    );
+    expect(active('taipei'), isTrue);
 
-      // Gate Site B's plan computation before switching sites so Site A's
-      // TonightPlan stays in TonightState.plan while Site B is loading.
-      final Completer<void> siteBGate = Completer<void>();
-      dataSource.loadGate = siteBGate;
-      await sites.select(kaohsiung.id);
-      await tester.pump();
-      await tester.pump();
+    await sites.select(kaohsiung.id);
+    await tester.pumpAndSettle();
 
-      // Open Reminder Center while Site B's plan is still pending.
-      await tester.tap(find.text('Reminders'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(find.byType(ReminderCenterPage), findsOneWidget);
-
-      expect(
-        find.byKey(
-          const ValueKey<String>(
-            'reminder-row-clear-new-moon:kaohsiung:2026-12-09',
-          ),
-        ),
-        findsNothing,
-      );
-      expect(
-        find.byKey(
-          const ValueKey<String>(
-            'reminder-row-clear-new-moon:taipei:2026-12-09',
-          ),
-        ),
-        findsNothing,
-      );
-
-      // Release Site B's plan computation and verify Site B's own reminder appears.
-      siteBGate.complete();
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(
-          const ValueKey<String>(
-            'reminder-row-clear-new-moon:kaohsiung:2026-12-09',
-          ),
-        ),
-        findsOneWidget,
-      );
-      expect(tester.takeException(), isNull);
-    },
-  );
+    expect(active('kaohsiung'), isTrue);
+    expect(active('taipei'), isFalse);
+    expect(tester.takeException(), isNull);
+  });
 }
