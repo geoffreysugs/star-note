@@ -9415,6 +9415,10 @@
   "@exposureLimitFilter": {
     "description": "Exposure advice"
   },
+  "exposureSmartNote": "If your telescope tracks by itself, as smart telescopes do, use its built-in exposure settings. If you have an equatorial mount, tick it under Equipment.",
+  "@exposureSmartNote": {
+    "description": "Exposure advice, when no tracking mount is set"
+  },
   "exposureStartingNote": "These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.",
   "@exposureStartingNote": {
     "description": "Exposure advice"

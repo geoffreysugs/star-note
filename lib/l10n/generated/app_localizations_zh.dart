@@ -6556,6 +6556,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
 
   @override
+  String get exposureSmartNote =>
+      '望遠鏡如果會自動追蹤（例如智慧望遠鏡），請照它內建的曝光設定；有赤道儀的話，到「設備」勾選。';
+
+  @override
   String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';
 
   @override
@@ -13296,6 +13300,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get exposureLimitFilter => '窄頻濾鏡壓暗了天空，所以單張可以拉長。';
+
+  @override
+  String get exposureSmartNote =>
+      '望遠鏡如果會自動追蹤（例如智慧望遠鏡），請照它內建的曝光設定；有赤道儀的話，到「設備」勾選。';
 
   @override
   String get exposureStartingNote => '這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。';

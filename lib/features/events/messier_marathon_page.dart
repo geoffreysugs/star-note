@@ -398,8 +398,11 @@ class _MessierMarathonPageState extends State<MessierMarathonPage> {
     String clock(DateTime t) => EventsFormat.localClock(t, site.timeZoneId);
 
     final List<String> notes = <String>[
+      // A window of one sample has no length: the time alone says it.
       if (e.isVisible)
-        l10n.marathonOrderWindow(clock(e.fromUtc!), clock(e.untilUtc!)),
+        e.fromUtc == e.untilUtc
+            ? clock(e.fromUtc!)
+            : l10n.marathonOrderWindow(clock(e.fromUtc!), clock(e.untilUtc!)),
       if (e.visibility == MessierVisibility.twilight)
         l10n.marathonOrderTwilight,
       if (e.isShortWindow) l10n.marathonOrderShort,
@@ -432,10 +435,11 @@ class _MessierMarathonPageState extends State<MessierMarathonPage> {
           ),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: 12,
                   children: <Widget>[
                     Text(

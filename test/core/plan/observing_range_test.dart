@@ -125,6 +125,33 @@ void main() {
     expect(_build(taipei, date, null).rangeStatus, RangeStatus.none);
   });
 
+  test('the Moon counts for the chosen hours, its text for the whole night', () {
+    final ObservingSite taipei = _site('Asia/Taipei', 25.03, 121.56);
+    // Full Moon on 2026-12-24: up from dusk to dawn.
+    const LocalDate full = LocalDate(2026, 12, 24);
+    final TonightPlan dusk = _build(
+      taipei,
+      full,
+      ObservingTimeRange(_m(17, 40), _m(18, 10)),
+    );
+    expect(dusk.rangeStatus, RangeStatus.twilight);
+    expect(dusk.moon.isUpDuringDark, isTrue);
+    expect(dusk.suitabilityScore, lessThanOrEqualTo(74));
+    expect(dusk.suitabilityScore, _build(taipei, full, null).suitabilityScore);
+    // Four days later it rises late in the evening.
+    const LocalDate waning = LocalDate(2026, 12, 28);
+    final TonightPlan early = _build(
+      taipei,
+      waning,
+      ObservingTimeRange(_m(19), _m(20)),
+    );
+    expect(early.moon.isUpDuringDark, isTrue);
+    expect(
+      early.suitabilityScore,
+      greaterThan(_build(taipei, waning, null).suitabilityScore),
+    );
+  });
+
   test('a daylight range lists nothing and says why', () {
     final TonightPlan plan = _build(
       _site('Asia/Taipei', 25.03, 121.56),

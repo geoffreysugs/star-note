@@ -354,6 +354,9 @@ class MoonNightSummary {
   final double illuminatedFraction;
   final bool isWaxing;
   final double maxAltitudeDeg;
+
+  /// Up at some moment of the night's dark hours, also when the plan covers
+  /// only part of the night.
   final bool isUpDuringDark;
   final DateTime? rise;
   final DateTime? set;
@@ -786,11 +789,24 @@ abstract final class TonightPlanner {
       if (mAlt > moonMaxAlt) {
         moonMaxAlt = mAlt;
       }
-      if (mAlt > 0 &&
+      if (range == null &&
+          mAlt > 0 &&
           darkest != null &&
           !t.isBefore(darkest.from) &&
           !t.isAfter(darkest.to)) {
         moonUpDuringDark = true;
+      }
+    }
+    if (range != null && darkest != null) {
+      // The summary shows the whole night's dark hours, which the samples of a
+      // range do not cover.
+      for (
+        DateTime t = darkest.from;
+        !moonUpDuringDark && !t.isAfter(darkest.to);
+        t = t.add(gridStep)
+      ) {
+        moonUpDuringDark =
+            MoonState.at(t, observer).position.horizontal.altitudeDeg > 0;
       }
     }
 
@@ -1232,6 +1248,7 @@ abstract final class TonightPlanner {
           night: night,
           darkSky: darkSky,
           moon: moonSummary,
+          moonUp: range == null ? moonUpDuringDark : moonMaxAlt > 0,
           weather: weatherSummary,
         );
 
@@ -1330,6 +1347,52 @@ abstract final class TonightPlanner {
     );
   }
 
+  /// Modelled sky brightness (mag/arcsec²) at [time] toward [body] or the
+  /// J2000 position, with moonlight and twilight; `null` when it is not up.
+  static double? skyMpsasToward({
+    required ObservingSite site,
+    required SkyBrightness darkSky,
+    required DateTime time,
+    required Body? body,
+    required double raHours,
+    required double decDeg,
+  }) {
+    final Observer observer = Observer(
+      latitudeDeg: site.latitudeDeg,
+      longitudeDeg: site.longitudeDeg,
+      elevationM: site.elevationM,
+    );
+    final Equatorial j2000;
+    final double altitudeDeg;
+    if (body != null) {
+      final BodyPosition p = AstroEngine.position(body, time, observer);
+      j2000 = p.j2000;
+      altitudeDeg = p.horizontal.altitudeDeg;
+    } else {
+      j2000 = Equatorial(raHours, decDeg);
+      altitudeDeg = AstroEngine.fixedHorizon(
+        Float64List.fromList(<double>[raHours]),
+        Float64List.fromList(<double>[decDeg]),
+        time,
+        observer,
+      ).altitudeDeg.single;
+    }
+    if (altitudeDeg <= 0) return null;
+    return SkyModel.atTarget(
+      darkSky: darkSky,
+      targetAltitudeDeg: altitudeDeg,
+      sunAltitudeDeg: AstroEngine.position(
+        Body.sun,
+        time,
+        observer,
+        refraction: false,
+      ).horizontal.altitudeDeg,
+      moon: body == Body.moon
+          ? null
+          : _moonGeometry(MoonState.at(time, observer), j2000),
+    ).mpsas;
+  }
+
   static MoonGeometry? _moonGeometry(MoonState moon, Equatorial targetJ2000) {
     if (!moon.isUp) {
       return null;
@@ -1356,11 +1419,13 @@ abstract final class TonightPlanner {
   /// The night's verdict: darkness, site and Moon added up, then limited by
   /// what would spoil the night however good the rest is. A bright Moon in the
   /// dark hours rules out "excellent"; the weather score, when there is a
-  /// forecast, is an upper limit.
+  /// forecast, is an upper limit. [moonUp] is whether the Moon is up in the
+  /// hours that are planned.
   static ({int score, NightSuitability rating}) _evaluateSuitability({
     required NightWindow night,
     required SkyBrightness darkSky,
     required MoonNightSummary moon,
+    required bool moonUp,
     NightWeatherSummary? weather,
   }) {
     if (night.darkness == Darkness.polarDay) {
@@ -1374,11 +1439,11 @@ abstract final class TonightPlanner {
       Darkness.polarDay => 0,
     };
     final double skyPts = ((darkSky.mpsas - 17.0) / 5.0).clamp(0.0, 1.0) * 35.0;
-    final double moonPts = moon.isUpDuringDark
+    final double moonPts = moonUp
         ? 25.0 * (1.0 - 0.8 * moon.illuminatedFraction.clamp(0.0, 1.0))
         : 25.0;
     int total = (darknessPts + skyPts + moonPts).round().clamp(0, 100);
-    if (moon.isUpDuringDark && moon.illuminatedFraction >= 0.5) {
+    if (moonUp && moon.illuminatedFraction >= 0.5) {
       total = math.min(total, 74);
     }
     if (weather != null) total = math.min(total, weather.verdictScore);

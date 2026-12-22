@@ -1345,15 +1345,12 @@ class _LedgerSection extends StatelessWidget {
               in rows) ...<Widget>[
             Divider(height: AppTheme.hairline, color: p.rule),
             Padding(
-              // A tappable term is already tall enough to need no padding.
-              padding: EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical:
-                    glossaryIdFor(row.label, AppLocalizations.of(context)) ==
-                        null
-                    ? 9
-                    : 0,
-              ),
+              // A tappable term already has space around it; below, a value
+              // on two lines still needs some.
+              padding:
+                  glossaryIdFor(row.label, AppLocalizations.of(context)) == null
+                  ? const EdgeInsets.symmetric(horizontal: 16, vertical: 9)
+                  : const EdgeInsets.fromLTRB(16, 0, 16, 5),
               child: _KeyValueRow(
                 label: row.label,
                 value: row.value,

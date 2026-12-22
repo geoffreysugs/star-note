@@ -361,6 +361,39 @@ void main() {
       },
     );
 
+    test('sky brightness is for the moment observed, not the best time', () {
+      double skyAt(DateTime utc) => JournalEntryBuilder.fromTonightTarget(
+        id: 'sky',
+        plan: planWithoutWeather,
+        target: planWithoutWeather.targets.firstWhere(
+          (PlannedTarget t) => t.candidate.id == 'NGC1976',
+        ),
+        observedAtUtc: utc,
+      ).skyMpsas!;
+      // 22:00 in Taipei.
+      expect(skyAt(sampleTimeUtc), inInclusiveRange(18.0, 20.4));
+      // Not up: the best-time estimate stays.
+      expect(
+        skyAt(DateTime.utc(2026, 12, 14, 4)),
+        planWithoutWeather.targets
+            .firstWhere((PlannedTarget t) => t.candidate.id == 'NGC1976')
+            .bestSkyMpsas,
+      );
+      double pole(DateTime utc) => TonightPlanner.skyMpsasToward(
+        site: _taipei(),
+        darkSky: planWithoutWeather.darkSky,
+        time: utc,
+        body: null,
+        raHours: 0,
+        decDeg: 89,
+      )!;
+      // Twilight at 17:35 is far brighter than the night.
+      expect(
+        pole(DateTime.utc(2026, 12, 14, 9, 35)),
+        lessThan(pole(sampleTimeUtc) - 3),
+      );
+    });
+
     test('falls back to plan.weather, plan.moon, and plan.instrument when extras omitted', () {
       final PlannedTarget jupiter = planWithWeather.targets.firstWhere(
         (PlannedTarget t) => t.candidate.id == 'body:jupiter',

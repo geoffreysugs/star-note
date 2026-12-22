@@ -79,7 +79,17 @@ abstract final class JournalEntryBuilder {
         ? LocalDate.forObservingInstant(utc, plan.site.timeZoneId)
         : plan.eveningDate;
 
-    final double skyMpsas = target.bestSkyMpsas ?? plan.darkSky.mpsas;
+    final double skyMpsas =
+        TonightPlanner.skyMpsasToward(
+          site: plan.site,
+          darkSky: plan.darkSky,
+          time: utc,
+          body: target.candidate.solarSystemBody,
+          raHours: target.raHours,
+          decDeg: target.decDeg,
+        ) ??
+        target.bestSkyMpsas ??
+        plan.darkSky.mpsas;
 
     return JournalEntry(
       id: id,
@@ -171,7 +181,16 @@ abstract final class JournalEntryBuilder {
     equipment: _equipmentOf(equipment),
     moon: JournalMoonSnapshot.fromMoonState(moonState),
     weather: _weatherAt(weatherForecast, observedAtUtc),
-    skyMpsas: plan.darkSky.mpsas,
+    skyMpsas:
+        TonightPlanner.skyMpsasToward(
+          site: plan.site,
+          darkSky: plan.darkSky,
+          time: observedAtUtc,
+          body: item.target.body,
+          raHours: item.target.raHours,
+          decDeg: item.target.decDeg,
+        ) ??
+        plan.darkSky.mpsas,
   );
 
   static JournalEquipmentSnapshot _equipmentOf(EquipmentProfile? equipment) =>

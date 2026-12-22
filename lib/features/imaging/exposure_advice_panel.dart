@@ -62,6 +62,9 @@ class ExposureAdvicePanel extends StatelessWidget {
         _trackingLabel(l10n, imaging.trackingMode),
       ),
     );
+    final Widget? tracks = imaging.trackingMode == TrackingMode.untracked
+        ? _Note(l10n.exposureSmartNote)
+        : null;
     final Widget longest = _Figure(
       label: l10n.exposureUntracked,
       value: l10n.exposureSeconds(_seconds(untracked)),
@@ -73,6 +76,7 @@ class ExposureAdvicePanel extends StatelessWidget {
     if (isStar) {
       return <Widget>[
         basis,
+        ?tracks,
         longest,
         _Note(l10n.exposureStarNote),
         _Note(l10n.exposureStartingNote),
@@ -84,6 +88,7 @@ class ExposureAdvicePanel extends StatelessWidget {
     );
     return <Widget>[
       basis,
+      ?tracks,
       ..._figures(l10n, exposure, plan.darkSky.bortle, visibleMinutes),
       longest,
       _Note(l10n.exposureStartingNote),

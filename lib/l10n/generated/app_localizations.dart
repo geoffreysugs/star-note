@@ -11937,6 +11937,12 @@ abstract class AppLocalizations {
   /// **'Your narrowband filter darkens the sky, so frames can be longer.'**
   String get exposureLimitFilter;
 
+  /// Exposure advice, when no tracking mount is set
+  ///
+  /// In en, this message translates to:
+  /// **'If your telescope tracks by itself, as smart telescopes do, use its built-in exposure settings. If you have an equatorial mount, tick it under Equipment.'**
+  String get exposureSmartNote;
+
   /// Exposure advice
   ///
   /// In en, this message translates to:

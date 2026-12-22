@@ -1968,6 +1968,7 @@
   "exposureLimitDrift": "沒有導星時，再長追蹤誤差可能會顯現。",
   "exposureLimitSky": "再長主要只會讓天空背景變亮。",
   "exposureLimitFilter": "窄頻濾鏡壓暗了天空，所以單張可以拉長。",
+  "exposureSmartNote": "望遠鏡如果會自動追蹤（例如智慧望遠鏡），請照它內建的曝光設定；有赤道儀的話，到「設備」勾選。",
   "exposureStartingNote": "這些只是起始值，不是標準答案。先試拍一張，看星點和直方圖再調整。",
   "exposureAddCamera": "要看曝光建議，請到「設備」加入望遠鏡或鏡頭，填上焦距和相機。",
   "exposureVideoNote": "行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。",

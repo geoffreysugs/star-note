@@ -6941,6 +6941,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your narrowband filter darkens the sky, so frames can be longer.';
 
   @override
+  String get exposureSmartNote =>
+      'If your telescope tracks by itself, as smart telescopes do, use its built-in exposure settings. If you have an equatorial mount, tick it under Equipment.';
+
+  @override
   String get exposureStartingNote =>
       'These are starting points, not exact values. Take a test frame, check the stars and the histogram, then adjust.';
 
