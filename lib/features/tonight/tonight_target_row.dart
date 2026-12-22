@@ -9,6 +9,7 @@ import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../../ui/timeline/timeline.dart';
+import 'difficulty_badge.dart';
 import 'tonight_format.dart';
 
 /// One star-catalogue ledger row in the Tonight observing list.
@@ -353,10 +354,7 @@ class _BeginnerDetails extends StatelessWidget {
     final Palette p = sn.palette;
     final TextTheme text = Theme.of(context).textTheme;
 
-    final String difficulty = TonightFormat.difficultyLabel(
-      target.bestScore,
-      l10n,
-    );
+    final String? disc = TonightFormat.discSummary(target, l10n);
     final String direction = TonightFormat.beginnerDirection(target, l10n);
 
     return Wrap(
@@ -364,24 +362,10 @@ class _BeginnerDetails extends StatelessWidget {
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: <Widget>[
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: target.isVisible
-                  ? p.rule
-                  : p.signal.withValues(alpha: 0.6),
-            ),
-            borderRadius: BorderRadius.circular(AppTheme.radius),
-          ),
-          child: Text(
-            difficulty,
-            style: text.labelSmall?.copyWith(
-              color: target.isVisible ? p.text : p.signal,
-            ),
-          ),
-        ),
+        DifficultyBadge(target: target),
         Text(direction, style: text.bodySmall?.copyWith(color: p.text)),
+        if (disc != null)
+          Text(disc, style: text.bodySmall?.copyWith(color: p.muted)),
         if (limiting != null && target.bestScore < 75)
           Text(limiting!, style: text.bodySmall?.copyWith(color: p.muted)),
       ],
@@ -440,6 +424,27 @@ class _AdvancedDetails extends StatelessWidget {
         ),
         _FigurePair(label: l10n.tonightAdvSky, value: skyText, sn: sn, p: p),
         _FigurePair(label: l10n.tonightAdvRaDec, value: raDec, sn: sn, p: p),
+        if (target.apparentDiameterArcsec != null)
+          _FigurePair(
+            label: l10n.targetDetailApparentDiameter,
+            value: TonightFormat.discDiameter(target.apparentDiameterArcsec!),
+            sn: sn,
+            p: p,
+          ),
+        if (target.illuminatedFraction != null)
+          _FigurePair(
+            label: l10n.targetDetailPhaseLit,
+            value: TonightFormat.litFraction(target.illuminatedFraction!),
+            sn: sn,
+            p: p,
+          ),
+        if (target.moonSeparationDeg != null)
+          _FigurePair(
+            label: l10n.targetDetailMoonSeparation,
+            value: '${target.moonSeparationDeg!.round()}°',
+            sn: sn,
+            p: p,
+          ),
         if (limiting != null)
           Text(limiting!, style: sn.figures(size: 12, muted: true)),
       ],

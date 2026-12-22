@@ -6445,6 +6445,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String exposureMilkyWayExample(String focal, String ratio) {
     return '$focal mm f/$ratio（示範鏡頭）';
   }
+
+  @override
+  String get targetDetailApparentDiameter => '視直徑';
+
+  @override
+  String get targetDetailPhaseLit => '相位（受光）';
+
+  @override
+  String get targetDetailMoonSeparation => '與月亮角距';
+
+  @override
+  String get targetDetailColour => '顏色';
+
+  @override
+  String get targetDetailColourIndex => '色指數 B−V';
+
+  @override
+  String get targetDetailColourContrast => '顏色對比';
+
+  @override
+  String get starColourBlue => '藍色';
+
+  @override
+  String get starColourBlueWhite => '藍白色';
+
+  @override
+  String get starColourWhite => '白色';
+
+  @override
+  String get starColourYellowWhite => '黃白色';
+
+  @override
+  String get starColourYellow => '黃色';
+
+  @override
+  String get starColourOrange => '橙色';
+
+  @override
+  String get starColourRed => '橙紅色';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary配$companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return '主星$colour；星表沒有伴星顏色';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12886,5 +12935,54 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String exposureMilkyWayExample(String focal, String ratio) {
     return '$focal mm f/$ratio（示範鏡頭）';
+  }
+
+  @override
+  String get targetDetailApparentDiameter => '視直徑';
+
+  @override
+  String get targetDetailPhaseLit => '相位（受光）';
+
+  @override
+  String get targetDetailMoonSeparation => '與月亮角距';
+
+  @override
+  String get targetDetailColour => '顏色';
+
+  @override
+  String get targetDetailColourIndex => '色指數 B−V';
+
+  @override
+  String get targetDetailColourContrast => '顏色對比';
+
+  @override
+  String get starColourBlue => '藍色';
+
+  @override
+  String get starColourBlueWhite => '藍白色';
+
+  @override
+  String get starColourWhite => '白色';
+
+  @override
+  String get starColourYellowWhite => '黃白色';
+
+  @override
+  String get starColourYellow => '黃色';
+
+  @override
+  String get starColourOrange => '橙色';
+
+  @override
+  String get starColourRed => '橙紅色';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary配$companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return '主星$colour；星表沒有伴星顏色';
   }
 }

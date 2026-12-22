@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../astro/apparent_disc.dart';
 import '../astro/astro_engine.dart';
 import '../astro/night.dart';
 import '../astro/time_span.dart';
@@ -167,6 +168,7 @@ class CatalogCandidate {
     this.dsoType,
     this.constellation,
     this.spectralType,
+    this.colorIndex,
     this.raHours,
     this.decDeg,
     this.photometry,
@@ -227,6 +229,7 @@ class CatalogCandidate {
       category: TargetCategory.star,
       constellation: row.con,
       spectralType: row.sp,
+      colorIndex: row.bv,
       raHours: row.ra / 15.0,
       decDeg: row.dec,
       photometry: TargetPhotometry(magnitude: row.mag),
@@ -254,6 +257,9 @@ class CatalogCandidate {
   final String? dsoType;
   final String? constellation;
   final String? spectralType;
+
+  /// B−V colour index from the star catalogue.
+  final double? colorIndex;
   final double? raHours;
   final double? decDeg;
   final TargetPhotometry? photometry;
@@ -299,6 +305,7 @@ class CatalogCandidate {
     dsoType: dsoType,
     constellation: constellation,
     spectralType: spectralType,
+    colorIndex: colorIndex,
     raHours: raHours,
     decDeg: decDeg,
     photometry: photometry,
@@ -375,6 +382,9 @@ class PlannedTarget {
     this.splitsDoublePair = false,
     this.variableEstimate,
     this.magnitudeEstimated = false,
+    this.apparentDiameterArcsec,
+    this.illuminatedFraction,
+    this.moonSeparationDeg,
   });
 
   final CatalogCandidate candidate;
@@ -407,6 +417,15 @@ class PlannedTarget {
 
   /// Whether [magnitude] comes from [variableEstimate] and not a catalogue.
   final bool magnitudeEstimated;
+
+  /// Equatorial angular diameter of a planet or the Moon at [bestTime].
+  final double? apparentDiameterArcsec;
+
+  /// Lit fraction (0 to 1) of a planet or the Moon at [bestTime].
+  final double? illuminatedFraction;
+
+  /// Angle between the target and the Moon at [bestTime]; `null` for the Moon.
+  final double? moonSeparationDeg;
 
   /// Whether tonight's setup shows [doublePair] as two stars: wide enough, and
   /// the companion bright enough. When the companion is lost, the target is
@@ -453,6 +472,9 @@ class PlannedTarget {
     splitsDoublePair: splitsDoublePair,
     variableEstimate: variableEstimate,
     magnitudeEstimated: magnitudeEstimated,
+    apparentDiameterArcsec: apparentDiameterArcsec,
+    illuminatedFraction: illuminatedFraction,
+    moonSeparationDeg: moonSeparationDeg,
   );
 
   bool get isVisible => bestScore >= TonightPlanner.visibleThreshold;
@@ -907,6 +929,9 @@ abstract final class TonightPlanner {
         scores: scores,
         positions: positions,
       );
+      final double distanceAu = body == Body.moon
+          ? moonStates[bestIdx].position.distanceAu
+          : AstroEngine.position(body, times[bestIdx], observer).distanceAu;
       scoredTargets.add(
         PlannedTarget(
           candidate: c,
@@ -929,6 +954,14 @@ abstract final class TonightPlanner {
             threshold: visibleThreshold,
           ),
           track: track,
+          apparentDiameterArcsec: ApparentDisc.diameterArcsec(body, distanceAu),
+          illuminatedFraction: AstroEngine.illumination(
+            body,
+            times[bestIdx],
+          ).illuminatedFraction,
+          moonSeparationDeg: body == Body.moon
+              ? null
+              : moonStates[bestIdx].separationFromDeg(eqs[bestIdx]),
         ),
       );
     }
@@ -1089,6 +1122,7 @@ abstract final class TonightPlanner {
             magnitude: listsPrimary ? c.photometry!.magnitude : photo.magnitude,
             magnitudeEstimated: useEstimate && !listsPrimary,
             doublePair: pair,
+            moonSeparationDeg: moonStates[bestIdx].separationFromDeg(eq),
             splitsDoublePair:
                 pair != null &&
                 DoubleStarResolution.factor(

@@ -9280,5 +9280,78 @@
         "type": "String"
       }
     }
+  },
+  "targetDetailApparentDiameter": "Apparent diameter",
+  "@targetDetailApparentDiameter": {
+    "description": "Target detail"
+  },
+  "targetDetailPhaseLit": "Phase (lit)",
+  "@targetDetailPhaseLit": {
+    "description": "Target detail"
+  },
+  "targetDetailMoonSeparation": "From the Moon",
+  "@targetDetailMoonSeparation": {
+    "description": "Target detail"
+  },
+  "targetDetailColour": "Colour",
+  "@targetDetailColour": {
+    "description": "Target detail"
+  },
+  "targetDetailColourIndex": "Colour index B−V",
+  "@targetDetailColourIndex": {
+    "description": "Target detail"
+  },
+  "targetDetailColourContrast": "Colour contrast",
+  "@targetDetailColourContrast": {
+    "description": "Target detail"
+  },
+  "starColourBlue": "blue",
+  "@starColourBlue": {
+    "description": "Target detail"
+  },
+  "starColourBlueWhite": "blue-white",
+  "@starColourBlueWhite": {
+    "description": "Target detail"
+  },
+  "starColourWhite": "white",
+  "@starColourWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellowWhite": "yellow-white",
+  "@starColourYellowWhite": {
+    "description": "Target detail"
+  },
+  "starColourYellow": "yellow",
+  "@starColourYellow": {
+    "description": "Target detail"
+  },
+  "starColourOrange": "orange",
+  "@starColourOrange": {
+    "description": "Target detail"
+  },
+  "starColourRed": "orange-red",
+  "@starColourRed": {
+    "description": "Target detail"
+  },
+  "starColourPair": "{primary} and {companion}",
+  "@starColourPair": {
+    "description": "Target detail",
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "companion": {
+        "type": "String"
+      }
+    }
+  },
+  "starColourPrimaryOnly": "brighter star {colour}; no catalogue colour for the other",
+  "@starColourPrimaryOnly": {
+    "description": "Target detail",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
   }
 }

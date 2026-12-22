@@ -6823,4 +6823,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String exposureMilkyWayExample(String focal, String ratio) {
     return '$focal mm f/$ratio (example lens)';
   }
+
+  @override
+  String get targetDetailApparentDiameter => 'Apparent diameter';
+
+  @override
+  String get targetDetailPhaseLit => 'Phase (lit)';
+
+  @override
+  String get targetDetailMoonSeparation => 'From the Moon';
+
+  @override
+  String get targetDetailColour => 'Colour';
+
+  @override
+  String get targetDetailColourIndex => 'Colour index B−V';
+
+  @override
+  String get targetDetailColourContrast => 'Colour contrast';
+
+  @override
+  String get starColourBlue => 'blue';
+
+  @override
+  String get starColourBlueWhite => 'blue-white';
+
+  @override
+  String get starColourWhite => 'white';
+
+  @override
+  String get starColourYellowWhite => 'yellow-white';
+
+  @override
+  String get starColourYellow => 'yellow';
+
+  @override
+  String get starColourOrange => 'orange';
+
+  @override
+  String get starColourRed => 'orange-red';
+
+  @override
+  String starColourPair(String primary, String companion) {
+    return '$primary and $companion';
+  }
+
+  @override
+  String starColourPrimaryOnly(String colour) {
+    return 'brighter star $colour; no catalogue colour for the other';
+  }
 }

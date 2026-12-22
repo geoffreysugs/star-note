@@ -1935,5 +1935,20 @@
   "exposureVideoNote": "行星和月亮是用很短的影格錄影來拍，不用長曝光。做法請看下面的教學。",
   "exposureStarNote": "亮星很容易過曝。從遠低於上限的秒數開始，縮短到星點不是一片死白為止。",
   "exposureMilkyWayHeading": "廣角銀河曝光起始值",
-  "exposureMilkyWayExample": "{focal} mm f/{ratio}（示範鏡頭）"
+  "exposureMilkyWayExample": "{focal} mm f/{ratio}（示範鏡頭）",
+  "targetDetailApparentDiameter": "視直徑",
+  "targetDetailPhaseLit": "相位（受光）",
+  "targetDetailMoonSeparation": "與月亮角距",
+  "targetDetailColour": "顏色",
+  "targetDetailColourIndex": "色指數 B−V",
+  "targetDetailColourContrast": "顏色對比",
+  "starColourBlue": "藍色",
+  "starColourBlueWhite": "藍白色",
+  "starColourWhite": "白色",
+  "starColourYellowWhite": "黃白色",
+  "starColourYellow": "黃色",
+  "starColourOrange": "橙色",
+  "starColourRed": "橙紅色",
+  "starColourPair": "{primary}配{companion}",
+  "starColourPrimaryOnly": "主星{colour}；星表沒有伴星顏色"
 }

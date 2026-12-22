@@ -7,6 +7,7 @@ import '../../core/astro/types.dart';
 import '../../core/content/target_notes.dart';
 import '../../core/equipment/equipment_profile.dart';
 import '../../core/imaging/imaging.dart';
+import '../../core/plan/star_colour.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/plan/visual_stars.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -25,6 +26,7 @@ import '../pointer/sky_pointer_page.dart';
 import '../solar/solar_safety_gate_view.dart' show SolarSafetyGuidePage;
 import '../starhop/star_hop_page.dart';
 import '../tutorials/target_how_to_image_panel.dart';
+import 'difficulty_badge.dart';
 import 'planet_moon_section.dart';
 import 'tonight_format.dart';
 
@@ -423,7 +425,18 @@ class _HeaderPanel extends StatelessWidget {
 
     final CatalogCandidate c = target.candidate;
     final String primaryName = TonightFormat.displayName(c, l10n, locale);
-    final String? altName = TonightFormat.alternateName(c, locale);
+    final Body? body = c.solarSystemBody;
+    // Planets and the Moon have no catalogue names, only localised ones.
+    final String? altName = body == null
+        ? TonightFormat.alternateName(c, locale)
+        : TonightFormat.bodyName(
+            body,
+            lookupAppLocalizations(
+              locale.languageCode == 'zh'
+                  ? const Locale('en')
+                  : const Locale('zh', 'TW'),
+            ),
+          );
     final bool showDesignation = primaryName != c.designation;
     final String typeLabel = TonightFormat.objectTypeLabel(c, l10n);
     final String? sizeText = TonightFormat.angularSize(c.photometry);
@@ -431,10 +444,6 @@ class _HeaderPanel extends StatelessWidget {
     final Color scoreColor = target.bestScore >= 75
         ? p.good
         : (target.isVisible ? p.accent : p.muted);
-    final String difficulty = TonightFormat.difficultyLabel(
-      target.bestScore,
-      l10n,
-    );
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -529,23 +538,7 @@ class _HeaderPanel extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: target.isVisible
-                        ? p.rule
-                        : p.signal.withValues(alpha: 0.6),
-                  ),
-                  borderRadius: BorderRadius.circular(AppTheme.radius),
-                ),
-                child: Text(
-                  difficulty,
-                  style: text.labelSmall?.copyWith(
-                    color: target.isVisible ? p.text : p.signal,
-                  ),
-                ),
-              ),
+              DifficultyBadge(target: target),
             ],
           ),
         ],
@@ -950,12 +943,14 @@ class _BeginnerLedger extends StatelessWidget {
       ),
       if (sizeText != null)
         (label: l10n.targetDetailAngularSize, value: sizeText, tabular: true),
+      ..._discRows(target, l10n),
       if (c.spectralType != null && c.spectralType!.isNotEmpty)
         (
           label: l10n.targetDetailSpectralType,
           value: c.spectralType!,
           tabular: true,
         ),
+      ..._colourRows(c, l10n),
       if (c.constellation != null)
         (
           label: l10n.targetDetailConstellation,
@@ -1065,12 +1060,14 @@ class _AdvancedLedger extends StatelessWidget {
         ),
       if (sizeText != null)
         (label: l10n.targetDetailAngularSize, value: sizeText, tabular: true),
+      ..._discRows(target, l10n),
       if (c.spectralType != null && c.spectralType!.isNotEmpty)
         (
           label: l10n.targetDetailSpectralType,
           value: c.spectralType!,
           tabular: true,
         ),
+      ..._colourRows(c, l10n),
       (label: l10n.tonightAdvMargin, value: marginText, tabular: true),
       (label: l10n.tonightAdvSky, value: skyText, tabular: true),
       (label: l10n.targetDetailLimiting, value: limitingText, tabular: false),
@@ -1084,6 +1081,73 @@ class _AdvancedLedger extends StatelessWidget {
       rows: rows,
     );
   }
+}
+
+/// Size, phase and Moon distance, as far as they apply to [target].
+List<({String label, String value, bool tabular})> _discRows(
+  PlannedTarget target,
+  AppLocalizations l10n,
+) => <({String label, String value, bool tabular})>[
+  if (target.apparentDiameterArcsec case final double diameter)
+    (
+      label: l10n.targetDetailApparentDiameter,
+      value: TonightFormat.discDiameter(diameter),
+      tabular: true,
+    ),
+  if (target.illuminatedFraction case final double lit)
+    (
+      label: l10n.targetDetailPhaseLit,
+      value: TonightFormat.litFraction(lit),
+      tabular: true,
+    ),
+  if (target.moonSeparationDeg case final double separation)
+    (
+      label: l10n.targetDetailMoonSeparation,
+      value: '${separation.round()}°',
+      tabular: true,
+    ),
+];
+
+/// Colour of a single star, from its colour index or else its spectral type.
+/// Doubles show the contrast in their own section.
+List<({String label, String value, bool tabular})> _colourRows(
+  CatalogCandidate c,
+  AppLocalizations l10n,
+) {
+  if (c.category != TargetCategory.star &&
+      c.category != TargetCategory.variableStar) {
+    return const <({String label, String value, bool tabular})>[];
+  }
+  final StarColour? colour =
+      StarColour.fromColorIndex(c.colorIndex) ??
+      StarColour.fromSpectralType(c.spectralType);
+  return <({String label, String value, bool tabular})>[
+    if (colour != null)
+      (
+        label: l10n.targetDetailColour,
+        value: TonightFormat.colourName(colour, l10n),
+        tabular: false,
+      ),
+    if (c.colorIndex case final double bv)
+      (
+        label: l10n.targetDetailColourIndex,
+        value: SkyFormat.signed(bv),
+        tabular: true,
+      ),
+  ];
+}
+
+/// The pair's colours as far as its catalogue type names them.
+String? _pairColours(DoublePair pair, AppLocalizations l10n) {
+  final ({StarColour? primary, StarColour? companion}) colours =
+      StarColour.ofPair(pair.spectralType);
+  final StarColour? primary = colours.primary;
+  if (primary == null) return null;
+  final StarColour? companion = colours.companion;
+  final String first = TonightFormat.colourName(primary, l10n);
+  return companion == null
+      ? l10n.starColourPrimaryOnly(first)
+      : l10n.starColourPair(first, TonightFormat.colourName(companion, l10n));
 }
 
 /// Catalogue figures for the pair this setup shows best.
@@ -1114,6 +1178,12 @@ class _DoubleStarSection extends StatelessWidget {
             value: '${TonightFormat.separation(pair.separationArcsec)}″',
             tabular: true,
           ),
+          if (_pairColours(pair, l10n) case final String colours)
+            (
+              label: l10n.targetDetailColourContrast,
+              value: colours,
+              tabular: false,
+            ),
           if (pair.positionAngleDeg != null)
             (
               label: l10n.targetDetailPositionAngle,

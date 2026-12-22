@@ -11744,6 +11744,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{focal} mm f/{ratio} (example lens)'**
   String exposureMilkyWayExample(String focal, String ratio);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Apparent diameter'**
+  String get targetDetailApparentDiameter;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Phase (lit)'**
+  String get targetDetailPhaseLit;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'From the Moon'**
+  String get targetDetailMoonSeparation;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get targetDetailColour;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour index B−V'**
+  String get targetDetailColourIndex;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'Colour contrast'**
+  String get targetDetailColourContrast;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue'**
+  String get starColourBlue;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'blue-white'**
+  String get starColourBlueWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'white'**
+  String get starColourWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow-white'**
+  String get starColourYellowWhite;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'yellow'**
+  String get starColourYellow;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange'**
+  String get starColourOrange;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'orange-red'**
+  String get starColourRed;
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'{primary} and {companion}'**
+  String starColourPair(String primary, String companion);
+
+  /// Target detail
+  ///
+  /// In en, this message translates to:
+  /// **'brighter star {colour}; no catalogue colour for the other'**
+  String starColourPrimaryOnly(String colour);
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import '../../core/astro/time_span.dart';
 import '../../core/astro/types.dart';
 import '../../core/geo/time_zone_rules.dart';
 import '../../core/plan/night_schedule.dart';
+import '../../core/plan/star_colour.dart';
 import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/observability.dart';
 import '../../core/weather/weather.dart';
@@ -302,6 +303,33 @@ abstract final class TonightFormat {
     }
     return locale.languageCode == 'zh' ? en : zh;
   }
+
+  /// `40.8″`, or `31.2′` from one arcminute up (the Moon).
+  static String discDiameter(double arcsec) => arcsec < 60
+      ? '${arcsec.toStringAsFixed(1)}″'
+      : '${(arcsec / 60).toStringAsFixed(1)}′';
+
+  static String litFraction(double fraction) => '${(fraction * 100).round()}%';
+
+  /// Size and lit fraction of a planet or the Moon; `null` for anything else.
+  static String? discSummary(PlannedTarget target, AppLocalizations l10n) {
+    final double? diameter = target.apparentDiameterArcsec;
+    final double? lit = target.illuminatedFraction;
+    if (diameter == null || lit == null) return null;
+    return '${l10n.targetDetailApparentDiameter} ${discDiameter(diameter)} · '
+        '${l10n.targetDetailPhaseLit} ${litFraction(lit)}';
+  }
+
+  static String colourName(StarColour colour, AppLocalizations l10n) =>
+      switch (colour) {
+        StarColour.blue => l10n.starColourBlue,
+        StarColour.blueWhite => l10n.starColourBlueWhite,
+        StarColour.white => l10n.starColourWhite,
+        StarColour.yellowWhite => l10n.starColourYellowWhite,
+        StarColour.yellow => l10n.starColourYellow,
+        StarColour.orange => l10n.starColourOrange,
+        StarColour.red => l10n.starColourRed,
+      };
 
   /// Specific localized object type (e.g. "Emission nebula", "Globular cluster").
   static String objectTypeLabel(
