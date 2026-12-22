@@ -1978,6 +1978,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get spectrumFilterSpecial => '特殊恆星';
 
   @override
+  String get spectrumCategoryPlanet => '行星';
+
+  @override
+  String get spectrumCategoryMoonlight => '月光';
+
+  @override
+  String get spectrumFilterPlanets => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsTitle => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsSubtitle =>
+      '這些都是反射的太陽光。這裡不列太陽本身：沒有合格的太陽濾鏡，絕對不要把光柵或光譜儀對著太陽。';
+
+  @override
+  String get spectrumNoteGasGiant =>
+      '雲頂反射的太陽光。和類似太陽的光譜比較，找 619、727 nm 附近的甲烷吸收帶。727 nm 在本圖紅端邊緣，更強的 890 nm 在圖外。';
+
+  @override
+  String get spectrumNoteIceGiant =>
+      '反射的太陽光被很深的甲烷帶吃掉一大段，紅光部分最明顯，所以這顆行星看起來偏藍綠。亮度低，曝光要拉長。';
+
+  @override
+  String get spectrumNoteMoonlight =>
+      '月光是反射的太陽光，可以看到太陽的吸收線：Ca II、G 帶、Mg b、Na D。晚上就能安全地拍到太陽光譜。';
+
+  @override
+  String spectrumSkippedLow(String name) {
+    return '$name：今晚天黑時高度不夠。';
+  }
+
+  @override
+  String spectrumSkippedFaint(String name) {
+    return '$name：對這套設備太暗。';
+  }
+
+  @override
+  String spectrumSkippedLarge(String name) {
+    return '$name：角直徑太大，無狹縫光柵拍不出光譜，需要狹縫光譜儀。';
+  }
+
+  @override
   String get spectrumFilterEmission => '發射線星雲';
 
   @override
@@ -7916,6 +7959,49 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get spectrumFilterSpecial => '特殊恆星';
+
+  @override
+  String get spectrumCategoryPlanet => '行星';
+
+  @override
+  String get spectrumCategoryMoonlight => '月光';
+
+  @override
+  String get spectrumFilterPlanets => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsTitle => '行星與月光';
+
+  @override
+  String get spectrumSectionPlanetsSubtitle =>
+      '這些都是反射的太陽光。這裡不列太陽本身：沒有合格的太陽濾鏡，絕對不要把光柵或光譜儀對著太陽。';
+
+  @override
+  String get spectrumNoteGasGiant =>
+      '雲頂反射的太陽光。和類似太陽的光譜比較，找 619、727 nm 附近的甲烷吸收帶。727 nm 在本圖紅端邊緣，更強的 890 nm 在圖外。';
+
+  @override
+  String get spectrumNoteIceGiant =>
+      '反射的太陽光被很深的甲烷帶吃掉一大段，紅光部分最明顯，所以這顆行星看起來偏藍綠。亮度低，曝光要拉長。';
+
+  @override
+  String get spectrumNoteMoonlight =>
+      '月光是反射的太陽光，可以看到太陽的吸收線：Ca II、G 帶、Mg b、Na D。晚上就能安全地拍到太陽光譜。';
+
+  @override
+  String spectrumSkippedLow(String name) {
+    return '$name：今晚天黑時高度不夠。';
+  }
+
+  @override
+  String spectrumSkippedFaint(String name) {
+    return '$name：對這套設備太暗。';
+  }
+
+  @override
+  String spectrumSkippedLarge(String name) {
+    return '$name：角直徑太大，無狹縫光柵拍不出光譜，需要狹縫光譜儀。';
+  }
 
   @override
   String get spectrumFilterEmission => '發射線星雲';

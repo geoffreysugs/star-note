@@ -1046,4 +1046,61 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'planets and moonlight section at 360dp, 145% text and red light',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      const Key boundary = ValueKey<String>('spectrum-planets-boundary');
+      final EquipmentProfile slit = EquipmentProfile(
+        id: 'slit',
+        name: '200mm + slit',
+        opticsKind: OpticsKind.telescope,
+        apertureMm: 200,
+        focalLengthMm: 1200,
+        spectrograph: SpectrographKind.highResSpectrograph,
+      );
+      await _pumpSpectrumApp(
+        tester,
+        site: _taipeiSite,
+        equipment: slit,
+        nowUtc: winterNight,
+        locale: const Locale('zh', 'TW'),
+        display: const DisplaySettings(
+          appearance: Appearance.red,
+          textSize: TextSizeMode.extraLarge,
+        ),
+        repaintBoundaryKey: boundary,
+      );
+      final Finder chip = find.byKey(
+        const ValueKey<String>('spectrum-filter-planets'),
+      );
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+      expect(find.text('行星與月光'), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await _assertPureRedPixels(tester, boundary);
+
+      final Finder jupiter = find.byKey(
+        const ValueKey<String>('spectrum-row-body:jupiter'),
+      );
+      await tester.ensureVisible(jupiter);
+      await tester.pumpAndSettle();
+      await tester.tap(jupiter);
+      await tester.pumpAndSettle();
+      expect(find.byType(SpectrumTargetDetailPage), findsOneWidget);
+      expect(find.textContaining('甲烷'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.text('726.6'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

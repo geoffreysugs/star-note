@@ -1,15 +1,21 @@
 import 'package:flutter/widgets.dart' show Locale;
 
+import '../../core/astro/types.dart' show Body;
 import '../../core/spectrum/spectral_catalog.dart';
 import '../../core/spectrum/spectral_limits.dart';
 import '../../core/spectrum/spectral_lines.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../tonight/tonight_format.dart';
 
 /// Localised formatting and observatory-notebook copy helpers for the
 /// spectroscopy module.
 abstract final class SpectrumFormat {
   /// Primary human-readable name for [target] in [locale].
   static String displayName(SpectralTargetSpec target, Locale locale) {
+    final Body? body = target.body;
+    if (body != null) {
+      return TonightFormat.bodyName(body, lookupAppLocalizations(locale));
+    }
     final bool preferZh = locale.languageCode == 'zh';
     if (preferZh &&
         target.chineseName != null &&
@@ -50,6 +56,8 @@ abstract final class SpectrumFormat {
     SpectralTargetCategory.planetaryNebula =>
       l10n.spectrumCategoryPlanetaryNebula,
     SpectralTargetCategory.hiiRegion => l10n.spectrumCategoryHiiRegion,
+    SpectralTargetCategory.planet => l10n.spectrumCategoryPlanet,
+    SpectralTargetCategory.moonlight => l10n.spectrumCategoryMoonlight,
   };
 
   /// Concise label for a [SpectralLineKind].
@@ -126,6 +134,11 @@ abstract final class SpectrumFormat {
       SpectralTargetCategory.planetaryNebula =>
         l10n.spectrumNotePlanetaryNebula,
       SpectralTargetCategory.hiiRegion => l10n.spectrumNoteHiiRegion,
+      SpectralTargetCategory.planet =>
+        target.body == Body.uranus || target.body == Body.neptune
+            ? l10n.spectrumNoteIceGiant
+            : l10n.spectrumNoteGasGiant,
+      SpectralTargetCategory.moonlight => l10n.spectrumNoteMoonlight,
     };
   }
 

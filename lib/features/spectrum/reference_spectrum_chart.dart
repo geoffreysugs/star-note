@@ -112,7 +112,7 @@ abstract final class SpectrumCurveSampler {
 
       switch (line.kind) {
         case SpectralLineKind.absorption:
-          final double sigma = baseSigma;
+          final double sigma = math.max(baseSigma, (line.widthNm ?? 0) * 0.45);
           for (int i = 0; i < count; i++) {
             final double d = (wavelengths[i] - line.wavelengthNm) / sigma;
             if (d.abs() > 4.5) {
@@ -514,6 +514,10 @@ class _ReferenceSpectrumPainter extends CustomPainter {
       if (compact && !highResolution && line.requiresHighRes) {
         continue;
       }
+      // A band centred beyond the chart still shows its wing in the curve.
+      if (line.wavelengthNm > curve.maxNm) {
+        continue;
+      }
       final double x = _xForNm(line.wavelengthNm, plot);
       final bool isEmissionLike =
           line.kind == SpectralLineKind.emission ||
@@ -648,6 +652,9 @@ class _ReferenceSpectrumPainter extends CustomPainter {
     const double minGap = 4;
 
     for (final SpectralLine line in prioritized) {
+      if (line.wavelengthNm > curve.maxNm) {
+        continue;
+      }
       final double x = _xForNm(line.wavelengthNm, plot);
       final bool isEmissionLike =
           line.kind == SpectralLineKind.emission ||

@@ -7,6 +7,7 @@
 // V <= 6.5 cutoff use J2000 SIMBAD / VIIth Catalogue of Galactic Wolf-Rayet
 // Stars values.
 
+import '../astro/types.dart' show Body;
 import '../data/catalog_database.dart';
 import 'spectral_lines.dart';
 
@@ -27,6 +28,7 @@ class SpectralTargetSpec {
     this.constellation,
     this.spectralClass,
     this.sizeArcmin,
+    this.body,
   });
 
   /// Builds a target spec from a HYG [StarRow] in [CatalogDatabase].
@@ -112,6 +114,9 @@ class SpectralTargetSpec {
   /// Major-axis angular diameter in arcminutes for extended nebulae, or `null`
   /// for point-like stellar targets.
   final double? sizeArcmin;
+
+  /// The solar-system body for planet and moonlight targets.
+  final Body? body;
 
   /// Notable spectral lines / molecular bands for this target.
   final List<SpectralLine> keyLines;

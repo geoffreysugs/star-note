@@ -2828,6 +2828,65 @@
   "@spectrumFilterSpecial": {
     "description": "Filter chip showing only special spectral stars."
   },
+  "spectrumCategoryPlanet": "Planet",
+  "@spectrumCategoryPlanet": {
+    "description": "Spectrum target category."
+  },
+  "spectrumCategoryMoonlight": "Moonlight",
+  "@spectrumCategoryMoonlight": {
+    "description": "Spectrum target category."
+  },
+  "spectrumFilterPlanets": "Planets & Moon",
+  "@spectrumFilterPlanets": {
+    "description": "Section filter chip."
+  },
+  "spectrumSectionPlanetsTitle": "Planets and moonlight",
+  "@spectrumSectionPlanetsTitle": {
+    "description": "Section heading."
+  },
+  "spectrumSectionPlanetsSubtitle": "Reflected sunlight. The Sun itself is not listed: never point a grating or spectrograph at it without a proper solar filter.",
+  "@spectrumSectionPlanetsSubtitle": {
+    "description": "Section explanation with a solar safety warning."
+  },
+  "spectrumNoteGasGiant": "Sunlight reflected by the cloud tops. Compare it with a solar-type spectrum and look for methane near 619 and 727 nm. 727 nm is at the red edge of this chart; an even stronger band at 890 nm lies beyond it.",
+  "@spectrumNoteGasGiant": {
+    "description": "Observing note for Jupiter and Saturn."
+  },
+  "spectrumNoteIceGiant": "Deep methane bands cut into the reflected sunlight, mostly in the red, which is why this planet looks blue-green. The disk is faint, so expose longer.",
+  "@spectrumNoteIceGiant": {
+    "description": "Observing note for Uranus and Neptune."
+  },
+  "spectrumNoteMoonlight": "Moonlight is reflected sunlight, so you see the Sun's absorption lines: Ca II, the G band, Mg b and Na D. A safe way to record the solar spectrum at night.",
+  "@spectrumNoteMoonlight": {
+    "description": "Observing note for moonlight."
+  },
+  "spectrumSkippedLow": "{name}: not high enough while the Sun is down tonight.",
+  "@spectrumSkippedLow": {
+    "description": "Why a planet or the Moon is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumSkippedFaint": "{name}: too faint for this setup.",
+  "@spectrumSkippedFaint": {
+    "description": "Why a planet is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "spectrumSkippedLarge": "{name}: too wide for a slitless grating; a slit spectrograph is needed.",
+  "@spectrumSkippedLarge": {
+    "description": "Why the Moon is not listed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "spectrumFilterEmission": "Emission nebulae",
   "@spectrumFilterEmission": {
     "description": "Filter chip showing only emission-line nebulae."

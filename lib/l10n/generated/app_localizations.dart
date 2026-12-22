@@ -3707,6 +3707,72 @@ abstract class AppLocalizations {
   /// **'Special stars'**
   String get spectrumFilterSpecial;
 
+  /// Spectrum target category.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet'**
+  String get spectrumCategoryPlanet;
+
+  /// Spectrum target category.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlight'**
+  String get spectrumCategoryMoonlight;
+
+  /// Section filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets & Moon'**
+  String get spectrumFilterPlanets;
+
+  /// Section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Planets and moonlight'**
+  String get spectrumSectionPlanetsTitle;
+
+  /// Section explanation with a solar safety warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflected sunlight. The Sun itself is not listed: never point a grating or spectrograph at it without a proper solar filter.'**
+  String get spectrumSectionPlanetsSubtitle;
+
+  /// Observing note for Jupiter and Saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlight reflected by the cloud tops. Compare it with a solar-type spectrum and look for methane near 619 and 727 nm. 727 nm is at the red edge of this chart; an even stronger band at 890 nm lies beyond it.'**
+  String get spectrumNoteGasGiant;
+
+  /// Observing note for Uranus and Neptune.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep methane bands cut into the reflected sunlight, mostly in the red, which is why this planet looks blue-green. The disk is faint, so expose longer.'**
+  String get spectrumNoteIceGiant;
+
+  /// Observing note for moonlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonlight is reflected sunlight, so you see the Sun\'s absorption lines: Ca II, the G band, Mg b and Na D. A safe way to record the solar spectrum at night.'**
+  String get spectrumNoteMoonlight;
+
+  /// Why a planet or the Moon is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: not high enough while the Sun is down tonight.'**
+  String spectrumSkippedLow(String name);
+
+  /// Why a planet is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: too faint for this setup.'**
+  String spectrumSkippedFaint(String name);
+
+  /// Why the Moon is not listed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: too wide for a slitless grating; a slit spectrograph is needed.'**
+  String spectrumSkippedLarge(String name);
+
   /// Filter chip showing only emission-line nebulae.
   ///
   /// In en, this message translates to:
