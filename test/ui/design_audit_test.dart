@@ -38,6 +38,7 @@ import 'package:star_note/features/location/site_editor_page.dart';
 import 'package:star_note/features/notify/reminder_center_page.dart';
 import 'package:star_note/features/pointer/sky_pointer_page.dart';
 import 'package:star_note/features/privacy/privacy_page.dart';
+import 'package:star_note/features/settings/about_page.dart';
 import 'package:star_note/features/settings/appearance_controller.dart';
 import 'package:star_note/features/settings/display_page.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
@@ -835,6 +836,7 @@ void main() {
                 page: const TutorialsPage(contentReader: _diskReader),
               ),
               (name: 'DisplayPage', page: const DisplayPage()),
+              (name: 'AboutPage', page: const AboutPage()),
               (name: 'LocationsPage', page: LocationsPage(now: _fixedNow)),
               (name: 'EquipmentPage', page: const EquipmentPage()),
               (name: 'SetupWizardPage', page: const SetupWizardPage()),

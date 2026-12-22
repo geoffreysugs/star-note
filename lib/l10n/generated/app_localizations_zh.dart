@@ -6005,6 +6005,136 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacyNoticeNetworkBodyLocal =>
       'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。開啟系統通知後，提醒也會在 App 執行中（Android 含背景）自行檢查：依相同的天氣設定下載預報；若曾用過衛星過境頁，也會更新 CelesTrak 軌道資料。';
+
+  @override
+  String get mapSkyGlowToggle => '光害圖層';
+
+  @override
+  String get mapSkyGlowLegendTitle => 'Bortle 等級：數字越大，天空越亮';
+
+  @override
+  String get mapSkyGlowNoData => '無資料';
+
+  @override
+  String get mapSkyGlowCredit => '光害資料：Falchi 等人（2016），CC BY-NC 4.0';
+
+  @override
+  String get mapSkyGlowFailed => '無法讀取光害資料。';
+
+  @override
+  String get aboutTitle => '關於與授權';
+
+  @override
+  String aboutVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get aboutIntro => 'Star Note 完全免費，不作商業用途。以下是它用到的資料與程式。';
+
+  @override
+  String get aboutPackageLicences => '套件與字型的授權全文';
+
+  @override
+  String get aboutDataHeading => 'App 內附的資料';
+
+  @override
+  String get aboutOnlineHeading => '連線服務';
+
+  @override
+  String get aboutSoftwareHeading => '程式與字型';
+
+  @override
+  String aboutLicence(String licence) {
+    return '授權：$licence';
+  }
+
+  @override
+  String get aboutLicenceNotStated => '授權：沒有查到明確條款，在此註明出處；使用條件以提供者為準。';
+
+  @override
+  String aboutLinkFailed(String url) {
+    return '無法開啟瀏覽器，請自行前往 $url';
+  }
+
+  @override
+  String get creditOpenNgc => '深空天體目錄（梅西耶、NGC、IC）。經轉換格式、篩選並加上中文名稱，成果以相同授權釋出。';
+
+  @override
+  String get creditHyg => '亮星與光譜型。經轉換格式、篩選並加上中文名稱，以相同授權釋出。';
+
+  @override
+  String get creditStellarium => '部分恆星的中國星官名，取自中國星空文化並轉為繁體。';
+
+  @override
+  String get creditBsc => '更正 24 顆恆星的光譜型。';
+
+  @override
+  String get creditWds => '雙星資料，篩選自美國海軍天文台維護的目錄。僅供非商業使用。';
+
+  @override
+  String get creditVsx => '變星資料，篩選自 AAVSO 營運的資料庫。僅供非商業使用。';
+
+  @override
+  String get creditVizier => '雙星與變星資料經由 VizieR 目錄查詢服務取得。';
+
+  @override
+  String get creditSkyGlow => '光害格網，由 30 角秒縮減為 3 角分。僅限非商業使用。';
+
+  @override
+  String get creditTimeZoneBoundaries =>
+      '由座標判斷時區。邊界資料衍生自 OpenStreetMap，© OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditIana => '時區與夏令時間規則。';
+
+  @override
+  String get creditImo => '流星雨的參數。';
+
+  @override
+  String get creditHerschel => 'Herschel 400 進度所用的天體清單，取自維基百科表格與聯盟的紙本手冊。';
+
+  @override
+  String get creditOsm => '地圖選點的圖磚。© OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditNominatim => '地名搜尋。地點資料 © OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditOpenMeteo => '天氣預報。天氣資料來自 Open-Meteo.com。';
+
+  @override
+  String get creditNoaa => '太陽黑子活動區與 X 射線閃焰。';
+
+  @override
+  String get creditSdo => '太陽參考影像。';
+
+  @override
+  String get creditGong => '太陽 H-alpha 參考影像。';
+
+  @override
+  String get creditCelesTrak => '衛星過境所用的軌道根數。';
+
+  @override
+  String get creditMpc => '彗星與小行星的軌道根數。';
+
+  @override
+  String get creditClaude => '選用的 AI 導覽，使用你自己的金鑰。';
+
+  @override
+  String get creditAstronomyEngine => '太陽、月亮與行星的位置，升落時間。';
+
+  @override
+  String get creditSgp4 => '推算衛星位置的方法，在本 App 內重新實作。';
+
+  @override
+  String get creditFontFraunces => '英文標題字型。';
+
+  @override
+  String get creditFontPlex => '內文與數字字型。';
+
+  @override
+  String get creditFontNotoSerif => '中文標題字型。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12007,4 +12137,134 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get privacyNoticeNetworkBodyLocal =>
       'Star Note 不含分析追蹤、廣告或第三方統計 SDK。只有在使用對應功能時才會連線：Open-Meteo 天氣預報（可於設定關閉，座標會取整至 0.01°）、手動地名搜尋（Nominatim）、開啟地圖點選時的 OpenStreetMap 圖磚、太陽頁的 NOAA／SDO／GONG 資料、開啟衛星過境頁時的 CelesTrak 軌道資料、開啟彗星與小行星頁時的 Minor Planet Center 軌道資料、可選的版本檢查，以及你自行輸入金鑰後才會使用的 Claude AI 導覽（api.anthropic.com，送出你的提問與今晚觀測摘要，座標取整至 0.01°，不含地點名稱）。開啟系統通知後，提醒也會在 App 執行中（Android 含背景）自行檢查：依相同的天氣設定下載預報；若曾用過衛星過境頁，也會更新 CelesTrak 軌道資料。';
+
+  @override
+  String get mapSkyGlowToggle => '光害圖層';
+
+  @override
+  String get mapSkyGlowLegendTitle => 'Bortle 等級：數字越大，天空越亮';
+
+  @override
+  String get mapSkyGlowNoData => '無資料';
+
+  @override
+  String get mapSkyGlowCredit => '光害資料：Falchi 等人（2016），CC BY-NC 4.0';
+
+  @override
+  String get mapSkyGlowFailed => '無法讀取光害資料。';
+
+  @override
+  String get aboutTitle => '關於與授權';
+
+  @override
+  String aboutVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get aboutIntro => 'Star Note 完全免費，不作商業用途。以下是它用到的資料與程式。';
+
+  @override
+  String get aboutPackageLicences => '套件與字型的授權全文';
+
+  @override
+  String get aboutDataHeading => 'App 內附的資料';
+
+  @override
+  String get aboutOnlineHeading => '連線服務';
+
+  @override
+  String get aboutSoftwareHeading => '程式與字型';
+
+  @override
+  String aboutLicence(String licence) {
+    return '授權：$licence';
+  }
+
+  @override
+  String get aboutLicenceNotStated => '授權：沒有查到明確條款，在此註明出處；使用條件以提供者為準。';
+
+  @override
+  String aboutLinkFailed(String url) {
+    return '無法開啟瀏覽器，請自行前往 $url';
+  }
+
+  @override
+  String get creditOpenNgc => '深空天體目錄（梅西耶、NGC、IC）。經轉換格式、篩選並加上中文名稱，成果以相同授權釋出。';
+
+  @override
+  String get creditHyg => '亮星與光譜型。經轉換格式、篩選並加上中文名稱，以相同授權釋出。';
+
+  @override
+  String get creditStellarium => '部分恆星的中國星官名，取自中國星空文化並轉為繁體。';
+
+  @override
+  String get creditBsc => '更正 24 顆恆星的光譜型。';
+
+  @override
+  String get creditWds => '雙星資料，篩選自美國海軍天文台維護的目錄。僅供非商業使用。';
+
+  @override
+  String get creditVsx => '變星資料，篩選自 AAVSO 營運的資料庫。僅供非商業使用。';
+
+  @override
+  String get creditVizier => '雙星與變星資料經由 VizieR 目錄查詢服務取得。';
+
+  @override
+  String get creditSkyGlow => '光害格網，由 30 角秒縮減為 3 角分。僅限非商業使用。';
+
+  @override
+  String get creditTimeZoneBoundaries =>
+      '由座標判斷時區。邊界資料衍生自 OpenStreetMap，© OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditIana => '時區與夏令時間規則。';
+
+  @override
+  String get creditImo => '流星雨的參數。';
+
+  @override
+  String get creditHerschel => 'Herschel 400 進度所用的天體清單，取自維基百科表格與聯盟的紙本手冊。';
+
+  @override
+  String get creditOsm => '地圖選點的圖磚。© OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditNominatim => '地名搜尋。地點資料 © OpenStreetMap 貢獻者。';
+
+  @override
+  String get creditOpenMeteo => '天氣預報。天氣資料來自 Open-Meteo.com。';
+
+  @override
+  String get creditNoaa => '太陽黑子活動區與 X 射線閃焰。';
+
+  @override
+  String get creditSdo => '太陽參考影像。';
+
+  @override
+  String get creditGong => '太陽 H-alpha 參考影像。';
+
+  @override
+  String get creditCelesTrak => '衛星過境所用的軌道根數。';
+
+  @override
+  String get creditMpc => '彗星與小行星的軌道根數。';
+
+  @override
+  String get creditClaude => '選用的 AI 導覽，使用你自己的金鑰。';
+
+  @override
+  String get creditAstronomyEngine => '太陽、月亮與行星的位置，升落時間。';
+
+  @override
+  String get creditSgp4 => '推算衛星位置的方法，在本 App 內重新實作。';
+
+  @override
+  String get creditFontFraunces => '英文標題字型。';
+
+  @override
+  String get creditFontPlex => '內文與數字字型。';
+
+  @override
+  String get creditFontNotoSerif => '中文標題字型。';
 }

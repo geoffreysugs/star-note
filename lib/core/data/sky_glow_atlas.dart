@@ -159,6 +159,55 @@ class SkyGlowAtlas {
     return SkyGlowSample(artificialRatio: _ratio(q), covered: true);
   }
 
+  /// Stored levels for every combination of [latitudes] and [longitudes]
+  /// (degrees), row-major in the order given; -1 where the grid has no data.
+  /// Turn a level into a ratio with [ratioForLevel].
+  ///
+  /// Meant for drawing: neighbouring points share a decoded tile, so a
+  /// monotonic run of latitudes and longitudes decodes each tile only once.
+  Int16List levelGrid(Float64List latitudes, Float64List longitudes) {
+    final int cols = 360 * cellsPerDegree;
+    final int rows = (latNorth - latSouth) * cellsPerDegree;
+    final Int32List columnCells = Int32List(longitudes.length);
+    for (int x = 0; x < longitudes.length; x++) {
+      columnCells[x] = ((longitudes[x] + 180) * cellsPerDegree).floor() % cols;
+    }
+    final Int16List out = Int16List(latitudes.length * longitudes.length);
+    final Map<int, Uint8List?> band = <int, Uint8List?>{};
+    int bandRow = -1;
+    for (int y = 0; y < latitudes.length; y++) {
+      final double lat = latitudes[y];
+      final int offset = y * longitudes.length;
+      if (!(lat >= latSouth && lat <= latNorth)) {
+        out.fillRange(offset, offset + longitudes.length, -1);
+        continue;
+      }
+      final int row = math.min(
+        ((lat - latSouth) * cellsPerDegree).floor(),
+        rows - 1,
+      );
+      if (row ~/ _tileCells != bandRow) {
+        bandRow = row ~/ _tileCells;
+        band.clear();
+      }
+      final int inRow = row % _tileCells * _tileCells;
+      for (int x = 0; x < columnCells.length; x++) {
+        final int column = columnCells[x] ~/ _tileCells;
+        final Uint8List? tile = band.putIfAbsent(
+          column,
+          () => _tile(bandRow * _tileColumns + column),
+        );
+        out[offset + x] = tile == null
+            ? 0
+            : tile[inRow + columnCells[x] % _tileCells];
+      }
+    }
+    return out;
+  }
+
+  /// Artificial/natural luminance ratio a stored level stands for.
+  double ratioForLevel(int level) => _ratio(level);
+
   double _ratio(int q) =>
       q == 0 ? 0 : math.pow(10, q / _qPerDex + _logRatioAtQ0).toDouble();
 

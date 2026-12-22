@@ -18,6 +18,7 @@ import '../notify/reminder_center_page.dart';
 import '../notify/reminder_controller.dart';
 import '../privacy/privacy_controller.dart';
 import '../privacy/privacy_page.dart';
+import '../settings/about_page.dart';
 import '../settings/display_page.dart';
 import '../solar/solar_page.dart';
 import '../spectrum/spectrum_page.dart';
@@ -203,6 +204,8 @@ class _AppShellState extends State<AppShell> {
                               _pushUtilityPage(const SetupWizardPage()),
                           onOpenEphemeris: () =>
                               _pushUtilityPage(const EphemerisPage()),
+                          onOpenAbout: () =>
+                              _pushUtilityPage(const AboutPage()),
                         ),
                         Expanded(child: content),
                       ],
@@ -263,6 +266,7 @@ class AppShellUtilityMenu extends StatelessWidget {
           _UtilityAction.privacy => const PrivacyPage(),
           _UtilityAction.wizard => const SetupWizardPage(),
           _UtilityAction.ephemeris => const EphemerisPage(),
+          _UtilityAction.about => const AboutPage(),
         };
         Navigator.of(context)
             .push(MaterialPageRoute<void>(builder: (BuildContext _) => target));
@@ -320,6 +324,11 @@ class AppShellUtilityMenu extends StatelessWidget {
           value: _UtilityAction.ephemeris,
           child: Text(l10n.ephemerisOpen),
         ),
+        PopupMenuItem<_UtilityAction>(
+          key: const ValueKey<String>('shell-menu-about'),
+          value: _UtilityAction.about,
+          child: Text(l10n.aboutTitle),
+        ),
       ],
     );
   }
@@ -336,6 +345,7 @@ enum _UtilityAction {
   privacy,
   wizard,
   ephemeris,
+  about,
 }
 
 String _sectionLabel(AppLocalizations l10n, AppSection section) =>
@@ -357,6 +367,7 @@ class _ObservatoryRail extends StatelessWidget {
     required this.onOpenDisplay,
     required this.onOpenWizard,
     required this.onOpenEphemeris,
+    required this.onOpenAbout,
     this.onOpenReminders,
     this.onOpenAccount,
     this.onOpenPrivacy,
@@ -374,6 +385,7 @@ class _ObservatoryRail extends StatelessWidget {
   final VoidCallback? onOpenPrivacy;
   final VoidCallback onOpenWizard;
   final VoidCallback onOpenEphemeris;
+  final VoidCallback onOpenAbout;
 
   @override
   Widget build(BuildContext context) {
@@ -511,6 +523,11 @@ class _ObservatoryRail extends StatelessWidget {
                               ),
                               label: l10n.ephemerisOpen,
                               onTap: onOpenEphemeris,
+                            ),
+                            _RailUtilityTile(
+                              key: const ValueKey<String>('shell-rail-about'),
+                              label: l10n.aboutTitle,
+                              onTap: onOpenAbout,
                             ),
                             const SizedBox(height: 12),
                           ],

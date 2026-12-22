@@ -12,7 +12,9 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../ui/format/sky_format.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
+import 'map_layer_controller.dart';
 import 'site_controller.dart';
+import 'sky_glow_layer.dart';
 
 /// Lets the user tap an OpenStreetMap view to choose observing coordinates.
 ///
@@ -43,6 +45,10 @@ class _MapPickerPageState extends State<MapPickerPage> {
   PickedCoordinates? _picked;
   TimeZoneGrid? _grid;
   TileProvider? _tileProvider;
+  late MapLayerController _layers;
+
+  /// Only when no scope provides one (the choice then lasts for this page).
+  MapLayerController? _ownLayers;
   late LatLng _initialCenter;
   late double _initialZoom;
   bool _initialized = false;
@@ -67,6 +73,9 @@ class _MapPickerPageState extends State<MapPickerPage> {
       _tileProvider =
           scope.mapTileProviderBuilder?.call() ??
           OsmTilePolicy.defaultTileProvider();
+      _layers = scope.mapLayers ?? (_ownLayers = MapLayerController());
+      _layers.addListener(_onLayersChanged);
+      unawaited(_layers.load());
       final PickedCoordinates? picked = _picked;
       final ObservingSite? currentSite = scope.sites.value.selected;
       if (picked != null) {
@@ -94,9 +103,13 @@ class _MapPickerPageState extends State<MapPickerPage> {
 
   @override
   void dispose() {
+    _layers.removeListener(_onLayersChanged);
+    _ownLayers?.dispose();
     _mapController.dispose();
     super.dispose();
   }
+
+  void _onLayersChanged() => setState(() {});
 
   void _onTap(TapPosition _, LatLng point) {
     setState(() {
@@ -160,6 +173,8 @@ class _MapPickerPageState extends State<MapPickerPage> {
     );
     final PickedCoordinates? picked = _picked;
     final String? zone = _zoneLabel;
+    final bool skyGlow = _layers.skyGlow;
+    final SkyGlowTileSource? glowSource = _layers.skyGlowSource;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.mapPickTitle)),
@@ -175,124 +190,180 @@ class _MapPickerPageState extends State<MapPickerPage> {
           ),
           Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
           Expanded(
-            child: Stack(
-              children: <Widget>[
-                FlutterMap(
-                  key: const ValueKey<String>('osmMap'),
-                  mapController: _mapController,
-                  options: MapOptions(
-                    initialCenter: _initialCenter,
-                    initialZoom: _initialZoom,
-                    minZoom: OsmTilePolicy.minZoom,
-                    maxZoom: OsmTilePolicy.maxZoom,
-                    backgroundColor: p.background,
-                    interactionOptions: const InteractionOptions(
-                      flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-                    ),
-                    onTap: _onTap,
-                  ),
-                  children: <Widget>[
-                    TileLayer(
-                      urlTemplate: OsmTilePolicy.urlTemplate,
-                      userAgentPackageName: OsmTilePolicy.packageName,
-                      maxZoom: OsmTilePolicy.maxZoom,
-                      minZoom: OsmTilePolicy.minZoom,
-                      panBuffer: OsmTilePolicy.panBuffer,
-                      tileProvider: _tileProvider,
-                      errorTileCallback: _onTileError,
-                      tileBuilder: tileFilter == null
-                          ? null
-                          : (BuildContext _, Widget tileWidget, TileImage _) =>
-                                ColorFiltered(
-                                  colorFilter: tileFilter,
-                                  child: tileWidget,
-                                ),
-                    ),
-                    if (picked != null)
-                      MarkerLayer(
-                        markers: <Marker>[
-                          Marker(
-                            point: LatLng(
-                              picked.latitudeDeg,
-                              picked.longitudeDeg,
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) =>
+                  Stack(
+                    children: <Widget>[
+                      FlutterMap(
+                        key: const ValueKey<String>('osmMap'),
+                        mapController: _mapController,
+                        options: MapOptions(
+                          initialCenter: _initialCenter,
+                          initialZoom: _initialZoom,
+                          minZoom: OsmTilePolicy.minZoom,
+                          maxZoom: OsmTilePolicy.maxZoom,
+                          backgroundColor: p.background,
+                          interactionOptions: const InteractionOptions(
+                            flags:
+                                InteractiveFlag.all & ~InteractiveFlag.rotate,
+                          ),
+                          onTap: _onTap,
+                        ),
+                        children: <Widget>[
+                          TileLayer(
+                            urlTemplate: OsmTilePolicy.urlTemplate,
+                            userAgentPackageName: OsmTilePolicy.packageName,
+                            maxZoom: OsmTilePolicy.maxZoom,
+                            minZoom: OsmTilePolicy.minZoom,
+                            panBuffer: OsmTilePolicy.panBuffer,
+                            tileProvider: _tileProvider,
+                            errorTileCallback: _onTileError,
+                            tileBuilder: tileFilter == null
+                                ? null
+                                : (
+                                    BuildContext _,
+                                    Widget tileWidget,
+                                    TileImage _,
+                                  ) => ColorFiltered(
+                                    colorFilter: tileFilter,
+                                    child: tileWidget,
+                                  ),
+                          ),
+                          if (skyGlow && glowSource != null)
+                            SkyGlowLayer(
+                              key: const ValueKey<String>('skyGlowLayer'),
+                              source: glowSource,
                             ),
-                            width: 36,
-                            height: 36,
-                            child: IgnorePointer(
-                              child: CustomPaint(
-                                key: const ValueKey<String>('mapReticle'),
-                                painter: _ReticlePainter(
-                                  stroke: p.accent,
-                                  halo: p.background,
+                          if (picked != null)
+                            MarkerLayer(
+                              markers: <Marker>[
+                                Marker(
+                                  point: LatLng(
+                                    picked.latitudeDeg,
+                                    picked.longitudeDeg,
+                                  ),
+                                  width: 36,
+                                  height: 36,
+                                  child: IgnorePointer(
+                                    child: CustomPaint(
+                                      key: const ValueKey<String>('mapReticle'),
+                                      painter: _ReticlePainter(
+                                        stroke: p.accent,
+                                        halo: p.background,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
+                      Positioned(
+                        top: 12,
+                        right: 12,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            _MapControlButton(
+                              key: const ValueKey<String>('mapZoomIn'),
+                              tooltip: l10n.mapZoomIn,
+                              onPressed: () => _zoomBy(1),
+                              child: Text('+', style: sn.figures(size: 17)),
+                            ),
+                            const SizedBox(height: 4),
+                            _MapControlButton(
+                              key: const ValueKey<String>('mapZoomOut'),
+                              tooltip: l10n.mapZoomOut,
+                              onPressed: () => _zoomBy(-1),
+                              child: Text('−', style: sn.figures(size: 17)),
+                            ),
+                            const SizedBox(height: 8),
+                            Semantics(
+                              toggled: skyGlow,
+                              child: _MapControlButton(
+                                key: const ValueKey<String>('mapSkyGlowToggle'),
+                                tooltip: l10n.mapSkyGlowToggle,
+                                selected: skyGlow,
+                                onPressed: () =>
+                                    unawaited(_layers.setSkyGlow(!skyGlow)),
+                                child: Icon(
+                                  Icons.layers_outlined,
+                                  size: 20,
+                                  color: skyGlow ? p.accent : p.text,
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                            if (picked != null) ...<Widget>[
+                              const SizedBox(height: 8),
+                              _MapControlButton(
+                                key: const ValueKey<String>('mapRecenter'),
+                                tooltip: l10n.mapRecenter,
+                                onPressed: _recenterOnPicked,
+                                child: CustomPaint(
+                                  size: const Size.square(18),
+                                  painter: _ReticlePainter(
+                                    stroke: p.text,
+                                    halo: p.surface,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
-                  ],
-                ),
-                Positioned(
-                  top: 12,
-                  right: 12,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      _MapControlButton(
-                        key: const ValueKey<String>('mapZoomIn'),
-                        tooltip: l10n.mapZoomIn,
-                        onPressed: () => _zoomBy(1),
-                        child: Text('+', style: sn.figures(size: 17)),
-                      ),
-                      const SizedBox(height: 4),
-                      _MapControlButton(
-                        key: const ValueKey<String>('mapZoomOut'),
-                        tooltip: l10n.mapZoomOut,
-                        onPressed: () => _zoomBy(-1),
-                        child: Text('−', style: sn.figures(size: 17)),
-                      ),
-                      if (picked != null) ...<Widget>[
-                        const SizedBox(height: 8),
-                        _MapControlButton(
-                          key: const ValueKey<String>('mapRecenter'),
-                          tooltip: l10n.mapRecenter,
-                          onPressed: _recenterOnPicked,
-                          child: CustomPaint(
-                            size: const Size.square(18),
-                            painter: _ReticlePainter(
-                              stroke: p.text,
-                              halo: p.surface,
-                            ),
+                      if (_tileError || skyGlow)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              if (skyGlow)
+                                // Clear of the buttons; scrolls when text is large.
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    8,
+                                    0,
+                                    64,
+                                    8,
+                                  ),
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: constraints.maxHeight * 0.5,
+                                    ),
+                                    child: SkyGlowLegend(
+                                      failed: _layers.skyGlowFailed,
+                                    ),
+                                  ),
+                                ),
+                              if (_tileError)
+                                Container(
+                                  key: const ValueKey<String>('mapTileError'),
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    color: p.surface,
+                                    border: Border(
+                                      top: BorderSide(color: p.rule),
+                                    ),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 8,
+                                  ),
+                                  child: Text(
+                                    l10n.mapTileError,
+                                    style: text.bodySmall?.copyWith(
+                                      color: p.signal,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                      ],
                     ],
                   ),
-                ),
-                if (_tileError)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: DecoratedBox(
-                      key: const ValueKey<String>('mapTileError'),
-                      decoration: BoxDecoration(
-                        color: p.surface,
-                        border: Border(top: BorderSide(color: p.rule)),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        child: Text(
-                          l10n.mapTileError,
-                          style: text.bodySmall?.copyWith(color: p.signal),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
             ),
           ),
           Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),
@@ -379,7 +450,11 @@ class _MapControlButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     required this.child,
+    this.selected = false,
   });
+
+  /// Outlines a toggle that is on.
+  final bool selected;
 
   final String tooltip;
   final VoidCallback onPressed;
@@ -397,7 +472,7 @@ class _MapControlButton extends StatelessWidget {
         color: p.surface,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(color: p.rule),
+          side: BorderSide(color: selected ? p.accent : p.rule),
         ),
         child: InkWell(
           borderRadius: radius,

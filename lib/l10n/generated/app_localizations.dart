@@ -10970,6 +10970,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star Note includes no analytics, advertising, or tracking SDKs. Network requests happen only for features you use: Open-Meteo weather (optional toggle, coordinates rounded to 0.01°), Nominatim place search when you search, OpenStreetMap tiles when you open the map picker, NOAA, SDO and GONG solar feeds on the Solar tab, CelesTrak orbital elements when you open satellite passes, Minor Planet Center elements when you open comets and asteroids, optional update checks, and the optional Claude AI guide once you add your own key (api.anthropic.com; sends your question and tonight\'s summary with coordinates rounded to 0.01° and no site name). With system notifications turned on, reminders also check while the app is in use or (on Android) in the background: they download forecasts under the same weather setting and, if you have used the satellite page, refresh CelesTrak orbit data.'**
   String get privacyNoticeNetworkBodyLocal;
+
+  /// Tooltip of the map button that shows or hides the light-pollution overlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution layer'**
+  String get mapSkyGlowToggle;
+
+  /// Heading of the light-pollution legend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bortle class: the higher, the brighter the sky'**
+  String get mapSkyGlowLegendTitle;
+
+  /// Legend entry for areas the light-pollution grid does not cover.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get mapSkyGlowNoData;
+
+  /// Credit shown on the map while the overlay is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Light pollution: Falchi et al. (2016), CC BY-NC 4.0'**
+  String get mapSkyGlowCredit;
+
+  /// Shown when the bundled grid cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The light pollution data could not be loaded.'**
+  String get mapSkyGlowFailed;
+
+  /// Title of the about page and its menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'About and licences'**
+  String get aboutTitle;
+
+  /// App version line.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// Introduction above the credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Note is free and not for commercial use. It is built on the work below.'**
+  String get aboutIntro;
+
+  /// Button opening the Flutter licence page.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence texts for packages and fonts'**
+  String get aboutPackageLicences;
+
+  /// Credits section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Data included in the app'**
+  String get aboutDataHeading;
+
+  /// Credits section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Online services'**
+  String get aboutOnlineHeading;
+
+  /// Credits section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Code and fonts'**
+  String get aboutSoftwareHeading;
+
+  /// Licence line of a credit.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence: {licence}'**
+  String aboutLicence(String licence);
+
+  /// Licence line when no licence is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence: none on record. Credited here; see the provider for its terms.'**
+  String get aboutLicenceNotStated;
+
+  /// Shown when a credit link cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the browser. Go to {url}'**
+  String aboutLinkFailed(String url);
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep-sky catalogue (Messier, NGC, IC). Reformatted, filtered and given Chinese names; the result is shared under the same licence.'**
+  String get creditOpenNgc;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright stars and their spectral types. Reformatted, filtered and given Chinese names; shared under the same licence.'**
+  String get creditHyg;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Some Chinese star names, from the Chinese sky culture, converted to Traditional Chinese.'**
+  String get creditStellarium;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections to the spectral types of 24 stars.'**
+  String get creditBsc;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Double stars, filtered from the catalogue maintained at the U.S. Naval Observatory. Used non-commercially.'**
+  String get creditWds;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable stars, filtered from the database operated at AAVSO. Used non-commercially.'**
+  String get creditVsx;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'This research has made use of the VizieR catalogue access tool, which supplied the double and variable star extracts.'**
+  String get creditVizier;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Light-pollution grid, reduced from 30 arc-seconds to 3 arc-minutes. Non-commercial use only.'**
+  String get creditSkyGlow;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds the time zone for coordinates. Boundaries are derived from OpenStreetMap, © OpenStreetMap contributors.'**
+  String get creditTimeZoneBoundaries;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone and daylight saving rules.'**
+  String get creditIana;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteor shower parameters.'**
+  String get creditImo;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'The object list behind the Herschel 400 progress. Taken from Wikipedia tables and the League\'s printed manual.'**
+  String get creditHerschel;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tiles in the map picker. © OpenStreetMap contributors.'**
+  String get creditOsm;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Place-name search. Place data © OpenStreetMap contributors.'**
+  String get creditNominatim;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather forecasts. Weather data by Open-Meteo.com.'**
+  String get creditOpenMeteo;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunspot regions and solar X-ray flares.'**
+  String get creditNoaa;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference images of the Sun.'**
+  String get creditSdo;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydrogen-alpha reference image of the Sun.'**
+  String get creditGong;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements for satellite passes.'**
+  String get creditCelesTrak;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital elements of comets and asteroids.'**
+  String get creditMpc;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'The optional AI guide, with your own key.'**
+  String get creditClaude;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions of the Sun, Moon and planets, rise and set times.'**
+  String get creditAstronomyEngine;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Method for predicting satellite positions, reimplemented in this app.'**
+  String get creditSgp4;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Headings in Latin script.'**
+  String get creditFontFraunces;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Body text and figures.'**
+  String get creditFontPlex;
+
+  /// Credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese headings.'**
+  String get creditFontNotoSerif;
 }
 
 class _AppLocalizationsDelegate

@@ -84,6 +84,12 @@ flutter:
     - assets/content/tutorials/planet-tonight/
     - assets/content/tutorials/sun-today/
     - assets/content/tutorials/star-spectrum-tonight/
+    # Licence texts shown on the licence page (about_page.dart).
+    - native/astronomy/LICENSE
+    - assets/fonts/OFL-Fraunces.txt
+    - assets/fonts/OFL-IBMPlexMono.txt
+    - assets/fonts/OFL-IBMPlexSans.txt
+    - assets/fonts/OFL-NotoSerifTC.txt
     # Coordinate -> time zone grid (tool/geo/build_tz_grid.py, ODbL).
     - assets/geo/timezones.bin
 
