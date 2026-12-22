@@ -182,6 +182,6 @@
 - [x] 510a56e T5.5a 雙星與變星目錄（VizieR WDS／VSX 預處理、catalog.sqlite 結構版本 2、雙星分離評分與變星亮度估計、授權標示） [important] → 2026-12-22-510a56e.md
 - [x] 568c64a T5.5b 雙星與變星進清單與詳細頁（`visual_stars.dart` 合併規則、`TonightPlanner` 雙星／變星評分與行程上限、「全部」清單過濾、詳細頁資料與出處、查詢／匯出／AI 資料中的估計標示）——請核對合併與評分退回單星的邏輯 [important] → 2026-12-22-568c64a.md
 - [x] 5491a36 T5.12 NGC／考德威爾天體預產解說 123 筆——請抽查天文事實（距離、年齡、天體類型、濾鏡建議） → 2026-12-22-5491a36.md
-- [ ] 7ec60c6 Windows 標題列改用英文名、新畫面截圖測試與實機驗證紀錄
-- [ ] 5f741af 暫時隱藏帳號與雲端同步（kAccountsEnabled 開關、入口與隱私說明、不載入 Firebase 設定） [important]
-- [ ] 595a821 T5.13 補 108 顆亮星中文星官名（Stellarium v26.3 簡轉繁）、重建 NotoSerifTC——請抽查星名與繁體轉換
+- [x] 7ec60c6 Windows 標題列改用英文名、新畫面截圖測試與實機驗證紀錄 → 2026-12-22-7ec60c6.md
+- [x] 5f741af 暫時隱藏帳號與雲端同步（kAccountsEnabled 開關、入口與隱私說明、不載入 Firebase 設定） [important] → 2026-12-22-5f741af.md
+- [x] 595a821 T5.13 補 108 顆亮星中文星官名（Stellarium v26.3 簡轉繁）、重建 NotoSerifTC——請抽查星名與繁體轉換 → 2026-12-22-595a821.md
