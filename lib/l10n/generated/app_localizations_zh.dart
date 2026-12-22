@@ -6078,6 +6078,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -12153,4 +12159,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get wizardSkip => '略過';
+
+  @override
+  String get scoreWeightPreference => '偏好的天體類型';
+
+  @override
+  String get scoreWeightPreferenceHelp => '看得到的前提下，讓勾選的類型排前面一點。0 是不使用。';
 }

@@ -6427,4 +6427,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardSkip => 'Skip';
+
+  @override
+  String get scoreWeightPreference => 'Preferred types';
+
+  @override
+  String get scoreWeightPreferenceHelp =>
+      'Raises the chosen types when they can be seen. 0 turns this off.';
 }

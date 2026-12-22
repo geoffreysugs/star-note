@@ -11108,6 +11108,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get wizardSkip;
+
+  /// Slider name for how much chosen target types are favoured
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred types'**
+  String get scoreWeightPreference;
+
+  /// Help under the preference slider
+  ///
+  /// In en, this message translates to:
+  /// **'Raises the chosen types when they can be seen. 0 turns this off.'**
+  String get scoreWeightPreferenceHelp;
 }
 
 class _AppLocalizationsDelegate

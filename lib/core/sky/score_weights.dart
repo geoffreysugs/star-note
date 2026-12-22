@@ -10,7 +10,11 @@ class ScoreWeights {
     double equipment = 1,
     double weather = 1,
     double difficulty = 0,
-  }) : altitude = _clamp(altitude, 1),
+    double preference = 0,
+    Set<String> preferredTypes = const <String>{},
+  }) : preference = _clamp(preference, 0),
+       preferredTypes = Set<String>.unmodifiable(preferredTypes),
+       altitude = _clamp(altitude, 1),
        skyBrightness = _clamp(skyBrightness, 1),
        equipment = _clamp(equipment, 1),
        weather = _clamp(weather, 1),
@@ -21,7 +25,9 @@ class ScoreWeights {
       skyBrightness = 1,
       equipment = 1,
       weather = 1,
-      difficulty = 0;
+      difficulty = 0,
+      preference = 0,
+      preferredTypes = const <String>{};
 
   static const ScoreWeights standard = ScoreWeights._standard();
 
@@ -42,7 +48,24 @@ class ScoreWeights {
   /// Preference for easy targets; off (0) by default.
   final double difficulty;
 
-  bool get isDefault => this == standard;
+  /// How much the target types in [preferredTypes] are favoured; off (0) by
+  /// default.
+  final double preference;
+
+  /// `TargetCategory` names the observer likes.
+  final Set<String> preferredTypes;
+
+  /// The five model exponents are untouched, so the plain formula applies.
+  bool get modelIsDefault =>
+      altitude == 1 &&
+      skyBrightness == 1 &&
+      equipment == 1 &&
+      weather == 1 &&
+      difficulty == 0;
+
+  /// Scores come out exactly as without any weights.
+  bool get isDefault =>
+      modelIsDefault && (preference == 0 || preferredTypes.isEmpty);
 
   static double _clamp(double v, double fallback) =>
       v.isFinite ? v.clamp(min, max).toDouble() : fallback;
@@ -53,20 +76,27 @@ class ScoreWeights {
     double? equipment,
     double? weather,
     double? difficulty,
+    double? preference,
+    Set<String>? preferredTypes,
   }) => ScoreWeights(
     altitude: altitude ?? this.altitude,
     skyBrightness: skyBrightness ?? this.skyBrightness,
     equipment: equipment ?? this.equipment,
     weather: weather ?? this.weather,
     difficulty: difficulty ?? this.difficulty,
+    preference: preference ?? this.preference,
+    preferredTypes: preferredTypes ?? this.preferredTypes,
   );
 
-  String toJsonString() => jsonEncode(<String, double>{
+  String toJsonString() => jsonEncode(<String, Object>{
     'altitude': altitude,
     'skyBrightness': skyBrightness,
     'equipment': equipment,
     'weather': weather,
     'difficulty': difficulty,
+    if (preference != 0) 'preference': preference,
+    if (preferredTypes.isNotEmpty)
+      'preferredTypes': preferredTypes.toList()..sort(),
   });
 
   /// Reads [toJsonString]. Anything unreadable gives [standard].
@@ -80,7 +110,12 @@ class ScoreWeights {
         return v is num ? v.toDouble() : fallback;
       }
 
+      final Object? types = json['preferredTypes'];
       return ScoreWeights(
+        preference: read('preference', 0),
+        preferredTypes: <String>{
+          if (types is List<Object?>) ...types.whereType<String>(),
+        },
         altitude: read('altitude', 1),
         skyBrightness: read('skyBrightness', 1),
         equipment: read('equipment', 1),
@@ -99,11 +134,21 @@ class ScoreWeights {
       other.skyBrightness == skyBrightness &&
       other.equipment == equipment &&
       other.weather == weather &&
-      other.difficulty == difficulty;
+      other.difficulty == difficulty &&
+      other.preference == preference &&
+      other.preferredTypes.length == preferredTypes.length &&
+      other.preferredTypes.containsAll(preferredTypes);
 
   @override
-  int get hashCode =>
-      Object.hash(altitude, skyBrightness, equipment, weather, difficulty);
+  int get hashCode => Object.hash(
+    altitude,
+    skyBrightness,
+    equipment,
+    weather,
+    difficulty,
+    preference,
+    Object.hashAllUnordered(preferredTypes),
+  );
 
   @override
   String toString() => 'ScoreWeights(${toJsonString()})';

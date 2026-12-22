@@ -747,6 +747,21 @@ void main() {
       expect(nonRed, 0);
     });
 
+    final Finder galaxies = find.byKey(
+      const ValueKey<String>('score-type-galaxy'),
+    );
+    await tester.scrollUntilVisible(
+      galaxies,
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(galaxies);
+    await tester.pumpAndSettle();
+    await tester.tap(galaxies);
+    await tester.pumpAndSettle();
+    expect(prefs.weights.preferredTypes, <String>{'galaxy'});
+    expect(tester.takeException(), isNull);
+
     final Finder reset = find.byKey(
       const ValueKey<String>('score-weights-reset'),
     );

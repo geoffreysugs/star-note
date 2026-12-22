@@ -80,7 +80,7 @@ class ObservingPrefsController extends ChangeNotifier {
     return _write(
       () => _store.setString(
         scoreWeightsKey,
-        value.isDefault ? null : value.toJsonString(),
+        value == ScoreWeights.standard ? null : value.toJsonString(),
       ),
     );
   }

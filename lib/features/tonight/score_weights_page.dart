@@ -2,11 +2,13 @@ import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/plan/tonight_plan.dart';
 import '../../core/sky/score_weights.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import 'observing_prefs_controller.dart';
+import 'tonight_format.dart';
 
 /// Advanced-mode sliders for how much each part of the score counts.
 class ScoreWeightsPage extends StatefulWidget {
@@ -123,12 +125,51 @@ class _ScoreWeightsPageState extends State<ScoreWeightsPage> {
                 weights.difficulty,
                 (double v) => weights.copyWith(difficulty: v),
               ),
+              row(
+                'preference',
+                l10n.scoreWeightPreference,
+                l10n.scoreWeightPreferenceHelp,
+                weights.preference,
+                (double v) => weights.copyWith(preference: v),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: <Widget>[
+                  for (final TargetCategory c in TargetCategory.values)
+                    FilterChip(
+                      key: ValueKey<String>('score-type-${c.name}'),
+                      label: Text(TonightFormat.categoryLabel(c, l10n)),
+                      selected: weights.preferredTypes.contains(c.name),
+                      showCheckmark: true,
+                      checkmarkColor: p.accent,
+                      side: BorderSide(
+                        color: weights.preferredTypes.contains(c.name)
+                            ? p.accent
+                            : p.rule,
+                      ),
+                      onSelected: (bool on) => unawaited(
+                        prefs.setWeights(
+                          weights.copyWith(
+                            preferredTypes: <String>{
+                              ...weights.preferredTypes.where(
+                                (String n) => n != c.name,
+                              ),
+                              if (on) c.name,
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
               const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerLeft,
                 child: OutlinedButton(
                   key: const ValueKey<String>('score-weights-reset'),
-                  onPressed: weights.isDefault
+                  onPressed: weights == ScoreWeights.standard
                       ? null
                       : () {
                           setState(() => _draft = null);

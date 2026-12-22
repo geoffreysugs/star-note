@@ -8637,5 +8637,13 @@
   "wizardSkip": "Skip",
   "@wizardSkip": {
     "description": "Button that closes the setup wizard on first launch"
+  },
+  "scoreWeightPreference": "Preferred types",
+  "@scoreWeightPreference": {
+    "description": "Slider name for how much chosen target types are favoured"
+  },
+  "scoreWeightPreferenceHelp": "Raises the chosen types when they can be seen. 0 turns this off.",
+  "@scoreWeightPreferenceHelp": {
+    "description": "Help under the preference slider"
   }
 }

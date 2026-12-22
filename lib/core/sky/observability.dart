@@ -271,6 +271,7 @@ abstract final class ObservabilityModel {
     WeatherCondition? weather,
     WeatherSensitivity weatherSensitivity = WeatherSensitivity.deepSky,
     ScoreWeights weights = ScoreWeights.standard,
+    bool preferred = false,
   }) {
     if (altitudeDeg <= 0) {
       return Observability(
@@ -330,23 +331,26 @@ abstract final class ObservabilityModel {
         ? LimitingFactor.weather
         : baseLimit;
     final double standardScore = 100 * visibility * altFactor * wFactor;
-    return Observability(
-      score: weights.isDefault
-          ? standardScore
-          : _weightedScore(
-              weights: weights,
-              standardScore: standardScore,
-              margin: margin,
-              visibility: visibility,
-              pristineMargin: _pristineMargin(
-                target: target,
-                altitudeDeg: altitudeDeg,
-                instrument: instrument,
-                extinctionK: extinctionK,
-              ),
-              altFactor: altFactor,
-              wFactor: wFactor,
+    final double modelScore = weights.modelIsDefault
+        ? standardScore
+        : _weightedScore(
+            weights: weights,
+            standardScore: standardScore,
+            margin: margin,
+            visibility: visibility,
+            pristineMargin: _pristineMargin(
+              target: target,
+              altitudeDeg: altitudeDeg,
+              instrument: instrument,
+              extinctionK: extinctionK,
             ),
+            altFactor: altFactor,
+            wFactor: wFactor,
+          );
+    return Observability(
+      score: preferred && margin >= 0
+          ? _favoured(modelScore, weights)
+          : modelScore,
       altitudeDeg: altitudeDeg,
       marginMag: margin,
       sky: sky,
@@ -372,6 +376,7 @@ abstract final class ObservabilityModel {
     double extinctionK = defaultExtinctionK,
     WeatherCondition? weather,
     ScoreWeights weights = ScoreWeights.standard,
+    bool preferred = false,
   }) {
     Observability scoreFainter(ScoreWeights w) => score(
       target: TargetPhotometry(
@@ -402,11 +407,13 @@ abstract final class ObservabilityModel {
         split < 0.5 && base.limitingFactor == LimitingFactor.none;
     // A pair that cannot be split is beyond the instrument, so weights may
     // only lower it.
-    final double baseScore = split < 0.5 && !weights.isDefault
+    final double baseScore = split < 0.5 && !weights.modelIsDefault
         ? math.min(base.score, scoreFainter(ScoreWeights.standard).score)
         : base.score;
     return Observability(
-      score: baseScore * split,
+      score: preferred && split >= 0.5 && base.marginMag! >= 0
+          ? _favoured(baseScore * split, weights)
+          : baseScore * split,
       altitudeDeg: base.altitudeDeg,
       marginMag: base.marginMag,
       sky: base.sky,
@@ -416,6 +423,20 @@ abstract final class ObservabilityModel {
           : base.limitingFactor,
       weatherFactor: base.weatherFactor,
     );
+  }
+
+  /// Scores below this are not favoured by a type preference, so liking a
+  /// type never moves a target into the visible list.
+  static const double preferenceFloor = 40;
+
+  /// Raises an already visible [score] of a liked type. Never lowers it, keeps
+  /// the order among liked targets and stays within 100.
+  static double _favoured(double score, ScoreWeights weights) {
+    if (score < preferenceFloor) return score;
+    return score +
+        0.25 *
+            weights.preference *
+            math.min(score - preferenceFloor, 100 - score);
   }
 
   /// The score under non-default [weights], 0..100.

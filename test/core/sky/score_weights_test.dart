@@ -179,4 +179,46 @@ void main() {
     expect(ScoreWeights(altitude: 9, weather: double.nan).altitude, 2);
     expect(ScoreWeights(weather: double.nan).weather, 1);
   });
+
+  test('a type preference only raises targets that can be seen', () {
+    final ScoreWeights liked = ScoreWeights(
+      preference: 2,
+      preferredTypes: <String>{'galaxy'},
+    );
+    expect(liked.isDefault, isFalse);
+    expect(liked.modelIsDefault, isTrue);
+    expect(ScoreWeights(preference: 2).isDefault, isTrue);
+    expect(ScoreWeights.parse(liked.toJsonString()), liked);
+    int raised = 0;
+    for (final double mag in <double>[-1, 4, 7, 10, 14]) {
+      for (final double alt in <double>[-5, 5, 12, 25, 60]) {
+        for (final int bortle in <int>[2, 5, 8]) {
+          for (final Instrument instrument in all) {
+            Observability score(ScoreWeights w, bool preferred) =>
+                ObservabilityModel.score(
+                  target: TargetPhotometry(magnitude: mag),
+                  altitudeDeg: alt,
+                  darkSky: SkyBrightness.fromBortle(bortle),
+                  sunAltitudeDeg: -30,
+                  instrument: instrument,
+                  weights: w,
+                  preferred: preferred,
+                );
+            final Observability base = score(ScoreWeights.standard, false);
+            final Observability o = score(liked, true);
+            expect(score(liked, false).score, base.score);
+            expect(o.limitingFactor, base.limitingFactor);
+            expect(o.score, inInclusiveRange(base.score, 100));
+            if (base.score < ObservabilityModel.preferenceFloor ||
+                (base.marginMag ?? -1) < 0) {
+              expect(o.score, base.score);
+            } else if (o.score > base.score) {
+              raised++;
+            }
+          }
+        }
+      }
+    }
+    expect(raised, greaterThan(0));
+  });
 }

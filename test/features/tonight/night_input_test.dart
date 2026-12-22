@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -6,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:star_note/app.dart';
 import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/equipment/equipment_profile.dart';
 import 'package:star_note/core/equipment/equipment_store.dart';
 import 'package:star_note/core/geo/observing_site.dart';
 import 'package:star_note/core/geo/site_store.dart';
@@ -13,6 +15,7 @@ import 'package:star_note/core/geo/time_zone_rules.dart';
 import 'package:star_note/core/plan/tonight_plan.dart';
 import 'package:star_note/core/settings/display_settings.dart';
 import 'package:star_note/core/sky/observability.dart';
+import 'package:star_note/core/sky/score_weights.dart';
 import 'package:star_note/core/sky/sky_brightness.dart';
 import 'package:star_note/features/equipment/equipment_controller.dart';
 import 'package:star_note/features/location/site_controller.dart';
@@ -20,6 +23,7 @@ import 'package:star_note/features/location/site_editor_page.dart';
 import 'package:star_note/features/settings/display_controller.dart';
 import 'package:star_note/features/settings/locale_controller.dart';
 import 'package:star_note/features/tonight/observing_prefs_controller.dart';
+import 'package:star_note/features/tonight/score_weights_page.dart';
 import 'package:star_note/features/tonight/target_detail_page.dart';
 import 'package:star_note/features/tonight/tonight_controller.dart';
 import 'package:star_note/features/tonight/tonight_page.dart';
@@ -95,6 +99,7 @@ void main() {
       SiteController sites,
       TonightController tonight,
       ObservingPrefsController prefs,
+      EquipmentController equipment,
     })
   >
   pump(
@@ -144,7 +149,7 @@ void main() {
     if (boundary != null) app = RepaintBoundary(key: boundary, child: app);
     await tester.pumpWidget(app);
     await tester.pumpAndSettle();
-    return (sites: sites, tonight: tonight, prefs: prefs);
+    return (sites: sites, tonight: tonight, prefs: prefs, equipment: equipment);
   }
 
   Finder key(String k) => find.byKey(ValueKey<String>(k));
@@ -336,6 +341,50 @@ void main() {
     await expectOnlyRed();
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('type preference fits a narrow screen and reaches the plan', (
+    WidgetTester tester,
+  ) async {
+    final c = await pump(tester, size: const Size(360, 800), textScale: 1.45);
+    Map<String, double> scores() => <String, double>{
+      for (final PlannedTarget t in c.tonight.value.plan!.targets)
+        t.candidate.id: t.bestScore,
+    };
+    final Map<String, double> before = scores();
+    await c.equipment.setExperienceLevel(ExperienceLevel.advanced);
+    await c.prefs.setWeights(
+      ScoreWeights(preference: 2, preferredTypes: <String>{'nebula'}),
+    );
+    await tester.pumpAndSettle();
+    final Map<String, double> after = scores();
+    for (final String id in before.keys) {
+      if (id == 'NGC1976' &&
+          before[id]! >= TonightPlanner.visibleThreshold &&
+          before[id]! < 100) {
+        expect(after[id], greaterThan(before[id]!));
+      } else {
+        expect(after[id], before[id]);
+      }
+    }
+    expect(TonightPlanner.visibleThreshold, ObservabilityModel.preferenceFloor);
+
+    unawaited(
+      tester
+          .state<NavigatorState>(find.byType(Navigator).first)
+          .push(
+            MaterialPageRoute<void>(builder: (_) => const ScoreWeightsPage()),
+          ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      key('score-type-variableStar'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tap(tester, 'score-type-variableStar');
+    expect(c.prefs.weights.preferredTypes, <String>{'nebula', 'variableStar'});
     expect(tester.takeException(), isNull);
   });
 }

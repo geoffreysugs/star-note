@@ -955,6 +955,7 @@ abstract final class TonightPlanner {
           weather: weatherByStep[i],
           weatherSensitivity: WeatherSensitivity.planetary,
           weights: weights,
+          preferred: weights.preferredTypes.contains(c.category.name),
         );
         scores[i] = obs.score;
         obsList.add(obs);
@@ -1084,6 +1085,9 @@ abstract final class TonightPlanner {
                 site.horizon?.altitudeAt(positions[i].azimuthDeg) ?? 0,
             weather: weatherByStep[i],
             weights: weights,
+            preferred: weights.preferredTypes.contains(
+              TargetCategory.doubleStar.name,
+            ),
           ),
         );
 
@@ -1131,6 +1135,7 @@ abstract final class TonightPlanner {
             weather: weatherByStep[i],
             weatherSensitivity: sensitivity,
             weights: weights,
+            preferred: weights.preferredTypes.contains(c.category.name),
           ),
         );
 
