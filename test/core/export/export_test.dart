@@ -698,6 +698,32 @@ void main() {
       expect(result.targetCount, 5);
     });
 
+    test('keeps .sol and .skylist from gaining a second extension', () async {
+      final List<Object?> types = <Object?>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(testChannel, (MethodCall call) async {
+            types.add((call.arguments as Map<Object?, Object?>)['mimeType']);
+            return null;
+          });
+      final AndroidSafExportWriter writer = AndroidSafExportWriter(
+        channel: testChannel,
+      );
+      for (final (String name, ExportFormat format) in <(String, ExportFormat)>[
+        ('a.sol', ExportFormat.stellarium),
+        ('a.skylist', ExportFormat.skysafari),
+      ]) {
+        await writer.write(
+          directoryPath: '',
+          fileName: name,
+          bytes: Uint8List(1),
+          format: format,
+          targetCount: 1,
+        );
+      }
+      expect(types, everyElement('application/octet-stream'));
+      expect(types, hasLength(2));
+    });
+
     test('returns null without error when user cancels SAF picker', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(testChannel, (MethodCall call) async {

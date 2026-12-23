@@ -2623,7 +2623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportFormatNinaJsonDesc =>
-      'Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.';
+      'Open it in N.I.N.A. with Load sequence in the Advanced Sequencer. Includes J2000 coordinates.';
 
   @override
   String get exportScopeHeading => 'Targets to include';
@@ -3291,7 +3291,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalSkyFieldHelp =>
-      'Enter an SQM reading if you have one; prefilled with the model estimate.';
+      'Enter an SQM reading if you have one; prefilled with the model estimate, or left empty while the sky is still bright.';
 
   @override
   String get journalSkyFieldError =>
@@ -3713,7 +3713,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareListFormatCsvDesc =>
-      'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.';
+      'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note. No location or note.';
 
   @override
   String get shareListLocationHeading => 'Location privacy';

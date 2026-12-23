@@ -112,10 +112,25 @@ void main() {
       final List<int> all = <int>[
         for (final HerschelObject o in Herschel400.objects) ...o.ngcNumbers,
       ];
-      // 400 rows + 3 paired numbers + 7 catalogue aliases; only NGC 6882
-      // (also the catalogue entry for NGC 6885) belongs to two rows.
+      // 400 rows + 2 paired numbers + 8 catalogue aliases; NGC 6882 (also the
+      // entry for NGC 6885) and NGC 2371 (also for 2372) belong to two rows.
       expect(all, hasLength(410));
-      expect(all.toSet(), hasLength(409));
+      expect(all.toSet(), hasLength(408));
+    });
+
+    test('matches the Astronomical League website list', () {
+      final Set<int> official = <int>{
+        for (final String line in File(
+          'test/fixtures/herschel400_al.txt',
+        ).readAsLinesSync())
+          if (line.isNotEmpty && !line.startsWith('#')) int.parse(line),
+      };
+      expect(official, hasLength(400));
+      expect(<int>{
+        // The League files M76 under its second number.
+        for (final HerschelObject o in Herschel400.objects)
+          o.ngc == 650 ? 651 : o.ngc,
+      }, official);
     });
 
     test('lookup answers for paired and catalogue numbers', () {
@@ -124,14 +139,15 @@ void main() {
       ];
       expect(rows(650), <String>['NGC 650/651']);
       expect(rows(651), <String>['NGC 650/651']);
-      expect(rows(2372), <String>['NGC 2371/2372']);
+      expect(rows(2371), <String>['NGC 2371', 'NGC 2372']);
+      expect(rows(2372), <String>['NGC 2372']);
       expect(rows(4039), <String>['NGC 4038/4039']);
       expect(rows(40), <String>['NGC 40']);
       expect(rows(2239), <String>['NGC 2244']);
       expect(rows(2244), <String>['NGC 2244']);
       expect(rows(6882), <String>['NGC 6882', 'NGC 6885']);
       expect(rows(7814), <String>['NGC 7814']);
-      expect(rows(1750), <String>['NGC 1750']);
+      expect(rows(1750), isEmpty, reason: 'printed manual only');
       expect(rows(224), isEmpty, reason: 'M31 is not on the list');
       expect(rows(0), isEmpty);
       expect(

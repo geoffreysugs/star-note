@@ -1,21 +1,17 @@
 /// The Herschel 400 observing list (Saguaro Astronomy Club, 1980; the
 /// Astronomical League "Herschel 400" observing program).
 ///
-/// Sources, checked 2026-12-18:
-/// - English and Italian Wikipedia tables "Herschel 400 Catalogue" /
-///   "Catalogo Herschel 400" (identical; 399 rows, already including NGC 7814).
-/// - NGC 1750 added from the printed Astronomical League manual. Note that the
-///   AL printed manual lists NGC 1750 in the same slot where the AL website
-///   list has NGC 7814 (each official list has 400 rows). Because the Wikipedia
-///   table already includes NGC 7814 and still has only 399 rows, whichever
-///   row Wikipedia dropped has NOT yet been confirmed against the official AL
-///   list (see docs/BLOCKERS.md B19 to cross-check against the full AL list).
+/// Source: the Astronomical League website list (400 rows), checked row by
+/// row on 2026-12-24; test/fixtures/herschel400_al.txt holds its numbers.
+/// The League's printed manual has NGC 1750 where the website has NGC 7814;
+/// this list follows the website.
 ///
-/// Three rows are double NGC entries for one object (NGC 650/651 = M76,
-/// NGC 2371/2372, NGC 4038/4039 the Antennae); observing either number
-/// counts for that row.
+/// Two rows are double NGC entries for one object (NGC 650/651 = M76, listed
+/// as 651, and NGC 4038/4039, the Antennae); observing either number counts
+/// for that row. NGC 2371 and NGC 2372 are two rows for one nebula, so one
+/// observation of it counts for both.
 ///
-/// Seven rows are "Dup" entries in OpenNGC, which files the object under
+/// Eight rows are "Dup" entries in OpenNGC, which files the object under
 /// another NGC number; the bundled catalogue (tool/catalog/build_catalog.py)
 /// keeps only that entry, so the planner logs it under that id. Those rows
 /// carry [HerschelObject.catalogueNgc] (OpenNGC NGC.csv, NGC column of the
@@ -106,7 +102,6 @@ abstract final class Herschel400 {
     HerschelObject(1545),
     HerschelObject(1647),
     HerschelObject(1664),
-    HerschelObject(1750),
     HerschelObject(1788),
     HerschelObject(1817),
     HerschelObject(1857),
@@ -145,7 +140,8 @@ abstract final class Herschel400 {
     HerschelObject(2355),
     HerschelObject(2360),
     HerschelObject(2362),
-    HerschelObject(2371, pairedNgc: 2372),
+    HerschelObject(2371),
+    HerschelObject(2372, catalogueNgc: 2371),
     HerschelObject(2392),
     HerschelObject(2395),
     HerschelObject(2403),

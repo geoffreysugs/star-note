@@ -197,8 +197,8 @@ Messier wrote down the wrong position, and it counted as missing until the 20th 
 梅西耶給的位置上什麼都沒有，後來才推斷他看到的是這個星團，因此發現者有時算作卡羅琳·赫歇爾。
 Nothing lies at the position Messier gave. Because of that error, the discovery is sometimes credited to Caroline Herschel.
 +M49
-它是室女座星系團裡第一個被發現的星系，梅西耶在 1777 年找到它。
-It was the first galaxy of the Virgo Cluster to be discovered, by Messier in 1777.
+它是室女座星系團裡第一個被發現的星系，梅西耶在 1771 年找到它。
+It was the first galaxy of the Virgo Cluster to be discovered, by Messier in 1771.
 +M50
 梅西耶在 1772 年觀測比拉彗星時發現它，不過卡西尼可能在 1711 年以前就看過。
 Messier found it in 1772 while observing Biela's Comet, but Cassini may have seen it before 1711.
@@ -230,8 +230,8 @@ Beside it is M60-UCD1, an ultracompact dwarf galaxy found in 2013 with a great m
 奧里亞尼在 1779 年 5 月 5 日先發現它，比梅西耶早了六天。
 Barnaba Oriani discovered it on 5 May 1779, six days before Messier.
 +M62
-梅西耶在 1771 年 6 月就看到它，卻要到八年後出版的星表裡才編為第 62 號。
-Messier first saw it in June 1771 but it only appeared as number 62 in the catalogue he published eight years later.
+梅西耶在 1771 年 6 月就看到它，卻到 1780 年出版的星表裡才編為第 62 號。
+Messier first saw it in June 1771, but it only appeared as number 62 in the catalogue he published in 1780.
 +M63
 19 世紀中葉羅斯伯爵看出它有螺旋結構，它是最早被認出螺旋的星系之一。
 In the mid-19th century Lord Rosse saw spiral structure in it, making it one of the first galaxies known to be spiral.
@@ -536,8 +536,8 @@ Its letter is Eta, yet it is the second-brightest star of Draco; the Greek lette
 它的名字來自阿拉伯文「國王的幸運星」，為什麼這樣叫已經失傳了。
 Its name comes from Arabic for the lucky star of the king; the reason has been lost.
 +HYG69451
-它的名字在希臘文裡是「守護熊的人」；大白天用望遠鏡也曾有人看到它。
-Its name is Greek for Guardian of the Bear. It has even been seen through a telescope in full daylight.
+它的名字在希臘文裡是「守護熊的人」，因為它總是跟在大熊座後面。
+Its name is Greek for Guardian of the Bear, because it follows the Great Bear around the sky.
 +HYG21368
 哈雷比對它和天狼星、大角星的古今位置，發現恆星其實會慢慢移動。
 Comparing ancient and modern positions of this star, Sirius and Arcturus showed Halley that the stars slowly move.
@@ -776,8 +776,8 @@ Lacaille discovered it on 25 January 1752. The star Eta Carinae inside it was on
 1990 年 5 月 20 日，它成為哈伯太空望遠鏡拍攝的第一個目標。
 On 20 May 1990 it became the first target ever observed by the Hubble Space Telescope.
 +IC2602
-拉卡伊在 1751 年 3 月 3 日發現它，並說它像北天的昴宿星團。
-Lacaille discovered it on 3 March 1751 and remarked how much it resembles the northern Pleiades.
+拉卡伊在 1751 到 1752 年間從好望角發現它，並說它像北天的昴宿星團。
+Lacaille discovered it from the Cape of Good Hope in 1751–1752 and remarked how much it resembles the northern Pleiades.
 +IC2944
 薩克雷在 1950 年發現這裡有一群小黑雲，現在就叫薩克雷雲球。
 In 1950 David Thackeray discovered a group of small dark clouds here, now called Thackeray's Globules.

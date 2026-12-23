@@ -78,7 +78,7 @@ abstract final class StellariumExporter {
     return <String, Object>{
       'constellation': row.constellation?.trim() ?? '',
       'dec': _formatStellariumDec(row.decJ2000),
-      'designation': designation,
+      'designation': _lookupDesignation(row, designation, englishName),
       'fov': 0,
       'isVisibleMarker': false,
       'jd': 0,
@@ -91,6 +91,24 @@ abstract final class StellariumExporter {
       'ra': _formatStellariumRa(row.raJ2000),
       'type': stellariumObjectType(row),
     };
+  }
+
+  static final RegExp _starNumber = RegExp(r'^(HR|HIP|HD) \d+$');
+
+  /// Stellarium finds a list entry by its designation alone and does not know
+  /// `Alp Cyg`, so stars go out under their HR or HIP number. (Checked by
+  /// importing a list into Stellarium 26.3.)
+  static String _lookupDesignation(
+    ExportTargetRow row,
+    String designation,
+    String englishName,
+  ) {
+    if (stellariumObjectType(row) != 'Star' ||
+        _starNumber.hasMatch(designation)) {
+      return designation;
+    }
+    final String second = row.secondaryDesignation?.trim() ?? '';
+    return _starNumber.hasMatch(second) ? second : englishName;
   }
 
   /// Returns Stellarium's core object class string (`Planet`, `Star`, or

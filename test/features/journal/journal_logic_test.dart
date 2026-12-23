@@ -113,7 +113,12 @@ void main() {
     test(
       'importPhoto copies into journal_media and leaves the source',
       () async {
-        final File source = writeFile('src/M42 night.JPEG', <int>[1, 2, 3, 4]);
+        final File source = writeFile('src/M42 night.JPEG', <int>[
+          0xFF,
+          0xD8,
+          0xFF,
+          4,
+        ]);
         final JournalMediaStore media = JournalMediaStore(
           Directory('${tmp.path}${Platform.pathSeparator}app'),
         );
@@ -121,14 +126,14 @@ void main() {
         expect(rel, 'journal_media/j-abc_1.jpeg');
         final File copied = media.resolve(rel);
         expect(copied.existsSync(), isTrue);
-        expect(copied.readAsBytesSync(), <int>[1, 2, 3, 4]);
+        expect(copied.readAsBytesSync(), <int>[0xFF, 0xD8, 0xFF, 4]);
         expect(source.existsSync(), isTrue);
         expect(File('${copied.path}.part').existsSync(), isFalse);
 
         // Re-import under the same id replaces the file.
-        final File other = writeFile('src/other.jpeg', <int>[9]);
+        final File other = writeFile('src/other.jpeg', <int>[0xFF, 0xD8, 0xFF]);
         await media.importPhoto(other.path, id: 'j-abc_1');
-        expect(copied.readAsBytesSync(), <int>[9]);
+        expect(copied.readAsBytesSync(), <int>[0xFF, 0xD8, 0xFF]);
       },
     );
 
@@ -138,7 +143,11 @@ void main() {
         final JournalMediaStore media = JournalMediaStore(tmp, maxBytes: 8);
         final File txt = writeFile('notes.txt', <int>[1]);
         final File big = writeFile('big.png', List<int>.filled(9, 0));
-        final File ok = writeFile('ok.png', List<int>.filled(8, 0));
+        final File ok = writeFile('ok.png', <int>[
+          0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, //
+        ]);
+        // Text renamed to .jpg: right extension, not an image.
+        final File fake = writeFile('notphoto.jpg', 'hello\n'.codeUnits);
 
         Future<JournalMediaError> errorOf(Future<Object?> f) async {
           try {
@@ -153,6 +162,11 @@ void main() {
           await errorOf(media.importPhoto(txt.path, id: 'a')),
           JournalMediaError.unsupportedType,
         );
+        expect(
+          await errorOf(media.importPhoto(fake.path, id: 'fake')),
+          JournalMediaError.unsupportedType,
+        );
+        expect(media.resolve('journal_media/fake.jpg').existsSync(), isFalse);
         expect(
           await errorOf(
             media.importPhoto(
@@ -176,6 +190,20 @@ void main() {
         );
       },
     );
+
+    test('looksLikeImage accepts every supported format', () {
+      expect(JournalMediaStore.looksLikeImage('GIF89a'.codeUnits), isTrue);
+      expect(JournalMediaStore.looksLikeImage('BM123456'.codeUnits), isTrue);
+      expect(
+        JournalMediaStore.looksLikeImage('RIFF0000WEBP'.codeUnits),
+        isTrue,
+      );
+      expect(
+        JournalMediaStore.looksLikeImage('RIFF0000WAVE'.codeUnits),
+        isFalse,
+      );
+      expect(JournalMediaStore.looksLikeImage(const <int>[]), isFalse);
+    });
 
     test('deleteOwned only removes files inside journal_media', () async {
       final JournalMediaStore media = JournalMediaStore(tmp);
@@ -699,8 +727,9 @@ void main() {
           Directory('${tmp.path}${Platform.pathSeparator}app'),
         );
         final File temp = writeFile('cache/journal_import/pick-9.png', <int>[
-          7,
-          7,
+          0xFF,
+          0xD8,
+          0xFF,
         ]);
         final _FakePicker picker = _FakePicker(
           PickedImage(path: temp.path, temporary: true),
@@ -716,7 +745,11 @@ void main() {
         expect(a, isNotNull);
         expect(a!.localPath, 'journal_media/p1.png');
         expect(a.kind, JournalAttachmentKind.photo);
-        expect(media.resolve(a.localPath).readAsBytesSync(), <int>[7, 7]);
+        expect(media.resolve(a.localPath).readAsBytesSync(), <int>[
+          0xFF,
+          0xD8,
+          0xFF,
+        ]);
         expect(temp.existsSync(), isFalse);
 
         picker.result = null;

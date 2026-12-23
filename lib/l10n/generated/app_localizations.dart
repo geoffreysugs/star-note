@@ -4658,7 +4658,7 @@ abstract class AppLocalizations {
   /// Short explanation of N.I.N.A. JSON export format.
   ///
   /// In en, this message translates to:
-  /// **'Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.'**
+  /// **'Open it in N.I.N.A. with Load sequence in the Advanced Sequencer. Includes J2000 coordinates.'**
   String get exportFormatNinaJsonDesc;
 
   /// Section heading for choosing which targets to export.
@@ -5846,7 +5846,7 @@ abstract class AppLocalizations {
   /// Helper text under the sky brightness field.
   ///
   /// In en, this message translates to:
-  /// **'Enter an SQM reading if you have one; prefilled with the model estimate.'**
+  /// **'Enter an SQM reading if you have one; prefilled with the model estimate, or left empty while the sky is still bright.'**
   String get journalSkyFieldHelp;
 
   /// Validation error of the sky brightness field.
@@ -6512,7 +6512,7 @@ abstract class AppLocalizations {
   /// Description for CSV share format.
   ///
   /// In en, this message translates to:
-  /// **'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.'**
+  /// **'Spreadsheet-ready UTF-8 table that can also be imported back into Star Note. No location or note.'**
   String get shareListFormatCsvDesc;
 
   /// Subheading for choosing location privacy in the share dialog.

@@ -213,8 +213,10 @@ class AndroidSafExportWriter implements ExportWriter {
       ExportFormat.csv => 'text/csv',
       ExportFormat.pdf => 'application/pdf',
       ExportFormat.json => 'application/json',
-      ExportFormat.stellarium => 'application/json',
-      ExportFormat.skysafari => 'text/plain',
+      // Android appends the extension of a known type (`.sol.json`,
+      // `.skylist.txt`), which those programs then do not list.
+      ExportFormat.stellarium ||
+      ExportFormat.skysafari => 'application/octet-stream',
       ExportFormat.ninaJson => 'application/json',
     };
 

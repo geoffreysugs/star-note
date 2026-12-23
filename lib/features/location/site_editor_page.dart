@@ -562,7 +562,9 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
         ? l10n.siteTimeZonePending
         : l10n.siteTimeZoneAuto;
 
-    const TextInputType coordinateKeyboard = TextInputType.text;
+    // Latin letters and digits: with a Chinese keyboard, plain text would open
+    // Bopomofo, while a number pad has no ° ′ ″ N S for sexagesimal input.
+    const TextInputType coordinateKeyboard = TextInputType.visiblePassword;
     final DeviceLocationService gps = LocationScope.of(context).deviceLocation;
     final DeviceLocationFailureKind? gpsFailure = _gpsFailure;
 
@@ -711,7 +713,12 @@ class _SiteEditorPageState extends State<SiteEditorPage> {
                 ),
                 if (_manual) ...<Widget>[
                   const SizedBox(height: 8),
-                  field(SiteField.timeZone, _zone, l10n.siteTimeZoneField),
+                  field(
+                    SiteField.timeZone,
+                    _zone,
+                    l10n.siteTimeZoneField,
+                    keyboard: coordinateKeyboard,
+                  ),
                 ],
                 const SizedBox(height: 16),
                 Divider(color: p.rule, height: 1, thickness: AppTheme.hairline),

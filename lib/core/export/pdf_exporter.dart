@@ -120,6 +120,8 @@ abstract final class ObservingPdfExporter {
             pw.SizedBox(height: 5),
             _buildScheduleTable(scheduled, l, s),
           ],
+          // Never leave the heading alone at the foot of a page.
+          pw.NewPage(freeSpace: 110),
           pw.SizedBox(height: 14),
           _sectionHeading('${l.listHeading} (${data.rows.length})', s),
           pw.SizedBox(height: 5),
@@ -573,7 +575,7 @@ abstract final class ObservingPdfExporter {
         horizontalInside: pw.BorderSide(color: _rule, width: 0.4),
       ),
       columnWidths: const <int, pw.TableColumnWidth>{
-        0: pw.FixedColumnWidth(56),
+        0: pw.FixedColumnWidth(80),
         1: pw.FlexColumnWidth(2.4),
         2: pw.FixedColumnWidth(76),
         3: pw.FixedColumnWidth(32),

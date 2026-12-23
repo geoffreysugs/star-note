@@ -990,8 +990,7 @@ class JournalEntry {
         'transparencyRating must be 1..5: $transparencyRating',
       );
     }
-    if (skyMpsas != null &&
-        (!skyMpsas!.isFinite || skyMpsas! < 10.0 || skyMpsas! > 25.0)) {
+    if (skyMpsas != null && !isSkyReading(skyMpsas!)) {
       throw ArgumentError('skyMpsas out of range: $skyMpsas');
     }
   }
@@ -1044,7 +1043,7 @@ class JournalEntry {
       );
     }
     final double? skyMpsas = _optDouble(json, 'skyMpsas', 'journal entry');
-    if (skyMpsas != null && (skyMpsas < 10.0 || skyMpsas > 25.0)) {
+    if (skyMpsas != null && !isSkyReading(skyMpsas)) {
       throw const FormatException('journal entry skyMpsas out of range');
     }
     final String notes = _optString(json, 'notes', 'journal entry') ?? '';
@@ -1158,6 +1157,10 @@ class JournalEntry {
 
   /// Measured or estimated zenith sky brightness in mag/arcsec² (optional).
   final double? skyMpsas;
+
+  /// Whether [mpsas] is a sky brightness an entry can hold.
+  static bool isSkyReading(double mpsas) =>
+      mpsas.isFinite && mpsas >= 10.0 && mpsas <= 25.0;
 
   /// Observer's free-form notes.
   final String notes;

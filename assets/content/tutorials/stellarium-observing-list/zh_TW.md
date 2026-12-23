@@ -28,7 +28,7 @@ Star Note 可以把觀測清單匯出成 Stellarium 的 `.sol` 檔，在電腦�
 2. 按 **Import list...**，選剛才的 `.sol` 檔。
 3. 在清單上方的下拉選單確認選到匯入的清單。
 
-<!-- screenshot: Observing lists 視窗匯入完成後的目標清單 -->
+![Observing lists 視窗：已匯入 Star Note 的清單，目前選取火焰星雲](images/observing-lists.webp)
 
 ## 使用清單
 

@@ -3,7 +3,13 @@
 // Reference: Simulation Curriculum SkySafari Observing List v3.0 format
 // (`SkySafariObservingListVersion=3.0`, `SkyObject=BeginObject` /
 // `EndObject=SkyObject`, `ObjectID=<type>,-1,-1` where type 1 = Solar System,
-// 2 = Star, 4 = Deep Sky Object).
+// 2 = Star, 4 = Deep Sky Object). There is no published specification; field
+// use follows lists SkySafari itself wrote:
+// - Bayer stars are spelled with a Greek-letter code (`$a Cyg`), next to
+//   `HR 7924`:
+//   https://github.com/bakerjd99/jackshacks/blob/main/testdata/Navigation_Stars.skylist
+// - solar system names are `CommonName`; `CatalogNumber` only holds a number:
+//   https://github.com/beschne/nachtlotse/blob/main/tests/fixtures/skysafari_reference.skylist
 
 import 'dart:convert' show utf8;
 import 'dart:typed_data';
@@ -15,6 +21,25 @@ abstract final class SkySafariExporter {
   static final RegExp _compactCatalog = RegExp(r'^(M|NGC|IC|C)(\d+)$');
   static final RegExp _lineBreak = RegExp(r'[\r\n]+');
   static final RegExp _moonWord = RegExp(r'\bmoon\b');
+  static final RegExp _bayer = RegExp(
+    r'^([A-Za-z]{2,3})\.?(?:[- ]?(\d))? ([A-Z][A-Za-z]{2})$',
+  );
+  static final RegExp _numberedAsteroid = RegExp(r'^\((\d+)\)\s*(.+)$');
+
+  /// SkySafari's letter codes for the Greek letters seen in its own lists.
+  /// Other letters are left as they are rather than guessed.
+  static const Map<String, String> _greekCodes = <String, String>{
+    'alp': 'a',
+    'alf': 'a',
+    'bet': 'b',
+    'gam': 'g',
+    'eps': 'e',
+    'eta': 'h',
+    'the': 'q',
+    'tet': 'q',
+    'lam': 'l',
+    'sig': 's',
+  };
   static const Set<String> _solarSystemNames = <String>{
     'sun',
     'moon',
@@ -55,25 +80,18 @@ abstract final class SkySafariExporter {
 
     for (int i = 0; i < data.rows.length; i++) {
       final ExportTargetRow row = data.rows[i];
-      final String primary = normalizeCatalogName(row.designation);
-      final String? secondary = row.secondaryDesignation?.trim();
-      final String normalizedSecondary = secondary == null || secondary.isEmpty
-          ? ''
-          : normalizeCatalogName(secondary);
-      final String commonName = _singleLine(row.name);
       final String comment = _singleLine(row.note ?? '');
+      final ({List<String> catalogNumbers, List<String> commonNames}) ids =
+          _identifiers(row);
 
       buf
         ..writeln('SkyObject=BeginObject')
-        ..writeln('  ObjectID=${objectTypeCode(row)},-1,-1')
-        ..writeln('  CatalogNumber=$primary');
-      if (normalizedSecondary.isNotEmpty &&
-          normalizedSecondary.toUpperCase() != primary.toUpperCase()) {
-        buf.writeln('  CatalogNumber=$normalizedSecondary');
+        ..writeln('  ObjectID=${objectTypeCode(row)},-1,-1');
+      for (final String number in ids.catalogNumbers) {
+        buf.writeln('  CatalogNumber=$number');
       }
-      if (commonName.isNotEmpty &&
-          commonName.toUpperCase() != primary.toUpperCase()) {
-        buf.writeln('  CommonName=$commonName');
+      for (final String name in ids.commonNames) {
+        buf.writeln('  CommonName=$name');
       }
       if (comment.isNotEmpty) {
         buf.writeln('  Comment=$comment');
@@ -84,6 +102,57 @@ abstract final class SkySafariExporter {
     }
 
     return buf.toString();
+  }
+
+  static ({List<String> catalogNumbers, List<String> commonNames}) _identifiers(
+    ExportTargetRow row,
+  ) {
+    final ExportObjectKind kind = inferKind(row);
+    final List<String> numbers = <String>[];
+    final List<String> names = <String>[];
+
+    void add(List<String> list, String value) {
+      final String upper = value.toUpperCase();
+      if (value.isNotEmpty &&
+          !numbers
+              .followedBy(names)
+              .any((String v) => v.toUpperCase() == upper)) {
+        list.add(value);
+      }
+    }
+
+    for (final String raw in <String>[
+      row.designation,
+      row.secondaryDesignation ?? '',
+    ]) {
+      final String id = normalizeCatalogName(_singleLine(raw));
+      switch (kind) {
+        case ExportObjectKind.solarSystem:
+          final Match? asteroid = _numberedAsteroid.firstMatch(id);
+          if (asteroid != null) {
+            add(numbers, asteroid.group(1)!);
+          }
+          add(names, asteroid?.group(2) ?? id);
+        case ExportObjectKind.star:
+          add(numbers, bayerCatalogNumber(id) ?? id);
+        case ExportObjectKind.deepSky:
+          add(numbers, id);
+      }
+    }
+    add(names, _singleLine(row.name));
+    return (catalogNumbers: numbers, commonNames: names);
+  }
+
+  /// Spells a Bayer designation the way SkySafari does (`Alp Cyg` → `$a Cyg`,
+  /// `Alp-2 Lib` → `$a2 Lib`), or returns `null` when it is not one, or its
+  /// Greek letter has no known code.
+  static String? bayerCatalogNumber(String designation) {
+    final Match? m = _bayer.firstMatch(designation.trim());
+    final String? code = _greekCodes[m?.group(1)!.toLowerCase()];
+    if (m == null || code == null) {
+      return null;
+    }
+    return '\$$code${m.group(2) ?? ''} ${m.group(3)}';
   }
 
   /// Returns SkySafari's coarse object type code for `ObjectID`:

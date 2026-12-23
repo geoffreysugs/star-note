@@ -79,17 +79,18 @@ abstract final class JournalEntryBuilder {
         ? LocalDate.forObservingInstant(utc, plan.site.timeZoneId)
         : plan.eveningDate;
 
-    final double skyMpsas =
-        TonightPlanner.skyMpsasToward(
-          site: plan.site,
-          darkSky: plan.darkSky,
-          time: utc,
-          body: target.candidate.solarSystemBody,
-          raHours: target.raHours,
-          decDeg: target.decDeg,
-        ) ??
-        target.bestSkyMpsas ??
-        plan.darkSky.mpsas;
+    final double? skyMpsas = _skyReading(
+      TonightPlanner.skyMpsasToward(
+            site: plan.site,
+            darkSky: plan.darkSky,
+            time: utc,
+            body: target.candidate.solarSystemBody,
+            raHours: target.raHours,
+            decDeg: target.decDeg,
+          ) ??
+          target.bestSkyMpsas ??
+          plan.darkSky.mpsas,
+    );
 
     return JournalEntry(
       id: id,
@@ -181,17 +182,23 @@ abstract final class JournalEntryBuilder {
     equipment: _equipmentOf(equipment),
     moon: JournalMoonSnapshot.fromMoonState(moonState),
     weather: _weatherAt(weatherForecast, observedAtUtc),
-    skyMpsas:
-        TonightPlanner.skyMpsasToward(
-          site: plan.site,
-          darkSky: plan.darkSky,
-          time: observedAtUtc,
-          body: item.target.body,
-          raHours: item.target.raHours,
-          decDeg: item.target.decDeg,
-        ) ??
-        plan.darkSky.mpsas,
+    skyMpsas: _skyReading(
+      TonightPlanner.skyMpsasToward(
+            site: plan.site,
+            darkSky: plan.darkSky,
+            time: observedAtUtc,
+            body: item.target.body,
+            raHours: item.target.raHours,
+            decDeg: item.target.decDeg,
+          ) ??
+          plan.darkSky.mpsas,
+    ),
   );
+
+  /// Null for a daylight or bright twilight sky, which is far outside what a
+  /// sky quality reading covers. Logging then must still work.
+  static double? _skyReading(double mpsas) =>
+      JournalEntry.isSkyReading(mpsas) ? mpsas : null;
 
   static JournalEquipmentSnapshot _equipmentOf(EquipmentProfile? equipment) =>
       equipment == null

@@ -9,7 +9,8 @@ enum JournalMediaError {
   /// No picker or no app folder on this platform / build.
   unavailable,
 
-  /// Not one of [JournalMediaStore.supportedExtensions].
+  /// Not one of [JournalMediaStore.supportedExtensions], or the content is
+  /// not an image.
   unsupportedType,
 
   /// Larger than [JournalMediaStore.maxBytes].
@@ -135,6 +136,43 @@ class JournalMediaStore {
     return name.substring(dot + 1).toLowerCase();
   }
 
+  /// Whether [header] (the first 12 bytes or more) starts like a JPEG, PNG,
+  /// GIF, BMP or WebP file. The extension alone is not enough: a renamed text
+  /// file would be stored as a photo that can never be shown.
+  static bool looksLikeImage(List<int> header) {
+    bool has(int offset, List<int> magic) {
+      if (header.length < offset + magic.length) {
+        return false;
+      }
+      for (int i = 0; i < magic.length; i++) {
+        if (header[offset + i] != magic[i]) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    return has(0, const <int>[0xFF, 0xD8, 0xFF]) || // JPEG
+        has(0, const <int>[0x89, 0x50, 0x4E, 0x47]) || // PNG
+        has(0, const <int>[0x47, 0x49, 0x46, 0x38]) || // "GIF8"
+        has(0, const <int>[0x42, 0x4D]) || // "BM"
+        (has(0, const <int>[0x52, 0x49, 0x46, 0x46]) && // "RIFF"
+            has(8, const <int>[0x57, 0x45, 0x42, 0x50])); // "WEBP"
+  }
+
+  static Future<List<int>> _readHeader(File source) async {
+    try {
+      final RandomAccessFile file = await source.open();
+      try {
+        return await file.read(12);
+      } finally {
+        await file.close();
+      }
+    } on FileSystemException catch (e) {
+      throw JournalMediaException(JournalMediaError.notFound, e.message);
+    }
+  }
+
   /// Whether [localPath] names a file this store created (a plain file name
   /// directly inside `journal_media/`, no traversal).
   static bool isOwnedPath(String localPath) {
@@ -172,6 +210,9 @@ class JournalMediaStore {
     }
     if (length > maxBytes) {
       throw JournalMediaException(JournalMediaError.tooLarge, '$length');
+    }
+    if (!looksLikeImage(await _readHeader(source))) {
+      throw JournalMediaException(JournalMediaError.unsupportedType, ext);
     }
     return _write('$id.$ext', (File partial) async {
       await source.copy(partial.path);

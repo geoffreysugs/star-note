@@ -2508,11 +2508,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
 
   @override
-  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';
+  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列 (.json)';
 
   @override
   String get exportFormatNinaJsonDesc =>
-      '進階序列器 DeepSkyObjectContainer JSON 範本，含 J2000 座標。';
+      '在 N.I.N.A. 進階序列器用「載入序列」開啟，含 J2000 座標。';
 
   @override
   String get exportScopeHeading => '匯出範圍';
@@ -3162,7 +3162,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalSkyFieldLabel => '天空亮度（mag/arcsec²）';
 
   @override
-  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算。';
+  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算，天還亮時留空。';
 
   @override
   String get journalSkyFieldError => '請輸入 10 到 25 之間的數值，或留空。';
@@ -3522,7 +3522,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareListFormatCsv => '可讀 CSV（.csv）';
 
   @override
-  String get shareListFormatCsvDesc => '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。';
+  String get shareListFormatCsvDesc =>
+      '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。不含地點與備註。';
 
   @override
   String get shareListLocationHeading => '地點隱私';
@@ -9266,11 +9267,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get exportFormatSkySafariDesc => 'SkySafari 3.0 純文字清單，含星表編號與觀測備註。';
 
   @override
-  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列範本 (.json)';
+  String get exportFormatNinaJsonTitle => 'N.I.N.A. 序列 (.json)';
 
   @override
   String get exportFormatNinaJsonDesc =>
-      '進階序列器 DeepSkyObjectContainer JSON 範本，含 J2000 座標。';
+      '在 N.I.N.A. 進階序列器用「載入序列」開啟，含 J2000 座標。';
 
   @override
   String get exportScopeHeading => '匯出範圍';
@@ -9920,7 +9921,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get journalSkyFieldLabel => '天空亮度（mag/arcsec²）';
 
   @override
-  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算。';
+  String get journalSkyFieldHelp => '有 SQM 就填實測值；預設是模型估算，天還亮時留空。';
 
   @override
   String get journalSkyFieldError => '請輸入 10 到 25 之間的數值，或留空。';
@@ -10280,7 +10281,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get shareListFormatCsv => '可讀 CSV（.csv）';
 
   @override
-  String get shareListFormatCsvDesc => '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。';
+  String get shareListFormatCsvDesc =>
+      '試算表可直接開啟的 UTF-8 表格，也可匯回 Star Note。不含地點與備註。';
 
   @override
   String get shareListLocationHeading => '地點隱私';

@@ -36,24 +36,24 @@
   2. 執行 `flutter build windows --release` 與 `iscc packaging\windows\star_note.iss`，確認安裝程式編譯無錯誤。
   3. 執行產出的 `build\windows\installer\StarNote-1.0.0-windows-x64-setup.exe`，確認可以安裝與正常啟動，且解除安裝後 `%APPDATA%\io.starnote\Star Note` 仍然保留。
   4. 回報結果。
-- [ ] B17 Android 實機驗證 SAF 匯出（對應審查 2c4e3c2／T2.8，v1.0 發布前）：
+- [x] （2026-12-24 於模擬器通過）B17 Android 實機驗證 SAF 匯出（對應審查 2c4e3c2／T2.8，v1.0 發布前）：
   1. 以 `C:\star` 建置 APK 裝至 Android 實機或模擬器，於今晚頁開啟「匯出」對話框。
   2. 確認不顯示手動資料夾欄位、主按鈕顯示「選擇儲存位置…」，分別測試匯出 PDF／CSV 至下載資料夾並以系統檔案管理員開啟確認內容無缺字。
   3. 測試在系統儲存選擇器按返回取消時，畫面平靜顯示「已取消匯出。」而非錯誤訊息。
-- [ ] B18 實機驗證日誌附照片（對應 T3.3，v1.1 發布前；不擋開發）：
+- [x] （2026-12-24 於模擬器通過）B18 實機驗證日誌附照片（對應 T3.3，v1.1 發布前；不擋開發）：
   1. （2026-12-22 筆電已通過，含第 3 點的 Windows 部分）Windows：日誌編輯頁按「加入照片」，確認跳出系統「開啟」對話框只列圖片，選一張 JPG 後縮圖出現；取消對話框時畫面無錯誤訊息。
   2. Android（`C:\star` 建置的 APK）：同一步驟改由系統文件選擇器選圖，確認縮圖出現；選超過 40 MB 或非圖片檔時顯示白話錯誤。
   3. 兩個平台都確認照片被複製到 App 資料夾的 `journal_media/`，刪除該筆紀錄後檔案一併移除，原始照片不受影響。
-- [ ] B19 核對 Herschel 400 官方清單全文（對應審查 12eebe8／T3.4a，不擋開發）：
+- [x] （2026-12-24 已取得天文聯盟官方清單並修正）B19 核對 Herschel 400 官方清單全文（對應審查 12eebe8／T3.4a，不擋開發）：
   - 現況：`lib/core/journal/herschel_400.dart` 目前以 Wikipedia 399 列（已含 NGC 7814）加上手冊版 NGC 1750 湊滿 400 列；但 AL 官方手冊版的 NGC 1750 與網站版的 NGC 7814 是同一列的兩種版本，Wikipedia 實際漏掉的另 1 列尚未對照 AL 官方清單確認。
   - 請你做：開啟 Astronomical League「Herschel 400 Observing Program」官方清單（網頁表格或 PDF），將全部 400 個 NGC 號碼複製成純文字存成 `docs/data/herschel400_al.txt`（一行一個號碼，例如 `NGC 40` 或 `40`）。
   - 拿到檔案後，開發者會在 `test/core/journal/achievements_test.dart` 新增對照測試（比對 `Herschel400.objects` 主號集合與 `herschel400_al.txt`，差集應只剩已知的 1750／7814 那一對）並據此修正 `lib/core/journal/herschel_400.dart`。
-- [ ] B20 實機驗證分享清單原生選檔匯入（對應審查 ef24d08 問題 4／T3.6b，v1.1 發布前；不擋開發）：
+- [ ] （2026-12-24 Android 部分於模擬器通過，第 3 點 Windows 對話框未測）B20 實機驗證分享清單原生選檔匯入（對應審查 ef24d08 問題 4／T3.6b，v1.1 發布前；不擋開發）：
   1. Android（`C:\star` 建置的 APK）：在隱私與分享頁點「匯入清單」→「選擇檔案」，透過系統文件選擇器從下載資料夾挑選分享的 `.json` 與 `.csv` 檔，確認能正確匯入並打開清單詳情；挑選超過 4 MiB 的檔案時顯示白話錯誤；取消選擇器時畫面平靜不報錯。
   2. Android：從通訊軟體（如 LINE、Telegram）或瀏覽器下載的 `.json` 檔（常被標成 `application/octet-stream`）能在系統文件選擇器中被點選並正確匯入。
   3. Windows：同一步驟由系統「開啟」對話框挑選 `.json`／`.csv` 檔，確認檔案類型下拉選單顯示在地化標籤，且匯入與取消皆正常。
 - [ ] B23 確認雙星／變星資料的使用條件（T5.5，公開發布前；不擋開發）：WDS（美國海軍天文台）與 AAVSO VSX 沒有附明確的開放授權條款，目前只標示出處、非商業使用。發布前請決定：接受現狀，或寫信向 AAVSO（aavso@aavso.org）確認可否把篩選後的少量資料打包進免費 App。
-- [ ] B21 實機驗證外部觀測清單匯入（對應審查 64ed278／T5.11，v1.3+ 發布前；不擋開發）：
+- [ ] （2026-12-24 Stellarium、N.I.N.A. 通過；SkySafari 是付費 App，沒有可測的環境）B21 實機驗證外部觀測清單匯入（對應審查 64ed278／T5.11，v1.3+ 發布前；不擋開發）：
   1. Stellarium（24.x 或以上）：在 Star Note 匯出 `.sol` 後於 Stellarium 觀測清單視窗匯入，確認清單顯示正常、深空天體（如 `M 42`）、亮星與行星（如 `Jupiter`）皆可點選定位，且不會覆寫 Stellarium 既有地點或時間。
   2. SkySafari：匯入 Star Note 匯出的 `.skylist`，確認行星狀星雲（`ObjectID=4`）、亮星（`ObjectID=2`）與行星／彗星（`ObjectID=1`）皆可正常識別。
   3. N.I.N.A.（2.x／3.x 進階序列器）：載入 Star Note 匯出的 `.json` 序列範本，確認 `SequentialContainer` 與各 `DeepSkyObjectContainer` 目標名稱、J2000 座標（特別是南天負赤緯如 `-0° 30′` 與 `-5° 23′`，特別確認 M42 載入後赤緯為 `−05° 23′`）皆正確顯示。

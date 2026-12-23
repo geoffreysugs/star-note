@@ -23,8 +23,6 @@ This step puts every frame into the list.
 3. Check that every file has the right type. Change a wrong one from the right-click menu.
 4. Only ticked pictures are used, so tick them all to begin with.
 
-<!-- screenshot: DSS main window with the command panel and the picture list holding all frame types -->
-
 ## Register
 
 This step finds stars and scores each frame, so you can decide what to drop.
@@ -51,8 +49,6 @@ This step hands the result to your processing software.
 - The stacked image is saved automatically as **AutoSave.tif** in the folder of the reference light frame. If that file exists, it becomes AutoSave001.tif, AutoSave002.tif and so on.
 - DSS only offers simple stretching and colour balance; do complex processing elsewhere. Do not push the shadow slider too far, or you lose faint nebulosity.
 - For another program, save a 16-bit or 32-bit TIFF without the adjustments applied.
-
-<!-- screenshot: the stacked result with the colour adjustment tabs -->
 
 ## Troubleshooting
 

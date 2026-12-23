@@ -77,8 +77,10 @@ flutter:
     - assets/content/tutorials/troubleshooting-index/
     - assets/content/tutorials/deepskystacker-basics/
     - assets/content/tutorials/imppg-solar/
+    - assets/content/tutorials/imppg-solar/images/
     - assets/content/tutorials/rspec-basics/
     - assets/content/tutorials/stellarium-observing-list/
+    - assets/content/tutorials/stellarium-observing-list/images/
     - assets/content/tutorials/phd2-tuning/
     - assets/content/tutorials/nina-night-automation/
     - assets/content/tutorials/siril-advanced/

@@ -25,7 +25,9 @@ ImPPG 是開放原始碼（GPL v3 以上）的影像後製程式，用反卷積�
 3. 邊緣出現亮暗相間的環時，先降低 Sigma，或勾選防振鈴的選項（Prevent ringing）。
 4. 放大到 100% 檢查黑子邊緣和日面米粒組織。
 
-<!-- screenshot: ImPPG 主視窗的反卷積設定與放大的黑子區域 -->
+![ImPPG 主視窗：左側是反卷積與銳化設定，右側是放大到 100%、銳化後的黑子群](images/main-window.webp)
+
+*截圖中的太陽影像：NASA/SDO（HMI），2024 年 5 月 9 日。*
 
 ## 非銳化遮罩
 
@@ -47,12 +49,14 @@ ImPPG 是開放原始碼（GPL v3 以上）的影像後製程式，用反卷積�
 
 這一步把一整段時間的影像處理成一致的序列。
 
-1. 先在一張代表性的影像調好設定，用 **File → Save settings** 存成設定檔。
-2. 用 **File → Batch processing** 選取整批影像套用同一組設定。
+1. 先在一張代表性的影像調好設定，用 **File → Save processing settings...** 存成設定檔。
+2. 用 **File → Batch processing...** 選取整批影像套用同一組設定。
 3. 影像之間位置有偏移時，使用 **Tools → Align image sequence...**；拍全日面或有日面邊緣時選日面邊緣（solar limb）對齊。
 4. 輸出用 16 位元 TIFF 保留層次，要做成動畫時再轉成其他格式。
 
-<!-- screenshot: 批次處理的檔案選擇視窗 -->
+![批次處理視窗：檔案清單、設定檔、輸出資料夾與輸出格式](images/batch-processing.webp)
+
+輸出格式預設是 BMP 8-bit，記得改成 TIFF 16-bit。
 
 ## 疑難排解
 

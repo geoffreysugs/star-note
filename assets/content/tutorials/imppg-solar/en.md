@@ -25,7 +25,9 @@ This step uses Lucy-Richardson deconvolution to recover detail blurred by the at
 3. If light and dark rings appear at edges, lower Sigma first, or tick the **Prevent ringing** option.
 4. Zoom to 100% and check sunspot edges and granulation.
 
-<!-- screenshot: ImPPG main window with deconvolution settings and a zoomed sunspot -->
+![ImPPG main window: deconvolution and unsharp mask settings on the left, a sharpened sunspot group at 100% on the right](images/main-window.webp)
+
+*Sun image in the screenshot: NASA/SDO (HMI), 9 May 2024.*
 
 ## Unsharp masking
 
@@ -47,12 +49,14 @@ This step decides how brightness maps to the output.
 
 This step turns a whole session into a consistent series.
 
-1. Tune settings on one representative image and save them with **File → Save settings**.
-2. Use **File → Batch processing** to apply the same settings to the whole set.
+1. Tune settings on one representative image and save them with **File → Save processing settings...**.
+2. Use **File → Batch processing...** to apply the same settings to the whole set.
 3. If the images are shifted relative to each other, use **Tools → Align image sequence...**; choose solar limb alignment for full-disc or limb views.
 4. Output 16-bit TIFF to keep the tonal range, and convert later if you make an animation.
 
-<!-- screenshot: the batch processing file selection window -->
+![Batch processing window: file list, settings file, output folder and output format](images/batch-processing.webp)
+
+The output format starts at BMP 8-bit; change it to TIFF 16-bit.
 
 ## Troubleshooting
 

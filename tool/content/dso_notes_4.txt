@@ -156,7 +156,7 @@ Use a wide low-power field, and hop between it and IC 4756 in binoculars.
 低倍可見幾對亮星排成一列。
 A young cluster set in the Milky Way in Cygnus.
 Low power shows several pairs of bright stars in a row.
-Cyg OB3 星協中的年輕稀疏星團，附近有沃夫-瑞葉星。
+Cyg OB3 星協中的年輕稀疏星團，附近有沃夫－瑞葉星。
 適合用光柵同時比較高溫星的光譜。
 A sparse young cluster in the Cyg OB3 association with Wolf-Rayet stars nearby.
 It is a good field for comparing hot-star spectra with a grating.

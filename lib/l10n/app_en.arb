@@ -3582,7 +3582,7 @@
   "@exportFormatNinaJsonTitle": {
     "description": "Option label for N.I.N.A. Advanced Sequencer JSON export."
   },
-  "exportFormatNinaJsonDesc": "Advanced Sequencer DeepSkyObjectContainer template with J2000 coordinates.",
+  "exportFormatNinaJsonDesc": "Open it in N.I.N.A. with Load sequence in the Advanced Sequencer. Includes J2000 coordinates.",
   "@exportFormatNinaJsonDesc": {
     "description": "Short explanation of N.I.N.A. JSON export format."
   },
@@ -4520,7 +4520,7 @@
   "@journalSkyFieldLabel": {
     "description": "Editor text field label for a measured sky brightness."
   },
-  "journalSkyFieldHelp": "Enter an SQM reading if you have one; prefilled with the model estimate.",
+  "journalSkyFieldHelp": "Enter an SQM reading if you have one; prefilled with the model estimate, or left empty while the sky is still bright.",
   "@journalSkyFieldHelp": {
     "description": "Helper text under the sky brightness field."
   },
@@ -5034,7 +5034,7 @@
   "@shareListFormatCsv": {
     "description": "Share format option: readable CSV only."
   },
-  "shareListFormatCsvDesc": "Spreadsheet-ready UTF-8 table that can also be imported back into Star Note.",
+  "shareListFormatCsvDesc": "Spreadsheet-ready UTF-8 table that can also be imported back into Star Note. No location or note.",
   "@shareListFormatCsvDesc": {
     "description": "Description for CSV share format."
   },

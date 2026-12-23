@@ -243,6 +243,38 @@ void main() {
       expect(utf8.decode(StellariumExporter.encodeBytes(sheet)), raw);
     });
 
+    test('stars go out under a number Stellarium can look up', () {
+      List<String> designations(List<ExportTargetRow> rows) {
+        final Map<String, Object?> root = jsonDecode(
+          StellariumExporter.encodeString(_sheetWithRows(rows)),
+        ) as Map<String, Object?>;
+        final Map<String, Object?> list =
+            (root['observingLists']! as Map<String, Object?>).values.single!
+                as Map<String, Object?>;
+        return <String>[
+          for (final Object? o in list['objects']! as List<Object?>)
+            (o! as Map<String, Object?>)['designation']! as String,
+        ];
+      }
+
+      ExportTargetRow star(String des, {String? second, String name = ''}) =>
+          _row(
+            designation: des,
+            secondaryDesignation: second,
+            name: name,
+            objectType: 'Star',
+            kind: ExportObjectKind.star,
+          );
+      expect(
+        designations(<ExportTargetRow>[
+          star('Alp Cyg', second: 'HR 7924', name: 'Deneb'),
+          star('HIP 91262', name: 'Vega'),
+          star('Alp Cyg', name: 'Deneb'),
+        ]),
+        <String>['HR 7924', 'HIP 91262', 'Deneb'],
+      );
+    });
+
     test('maps ExportObjectKind to Stellarium type classes', () {
       expect(
         StellariumExporter.stellariumObjectType(
@@ -348,6 +380,71 @@ void main() {
       expect('SkyObject=BeginObject'.allMatches(text).length, 3);
       expect('EndObject=SkyObject'.allMatches(text).length, 3);
       expect(utf8.decode(SkySafariExporter.encodeBytes(sheet)), text);
+    });
+
+    test('spells names the way lists written by SkySafari do', () {
+      List<String> ids(
+        String designation,
+        String name,
+        ExportObjectKind kind, [
+        String? secondary,
+      ]) =>
+          SkySafariExporter.encodeString(
+                _sheetWithRows(<ExportTargetRow>[
+                  _row(
+                    designation: designation,
+                    secondaryDesignation: secondary,
+                    name: name,
+                    objectType: '',
+                    kind: kind,
+                  ),
+                ]),
+              )
+              .split('\n')
+              .map((String l) => l.trim())
+              .where(
+                (String l) =>
+                    l.startsWith('CatalogNumber=') ||
+                    l.startsWith('CommonName='),
+              )
+              .toList();
+
+      expect(ids('Alp Cyg', '天津四', ExportObjectKind.star, 'HR 7924'), <String>[
+        r'CatalogNumber=$a Cyg',
+        'CatalogNumber=HR 7924',
+        'CommonName=天津四',
+      ]);
+      expect(SkySafariExporter.bayerCatalogNumber('Alp-2 Lib'), r'$a2 Lib');
+      expect(SkySafariExporter.bayerCatalogNumber('Eta UMa'), r'$h UMa');
+      expect(SkySafariExporter.bayerCatalogNumber('The Cen'), r'$q Cen');
+      // No known code, or not a Bayer designation: left alone.
+      for (final String other in <String>[
+        'Del Cas',
+        'HR 39',
+        'AGC 1',
+        'UV Cet',
+      ]) {
+        expect(SkySafariExporter.bayerCatalogNumber(other), isNull);
+      }
+      expect(ids('Del Cas', '閣道三', ExportObjectKind.star, 'HR 403'), <String>[
+        'CatalogNumber=Del Cas',
+        'CatalogNumber=HR 403',
+        'CommonName=閣道三',
+      ]);
+
+      // Solar system bodies go by name, in English whatever the app language.
+      expect(ids('♃', '木星', ExportObjectKind.solarSystem), <String>[
+        'CommonName=Jupiter',
+        'CommonName=木星',
+      ]);
+      expect(ids('(1) Ceres', 'Ceres', ExportObjectKind.solarSystem), <String>[
+        'CatalogNumber=1',
+        'CommonName=Ceres',
+      ]);
+      expect(
+        ids('C/2026 A1', 'C/2026 A1 (Test)', ExportObjectKind.solarSystem),
+        <String>['CommonName=C/2026 A1', 'CommonName=C/2026 A1 (Test)'],
+      );
     });
 
     test('classifies planetary nebulae, Chinese stars, and comets correctly even when kind is null', () {

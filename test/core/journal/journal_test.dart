@@ -394,6 +394,25 @@ void main() {
       );
     });
 
+    test('any target can be logged at any time of day', () {
+      final DateTime noon = DateTime.utc(2026, 12, 14, 4);
+      int withoutSky = 0;
+      for (int half = 0; half < 48; half++) {
+        for (final PlannedTarget t in planWithoutWeather.targets) {
+          final JournalEntry e = JournalEntryBuilder.fromTonightTarget(
+            id: 'any',
+            plan: planWithoutWeather,
+            target: t,
+            observedAtUtc: noon.add(Duration(minutes: 30 * half)),
+          );
+          if (e.skyMpsas == null) {
+            withoutSky++;
+          }
+        }
+      }
+      expect(withoutSky, greaterThan(0), reason: 'daylight has no reading');
+    });
+
     test('falls back to plan.weather, plan.moon, and plan.instrument when extras omitted', () {
       final PlannedTarget jupiter = planWithWeather.targets.firstWhere(
         (PlannedTarget t) => t.candidate.id == 'body:jupiter',

@@ -28,7 +28,7 @@ This step loads the list onto the sky chart.
 2. Press **Import list...** and choose your `.sol` file.
 3. Make sure the imported list is selected in the drop-down at the top.
 
-<!-- screenshot: the Observing lists window showing the imported targets -->
+![Observing lists window with a list imported from Star Note; the Flame Nebula row is selected](images/observing-lists.webp)
 
 ## Use the list
 

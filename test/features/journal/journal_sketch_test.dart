@@ -234,7 +234,7 @@ void main() {
     final Directory temp = Directory.systemTemp.createTempSync('sn-sketch');
     addTearDown(() => temp.deleteSync(recursive: true));
     final File original = File('${temp.path}/drawing.png')
-      ..writeAsBytesSync(<int>[1, 2, 3]);
+      ..writeAsBytesSync(<int>[0xFF, 0xD8, 0xFF]);
     final JournalMediaStore media = JournalMediaStore(
       Directory('${temp.path}/app'),
     );
@@ -250,7 +250,11 @@ void main() {
       Uint8List.fromList(<int>[4, 5]),
     );
     expect(a.kind, JournalAttachmentKind.sketch);
-    expect(media.resolve(a.localPath).readAsBytesSync(), <int>[1, 2, 3]);
+    expect(media.resolve(a.localPath).readAsBytesSync(), <int>[
+      0xFF,
+      0xD8,
+      0xFF,
+    ]);
     expect(media.resolve(drawn.localPath).readAsBytesSync(), <int>[4, 5]);
 
     await journal.save(

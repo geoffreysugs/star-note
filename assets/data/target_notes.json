@@ -1468,8 +1468,8 @@
         }
       },
       "story": {
-        "zh_TW": "它是室女座星系團裡第一個被發現的星系，梅西耶在 1777 年找到它。",
-        "en": "It was the first galaxy of the Virgo Cluster to be discovered, by Messier in 1777."
+        "zh_TW": "它是室女座星系團裡第一個被發現的星系，梅西耶在 1771 年找到它。",
+        "en": "It was the first galaxy of the Virgo Cluster to be discovered, by Messier in 1771."
       }
     },
     {
@@ -1858,8 +1858,8 @@
         }
       },
       "story": {
-        "zh_TW": "梅西耶在 1771 年 6 月就看到它，卻要到八年後出版的星表裡才編為第 62 號。",
-        "en": "Messier first saw it in June 1771 but it only appeared as number 62 in the catalogue he published eight years later."
+        "zh_TW": "梅西耶在 1771 年 6 月就看到它，卻到 1780 年出版的星表裡才編為第 62 號。",
+        "en": "Messier first saw it in June 1771, but it only appeared as number 62 in the catalogue he published in 1780."
       }
     },
     {
@@ -4004,7 +4004,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "大犬座的氮系列沃爾夫－拉葉星（EZ CMa），高溫大質量恆星正以每秒上千公里的強風剝離外層大氣。",
+          "summary": "大犬座的氮系列沃夫－瑞葉星（EZ CMa），高溫大質量恆星正以每秒上千公里的強風剝離外層大氣。",
           "observing": "約 6.9 等，用 6 吋以上望遠鏡加透射光柵曝光，就能在藍綠光區 468.6 nm 看到極寬且明亮的電離氦發射峰。"
         },
         "en": {
@@ -4014,7 +4014,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "WN4 氮系列沃爾夫－拉葉星，極高速星風使 He II 468.6 nm、N III/N V 464 nm 與 He II 541.2/656.0 nm 呈現極寬的高強度發射帶。",
+          "summary": "WN4 氮系列沃夫－瑞葉星，極高速星風使 He II 468.6 nm、N III/N V 464 nm 與 He II 541.2/656.0 nm 呈現極寬的高強度發射帶。",
           "observing": "即便在 R≈100 也能直接量測發射線半高寬以估算星風速度；R≈1000+ 狹縫光譜可追蹤其 3.77 天週期的譜線輪廓細微變化。"
         },
         "en": {
@@ -4033,7 +4033,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "船帆座全天最亮的沃爾夫－拉葉星（天社一），由一顆碳系列沃爾夫－拉葉星與一顆熾熱 O 型超巨星組成雙星。",
+          "summary": "船帆座全天最亮的沃夫－瑞葉星（天社一），由一顆碳系列沃夫－瑞葉星與一顆熾熱 O 型超巨星組成雙星。",
           "observing": "亮度高達 1.8 等，用最入門的透射光柵甚至短曝光就能在藍端 465 nm 與黃綠段 569.6/580.8 nm 拍出醒目的寬發射峰。"
         },
         "en": {
@@ -4062,7 +4062,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "船底座大星雲區內一顆質量極大的氮系列沃爾夫－拉葉雙星，處於大質量恆星演化的劇烈階段。",
+          "summary": "船底座大星雲區內一顆質量極大的氮系列沃夫－瑞葉雙星，處於大質量恆星演化的劇烈階段。",
           "observing": "約 6.4 等，透過透射光柵延長曝光後可在 468.6 nm 附近看到寬闊的 He II 與氮發射峰，拍攝時需留意周邊船底座星雲的星場密度。"
         },
         "en": {
@@ -4091,7 +4091,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "蒼蠅座的南天亮沃爾夫－拉葉系統，也是除船帆座 γ² 外少數肉眼隱約可見的沃爾夫－拉葉星。",
+          "summary": "蒼蠅座的南天亮沃夫－瑞葉系統，也是除船帆座 γ² 外少數肉眼隱約可見的沃夫－瑞葉星。",
           "observing": "約 5.4 等，透過入門透射光柵就能在 465 nm 與 580.8 nm 附近辨認出寬闊的電離碳發射峰，與一般藍白星截然不同。"
         },
         "en": {
@@ -4120,7 +4120,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "天蠍座尾部附近的明亮氮系列沃爾夫－拉葉星，強烈的電離氦與氮氣星風在光譜中留下寬厚亮線。",
+          "summary": "天蠍座尾部附近的明亮氮系列沃夫－瑞葉星，強烈的電離氦與氮氣星風在光譜中留下寬厚亮線。",
           "observing": "約 6.4 等，使用小型至中型望遠鏡加透射光柵延長曝光後，可在 468.6 nm 處看到最明顯的 He II 寬發射峰。"
         },
         "en": {
@@ -4130,7 +4130,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "WN7h 氮系列沃爾夫－拉葉星，具有醒目的 He II 468.6 nm、N III 464 nm 與 He II/Hα 656.0 nm 寬發射線，並伴隨顯著星際消光紅化。",
+          "summary": "WN7h 氮系列沃夫－瑞葉星，具有醒目的 He II 468.6 nm、N III 464 nm 與 He II/Hα 656.0 nm 寬發射線，並伴隨顯著星際消光紅化。",
           "observing": "R≈100 光柵即可清楚區分其 468.6 nm 強峰與碳系列 WR 的 580.8 nm 差異；以 A0V 標準星做響應校正能呈現它因銀盤塵埃而偏平的連續譜。"
         },
         "en": {
@@ -4149,7 +4149,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "天鵝座著名的氮系列沃爾夫－拉葉星，也是吹出拱形發射星雲氣泡的幕後核心恆星。",
+          "summary": "天鵝座著名的氮系列沃夫－瑞葉星，也是吹出拱形發射星雲氣泡的幕後核心恆星。",
           "observing": "約 8.1 等，建議使用 6 至 8 吋以上望遠鏡導星拍攝，在透射光柵或狹縫光譜中可於 468.6 nm 看到高聳的 He II 寬發射帶。"
         },
         "en": {
@@ -4159,7 +4159,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "WN6 氮系列沃爾夫－拉葉星，He II 468.6 nm 峰值強度可達連續譜數倍，並具 He II 541.2 nm、N III/N V 464 nm 與 He II 656.0 nm 寬帶。",
+          "summary": "WN6 氮系列沃夫－瑞葉星，He II 468.6 nm 峰值強度可達連續譜數倍，並具 He II 541.2 nm、N III/N V 464 nm 與 He II 656.0 nm 寬帶。",
           "observing": "位在天鵝座密集銀河中，使用狹縫光譜儀可徹底避開鄰星重疊；2.25 天自轉週期內 He II 468.6 nm 峰頂常呈現細微的共轉交互區變化。"
         },
         "en": {
@@ -4178,7 +4178,7 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "天鵝座的碳系列沃爾夫－拉葉雙星，距離 WR 134 不遠，大氣外流富含電離碳元素。",
+          "summary": "天鵝座的碳系列沃夫－瑞葉雙星，距離 WR 134 不遠，大氣外流富含電離碳元素。",
           "observing": "約 7.9 等，較適合中型口徑配合導星曝光；在藍綠 465 nm 與黃光 569.6/580.8 nm 可看到明顯的碳寬發射峰。"
         },
         "en": {
@@ -4207,8 +4207,8 @@
       "kind": "spectral",
       "beginner": {
         "zh_TW": {
-          "summary": "天鵝座最亮的北天碳系列沃爾夫－拉葉雙星，兩顆大質量恆星的星風相撞會週期性製造碳塵埃殼層。",
-          "observing": "約 6.9 等，是北半球業餘光譜最容易上手的碳系列沃爾夫－拉葉星，透射光柵曝光即可拍出 465 nm 與 569.6/580.8 nm 的寬發射峰。"
+          "summary": "天鵝座最亮的北天碳系列沃夫－瑞葉雙星，兩顆大質量恆星的星風相撞會週期性製造碳塵埃殼層。",
+          "observing": "約 6.9 等，是北半球業餘光譜最容易上手的碳系列沃夫－瑞葉星，透射光柵曝光即可拍出 465 nm 與 569.6/580.8 nm 的寬發射峰。"
         },
         "en": {
           "summary": "The brightest northern carbon-sequence Wolf-Rayet binary in Cygnus, famous for forging carbon dust shells where its two stellar winds collide.",
@@ -5328,8 +5328,8 @@
         }
       },
       "story": {
-        "zh_TW": "它的名字在希臘文裡是「守護熊的人」；大白天用望遠鏡也曾有人看到它。",
-        "en": "Its name is Greek for Guardian of the Bear. It has even been seen through a telescope in full daylight."
+        "zh_TW": "它的名字在希臘文裡是「守護熊的人」，因為它總是跟在大熊座後面。",
+        "en": "Its name is Greek for Guardian of the Bear, because it follows the Great Bear around the sky."
       }
     },
     {
@@ -5754,7 +5754,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "沃夫-瑞葉星 WR 136 的高速恆星風撞擊早期拋出的物質所形成的風泡。",
+          "summary": "沃夫－瑞葉星 WR 136 的高速恆星風撞擊早期拋出的物質所形成的風泡。",
           "observing": "O III 濾鏡下 20 公分口徑可見較亮的一側；雙窄頻攝影能分離 Hα 內殼與 O III 外層。"
         },
         "en": {
@@ -7638,8 +7638,8 @@
         }
       },
       "story": {
-        "zh_TW": "拉卡伊在 1751 年 3 月 3 日發現它，並說它像北天的昴宿星團。",
-        "en": "Lacaille discovered it on 3 March 1751 and remarked how much it resembles the northern Pleiades."
+        "zh_TW": "拉卡伊在 1751 到 1752 年間從好望角發現它，並說它像北天的昴宿星團。",
+        "en": "Lacaille discovered it from the Cape of Good Hope in 1751–1752 and remarked how much it resembles the northern Pleiades."
       }
     },
     {
@@ -8209,7 +8209,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "Sco OB1 星協的核心，含多顆 O 型與沃夫-瑞葉星。",
+          "summary": "Sco OB1 星協的核心，含多顆 O 型與沃夫－瑞葉星。",
           "observing": "低倍寬視野；WR 星的寬發射線適合光柵觀察。"
         },
         "en": {
@@ -8961,7 +8961,7 @@
       },
       "advanced": {
         "zh_TW": {
-          "summary": "Cyg OB3 星協中的年輕稀疏星團，附近有沃夫-瑞葉星。",
+          "summary": "Cyg OB3 星協中的年輕稀疏星團，附近有沃夫－瑞葉星。",
           "observing": "適合用光柵同時比較高溫星的光譜。"
         },
         "en": {

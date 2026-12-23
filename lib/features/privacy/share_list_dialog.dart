@@ -1,5 +1,5 @@
 import 'dart:async' show unawaited;
-import 'dart:io' show FileSystemException;
+import 'dart:io' show FileSystemException, Platform;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart'
@@ -148,7 +148,8 @@ class _ShareObservingListDialogState extends State<_ShareObservingListDialog> {
 
   String _locationPreview(AppLocalizations l10n) {
     final CoordinatePrecision? precision = _locationPrivacy.coordinatePrecision;
-    if (precision == null) {
+    // The CSV has no location columns, whatever precision is chosen.
+    if (precision == null || _fileMode == ShareFileMode.csvOnly) {
       return l10n.shareListLocationOmittedPreview;
     }
     final FuzzedCoordinates fuzzed = CoordinateFuzzer.fuzz(
@@ -332,10 +333,14 @@ class _ShareObservingListDialogState extends State<_ShareObservingListDialog> {
           ),
         ),
         actions: <Widget>[
-          TextButton(
-            onPressed: () => unawaited(_copyPaths(saved.files)),
-            child: Text(_copied ? l10n.exportPathCopied : l10n.exportCopyPath),
-          ),
+          // Android's save dialog only reports a file name, not a path.
+          if (!Platform.isAndroid)
+            TextButton(
+              onPressed: () => unawaited(_copyPaths(saved.files)),
+              child: Text(
+                _copied ? l10n.exportPathCopied : l10n.exportCopyPath,
+              ),
+            ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(saved),
             child: Text(l10n.exportClose),

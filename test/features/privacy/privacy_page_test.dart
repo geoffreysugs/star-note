@@ -406,6 +406,27 @@ void main() {
       expect(preview.data, isNot(contains('Private Rooftop')));
       expect(preview.data, isNot(contains('25.0339')));
 
+      // A CSV never carries a location, so its preview must not promise one.
+      Future<String?> previewAfterTap(String key) async {
+        final Finder target = find.byKey(ValueKey<String>(key));
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+        return tester
+            .widget<Text>(
+              find.byKey(const ValueKey<String>('share-location-preview')),
+            )
+            .data;
+      }
+
+      expect(
+        await previewAfterTap('share-privacy-approx10km'),
+        isNot(preview.data),
+      );
+      expect(await previewAfterTap('share-format-csv'), preview.data);
+      expect(await previewAfterTap('share-format-both'), isNot(preview.data));
+      expect(await previewAfterTap('share-privacy-omit'), preview.data);
+
       await tester.tap(
         find.byKey(const ValueKey<String>('share-confirm-button')),
       );
