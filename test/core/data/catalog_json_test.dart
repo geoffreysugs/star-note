@@ -168,7 +168,7 @@ void main() {
     test('Chinese names attached by proper name', () {
       expect(byName('Sirius')['zh'], '天狼星');
       expect(byName('Vega')['zhAlt'], contains('織女一'));
-      expect(byName('Vega')['zhDraft'], isTrue);
+      expect(byName('Vega')['zhDraft'], isNull);
     });
 
     test('bright double and variable stars have their asterism names', () {

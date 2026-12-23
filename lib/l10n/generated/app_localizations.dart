@@ -2717,6 +2717,30 @@ abstract class AppLocalizations {
   /// **'Every pixel is restricted to the red channel; maps and images are filtered to monochrome red. Lower this slider or your screen brightness if the display still feels bright at the eyepiece.'**
   String get displayRedLightNote;
 
+  /// Section heading for the app language choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get displayLanguageHeading;
+
+  /// Language option: follow the system language.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as this device'**
+  String get displayLanguageSystem;
+
+  /// Explains the follow-the-system language option.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese if the device is set to Chinese, otherwise English.'**
+  String get displayLanguageSystemDesc;
+
+  /// This language's name in this language.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get displayLanguageOwnName;
+
   /// Section heading for observing text size presets.
   ///
   /// In en, this message translates to:
@@ -11658,7 +11682,7 @@ abstract class AppLocalizations {
   /// No description provided for @creditTargetPhotos.
   ///
   /// In en, this message translates to:
-  /// **'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.'**
+  /// **'Reference photos of the Moon, planets and deep-sky objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.'**
   String get creditTargetPhotos;
 
   /// Tooltip of the observing date button.

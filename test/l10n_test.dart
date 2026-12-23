@@ -64,7 +64,7 @@ void main() {
     expect(find.text('Star Note'), findsOneWidget);
     expect(find.text('太陽'), findsWidgets);
 
-    controller.select(const Locale('en'));
+    await controller.select(const Locale('en'));
     await tester.pumpAndSettle();
     expect(find.text('Star Note'), findsOneWidget);
     expect(find.text('Solar'), findsWidgets);

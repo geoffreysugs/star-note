@@ -43,7 +43,7 @@
 
 [Setup]
 ; Stable GUID so upgrades replace the previous installation cleanly.
-AppId={{B4E7C2A1-8F3D-4E5B-9A12-6D3F8E4C1B20}}
+AppId={{B4E7C2A1-8F3D-4E5B-9A12-6D3F8E4C1B20}
 AppName={#MyAppName}
 AppVersion={#AppVersion}
 AppVerName={#MyAppName} {#AppVersion}

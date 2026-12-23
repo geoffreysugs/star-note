@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/sensors/screen_keep_awake.dart';
 import '../../core/settings/display_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../l10n/locale_resolution.dart';
 import '../../ui/theme/app_theme.dart';
 import '../../ui/theme/palette.dart';
 import '../account/account_controller.dart';
@@ -16,6 +17,7 @@ import '../ai/ai_settings_page.dart';
 import '../privacy/privacy_controller.dart';
 import '../privacy/privacy_page.dart';
 import 'display_controller.dart';
+import 'locale_controller.dart';
 import 'screen_wake_controller.dart';
 import 'update_widgets.dart';
 
@@ -47,6 +49,7 @@ class DisplayPage extends StatelessWidget {
     final ScreenWakeController? wake = ScreenKeepAwake.isSupported
         ? ScreenWakeScope.maybeOf(context)
         : null;
+    final LocaleController? language = LocaleScope.maybeOf(context);
     final AccountController? account = AccountScope.showsEntries(context)
         ? AccountScope.maybeOf(context)
         : null;
@@ -137,6 +140,36 @@ class DisplayPage extends StatelessWidget {
                     if (wake != null) ...<Widget>[
                       const SizedBox(height: 16),
                       _KeepAwakePanel(controller: wake),
+                    ],
+                    if (language != null) ...<Widget>[
+                      const SizedBox(height: 24),
+                      _SectionHeading(label: l10n.displayLanguageHeading),
+                      const SizedBox(height: 8),
+                      _OptionGroup(
+                        children: <Widget>[
+                          _OptionRow(
+                            key: const ValueKey<String>(
+                              'display-language-system',
+                            ),
+                            selected: language.value == null,
+                            title: l10n.displayLanguageSystem,
+                            description: l10n.displayLanguageSystemDesc,
+                            onTap: () => unawaited(language.select(null)),
+                          ),
+                          for (final Locale locale in appLocales)
+                            _OptionRow(
+                              key: ValueKey<String>(
+                                'display-language-${locale.toLanguageTag()}',
+                              ),
+                              selected: language.value == locale,
+                              // Each language names itself, so it can be found
+                              // from a language one cannot read.
+                              title: lookupAppLocalizations(locale)
+                                  .displayLanguageOwnName,
+                              onTap: () => unawaited(language.select(locale)),
+                            ),
+                        ],
+                      ),
                     ],
                     const SizedBox(height: 24),
                     _SectionHeading(label: l10n.displayTextSizeHeading),
@@ -633,14 +666,14 @@ class _OptionRow extends StatelessWidget {
     super.key,
     required this.selected,
     required this.title,
-    required this.description,
     required this.onTap,
+    this.description,
     this.trailingFigure,
   });
 
   final bool selected;
   final String title;
-  final String description;
+  final String? description;
   final String? trailingFigure;
   final VoidCallback onTap;
 
@@ -691,8 +724,10 @@ class _OptionRow extends StatelessWidget {
                         ],
                       ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(description, style: tt.bodySmall),
+                    if (description != null) ...<Widget>[
+                      const SizedBox(height: 2),
+                      Text(description!, style: tt.bodySmall),
+                    ],
                   ],
                 ),
               ),

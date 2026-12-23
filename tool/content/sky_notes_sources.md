@@ -102,3 +102,277 @@ Chinese Wikipedia, "月球環形山列表" (zh-TW variant):
 - https://zh.wikipedia.org/wiki/亞平寧山脈_(月球)
 
 The app shows the name with "環形山" (mountain ranges keep "山脈"). The list and the article titles disagree on three names; the article title was taken: Albategnius 巴塔尼 (list: 阿爾巴塔尼), Schickard 施卡德 (list: 席卡德), Theophilus 西奧菲勒斯 (list: 狄奧菲魯斯). Janssen 讓桑 appears only in the list. No Taiwanese official terminology list was opened.
+
+## Stories added 2026-12-24 (English Wikipedia)
+
+- 10 Lacertae: https://en.wikipedia.org/wiki/10_Lacertae
+- 47 Tucanae: https://en.wikipedia.org/wiki/47_Tucanae
+- 59 Cygni: https://en.wikipedia.org/wiki/59_Cygni
+- Achernar: https://en.wikipedia.org/wiki/Achernar
+- Aldebaran: https://en.wikipedia.org/wiki/Aldebaran
+- Alpha Aquarii: https://en.wikipedia.org/wiki/Alpha_Aquarii
+- Alpha Arae: https://en.wikipedia.org/wiki/Alpha_Arae
+- Alpha Cassiopeiae: https://en.wikipedia.org/wiki/Alpha_Cassiopeiae
+- Alpha Coronae Borealis: https://en.wikipedia.org/wiki/Alpha_Coronae_Borealis
+- Alpha Persei: https://en.wikipedia.org/wiki/Alpha_Persei
+- Alphard: https://en.wikipedia.org/wiki/Alphard
+- Altair: https://en.wikipedia.org/wiki/Altair
+- Antennae Galaxies: https://en.wikipedia.org/wiki/Antennae_Galaxies
+- Arcturus: https://en.wikipedia.org/wiki/Arcturus
+- Beta Cassiopeiae: https://en.wikipedia.org/wiki/Beta_Cassiopeiae
+- Beta Centauri: https://en.wikipedia.org/wiki/Beta_Centauri
+- Beta Corvi: https://en.wikipedia.org/wiki/Beta_Corvi
+- Beta Pegasi: https://en.wikipedia.org/wiki/Beta_Pegasi
+- Black Eye Galaxy: https://en.wikipedia.org/wiki/Black_Eye_Galaxy
+- Bubble Nebula: https://en.wikipedia.org/wiki/Bubble_Nebula
+- Butterfly Cluster: https://en.wikipedia.org/wiki/Butterfly_Cluster
+- California Nebula: https://en.wikipedia.org/wiki/California_Nebula
+- Canopus: https://en.wikipedia.org/wiki/Canopus
+- Capella: https://en.wikipedia.org/wiki/Capella
+- Carina Nebula: https://en.wikipedia.org/wiki/Carina_Nebula
+- Cat's Eye Nebula: https://en.wikipedia.org/wiki/Cat%27s_Eye_Nebula
+- Centaurus A: https://en.wikipedia.org/wiki/Centaurus_A
+- Chi Ophiuchi: https://en.wikipedia.org/wiki/Chi_Ophiuchi
+- Coalsack Nebula: https://en.wikipedia.org/wiki/Coalsack_Nebula
+- Crescent Nebula: https://en.wikipedia.org/wiki/Crescent_Nebula
+- Delta Centauri: https://en.wikipedia.org/wiki/Delta_Centauri
+- Delta Scorpii: https://en.wikipedia.org/wiki/Delta_Scorpii
+- Deneb: https://en.wikipedia.org/wiki/Deneb
+- Double Cluster: https://en.wikipedia.org/wiki/Double_Cluster
+- EZ Canis Majoris: https://en.wikipedia.org/wiki/EZ_Canis_Majoris
+- Eskimo Nebula: https://en.wikipedia.org/wiki/Eskimo_Nebula
+- Eta Boötis: https://en.wikipedia.org/wiki/Eta_Bo%C3%B6tis
+- Eta Draconis: https://en.wikipedia.org/wiki/Eta_Draconis
+- Fomalhaut: https://en.wikipedia.org/wiki/Fomalhaut
+- Gacrux: https://en.wikipedia.org/wiki/Gacrux
+- Gamma Draconis: https://en.wikipedia.org/wiki/Gamma_Draconis
+- Gamma Velorum: https://en.wikipedia.org/wiki/Gamma_Velorum
+- HD 151932: https://en.wikipedia.org/wiki/HD_151932
+- Helix Nebula: https://en.wikipedia.org/wiki/Helix_Nebula
+- Hyades (star cluster): https://en.wikipedia.org/wiki/Hyades_%28star_cluster%29
+- IC 1613: https://en.wikipedia.org/wiki/IC_1613
+- IC 2391: https://en.wikipedia.org/wiki/IC_2391
+- IC 2602: https://en.wikipedia.org/wiki/IC_2602
+- IC 2944: https://en.wikipedia.org/wiki/IC_2944
+- IC 342: https://en.wikipedia.org/wiki/IC_342
+- IC 405: https://en.wikipedia.org/wiki/IC_405
+- IC 4665: https://en.wikipedia.org/wiki/IC_4665
+- IC 4756: https://en.wikipedia.org/wiki/IC_4756
+- IC 5146: https://en.wikipedia.org/wiki/IC_5146
+- Iota Orionis: https://en.wikipedia.org/wiki/Iota_Orionis
+- Iris Nebula: https://en.wikipedia.org/wiki/Iris_Nebula
+- Jewel Box (star cluster): https://en.wikipedia.org/wiki/Jewel_Box_%28star_cluster%29
+- Kappa Canis Majoris: https://en.wikipedia.org/wiki/Kappa_Canis_Majoris
+- La Superba: https://en.wikipedia.org/wiki/La_Superba
+- Large Magellanic Cloud: https://en.wikipedia.org/wiki/Large_Magellanic_Cloud
+- Little Dumbbell Nebula: https://en.wikipedia.org/wiki/Little_Dumbbell_Nebula
+- Messier 10: https://en.wikipedia.org/wiki/Messier_10
+- Messier 100: https://en.wikipedia.org/wiki/Messier_100
+- Messier 102: https://en.wikipedia.org/wiki/Messier_102
+- Messier 103: https://en.wikipedia.org/wiki/Messier_103
+- Messier 105: https://en.wikipedia.org/wiki/Messier_105
+- Messier 106: https://en.wikipedia.org/wiki/Messier_106
+- Messier 107: https://en.wikipedia.org/wiki/Messier_107
+- Messier 108: https://en.wikipedia.org/wiki/Messier_108
+- Messier 109: https://en.wikipedia.org/wiki/Messier_109
+- Messier 110: https://en.wikipedia.org/wiki/Messier_110
+- Messier 12: https://en.wikipedia.org/wiki/Messier_12
+- Messier 14: https://en.wikipedia.org/wiki/Messier_14
+- Messier 15: https://en.wikipedia.org/wiki/Messier_15
+- Messier 18: https://en.wikipedia.org/wiki/Messier_18
+- Messier 19: https://en.wikipedia.org/wiki/Messier_19
+- Messier 2: https://en.wikipedia.org/wiki/Messier_2
+- Messier 21: https://en.wikipedia.org/wiki/Messier_21
+- Messier 23: https://en.wikipedia.org/wiki/Messier_23
+- Messier 25: https://en.wikipedia.org/wiki/Messier_25
+- Messier 26: https://en.wikipedia.org/wiki/Messier_26
+- Messier 28: https://en.wikipedia.org/wiki/Messier_28
+- Messier 29: https://en.wikipedia.org/wiki/Messier_29
+- Messier 30: https://en.wikipedia.org/wiki/Messier_30
+- Messier 32: https://en.wikipedia.org/wiki/Messier_32
+- Messier 34: https://en.wikipedia.org/wiki/Messier_34
+- Messier 35: https://en.wikipedia.org/wiki/Messier_35
+- Messier 36: https://en.wikipedia.org/wiki/Messier_36
+- Messier 37: https://en.wikipedia.org/wiki/Messier_37
+- Messier 38: https://en.wikipedia.org/wiki/Messier_38
+- Messier 39: https://en.wikipedia.org/wiki/Messier_39
+- Messier 4: https://en.wikipedia.org/wiki/Messier_4
+- Messier 41: https://en.wikipedia.org/wiki/Messier_41
+- Messier 43: https://en.wikipedia.org/wiki/Messier_43
+- Messier 46: https://en.wikipedia.org/wiki/Messier_46
+- Messier 47: https://en.wikipedia.org/wiki/Messier_47
+- Messier 48: https://en.wikipedia.org/wiki/Messier_48
+- Messier 49: https://en.wikipedia.org/wiki/Messier_49
+- Messier 5: https://en.wikipedia.org/wiki/Messier_5
+- Messier 50: https://en.wikipedia.org/wiki/Messier_50
+- Messier 52: https://en.wikipedia.org/wiki/Messier_52
+- Messier 53: https://en.wikipedia.org/wiki/Messier_53
+- Messier 54: https://en.wikipedia.org/wiki/Messier_54
+- Messier 55: https://en.wikipedia.org/wiki/Messier_55
+- Messier 56: https://en.wikipedia.org/wiki/Messier_56
+- Messier 58: https://en.wikipedia.org/wiki/Messier_58
+- Messier 59: https://en.wikipedia.org/wiki/Messier_59
+- Messier 60: https://en.wikipedia.org/wiki/Messier_60
+- Messier 61: https://en.wikipedia.org/wiki/Messier_61
+- Messier 62: https://en.wikipedia.org/wiki/Messier_62
+- Messier 63: https://en.wikipedia.org/wiki/Messier_63
+- Messier 65: https://en.wikipedia.org/wiki/Messier_65
+- Messier 66: https://en.wikipedia.org/wiki/Messier_66
+- Messier 67: https://en.wikipedia.org/wiki/Messier_67
+- Messier 68: https://en.wikipedia.org/wiki/Messier_68
+- Messier 69: https://en.wikipedia.org/wiki/Messier_69
+- Messier 7: https://en.wikipedia.org/wiki/Messier_7
+- Messier 70: https://en.wikipedia.org/wiki/Messier_70
+- Messier 71: https://en.wikipedia.org/wiki/Messier_71
+- Messier 72: https://en.wikipedia.org/wiki/Messier_72
+- Messier 73: https://en.wikipedia.org/wiki/Messier_73
+- Messier 74: https://en.wikipedia.org/wiki/Messier_74
+- Messier 75: https://en.wikipedia.org/wiki/Messier_75
+- Messier 77: https://en.wikipedia.org/wiki/Messier_77
+- Messier 78: https://en.wikipedia.org/wiki/Messier_78
+- Messier 79: https://en.wikipedia.org/wiki/Messier_79
+- Messier 80: https://en.wikipedia.org/wiki/Messier_80
+- Messier 83: https://en.wikipedia.org/wiki/Messier_83
+- Messier 84: https://en.wikipedia.org/wiki/Messier_84
+- Messier 85: https://en.wikipedia.org/wiki/Messier_85
+- Messier 86: https://en.wikipedia.org/wiki/Messier_86
+- Messier 88: https://en.wikipedia.org/wiki/Messier_88
+- Messier 89: https://en.wikipedia.org/wiki/Messier_89
+- Messier 9: https://en.wikipedia.org/wiki/Messier_9
+- Messier 90: https://en.wikipedia.org/wiki/Messier_90
+- Messier 91: https://en.wikipedia.org/wiki/Messier_91
+- Messier 92: https://en.wikipedia.org/wiki/Messier_92
+- Messier 93: https://en.wikipedia.org/wiki/Messier_93
+- Messier 94: https://en.wikipedia.org/wiki/Messier_94
+- Messier 95: https://en.wikipedia.org/wiki/Messier_95
+- Messier 96: https://en.wikipedia.org/wiki/Messier_96
+- Messier 98: https://en.wikipedia.org/wiki/Messier_98
+- Messier 99: https://en.wikipedia.org/wiki/Messier_99
+- Mirach: https://en.wikipedia.org/wiki/Mirach
+- Mu Cephei: https://en.wikipedia.org/wiki/Mu_Cephei
+- NGC 1097: https://en.wikipedia.org/wiki/NGC_1097
+- NGC 1261: https://en.wikipedia.org/wiki/NGC_1261
+- NGC 1275: https://en.wikipedia.org/wiki/NGC_1275
+- NGC 147: https://en.wikipedia.org/wiki/NGC_147
+- NGC 185: https://en.wikipedia.org/wiki/NGC_185
+- NGC 1851: https://en.wikipedia.org/wiki/NGC_1851
+- NGC 188: https://en.wikipedia.org/wiki/NGC_188
+- NGC 1981: https://en.wikipedia.org/wiki/NGC_1981
+- NGC 2070: https://en.wikipedia.org/wiki/NGC_2070
+- NGC 2169: https://en.wikipedia.org/wiki/NGC_2169
+- NGC 2244: https://en.wikipedia.org/wiki/NGC_2244
+- NGC 2261: https://en.wikipedia.org/wiki/NGC_2261
+- NGC 2264: https://en.wikipedia.org/wiki/NGC_2264
+- NGC 2281: https://en.wikipedia.org/wiki/NGC_2281
+- NGC 2301: https://en.wikipedia.org/wiki/NGC_2301
+- NGC 2360: https://en.wikipedia.org/wiki/NGC_2360
+- NGC 2362: https://en.wikipedia.org/wiki/NGC_2362
+- NGC 2403: https://en.wikipedia.org/wiki/NGC_2403
+- NGC 2419: https://en.wikipedia.org/wiki/NGC_2419
+- NGC 246: https://en.wikipedia.org/wiki/NGC_246
+- NGC 247: https://en.wikipedia.org/wiki/NGC_247
+- NGC 2477: https://en.wikipedia.org/wiki/NGC_2477
+- NGC 2506: https://en.wikipedia.org/wiki/NGC_2506
+- NGC 2516: https://en.wikipedia.org/wiki/NGC_2516
+- NGC 2775: https://en.wikipedia.org/wiki/NGC_2775
+- NGC 2867: https://en.wikipedia.org/wiki/NGC_2867
+- NGC 300: https://en.wikipedia.org/wiki/NGC_300
+- NGC 3115: https://en.wikipedia.org/wiki/NGC_3115
+- NGC 3132: https://en.wikipedia.org/wiki/NGC_3132
+- NGC 3195: https://en.wikipedia.org/wiki/NGC_3195
+- NGC 3201: https://en.wikipedia.org/wiki/NGC_3201
+- NGC 3242: https://en.wikipedia.org/wiki/NGC_3242
+- NGC 3532: https://en.wikipedia.org/wiki/NGC_3532
+- NGC 362: https://en.wikipedia.org/wiki/NGC_362
+- NGC 3632: https://en.wikipedia.org/wiki/NGC_3632
+- NGC 3766: https://en.wikipedia.org/wiki/NGC_3766
+- NGC 40: https://en.wikipedia.org/wiki/NGC_40
+- NGC 4236: https://en.wikipedia.org/wiki/NGC_4236
+- NGC 4244: https://en.wikipedia.org/wiki/NGC_4244
+- NGC 4372: https://en.wikipedia.org/wiki/NGC_4372
+- NGC 4449: https://en.wikipedia.org/wiki/NGC_4449
+- NGC 4559: https://en.wikipedia.org/wiki/NGC_4559
+- NGC 4565: https://en.wikipedia.org/wiki/NGC_4565
+- NGC 457: https://en.wikipedia.org/wiki/NGC_457
+- NGC 4609: https://en.wikipedia.org/wiki/NGC_4609
+- NGC 4631: https://en.wikipedia.org/wiki/NGC_4631
+- NGC 4697: https://en.wikipedia.org/wiki/NGC_4697
+- NGC 4833: https://en.wikipedia.org/wiki/NGC_4833
+- NGC 4889: https://en.wikipedia.org/wiki/NGC_4889
+- NGC 4945: https://en.wikipedia.org/wiki/NGC_4945
+- NGC 5005: https://en.wikipedia.org/wiki/NGC_5005
+- NGC 5248: https://en.wikipedia.org/wiki/NGC_5248
+- NGC 5286: https://en.wikipedia.org/wiki/NGC_5286
+- NGC 55: https://en.wikipedia.org/wiki/NGC_55
+- NGC 559: https://en.wikipedia.org/wiki/NGC_559
+- NGC 5694: https://en.wikipedia.org/wiki/NGC_5694
+- NGC 5823: https://en.wikipedia.org/wiki/NGC_5823
+- NGC 6025: https://en.wikipedia.org/wiki/NGC_6025
+- NGC 6087: https://en.wikipedia.org/wiki/NGC_6087
+- NGC 6101: https://en.wikipedia.org/wiki/NGC_6101
+- NGC 6124: https://en.wikipedia.org/wiki/NGC_6124
+- NGC 6193: https://en.wikipedia.org/wiki/NGC_6193
+- NGC 6231: https://en.wikipedia.org/wiki/NGC_6231
+- NGC 6302: https://en.wikipedia.org/wiki/NGC_6302
+- NGC 6352: https://en.wikipedia.org/wiki/NGC_6352
+- NGC 6397: https://en.wikipedia.org/wiki/NGC_6397
+- NGC 6541: https://en.wikipedia.org/wiki/NGC_6541
+- NGC 663: https://en.wikipedia.org/wiki/NGC_663
+- NGC 6633: https://en.wikipedia.org/wiki/NGC_6633
+- NGC 6729: https://en.wikipedia.org/wiki/NGC_6729
+- NGC 6744: https://en.wikipedia.org/wiki/NGC_6744
+- NGC 6752: https://en.wikipedia.org/wiki/NGC_6752
+- NGC 6822: https://en.wikipedia.org/wiki/NGC_6822
+- NGC 6826: https://en.wikipedia.org/wiki/NGC_6826
+- NGC 6871: https://en.wikipedia.org/wiki/NGC_6871
+- NGC 6882: https://en.wikipedia.org/wiki/NGC_6882
+- NGC 6934: https://en.wikipedia.org/wiki/NGC_6934
+- NGC 6946: https://en.wikipedia.org/wiki/NGC_6946
+- NGC 7006: https://en.wikipedia.org/wiki/NGC_7006
+- NGC 7243: https://en.wikipedia.org/wiki/NGC_7243
+- NGC 7331: https://en.wikipedia.org/wiki/NGC_7331
+- NGC 7479: https://en.wikipedia.org/wiki/NGC_7479
+- NGC 752: https://en.wikipedia.org/wiki/NGC_752
+- NGC 7662: https://en.wikipedia.org/wiki/NGC_7662
+- NGC 7814: https://en.wikipedia.org/wiki/NGC_7814
+- NGC 869: https://en.wikipedia.org/wiki/NGC_869
+- NGC 884: https://en.wikipedia.org/wiki/NGC_884
+- NGC 891: https://en.wikipedia.org/wiki/NGC_891
+- North America Nebula: https://en.wikipedia.org/wiki/North_America_Nebula
+- Omega Centauri: https://en.wikipedia.org/wiki/Omega_Centauri
+- Omega Nebula: https://en.wikipedia.org/wiki/Omega_Nebula
+- Omicron Aquarii: https://en.wikipedia.org/wiki/Omicron_Aquarii
+- Owl Nebula: https://en.wikipedia.org/wiki/Owl_Nebula
+- P Cygni: https://en.wikipedia.org/wiki/P_Cygni
+- Phi Persei: https://en.wikipedia.org/wiki/Phi_Persei
+- Pinwheel Galaxy: https://en.wikipedia.org/wiki/Pinwheel_Galaxy
+- Pleione (star): https://en.wikipedia.org/wiki/Pleione_%28star%29
+- Pollux (star): https://en.wikipedia.org/wiki/Pollux_%28star%29
+- Procyon: https://en.wikipedia.org/wiki/Procyon
+- Regulus: https://en.wikipedia.org/wiki/Regulus
+- Rosette Nebula: https://en.wikipedia.org/wiki/Rosette_Nebula
+- Saturn Nebula: https://en.wikipedia.org/wiki/Saturn_Nebula
+- Sculptor Galaxy: https://en.wikipedia.org/wiki/Sculptor_Galaxy
+- Sh 2-155: https://en.wikipedia.org/wiki/Sh_2-155
+- Sirius: https://en.wikipedia.org/wiki/Sirius
+- Small Magellanic Cloud: https://en.wikipedia.org/wiki/Small_Magellanic_Cloud
+- Small Sagittarius Star Cloud: https://en.wikipedia.org/wiki/Small_Sagittarius_Star_Cloud
+- Spica: https://en.wikipedia.org/wiki/Spica
+- TW Horologii: https://en.wikipedia.org/wiki/TW_Horologii
+- TX Piscium: https://en.wikipedia.org/wiki/TX_Piscium
+- Theta Muscae: https://en.wikipedia.org/wiki/Theta_Muscae
+- U Antliae: https://en.wikipedia.org/wiki/U_Antliae
+- U Hydrae: https://en.wikipedia.org/wiki/U_Hydrae
+- UU Aurigae: https://en.wikipedia.org/wiki/UU_Aurigae
+- Upsilon Cygni: https://en.wikipedia.org/wiki/Upsilon_Cygni
+- Vega: https://en.wikipedia.org/wiki/Vega
+- Veil Nebula: https://en.wikipedia.org/wiki/Veil_Nebula
+- WR 134: https://en.wikipedia.org/wiki/WR_134
+- WR 137: https://en.wikipedia.org/wiki/WR_137
+- WR 140: https://en.wikipedia.org/wiki/WR_140
+- WR 22: https://en.wikipedia.org/wiki/WR_22
+- Wild Duck Cluster: https://en.wikipedia.org/wiki/Wild_Duck_Cluster
+- X Cancri: https://en.wikipedia.org/wiki/X_Cancri
+- Zeta Ophiuchi: https://en.wikipedia.org/wiki/Zeta_Ophiuchi
+- Zeta Puppis: https://en.wikipedia.org/wiki/Zeta_Puppis
+- Zeta Tauri: https://en.wikipedia.org/wiki/Zeta_Tauri

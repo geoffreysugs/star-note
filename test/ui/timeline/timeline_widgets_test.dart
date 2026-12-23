@@ -163,7 +163,7 @@ void main() {
         expect(taps, 1);
 
         // Switch to English and re-check semantics.
-        locale.select(const Locale('en'));
+        await locale.select(const Locale('en'));
         await tester.pumpAndSettle();
         expect(
           tester

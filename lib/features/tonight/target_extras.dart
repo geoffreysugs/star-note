@@ -26,6 +26,7 @@ class TargetExtras extends StatelessWidget {
     final String? photoKey = TargetPhoto.keyFor(
       messierNumber: candidate.messierNumber,
       bodyName: candidate.solarSystemBody?.name,
+      catalogId: candidate.id,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

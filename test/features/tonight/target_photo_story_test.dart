@@ -54,6 +54,30 @@ void main() {
     File(targetNotesAssetPath).readAsStringSync(),
   );
 
+  testWidgets('a deep-sky object outside the Messier list has a photo', (
+    WidgetTester tester,
+  ) async {
+    final CatalogCandidate northAmerica = CatalogCandidate(
+      id: 'NGC7000',
+      designation: 'C20',
+      category: TargetCategory.fromDsoType('HII'),
+    );
+    await _pump(
+      tester,
+      Scaffold(
+        body: SingleChildScrollView(
+          child: TargetExtras(
+            candidate: northAmerica,
+            note: notes.lookup(id: 'NGC7000'),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(_key('target-detail-story'), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+  });
+
   testWidgets('story and photo with credit, red only, 360dp at 145%', (
     WidgetTester tester,
   ) async {

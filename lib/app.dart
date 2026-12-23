@@ -346,10 +346,18 @@ class _StarNoteAppState extends State<StarNoteApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  /// The keep-screen-on setting and the holder that acts on it.
-  Widget _screenWakeLayer(Widget child) => ScreenWakeScope(
-    controller: _screenWake,
-    child: RedModeWakeHost(display: _display, wake: _screenWake, child: child),
+  /// The language choice, the keep-screen-on setting and the holder that acts
+  /// on it.
+  Widget _screenWakeLayer(Widget child) => LocaleScope(
+    controller: _locale,
+    child: ScreenWakeScope(
+      controller: _screenWake,
+      child: RedModeWakeHost(
+        display: _display,
+        wake: _screenWake,
+        child: child,
+      ),
+    ),
   );
 
   @override

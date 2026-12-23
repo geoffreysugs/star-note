@@ -669,7 +669,7 @@ void main() {
       expect(zhChipData.label, contains('評分'));
 
       // Verify English localization of top-pick chip semantics.
-      localeCtrl.select(const Locale('en'));
+      await localeCtrl.select(const Locale('en'));
       await tester.pumpAndSettle();
       final SemanticsData enChipData = tester
           .getSemantics(topChip)

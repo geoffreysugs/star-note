@@ -16,6 +16,7 @@ import '../../l10n/locale_resolution.dart';
 import '../location/app_storage.dart';
 import '../location/site_controller.dart';
 import '../settings/display_controller.dart';
+import '../settings/locale_controller.dart';
 import 'reminder_controller.dart';
 import 'reminder_monitor.dart';
 
@@ -59,7 +60,10 @@ Future<void> reminderBackgroundMain() async {
       storage,
       tiles,
     )!;
-    final List<Locale> locales = PlatformDispatcher.instance.locales;
+    // The language chosen in the app, else the system's.
+    final Locale locale =
+        await LocaleController.readSaved(DatabasePreferenceStore(db)) ??
+        resolveAppLocale(PlatformDispatcher.instance.locales);
     final ReminderMonitor monitor = ReminderMonitor(
       reminders: reminders,
       sites: sites,
@@ -70,7 +74,7 @@ Future<void> reminderBackgroundMain() async {
       ),
       satellites: CelesTrakService(cacheStore: FileTleCacheStore(satelliteDir)),
       scheduler: createReminderBackgroundScheduler(),
-    )..localizations = lookupAppLocalizations(resolveAppLocale(locales));
+    )..localizations = lookupAppLocalizations(locale);
     await monitor.refresh();
   } on Object catch (e) {
     debugPrint('Background reminder check failed: $e');

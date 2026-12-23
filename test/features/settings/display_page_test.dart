@@ -408,7 +408,7 @@ void main() {
       expect(find.text('22:40 · 61° · 4.0 等'), findsOneWidget);
       expect(find.text('22:40 · 61° · mag 4.0'), findsNothing);
 
-      locale.select(const Locale('en'));
+      await locale.select(const Locale('en'));
       await tester.pumpAndSettle();
 
       expect(find.text('22:40 · 61° · mag 4.0'), findsOneWidget);

@@ -42,7 +42,8 @@ class TargetPhoto {
     changes: json['changes']! as String,
   );
 
-  /// `m1`..`m110`, `moon` or a planet name.
+  /// `m1`..`m110`, `moon`, a planet name or a lower-case catalogue id
+  /// (`ngc7000`).
   final String id;
   final String file;
   final int width;
@@ -62,9 +63,21 @@ class TargetPhoto {
   String get assetPath => '$targetPhotoDirectory$file';
 
   /// The photo key for a target, or null for targets that never have one.
-  static String? keyFor({int? messierNumber, String? bodyName}) {
+  static String? keyFor({
+    int? messierNumber,
+    String? bodyName,
+    String? catalogId,
+  }) {
     if (messierNumber != null) return 'm$messierNumber';
-    return bodyName;
+    return bodyName ?? catalogId?.toLowerCase();
+  }
+
+  /// `NGC 188` for `ngc0188`, `C 14` for `c014`; Messier ids become `M31`.
+  static String designationFor(String id) {
+    final String upper = id.toUpperCase();
+    final RegExpMatch? m = RegExp(r'^(NGC|IC|C|ESO)0*(\d.*)$')
+        .firstMatch(upper);
+    return m == null ? upper : '${m[1]} ${m[2]}';
   }
 }
 

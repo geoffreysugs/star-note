@@ -2073,6 +2073,22 @@
   "@displayRedLightNote": {
     "description": "Field note explaining how red-light mode protects dark adaptation."
   },
+  "displayLanguageHeading": "Language",
+  "@displayLanguageHeading": {
+    "description": "Section heading for the app language choice."
+  },
+  "displayLanguageSystem": "Same as this device",
+  "@displayLanguageSystem": {
+    "description": "Language option: follow the system language."
+  },
+  "displayLanguageSystemDesc": "Chinese if the device is set to Chinese, otherwise English.",
+  "@displayLanguageSystemDesc": {
+    "description": "Explains the follow-the-system language option."
+  },
+  "displayLanguageOwnName": "English",
+  "@displayLanguageOwnName": {
+    "description": "This language's name in this language."
+  },
   "displayTextSizeHeading": "Text size",
   "@displayTextSizeHeading": {
     "description": "Section heading for observing text size presets."
@@ -9176,7 +9192,7 @@
   },
   "photoCreditsTitle": "Reference photo credits",
   "photoCreditsIntro": "Author, licence and source page of each photo. All photos were scaled down and re-encoded. Photos marked CC BY-SA, including these smaller copies, are shared alike: if you pass one on or adapt it, credit the author and use the same licence.",
-  "creditTargetPhotos": "Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.",
+  "creditTargetPhotos": "Reference photos of the Moon, planets and deep-sky objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.",
   "tonightPickDate": "Choose a date",
   "@tonightPickDate": {
     "description": "Tooltip of the observing date button."

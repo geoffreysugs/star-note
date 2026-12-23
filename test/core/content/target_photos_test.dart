@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_note/core/astro/types.dart';
+import 'package:star_note/core/content/target_notes.dart';
 import 'package:star_note/core/content/target_photos.dart';
 
 void main() {
@@ -48,7 +49,7 @@ void main() {
   });
 
   test(
-    'covers the Moon, the planets and every Messier object, not the Sun',
+    'covers the Moon, the planets and the noted deep-sky objects, not the Sun',
     () {
       expect(
         photos.keys,
@@ -59,12 +60,30 @@ void main() {
         ]),
       );
       expect(photos.keys, isNot(contains(Body.sun.name)));
+      final TargetNotesLibrary notes = TargetNotesLibrary.parse(
+        File(targetNotesAssetPath).readAsStringSync(),
+      );
+      for (final TargetNote n in notes.notes) {
+        if (n.kind == TargetNoteKind.dso) {
+          expect(
+            photos.keys,
+            contains(TargetPhoto.keyFor(catalogId: n.catalogId ?? n.id)),
+          );
+        }
+      }
     },
   );
 
-  test('stays within 12 MB and is declared as an asset', () {
+  test('catalogue ids read as designations', () {
+    expect(TargetPhoto.designationFor('ngc0188'), 'NGC 188');
+    expect(TargetPhoto.designationFor('eso056-115'), 'ESO 56-115');
+    expect(TargetPhoto.designationFor('c014'), 'C 14');
+    expect(TargetPhoto.designationFor('m31'), 'M31');
+  });
+
+  test('stays within 20 MB and is declared as an asset', () {
     final int bytes = images.fold(0, (int n, File f) => n + f.lengthSync());
-    expect(bytes, lessThanOrEqualTo(12 * 1000 * 1000));
+    expect(bytes, lessThanOrEqualTo(20 * 1000 * 1000));
     expect(
       File('pubspec.yaml').readAsStringSync(),
       contains('    - $targetPhotoDirectory'),

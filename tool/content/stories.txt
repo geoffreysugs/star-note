@@ -94,3 +94,831 @@ In 2019 the Event Horizon Telescope released an image of the black hole at its c
 +M104
 梅尚在 1781 年發現它；赫歇爾後來注意到橫過星系的那條暗帶。
 Pierre Méchain found it in 1781, and William Herschel later noticed the dark stripe across it.
++M2
+1746 年馬拉爾迪和雅克·卡西尼一起追一顆彗星時，意外看到了它。
+Jean-Dominique Maraldi came across it in 1746 while following a comet with Jacques Cassini.
++M4
+1995 年哈伯望遠鏡在這裡拍到約 130 億歲的白矮星，屬於銀河系最老的一批恆星。
+In 1995 Hubble photographed white dwarfs here about 13 billion years old, among the oldest stars known in our galaxy.
++M5
+1702 年基爾希在看彗星時發現它；1791 年赫歇爾才分出裡面的星，數到約 200 顆。
+Gottfried Kirch found it in 1702 while observing a comet. In 1791 William Herschel resolved it and counted about 200 stars.
++M6
+霍迪爾納在 1654 年以前就記下了它，比一般算作發現者的德塞索早了近一百年。
+Giovanni Battista Hodierna recorded it by 1654, almost a century before de Chéseaux, who usually gets the credit.
++M7
+公元 130 年托勒密就把它記成一團雲氣，所以又叫托勒密星團；它也是最南邊的梅西耶天體。
+Ptolemy described it as a nebula in AD 130, hence the name Ptolemy's Cluster. It is also the southernmost Messier object.
++M9
+梅西耶在 1764 年說它是「沒有星的星雲」，約二十年後赫歇爾用更大的望遠鏡看出了一顆顆星。
+Messier called it a nebula without stars in 1764; some twenty years later William Herschel's larger reflector showed the stars.
++M10
+沙普利最早估計它的距離，算出 33,000 光年，比現在的數值遠得多。
+Harlow Shapley made the first estimate of its distance, 33,000 light-years, far more than the modern value.
++M11
+較亮的星排成三角形，像一群飛行的野鴨，野鴨星團的名字就是這樣來的。
+Its brighter stars form a triangle like a flock of ducks in flight, which gave the Wild Duck Cluster its name.
++M12
+1764 年 5 月 30 日梅西耶發現它，就在他找到鄰近的 M10 的隔天。
+Messier found it on 30 May 1764, the day after he found its neighbour M10.
++M14
+1938 年這裡出現過一顆新星，卻到 1964 年有人翻查舊底片時才被發現。
+A nova flared here in 1938, but nobody knew until the old photographic plates were studied in 1964.
++M15
+它裡面有一個行星狀星雲 Pease 1，是第一個在球狀星團中找到的行星狀星雲。
+It contains Pease 1, the first planetary nebula ever found inside a globular cluster.
++M17
+約翰·赫歇爾在 1833 年仔細畫下它的樣子，這是第一次有人嘗試精確描繪這個星雲。
+In 1833 John Herschel made the first attempt at an accurate drawing of this nebula.
++M18
+它也有黑天鵝星團這個暱稱，而北邊不遠處就是天鵝星雲 M17。
+It is sometimes called the Black Swan Cluster, and the Swan Nebula M17 lies just to its north.
++M19
+梅西耶在 1764 年 6 月 5 日發現它，同一天他也記下了 M21。
+Messier discovered it on 5 June 1764, the same date on which he recorded M21.
++M21
+它有個別名叫韋伯十字，是梅西耶在 1764 年 6 月 5 日記錄的。
+Also known as Webb's Cross, it was recorded by Messier on 5 June 1764.
++M23
+梅西耶在 1764 年發現它；團中最亮的星約 9.3 等，要靠雙筒或望遠鏡才看得到個別的星。
+Messier discovered it in 1764. Its brightest star is about magnitude 9.3, so binoculars or a telescope are needed to see single stars.
++M24
+它不是星團，而是一片恆星雲；巴納德在 1913 年發現了其中的一個暗星雲。
+This is a cloud of stars, not a cluster. E. E. Barnard discovered a dark nebula within it in 1913.
++M25
+德塞索在 1745 年就記錄了它，但它沒有 NGC 編號，只收在後來的 IC 星表裡。
+De Chéseaux recorded it in 1745, yet it has no NGC number and appears only in the later Index Catalogue as IC 4725.
++M26
+它是盾牌座的兩個梅西耶天體之一，另一個是東北邊更熱鬧的野鴨星團 M11。
+It is one of two Messier objects in Scutum; the other is the richer Wild Duck Cluster, M11, to the north-east.
++M28
+1987 年這裡找到一顆毫秒脈衝星，是第一顆在球狀星團裡發現的毫秒脈衝星。
+In 1987 a millisecond pulsar turned up here, the first ever found in a globular cluster.
++M29
+幾顆主要的星圍成像冷卻塔的形狀，所以有人叫它冷卻塔星團。
+Its main stars outline a shape like a power-station cooling tower, so some call it the Cooling Tower Cluster.
++M30
+梅西耶在 1764 年說它是沒有星的圓形星雲，現在它也被叫做水母星團。
+Messier described it in 1764 as a circular nebula without a star; today it is also called the Jellyfish Cluster.
++M32
+勒讓蒂在 1749 年發現它，它是仙女座星系的衛星星系，兩者在同一個視野裡。
+Guillaume Le Gentil found it in 1749. It is a satellite of the Andromeda Galaxy and shares the same field of view.
++M34
+霍迪爾納很可能在 1654 年以前就看過它，比梅西耶早了一百多年。
+Giovanni Battista Hodierna probably saw it before 1654, more than a hundred years ahead of Messier.
++M35
+它在天上幾乎和滿月一樣大，1745 年左右德塞索和稍後的貝維斯各自發現了它。
+It covers almost as much sky as the full Moon. De Chéseaux around 1745 and John Bevis soon after found it independently.
++M36
+霍迪爾納在 1654 年以前把它記成一塊雲氣，1749 年勒讓蒂又重新發現它。
+Hodierna noted it as a nebulous patch before 1654, and Le Gentil rediscovered it in 1749.
++M37
+勒讓蒂在 1749 年找到旁邊的 M36 和 M38，偏偏漏掉了這個最豐富的星團。
+Le Gentil found nearby M36 and M38 in 1749 but missed this one, the richest of the three.
++M38
+幾排星向外伸出，看起來像海星，所以又叫海星星團。
+Rows of stars reach outward like arms, which is why it is also called the Starfish Cluster.
++M39
+勒讓蒂在 1749 年發現它；它的星排成三角形，所以也叫金字塔星團。
+Le Gentil discovered it in 1749. Its stars form a triangle, so it is also called the Pyramid Cluster.
++M41
+亞里斯多德在公元前 325 年左右可能就看過它，但紀錄是否指它還不能確定。
+Aristotle may have seen it around 325 BC, though it is not certain that his note refers to this cluster.
++M43
+它以法國科學家德梅蘭命名，他在 1731 年以前就注意到大星雲旁邊還有這一小塊光。
+It is named after Jean-Jacques de Mairan, who noticed this small patch beside the great nebula before 1731.
++M46
+星團裡看似有一個行星狀星雲 NGC 2438，其實兩者運動速度不同，很可能只是剛好在同一方向。
+The planetary nebula NGC 2438 seems to sit inside, but it moves at a different speed and is probably just in the same direction.
++M47
+梅西耶記錄它的位置時弄錯了，後人很久都找不到，直到 20 世紀才確認他看的是這個星團。
+Messier wrote down the wrong position, and it counted as missing until the 20th century, when this cluster was identified as the one he saw.
++M48
+梅西耶給的位置上什麼都沒有，後來才推斷他看到的是這個星團，因此發現者有時算作卡羅琳·赫歇爾。
+Nothing lies at the position Messier gave. Because of that error, the discovery is sometimes credited to Caroline Herschel.
++M49
+它是室女座星系團裡第一個被發現的星系，梅西耶在 1777 年找到它。
+It was the first galaxy of the Virgo Cluster to be discovered, by Messier in 1777.
++M50
+梅西耶在 1772 年觀測比拉彗星時發現它，不過卡西尼可能在 1711 年以前就看過。
+Messier found it in 1772 while observing Biela's Comet, but Cassini may have seen it before 1711.
++M52
+梅西耶在 1774 年發現它，它和氣泡星雲 NGC 7635 在天上靠得很近。
+Messier discovered it in 1774. In the sky it lies close to the Bubble Nebula, NGC 7635.
++M53
+波德在 1775 年發現它；它離我們和離銀河系中心的距離差不多，都約六萬光年。
+Johann Bode discovered it in 1775. It is about as far from us as from the centre of the galaxy, roughly 60,000 light-years.
++M54
+1994 年天文學家發現它很可能屬於人馬座矮橢圓星系，也就是說梅西耶早就看到了另一個星系的星團。
+In 1994 astronomers found that it probably belongs to the Sagittarius dwarf galaxy, so Messier had been looking at another galaxy's cluster.
++M55
+拉卡伊在南非發現它；它在巴黎的地平線上很低，梅西耶從 1754 年找到 1778 年才看到。
+Lacaille found it from South Africa. It stays so low from Paris that Messier, who first tried in 1754, only succeeded in 1778.
++M56
+它可能是銀河系併吞一個矮星系時帶進來的，那個星系的核心也許就是半人馬座 ω。
+It may have arrived when the Milky Way swallowed a dwarf galaxy whose core could be today's Omega Centauri.
++M58
+1779 年的彗星正好經過這附近，梅西耶因此發現了它，也把它標在那顆彗星的路線圖上。
+The comet of 1779 passed close by, and Messier, who discovered this galaxy then, marked it on his chart of the comet.
++M59
+科勒在 1779 年 4 月看彗星時發現它和 M60，幾天後梅西耶也看到了。
+Johann Gottfried Koehler found it together with M60 in April 1779 while watching a comet; Messier saw them days later.
++M60
+它旁邊有一個 2013 年發現的超緻密矮星系 M60-UCD1，小小的範圍裡擠滿了星。
+Beside it is M60-UCD1, an ultracompact dwarf galaxy found in 2013 with a great many stars packed into a tiny space.
++M61
+奧里亞尼在 1779 年 5 月 5 日先發現它，比梅西耶早了六天。
+Barnaba Oriani discovered it on 5 May 1779, six days before Messier.
++M62
+梅西耶在 1771 年 6 月就看到它，卻要到八年後出版的星表裡才編為第 62 號。
+Messier first saw it in June 1771 but it only appeared as number 62 in the catalogue he published eight years later.
++M63
+19 世紀中葉羅斯伯爵看出它有螺旋結構，它是最早被認出螺旋的星系之一。
+In the mid-19th century Lord Rosse saw spiral structure in it, making it one of the first galaxies known to be spiral.
++M64
+皮戈特在 1779 年 3 月最先發現它，波德隔月也獨立找到；它又叫睡美人星系。
+Edward Pigott found it first in March 1779 and Bode independently a month later. It is also called the Sleeping Beauty Galaxy.
++M65
+史密斯在 19 世紀的書裡誤把它的發現歸給梅尚，其實發現者是梅西耶。
+William Henry Smyth's popular 19th-century guide wrongly credited its discovery to Méchain; it was Messier who found it.
++M66
+梅西耶在 1780 年 3 月 1 日發現它，形容它「很長、很暗」。
+Messier discovered it on 1 March 1780 and described it as very long and very faint.
++M67
+它是一個很老的疏散星團，約有四十億歲，比多數疏散星團老得多。
+It is a very old open cluster, around four billion years old, far older than most clusters of its kind.
++M68
+威廉·赫歇爾說它是「美麗的星團，星極多，擠得多半混在一起」。
+William Herschel called it a beautiful cluster, extremely rich, with most of its stars blended together.
++M69
+梅西耶當時在找拉卡伊記錄過的一個天體，以為找到的就是它，其實未必是同一個。
+Messier was looking for an object Lacaille had listed and believed this was it, though it is unclear whether Lacaille saw M69 at all.
++M70
+1995 年 7 月，著名的海爾－波普彗星就是在這個星團附近被發現的。
+In July 1995 the famous comet Hale–Bopp was discovered close to this cluster.
++M71
+它看起來很鬆散，長久以來被當成疏散星團，現在歸為球狀星團。
+It looks so loose that it was long taken for an open cluster; it is now classed as a globular.
++M72
+梅尚在 1780 年 8 月 29 日發現它，約翰·赫歇爾後來形容它是「一團圓形的星」。
+Pierre Méchain discovered it on 29 August 1780; John Herschel later called it a cluster of stars of a round figure.
++M73
+它其實只是四顆剛好排在一起的星；2002 年的光譜分析確認它們彼此無關。
+It is only four stars that happen to line up. A study of their spectra in 2002 settled that they are unrelated.
++M74
+梅尚在 1780 年發現它；它很暗，常被認為是梅西耶天體中最難看到的之一。
+Pierre Méchain discovered it in 1780. Its faint glow makes it one of the hardest Messier objects to see.
++M75
+它可能來自一個與銀河系合併的矮星系，那次合併的遺跡叫做「蓋亞香腸」。
+It probably came from a dwarf galaxy that merged with the Milky Way, a remnant nicknamed the Gaia Sausage.
++M76
+梅尚在 1780 年發現它，但直到 1918 年柯蒂斯才正式把它歸為行星狀星雲。
+Méchain found it in 1780, but it was only classed as a planetary nebula in 1918, by Heber Curtis.
++M77
+梅尚在 1780 年發現它時稱它為星雲；它其實是一個核心非常活躍的星系。
+Pierre Méchain called it a nebula when he found it in 1780. It is in fact a galaxy with a very active core.
++M78
+它是一個反射星雲，業餘天文愛好者叫它「鬼馬小精靈星雲」。
+Amateur astronomers have nicknamed this reflection nebula Casper the Friendly Ghost.
++M79
+它可能不是銀河系原本的成員，而是來自大犬座矮星系。
+It may not be native to the Milky Way but to the proposed Canis Major dwarf galaxy.
++M80
+它是銀河系最密的球狀星團之一，裡面有許多「藍掉隊星」，看起來比星團本身還年輕。
+One of the densest globular clusters in our galaxy, it holds many blue stragglers, stars that look younger than the cluster itself.
++M83
+拉卡伊在 1752 年 2 月從好望角發現了它。
+Lacaille discovered it from the Cape of Good Hope in February 1752.
++M84
+哈伯望遠鏡看到它中心的氣體快速旋轉，顯示那裡有一個超大質量黑洞。
+Hubble saw gas whirling rapidly at its centre, a sign of a supermassive black hole.
++M85
+它的外圍有殼層和波紋，可能是 40 到 70 億年前與另一個星系合併留下的。
+Its outskirts show shells and ripples, probably left by a merger with another galaxy four to seven billion years ago.
++M86
+它位在室女座星系團的中心一帶，和 M84 是馬卡良星系鏈最亮的兩個成員。
+It lies in the heart of the Virgo Cluster, and with M84 it is one of the two brightest galaxies in Markarian's Chain.
++M88
+梅西耶在 1781 年發現它，它是室女座星系團的成員，在后髮座方向。
+Messier discovered it in 1781. It belongs to the Virgo Cluster although it lies in Coma Berenices.
++M89
+梅西耶在 1781 年 3 月 18 日發現它，那天他一口氣記下了好幾個室女座星系團的星系。
+Messier discovered it on 18 March 1781, a night on which he recorded several galaxies of the Virgo Cluster.
++M90
+它是室女座星系團最大、最亮的螺旋星系之一，實際上比仙女座星系還亮。
+It is one of the largest and brightest spirals of the Virgo Cluster, truly brighter than the Andromeda Galaxy.
++M91
+它曾是「失蹤」的梅西耶天體，直到 1969 年業餘天文愛好者威廉斯才推斷它就是 NGC 4548。
+It was long a missing Messier object, until amateur William C. Williams worked out in 1969 that it is NGC 4548.
++M92
+波德在 1777 年 12 月先發現它，1781 年梅西耶在不知情下又發現了一次。
+Bode found it first in December 1777; Messier rediscovered it in 1781 without knowing.
++M93
+卡羅琳·赫歇爾在 1783 年獨立發現它，當時以為梅西耶還沒有收錄。
+Caroline Herschel discovered it independently in 1783, believing that Messier had not listed it.
++M94
+梅尚在 1781 年發現它，兩天後梅西耶就把它編進星表。
+Pierre Méchain discovered it in 1781, and Messier had it in his catalogue two days later.
++M95
+梅尚在 1781 年發現它，四天後梅西耶編入星表；2012 年這裡出現過一顆超新星。
+Méchain discovered it in 1781 and Messier listed it four days later. A supernova appeared here in 2012.
++M96
+1998 年 5 月維利在這裡發現一顆超新星，後來成為那一年最亮的一顆。
+In May 1998 Mirko Villi found a supernova here that became the brightest of that year.
++M97
+19 世紀羅斯伯爵的素描裡，兩個暗洞像貓頭鷹的眼睛，因此有了這個名字。
+In a 19th-century drawing by Lord Rosse, two dark holes look like the eyes of an owl, which gave it its name.
++M98
+多數遙遠星系正在離我們遠去，它卻朝我們靠近，所以光譜偏藍。
+Most distant galaxies are receding, but this one is moving towards us, so its light is shifted to the blue.
++M99
+羅斯伯爵在 1846 年看出它的螺旋形狀，當時認得出螺旋的星系還很少。
+Lord Rosse made out its spiral pattern in 1846, when very few galaxies were known to be spiral.
++M100
+它是最早被認出螺旋形狀的星系之一，早期只有 14 個的「螺旋星雲」名單裡就有它。
+It was among the first known spirals, included in an early list of just fourteen spiral nebulae.
++M101
+梅尚在 1781 年形容它「沒有星，很暗而且相當大」；在望遠鏡裡它確實又大又淡。
+Méchain described it in 1781 as a nebula without star, very obscure and pretty large, which is still a fair warning at the eyepiece.
++M102
+梅尚在 1783 年寫信說 M102 是重複記錄了 M101，所以它到底指哪個天體至今仍有爭議。
+In a 1783 letter Méchain said M102 was M101 recorded twice, so which object the number belongs to is still debated.
++M103
+它是梅西耶本人出版的星表裡最後一號；後面的 M104 到 M110 是後人補上的。
+It is the last number in the catalogue as Messier published it; M104 to M110 were added by others later.
++M105
+梅尚在 1781 年就發現它，但到 20 世紀霍格讀到他的信才把它補進星表。
+Méchain found it in 1781, but it joined the list only after Helen Sawyer Hogg read one of his letters in the 20th century.
++M106
+它的中心有超大質量黑洞，證據來自以無線電量到的、繞著核心旋轉的氣體盤。
+Radio measurements of a gas disc circling its core showed that a supermassive black hole sits at the centre.
++M107
+梅尚在 1782 年 4 月發現它，它是梅西耶星表裡編號最後的球狀星團。
+Pierre Méchain found it in April 1782. It is the last globular cluster in the Messier Catalogue.
++M108
+它幾乎側面對著我們，細長的樣子讓它得到「衝浪板星系」的暱稱。
+We see it almost edge-on, and its long thin shape earned it the nickname Surfboard Galaxy.
++M109
+梅尚在 1781 年發現它；1956 年這裡出現過一顆 Ia 型超新星。
+Pierre Méchain discovered it in 1781. A type Ia supernova appeared here in 1956.
++M110
+梅西耶早就把它畫在仙女座星系的圖上，卻沒有列進星表，原因至今不明。
+Messier drew it on his picture of the Andromeda Galaxy but never listed it, and nobody knows why.
++HYG8053
+國際天文聯合會在 2025 年替它定名 Dajiangjunbei，來自中國星官「天大將軍」。
+In 2025 the International Astronomical Union named it Dajiangjunbei, after the Chinese asterism of the Great General.
++HYG17809
+斯特魯維在 1942 年說它是「昴宿星團中最有趣的成員」，它的亮度和光譜會不時改變。
+Otto Struve in 1942 called it the most interesting member of the Pleiades; its light and spectrum change from time to time.
++HYG26386
+它的名字 Tianguan 來自中文的「天關」，2017 年成為正式星名；1054 年的超新星就出現在它旁邊。
+Its official name, Tianguan, is Chinese and was approved in 2017. The supernova of 1054 appeared right beside it.
++HYG32672
+1963 到 1978 年間它變亮了約五成，從 4.0 等升到 3.5 等。
+Between 1963 and 1978 it brightened by about half, from magnitude 4.0 to 3.5.
++HYG59016
+它屬於天蠍－半人馬 OB 星協，那是離太陽最近的一群一起誕生的大質量恆星。
+It belongs to the Scorpius–Centaurus association, the nearest group of massive stars born together.
++HYG78165
+1981 年航海家 2 號看著它被土星環遮住，藉星光的明滅量出環的細部結構。
+In 1981 Voyager 2 watched it pass behind Saturn's rings and used the flickering starlight to map their fine structure.
++HYG80327
+它轉得很快，拋出的氣體在周圍形成一個盤，連無線電波和紅外線都看得到。
+It spins fast and has thrown off a disc of gas that shows up in radio and infrared light too.
++HYG85530
+它是天壇座第二亮的星；發射線來自它高速自轉時拋出的氣體盤。
+It is the second-brightest star of Ara. Its bright lines come from a disc of gas thrown off by its rapid spin.
++HYG99723
+1600 年 8 月 18 日地圖師布勞發現它突然出現；拜耳星圖給它的代號 P 一直沿用到現在。
+The globe-maker Willem Blaeu saw it appear on 18 August 1600. Bayer's atlas labelled it P, and the name has stuck.
++HYG103300
+天文學家從 1916 年就注意到它的光譜一直在變，1973 到 1975 年間還兩度出現殼層星的樣子。
+Its spectrum has been seen to change since 1916, and between 1973 and 1975 it twice turned into a shell star for a while.
++HYG104800
+它的代號是希臘字母 υ，光譜裡的發射線來自圍繞它的氣體盤，強弱會隨年月改變。
+Known only by its Greek letter υ, it shows bright lines from a surrounding disc of gas that strengthen and fade over the years.
++HYG108528
+它的中文名是蓋屋一，傳統星名 Kae Uh 就是「蓋屋」的音譯。
+Its traditional name Kae Uh is a rendering of the Chinese Gài Wū, the roof builders.
++HYG116878
+它在雙魚座西側的小環附近，是少數肉眼就看得到的碳星。
+It lies by the Circlet at the western end of Pisces and is one of the few carbon stars visible to the naked eye.
++HYG14894
+波德在 1801 年的星圖上曾把它標為時鐘座 σ，這個代號現在已經不用了。
+Johann Bode's 1801 atlas labelled it Sigma Horologii, a name no longer used.
++HYG31499
+愛爾蘭天文學家伯明罕在 1871 到 1875 年間觀測，發現它會變光。
+The Irish astronomer John Birmingham watched it from 1871 to 1875 and noticed that its light varies.
++HYG43687
+伯明罕在 1871 年懷疑它會變光，到 1895 年才由埃斯平確認。
+John Birmingham suspected in 1871 that it varies; Thomas Espin confirmed it in 1895.
++HYG51860
+古爾德在 1871 年發現它會變光，後來它列入安妮·坎農 1907 年的變星表。
+Benjamin Gould found in 1871 that it varies, and it was listed in Annie Jump Cannon's 1907 catalogue of variable stars.
++HYG51672
+它外面包著兩層塵埃殼，分別是約一萬年前和一萬四千年前拋出的。
+Two shells of dust surround it, thrown off about 10,000 and 14,000 years ago.
++HYG52426
+變星代號從 R 用到 Z，不夠才改用兩個字母，所以看到 VY 就知道它是較晚編號的變星。
+Variable stars are lettered R to Z first, then with two letters, so a name like VY shows it was catalogued later.
++HYG62030
+賽基稱讚它的光譜「superba」（華麗），1876 年伯明罕就以此替它取名 La Superba。
+Angelo Secchi called its spectrum superba, and in 1876 John Birmingham turned that into its name, La Superba.
++HYG106786
+變星的字母組合只有 334 種，用完後就改成 V 加數字；V460 代表它是天鵝座第 460 顆定名的變星。
+Letters give only 334 variable-star names per constellation, then V and a number follow; this is the 460th named in Cygnus.
++HYG104994
+變星從字母 R 開始編號，所以 T 代表它是印第安座第三顆定名的變星。
+Variable-star letters start at R, so T marks it as the third variable named in Indus.
++WR6
+羅斯在 1961 年宣布它的亮度會變；它是天上最亮的十顆沃夫－瑞葉星之一。
+L. W. Ross announced in 1961 that its light varies. It is one of the ten brightest Wolf–Rayet stars in the sky.
++HYG39840
+它常被叫做 Regor，但這不是正式星名，因此它是沒有正式名字的星裡最亮的一顆。
+It is often called Regor, but that is not official, which makes it the brightest star without an approved name.
++HYG52157
+它是已知質量最大的恆星之一；兩顆星的恆星風互相碰撞，發出 X 射線。
+It is one of the most massive stars known. Winds from the two stars collide and give off X-rays.
++HYG63891
+它是天上第二亮的沃夫－瑞葉星；拉卡伊在 1756 年給了它 θ 這個代號。
+It is the second-brightest Wolf–Rayet star in the sky. Lacaille gave it the letter Theta in 1756.
++HYG82292
+1968 年兩位天文學家發現它會變光，1981 年它得到變星代號 V919 Sco。
+Two astronomers reported in 1968 that its light varies, and in 1981 it became V919 Scorpii.
++WR134
+1867 年沃夫和瑞葉在天鵝座找到三顆光譜滿是發射線的星，它就是其中一顆。
+In 1867 Charles Wolf and Georges Rayet found three stars in Cygnus with spectra full of bright lines, and this is one of them.
++WR137
+它是 1867 年最早發現的三顆沃夫－瑞葉星之一；韋伯望遠鏡在它周圍看到十圈塵埃環。
+It is one of the first three Wolf–Rayet stars, found in 1867. The Webb telescope has resolved ten rings of dust around it.
++WR140
+兩顆星每次靠近就會拋出一圈塵埃，層層外推，像樹的年輪。
+Each time its two stars swing close they puff out a ring of dust, and the shells spread outward like tree rings.
++HYG5436
+旁邊的小星系 NGC 404 常被它的光淹沒，所以有「奎宿九的鬼影」這個外號。
+The small galaxy NGC 404 hides in its glare and is nicknamed Mirach's Ghost.
++HYG60893
+它是離太陽最近的 M 型紅巨星，也是南十字的頂端。
+It is the nearest red giant of type M and marks the top of the Southern Cross.
++HYG106916
+它的正式名字是石榴石星，因為威廉·赫歇爾形容它的顏色是很深的石榴紅。
+Its official name is the Garnet Star; William Herschel had described its colour as a fine deep garnet.
++HYG113521
+施密特在 1847 年發現它會變光；它是飛馬座大四邊形的一角。
+Johann Schmidt found in 1847 that its light varies. It marks one corner of the Great Square of Pegasus.
++HYG39318
+它的表面約四萬度，是肉眼看得到的星裡最熱、最亮的之一。
+With a surface near 40,000 degrees, it is one of the hottest and most luminous stars visible to the naked eye.
++HYG81130
+它是離太陽最近的 O 型星，正高速穿過星際氣體，在前方推出一道弓形的波。
+The nearest O-type star to the Sun, it races through interstellar gas and pushes up a bow-shaped wave ahead of it.
++HYG26176
+它是獵戶寶劍上最亮的一顆，就在大星雲的正南方。
+It is the brightest star of Orion's Sword, just south of the great nebula.
++HYG111489
+它是光譜分類的標準星之一：其他 O 型星就是拿來和它比對的。
+It is a standard star of spectral classification, one that other O-type stars are compared with.
++HYG65269
+古代蘇美人稱這裡為「種子犁溝」；喜帕恰斯比對它的舊位置，發現了歲差。
+The Sumerians called this spot the Seed-Furrow. Comparing its older positions helped Hipparchus discover precession.
++HYG49528
+它自轉極快，被甩成扁球形。
+It spins so fast that it is flattened like a squashed ball.
++HYG7574
+它自轉得非常快，是已知形狀最扁的恆星之一；它也是最亮的十顆星裡最藍的一顆。
+Its very fast spin makes it one of the flattest stars known. It is also the bluest of the ten brightest stars.
++HYG68483
+它的正式名字是 Hadar；它和南門二一起指向南十字，是南天認方向的好幫手。
+Officially named Hadar, it forms with Alpha Centauri the pair of Pointers that lead to the Southern Cross.
++HYG90979
+1850 年 7 月 17 日，它成為太陽以外第一顆被拍下照片的恆星。
+On 17 July 1850 it became the first star other than the Sun to be photographed.
++HYG32263
+1862 年 1 月 31 日，克拉克測試新望遠鏡時，意外看到它旁邊暗淡的白矮星伴星。
+On 31 January 1862 Alvan Graham Clark, testing a new telescope, was the first to see its faint white dwarf companion.
++HYG97338
+1983 年日本科學家朝它發出無線電訊號，希望那裡有外星生命收到。
+In 1983 Japanese scientists sent a radio message towards Altair in the hope that someone there might receive it.
++HYG101767
+它離我們約兩千光年，卻仍是一等星，表示它本身極為明亮。
+It lies some 2,000 light-years away and is still a first-magnitude star, so its true brightness is enormous.
++HYG113008
+它周圍有一圈塵埃盤；韋伯望遠鏡看出裡面不只一道環帶。
+A disc of dust surrounds it, and images from the Webb telescope show more than one belt.
++HYG76035
+它是北冕座最亮的星，中文名貫索四，古人把這串星看成牢獄。
+It is the jewel of the Northern Crown. In Chinese tradition the same curve of stars is a prison.
++HYG30365
+1964 年水手 4 號飛往火星時，用它來校準方向，這是太空船第一次靠恆星定向。
+In 1964 Mariner 4 steadied itself on this star on the way to Mars, the first time a star had been used that way.
++HYG37173
+它有一顆很暗的白矮星伴星，兩顆星每 40.84 年互繞一圈。
+A faint white dwarf keeps it company; the two circle each other every 40.84 years.
++HYG15824
+它在一個星團的中間，用雙筒望遠鏡看，周圍會冒出一大群星。
+It sits in the middle of a star cluster; point binoculars at it and a crowd of stars appears around it.
++HYG744
+它的舊名在阿拉伯文裡指「染色的手」，那隻手從昴宿星團一路伸到仙后座。
+Its name goes back to an Arabic figure whose stained hand reached from the Pleiades all the way to Cassiopeia.
++HYG24549
+1899 年由光譜發現它是兩顆星，1919 年用干涉儀分開，因此被稱為「干涉儀專家的朋友」。
+Its spectrum showed in 1899 that it is double, and an interferometer split it in 1919. It is known as the interferometrist's friend.
++HYG67711
+從 1943 年起，它的光譜就是分類用的標準之一，其他恆星拿來和它比對。
+Since 1943 its spectrum has been one of the fixed standards by which other stars are classified.
++HYG61166
+Kraz 這個名字出現在 1951 年的捷克星圖上，但它的由來和意思至今沒人知道。
+The name Kraz appeared in a Czech star atlas of 1951, and nobody knows where it came from or what it means.
++HYG80089
+它的代號是 η，亮度卻排天龍座第二，說明希臘字母不一定照亮度排列。
+Its letter is Eta, yet it is the second-brightest star of Draco; the Greek letters do not always follow brightness.
++HYG108728
+它的名字來自阿拉伯文「國王的幸運星」，為什麼這樣叫已經失傳了。
+Its name comes from Arabic for the lucky star of the king; the reason has been lost.
++HYG69451
+它的名字在希臘文裡是「守護熊的人」；大白天用望遠鏡也曾有人看到它。
+Its name is Greek for Guardian of the Bear. It has even been seen through a telescope in full daylight.
++HYG21368
+哈雷比對它和天狼星、大角星的古今位置，發現恆星其實會慢慢移動。
+Comparing ancient and modern positions of this star, Sirius and Arcturus showed Halley that the stars slowly move.
++HYG37718
+它距離約 34 光年，是離太陽最近的巨星，而且有一顆行星繞著它。
+At 34 light-years it is the nearest giant star to the Sun, and it has a planet.
++HYG3172
+Schedar 這個名字最早見於 13 世紀的《阿方索星表》。
+The name Schedar is first found in the Alfonsine tables of the 13th century.
++HYG87561
+1728 年布拉德雷想量它的視差沒有成功，卻發現了光行差，證明地球確實在繞太陽跑。
+In 1728 James Bradley failed to measure its parallax but discovered the aberration of light, proof that the Earth moves around the Sun.
++HYG46259
+它的名字在阿拉伯文裡是「孤單的那一個」，因為周圍沒有其他亮星。
+Its name is Arabic for the solitary one, as there are no other bright stars near it.
++NGC0188
+它約有 68 億歲，是已知最老的疏散星團之一，因為遠離銀河盤面才沒有被拉散。
+At about 6.8 billion years it is one of the oldest open clusters known, kept intact by lying far from the plane of the galaxy.
++NGC0040
+威廉·赫歇爾在 1788 年 11 月 25 日發現它；中央的星正在變成白矮星。
+William Herschel discovered it on 25 November 1788. The star at its centre is on its way to becoming a white dwarf.
++NGC7023
+天文學家在這裡找到球形的碳六十分子，是星際空間裡確認到的最大分子之一。
+Ball-shaped carbon-60 molecules were found here, among the largest molecules detected in space.
++IC0342
+它被銀河的塵埃擋住，所以叫隱藏星系，直到 1892 年才被發現。
+Dust in our own Milky Way veils it, hence its nickname, the Hidden Galaxy. It was only discovered in 1892.
++NGC6543
+1864 年哈金斯對它做光譜分析，第一次證明行星狀星雲是氣體，不是一堆星。
+In 1864 William Huggins turned a spectroscope on it and showed for the first time that a planetary nebula is gas, not stars.
++NGC7635
+威廉·赫歇爾在 1787 年發現它；中間的「氣泡」是一顆大質量恆星的風吹出來的。
+William Herschel discovered it in 1787. The bubble is blown by the wind of one massive star.
++NGC6946
+一百多年來這裡出現過約十顆超新星，煙火星系的名字就是這樣來的。
+About ten supernovae have been seen here in little over a century, which is why it is called the Fireworks Galaxy.
++IC5146
+它位在一條長長的暗星雲末端，看起來像繭掛在黑色的絲線上。
+It sits at the end of a long dark cloud, like a cocoon hanging on a black thread.
++NGC7000
+1890 年沃夫在長時間曝光的照片裡看出它像北美洲，於是取了這個名字。
+In 1890 Max Wolf noticed on a long-exposure photograph that it looks like North America, and the name stayed.
++NGC6888
+中央的沃夫－瑞葉星吹出快速的風，撞上它約 25 萬年前拋出的氣體，才照出這個弧形。
+Fast wind from the star at its centre is ramming gas that the same star shed about 250,000 years ago, lighting up the arc.
++NGC6960
+威廉·赫歇爾在 1784 年 9 月 5 日發現它；它是一顆爆炸恆星留下的殘骸。
+William Herschel discovered it on 5 September 1784. It is the wreckage of an exploded star.
++NGC6992
+面紗星雲的另一部分是弗萊明在 1904 年從照片上發現的，但當時功勞記在台長皮克林名下。
+Another part of the Veil was found on photographs by Williamina Fleming in 1904, but the credit went to her director, Pickering.
++NGC6826
+直視它時星雲會消失，移開視線又出現，好像在眨眼，所以叫眨眼星雲。
+Stare at it and the nebula vanishes; look slightly aside and it returns. That is why it is called the Blinking Planetary.
++NGC6882
+NGC 6882 和 6885 兩個編號幾乎疊在一起，它們是不是同一個星團，星表說法不一。
+Two entries, NGC 6882 and NGC 6885, lie almost on top of each other, and catalogues disagree on whether they are one cluster.
++NGC6934
+威廉·赫歇爾在 1785 年 9 月 24 日發現它；團裡已找到 79 顆天琴座 RR 型變星。
+William Herschel discovered it on 24 September 1785. It holds 79 known RR Lyrae variables.
++NGC7006
+它離我們約 135,000 光年，是太陽到銀河系中心距離的五倍。
+It is about 135,000 light-years away, five times the distance from the Sun to the centre of the galaxy.
++NGC7009
+1782 年 9 月 7 日赫歇爾在自家花園用自製望遠鏡發現它，是他巡天最早的成果之一。
+Herschel found it on 7 September 1782 from his garden with a telescope he had built, one of the first finds of his survey.
++NGC7293
+它是第一個被發現內部有「彗星結」的行星狀星雲，那些氣體團拖著尾巴，像許多小彗星。
+It was the first planetary nebula found to contain cometary knots, clumps of gas with tails like tiny comets.
++NGC7243
+威廉·赫歇爾在 1788 年 9 月 26 日發現它。
+William Herschel discovered it on 26 September 1788.
++NGC7331
+旁邊有幾個小星系看似同伴，其實那些星系遠得多，只是剛好在同一方向。
+Several small galaxies seem to keep it company, but they lie far behind and only share the same direction.
++NGC7479
+在無線電波裡，它的旋臂彎的方向和可見光相反，這非常少見。
+Seen in radio waves its arms open the opposite way from those in visible light, which is very unusual.
++NGC7662
+威廉·赫歇爾在 1784 年 10 月 6 日發現它；老星表形容它「非常亮、圓、藍色」。
+William Herschel discovered it on 6 October 1784. The old catalogue calls it very bright, round and blue.
++NGC7814
+它側面對著我們，中間有一道塵埃帶，很像縮小版的草帽星系，所以叫「小草帽」。
+Edge-on with a lane of dust, it looks like a smaller M104 and is sometimes called the Little Sombrero.
++NGC0147
+1944 年巴德用 2.5 公尺望遠鏡把它分解成一顆顆星，確認它是我們本星系群的成員。
+In 1944 Walter Baade resolved it into stars with the 100-inch telescope and confirmed that it belongs to our Local Group.
++NGC0185
+威廉·赫歇爾在 1787 年發現它；它和旁邊的 NGC 147 都是仙女座星系的衛星星系。
+William Herschel discovered it in 1787. Like its neighbour NGC 147, it is a companion of the Andromeda Galaxy.
++NGC0891
+1974 年的電影《黑星球》和佛羅斯的同年專輯，都有曲名用了 NGC 891。
+It gave its name to music in the 1974 film Dark Star and to a track on Edgar Froese's album of the same year.
++NGC0457
+兩顆亮星像一對眼睛，旁邊的星像張開的翅膀，所以叫貓頭鷹星團，也有人說像外星人 E.T.。
+Two bright stars look like eyes and the others like outstretched wings, so it is called the Owl Cluster, or the E.T. Cluster.
++NGC0559
+作家歐米拉叫它「幽靈高腳杯」，說它像一只快要消失的寶石酒杯。
+The writer Stephen O'Meara named it Ghost's Goblet, after a jewelled cup that seems about to vanish.
++NGC0663
+它有約 24 顆快速自轉的 Be 星，數量特別多，因此常被天文學家研究。
+Astronomers study it for its unusually many Be stars, fast spinners of which about 24 are known here.
++NGC0869
+古希臘的喜帕恰斯就記下了這對星團，當時看起來只是一塊模糊的光。
+Hipparchus already recorded this pair in antiquity, when it was only a hazy patch of light.
++NGC0884
+它的代號 χ 來自拜耳 1603 年的星圖，與西邊的 h 合稱英仙座雙重星團。
+Its letter Chi goes back to Bayer's atlas of 1603; with h Persei to the west it forms the Double Cluster.
++C014
+古代就有人記錄這塊光，但直到威廉·赫歇爾才認出它是兩個星團。
+Known since antiquity as one patch of light, it was first recognised as two clusters by William Herschel.
++NGC0752
+卡羅琳·赫歇爾在 1783 年發現它，三年後由哥哥威廉編入星表。
+Caroline Herschel discovered it in 1783, and her brother William catalogued it three years later.
++NGC1499
+巴納德在 1884 年發現它；它的輪廓很像美國加州的地圖。
+E. E. Barnard discovered it in 1884. Its outline resembles the state of California.
++NGC1275
+它其實是兩個星系：前面的一個正以每秒約 3,000 公里衝向後面的大星系。
+It is really two galaxies: one in front is falling towards the giant behind it at about 3,000 km per second.
++IC0405
+照亮它的御夫座 AE 是一顆「逃跑星」，可能是從獵戶座大星雲一帶被拋出來的。
+AE Aurigae, the star that lights it, is a runaway thought to have been thrown out of the Orion region.
++C041
+古英格蘭人叫它「四月雨星」；它也是第一個在成員星旁找到行星的疏散星團。
+In England they were the April Rainers. The first planet found in any open cluster circles one of its stars.
++NGC1981
+約翰·赫歇爾在 1827 年 1 月 4 日發現它；它在獵戶寶劍的最上端。
+John Herschel discovered it on 4 January 1827. It marks the top of Orion's Sword.
++NGC2169
+它的星排成數字「37」的樣子，所以又叫 37 星團。
+Its stars spell out the number 37, so it is known as the 37 Cluster.
++NGC2238
+有些照片裡它像人的頭骨，因此也有「骷髏星雲」的稱呼。
+On some photographs it resembles a human skull, so it is sometimes called the Skull Nebula.
++NGC2239
+團裡最亮的麒麟座 12 其實是前景星，剛好擋在同一方向，不屬於這個星團。
+Its brightest star, 12 Monocerotis, is not a member at all but a nearer star in the same direction.
++NGC2261
+1949 年 1 月 26 日，哈伯用帕洛馬 5 公尺望遠鏡拍的第一張照片就是它。
+On 26 January 1949 Edwin Hubble chose it for the first official photograph with the 200-inch telescope at Palomar.
++NGC2264
+亮星排成聖誕樹的形狀，樹頂那一端就是錐狀星雲。
+Its bright stars outline a Christmas tree, with the dark Cone Nebula at the tip.
++NGC2281
+威廉·赫歇爾在 1788 年 3 月 4 日發現它；它又叫心碎星團。
+William Herschel discovered it on 4 March 1788. It is also called the Broken Heart Cluster.
++NGC2301
+威廉·赫歇爾在 1786 年發現它；團中最亮的橘色星可能只是剛好在前面。
+William Herschel discovered it in 1786. The orange star that outshines the rest may only be in the foreground.
++NGC2360
+1783 年 2 月 26 日卡羅琳·赫歇爾發現它，寫下「美麗的星團」，所以也叫卡羅琳星團。
+Caroline Herschel discovered it on 26 February 1783 and noted a beautiful cluster; it now carries her name.
++NGC2362
+它圍著亮星大犬座 τ，史密斯形容是「明亮的白星被許多小星圍繞」。
+It surrounds the star Tau Canis Majoris; Smyth described a bright white star ringed by a rich gathering of tiny companions.
++NGC2392
+威廉·赫歇爾在 1787 年 1 月發現它；它看起來像一張臉，外面圍著毛皮帽。
+William Herschel discovered it in January 1787. It looks like a face inside a fur-lined hood.
++NGC2403
+它是本星系群以外第一個找到造父變星的星系，天文學家靠這種星來量距離。
+It was the first galaxy beyond the Local Group in which Cepheids, the stars used to measure distances, were found.
++NGC2419
+它有「星系際流浪者」的外號，因為早期誤以為它不受銀河系束縛。
+It is nicknamed the Intergalactic Wanderer because it was once wrongly thought not to orbit the Milky Way.
++NGC2775
+威廉·赫歇爾在 1783 年 12 月 19 日發現它；它中間光滑，外圍卻是一圈細碎的旋臂。
+William Herschel discovered it on 19 December 1783. Its smooth centre is wrapped in a ring of fine, broken arms.
++IC1613
+沃夫在 1906 年發現它；它是本星系群的小星系，正朝我們靠近。
+Max Wolf discovered it in 1906. It is a small galaxy of the Local Group and is moving towards us.
++NGC0246
+它是第一個發現中心有三顆星組成系統的行星狀星雲，第三顆在 2014 年找到。
+It was the first planetary nebula found to have a triple star at its centre; the third star was found in 2014.
++NGC0247
+伯比奇夫婦在 1963 年指出它的東北邊有一串五個遙遠的背景星系。
+In 1963 Geoffrey and Margaret Burbidge described a string of five distant galaxies just north-east of it.
++NGC0055
+鄧洛普在 1826 年 7 月 7 日發現它；它可能位在銀河系和玉夫座星系群之間。
+James Dunlop discovered it on 7 July 1826. It probably lies between the Milky Way and the Sculptor Group.
++NGC0253
+卡羅琳·赫歇爾在 1783 年例行搜尋彗星時發現了它。
+Caroline Herschel discovered it in 1783 on one of her regular searches for comets.
++NGC0300
+鄧洛普在 1826 年 8 月 5 日發現它，不到一個月前他才找到鄰近的 NGC 55。
+James Dunlop discovered it on 5 August 1826, less than a month after finding its neighbour NGC 55.
++NGC1097
+它中心的黑洞約有 1.4 億個太陽重，旁邊的小星系正和它互相拉扯。
+Its central black hole weighs as much as 140 million Suns, and it is locked in a tug of war with a small companion galaxy.
++NGC1261
+鄧洛普在 1826 年發現它；團裡至今找到 22 顆天琴座 RR 型變星。
+James Dunlop discovered it in 1826. Twenty-two RR Lyrae variables are known in it.
++NGC1851
+它可能是兩個星團合併而成，不過這個說法還沒有定論。
+It may have formed when two clusters merged, though that idea is not settled.
++ESO056-115
+1987 年 2 月這裡出現肉眼可見的超新星 1987A，是近四百年來離我們最近的一次。
+Supernova 1987A appeared here in February 1987, the nearest seen in almost four centuries.
++NGC0292
+勒維特研究這裡的造父變星，發現光變週期越長的越亮，從此有了量星系距離的方法。
+Studying its Cepheids, Henrietta Leavitt found that slower ones are brighter, which gave astronomers a way to measure distances to galaxies.
++NGC0104
+它太偏南，歐洲人到 1750 年代才由拉卡伊從南非認出它不是一顆星。
+It lies so far south that Europeans only learned it was no ordinary star in the 1750s, when Lacaille observed it from South Africa.
++NGC0362
+它看似緊鄰小麥哲倫雲，其實只是剛好在前面，兩者完全沒有關係。
+It seems to sit next to the Small Magellanic Cloud but is merely in front of it; the two are unrelated.
++NGC2070
+中心的 R136 是已知能量最強的星團之一，整個蜘蛛星雲主要就是靠它照亮。
+At its heart R136, one of the most energetic clusters known, provides most of the light of the Tarantula Nebula.
++NGC2477
+拉卡伊在 1751 年發現它；它幾乎和滿月一樣大，星多得像球狀星團。
+Lacaille discovered it in 1751. Nearly as large as the full Moon, it is so rich that it resembles a globular cluster.
++NGC2506
+威廉·赫歇爾在 1791 年發現它；它在背對銀河系中心的方向。
+William Herschel discovered it in 1791. It lies in the direction away from the centre of the galaxy.
++NGC2516
+拉卡伊在 1751 到 1752 年間發現它，因為像鬼宿星團，又叫南天蜂巢。
+Lacaille discovered it in 1751–1752. It looks so much like M44 that it is called the Southern Beehive.
++NGC2867
+約翰·赫歇爾在 1834 年 4 月 1 日看到它，以為發現了新行星，隔天發現它沒動才知道不是。
+John Herschel thought he had found a new planet on 1 April 1834; the next night it had not moved.
++IC2391
+波斯天文學家蘇菲早在 10 世紀就把它記為「雲霧狀的星」。
+The Persian astronomer al-Sufi described it as a nebulous star in the 10th century.
++NGC3132
+2022 年 7 月 12 日，韋伯望遠鏡公布的第一批科學影像就有它。
+It was one of five targets in the first science images released from the Webb telescope on 12 July 2022.
++NGC3201
+鄧洛普在 1826 年 5 月 28 日發現它；這裡找到一顆不發光、只靠引力現形的黑洞。
+James Dunlop discovered it on 28 May 1826. A quiet black hole, given away only by its gravity, has been found inside.
++NGC3372
+拉卡伊在 1752 年 1 月 25 日從好望角發現它；裡面的船底座 η 曾是全天第二亮的星。
+Lacaille discovered it on 25 January 1752. The star Eta Carinae inside it was once the second brightest in the sky.
++NGC3532
+1990 年 5 月 20 日，它成為哈伯太空望遠鏡拍攝的第一個目標。
+On 20 May 1990 it became the first target ever observed by the Hubble Space Telescope.
++IC2602
+拉卡伊在 1751 年 3 月 3 日發現它，並說它像北天的昴宿星團。
+Lacaille discovered it on 3 March 1751 and remarked how much it resembles the northern Pleiades.
++IC2944
+薩克雷在 1950 年發現這裡有一群小黑雲，現在就叫薩克雷雲球。
+In 1950 David Thackeray discovered a group of small dark clouds here, now called Thackeray's Globules.
++NGC3766
+拉卡伊在 1751 到 1752 年間發現它；天文學家在這裡找到 36 顆一種少見的變星。
+Lacaille discovered it in 1751–1752. Astronomers have found 36 variable stars of an unusual new type here.
++NGC3195
+約翰·赫歇爾在 1835 年發現它，它是離南天極很近的行星狀星雲。
+John Herschel discovered it in 1835, a planetary nebula close to the south celestial pole.
++NGC4372
+它旁邊有一條三度長的暗星雲，像一道黑色塗鴉，英文暱稱是 Dark Doodad。
+Beside it runs a three-degree streak of dark nebula nicknamed the Dark Doodad.
++NGC4833
+拉卡伊在南非觀測期間發現它，後來鄧洛普和約翰·赫歇爾才看出裡面的星。
+Lacaille found it during his stay in South Africa; Dunlop and John Herschel were later able to resolve its stars.
++NGC4609
+鄧洛普在 1826 年 5 月 12 日發現它；它就在煤袋星雲的方向，但比煤袋遠得多。
+James Dunlop discovered it on 12 May 1826. It appears in the Coalsack but lies far behind it.
++C099
+1499 年平松留下歐洲人最早的紀錄；維斯普奇則叫它「暗老人星」。
+Vicente Yáñez Pinzón gave the first European report of it in 1499; Amerigo Vespucci called it the dark Canopus.
++NGC4755
+約翰·赫歇爾說它像「一件華美的珠寶」，寶盒星團因此得名。
+John Herschel likened it to a superb piece of fancy jewellery, and it became the Jewel Box.
++NGC4945
+鄧洛普在 1826 年發現它；2023 年天文學家在它中心附近發現一個還說不清是什麼的天體。
+James Dunlop discovered it in 1826. In 2023 astronomers found an object near its centre that they could not identify.
++NGC5128
+鄧洛普在 1826 年發現它；1986 年埃文斯在它的塵埃帶裡找到一顆超新星。
+James Dunlop discovered it from Australia in 1826. In 1986 Robert Evans found a supernova in its dust lane.
++NGC5139
+哈雷在 1677 年首先發現它不是一顆星；它是銀河系最大的球狀星團。
+Edmond Halley noticed in 1677 that it is not a star. It is the largest globular cluster in the Milky Way.
++NGC5286
+它可能來自一個被銀河系併吞的矮星系，那次合併的遺跡叫「蓋亞香腸」。
+It probably came with a dwarf galaxy swallowed by the Milky Way, whose remains are called the Gaia Sausage.
++NGC5694
+它離我們約 114,000 光年，將近 120 億歲，是銀河系裡最老的星團之一。
+About 114,000 light-years away and nearly 12 billion years old, it is among the oldest clusters of our galaxy.
++NGC5823
+鄧洛普在 1826 年發現它；它剛好跨在圓規座和豺狼座的交界上。
+James Dunlop discovered it in 1826. It straddles the border between Circinus and Lupus.
++NGC6025
+拉卡伊在 1751 年到好望角觀測時發現了它。
+Lacaille discovered it in 1751 during his expedition to the Cape of Good Hope.
++NGC6087
+中央的矩尺座 S 是造父變星，亮度約每十天起伏一次，也幫忙量出星團的距離。
+At its centre is S Normae, a Cepheid whose light rises and falls about every ten days and helps to fix the cluster's distance.
++NGC6101
+研究顯示裡面藏著的黑洞，比原先預期的多得多。
+Research suggests that it hides an unexpectedly large number of black holes.
++NGC6124
+拉卡伊在 1751 年從南非發現它；團裡看得到約 125 顆星。
+Lacaille discovered it from South Africa in 1751. About 125 of its stars can be seen.
++NGC6193
+它又叫火鳥星團；團裡的熱星照亮了旁邊的星雲 NGC 6188。
+Also called the Firebird Cluster, it holds hot stars that light up the neighbouring nebula NGC 6188.
++NGC6231
+霍迪爾納在 1654 年以前就看到它，後來哈雷、德塞索和拉卡伊又各自發現了一次。
+Hodierna saw it before 1654, and Halley, de Chéseaux and Lacaille each found it again on their own.
++NGC6302
+它中央的星非常熱，直到 2009 年哈伯換上新相機才第一次被看到。
+Its extremely hot central star stayed hidden until Hubble was given a new camera in 2009.
++NGC6352
+鄧洛普在 1826 年 5 月 14 日發現它；它約有 127 億歲。
+James Dunlop discovered it on 14 May 1826. It is about 12.7 billion years old.
++NGC6397
+它距離約 7,800 光年，和 M4 是離我們最近的兩個球狀星團。
+At about 7,800 light-years it is, with M4, one of the two nearest globular clusters.
++NGC6541
+1826 年 3 月卡恰托雷在西西里發現它，三個多月後鄧洛普又在澳洲獨立找到。
+Niccolò Cacciatore discovered it from Sicily in March 1826, and James Dunlop found it independently in July.
++NGC6729
+施密特在 1861 年發現它；它呈扇形，從變星南冕座 R 的位置張開。
+Johann Schmidt discovered it in 1861. It is fan-shaped, opening from the variable star R Coronae Australis.
++NGC6744
+鄧洛普在 1826 年 6 月 30 日發現它；它的樣子被認為和銀河系很像。
+James Dunlop discovered it on 30 June 1826. It is thought to look much like our own Milky Way.
++NGC6752
+哈伯望遠鏡拍它時，意外發現星團後面藏著一個沒人知道的小星系，取名 Bedin I。
+While photographing it, Hubble happened on an unknown dwarf galaxy far behind, now called Bedin I.
++NGC6822
+巴納德在 1884 年用一支只有 15 公分的折射鏡發現了它。
+E. E. Barnard discovered it in 1884 with a refractor of only six inches.
++C009
+洞穴星雲這個名字是帕特里克·摩爾取的，照片裡彎彎的亮光像洞口。
+Patrick Moore gave it the name Cave Nebula, for a curved glow on photographs that looks like the mouth of a cave.
++NGC4236
+威廉·赫歇爾在 1793 年 4 月發現它；它和 M81、M82 同屬一個星系群。
+William Herschel discovered it in April 1793. It belongs to the same group as M81 and M82.
++NGC4449
+威廉·赫歇爾在 1788 年 4 月 27 日發現它；它的樣子很像大麥哲倫雲。
+William Herschel discovered it on 27 April 1788. It resembles the Large Magellanic Cloud.
++NGC4244
+它幾乎正側面對著我們，細長得像一根針，又叫銀針星系。
+We see it almost exactly from the side, so thin that it is called the Silver Needle Galaxy.
++NGC5005
+威廉·赫歇爾在 1785 年 5 月 1 日發現它；1996 年這裡出現過一顆超新星。
+William Herschel discovered it on 1 May 1785. A supernova was seen here in 1996.
++NGC4631
+威廉·赫歇爾在 1787 年 3 月 20 日發現它；它的形狀像一條鯨魚，旁邊還有「小鯨」NGC 4627。
+William Herschel discovered it on 20 March 1787. It looks like a whale, with little NGC 4627 as its calf.
++NGC4889
+它的中心有已知最重的黑洞之一，估計約為 200 億個太陽。
+At its centre sits one of the heaviest black holes known, estimated at around 20 billion Suns.
++NGC4559
+這裡有一顆星反覆發出像超新星的爆發，從 2014 年起幾乎年年發生，卻沒有毀掉自己。
+One star in it keeps flaring up like a supernova, almost every year since 2014, without being destroyed.
++NGC4565
+威廉·赫歇爾在 1785 年 4 月 6 日發現它；它正側面對著我們，像一根針。
+William Herschel discovered it on 6 April 1785. Seen exactly edge-on, it looks like a needle.
++NGC3626
+威廉·赫歇爾在 1784 年 3 月 14 日發現它；它在星表裡有 NGC 3626 和 3632 兩個號碼。
+William Herschel discovered it on 14 March 1784. It carries two numbers, NGC 3626 and NGC 3632.
++NGC5248
+威廉·赫歇爾在 1784 年 4 月 15 日發現它；它的中心有一圈正在大量造星的環。
+William Herschel discovered it on 15 April 1784. A ring of vigorous star birth surrounds its centre.
++NGC4697
+威廉·赫歇爾在 1784 年 4 月 24 日發現它；它的中心有一個超大質量黑洞。
+William Herschel discovered it on 24 April 1784. A supermassive black hole lies at its centre.
++NGC3115
+1992 年天文學家宣布它中心有超大質量黑洞；這裡也首次清楚看到熱氣流向黑洞。
+A supermassive black hole was announced here in 1992, and it was the first where hot gas was clearly seen flowing in.
++NGC3242
+它的大小和形狀都像木星，但顏色慘淡，所以叫木魂星雲。
+Its shape recalls the disc of Jupiter in a paler light, so it became the Ghost of Jupiter.
++NGC4038
+它和 NGC 4039 正在相撞，兩條長長的「觸鬚」是被引力甩出去的恆星和氣體。
+It is colliding with NGC 4039; the two long antennae are stars and gas flung out by gravity.
++NGC4039
+天文學家模擬出這對星系的觸鬚，才弄清楚星系是怎麼相撞、合併的。
+By modelling the antennae of this pair, astronomers worked out how galaxies collide and merge.
++NGC6633
+德塞索在 1745 到 1746 年間發現它；它幾乎和滿月一樣大。
+De Chéseaux discovered it in 1745–1746. It is nearly as large as the full Moon.
++NGC6871
+它很年輕，成員不到 50 顆，多半是藍色和白色的星。
+It is young, with fewer than 50 members, most of them blue and white.
++IC4665
+德塞索在 1745 年發現它，但它太鬆散，梅西耶和赫歇爾都沒有收錄。
+De Chéseaux discovered it in 1745, but it is so loose that neither Messier nor William Herschel listed it.
++IC4756
+它亮得肉眼可見，卻到 20 世紀才被記錄；1922 年格拉夫獨立發現它，因此也叫格拉夫星團。
+Though visible to the naked eye it was missed until the 20th century; Kasimir Graff found it independently in 1922.

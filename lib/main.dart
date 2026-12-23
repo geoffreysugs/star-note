@@ -40,6 +40,7 @@ import 'features/notify/reminder_controller.dart';
 import 'features/notify/reminder_monitor.dart';
 import 'features/privacy/privacy_controller.dart';
 import 'features/settings/display_controller.dart';
+import 'features/settings/locale_controller.dart';
 import 'features/settings/screen_wake_controller.dart';
 import 'features/settings/update_controller.dart';
 import 'features/solar/solar_controller.dart';
@@ -103,6 +104,11 @@ Future<void> main() async {
   final ObservingPrefsController observingPrefs = ObservingPrefsController(
     store: userDb == null ? null : DatabasePreferenceStore(userDb),
   );
+  final LocaleController language = LocaleController(
+    null,
+    userDb == null ? null : DatabasePreferenceStore(userDb),
+  );
+  await language.load();
   final ScreenWakeController screenWake = ScreenWakeController(
     store: userDb == null ? null : DatabasePreferenceStore(userDb),
   );
@@ -144,11 +150,13 @@ Future<void> main() async {
       '${firebaseConfigResult.errorMessage}',
     );
   }
-  final Locale oauthLocale = resolveAppLocale(
-    PlatformDispatcher.instance.locales.isNotEmpty
-        ? PlatformDispatcher.instance.locales
-        : <Locale>[PlatformDispatcher.instance.locale],
-  );
+  final Locale oauthLocale =
+      language.value ??
+      resolveAppLocale(
+        PlatformDispatcher.instance.locales.isNotEmpty
+            ? PlatformDispatcher.instance.locales
+            : <Locale>[PlatformDispatcher.instance.locale],
+      );
   final AppLocalizations oauthL10n = lookupAppLocalizations(oauthLocale);
   final AccountController account = AccountController(
     service: FirebaseAuthClient(
@@ -346,6 +354,7 @@ Future<void> main() async {
   runApp(
     StarNoteApp(
       firstRunWizard: true,
+      localeController: language,
       displayController: display,
       screenWakeController: screenWake,
       siteController: sites,

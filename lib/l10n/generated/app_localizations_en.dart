@@ -1482,6 +1482,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every pixel is restricted to the red channel; maps and images are filtered to monochrome red. Lower this slider or your screen brightness if the display still feels bright at the eyepiece.';
 
   @override
+  String get displayLanguageHeading => 'Language';
+
+  @override
+  String get displayLanguageSystem => 'Same as this device';
+
+  @override
+  String get displayLanguageSystemDesc =>
+      'Chinese if the device is set to Chinese, otherwise English.';
+
+  @override
+  String get displayLanguageOwnName => 'English';
+
+  @override
   String get displayTextSizeHeading => 'Text size';
 
   @override
@@ -6771,7 +6784,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditTargetPhotos =>
-      'Reference photos of the Moon, planets and Messier objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.';
+      'Reference photos of the Moon, planets and deep-sky objects. Each author and licence is listed under Reference photo credits; CC BY-SA photos are shared under the same licence.';
 
   @override
   String get tonightPickDate => 'Choose a date';

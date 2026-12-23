@@ -45,7 +45,7 @@ class _PhotoCreditsPageState extends State<PhotoCreditsPage> {
         );
       }
     }
-    return id.toUpperCase();
+    return TargetPhoto.designationFor(id);
   }
 
   @override

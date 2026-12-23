@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 NOTES = HERE.parents[1] / "assets/data/target_notes.json"
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 NEW_KINDS = ("solarSystem", "double", "variable")
 
 

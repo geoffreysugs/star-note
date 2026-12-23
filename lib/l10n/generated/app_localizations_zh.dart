@@ -1432,6 +1432,18 @@ class AppLocalizationsZh extends AppLocalizations {
       '全畫面只保留紅光通道，地圖與圖片也會轉為單色紅光。若在目鏡旁仍覺得偏亮，可調低此滑桿或降低裝置螢幕亮度。';
 
   @override
+  String get displayLanguageHeading => '語言';
+
+  @override
+  String get displayLanguageSystem => '跟隨裝置';
+
+  @override
+  String get displayLanguageSystemDesc => '裝置設為中文時顯示中文，其他語言顯示英文。';
+
+  @override
+  String get displayLanguageOwnName => '繁體中文';
+
+  @override
   String get displayTextSizeHeading => '文字大小';
 
   @override
@@ -6396,7 +6408,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creditTargetPhotos =>
-      '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
+      '月球、行星與深空天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
 
   @override
   String get tonightPickDate => '選日期';
@@ -8178,6 +8190,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '全畫面只保留紅光通道，地圖與圖片也會轉為單色紅光。若在目鏡旁仍覺得偏亮，可調低此滑桿或降低裝置螢幕亮度。';
 
   @override
+  String get displayLanguageHeading => '語言';
+
+  @override
+  String get displayLanguageSystem => '跟隨裝置';
+
+  @override
+  String get displayLanguageSystemDesc => '裝置設為中文時顯示中文，其他語言顯示英文。';
+
+  @override
+  String get displayLanguageOwnName => '繁體中文';
+
+  @override
   String get displayTextSizeHeading => '文字大小';
 
   @override
@@ -13142,7 +13166,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get creditTargetPhotos =>
-      '月球、行星與梅西耶天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
+      '月球、行星與深空天體的參考照片。各張作者與授權列在「參考照片出處」；CC BY-SA 照片以相同授權分享。';
 
   @override
   String get tonightPickDate => '選日期';
