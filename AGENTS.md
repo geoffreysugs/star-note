@@ -11,7 +11,7 @@
 - 審查紀錄：`docs/reviews/`
 - 工作日誌：`docs/DEVLOG.md`
 - 分工與自動接力：`docs/COLLABORATION.md`
-- GitHub（私人）：https://github.com/geoffreysugs/star-note — 上傳由 `scripts/autopilot.ps1` 在每輪結束時自動執行，AI 不自行 push
+- GitHub（私人）：https://github.com/geoffreysugs/star-note — 上傳由 `scripts/autopilot.ps1` 在每輪結束時自動執行；無人值守的 AI 不自行 push，與使用者對話時見規則 9
 
 ## 分工
 - **開發者：Claude Code（Sonnet 5.6，使用者 2026-12-22 決定）**——照本檔「自動開發規則」寫程式、測試、commit。
@@ -37,7 +37,7 @@ Flutter（Dart）· astronomy-engine C 版（Dart FFI，`hook/build.dart` + nati
    使用者不在時不要停下來等（使用者 2026-12-14 指示）：先做其他不衝突的任務，直到沒有剩餘。被阻擋的任務若有不需要使用者的部分
    （介面、假實作、測試、文件、設定檔範本），把那部分拆成新任務先做完，只把真正需要使用者的那一步留在 `[!]`。
 8. 檔案範圍：電腦上的其他檔案可以讀取瀏覽，但**不得刪除或修改專案資料夾（本 repo 根目錄）以外的任何東西**（開發工具安裝於 `C:\dev` 除外；`C:\star` 是使用者 2026-12-14 授權給 Android 開發的純英文路徑建置資料夾，可在裡面建置與修改，用法見 BLOCKERS B13）。
-9. 禁止：自行 `git push`（無人值守時一律不可；手動模式只有使用者在對話中明確說「push」時才可一般 push）、`git push --force`、`git reset --hard`、`git clean`、刪除使用者資料、修改 `.claude/` 或 `~/.gemini/` 的權限設定、停用測試讓它通過、把 API 金鑰寫進程式碼。
+9. 禁止：自行 `git push`（無人值守時一律不可；與使用者對話時，做完並測試通過就直接一般 push 到 main，不必再問，使用者 2026-12-24 決定）、`git push --force`、`git reset --hard`、`git clean`、刪除使用者資料、修改 `.claude/` 或 `~/.gemini/` 的權限設定、停用測試讓它通過、把 API 金鑰寫進程式碼。
 10. UI 工作：先重讀 `docs/design/DESIGN.md`，完成後跑一次其中的審美檢查清單並記在 DEVLOG。
 11. 天文計算必須有對照測試（Stellarium / JPL Horizons / USNO 的已知值），誤差標準見計畫 P0。
 12. 所有使用者可見字串放進 l10n（ARB 檔），中英兩份都要寫，不得硬編碼。
